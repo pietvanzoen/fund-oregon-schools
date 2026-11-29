@@ -397,7 +397,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   pay for ongoing expenses, then you're still going to have a cliff"; Sanchez said worse years are coming as federal
   changes shift social-service costs to the state in 2027-29 and 2029-31 [NEWS:NEWS-20260510-wweek-1].
 - Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. The
-  district's chief financial officer said it would shrink its gap from $65 million to about $42.7 million
+  district's chief financial officer said that relief would shrink its 2027-28 gap from $65 million to $42.7 million
   [NEWS:NEWS-20261116-wweek-1].
 - Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], co-chair of the Ways and Means
   Education Subcommittee in the 2026 assignments [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], discussed "an initial proposal to use one-time Education
