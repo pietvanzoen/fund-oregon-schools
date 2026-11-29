@@ -16,7 +16,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - Proposed raising the fund's 2025-27 current service level (the amount needed to continue existing authorized
   programs) by about $515 million over the original calculation [SRC:gov/press/2024_ssf-csl-proposal.html].
 - Said in February 2026, as Willamette Week reported in April, "I don't anticipate additional dollars outside the
-  current budget for our schools and universities" [NEWS:NEWS-20260430-wweek-1].
+  current budget for our schools and universities"; the article reports she said then that the Legislature was committed
+  to keeping the district budgets approved in the 2025 session [NEWS:NEWS-20260430-wweek-1].
 - After reelection, speaking about revenue proposals such as a wealth tax, said she had made no commitments on how to
   pay for things [NEWS:NEWS-20261106-occ-1].
 - On her 2027-29 budget: "my budget will be prioritizing education and particularly summer investments again"
