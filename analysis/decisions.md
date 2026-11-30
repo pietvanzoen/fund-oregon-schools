@@ -161,18 +161,27 @@ document from the Governor with the $12.57 billion figure.
   leaves out declining federal money and falling earnings on districts' pension side accounts
   [SRC:ode/qec/2026_qem_report.pdf p.100]. Whether the grant programs' own 2027-29 budgets carry them forward isn't
   archived yet.
-- Objections on record against more money point to spending per student that rose about 80% in a decade while
-  test scores fell [SRC:legislature/press/2025-02-05_senate-republicans_paying-more.pdf p.1]
-  [SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1]. Census data show Oregon's current spending
-  per pupil went from $9,543 in fiscal 2013 to $17,161.20 in fiscal 2023, before inflation
+- Arguments on record that spending rose while results fell cite a rise of about 80% in a decade in school
+  spending [SRC:legislature/press/2025-02-05_senate-republicans_paying-more.pdf p.1]
+  [SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1], a figure an Edunomics Lab presentation to the
+  Legislature charts as spending per pupil since 2013 [SRC:legislature/olis/2025R1/288500_edunomics-presentation.pdf p.3].
+  Census data show Oregon's current spending per pupil (day-to-day costs, not buildings or debt payments) went from
+  $9,543 in fiscal 2013 (the school year ending June 2013) to $17,161.20 in fiscal 2023, before inflation
   [SRC:reference/census/2015_public-education-finances-2013.pdf p.26] [SRC:reference/census/2023_elsec23_sumtables.xlsx].
-  By our sum, that is a 79.8% rise before inflation
-  [DER:spending_and_results/ppcs_change_nominal_pct_fy2013_fy2023] and 38.8% after it, by our sum
-  [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], and our sum puts 27.5% of the rise in employee
-  benefits [DER:spending_and_results/benefits_share_of_rise_pct].
-- Analysis: the 80% figure is accurate in dollars of the day, but adjusted for inflation the rise is about half as
-  large, and the Oregon Business & Industry study names 2013 as the low point for inflation-adjusted spending per
-  student, so a decade measured from that year shows a larger rise than one measured from earlier. See `topics/spending-and-results.md`.
+  By our sums, that is a 79.8% rise before inflation [DER:spending_and_results/ppcs_change_nominal_pct_fy2013_fy2023]
+  and, by our estimate, 38.8% after it [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023]; by our sums,
+  27.5% of the rise went to employee benefits such as pensions and health care
+  [DER:spending_and_results/benefits_share_of_rise_pct].
+- The Oregon Department of Education says staff salaries rose at about the rate of inflation in the 2010s while
+  health care and pension costs greatly increased [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25];
+  the Oregon Education Association points to health care and retirement costs and inflation
+  [SRC:orgs/oregon-education-association/2025-10-30_legislative-report.pdf p.7].
+- Analysis: the 80% figure is accurate for spending per pupil in dollars of the day, but adjusted for inflation the
+  rise is about half as large, and 2013 was a low year: a study for the Oregon Business & Industry Research and
+  Education Foundation shows Oregon's inflation-adjusted spending per student in 2013 lower than any year since the
+  late 1990s [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4]. Measured
+  from fiscal 2010, our estimate of the rise after inflation is 29.0%
+  [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023]. See `topics/spending-and-results.md`.
 
 <!-- site: visual funding-2027-29 -->
 
