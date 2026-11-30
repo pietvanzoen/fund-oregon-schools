@@ -264,8 +264,7 @@ The archive has no answer from these or other groups to the 80% figure itself.
 ## Derived figures
 
 Census per-pupil figures are from Table 8 of each year's survey, through fiscal 2023, the end year of the claims;
-inflation is the consumer price index averaged
-over each school fiscal year (July to June). Figures marked as estimates rest on that choice of price index.
+inflation is the consumer price index averaged over each school fiscal year (July to June). Figures marked as estimates rest on that choice of price index.
 
 | Figure | Value | Source |
 |---|---|---|
