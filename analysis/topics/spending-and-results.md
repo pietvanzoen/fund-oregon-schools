@@ -184,8 +184,8 @@ The archive has no answer from these or other groups to the 80% figure itself.
   2019 it argued that Portland Public Schools' spending had grown faster than inflation since 1985
   [SRC:orgs/cascade/2019-05-21_disinvesting.pdf p.1], that pension costs had doubled to about 30% of payroll, and that
   many districts took on debt to reduce their pension obligations [SRC:orgs/cascade/2019-05-21_disinvesting.pdf p.2].
-- **Scherzinger study** for the Oregon Business & Industry Research and Education Foundation, issued August 2024
-  [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.1]. Its author spent 20 years
+- **Scherzinger study** for the Oregon Business & Industry Research and Education Foundation [SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1], issued August
+  2024 [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.1]. Its author spent 20 years
   in the Legislative Revenue Office, 14 of them as director
   [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.3]. It says Oregon funded
   above the national average in the late 1980s and 1990s, then dropped significantly below it in harder times: "This

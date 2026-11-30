@@ -180,7 +180,8 @@ document from the Governor with the $12.57 billion figure.
 - Analysis: the 80% figure is accurate for spending per pupil in dollars of the day, but adjusted for inflation the
   rise is about half as large, and 2013 was a low year: a study for the Oregon Business & Industry Research and
   Education Foundation shows Oregon's inflation-adjusted spending per student in 2013 lower than any year since the
-  late 1990s [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4]. Measured
+  late 1990s [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4]
+  [SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1]. Measured
   from fiscal 2010, an earlier year when spending per pupil was higher, our estimate of the rise after inflation is 29.0%
   [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023], against 38.8% from fiscal 2013
   [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023]. See `topics/spending-and-results.md`.
