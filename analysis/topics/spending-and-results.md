@@ -38,10 +38,9 @@ general measure; school costs such as pensions and health care can rise at a dif
 are our estimates. The state report card's operating expenditures per student, $17,988 in 2022-23, are a different
 measure, from district audits, so they don't match the Census figure (below).
 
-A third 2022-23 figure, $17,136 per pupil spent from state and local sources, comes from the American Institutes for
-Research's cost study for the Legislature and leaves out federal money
-[SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.40]; it is on "What full funding is meant to buy: the Quality Education Model's practices and outcomes". How Oregon's
-spending per student compares with other states is still open research, listed on the Questions page.
+A third 2022-23 figure, $17,136 per pupil from the American Institutes for Research's cost study, counts state and
+local money only, so it is another measure again (below). How Oregon's spending per student compares with other
+states is still open research, listed on the Questions page.
 
 A rise of about 80% in spending per pupil since 2013 appears in a presentation by Edunomics Lab, a Georgetown
 University research group, filed with the Legislature in 2025. Its chart draws an inflation line, ending near 32% in
@@ -246,6 +245,12 @@ The archive has no answer from these or other groups to the 80% figure itself.
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25]; $19,034 in 2023-24 and $19,961 in 2024-25
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.22]. The 2024-25 report card printed $17,988 as the
   2023-24 total, the same as 2022-23 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.25].
+- **American Institutes for Research**, in its 2025 cost study submitted to the Legislative Policy and Research
+  Office [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.1]: $17,136 per pupil actually spent from state
+  and local sources in 2022-23, current spending without federal funding
+  [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.41]. The same
+  figure, with the study's adequacy estimate, is on "What full funding is meant to buy: the Quality Education Model's
+  practices and outcomes".
 - **2000-01.** The 2001-02 report card gives spending of $6,033 per student in 2000-01, counting the general fund only
   [SRC:ode/accountability/2002_statewide-report-card_2001-02.pdf p.41]. The Common Sense Institute gives $7,494 for
   that year [SRC:orgs/common-sense-institute/2025-04-08_spending-more-achieving-less.pdf p.13].
