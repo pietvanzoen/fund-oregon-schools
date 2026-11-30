@@ -256,7 +256,7 @@ out = [
         "Change in support staff FTE, 2013-14 to 2023-24",
         "2023-24 / 2013-14 - 1",
         "ode_support_2013_14; ode_support_2023_24",
-        "includes the 2022-23 change in how contracted employees are reported",
+        "includes the 2022-23 change in how contracted employees are reported; the 2013-14 table has no psychologists row",
     ),
     (
         "support_change_2013_14_2021_22_pct",
@@ -266,7 +266,7 @@ out = [
         "Change in support staff FTE, 2013-14 to 2021-22, the last year before the reporting change",
         "2021-22 / 2013-14 - 1",
         "ode_support_2013_14; ode_support_2021_22",
-        "",
+        "the 2013-14 table has no psychologists row",
     ),
     (
         "support_jump_2021_22_to_2022_23",
@@ -276,7 +276,7 @@ out = [
         "Rise in support staff from 2021-22 to 2022-23, the year contracted employees began to be reported more fully",
         "2022-23 count - 2021-22 count",
         "ode_support_2021_22; ode_support_2022_23",
-        "ODE says the rise was in large part, not wholly, the reporting change",
+        "ODE attributes the rise to improved reporting of contracted employees and doesn't say how much of it",
     ),
     (
         "support_jump_share_of_rise_pct",

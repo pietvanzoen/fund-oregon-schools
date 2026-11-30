@@ -6,13 +6,13 @@ description: >
   of the rise went to salaries and benefits.
 summary: >
   Oregon Business & Industry and Senate Republicans say school spending rose about 80% in a decade while test
-  scores fell. Federal Census figures show spending per student rising that much from 2013 to 2023 before
-  inflation, about 39% after inflation and less when counted from 2010, because 2013 was a low year; about half
-  the rise went to salaries and a quarter to benefits such as pensions and health care. State staff counts match
-  the claimed staff growth, though part of the support-staff rise came from districts reporting contract workers
-  more fully, and the archive can't yet say whether the extra money changed results for students.
+  scores fell; federal Census figures show spending per student rising that much from 2013 to 2023, but by our
+  estimate only about 39% after inflation, and less than that counted from 2010, because 2013 was a low year.
+  About half the rise went to salaries and a quarter to benefits such as pensions and health care, and state staff
+  counts match the claimed staff growth, though part of it came from districts reporting contract workers more
+  fully. The archive can't yet say whether the extra money changed results for students.
 ---
-# Spending rose, results fell: checking the spending and staffing figures
+# "Spending rose, results fell": checking the spending and staffing figures
 
 The case against a larger State School Fund for 2027-29 often starts from one comparison: Oregon's school spending
 rose sharply while results didn't. This page checks the spending and staffing numbers in that case against federal
@@ -36,12 +36,15 @@ June 2013 and June 2023), before adjusting for inflation
 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023], from $12,362 in fiscal 2023 dollars
 [DER:spending_and_results/ppcs_fy2013_in_fy2023_dollars] to $17,161 (below). Consumer prices are a general measure;
 school costs such as pensions and health care can rise at a different rate, so the adjusted figures are our
-estimates.
+estimates. The state report card's operating expenditures per student, $17,988 in 2022-23, are a different measure,
+from district audits, so they don't match the Census figure (below).
 
-The 80% figure appears in a presentation by Edunomics Lab, a Georgetown University research group, filed with the
-Legislature in 2025. Its chart of spending per pupil draws an inflation line next to the spending line (below). The
-Senate Republican press release and the Oregon Business & Industry testimony that repeat the 80% speak of "school
-spending" and don't mention inflation. Federal money was a larger share of school revenue in fiscal 2023 than in
+A rise of about 80% in spending per pupil since 2013 appears in a presentation by Edunomics Lab, a Georgetown
+University research group, filed with the Legislature in 2025. Its chart draws an inflation line next to the spending
+line, ending near 32%; the deck doesn't say which price index or years it uses (below). The Senate Republican press
+release ("school spending") and the Oregon Business & Industry testimony ("state school spending") cite an 80% rise
+from an analysis presented to the Joint Ways and Means Subcommittee on Education, and don't mention inflation; the
+deck names neither the committee nor the date (below). Federal money was a larger share of school revenue in fiscal 2023 than in
 2013, 9.8% against 7.8% (below), in line with the presentation's note that federal relief funds drove recent
 increases; the archive doesn't hold the years in between.
 
@@ -52,15 +55,17 @@ for the Oregon Business & Industry Research and Education Foundation shows Orego
 student in 2013 at its lowest since the late 1990s and furthest below the national average (below). Census data
 agree: Oregon spent less per pupil in fiscal 2013 than in fiscal 2010, even before inflation (below).
 
-Measured from fiscal 2010, the first year in the Common Sense Institute's table of how spending is divided,
+Measured from fiscal 2010, an earlier and higher year and the first in the Common Sense Institute's table of
+instruction's share of spending,
 spending per pupil rose 78.3% to fiscal 2023 before inflation
 [DER:spending_and_results/ppcs_change_nominal_pct_fy2010_fy2023] and 29.0% after it
 [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023], against 38.8% from fiscal 2013
 [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023].
 
-The Common Sense Institute's "nearly double" over two decades compares $17,988 per student in 2022-23 with $7,494
-in 2000-01. The first figure is the state report card's; the archive doesn't hold the source of the second, and the
-state's 2001-02 report card gives a narrower general-fund figure for 2000-01 (below).
+The archive can't check the Common Sense Institute's "nearly double" over two decades, which compares $17,988 per
+student in 2022-23 with $7,494 in 2000-01, neither adjusted for inflation. The first figure is the state report
+card's; the archive doesn't hold the source of the second, and the state's 2001-02 report card gives a
+general-fund-only figure of $6,033 for 2000-01 (below).
 
 ### Where the rise went
 
@@ -72,36 +77,43 @@ Benefits were 29.4% of current spending per pupil in fiscal 2013 [DER:spending_a
 and 28.5% in fiscal 2023 [DER:spending_and_results/benefits_share_fy2023_pct], so by these figures benefits grew
 slightly slower than spending as a whole.
 
-The Census also divides the same money by purpose, a split that overlaps the one above. Instruction was 57.8% of
+The Census also divides the same money by what it is for rather than what it buys, so these shares can't be added
+to the ones above. Support services cover student support such as counseling, teacher training and libraries,
+administration, building operation and maintenance, transportation and business services (below). Instruction was 57.8% of
 current spending per pupil in fiscal 2013 [DER:spending_and_results/instruction_share_fy2013_pct] and 55.5% in
 fiscal 2023 [DER:spending_and_results/instruction_share_fy2023_pct]. Support services, which include
 administration, took 45.6% of the rise [DER:spending_and_results/support_services_share_of_rise_pct]; general and
 school administration alone took 7.7% [DER:spending_and_results/admin_share_of_rise_pct].
 
 These figures leave out part of pension costs. Census current spending excludes debt service, and districts pay
-debt service on pension obligation bonds, bonds tied to their pension costs (below). So the benefits share
+debt service on pension obligation bonds, debt that, Cascade Policy Institute says, many districts took on to reduce
+their pension obligations (below). So the benefits share
 understates what pensions cost districts. Pension rates themselves are part of the research on cost drivers listed
 on the Questions page.
 
 The Common Sense Institute says most new funding went to retirement benefits and administrative expenditures, and
-that instruction's share fell (below). Over fiscal 2013 to 2023, the Census figures show instruction's share falling
-and support services taking almost half of the rise, while employee benefits took about a quarter. The institute's
-figures cover other years (2009-10 to 2020-21) and categories, so the two can't be compared directly.
+that instruction's share fell (below). Over fiscal 2013 to 2023, the Census figures show instruction's share falling.
+General and school administration took 7.7% of the rise and employee benefits 27.5%; support services, a wider group
+that includes administration, took 45.6%. These come from two different ways of dividing the same money, so they
+can't be added. The institute's figures cover other years (2009-10 to 2020-21) and categories, so the two can't be
+compared directly.
 
 ### Staffing and enrollment
 
-The staffing growth figures reproduce from the state's report cards. From 2013-14 to 2023-24, teachers rose 18.1%
-[DER:spending_and_results/teachers_change_2013_14_2023_24_pct], district and school administrators 32.6%
-[DER:spending_and_results/admin_change_2013_14_2023_24_pct] and support staff 59.2%
-[DER:spending_and_results/support_change_2013_14_2023_24_pct], all in full-time equivalents (FTE). All school
-employees rose 35.7% [DER:spending_and_results/total_staff_change_2013_14_2023_24_pct], while enrollment fell 3.5%
-[DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct].
+The staffing growth figures reproduce from the state's report cards. From 2013-14 to 2023-24, in full-time equivalents (FTE),
+teachers rose 18.1% from 26,749.77 [DER:spending_and_results/teachers_change_2013_14_2023_24_pct], district and
+school administrators 32.6% from 1,967.71 [DER:spending_and_results/admin_change_2013_14_2023_24_pct] and support
+staff 59.2% from 18,346.29 [DER:spending_and_results/support_change_2013_14_2023_24_pct]. All school employees rose
+35.7% from 59,853.99 [DER:spending_and_results/total_staff_change_2013_14_2023_24_pct], while enrollment fell 3.5%
+from 567,098 [DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct]. The 2013-14 table has no
+psychologists row, so categories differ slightly between the years (below). Edunomics Lab charts 76,785 employees
+in 2023-24, against the report card's 81,223.3 FTE; the deck doesn't say how it counts (below).
 
-Part of the support-staff rise is a reporting change. The Oregon Department of Education says total staff rose in
-2022-23 "in large part" because of support staff reported through districts' improved systems that better captured
-contracted employees (below). That year added 4,330 support staff
-[DER:spending_and_results/support_jump_2021_22_to_2022_23], 39.8% of the decade's increase
-[DER:spending_and_results/support_jump_share_of_rise_pct]; not all of it is the reporting change. Up to 2021-22,
+Part of the support-staff rise is a reporting change. The Oregon Department of Education says support staff went up
+significantly in 2022-23 because of improved systems to report contracted employees (below). That year added 4,330
+support staff FTE [DER:spending_and_results/support_jump_2021_22_to_2022_23], 39.8% of the decade's increase
+[DER:spending_and_results/support_jump_share_of_rise_pct]; the department doesn't say how much of that year's rise
+was the reporting change. Up to 2021-22,
 the last year before the change, support staff had grown 24.5% from 2013-14
 [DER:spending_and_results/support_change_2013_14_2021_22_pct].
 
@@ -121,9 +133,11 @@ inflation, about half went to salaries and a quarter to benefits. Either way, sp
 prices, and staff grew while enrollment fell. What the archive can't yet say is whether the spending changed
 results; that is the research on funding and outcomes, not this page.
 
-The Oregon Department of Education and the Oregon Education Association point to rising costs: pensions, health
-care, inflation, students with greater needs, and fixed costs that don't fall when enrollment does (below). The
-archive has no answer from them or other groups to the 80% figure itself.
+The Oregon Department of Education points to rising costs: health care and pensions, students with greater needs,
+and fixed costs that don't fall when enrollment does. The Oregon Education Association said in 2025 that health
+care and retirement costs and inflation left the 2025-27 K-12 budget short of what's needed (below). The archive has
+no answer from these or other groups to the 80% figure itself; news reports on it are still to be recorded, from a
+session that can read the articles.
 
 ## What the sources say
 
@@ -190,8 +204,10 @@ archive has no answer from them or other groups to the 80% figure itself.
   [SRC:reference/census/2023_elsec23_sumtables.xlsx].
 - The Census Bureau says its school finance statistics are not adjusted for inflation
   [SRC:reference/census/2026-05-07_school-system-finances-release.html]. Its latest data, for fiscal 2024, came out
-  in May 2026 [SRC:reference/census/2026-05-07_school-system-finances-release.html]; this page stops at fiscal 2023,
-  the end year of the claims.
+  in May 2026 [SRC:reference/census/2026-05-07_school-system-finances-release.html].
+- Support services include student support (attendance, social work, counseling and the like), instructional staff
+  support (curriculum, training, libraries), general and school administration, building operation and maintenance,
+  student transportation, and business and other support [SRC:reference/census/2023_elsec23_sumtables.xlsx].
   Current spending excludes debt service and capital outlay; employee benefits include retirement, Social Security,
   group health and life insurance [SRC:reference/census/2023_elsec23_sumtables.xlsx].
 - Inflation here is the consumer price index for all urban consumers (U.S. city average, not seasonally adjusted),
@@ -209,7 +225,8 @@ archive has no answer from them or other groups to the 80% figure itself.
   straight yearly decline [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.18].
 - **The reporting change.** Support staff were 22,840.3 in 2021-22. Total staff rose about 15.8% in 2022-23, "due,
   in large part, to an increase in support staff reported by school districts due to improved systems that better
-  captured contracted employees" [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.19]. The next year's
+  captured contracted employees." Its footnote: "Support staff went up significantly in 2022-23 because of improved
+  systems to report contracted employees" [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.19]. The next year's
   report card gives 27,169.8 support staff for 2022-23 and says: "Starting in 2022-23, systems to report contracted
   employees were improved, increasing the reported count"
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.18].
@@ -222,13 +239,12 @@ archive has no answer from them or other groups to the 80% figure itself.
   students in state-run programs: $14,613 in 2020-21, $16,574 in 2021-22 and $17,988 in 2022-23
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25]; $19,034 in 2023-24 and $19,961 in 2024-25
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.22]. The 2024-25 report card printed $17,988 as
-  the 2023-24 total, the same as 2022-23 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.25]. This
-  is a different measure from the Census Bureau's current spending, so the two don't match.
-- **2000-01.** The 2001-02 report card gives general fund spending of $6,033 per student in 2000-01, general fund
-  only [SRC:ode/accountability/2002_statewide-report-card_2001-02.pdf p.41]. The archive doesn't hold the source of
-  the Common Sense Institute's $7,494 for that year.
+  the 2023-24 total, the same as 2022-23 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.25].
+- **2000-01.** The 2001-02 report card gives spending of $6,033 per student in 2000-01, counting the general fund
+  only [SRC:ode/accountability/2002_statewide-report-card_2001-02.pdf p.41]. The Common Sense Institute gives $7,494
+  for that year [SRC:orgs/common-sense-institute/2025-04-08_spending-more-achieving-less.pdf p.13].
 
-### Explanations of the rise
+### Cost explanations on record
 
 - **Oregon Department of Education**, 2023-24 report card: "Staff salaries increased at about the rate of inflation
   during the 2010s, but health care benefits and pension costs have also greatly increased." It also names declining
@@ -246,7 +262,7 @@ archive has no answer from them or other groups to the 80% figure itself.
 
 ## Derived figures
 
-Census per-pupil figures are from Table 8 of each year's survey; inflation is the consumer price index averaged
+Census per-pupil figures are from Table 8 of each year's survey, through fiscal 2023, the end year of the claims; inflation is the consumer price index averaged
 over each school fiscal year (July to June). Figures marked as estimates rest on that choice of price index.
 
 | Figure | Value | Source |
