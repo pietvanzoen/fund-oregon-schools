@@ -1,6 +1,6 @@
 # A stance counts only if it's on the record, about this decision and from an actor with a role in it, and each records its venue
 
-Status: accepted (2026-11-30, PR #N)
+Status: accepted (2026-11-30, PR #241)
 
 ## Context
 RESEARCH.md defines a position as one actor's dated, cited stance on a decision or an option, recorded and not rated,
