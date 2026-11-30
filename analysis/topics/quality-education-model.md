@@ -103,7 +103,11 @@ governor-appointed commission (today) or a contractor hired by the Legislature's
 legislative committee judging sufficiency in both cases.
 
 Per-student spending: a claim that Oregon spends above the national average per student is not yet sourced here. The
-model report's ranking is of state-sourced funding, which is a different measure from total spending.
+model report's ranking is of state-sourced funding, which is a different measure from total spending. A 2024 study for
+the Oregon Business & Industry Research and Education Foundation says Oregon's spending per student "has almost reached
+the U.S. average" since its low point in 2013
+[SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4]; Oregon's figures over time
+are on "Spending rose, results fell? Checking the spending and staffing figures".
 
 ## What the sources say
 

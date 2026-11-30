@@ -38,6 +38,11 @@ general measure; school costs such as pensions and health care can rise at a dif
 are our estimates. The state report card's operating expenditures per student, $17,988 in 2022-23, are a different
 measure, from district audits, so they don't match the Census figure (below).
 
+A third 2022-23 figure, $17,136 per pupil spent from state and local sources, comes from the American Institutes for
+Research's cost study for the Legislature and leaves out federal money
+[SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.40]; it is on "What full funding is meant to buy: the Quality Education Model's practices and outcomes". How Oregon's
+spending per student compares with other states is still open research, listed on the Questions page.
+
 A rise of about 80% in spending per pupil since 2013 appears in a presentation by Edunomics Lab, a Georgetown
 University research group, filed with the Legislature in 2025. Its chart draws an inflation line, ending near 32% in
 2023, next to the spending line; the deck doesn't say which price index or years it uses (below). The Senate
