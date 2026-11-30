@@ -175,13 +175,13 @@ document from the Governor with the $12.57 billion figure.
   benefits such as pensions and health care [DER:spending_and_results/benefits_share_of_rise_pct].
 - The Oregon Department of Education says staff salaries rose at about the rate of inflation in the 2010s while
   health care and pension costs greatly increased [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25];
-  the Oregon Education Association said health care and retirement costs, with inflation, left the 2025-27 K-12
-  budget short of what's needed [SRC:orgs/oregon-education-association/2025-10-30_legislative-report.pdf p.7].
+  the Oregon Education Association said health care and retirement costs, with inflation and federal uncertainty,
+  left the 2025-27 K-12 budget short of what's needed [SRC:orgs/oregon-education-association/2025-10-30_legislative-report.pdf p.7].
 - Analysis: the 80% figure is accurate for spending per pupil in dollars of the day, but adjusted for inflation the
   rise is about half as large, and 2013 was a low year: a study for the Oregon Business & Industry Research and
   Education Foundation shows Oregon's inflation-adjusted spending per student in 2013 lower than any year since the
   late 1990s [SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4]. Measured
-  from fiscal 2010, an earlier and higher year, our estimate of the rise after inflation is 29.0%
+  from fiscal 2010, an earlier year when spending per pupil was higher, our estimate of the rise after inflation is 29.0%
   [DER:spending_and_results/ppcs_change_real_pct_fy2010_fy2023], against 38.8% from fiscal 2013
   [DER:spending_and_results/ppcs_change_real_pct_fy2013_fy2023]. See `topics/spending-and-results.md`.
 

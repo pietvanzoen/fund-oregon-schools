@@ -256,7 +256,7 @@ out = [
         "Change in support staff FTE, 2013-14 to 2023-24",
         "2023-24 / 2013-14 - 1",
         "ode_support_2013_14; ode_support_2023_24",
-        "includes the 2022-23 change in how contracted employees are reported; the 2013-14 table has no psychologists row",
+        "includes the 2022-23 change in how contracted employees are reported; the 2013-14 table has no psychologists row, which may affect the comparison",
     ),
     (
         "support_change_2013_14_2021_22_pct",
@@ -266,7 +266,7 @@ out = [
         "Change in support staff FTE, 2013-14 to 2021-22, the last year before the reporting change",
         "2021-22 / 2013-14 - 1",
         "ode_support_2013_14; ode_support_2021_22",
-        "the 2013-14 table has no psychologists row",
+        "the 2013-14 table has no psychologists row, which may affect the comparison",
     ),
     (
         "support_jump_2021_22_to_2022_23",
