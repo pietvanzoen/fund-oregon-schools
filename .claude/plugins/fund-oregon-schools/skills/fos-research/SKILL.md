@@ -46,7 +46,7 @@ follow its citation to the page before stating what the source says.
 | What's in the Governor's budget? | `sources/gov/` recommended budget documents; compare with `ssf_history.csv` |
 | Can reserves be used? | `analysis/data/reserves.csv`, `analysis/topics/reserves.md` |
 | A figure tagged `[DER:<topic>/<id>]` | the row in `analysis/derived/<topic>.csv` (method, inputs, assumptions); made by `tools/derive_<topic>.py` |
-| Where does someone stand? | `analysis/positions.csv` (dated stances), `analysis/people/<id>.md`; recordings under `sources/` (`[VID:...]`) |
+| Where does someone stand? | `analysis/positions.csv` (dated stances; say each one's venue: "said at a press conference", "in testimony"), `analysis/people/<id>.md`; recordings under `sources/` (`[VID:...]`) |
 | What's being decided, and the options? | `analysis/decisions.md`, `decisions.csv`, `options.csv` |
 | What's still open? | `analysis/questions.csv` |
 | PPS specifics (closures, PPS budget) | the PPS archive (`anthropic-skills:pps-research` / timaelliott/save-our-schools); cite as `[PPSARCH:...]` |

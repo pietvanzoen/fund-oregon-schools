@@ -42,7 +42,7 @@ advocacy, because options come from people who want something. So:
   2025-27 amount, the Governor's budget, the status quo and full Quality Education Model), each with who calculated
   it and when.
 - **Promises are rated on outcomes** (what was funded, enacted or voted), with interim and final ratings. Positions
-  are recorded, not rated.
+  are recorded, not rated, each with its venue and the actor's role, the way options record formality.
 
 ## The model
 
@@ -179,13 +179,28 @@ cites the same source.
 
 ### `positions.csv`
 
-`decision, option, actor, date, stance, source, replaces`
+`decision, option, actor, date, stance, source, replaces, venue`
 
 One row per stance, appended, never edited. To correct a wrong row, append the corrected row with `replaces` set to
 the line number of the row it replaces (header = line 1); the site shows only the newest version
 (`adr/20261122-1718-correcting-append-only-rows.md`). `option` is empty for a stance on the decision as a whole.
 `actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
+
+- `venue`: where the stance was made, one of `testimony` (written or oral testimony to a legislative committee,
+  including letters filed as testimony in OLIS), `letter` (a formal letter to deciders not filed as testimony),
+  `official document` (something an office publishes: FAQ, executive order, budget, report), `press release`,
+  `remarks` (spoken: press conference, interview, forum, hearing remarks; usually known through a news record),
+  `commentary` (op-ed, column, newsletter) or `post` (social media). Every row has one.
+- **Which stances count.** Record a stance only if all three hold: (a) it's in a primary document in the archive, or
+  in a news record that quotes or directly reports the actor's own words (venue `remarks`, or whatever the record
+  shows); (b) it says something about this decision: an amount, a direction such as more, less or no new money, or
+  a condition; (c) the actor has a role in it: decides (Governor, legislators), formally advises (QEC, LFO, LRO),
+  testifies to the deciders, or represents the people affected (districts, school boards, unions, PTA). The archive
+  doesn't rank organizations: weight shows through the venue and the actor's role (`office` and `role_*` in
+  `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
+- **Adding a column is not editing a stance.** A new column, filled in for existing rows, leaves line numbers and
+  stance text as they were, so `replaces` values stay valid; `venue` was added this way.
 
 ### `questions.csv`
 

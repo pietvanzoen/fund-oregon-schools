@@ -63,7 +63,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    `analysis/questions.csv`, whose rows are questions, not facts. `analysis/positions.csv` is append-only: never
    edit or delete a row. To correct one, append the corrected row with its `replaces` column set to the line number
    of the row it replaces (as `check_citations.py` reports it, header = line 1); the site shows only the newest
-   version. Why: `adr/20261122-1718-correcting-append-only-rows.md`.
+   version. Every row has a `venue` (RESEARCH.md, `positions.csv`). Filling a new column in for existing rows isn't
+   editing a stance. Why: `adr/20261122-1718-correcting-append-only-rows.md`.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning

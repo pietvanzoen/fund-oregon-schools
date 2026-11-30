@@ -67,9 +67,9 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/positions.csv",
-            "decision,option,actor,date,stance,source,replaces\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],\n"
-            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],\n"
-            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],2\nd1,,kotek,2026-11-06,s,[NEWS:NEWS-1],9\n",
+            "decision,option,actor,date,stance,source,replaces,venue\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],,remarks\n"
+            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],,testimony\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],,blog\n"
+            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],2,\nd1,,kotek,2026-11-06,s,[NEWS:NEWS-1],9,press release\n",
         )
         self.write(
             "analysis/questions.csv",
@@ -91,10 +91,13 @@ class CheckCitations(ArchiveTest):
             "questions.csv:3: an answered question needs an answer",
             "a done decision needs an outcome",
             "positions.csv:6: replaces must be",
+            "positions.csv:4: venue must be one of",
+            "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
         ):
             assert msg in out, (msg, out)
         assert "Portland Public Schools" not in out and "questions.csv: no 'source'" not in out, out
+        assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
         r = self.run_tool("check_citations.py", "--measures")
         assert "1 open, 1 answered" in r.stdout and "d1 (due 2026-12-01): baseline yes" in r.stdout, r.stdout

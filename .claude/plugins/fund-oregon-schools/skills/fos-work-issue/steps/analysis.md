@@ -39,7 +39,8 @@ Then, as the issue needs:
   `analysis/timeline.md`.
 - Decision files (`RESEARCH.md`, "The model"): new options in `options.csv` with their formality; each stance stated
   on the record as a new row in `positions.csv` (append, never edit a row; to correct one, append the corrected row
-  with `replaces` set to the wrong row's line number, as `.claude/rules/analysis.md` rule 8 says); an answered question's `status` and
+  with `replaces` set to the wrong row's line number, as `.claude/rules/analysis.md` rule 8 says); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
+  (`positions.csv`); an answered question's `status` and
   `answer` in `questions.csv`, and its short cited answer in that decision's section of `analysis/decisions.md`.
   Facts land in a topic, profile or data table first; the decision files cite the same source. For #57 (split
   before runs stopped splitting), only the last open sub-issue writes the question's answer.

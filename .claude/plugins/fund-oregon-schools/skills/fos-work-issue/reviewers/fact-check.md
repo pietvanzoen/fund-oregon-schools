@@ -73,6 +73,9 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     contradicts the topic it links to. Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.
+11. **Positions**: for each new or changed `analysis/positions.csv` row, the `venue` matches what the cited source
+    shows (an article reporting remarks is `remarks`; a filed testimony letter is `testimony`; a press release is
+    `press release`), and the row's date and actor match the source too.
 
 ## Scope
 

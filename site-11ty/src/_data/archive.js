@@ -762,8 +762,8 @@ for (const person of people) {
     gen +=
       `\n\n## Positions on decisions\n\n` +
       table(
-        ["Decision", "Date", "Position", "Source"],
-        pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.source]),
+        ["Decision", "Date", "Position", "Venue", "Source"],
+        pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
       );
   if (opts.length)
     gen +=
@@ -1006,8 +1006,15 @@ function questionRows(qs) {
         "### Who stands where",
         "",
         mdTable(
-          ["Who", "When", "On", "Stance", "Source"],
-          ps.map((r) => [actor(r.actor), r.date, optText[r.option] || "the decision as a whole", r.stance, r.source]),
+          ["Who", "When", "On", "Stance", "Venue", "Source"],
+          ps.map((r) => [
+            actor(r.actor),
+            r.date,
+            optText[r.option] || "the decision as a whole",
+            r.stance,
+            r.venue,
+            r.source,
+          ]),
         ),
       );
     const qs = questions.filter((q) => q.decision === id);
