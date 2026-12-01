@@ -19,33 +19,52 @@ Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).
 
 ## Analysis
 
-The spending picture is clear and consistent. Grantees (districts, eligible charter schools, and youth corrections
-and juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three of the law's four allowed uses lead every year: health and safety
-first, then well-rounded education and smaller classes. By the law's list, that category covers
-student mental and behavioral health and school health professionals, among other health and safety uses, which
-fits the first of the law's two purposes (meeting students' mental or behavioral health needs; the second is raising
-academic achievement). The reports don't break the category down further, but in 2021-22, 19.3%
-of the licensed positions the account funded were mental health professionals or school counselors (source below).
+### What the money paid for
 
-The results picture says less, for three reasons. First, the department compares each grantee with targets
-the grantee set with the department, not with what would have happened without the money, so a met target doesn't
-show the account caused the change; that's our reasoning, not the department's. Second, from the department's
-reports: there are only two years of target data (2023-24 and 2024-25), and the department paused adding years to
-the targets in 2025 in anticipation of Senate Bill 141 (2025), the Education Accountability Act, planning new ones for spring 2026. The statewide SB 141 targets are
-in `topics/results.md`. Third, also from its reports: the progress markers (15 measures grantees rate themselves on, on a 0-4 scale) are self-ratings that grantees
-are not expected to meet in full. On the department's figures, about three in four grantees met their baseline ninth grade
+The spending picture is clear and consistent. Grantees (districts, eligible charter schools, and youth corrections and
+juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three
+of the law's four allowed uses lead every year: health and safety first, then well-rounded education and smaller
+classes. By the law's list, that category covers student mental and behavioral health and school health professionals,
+among other health and safety uses, which fits the first of the law's two purposes (meeting students' mental or
+behavioral health needs; the second is raising academic achievement). The reports don't break the category down
+further, but in 2021-22, 19.3% of the licensed positions the account funded were mental health professionals or school
+counselors (source below).
+
+### What the results can and can't show
+
+The archive can say less about results than about spending, for three reasons:
+
+- The department compares each grantee with targets the grantee set with the department
+  [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27], not
+  with what would have happened without the money, so a met target doesn't show the account caused the change;
+  that's our reasoning, not the department's.
+- From the department's reports: there are only two years of target data (2023-24 and 2024-25)
+  [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.39], and the department paused adding years to the targets in
+  2025 in anticipation of Senate Bill 141 (2025), the Education Accountability Act, planning new ones for spring 2026
+  [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27]. The statewide SB 141 targets are in `topics/results.md`.
+- From the same reports: the progress markers (15 measures grantees rate themselves on, on a 0-4 scale) are
+  self-ratings that grantees are not expected to meet in full
+  [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4]
+  [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.5].
+
+On the department's figures, about three in four grantees met their baseline ninth grade
 on-track target in 2024-25, about half met their attendance target, and fewer than two in five met their third grade
 English language arts target. Whether that is good depends on how ambitious the targets were, which the department
-says varied a great deal. The department's median changes from 2023-24 to 2024-25 (2.21% in ninth grade on-track, 1.78% in third grade
+says varied a great deal.
+
+The department's median changes from 2023-24 to 2024-25 (2.21% in ninth grade on-track, 1.78% in third grade
 English language arts, 0.01% in regular attendance) are most likely percentage points:
 its overview of how the targets were set uses "%" for a percentage-point difference ("nearly two percentage points
 higher (1.9%)") [SRC:ode/sia/2023-2028_lpgt-overview-of-targets.pdf p.2]. That's our reading; the department has
 been asked.
 
-So the archive can say what the account's money paid for, and how grantees did against their own targets in two
-recent years. It can't yet say whether the account changed outcomes statewide. The Quality Education Commission
-recommends sustaining investments under the Student Success Act, the 2019 law that created the account (`topics/qem-practices-outcomes.md`). Outside audits and
-reviews, outcomes over time and the research on whether funding changes outcomes bear on that.
+### What the archive can't yet say
+
+So the archive can say what the account's money paid for, and how grantees did against their own targets in two recent
+years. It can't yet say whether the account changed outcomes statewide. The Quality Education Commission recommends
+sustaining investments under the Student Success Act, the 2019 law that created the account
+(`topics/qem-practices-outcomes.md`). Outside audits and reviews, outcomes over time and the research on whether
+funding changes outcomes bear on that.
 
 ## What the sources say
 
