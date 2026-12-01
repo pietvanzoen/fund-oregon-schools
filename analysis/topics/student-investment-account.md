@@ -21,17 +21,18 @@ Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).
 
 ### What the money paid for
 
-The spending picture is clear and consistent. Grantees (districts, eligible charter schools, and youth corrections
-and juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three of the law's four allowed uses lead every year: health and safety
-first, then well-rounded education and smaller classes. By the law's list, that category covers
-student mental and behavioral health and school health professionals, among other health and safety uses, which
-fits the first of the law's two purposes (meeting students' mental or behavioral health needs; the second is raising
-academic achievement). The reports don't break the category down further, but in 2021-22, 19.3%
-of the licensed positions the account funded were mental health professionals or school counselors (source below).
+The spending picture is clear and consistent. Grantees (districts, eligible charter schools, and youth corrections and
+juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three
+of the law's four allowed uses lead every year: health and safety first, then well-rounded education and smaller
+classes. By the law's list, that category covers student mental and behavioral health and school health professionals,
+among other health and safety uses, which fits the first of the law's two purposes (meeting students' mental or
+behavioral health needs; the second is raising academic achievement). The reports don't break the category down
+further, but in 2021-22, 19.3% of the licensed positions the account funded were mental health professionals or school
+counselors (source below).
 
 ### What the results can and can't show
 
-The results picture says less, for three reasons:
+The department's reports say less about results than about spending, for three reasons:
 
 - The department compares each grantee with targets the grantee set with the department
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27], not
@@ -41,7 +42,7 @@ The results picture says less, for three reasons:
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.39], and the department paused adding years to the targets in
   2025 in anticipation of Senate Bill 141 (2025), the Education Accountability Act, planning new ones for spring 2026
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27]. The statewide SB 141 targets are in `topics/results.md`.
-- Also from its reports: the progress markers (15 measures grantees rate themselves on, on a 0-4 scale) are
+- From the same reports: the progress markers (15 measures grantees rate themselves on, on a 0-4 scale) are
   self-ratings that grantees are not expected to meet in full
   [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4]
   [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.5].
@@ -59,10 +60,11 @@ been asked.
 
 ### What the archive can't yet say
 
-So the archive can say what the account's money paid for, and how grantees did against their own targets in two
-recent years. It can't yet say whether the account changed outcomes statewide. The Quality Education Commission
-recommends sustaining investments under the Student Success Act, the 2019 law that created the account (`topics/qem-practices-outcomes.md`). Outside audits and
-reviews, outcomes over time and the research on whether funding changes outcomes bear on that.
+So the archive can say what the account's money paid for, and how grantees did against their own targets in two recent
+years. It can't yet say whether the account changed outcomes statewide. The Quality Education Commission recommends
+sustaining investments under the Student Success Act, the 2019 law that created the account
+(`topics/qem-practices-outcomes.md`). Outside audits and reviews, outcomes over time and the research on whether
+funding changes outcomes bear on that.
 
 ## What the sources say
 
