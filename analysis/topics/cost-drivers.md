@@ -2,13 +2,13 @@
 title: >
   School cost drivers: pensions, health care and staff
 description: >
-  Oregon school district costs into 2027-29: pension rates rising as prepaid pension accounts run out, a 3.4% legal
-  limit on health plan growth, and staffing.
+  Oregon school district costs into 2027-29: pensions rising as prepaid pension accounts run out, a 3.4% legal limit on
+  health plan cost growth, and staffing.
 summary: >
   Oregon school districts' average pension contribution rate goes up in July 2027, from about 20% to about 25% of
   payroll before a reduction paid from a separate fund for school districts' pension debt, whose size is still being set, because many districts' prepaid pension accounts run out,
   not because the pension system's own rates rose. State law directs the board that runs school employees' health plans to
-  limit their overall yearly growth to 3.4%, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
+  limit the plans' overall yearly cost growth to 3.4%, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
   the gap was closed with reserves and plan changes. Over the last decade staff grew while enrollment fell, and the
   archive can't yet say how much of each district's budget gap comes from each cost.
 ---
@@ -99,7 +99,7 @@ from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% not adjusted for inflation
 [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. The yearly change ranged from 1.6% to 4.3%; it was above
 3.4% in 2014-15, 2017-18 and 2018-19. The law, from 2017, directs OEBB to adopt policies "designed to limit"
 premium growth to 3.4%. The Oregon Health Authority's 2019 report on OEBB and the Public Employees' Benefit Board (PEBB), which also runs
-public employees' health plans, says they met the
+public employees' health plans, says the two boards met the
 3.4% target "nearly every year" and doesn't say how that test relates to the premium in its table (below).
 That report put Oregon's commercial premium trend at 6% to 7% a year (below).
 
