@@ -220,12 +220,30 @@ for (const v of Object.values(visuals))
     lines: [v.description],
   };
 
-// A bar's value (as the row writes it, keeping its precision) and citation come from the row it points to
-function barRow(v, b) {
-  const r = b.ref.startsWith("derived/") ? derived[b.ref.slice(8)] : dataRows[b.ref];
-  if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${b.ref}`);
-  return b.ref.startsWith("derived/") ? [r.value, `[DER:${b.ref.slice(8)}]`] : [r[v.column], r.source];
+// A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation
+function rowOf(v, ref) {
+  const der = ref.startsWith("derived/");
+  const r = der ? derived[ref.slice(8)] : dataRows[ref];
+  if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
+  return der
+    ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
+    : { value: r[v.column], unit: v.unit, cite: r.source };
 }
+const barPanels = (v) => v.panels || [{ bars: v.bars || [] }];
+const allBars = (v) => barPanels(v).flatMap((p) => p.bars);
+const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+const money = (r) =>
+  r.unit === "%"
+    ? `${r.value}%`
+    : `$${thousands(String(r.value))} ${{ $M: "million", $B: "billion" }[r.unit] || r.unit}`;
+const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
+// {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
+const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
+// An annotation is our figure: "our estimate" if any row it uses rests on assumptions, else "our sum"
+const annotKind = (v, text) =>
+  [...(text || "").matchAll(REF_RE)].some(([, ref]) => rowOf(v, ref).kind === "est") ? "our estimate" : "our sum";
+const annotTags = (text) =>
+  [...(text || "").matchAll(REF_RE)].filter(([, r]) => r.startsWith("derived/")).map(([, r]) => `[DER:${r.slice(8)}]`);
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -234,7 +252,9 @@ const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 const visualTags = (v) => [
   ...new Set(
     [
-      ...(v.bars || []).map((b) => barRow(v, b)[1]),
+      ...allBars(v).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
+      ...barPanels(v).map((p) => p.note || ""),
+      ...allBars(v).flatMap((b) => [b.note || "", ...annotTags(b.annotation)]),
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
@@ -246,8 +266,22 @@ const visualTags = (v) => [
 function visualText(v) {
   const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
   const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(n))))}` : "";
-  if (v.kind === "bars")
-    return li(v.bars.map((b) => `${esc(b.label)} (${esc(b.group)}): $${esc(barRow(v, b)[0])} ${esc(v.unit)}`)) + notes;
+  if (v.kind === "bars") {
+    const bar = (b, p) =>
+      `${esc(b.label)} (${esc(b.group)}${p.title ? `, ${esc(p.title)}` : ""}): ${esc(money(rowOf(v, b.ref)))}.` +
+      (b.parts
+        ? ` Made up of ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join(", and ")}.`
+        : "") +
+      (b.note ? ` ${esc(plain(b.note))}` : "") +
+      (b.line ? ` Drawn as a dashed line: ${esc(b.line)}.` : "") +
+      (b.annotation ? ` ${esc(annotKind(v, b.annotation).replace(/^o/, "O"))}: ${esc(fill(v, b.annotation))}.` : "");
+    const items = barPanels(v).map((p) =>
+      p.title
+        ? `<strong>${esc(p.title)}</strong>${p.note ? `. ${esc(plain(fill(v, p.note)))}` : ""}${li(p.bars.map((b) => bar(b, p)))}`
+        : p.bars.map((b) => bar(b, p)),
+    );
+    return li(items.flat()) + notes;
+  }
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
     li(
@@ -267,22 +301,74 @@ function visualText(v) {
   );
 }
 
-// Charts.css bars: the chart is a data table; the group is written on each bar, so colour isn't the only cue
-function barsHtml(v) {
-  const groups = [...new Set(v.bars.map((b) => b.group))];
-  const rows = v.bars.map((b) => [b, barRow(v, b)[0]]);
-  const max = Math.max(...rows.map(([, val]) => Number(val)));
-  return (
-    `<table class="charts-css bar show-labels data-outside viz-bars"><thead><tr><th scope="col">Bar</th><th scope="col">Amount</th></tr></thead><tbody>` +
-    rows
+// Bars as a table drawn with our own CSS (adr/20261201-2302-bars-in-panels-without-charts-css.md): a panel is a tbody,
+// one scale for all panels, starting at $0. Each bar names its group in text (row tag, or the panel heading when every
+// bar in the panel shares it), so colour and pattern are never the only cue.
+function barsHtml(v, here) {
+  const panels = barPanels(v);
+  const scale = Math.ceil(Math.max(...allBars(v).map((b) => Number(rowOf(v, b.ref).value))));
+  const sw = (style, sm) =>
+    `<span class="viz-swatch viz-swatch--${style}${sm ? " viz-swatch--sm" : ""}" aria-hidden="true"></span>`;
+  const key = [];
+  for (const b of allBars(v))
+    if (!key.some((k) => k.group === b.group))
+      key.push({ group: b.group, html: `${sw(b.style || "budgeted")}${esc(b.group)}` });
+  const broad = panels.find((p) => p.bars.some((b) => b.style === "broad"));
+  if (broad?.title) key.push({ html: `${sw("broad")}Hatched: ${esc(broad.title)}` });
+  for (const p of panels)
+    for (const b of p.bars.filter((b) => b.line))
+      key.push({
+        html: `${sw("line")}Dashed line: ${esc(b.line)}, ${esc(money(rowOf(v, b.ref)))}${p.title ? ` (${esc(p.title)})` : ""}`,
+      });
+  const row = (b, shared) => {
+    const r = rowOf(v, b.ref);
+    const style = b.style || "budgeted";
+    const segs = (b.parts || [{ ref: b.ref }])
       .map(
-        ([b, val]) =>
-          `<tr><th scope="row">${esc(b.label)} <span class="viz-group">${esc(b.group)}</span></th>` +
-          `<td style="--size:${(Number(val) / max).toFixed(3)};--color:var(--g${groups.indexOf(b.group)})"><span class="data">$${esc(val)} ${esc(v.unit)}</span></td></tr>`,
+        (x) =>
+          `<span class="viz-seg viz-seg--${x.style || style}" style="flex:${Number(rowOf(v, x.ref).value)}"></span>`,
       )
+      .join("");
+    return (
+      `<tr class="viz-row viz-row--${style}${shared ? "" : " viz-row--tagged"}" style="--size:${(Number(r.value) / scale).toFixed(4)}">` +
+      `<th scope="row">${shared ? "" : `<span class="viz-tag">${sw(style, 1)}${esc(b.group)}</span>`}<span class="viz-name">${esc(b.label)}</span></th>` +
+      `<td><span class="viz-value">${esc(money(r))}</span><span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
+      (b.parts
+        ? `<span class="viz-parts">${b.parts.map((x) => `<span>${sw(x.style || style, 1)}${esc(x.label)} ${esc(money(rowOf(v, x.ref)))}</span>`).join("")}</span>`
+        : "") +
+      (b.note ? `<span class="viz-note">${esc(b.note)}</span>` : "") +
+      (b.annotation
+        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation)}</span>`}</span>` // on its own page the DER chips say "our sum" or "our estimate" and link to the row
+        : "") +
+      `</td></tr>`
+    );
+  };
+  return (
+    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    `<ul class="viz-key" aria-label="Key">${key.map((k) => `<li>${k.html}</li>`).join("")}</ul>` +
+    `<table class="viz-bars"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
+    panels
+      .map((p) => {
+        const groups = new Set(p.bars.map((b) => b.group));
+        const shared = p.title && groups.size === 1;
+        const line = p.bars.find((b) => b.line);
+        return (
+          `<tbody class="viz-panel"${line ? ` style="--ref:${(Number(rowOf(v, line.ref).value) / scale).toFixed(4)}"` : ""}>` +
+          (p.title
+            ? `<tr class="viz-panel-head"><th scope="rowgroup" colspan="2"><span class="viz-panel-title">${esc(p.title)}</span>` +
+              (shared
+                ? `<span class="viz-panel-group">${sw(p.bars[0].style || "budgeted")}${esc(p.bars[0].group)}</span>`
+                : "") +
+              (p.note ? `<span class="viz-panel-note">${esc(fill(v, p.note))}</span>` : "") +
+              `</th></tr>`
+            : "") +
+          p.bars.map((b) => row(b, shared)).join("") +
+          `</tbody>`
+        );
+      })
       .join("") +
-    `</tbody></table>`
-  ); // the figures' sources are listed on the chart's own page, under Sources
+    `</table>`
+  ); // the rows' sources are listed on the chart's own page, under Sources
 }
 
 // Each step with its citations, as a list under the diagram on its own page
@@ -413,7 +499,7 @@ function flowSvg(v) {
 function visualHtml(id, here) {
   const v = visuals[id];
   if (!v) throw new Error(`no visual ${id} (analysis/visuals/${id}.json)`);
-  const body = { bars: barsHtml, flow: (v) => flowSvg(v) + (here ? flowSteps(v) : "") }[v.kind];
+  const body = { bars: (v) => barsHtml(v, here), flow: (v) => flowSvg(v) + (here ? flowSteps(v) : "") }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
@@ -567,7 +653,6 @@ class Page {
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
-      if (visuals[id]?.kind === "bars") this.charts = true; // loads Charts.css
       return visualHtml(id, this.id === `visual:${id}`);
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
@@ -1596,7 +1681,6 @@ export default {
     stub: !!p.stub,
     seo: p.seo || "",
     wide: !!p.wide,
-    charts: !!p.charts,
     script: p.script || "",
     crumbs: p.id.startsWith("topic:")
       ? [
@@ -1624,7 +1708,6 @@ export default {
   home: {
     title: home.title,
     hero: home.hero,
-    charts: !!home.charts,
     description:
       "Primary documents and cited analysis on Oregon K-12 school funding: how much the state spends, how it's shared and what it buys, for the 2027-29 budget.",
     html: home.html,

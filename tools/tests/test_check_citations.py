@@ -267,6 +267,75 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_visual_panels(self):
+        # panels, styles, a stacked bar's parts, a line, cited notes, and {ref} text filled from rows
+        self.write(
+            "analysis/data/h.csv",
+            "id,amount_billion,source\nt,1.5,[SRC:gov/test_page.html]\np1,1.2,[SRC:gov/test_page.html]\n"
+            "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\n",
+        )
+        self.write(
+            "analysis/derived/z.csv",
+            "id,value,unit,kind,label,method,inputs,assumptions\nd,0.3,$B,derived,D,t - p1,data/h.csv,\n",
+        )
+        ok = {
+            "id": "ok",
+            "kind": "bars",
+            "title": "T",
+            "description": "D",
+            "column": "amount_billion",
+            "unit": "billion",
+            "panels": [
+                {
+                    "title": "One",
+                    "note": "Counts {data/h/p2} more [SRC:gov/test_page.html].",
+                    "bars": [
+                        {"ref": "data/h/p1", "label": "A", "group": "G", "style": "proposed", "line": "A line"},
+                        {
+                            "ref": "data/h/t",
+                            "label": "B",
+                            "group": "G",
+                            "style": "broad",
+                            "note": "Noted [SRC:gov/test_page.html].",
+                            "annotation": "{derived/z/d} above A",
+                            "parts": [
+                                {"ref": "data/h/p1", "label": "P1", "style": "estimate"},
+                                {"ref": "data/h/p2", "label": "P2"},
+                            ],
+                        },
+                    ],
+                }
+            ],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad_bars = [
+            {"ref": "data/h/p1", "label": "A", "group": "G", "style": "dotted", "line": "x"},
+            {
+                "ref": "data/h/t",
+                "label": "B",
+                "group": "G",
+                "line": "y",
+                "note": "Uncited.",
+                "annotation": "{data/h/p2} more [SRC:gov/test_page.html]",
+                "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
+            },
+        ]
+        panel = {"title": "", "note": "Has {data/h/gone} [SRC:gov/test_page.html].", "bars": bad_bars}
+        visual(dict(ok, id="bad", panels=[panel], bars=[{"ref": "data/h/t", "label": "C", "group": "G"}]))
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 10, out
+        assert "bad.json: a bars visual needs a column, a unit and bars, either in `bars` or in `panels`" in out, out
+        assert "bad.json: a panel needs a title and bars" in out and "panel '' has more than one `line`" in out, out
+        assert "text ref 'data/h/gone' doesn't point to a row" in out, out
+        assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad" in out, out
+        assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
+        assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
+        assert "an annotation takes no citation" in out and "it needs a {derived/<topic>/<id>}" in out, out
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,7 +21,9 @@ or an organization's name. A people.csv area must appear on the legislature/memb
 questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
-column) or a derived row (derived/<topic>/<id>) with a number; every note, box and arrow is cited (or, for a box or
+column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` or in titled `panels`, with a known
+style and at most one `line` per panel; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
+rows with numbers, and an annotation (our figure) uses a derived row; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
 
@@ -76,6 +78,8 @@ QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
+VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
+BAR_STYLES = ("budgeted", "proposed", "estimate", "broad")
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 BLOCK_START = re.compile(r"^\s*(?:[-*] |\d+\. |\||#+ )")
 # shortcut: an abbreviation like "Gov. " also ends a sentence; reword the sentence if it splits a DER figure off
@@ -423,22 +427,63 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         errors.append(f"{rel}: description is {len(v['description'])} characters; search results show about {DESC_MAX}")
     cited = [("note", n) for n in v.get("notes", [])]  # (what, text) that must carry a citation
     if v.get("kind") == "bars":
-        if not v.get("bars") or not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a bars visual needs bars, a column and a unit")
-        for b in v.get("bars", []):
+        panels = v.get("panels") or [{"bars": v.get("bars")}]
+        bars = [b for p in panels for b in p.get("bars") or []]
+        if not bars or not v.get("column") or not v.get("unit") or (v.get("panels") and v.get("bars")):
+            errors.append(
+                f"{rel}: a bars visual needs a column, a unit and bars, either in `bars` or in `panels`, not both"
+            )
+
+        def value(ref, what="bar"):  # the number a ref points to, or None
+            topic, _, did = ref[len("derived/") :].partition("/")
+            row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
+            try:
+                return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
+            except (TypeError, ArithmeticError):
+                errors.append(
+                    f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
+                    f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
+                )
+
+        def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
+            for ref in VISUAL_REF.findall(text or ""):
+                value(ref, "text ref")
+            return VISUAL_REF.findall(text or "")
+
+        for p in v.get("panels") or []:
+            if not p.get("title") or not p.get("bars"):
+                errors.append(f"{rel}: a panel needs a title and bars")
+            if sum(1 for b in p.get("bars") or [] if b.get("line")) > 1:
+                errors.append(f"{rel}: panel {p.get('title')!r} has more than one `line`")
+            if p.get("note"):
+                refs_in(p["note"])
+                cited.append((f"panel {p.get('title')!r} note", p["note"]))
+        for b in bars:
             ref, label = b.get("ref", ""), b.get("label")
             if not label or not b.get("group"):
                 errors.append(f"{rel}: bar {ref} needs a label and a group (colour is never the only cue)")
-            topic, _, did = ref[len("derived/") :].partition("/")
-            row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
-            value = (row or {}).get("value" if ref.startswith("derived/") else v.get("column"))
-            try:
-                Decimal(value)
-            except (TypeError, ArithmeticError):
-                errors.append(
-                    f"{rel}: bar {ref!r} doesn't point to a row with a number in it"
-                    f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
-                )
+            for x in [b] + (b.get("parts") or []):
+                if x.get("style", "budgeted") not in BAR_STYLES:
+                    errors.append(f"{rel}: bar {ref}: style must be one of {', '.join(BAR_STYLES)}")
+            total = value(ref)
+            parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
+            if any(not x.get("label") for x in b.get("parts") or []):
+                errors.append(f"{rel}: bar {ref}: every part needs a label")
+            # each figure is rounded, so parts and total may each be off by half a unit in the last digit
+            if parts and None not in parts and total is not None:
+                tol = (len(parts) + 1) * Decimal("0.5").scaleb(total.as_tuple().exponent)
+                if abs(sum(parts) - total) > tol:
+                    errors.append(f"{rel}: bar {ref}: its parts add up to {sum(parts)}, not {total}")
+            if b.get("note"):
+                refs_in(b["note"])
+                cited.append((f"bar {ref} note", b["note"]))
+            if b.get("annotation") is not None:
+                if TAG_RE.search(b["annotation"]):
+                    errors.append(f"{rel}: bar {ref}: an annotation takes no citation; its DER tags come from its refs")
+                if not any(r.startswith("derived/") for r in refs_in(b["annotation"])):
+                    errors.append(
+                        f"{rel}: bar {ref}: an annotation is our figure, so it needs a {{derived/<topic>/<id>}}"
+                    )
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:

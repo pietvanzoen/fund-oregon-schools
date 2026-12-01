@@ -53,7 +53,14 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      column, or `derived/<topic>/<id>`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
      out, and the maintainer chooses which. Colour is never the only way to tell bars apart: each bar names its
-     group. Embedded in a page, a visual shows no citations or notes and links to its own page, which has both. Why: `adr/20261125-0411-visuals-as-derived-entities.md`.
+     group. A bar chart's bars sit in `bars`, or in titled `panels` (one shared scale); a bar may take a `style`
+     (`budgeted`, `proposed`, `estimate`, `broad`), `parts` that add up to it (each a row), a dashed `line` at its
+     value, a cited `note` and an `annotation`. Text never types a figure: `{data/<file>/<id>}` or
+     `{derived/<topic>/<id>}` is filled from the row, and an annotation, our figure, is labelled "our sum" or "our
+     estimate" from its derived rows' `kind`. Embedded in a page, a visual shows its panel and bar notes and
+     annotations without citations, not its chart-level `notes`, and links to its own page, which has all of them
+     with citations. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
+     `adr/20261201-2302-bars-in-panels-without-charts-css.md`.
    - Outside `topics/`, our figures go in their own sentences, marked "our sum" or "our estimate" with
      the DER tag; inference elsewhere starts its own paragraph or list item with "Analysis:". The site shows that
      marker, and a topic's `## Analysis` section, as "Our analysis"; files keep "Analysis:" (#167).
@@ -94,7 +101,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, drawn with Charts.css) and diagrams (`kind: flow`): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

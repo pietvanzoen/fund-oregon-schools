@@ -9,17 +9,20 @@
     {
       "ref": "data/ssf_history/ssf-2023-25-approved",
       "label": "2023-25",
-      "group": "Legislatively approved budget"
+      "group": "Legislatively approved budget",
+      "style": "budgeted"
     },
     {
       "ref": "data/ssf_history/ssf-2025-27-adopted",
       "label": "2025-27",
-      "group": "Adopted budget"
+      "group": "Adopted budget",
+      "style": "budgeted"
     },
     {
       "ref": "data/ssf_history/ssf-2027-29-csl",
       "label": "2027-29",
-      "group": "Current service level estimate"
+      "group": "Current service level estimate",
+      "style": "estimate"
     }
   ],
   "notes": [

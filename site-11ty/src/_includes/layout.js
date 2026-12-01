@@ -25,7 +25,6 @@ export function layout({
   cards,
   wide = false,
   noindex = false,
-  charts = false,
 }) {
   // Only the home title carries the domain (the address people pass on); elsewhere the name reads better aloud
   const full =
@@ -53,7 +52,7 @@ ${url === "/" ? `<script type="application/ld+json">{"@context":"https://schema.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-${charts ? '<link rel="stylesheet" href="/assets/charts.min.css">\n' : ""}<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
