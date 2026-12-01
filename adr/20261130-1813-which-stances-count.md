@@ -1,6 +1,7 @@
 # A stance counts only if it's on the record, about this decision and from an actor with a role in it, and each records its venue
 
-Status: accepted (2026-11-30, PR #241)
+Status: accepted (2026-11-30, PR #241). Its append-only reasoning for filling `venue` in place is moot since
+[20261201-0646-positions-corrected-in-place.md](20261201-0646-positions-corrected-in-place.md): rows are now corrected in place.
 
 ## Context
 RESEARCH.md defines a position as one actor's dated, cited stance on a decision or an option, recorded and not rated,

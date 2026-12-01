@@ -111,10 +111,7 @@ for (const [p, r] of Object.entries(manifest))
 
 const people = csv("analysis/people/people.csv");
 const decisions = Object.fromEntries(csv("analysis/decisions.csv").map((r) => [r.id, r]));
-// positions.csv is append-only: a row whose line number another row `replaces` is superseded (header = line 1)
-const positionRows = csv("analysis/positions.csv");
-const replaced = new Set(positionRows.map((r) => Number(r.replaces)).filter(Boolean));
-const positions = positionRows.filter((_, i) => !replaced.has(i + 2));
+const positions = csv("analysis/positions.csv");
 const options = csv("analysis/options.csv");
 const glossaryAll = csv("analysis/glossary.csv");
 const termSlug = (t) =>
