@@ -67,9 +67,9 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/positions.csv",
-            "decision,option,actor,date,stance,source,replaces,venue\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],,remarks\n"
-            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],,testimony\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],,blog\n"
-            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],2,\nd1,,kotek,2026-11-06,s,[NEWS:NEWS-1],9,press release\n",
+            "decision,option,actor,date,stance,source,venue\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
+            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],testimony\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],blog\n"
+            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],\n",
         )
         self.write(
             "analysis/questions.csv",
@@ -90,7 +90,6 @@ class CheckCitations(ArchiveTest):
             "unknown NEWS id NEWS-404",
             "questions.csv:3: an answered question needs an answer",
             "a done decision needs an outcome",
-            "positions.csv:6: replaces must be",
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",

@@ -1,6 +1,6 @@
 # A wrong append-only row is corrected by a new row that names the line it replaces
 
-Status: accepted (2026-11-22, PR #115)
+Status: accepted (2026-11-22, PR #115). Superseded by [20261201-0646-positions-corrected-in-place.md](20261201-0646-positions-corrected-in-place.md)
 
 ## Context
 `analysis/positions.csv` is append-only (RESEARCH.md): a stance is recorded once and never edited, so the file is

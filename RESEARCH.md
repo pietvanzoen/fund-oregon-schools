@@ -99,7 +99,7 @@ erDiagram
         file csv "analysis/options.csv: baseline, benchmark or proposal"
     }
     POSITION {
-        file csv "analysis/positions.csv: append-only"
+        file csv "analysis/positions.csv: one row per stance"
     }
     QUESTION {
         file csv "analysis/questions.csv"
@@ -179,11 +179,11 @@ cites the same source.
 
 ### `positions.csv`
 
-`decision, option, actor, date, stance, source, replaces, venue`
+`decision, option, actor, date, stance, source, venue`
 
-One row per stance, appended, never edited. To correct a wrong row, append the corrected row with `replaces` set to
-the line number of the row it replaces (header = line 1); the site shows only the newest version
-(`adr/20261122-1718-correcting-append-only-rows.md`). `option` is empty for a stance on the decision as a whole.
+One row per stance. A new stance gets a new row, even from someone already on record. A wrong row is corrected in
+place: the PR says what changed and why, and What's new gets a `correction` row; git keeps the history
+(`adr/20261201-0646-positions-corrected-in-place.md`). `option` is empty for a stance on the decision as a whole.
 `actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
 
@@ -205,8 +205,6 @@ can be `none stated` when someone was asked and declined. Only stances on the re
 
   The archive doesn't rank organizations: weight shows through the venue and the actor's role (`office` and
   `role_*` in `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
-- **Adding a column is not editing a stance.** A new column, filled in for existing rows, leaves line numbers and
-  stance text as they were, so `replaces` values stay valid; `venue` was added this way.
 
 ### `questions.csv`
 
