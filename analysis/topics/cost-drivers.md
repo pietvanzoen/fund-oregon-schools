@@ -36,7 +36,9 @@ grew while enrollment fell, so part of the rise in spending bought more people, 
 The average net rate school districts pay PERS goes from 20.45% of payroll in 2025-27 to 24.61% in 2027-29 (below).
 Both figures are averages for the school district pool, the group of school employers whose pension costs PERS sets
 together; each district's own rate differs. Both are before a reduction paid for under Senate Bill 849 (2025) from the
-School District Unfunded Liability Fund, which is set separately (below). The rise from 20.45% to 24.61% is not the
+School District Unfunded Liability Fund, which is set separately (below).
+
+The rise from 20.45% to 24.61% is not the
 pension system's own rate going up. The rate before district credits falls slightly, from 27.32% to 26.93%. What changes is the credit
 districts get from side accounts: lump sums employers paid into PERS in earlier years, some financed with pension
 obligation bonds, that lower their rate on a set schedule. The pool's average credit falls from 6.87% of payroll to
@@ -84,7 +86,9 @@ runs for school employees at 3.4%, and the state's current service level assumes
 rise less. Individual plans and employers can see more or less; for 2026-27 most employers' increases are between
 3.4% and 3.6% (below). For 2026-27 the insurers' renewals came in far above the cap: 13.5% in the first round and
 12.4% in the third, leaving a gap of $99.1 million. The board closed it with reserves, higher deductibles and copays,
-and pharmacy changes. The third-round renewal, 12.4%, was 9.0 percentage points above the 3.4% increase the board
+and pharmacy changes.
+
+The third-round renewal, 12.4%, was 9.0 percentage points above the 3.4% increase the board
 adopted [DER:cost_drivers/oebb_board_reduction_pts]. The board says using reserves is temporary and adds to the
 following year's increase (below). So the 3.4% overall increase understates what the plans cost to run that year. How
 the board will stay within the cap in 2027-28, once reserves have been used, is open. The archive holds only the
