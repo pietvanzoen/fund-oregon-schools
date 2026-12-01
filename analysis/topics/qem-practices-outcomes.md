@@ -21,6 +21,8 @@ and `data/qem_gap.csv`. Decisions this informs: `decisions.md#cost-model-2027`.
 
 ## Analysis
 
+### What the model's link to outcomes rests on
+
 The Quality Education Model ties a staffing and program list to one outcome, a 90% four-year graduation rate, but the link is a
 judgment, not a calculation. The commission itself says outcomes are not model inputs, and in 2022 said the model had
 never statistically tied performance to cost. Its regressions of graduation on state funding per student since
@@ -34,6 +36,8 @@ model is therefore best read as: the 2022 staffing list (smaller elementary
 classes, counselors, nurses, librarians, summer school), priced at today's costs, plus an expectation that districts
 use it on the recommended practices.
 
+### Why the graduation year is an illustration, not a prediction
+
 The year by which the commission says the state would be positioned to reach 90% graduation had it fully funded the
 model since 2012-13 moved from 2025-26 (2024 report) to 2027-28 (2026 report). Under funding at the current service
 level (the amount needed to continue existing programs) the year moved from 2027-28 to 2028-29, while the long-run trend year stayed at 2030-31. For five-year
@@ -41,13 +45,21 @@ completion the full-funding year moved from 2025-26 to 2027-28 and the long-run 
 2026 report doesn't explain the shift. The commission itself presents these paths as illustrating long-term impact, and a date
 that moves two years in one report cycle supports reading them as illustrations rather than predictions.
 
+### How an outside cost study compares
+
 The American Institutes for Research's 2025 cost study estimated adequate spending at $22,210 per student in 2022-23,
 against the model's $18,829 for that year [SRC:ode/qec/2026_qem_report.pdf p.100], but it is aimed at a different,
 broader target than the model's (one standard deviation above the statewide average on a combined measure), so the
-comparison shows direction (both say more is needed), not size. The evaluators criticize the single outcome goal, and
+comparison shows direction (both say more is needed), not size.
+
+### Where the model's critics and Senate Bill 141 point
+
+The American Institutes for Research's evaluators criticize the single outcome goal, and
 both they and the Legislature's Joint Committee on Public Education Appropriation criticize the model's prototypes
 (its three sample schools) for ignoring variation in need. In its 2026 report the commission agrees on the prototypes
-and is exploring broader outcome goals, while saying it lacks the staff to act. With further changes to the model
+and is exploring broader outcome goals, while saying it lacks the staff to act.
+
+With further changes to the model
 expected in 2027 (`decisions.md#cost-model-2027`), the commission's direction overlaps with the terms of Senate Bill
 141 (2025), the Education Accountability Act. The extra goals the commission is exploring resemble the metrics named
 in the commission's own fallback option if full funding isn't possible: money aimed at the SB 141 metrics (reading
