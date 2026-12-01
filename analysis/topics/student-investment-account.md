@@ -32,7 +32,7 @@ counselors (source below).
 
 ### What the results can and can't show
 
-The results picture says less than the spending picture, for three reasons:
+The archive can say less about results than about spending, for three reasons:
 
 - The department compares each grantee with targets the grantee set with the department
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27], not

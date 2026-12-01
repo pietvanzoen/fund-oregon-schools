@@ -42,7 +42,7 @@ Scio, $11,796 [DER:virtual_charters/scio_gpg_per_current_admw]. The department h
 (sources below). Because the extended count is the greater of the two years' counts, a rate on the current-year count
 can't be lower than the grant rate.
 
-### The department bases the minimums on the grant per extended weighted student, not the Charter Schools Rate
+### The department says the minimums use the grant per extended weighted student, not the Charter Schools Rate
 
 Despite its label, the Charter Schools Rate is not the base for the minimum payments a sponsoring district must pass
 on under ORS 338.155 (80% of the grant per weighted student for K-8, 95% for high school), the department says: that
@@ -82,18 +82,19 @@ schools, so it is not comparable one-for-one with the charter student count. The
 (about 31,000 students in "online programs", 76 virtual schools) are as of the article (November 2026) and use its own
 definitions. The three sets of numbers measure different things and are not in conflict.
 
-### About $257 million of state and local money followed online charter students in 2025-26, by our estimate
+### About $257 million of state and local money was attributable to online charter students in 2025-26, by our estimate
 
-Our estimate is about $257 million of formula revenue in 2025-26 [DER:virtual_charters/gpg_attributable_2025_26],
-roughly 3.3% of the school district share [DER:virtual_charters/gpg_attributable_share_2025_26]. The denominator is
-wider than the estimate: the district share also pays transportation, high-cost disability grants and the educator
-advancement fund, which the estimate leaves out, so on a like-for-like basis the share would be a little higher. The
-estimate mixes state and local money (method below).
+Our estimate, which multiplies each charter's weighted count by its sponsor's grant per extended weighted student, is
+about $257 million of formula revenue in 2025-26 [DER:virtual_charters/gpg_attributable_2025_26], roughly 3.3% of the
+school district share [DER:virtual_charters/gpg_attributable_share_2025_26]. The denominator is wider than the
+estimate: the district share also pays transportation, high-cost disability grants and the educator advancement fund,
+which the estimate leaves out, so on a like-for-like basis the share would be a little higher. The estimate mixes
+state and local money (method below).
 
 The department says it doesn't publish the dollars attributable to virtual schools (its term), because the money flows
-through the sponsoring districts, which pay the charters (sources below). The estimate multiplies each charter's
-weighted count by its sponsor's grant per extended weighted student. That is the rate the department names as the base
-for the minimums; the estimate itself wasn't put to the department.
+through the sponsoring districts, which pay the charters (sources below). The grant per extended weighted student that
+our estimate uses is the rate the department names as the base for the minimums; the estimate itself wasn't put to the
+department.
 
 ### What sponsors keep depends on contracts the archive mostly lacks
 
@@ -136,7 +137,7 @@ disability). S&P doesn't say how it counted either, so the contract is still nee
 Baker School District 5J's 2025-26 service agreement set Baker Web Academy's payment, for the largest virtual charter
 by fall 2025 student count, at 80% (K-8) and 95% (9-12) of the department's Charter Schools Rate on its whole weighted
 count. Those are the general minimum percentages in ORS 338.155, applied to the Charter Schools Rate rather than the
-grant rate the minimums use (see "The department bases the minimums on the grant per extended weighted student, not
+grant rate the minimums use (see "The department says the minimums use the grant per extended weighted student, not
 the Charter Schools Rate" above).
 
 The agreement doesn't apply the lower special-education minimums in ORS 338.165. That law adds the special-education
@@ -201,7 +202,7 @@ among virtual charter sponsors, above). It is mostly revenue that moves with the
 a net cost to the system, though see the cases (a)-(d) under "What moving to an online charter does to other
 districts' shares" below.
 
-### None of the six 2025 bills affecting online charters left committee
+### None of the six 2025 bills that would have changed online charters' rules or funding left committee
 
 None of the six 2025 bills left committee. Counting HB 3444's amendments, five would have widened access to or funding
 for virtual charters.
