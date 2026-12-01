@@ -16,13 +16,14 @@ def row(path, id_):
         return next(r for r in csv.DictReader(f) if r["id"] == id_)
 
 
-grb = float(row("ssf_history.csv", "ssf-2027-29-grb")["amount_billion"]) * 1000  # $M
 qem_full = float(row("qem_gap.csv", "qem-2027-29-full")["amount_billion"]) * 1000  # $M; the report prints $16.21B
 
 # Exact figures; the data files hold them rounded to $0.01B, so the asserts tie these constants to those rows.
+GRB = 12606.0  # $M, recommended State School Fund, 2027-29 [SRC:gov/budget/2027-29_gb_education.pdf p.2]
 CSL = 12558.429348  # $M, DAS SSF current service level incl. SSA transfer, 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]
 ADOPTED = 11359.442690  # $M, SSF adopted for 2025-27, SB 5516 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]
 STATUS_QUO = 13775.890564  # $M, QEM status quo core state funding, 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]
+assert round(GRB / 1000, 2) == float(row("ssf_history.csv", "ssf-2027-29-grb")["amount_billion"])
 assert round(CSL / 1000, 2) == float(row("ssf_history.csv", "ssf-2027-29-csl")["amount_billion"])
 assert round(ADOPTED / 1000, 2) == float(row("ssf_history.csv", "ssf-2025-27-adopted")["amount_billion"])
 assert round(STATUS_QUO / 1000, 2) == float(row("qem_gap.csv", "qem-2027-29-status-quo")["amount_billion"])
@@ -34,7 +35,7 @@ QEM_NOTE = (
 out = [
     (
         "grb_ssf_minus_csl",
-        round(grb - CSL, 1),
+        round(GRB - CSL, 1),
         "$M",
         "est",
         "Governor's recommended State School Fund for 2027-29 minus its current service level",
@@ -49,7 +50,7 @@ out = [
     ),
     (
         "grb_ssf_minus_csl_pct",
-        round(100 * (grb - CSL) / CSL, 2),
+        round(100 * (GRB - CSL) / CSL, 2),
         "%",
         "est",
         "Governor's recommended State School Fund for 2027-29 above its current service level, as a share of it",
@@ -59,7 +60,7 @@ out = [
     ),
     (
         "grb_ssf_minus_2025_27",
-        round(grb - ADOPTED, 1),
+        round(GRB - ADOPTED, 1),
         "$M",
         "derived",
         "Governor's recommended State School Fund for 2027-29 minus the amount adopted for 2025-27",
@@ -69,7 +70,7 @@ out = [
     ),
     (
         "grb_ssf_change_pct_2025_27",
-        round(100 * (grb - ADOPTED) / ADOPTED, 1),
+        round(100 * (GRB - ADOPTED) / ADOPTED, 1),
         "%",
         "derived",
         "Change from the 2025-27 adopted State School Fund to the Governor's 2027-29 recommendation",
@@ -79,7 +80,7 @@ out = [
     ),
     (
         "qem_status_quo_minus_grb_ssf",
-        round(STATUS_QUO - grb, 1),
+        round(STATUS_QUO - GRB, 1),
         "$M",
         "derived",
         "Quality Education Model status quo for 2027-29 minus the Governor's recommended State School Fund",
@@ -89,7 +90,7 @@ out = [
     ),
     (
         "qem_full_minus_grb_ssf",
-        round((qem_full - grb) / 1000, 2),
+        round((qem_full - GRB) / 1000, 2),
         "$B",
         "derived",
         "Full Quality Education Model for 2027-29 minus the Governor's recommended State School Fund",
