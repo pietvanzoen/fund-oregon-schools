@@ -1,35 +1,35 @@
 {
   "id": "funding-2027-29",
   "kind": "bars",
-  "title": "State funding for K-12, billions of dollars, not adjusted for inflation: 2025-27 adopted, 2027-29 estimates and the Governor's recommendation",
-  "description": "Bar chart: the State School Fund for 2025-27, its 2027-29 current service level and Governor's recommendation, and the commission's two 2027-29 estimates.",
+  "title": "State funding for K-12, billions of dollars, not adjusted for inflation: what was budgeted, what's proposed, and estimated costs",
+  "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 proposal, and three estimates of 2027-29 cost.",
   "column": "amount_billion",
   "unit": "billion",
   "bars": [
     {
       "ref": "data/ssf_history/ssf-2025-27-adopted",
-      "label": "Adopted for 2025-27",
-      "group": "State School Fund"
-    },
-    {
-      "ref": "data/qem_gap/qem-2027-29-ssf-csl",
-      "label": "Current service level, 2027-29",
-      "group": "State School Fund"
+      "label": "2025-27 State School Fund",
+      "group": "Budgeted"
     },
     {
       "ref": "data/ssf_history/ssf-2027-29-grb",
-      "label": "Governor's recommendation, 2027-29",
-      "group": "State School Fund"
+      "label": "2027-29 State School Fund, Governor's recommendation",
+      "group": "Proposed"
+    },
+    {
+      "ref": "data/qem_gap/qem-2027-29-ssf-csl",
+      "label": "Cost to keep today's programs, State School Fund only (current service level)",
+      "group": "Estimated cost"
     },
     {
       "ref": "data/qem_gap/qem-2027-29-status-quo",
-      "label": "Keep 2025-27 service levels",
-      "group": "Commission estimate, all core state funding"
+      "label": "Keep 2025-27 service levels, fund plus other state money (commission)",
+      "group": "Estimated cost"
     },
     {
       "ref": "data/qem_gap/qem-2027-29-full",
-      "label": "Meet the state's goals",
-      "group": "Commission estimate, all core state funding"
+      "label": "Meet the state's goals, fund plus other state money (commission)",
+      "group": "Estimated cost"
     }
   ],
   "notes": [
