@@ -17,7 +17,7 @@ summary: >
 Standing research for the 2027-29 State School Fund (#61): why a larger State School Fund can still leave districts
 cutting. PERS relief from the Education Stability Fund is on "The Education Stability Fund: Oregon's school reserve";
 spending and staffing since 2013 are on "Spending rose, results fell? Checking the spending and staffing figures".
-The Portland Public Schools example from the PPS archive is still to add.
+The Portland Public Schools section cites the PPS archive (timaelliott/save-our-schools) (#247).
 
 ## Analysis
 
@@ -120,6 +120,23 @@ rather than the standard inflation factors state agencies use (below). From
 [DER:spending_and_results/total_staff_change_2013_14_2023_24_pct], while enrollment fell 3.5% from 567,098
 [DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct]. Part of the support-staff rise came from districts
 reporting contract workers more fully (below).
+
+### One district: Portland Public Schools
+
+Portland Public Schools' own projections show the side-account effect in one budget, as one example, not a statewide
+figure. The district puts its pension obligation, its PERS rate plus payments on its pension bonds, at 24.27% of
+payroll in 2026-27 and 33.51% in 2027-28, a rise of 9.24 percentage points
+[DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts]. That puts it 5.52 points above the school pool rate on
+the same chart [DER:cost_drivers/pps_obligation_above_pool_2027_28_pts], though the pool rate doesn't include bond
+payments. The district projects the obligation falling back to 26.39% in 2028-29; the chart doesn't say why (below).
+Both are the district's projections.
+
+Its budget documents give the pieces. For 2026-27 it assumes a PERS rate of 4.18% plus 18.79% for paying down unfunded
+pension liabilities, and for 2027-29 it lists the 4.18% part rising to 20.82% under PERS's 2024 advisory rates. The
+district says 82% of its spending is personnel, and that an average teacher costs $160,851 a year with benefits, of
+which $22,578 is PERS (below). Its other staff rose from 2,048.1 to 2,607.5 full-time equivalents from fiscal 2019 to
+fiscal 2025 while teachers fell slightly, and it notes that the Student Investment Account and High School Success fund
+many positions (below).
 
 ### What this means for the 2027-29 decision
 
@@ -277,6 +294,32 @@ budget gap comes from pensions, health care or pay.
   care benefits and pension costs have also greatly increased"
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25].
 
+### One district: Portland Public Schools
+
+- **Pension obligation.** A Sept. 1, 2026 Portland Public Schools (PPS) presentation to the board's intergovernmental committee charts "PPS
+  Pension Obligation", "the combined percentage of payroll required to pay the PERS employer rate and the debt service
+  for the Pension Obligation Bonds", against a "School Pool Rate": 23.77% against 26.43% in 2025-26 (actual), 24.27%
+  against 26.43% in 2026-27, 33.51% against 27.99% in 2027-28, 26.39% against 27.99% in 2028-29, 27.55% against 30.27%
+  in 2029-30 and 27.56% against 30.27% in 2030-31, the years after 2025-26 projected [PPSARCH:BB:14330795 p.12]. The
+  values are the chart's labels; the data are in `data/cost_drivers.csv` [PPSARCH:BB:14330795 p.12].
+- **Side accounts.** The same presentation: "Expiration of side accounts eliminates the rate credit which increases
+  employer rates", and debt service on pension obligation bonds "is paid from the operating budget"
+  [PPSARCH:BB:14330795 p.9]. "For PPS, the 2021-23 valuation period that set employer rates for 2025-27 increased by
+  5.33 percentage points and is equivalent to $28 million each year in additional employer contributions"
+  [PPSARCH:BB:3996942 p.10].
+- **Rates in the budget.** The 2026-27 proposed budget assumes a "PERS employer contribution blended rate of 4.18% +
+  18.79% PERS Unfunded Actuarial Liability (UAL) = 22.97% payroll rate" [PPSARCH:BB:3997181 p.19]. Among its
+  2027-29 deficit factors: "NEW PERS employer rates (2024 advisory rate increases from 4.18% to 20.82%)"
+  [PPSARCH:BB:3997181 p.52].
+- **Personnel.** "82% of Expenditures are Personnel Costs (Salaries and Associated Payroll Costs)"
+  [PPSARCH:BB:3997150 p.13]. Average teacher salary $104,579; insurance $23,561; PERS and PERS UAL $22,578; total cost
+  per full-time equivalent $160,851 [PPSARCH:BB:3997181 p.21].
+- **Staffing.** In a board Q&A answer, full-time equivalents for all funds, fiscal 2019 to fiscal 2025: teachers
+  2,697.3 to 2,665.7, educational assistants 647.1 to 677.4, school administrators 165.5 to 167.2, district
+  administrators 16.0 to 4.0, other staff 2,048.1 to 2,607.5. "Student Investment Account and High School Success are
+  funding sources that became available after 2019 and fund many FTE"; the count leaves out contracted support
+  [PPSARCH:BB:14493920 p.13].
+
 ## Derived figures
 
 Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 billion) flat, use pool-average rates
@@ -290,5 +333,7 @@ Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 bi
 | School districts' yearly PERS pension contributions at the 2027-29 average net rate (estimate) | $1.33 billion | [DER:cost_drivers/net_contrib_2027_29_per_year] |
 | Rise in yearly contributions from the change in net rate (estimate) | $225 million | [DER:cost_drivers/net_contrib_rise_per_year] |
 | Yearly value of the preliminary 2027-29 SB 849 reduction (estimate) | $74 million | [DER:cost_drivers/sb849_offset_per_year] |
+| Rise in Portland Public Schools' projected pension obligation, 2026-27 to 2027-28 (estimate, from PPS projections) | 9.24 percentage points | [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts] |
+| Portland Public Schools' projected 2027-28 pension obligation above the school pool rate on its chart (estimate; the obligation includes bond payments) | 5.52 percentage points | [DER:cost_drivers/pps_obligation_above_pool_2027_28_pts] |
 | Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20, not adjusted for inflation | 19.6% | [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct] |
 | OEBB third-round 2026-27 renewal above the 3.4% adopted increase | 9.0 percentage points | [DER:cost_drivers/oebb_board_reduction_pts] |
