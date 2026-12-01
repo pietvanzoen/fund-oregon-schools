@@ -14,9 +14,10 @@ Run by Oregon public school parents. [About this site](about.md)
 
 ## Key numbers for 2027-29
 
-- **State School Fund, Gov. Tina Kotek's recommended budget for 2027-29 (released Dec. 1, 2026):** $12,606.0
-  million [SRC:gov/budget/2027-29_gb_education.pdf p.2] [NEWS:NEWS-20261201-katu-1]. Our sum: $47.6 million above
-  the current service level below [DER:grb_2027_29/grb_ssf_minus_csl]. The Legislature decides the final amount
+- **State School Fund, Gov. Tina Kotek's recommended budget for 2027-29 (released Dec. 1, 2026
+  [NEWS:NEWS-20261201-katu-1]):** $12,606.0 million ($12.61 billion) [SRC:gov/budget/2027-29_gb_education.pdf p.2].
+  Our estimate: $47.6 million above the current service level below, assuming both count the same things
+  [DER:grb_2027_29/grb_ssf_minus_csl]. The Legislature decides the final amount
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]. More: `topics/grb-2027-29.md`.
 - **State School Fund, adopted by the Legislature for 2025-27:** $11.36 billion [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
   The State School Fund is the primary source of state funding for K-12 public education
@@ -32,7 +33,7 @@ Run by Oregon public school parents. [About this site](about.md)
   core state funding, in its 2026 report [SRC:ode/qec/2026_qem_report.pdf p.117].
 - The commission leaves what counts as adequate, and which funding counts toward it, to the Legislature
   [SRC:ode/qec/2026_qem_report.pdf p.117].
-- Analysis: the two State School Fund figures cover the fund alone, and the commission's two estimates include other
+- Analysis: the three State School Fund figures cover the fund alone, and the commission's two estimates include other
   state money, so compare like with like: `decisions.md#ssf-2027-29` explains.
 - The Education Stability Fund, one of the state's two general reserve accounts, is projected at $1,273.3 million at
   the end of 2025-27 [SRC:fiscal/oea/2026-12_forecast.pdf p.73].

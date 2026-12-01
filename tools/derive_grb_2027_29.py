@@ -36,18 +36,20 @@ out = [
         "grb_ssf_minus_csl",
         round(grb - CSL, 1),
         "$M",
-        "derived",
+        "est",
         "Governor's recommended State School Fund for 2027-29 minus its current service level",
         "recommended - current service level",
         "data/ssf_history.csv (ssf-2027-29-grb, ssf-2027-29-csl); ode/qec/2026_qem_report.pdf p.103",
-        "the current service level is the Department of Administrative Services' estimate in the August 2026 Quality "
-        "Education Model report",
+        "the budget prints no State School Fund current service level, so this uses the Department of Administrative "
+        "Services' estimate in the August 2026 Quality Education Model report (including the Student Success Act "
+        "transfer); assumes the recommended amount counts the same things and that the estimate wasn't revised for "
+        "the budget",
     ),
     (
         "grb_ssf_minus_csl_pct",
         round(100 * (grb - CSL) / CSL, 2),
         "%",
-        "derived",
+        "est",
         "Governor's recommended State School Fund for 2027-29 above its current service level, as a share of it",
         "(recommended - current service level) / current service level",
         "data/ssf_history.csv (ssf-2027-29-grb, ssf-2027-29-csl); ode/qec/2026_qem_report.pdf p.103",
@@ -90,7 +92,7 @@ out = [
         "derived",
         "Full Quality Education Model for 2027-29 minus the Governor's recommended State School Fund",
         "full model - recommended",
-        "data/qem_gap.csv (qem-2027-29-full); data/ssf_history.csv (ssf-2027-29-grb)",
+        "data/qem_gap.csv (qem-2027-29-full); data/ssf_history.csv (ssf-2027-29-grb); ode/qec/2026_qem_report.pdf p.117",
         QEM_NOTE + "; the full model is printed to $0.01 billion",
     ),
 ]
