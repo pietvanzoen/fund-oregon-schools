@@ -123,16 +123,17 @@ reporting contract workers more fully (below).
 
 ### One district: Portland Public Schools
 
-Portland Public Schools projects its pension costs, its PERS rate plus payments on its pension bonds, rising from
+In a Sept. 1, 2026, presentation, Portland Public Schools projects its pension costs, its PERS rate plus payments on
+its pension bonds, rising from
 24.27% of payroll in 2026-27 to 33.51% in 2027-28, a rise of 9.24 percentage points
 [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts], then falling to 26.39% in 2028-29. All years after
 2025-26 on the district's chart are its projections, and they are one district's, not a statewide figure (below).
 
 The district has two side accounts on PERS's list of those expiring in 2027, with 2025-27 credits of 6.27% and 8.55%
 of payroll (below). The chart doesn't separate the PERS rate from bond payments, so it doesn't show how much of the
-2027-28 rise is the expiring credit or why the figure falls the next year, inside the same PERS rate period. The chart
-also shows a "School Pool Rate" that the district doesn't define and that matches neither PERS pool figure on this
-page (below).
+2027-28 rise is the expiring credit or why the figure falls in 2028-29, although PERS sets one rate for July 2027 to June 2029. The chart
+also shows a "School Pool Rate" that the district doesn't define and that matches none of the PERS pool figures on
+this page (below).
 
 The district's April 2026 proposed budget assumes, for 2026-27, a PERS rate of 4.18% plus 18.79% for paying down
 unfunded pension liabilities, 22.97% of payroll. Among its 2027-29 deficit factors it lists PERS employer rates rising
@@ -140,12 +141,12 @@ from 4.18% to 20.82%, from PERS's 2024 advisory rates, set before the PERS Board
 September 2026. The budget doesn't say what happens to the 18.79% part, and its figures aren't on the same basis as
 the chart's (below).
 
-In its April 2026 budget presentations the district says 82% of its spending is personnel, and its 2026-27 proposed
+In an April 14, 2026, budget presentation the district says 82% of its spending is personnel, and its 2026-27 proposed
 budget puts an average teacher's cost at $160,851 a year with benefits, of which $22,578 is listed as PERS and PERS
 unfunded liability. Its staff other than teachers, educational assistants and administrators rose from 2,048.1 to
 2,607.5 full-time equivalents, all funds, from fiscal 2019 to fiscal 2025, while teachers went from 2,697.3 to
-2,665.7. The district notes that two state grant programs that began after 2019, the Student Investment Account and
-High School Success, fund many of these positions; the count leaves out contracted staff (below).
+2,665.7. The district says the Student Investment Account and High School Success are "funding sources that became
+available after 2019" and fund many of these positions; the count leaves out contracted staff (below).
 
 ### What this means for the 2027-29 decision
 
