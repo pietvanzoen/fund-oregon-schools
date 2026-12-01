@@ -145,8 +145,8 @@ In an April 14, 2026, budget presentation the district says 82% of its spending 
 budget puts an average teacher's cost at $160,851 a year with benefits, of which $22,578 is listed as PERS and PERS
 unfunded liability. Its staff other than teachers, educational assistants and administrators rose from 2,048.1 to
 2,607.5 full-time equivalents, all funds, from fiscal 2019 to fiscal 2025, while teachers went from 2,697.3 to
-2,665.7. The district says the Student Investment Account and High School Success are "funding sources that became
-available after 2019" and fund many of these positions; the count leaves out contracted staff (below).
+2,665.7. The district says two state grant programs, the Student Investment Account and High School Success, are "funding
+sources that became available after 2019" and fund many positions; the count leaves out contracted staff (below).
 
 ### What this means for the 2027-29 decision
 
