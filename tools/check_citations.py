@@ -70,6 +70,7 @@ NOT_READER_FACING = {"analysis/updates.csv"}  # not shown on the site
 QUESTIONS = os.path.join(ANALYSIS, "questions.csv")
 DATE_RE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 KINDS = {"baseline", "benchmark", "proposal"}
+VENUES = {"testimony", "letter", "official document", "press release", "remarks", "commentary", "post"}
 DECISION_STATUS = {"open", "decided", "implemented"}
 QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
@@ -327,6 +328,8 @@ def check_model(errors):
         where = f"analysis/positions.csv:{n}"
         if p.get("replaces") and not (p["replaces"].isdigit() and 2 <= int(p["replaces"]) < n):
             errors.append(f"{where}: replaces must be the line number of an earlier row")
+        if p.get("venue") not in VENUES:
+            errors.append(f"{where}: venue must be one of {', '.join(sorted(VENUES))}")
         if p["decision"] not in ids:
             errors.append(f"{where}: decision {p['decision']} isn't in decisions.csv")
         if p["option"] and p["option"] not in opt_ids:
