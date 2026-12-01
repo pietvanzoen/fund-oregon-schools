@@ -6,7 +6,7 @@ description: >
   costs capped at 3.4% a year, and staffing.
 summary: >
   Oregon school districts' average pension contribution rate goes up in July 2027, from about 20% to about 25% of
-  payroll before a state-funded reduction still being set, because many districts' prepaid pension accounts run out,
+  payroll before a reduction from a school district pension fund that is still being set, because many districts' prepaid pension accounts run out,
   not because the pension system's own rates rose. By law the overall cost of school employees' health plans can grow
   at most 3.4% a year, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
   the gap was closed with reserves and plan changes. Over the last decade staff grew while enrollment fell, and the
@@ -17,8 +17,7 @@ summary: >
 Standing research for the 2027-29 State School Fund (#61): why a larger State School Fund can still leave districts
 cutting. PERS relief from the Education Stability Fund is on "The Education Stability Fund: Oregon's school reserve";
 spending and staffing since 2013 are on "Spending rose, results fell? Checking the spending and staffing figures".
-The Portland Public Schools example from the PPS archive is still to add: that archive wasn't reachable from the run
-that wrote this page.
+The Portland Public Schools example from the PPS archive is still to add.
 
 ## Analysis
 
@@ -37,25 +36,25 @@ grew while enrollment fell, so part of the rise in spending bought more people, 
 The average net rate school districts pay PERS goes from 20.45% of payroll in 2025-27 to 24.61% in 2027-29 (below).
 Both figures are averages for the school district pool, the group of school employers whose pension costs PERS sets
 together; each district's own rate differs. Both are before a reduction paid for under Senate Bill 849 (2025) from the
-School District Unfunded Liability Fund, which is set separately (below). That rise is not the pension system's own
-rate going up. The rate before district credits falls slightly, from 27.32% to 26.93%. What changes is the credit
+School District Unfunded Liability Fund, which is set separately (below). The rise from 20.45% to 24.61% is not the
+pension system's own rate going up. The rate before district credits falls slightly, from 27.32% to 26.93%. What changes is the credit
 districts get from side accounts: lump sums employers paid into PERS in earlier years, some financed with pension
 obligation bonds, that lower their rate on a set schedule. The pool's average credit falls from 6.87% of payroll to
 2.32%, a drop of 4.55 percentage points [DER:cost_drivers/side_offset_drop_pts], because many side accounts reach the
 end of their schedules in 2027; PERS counts more than 180 across all its employers, not only school districts
 (below).
 
-So the change lands unevenly, by the size of each district's expiring credit. For districts without a side account,
+So the change lands unevenly, roughly by the size of each district's expiring credit. For districts without a side account,
 PERS's actuary shows a net rate of 25.34% in 2025-27 and 25.38% in 2027-29, both after the SB 849 reduction; the
 2027-29 figure rests on a preliminary reduction. For a sample district whose 2.73% credit runs out, the actuary shows
 24.29% rising to 26.75%, both before that reduction (below). The two examples are on different bases, so compare each
 with its own earlier rate, not with each other.
 
-Pension bonds run the other way. Districts that borrowed to fund side accounts pay debt service on the bonds; the
+Payments on pension bonds are set to fall as side accounts run out. Districts that borrowed to fund side accounts pay debt service on the bonds; the
 Quality Education Commission, the state body that estimates what the state's quality goals for schools cost, projects
 statewide payments peaking at over $465.6 million in 2026-27 and then dropping to between $101 million and $107
 million a year. PERS's actuary notes that many employers' side-account debt service may end at about the time their
-side accounts do (below). So for some districts the rise in the pension rate comes with a fall in bond payments; the
+side accounts do (below). So for some districts the rise in the pension rate may come with a fall in bond payments; the
 archive doesn't have the district-by-district figures to net one against the other.
 
 In dollars, our estimate is that school districts' PERS pension contributions rise from about $1.10 billion
@@ -71,11 +70,12 @@ rises a little more than the before-reduction figures show (below).
 
 The current service level, the state's estimate of what it costs to continue today's programs, assumed a PERS rate of
 20.45% for 2025-27, the same as the pool's 2025-27 average before SB 849 (below). For 2027-29 the archive holds the
-method, the standard inflation factors and the State School Fund total, $12.56 billion, but not the PERS rate the
+method, the standard inflation factors and the current service level's total for the State School Fund, $12.56
+billion, but not the PERS rate the
 calculation assumed. The Quality Education Commission calls the way that calculation handles PERS "a primary area of
-divergence". Its table shows a gross rate of 28.32%, the same as PERS's 2025-27 school pool collared total base rate,
-and a "blended" rate rising from 15.16% to 24.38%; the archive doesn't hold how the commission calculated the blended
-rate, so it isn't set beside PERS's net rates here (below).
+divergence". Its table shows a gross rate of 28.32% for 2024-25 and 26.23% for 2027-28, and a "blended" rate rising from 15.16%
+to 24.38%; the archive doesn't hold how the commission calculated the blended
+rate, so its figures aren't set beside PERS's here (below).
 
 ### Health benefits: a cap on the overall increase
 
@@ -93,8 +93,8 @@ the board will stay within the cap in 2027-28, once reserves have been used, is 
 ### Staff and pay
 
 Staff costs, pay and benefits, are the largest. Personnel is 85% of the State School Fund's current service level
-base, and the state projects it with an educator pay model now built on 10 years of history; for 2027-29 the state's
-standard inflation factor for personnel costs outside state government is 9.3% over the two years (below). From
+base, and the Department of Education projects it with its own educator pay model, now built on 10 years of history,
+rather than the standard inflation factors state agencies use (below). From
 2013-14 to 2023-24, teacher full-time equivalents rose 18.1% from 26,749.77
 [DER:spending_and_results/teachers_change_2013_14_2023_24_pct], support staff 59.2% from 18,346.29
 [DER:spending_and_results/support_change_2013_14_2023_24_pct] and all school employees 35.7% from 59,853.99
@@ -105,12 +105,13 @@ reporting contract workers more fully (below).
 ### What this means for the 2027-29 decision
 
 Whatever the State School Fund's level, a district whose side account runs out in 2027 pays more of its payroll to
-PERS from July 2027, by the size of its expiring credit (2.46 percentage points in PERS's sample district
+PERS from July 2027, roughly by the size of its expiring credit less the small fall in the base rate (in PERS's sample
+district a 2.73% credit runs out and the rate rises 2.46 percentage points
 [DER:cost_drivers/sample_district_rise_pts]); a district
 without one sees little change in its pension rate. If the fund lands at the current service level, that rise competes
 with growth in the district's other costs. If the Legislature or PERS lowers school district rates, for example
 through more money for the School District Unfunded Liability Fund or Portland Public Schools' request to use the
-Education Stability Fund to lower PERS rates, the reduction a district sees depends on its own side account. PERS
+Education Stability Fund to lower PERS rates (below), the reduction a district sees depends on its own side account. PERS
 contributions are an ongoing cost, and the objections on record to using one-time money for ongoing costs are on "The
 Education Stability Fund: Oregon's school reserve". What the archive can't yet say is how much of a given district's
 budget gap comes from pensions, health care or pay.
@@ -175,6 +176,9 @@ budget gap comes from pensions, health care or pay.
 - **Returns.** The pension fund gained 5.71% in 2024 and 9.68% in 2025, against an assumed 6.9% a year
   [SRC:fiscal/pers/employer-rate-summary_page.html].
 
+- **Proposals.** Portland Public Schools asked the state in November 2026 for $500 million from the Education
+  Stability Fund to buy down PERS rates for all districts [NEWS:NEWS-20261102-opb-1].
+
 ### Pensions in the state's budget method
 
 - The 2025-27 State School Fund current service level assumed PERS employer contributions of 20.45% for both years
@@ -184,8 +188,8 @@ budget gap comes from pensions, health care or pay.
   of 11.87% and 1.85%, and a blended rate of 15.16% and 24.38% [SRC:ode/qec/2026_qem_report.pdf p.113]. It projects
   districts' pension obligation bond debt service peaking at over $465.6 million in 2026-27 "before dropping to a
   structural baseline between $101 million and $107 million in later years" [SRC:ode/qec/2026_qem_report.pdf p.114].
-- For 2027-29 the Department of Administrative Services' standard inflation factors are 4.9% for general inflation,
-  9.3% for non-state employee personnel costs and 6.5% for medical services, over the two years
+- For 2027-29 the Department of Administrative Services' standard inflation factors for state agency budgets are 4.9%
+  for general inflation, 9.3% for non-state employee personnel costs and 6.5% for medical services, over the two years
   [SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.6]. The 2027-29 State School Fund current service level,
   including the Student Success Act transfer, is $12,558,429,348 [SRC:ode/qec/2026_qem_report.pdf p.103].
 
