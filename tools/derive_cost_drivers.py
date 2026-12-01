@@ -36,6 +36,16 @@ out = [
         "",
     ),
     (
+        "sample_district_rise_pts",
+        round(v["pers_sample_net_2027_29"] - v["pers_sample_net_2025_27"], 2),
+        "percentage points",
+        "derived",
+        "Rise in the net PERS rate of the actuary's sample school district whose side account runs out in 2027",
+        "sample net 2027-29 - sample net 2025-27",
+        inp("pers_sample_net_2025_27", "pers_sample_net_2027_29"),
+        "before the SB 849 reduction; one illustrative district, and side account offsets vary by district",
+    ),
+    (
         "net_contrib_2025_27_per_year",
         net_25,
         "$B per year",
