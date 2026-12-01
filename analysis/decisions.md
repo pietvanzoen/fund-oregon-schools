@@ -122,7 +122,8 @@ consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_f
 - By our estimate, the recommended State School Fund is $47.6 million (0.38%) above the current service level
   estimate in the Quality Education Commission's August 2026 report [DER:grb_2027_29/grb_ssf_minus_csl]
   [DER:grb_2027_29/grb_ssf_minus_csl_pct]; the budget documents print no State School Fund current service level of
-  their own, so this assumes both include the Student Success Act transfer
+  their own, so this assumes both include the Student Success Act transfer to the State School Fund and that
+  the August estimate wasn't revised for the budget
   [SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_gb_revenue.pdf].
 - By our sum, the recommendation is $1,246.6 million (11.0%) above the amount adopted for 2025-27, not adjusted for
   inflation or enrollment [DER:grb_2027_29/grb_ssf_minus_2025_27] [DER:grb_2027_29/grb_ssf_change_pct_2025_27].
@@ -135,8 +136,8 @@ consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_f
 
 Gov. Tina Kotek's recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12,606.0
 million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Our estimate puts that $47.6
-million above the current service level used on this page, assuming both include the Student Success Act transfer
-[DER:grb_2027_29/grb_ssf_minus_csl]. As of Dec. 1, 2026, the archive has no 2027-29 amount from legislative leaders
+million above the current service level used on this page, assuming both include the Student Success Act transfer to the State School Fund and that the
+August estimate wasn't revised for the budget [DER:grb_2027_29/grb_ssf_minus_csl]. As of Dec. 1, 2026, the archive has no 2027-29 amount from legislative leaders
 or the statewide education groups listed below.
 
 The other proposal in the archive is from the Portland Public Schools Board of Education. Its 2027 legislative agenda, presented at a Nov. 17 work session, asks the Legislature to fund at least the
@@ -280,7 +281,8 @@ document from the Governor with the $12.57 billion figure.
 - Kotek's recommended budget, released Dec. 1, 2026, names no withdrawal from the fund's principal: its revenue
   section expects $347.3 million of lottery deposits into it in 2027-29 and counts its forecasted ending balance
   toward the state's reserves; it says 90% of those deposits, $312.5 million, "will be available for the support of
-  general education" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9].
+  general education" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. The
+  archive has no source on how that money would be spent or how it relates to the fund's balance.
   It proposes a one-time $595.0 million transfer from the Rainy Day Fund for economic development, after which the two
   funds' combined 2027-29 ending balance would be 8.4% of General Fund spending
   [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. See `topics/grb-2027-29.md`.
