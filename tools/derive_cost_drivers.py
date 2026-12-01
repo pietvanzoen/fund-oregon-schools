@@ -86,6 +86,16 @@ out = [
         "the offset is preliminary and is to be recalculated in early 2027; payroll held at the 2026 projection",
     ),
     (
+        "oebb_pepm_change_2013_14_2019_20_pct",
+        round(100 * (v["oebb_pepm_2019_20"] / v["oebb_pepm_2013_14"] - 1), 1),
+        "%",
+        "derived",
+        "Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20 (not adjusted for inflation)",
+        "PEPM 2019-20 / PEPM 2013-14 - 1",
+        inp("oebb_pepm_2013_14", "oebb_pepm_2019_20"),
+        "",
+    ),
+    (
         "oebb_board_reduction_pts",
         round(v["oebb_third_round_2026_27"] - v["oebb_increase_2026_27"], 1),
         "percentage points",

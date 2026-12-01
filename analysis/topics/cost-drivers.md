@@ -91,8 +91,15 @@ and pharmacy changes.
 The third-round renewal, 12.4%, was 9.0 percentage points above the 3.4% increase the board
 adopted [DER:cost_drivers/oebb_board_reduction_pts]. The board says using reserves is temporary and adds to the
 following year's increase (below). So the 3.4% overall increase understates what the plans cost to run that year. How
-the board will stay within the cap in 2027-28, once reserves have been used, is open. The archive holds only the
-2026-27 renewal; earlier years are still to archive.
+the board will stay within the cap in 2027-28, once reserves have been used, is open.
+
+Earlier years show the same pattern at a smaller scale. OEBB's composite premium per employee per month, for medical,
+dental and vision, rose from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% before inflation
+[DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. Yearly changes ranged from 1.6% to 4.3%, and three of the six
+were above 3.4%. In 2019 the two state benefit boards put Oregon's commercial health premium trend at 6% to 7% a year,
+so holding to 3.4% meant keeping increases to less than half the market trend (below). The archive doesn't yet hold the plan
+years from 2020-21 to 2025-26: OEBB posted those renewal summaries to a state mailing-list site that the archive's
+download tool can't reach.
 
 ### Staff and pay
 
@@ -212,6 +219,29 @@ budget gap comes from pensions, health care or pay.
 - Each employer's increase depends on its plans and enrollment; 42% of groups have an increase of 3.4% or less and the
   rest between 3.4% and 3.6%, effective Oct. 1, 2026 [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.3].
 
+- **History of the cap.** A 3.4% cap on the growth of OEBB and PEBB (the Public Employees' Benefit Board) spending was first set in a budget note for 2011-13; Senate Bill 1067 (2017) put it into law, both as a
+  limit on growth in spending per member in self-insured plans and as a limit on the yearly increase in premiums for
+  contracted plans [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9].
+- **The market.** In their 2019 report to the Legislature, the boards said Oregon's commercial market cost trend for
+  health premiums "hovers between 6 and 7 percent", so they "must come in at 3.4 percent and beat trend by the
+  equivalent amount each year" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.10]. The report
+  is dated December 2019 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.2].
+- **Premium history.** OEBB's composite premium per employee per month (medical, dental and vision), with the
+  actual overall change from the year before
+  [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17]:
+
+  | Plan year | Premium per employee per month | Change | Source |
+  |---|---|---|---|
+  | 2013-14 | $1,096 | | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2014-15 | $1,136 | 3.60% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2015-16 | $1,169 | 2.90% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2016-17 | $1,188 | 1.60% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2017-18 | $1,238 | 4.30% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2018-19 | $1,282 | 3.50% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+  | 2019-20 | $1,311 | 2.30% | [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17] |
+
+  The data are in `data/cost_drivers.csv` [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17].
+
 ### Pay and staffing
 
 - Personnel is 85% of the State School Fund current service level base; the Department of Education projects it
@@ -243,4 +273,5 @@ Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 bi
 | School districts' yearly PERS pension contributions at the 2027-29 average net rate (estimate) | $1.33 billion | [DER:cost_drivers/net_contrib_2027_29_per_year] |
 | Rise in yearly contributions from the change in net rate (estimate) | $225 million | [DER:cost_drivers/net_contrib_rise_per_year] |
 | Yearly value of the preliminary 2027-29 SB 849 reduction (estimate) | $74 million | [DER:cost_drivers/sb849_offset_per_year] |
+| Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20, not adjusted for inflation | 19.6% | [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct] |
 | OEBB third-round 2026-27 renewal above the 3.4% adopted increase | 9.0 percentage points | [DER:cost_drivers/oebb_board_reduction_pts] |

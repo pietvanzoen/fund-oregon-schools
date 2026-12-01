@@ -14,6 +14,8 @@ pers_sample_net_2025_27,a,x,24.00,%,,x
 pers_sample_net_2027_29,b,x,26.50,%,,x
 pers_sd_payroll_2026,c,x,4.0,$B,,x
 oebb_increase_2026_27,d,x,3.4,%,,x
+oebb_pepm_2013_14,e,x,1000,$,,x
+oebb_pepm_2019_20,f,x,1250,$,,x
 oebb_third_round_2026_27,d,x,10.4,%,,x
 """
 
@@ -31,6 +33,7 @@ class DeriveCostDrivers(ArchiveTest):
             "net_contrib_2027_29_per_year": 1.0,  # 25% of $4.0B
             "net_contrib_rise_per_year": 200,  # 5% of $4.0B, in $M
             "sb849_offset_per_year": 60,  # 1.5% of $4.0B, in $M
+            "oebb_pepm_change_2013_14_2019_20_pct": 25.0,  # 1250 / 1000 - 1
             "oebb_board_reduction_pts": 7.0,  # 10.4 - 3.4
         }, got
 
