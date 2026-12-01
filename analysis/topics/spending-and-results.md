@@ -93,7 +93,7 @@ the rise [DER:spending_and_results/support_services_share_of_rise_pct]; general 
 
 These figures leave out part of pension costs. Census current spending excludes debt service, and districts pay debt
 service on pension obligation bonds (below). So the benefits share understates what pensions cost districts. Pension
-rates themselves are part of the research on cost drivers listed on the Questions page.
+rates themselves are on "Where school cost increases go: pensions, health care and staff".
 
 The Common Sense Institute says most new funding went to retirement benefits and administrative expenditures, and that
 instruction's share fell (below). Over fiscal 2013 to 2023, the Census figures show instruction's share falling.
