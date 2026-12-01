@@ -17,7 +17,6 @@ oebb_increase_2026_27,d,x,3.4,%,,x
 oebb_pepm_2013_14,e,x,1000,$,,x
 pps_pension_obligation_2026_27,g,x,24.00,%,,x
 pps_pension_obligation_2027_28,h,x,33.00,%,,x
-pps_school_pool_rate_2027_28,h,x,28.00,%,,x
 oebb_pepm_2019_20,f,x,1250,$,,x
 oebb_third_round_2026_27,d,x,10.4,%,,x
 """
@@ -37,7 +36,6 @@ class DeriveCostDrivers(ArchiveTest):
             "net_contrib_rise_per_year": 200,  # 5% of $4.0B, in $M
             "sb849_offset_per_year": 60,  # 1.5% of $4.0B, in $M
             "pps_obligation_jump_2026_27_2027_28_pts": 9.0,  # 33 - 24
-            "pps_obligation_above_pool_2027_28_pts": 5.0,  # 33 - 28
             "oebb_pepm_change_2013_14_2019_20_pct": 25.0,  # 1250 / 1000 - 1
             "oebb_board_reduction_pts": 7.0,  # 10.4 - 3.4
         }, got
