@@ -2,13 +2,13 @@
 title: >
   School cost drivers: pensions, health care and staff
 description: >
-  Oregon school district costs into 2027-29: pension rates rising as prepaid pension accounts run out, health plan
-  costs capped at 3.4% a year, and staffing.
+  Oregon school district costs into 2027-29: pension rates rising as prepaid pension accounts run out, a 3.4% legal
+  limit on health plan growth, and staffing.
 summary: >
   Oregon school districts' average pension contribution rate goes up in July 2027, from about 20% to about 25% of
   payroll before a reduction paid from a separate fund for school districts' pension debt, whose size is still being set, because many districts' prepaid pension accounts run out,
-  not because the pension system's own rates rose. By law the overall cost of school employees' health plans can grow
-  at most 3.4% a year, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
+  not because the pension system's own rates rose. State law directs the board that runs school employees' health plans to
+  limit their overall yearly growth to 3.4%, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
   the gap was closed with reserves and plan changes. Over the last decade staff grew while enrollment fell, and the
   archive can't yet say how much of each district's budget gap comes from each cost.
 ---
@@ -81,8 +81,8 @@ rate, so its figures aren't set beside PERS's here (below).
 
 ### Health benefits: a cap on the overall increase
 
-State law caps yearly growth in the overall cost of the health plans that the Oregon Educators Benefit Board (OEBB)
-runs for school employees at 3.4%, and the state's current service level assumes that rate even in years when premiums
+State law directs the Oregon Educators Benefit Board (OEBB) to limit yearly growth in the overall cost of the health
+plans it runs for school employees to 3.4%, and the state's current service level assumes that rate even in years when premiums
 rise less. Individual plans and employers can see more or less; for 2026-27 most employers' increases are between
 3.4% and 3.6% (below). For 2026-27 the insurers' renewals came in far above the cap: 13.5% in the first round and
 12.4% in the third, leaving a gap of $99.1 million. The board closed it with reserves, higher deductibles and copays,
@@ -93,18 +93,19 @@ adopted [DER:cost_drivers/oebb_board_reduction_pts]. The board says using reserv
 following year's increase (below). So the 3.4% overall increase understates what the plans cost to run that year. How
 the board will stay within the cap in 2027-28, once reserves have been used, is open.
 
-Earlier years are on a different measure: the final average premium, with no figures for what the insurers first asked
-for. OEBB's composite premium per employee per month, an average across its medical, dental and vision plans, rose
+Earlier years are on a different measure: the final premium, with no figures for what the insurers first asked
+for. OEBB's composite premium per employee per month, covering medical, dental and vision, rose
 from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% not adjusted for inflation
 [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. The yearly change ranged from 1.6% to 4.3%; it was above
-3.4% in 2014-15, 2017-18 and 2018-19. The law, from 2017, directs the board to adopt policies "designed to limit"
-premium growth to 3.4%. The Oregon Health Authority's 2019 report for the two state benefit boards says they met the
-3.4% target "nearly every year" and doesn't say how that test relates to the average premium in its table (below).
+3.4% in 2014-15, 2017-18 and 2018-19. The law, from 2017, directs OEBB to adopt policies "designed to limit"
+premium growth to 3.4%. The Oregon Health Authority's 2019 report on OEBB and the Public Employees' Benefit Board (PEBB), which also runs
+public employees' health plans, says they met the
+3.4% target "nearly every year" and doesn't say how that test relates to the premium in its table (below).
 That report put Oregon's commercial premium trend at 6% to 7% a year (below).
 
 The archive doesn't yet hold OEBB's renewal summaries for 2020-21 to 2025-26. The 2023-24 and 2024-25 summaries are
-attachments on a state mailing-list site where downloads timed out twice, OEBB no longer links the 2025-26 summary,
-and the earlier ones weren't found.
+attachments on a state mailing-list site where downloads have timed out repeatedly, OEBB no longer links the 2025-26 summary,
+and the archive hasn't found the earlier ones.
 
 ### Staff and pay
 
@@ -230,14 +231,14 @@ budget gap comes from pensions, health care or pay.
   [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.3].
 - **History of the cap.** A 3.4% cap on the growth of OEBB and PEBB spending was in a budget note for 2011-13; the
   2013-15 budgets for the two boards were built on 4.4% in the first year and 3.4% in the second; Senate Bill 1067
-  (2017) put 3.4% into law, directing the board to use payment methods in self-insured plans "designed to limit the
+  (2017) put 3.4% into law, directing each board to use payment methods in self-insured plans "designed to limit the
   growth in per-member expenditures" and to adopt "policies and practices designed to limit the annual increase in
   premium amounts paid for contracted health benefit plans to 3.4 percent"
   [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9].
 - **Meeting it.** "PEBB and OEBB have both met the 3.4 percent overall expenditure increase and annual premium increase
   “test” nearly every year since 2012" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11].
 - **The market.** The report said Oregon's commercial market cost trend for
-  health premiums "hovers between 6 and 7 percent", so they "must come in at 3.4 percent and beat trend by the
+  health premiums "hovers between 6 and 7 percent", so PEBB and OEBB "must come in at 3.4 percent and beat trend by the
   equivalent amount each year". It says the budgetary and revenue caps "create significant challenges for the boards
   to maintain increases at less than half the trend amount" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.10].
 - **Premium history.** OEBB's composite premium per employee per month (medical, dental and vision), with the
