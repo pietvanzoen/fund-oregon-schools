@@ -40,10 +40,12 @@ out = [
         "Governor's recommended State School Fund for 2027-29 minus its current service level",
         "recommended - current service level",
         "data/ssf_history.csv (ssf-2027-29-grb, ssf-2027-29-csl); ode/qec/2026_qem_report.pdf p.103",
-        "the budget prints no State School Fund current service level, so this uses the Department of Administrative "
-        "Services' estimate in the August 2026 Quality Education Model report (including the Student Success Act "
-        "transfer); assumes the recommended amount counts the same things and that the estimate wasn't revised for "
-        "the budget",
+        (
+            "the budget prints no State School Fund current service level, so this uses the Department of "
+            "Administrative Services' estimate in the August 2026 Quality Education Model report (including the "
+            "Student Success Act transfer); assumes the recommended amount counts the same things and that the "
+            "estimate wasn't revised for the budget"
+        ),
     ),
     (
         "grb_ssf_minus_csl_pct",
