@@ -6,7 +6,7 @@ description: >
   costs capped at 3.4% a year, and staffing.
 summary: >
   Oregon school districts' average pension contribution rate goes up in July 2027, from about 20% to about 25% of
-  payroll before a reduction from a school district pension fund that is still being set, because many districts' prepaid pension accounts run out,
+  payroll before a reduction paid from a separate fund for school districts' pension debt, whose size is still being set, because many districts' prepaid pension accounts run out,
   not because the pension system's own rates rose. By law the overall cost of school employees' health plans can grow
   at most 3.4% a year, and the state's budget method assumes that rate; for 2026-27 the insurers asked for far more and
   the gap was closed with reserves and plan changes. Over the last decade staff grew while enrollment fell, and the
@@ -50,7 +50,7 @@ PERS's actuary shows a net rate of 25.34% in 2025-27 and 25.38% in 2027-29, both
 24.29% rising to 26.75%, both before that reduction (below). The two examples are on different bases, so compare each
 with its own earlier rate, not with each other.
 
-Payments on pension bonds are set to fall as side accounts run out. Districts that borrowed to fund side accounts pay debt service on the bonds; the
+Payments on pension bonds are projected to fall after 2026-27, around when many side accounts run out. Districts that borrowed to fund side accounts pay debt service on the bonds; the
 Quality Education Commission, the state body that estimates what the state's quality goals for schools cost, projects
 statewide payments peaking at over $465.6 million in 2026-27 and then dropping to between $101 million and $107
 million a year. PERS's actuary notes that many employers' side-account debt service may end at about the time their
@@ -175,9 +175,8 @@ budget gap comes from pensions, health care or pay.
   81% excluding side accounts and 87% including them [SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.23].
 - **Returns.** The pension fund gained 5.71% in 2024 and 9.68% in 2025, against an assumed 6.9% a year
   [SRC:fiscal/pers/employer-rate-summary_page.html].
-
-- **Proposals.** Portland Public Schools asked the state in November 2026 for $500 million from the Education
-  Stability Fund to buy down PERS rates for all districts [NEWS:NEWS-20261102-opb-1].
+- **Proposals.** Portland Public Schools asked the state, as reported in November 2026, for $500 million from the Education
+  Stability Fund to lower PERS rates for all districts [NEWS:NEWS-20261102-opb-1].
 
 ### Pensions in the state's budget method
 
