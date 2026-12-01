@@ -97,7 +97,9 @@ Earlier years are on a different measure: the final premium, with no figures for
 for. OEBB's composite premium per employee per month, covering medical, dental and vision, rose
 from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% not adjusted for inflation
 [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. The yearly change ranged from 1.6% to 4.3%; it was above
-3.4% in 2014-15, 2017-18 and 2018-19. The law, from 2017, directs OEBB to adopt policies "designed to limit"
+3.4% in 2014-15, 2017-18 and 2018-19.
+
+The law, from 2017, directs OEBB to adopt policies "designed to limit"
 premium growth to 3.4%. The Oregon Health Authority's 2019 report on OEBB and the Public Employees' Benefit Board (PEBB), which also runs
 public employees' health plans, says the two boards met the
 3.4% target "nearly every year" and doesn't say how that test relates to the premium in its table (below).
