@@ -60,8 +60,9 @@ question to Department of Education staff is drafted. The sources point both way
   [SRC:ode/qec/2026_qem_report.pdf p.101].
 - The Legislature's committee says the 2024 model's revenue calculations didn't count state grants
   [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.24].
-- The model's cost workbook subtracts only local, federal and food service revenue, plus a line for side accounts districts hold with the Public Employees Retirement System (PERS),
-  with no line for state grant revenue [SRC:ode/qec/2026_qem_appendix-c_cost-model.xlsx].
+- The model's cost workbook subtracts only local, federal and food service revenue, plus a line for earnings on side
+  accounts districts hold with the Public Employees Retirement System (PERS), with no line for state grant revenue
+  [SRC:ode/qec/2026_qem_appendix-c_cost-model.xlsx].
 - But the report's appendix says revenue in the Student Investment Account and High School Success funds is "netted
   out" within its local, federal and food service revenue lines, without saying how much
   [SRC:ode/qec/2026_qem_report.pdf p.129].
@@ -85,11 +86,12 @@ otherwise. By a given district's costs, it may not.
 
 The model's status quo is a statewide measure, not a forecast of any district's budget. The current service level is a
 mechanical update of the last budget for pay, benefits, pension rates, inflation and enrollment. It leaves out
-declining federal money and falling earnings on the PERS side accounts districts hold, accounts whose earnings offset part of their
-pension costs; the model's status quo includes both (below). So a district can have less to spend than its current
-services cost in a year when statewide funding matches the model's status quo, for example where federal pandemic
-money paid for services. The archive has no district-level estimate of what a budget at the current service level
-would mean for services, and the commission says it can't predict where reductions from lost federal money would land.
+declining federal money and falling earnings on the PERS side accounts districts hold, accounts whose earnings offset
+part of their pension costs; the model's status quo includes both (below). So a district can have less to spend than
+its current services cost in a year when statewide funding matches the model's status quo, for example where federal
+pandemic money paid for services. The archive has no district-level estimate of what a budget at the current service
+level would mean for services, and the commission says it can't predict where reductions from lost federal money would
+land.
 
 ### Why 2025-27 funding called a record and a 2027-29 gap can both be true
 

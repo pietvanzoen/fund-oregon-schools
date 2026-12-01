@@ -32,17 +32,17 @@ The separate calculation for virtual charters dates from 2021 and was widened in
 student count or the weighted count. The 2021 act also had a two-year transition (2021-22 and 2022-23): where a
 virtual charter's student count fell, the sponsor kept the greater of its two years' weighted counts and the charter
 got its current weighted count plus 10% of the year-over-year difference. The 2025 change (HB 3038) is about recovery
-schools, not virtual charters. None of the three changed the pass-through minimums.
+schools, not virtual charters. None of the three laws (2021, 2023 and 2025) changed the pass-through minimums.
 
-Across the districts that sponsor virtual charters, the General Purpose Grant per extended weighted student runs from
-Mitchell's $10,801 to Paisley's $11,397. The "Charter Schools Rate" equals or exceeds the grant rate on each sponsor's
-page. For North Bend it equals the General Purpose Grant divided by the current-year weighted count, $11,514
-[DER:virtual_charters/north_bend_gpg_per_current_admw], rather than the extended count; the same holds for Scio,
-$11,796 [DER:virtual_charters/scio_gpg_per_current_admw]. The department has since confirmed that calculation (sources
-below). Because the extended count is the greater of the two years' counts, a rate on the current-year count can't be
-lower than the grant rate.
+In 2025-26, across the districts that sponsor virtual charters, the General Purpose Grant per extended weighted
+student ran from Mitchell's $10,801 to Paisley's $11,397. The "Charter Schools Rate" equals or exceeds the grant rate
+on each sponsor's page. For North Bend it equals the General Purpose Grant divided by the current-year weighted count,
+$11,514 [DER:virtual_charters/north_bend_gpg_per_current_admw], rather than the extended count; the same holds for
+Scio, $11,796 [DER:virtual_charters/scio_gpg_per_current_admw]. The department has since confirmed that calculation
+(sources below). Because the extended count is the greater of the two years' counts, a rate on the current-year count
+can't be lower than the grant rate.
 
-### The minimums use the grant per extended weighted student, not the Charter Schools Rate
+### The department bases the minimums on the grant per extended weighted student, not the Charter Schools Rate
 
 Despite its label, the Charter Schools Rate is not the base for the minimum payments a sponsoring district must pass
 on under ORS 338.155 (80% of the grant per weighted student for K-8, 95% for high school), the department says: that
@@ -57,7 +57,7 @@ statutory minimums. Where a sponsor's current-year count is below its extended c
 higher rate: at North Bend, for example, the Charter Schools Rate is $11,514 against a grant rate of $11,129. The
 archive has no North Bend contract.
 
-### Online charters are about 4% of the statewide student count
+### Online charters were about 4% of the statewide student count in 2025-26
 
 In 2025-26 virtual charters were about 4.2% of the statewide student count [DER:virtual_charters/admr_share_2025_26]
 and 3.4% of the weighted count [DER:virtual_charters/admw_share_2025_26]. Their weighted count is close to their raw
@@ -82,14 +82,13 @@ schools, so it is not comparable one-for-one with the charter student count. The
 (about 31,000 students in "online programs", 76 virtual schools) are as of the article (November 2026) and use its own
 definitions. The three sets of numbers measure different things and are not in conflict.
 
-### About $257 million of state and local money in 2025-26, by our estimate
+### About $257 million of state and local money followed online charter students in 2025-26, by our estimate
 
 Our estimate is about $257 million of formula revenue in 2025-26 [DER:virtual_charters/gpg_attributable_2025_26],
 roughly 3.3% of the school district share [DER:virtual_charters/gpg_attributable_share_2025_26]. The denominator is
 wider than the estimate: the district share also pays transportation, high-cost disability grants and the educator
 advancement fund, which the estimate leaves out, so on a like-for-like basis the share would be a little higher. The
-estimate mixes state and local money and multiplies each charter's weighted count by its sponsor's grant per weighted
-student (method below).
+estimate mixes state and local money (method below).
 
 The department says it doesn't publish the dollars attributable to virtual schools (its term), because the money flows
 through the sponsoring districts, which pay the charters (sources below). The estimate multiplies each charter's
@@ -137,8 +136,8 @@ disability). S&P doesn't say how it counted either, so the contract is still nee
 Baker School District 5J's 2025-26 service agreement set Baker Web Academy's payment, for the largest virtual charter
 by fall 2025 student count, at 80% (K-8) and 95% (9-12) of the department's Charter Schools Rate on its whole weighted
 count. Those are the general minimum percentages in ORS 338.155, applied to the Charter Schools Rate rather than the
-grant rate the minimums use (see "The minimums use the grant per extended weighted student, not the Charter Schools
-Rate" above).
+grant rate the minimums use (see "The department bases the minimums on the grant per extended weighted student, not
+the Charter Schools Rate" above).
 
 The agreement doesn't apply the lower special-education minimums in ORS 338.165. That law adds the special-education
 weight to a charter's weighted count [SRC:legislature/ors/ors338.html] (ORS 338.165(2)), so the rate the agreement set
@@ -202,10 +201,10 @@ among virtual charter sponsors, above). It is mostly revenue that moves with the
 a net cost to the system, though see the cases (a)-(d) under "What moving to an online charter does to other
 districts' shares" below.
 
-### None of the six 2025 bills on online charters left committee
+### None of the six 2025 bills affecting online charters left committee
 
-Counting HB 3444's amendments, five of the six 2025 bills would have widened access to or funding for virtual
-charters. None left committee.
+None of the six 2025 bills left committee. Counting HB 3444's amendments, five would have widened access to or funding
+for virtual charters.
 
 Under the 3% rule, a district may refuse a student's move to a virtual charter it doesn't sponsor once more than 3% of
 its resident students attend one; HB 2144 would have changed how the rule is administered and had the department
@@ -253,8 +252,8 @@ on, and outcomes. Those are outside this issue; see open questions.
   District 21J's were not found by web search, and the district's site (`fossil.k12.or.us`) and the school's
   (`fossilschools.com`) blocked our browser with a bot check. A public records request has been made.
 - An official dollar total for State School Fund money paid for virtual charter students: none in the department's
-  archived documents or the 2017 and 2019 Secretary of State reports, and the department says it doesn't publish
-  one (sources below). It pointed to its Fiscal Transparency Unit's School Level Expenditure Report Dashboard, which isn't
+  archived documents or the 2017 and 2019 Secretary of State reports, and the department says it doesn't publish one
+  (sources below). It pointed to its Fiscal Transparency Unit's School Level Expenditure Report Dashboard, which isn't
   archived or checked yet.
 - A 9-12 weighted count for Fossil Charter School and Paisley School: the High School Success allocations print only
   their sponsor districts' rows (Fossil School District 21J 25.53, Paisley School District 11 43.12), so this would
