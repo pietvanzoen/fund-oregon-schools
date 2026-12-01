@@ -91,7 +91,7 @@ out = [
         "%",
         "derived",
         "Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20 (not adjusted for inflation)",
-        "PEPM 2019-20 / PEPM 2013-14 - 1",
+        "premium per employee per month 2019-20 / same 2013-14 - 1",
         inp("oebb_pepm_2013_14", "oebb_pepm_2019_20"),
         "",
     ),

@@ -93,13 +93,18 @@ adopted [DER:cost_drivers/oebb_board_reduction_pts]. The board says using reserv
 following year's increase (below). So the 3.4% overall increase understates what the plans cost to run that year. How
 the board will stay within the cap in 2027-28, once reserves have been used, is open.
 
-Earlier years show the same pattern at a smaller scale. OEBB's composite premium per employee per month, for medical,
-dental and vision, rose from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% before inflation
-[DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. Yearly changes ranged from 1.6% to 4.3%, and three of the six
-were above 3.4%. In 2019 the two state benefit boards put Oregon's commercial health premium trend at 6% to 7% a year,
-so holding to 3.4% meant keeping increases to less than half the market trend (below). The archive doesn't yet hold the plan
-years from 2020-21 to 2025-26: OEBB posted those renewal summaries to a state mailing-list site that the archive's
-download tool can't reach.
+Earlier years are on a different measure: the final average premium, with no figures for what the insurers first asked
+for. OEBB's composite premium per employee per month, an average across its medical, dental and vision plans, rose
+from $1,096 in 2013-14 to $1,311 in 2019-20, 19.6% not adjusted for inflation
+[DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct]. The yearly change ranged from 1.6% to 4.3%; it was above
+3.4% in 2014-15, 2017-18 and 2018-19. The law, from 2017, directs the board to adopt policies "designed to limit"
+premium growth to 3.4%. The Oregon Health Authority's 2019 report for the two state benefit boards says they met the
+3.4% target "nearly every year" and doesn't say how that test relates to the average premium in its table (below).
+That report put Oregon's commercial premium trend at 6% to 7% a year (below).
+
+The archive doesn't yet hold OEBB's renewal summaries for 2020-21 to 2025-26. The 2023-24 and 2024-25 summaries are
+attachments on a state mailing-list site where downloads timed out twice, OEBB no longer links the 2025-26 summary,
+and the earlier ones weren't found.
 
 ### Staff and pay
 
@@ -219,13 +224,22 @@ budget gap comes from pensions, health care or pay.
 - Each employer's increase depends on its plans and enrollment; 42% of groups have an increase of 3.4% or less and the
   rest between 3.4% and 3.6%, effective Oct. 1, 2026 [SRC:fiscal/oebb/2026-05_2026-27-renewal-summary.pdf p.3].
 
-- **History of the cap.** A 3.4% cap on the growth of OEBB and PEBB (the Public Employees' Benefit Board) spending was first set in a budget note for 2011-13; Senate Bill 1067 (2017) put it into law, both as a
-  limit on growth in spending per member in self-insured plans and as a limit on the yearly increase in premiums for
-  contracted plans [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9].
-- **The market.** In their 2019 report to the Legislature, the boards said Oregon's commercial market cost trend for
+- **The 2019 report.** Oregon Health Authority staff prepared the report on PEBB (the Public Employees' Benefit Board)
+  and OEBB for the Legislature under House Bill 2266 (2019); it is dated December 2019
+  [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.2]
+  [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.3].
+- **History of the cap.** A 3.4% cap on the growth of OEBB and PEBB spending was in a budget note for 2011-13; the
+  2013-15 budgets for the two boards were built on 4.4% in the first year and 3.4% in the second; Senate Bill 1067
+  (2017) put 3.4% into law, directing the board to use payment methods in self-insured plans "designed to limit the
+  growth in per-member expenditures" and to adopt "policies and practices designed to limit the annual increase in
+  premium amounts paid for contracted health benefit plans to 3.4 percent"
+  [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.9].
+- **Meeting it.** "PEBB and OEBB have both met the 3.4 percent overall expenditure increase and annual premium increase
+  “test” nearly every year since 2012" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.11].
+- **The market.** The report said Oregon's commercial market cost trend for
   health premiums "hovers between 6 and 7 percent", so they "must come in at 3.4 percent and beat trend by the
-  equivalent amount each year" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.10]. The report
-  is dated December 2019 [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.2].
+  equivalent amount each year". It says the budgetary and revenue caps "create significant challenges for the boards
+  to maintain increases at less than half the trend amount" [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.10].
 - **Premium history.** OEBB's composite premium per employee per month (medical, dental and vision), with the
   actual overall change from the year before
   [SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17]:
