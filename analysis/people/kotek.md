@@ -24,6 +24,14 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   government has steady financial footing on which to protect essential services, even as stubborn inflation persists
   as a result of tepid federal action." The statement does not mention schools or reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html].
+- Her 2027-29 recommended budget, released Dec. 1, 2026, provides $12,606.0 million for the State School Fund
+  [SRC:gov/budget/2027-29_gb_education.pdf p.2] [NEWS:NEWS-20261201-katu-1], directs $275.0 million of existing
+  Student Investment Account money to added school days [SRC:gov/budget/2027-29_gb_education.pdf p.5] and puts
+  $79.4 million into summer learning, current programs plus $6 million more
+  [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.13]. In its opening letter: "My 2027-2029
+  Governor’s Recommended Budget is a plan to confront these challenges, build on our progress, and make
+  foundational investments in Oregon’s future."
+  [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.5] See `topics/grb-2027-29.md`.
 
 ## On school outcomes (2026 platform and actions)
 - Her September 2026 platform: instructional time at the national average by the end of a second term; fewer student
@@ -39,6 +47,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - Introduced Senate Bill 141, the 2025 Education Accountability Act [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.5].
 
 ## On the funding formula
+- Her 2027-29 recommended budget provides $27.0 million to raise the special education funding cap from 11% to 12%
+  [SRC:gov/budget/2027-29_gb_education.pdf p.2].
 - Analysis: Kotek has spoken about the formula, but as of Nov. 22, 2026, the archive has no bill, budget item or
   formula design from her that replaces or changes enrollment as its basis. Her Nov. 6 remarks float "student need"
   as a possible basis; they are not a proposal.
@@ -55,6 +65,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - Analysis: as of Nov. 20, 2026, no proposal from her on virtual schools is in the archive; see `topics/virtual-charters.md`.
 
 ## On the Education Stability Fund
+- Her 2027-29 recommended budget, released Dec. 1, 2026, describes no withdrawal from the fund and counts its
+  forecasted ending balance toward reserves; it proposes a one-time $595.0 million transfer from the Rainy Day Fund
+  for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 - Using its principal requires a three-fifths vote in each chamber plus either an economic trigger or a governor's
   emergency declaration [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1] [SRC:legislature/constitution/oregon-constitution.html] (OPB described it as an emergency declaration and a
   three-fifths vote [NEWS:NEWS-20261102-opb-1]).

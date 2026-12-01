@@ -16,7 +16,7 @@ virtual-charter-hs-admw,"What are the 9-12 weighted counts of Fossil Charter Sch
 esf-trigger-2027,"Is any of the economic triggers for drawing on the Education Stability Fund met for 2025-27 or 2027-29, or would a draw need the Governor's emergency declaration?",esf-draw-2027-29,what the rules allow,raised in research for #22,2027-01-19,open,decisions.md#esf-draw-2027-29,226
 school-money-sources,"Where does Oregon's school money come from: what are the state, local and federal shares, and what pays for the state's share?",,what's available,the maintainer,,open,,182
 measures-5-50,"How did Measures 5 and 50 shape school funding, and what do local option levies and tax compression mean for districts today?",,what's available; fairness between districts,the maintainer,,open,,16
-ssf-proposals,What does each group and official propose for the 2027-29 State School Fund amount?,ssf-2027-29,cost,the maintainer,,open,,26
+ssf-proposals,What does each group and official propose for the 2027-29 State School Fund amount?,ssf-2027-29,cost,the maintainer,,open,decisions.md#ssf-2027-29,26
 sped-cap,What happened to House Bill 2953 (2025) and the 11% cap on special education funding?,formula-2027,fairness between districts; cost,the maintainer,,open,,17
 transport-closures,How do school closures change the state transportation grant?,formula-2027,fairness between districts; cost,the maintainer,,open,,18
 el-poverty-weights,How do the formula's English learner and poverty weights work?,formula-2027,fairness between districts,the maintainer,,open,,19
