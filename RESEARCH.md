@@ -192,13 +192,19 @@ can be `none stated` when someone was asked and declined. Only stances on the re
   `official document` (something an office publishes: FAQ, executive order, budget, report), `press release`,
   `remarks` (spoken: press conference, interview, forum, hearing remarks; usually known through a news record),
   `commentary` (op-ed, column, newsletter) or `post` (social media). Every row has one.
-- **Which stances count.** Record a stance only if all three hold: (a) it's in a primary document in the archive, or
-  in a news record that quotes or directly reports the actor's own words (venue `remarks`, or whatever the record
-  shows); (b) it says something about this decision: an amount, a direction such as more, less or no new money, or
-  a condition; (c) the actor has a role in it: decides (Governor, legislators), formally advises (QEC, LFO, LRO),
-  testifies to the deciders, or represents the people affected (districts, school boards, unions, PTA). The archive
-  doesn't rank organizations: weight shows through the venue and the actor's role (`office` and `role_*` in
-  `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
+- **Which stances count.** Record a stance only if all three hold:
+  - (a) it's on the record: in a primary document in the archive, or in a news record that quotes the actor or
+    reports what they said, attributed to them (venue `remarks`, or whatever the record shows). A reporter's
+    paraphrase counts if the record holds it, and the stance text says it's a paraphrase.
+  - (b) it's about this decision, or the same choice in the current budget period (a 2025-27 reserve draw for the
+    2027-29 one), with the period named in the stance. It states an amount, a direction such as more, less or no
+    new money, a condition, a priority, an objection, or a refusal to commit (`none stated` and "no commitments"
+    count). A prediction of what others will do, or a description of a proposal, doesn't.
+  - (c) the actor has a role in it: decides (Governor, legislators), formally advises (QEC, LFO, LRO), testifies to
+    the deciders, or represents the people affected (districts, school boards, unions, PTA).
+
+  The archive doesn't rank organizations: weight shows through the venue and the actor's role (`office` and
+  `role_*` in `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
 - **Adding a column is not editing a stance.** A new column, filled in for existing rows, leaves line numbers and
   stance text as they were, so `replaces` values stay valid; `venue` was added this way.
 
