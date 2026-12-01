@@ -1,6 +1,6 @@
 # A wrong positions row is corrected in place; git keeps the history
 
-Status: accepted (2026-12-01, PR #NNN). Supersedes [20261122-1718-correcting-append-only-rows.md](20261122-1718-correcting-append-only-rows.md)
+Status: accepted (2026-12-01, PR #244). Supersedes [20261122-1718-correcting-append-only-rows.md](20261122-1718-correcting-append-only-rows.md)
 
 ## Context
 `analysis/positions.csv` was append-only: a wrong row was corrected by appending a new row whose `replaces` column
