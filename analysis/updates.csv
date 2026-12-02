@@ -61,4 +61,4 @@ date,text,page,pr,kind
 2026-12-01,"The State School Fund chart is redrawn in two panels: what the fund covers (the 2025-27 budget, the Governor's 2027-29 proposal and the cost to keep 2025-27 service levels) and what the Quality Education Commission says is needed, shown as one bar in parts. Each bar now says where its figure comes from.",visuals/funding-2027-29.json,257,site
 2026-12-02,"Glossary cards now also open on the first use of an abbreviation's full name on a page, such as State School Fund or Student Investment Account, not only on the abbreviation.",glossary.csv,253,site
 2026-12-02,"Chips for our own figures are shorter: they now say ""sum"" or ""estimate"", and the card still says it is our calculation.",START.md,253,site
-2026-12-02,The home page is now a landing page with no figures. The key numbers and the funding chart are on What's being decided and the Governor's budget page.,START.md,,site
+2026-12-02,The home page is now a landing page with no figures. The key numbers and the funding chart are on What's being decided and the Governor's budget page.,START.md,268,site
