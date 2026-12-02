@@ -91,6 +91,16 @@ out = [
         QEM_NOTE,
     ),
     (
+        "qem_status_quo_minus_grb_ssf_billion",
+        round((STATUS_QUO - GRB) / 1000, 2),
+        "$B",
+        "derived",
+        "Quality Education Model status quo for 2027-29 minus the Governor's recommended State School Fund, in billions",
+        "(status quo - recommended) / 1,000",
+        "data/qem_gap.csv (qem-2027-29-status-quo); data/ssf_history.csv (ssf-2027-29-grb); ode/qec/2026_qem_report.pdf p.103",
+        QEM_NOTE + "; same as qem_status_quo_minus_grb_ssf, in billions",
+    ),
+    (
         "qem_full_minus_grb_ssf",
         round((qem_full - GRB) / 1000, 2),
         "$B",

@@ -12,36 +12,6 @@ Run by Oregon public school parents. [About this site](about.md)
 - ⚖️ **How it's shared:** the funding formula, its weights and caps → `topics/formula.md`
 - 🎯 **What it buys:** results, outcome targets and accountability → `topics/results.md`
 
-## Key numbers for 2027-29
-
-- **State School Fund, Gov. Tina Kotek's recommended budget for 2027-29 (released Dec. 1, 2026
-  [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]):** $12.61 billion ($12,606.0 million) [SRC:gov/budget/2027-29_gb_education.pdf p.2].
-  Our estimate: $47.6 million above the current service level below, assuming both include the Student Success Act transfer to the State School Fund and that the August estimate wasn't revised for the budget
-  [DER:grb_2027_29/grb_ssf_minus_csl]. The Legislature decides the final amount
-  [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]. More: `topics/grb-2027-29.md`.
-- **State School Fund, adopted by the Legislature for 2025-27:** $11.36 billion [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
-  The State School Fund is the primary source of state funding for K-12 public education
-  [SRC:gov/press/2024_ssf-csl-proposal.html].
-- **State School Fund current service level, 2027-29:** $12.56 billion, the amount needed in the next two-year budget
-  to continue existing authorized programs [SRC:gov/press/2024_ssf-csl-proposal.html], as estimated by the Department of
-  Administrative Services when the Quality Education Commission's 2026 report was published
-  [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
-- **Quality Education Commission estimate for 2027-29, to keep 2025-27 service levels:** $13.78 billion in core
-  state funding, which counts the State School Fund and other state money, in its 2026 report [SRC:ode/qec/2026_qem_report.pdf p.103]
-  [SRC:ode/qec/2026_qem_report.pdf p.117].
-- **Quality Education Commission estimate for 2027-29, to meet the state's education goals:** $16.21 billion in
-  core state funding, in its 2026 report [SRC:ode/qec/2026_qem_report.pdf p.117].
-- The commission leaves what counts as adequate, and which funding counts toward it, to the Legislature
-  [SRC:ode/qec/2026_qem_report.pdf p.117].
-- Analysis: the three State School Fund figures cover the fund alone, and the commission's two estimates include other
-  state money, so compare like with like: `decisions.md#ssf-2027-29` explains.
-- The Education Stability Fund, one of the state's two general reserve accounts, is projected at $1,273.3 million at
-  the end of 2025-27 [SRC:fiscal/oea/2026-12_forecast.pdf p.73].
-
-<!-- site: visual funding-2027-29 -->
-
-More: `data/qem_gap.csv`
-
 ## Latest updates
 
 <!-- site: latest updates -->
