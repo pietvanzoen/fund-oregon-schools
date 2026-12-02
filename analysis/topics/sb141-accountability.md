@@ -38,7 +38,7 @@ The law sets a ladder of steps, each after more years of missed targets:
   directed coaching.
 - **Three or more years:** the district must join the intensive coaching program, where a state student success
   team makes recommendations the district must accept on how it spends its State School Fund and Student Investment
-  Account money (described in `topics/student-investment-account.md`), and the district
+  Account money (Student Success Act grants for students' mental health and academic outcomes), and the district
   gets added funding set by State Board rule; a district that doesn't accept them loses that added funding.
 - **Four or more years:** on top of intensive coaching, the department may prescribe how the district uses up to
   25% of its general purpose grant (the State School Fund formula money) and its Student Investment Account grants.
@@ -62,8 +62,8 @@ archived yet.
 ### What the statewide numbers show so far
 
 In the 2025-26 school year, the first after the 2024-25 baseline, each of the four measures with a 2025-26 statewide
-figure rose by less than the average yearly gain its 2029-30 target needs. It isn't a year the law counts, and one
-year is not a trend:
+figure rose by less than the average yearly gain its 2029-30 target needs, though the third-grade reading figures may
+not be on the same basis (below). It isn't a year the law counts, and one year is not a trend:
 
 - Regular attendance (the share of students present more than 90% of their enrolled days, all grades) rose 1.3
   percentage points to 67.8%; reaching 78.3% by 2029-30 needs about 2.4
@@ -72,7 +72,7 @@ year is not a trend:
   summer after ninth grade) rose 0.2 points to 86.8%; the target, 94.9%, needs about 1.7 points a year.
 - Third graders proficient in English language arts went from 40% to 42% on the state's report cards, which round
   to whole percentages; the 2025-26 report card says its charted proficiency rates were recalculated to include
-  Extended Assessments (the state's alternate tests), so the two years may not be on the same basis. The target,
+  Extended Assessments, so the two years may not be on the same basis. The target,
   52.6%, needs about 2.5 points a year.
 - Eighth graders proficient in math went from 29% to 30%; the target, 52.0%, needs about 4.6 points a year, the
   steepest climb of the seven, which the department chose on purpose because current results are lowest.
@@ -86,7 +86,7 @@ size) that doesn't assume equal yearly steps.
 ### What money comes with it
 
 SB 141 itself funds the department, not districts. It set $2.6 million for the department in 2025-27, for seven
-positions and services, from Corporate Activity Tax revenue moved from the Fund for Student Success (the Student Success Act's fund). For districts, budget writers said the $11.4 billion State
+positions and services, from Corporate Activity Tax revenue moved from the Fund for Student Success. For districts, budget writers said the $11.4 billion State
 School Fund for 2025-27 assumed funding for any costs of carrying out the act, without naming an amount.
 Districts in intensive coaching are to get added money set by State Board rule, which the archive has no amount for;
 under the new ladder, none can reach a district before 2029-30.
@@ -102,9 +102,9 @@ Views differ on whether more money is needed:
   Legislature would decide in the 2027-29 budget how much the department can spend on coaching. Just before the vote,
   the board's chair said she hoped for funded mandates.
 
-The case made for the act on the record rests on results: in May 2025, Sen. Janeen Sollman, D-District 15 (Forest
-Grove, Cornelius, Hillsboro, Rock Creek), who carried the bill for the Ways and Means committee, said Oregon had made
-significant investments in K-12 schools but success stories "remain too few and far between" (below).
+In the May 2025 release on the bill's passage by the Ways and Means education subcommittee, Sen. Janeen Sollman, D-District 15 (Forest
+Grove, Cornelius, Hillsboro, Rock Creek), who carried the bill for the Ways and Means committee, pointed to results: she said Oregon had
+made significant investments in K-12 schools but success stories "remain too few and far between" (below).
 
 Whether outcome goals like these come with the money to meet them is a separate question the archive tracks with
 the other state mandates.
@@ -195,8 +195,8 @@ the other state mandates.
   "does not anticipate any significant economic impact on school districts", because the targets build on work
   districts already did for their Student Investment Account applications
   [SRC:ode/rules/oard-filing-60761_redline.pdf p.2]. Its filing on interim tests, which the State Board must select
-  for districts to give three times a year in grades K-8 from 2026-27, said that districts without one of the approved
-  tests "will need to purchase from the approved list", and that districts whose current vendors aren't on the list may
+  for districts to give three times a year in grades K-8 from 2026-27, said that some districts have no interim assessments
+  and "will need to purchase from the approved list", and that districts whose current vendors aren't on the list may
   need to add or replace current assessments [SRC:ode/rules/oard-filing-60764_redline.pdf p.1]
   [SRC:ode/rules/oard-filing-60764_redline.pdf p.2].
 - At the April 2026 vote on statewide targets, Oregon Department of Education Director Charlene Williams said meeting
@@ -262,7 +262,7 @@ the other state mandates.
   [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1]. In the May 28, 2025, release on the Ways and Means education
   subcommittee's passage of the bill and the State School Fund, she said: "Over the years, Oregon has made significant investments into our K-12
   schools, but success stories remain too few and far between"
-  [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
+  [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1] [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
 
 ### What the department has said and done
 
