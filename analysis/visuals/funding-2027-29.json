@@ -25,7 +25,7 @@
           "style": "proposed",
           "line": "Governor's proposal",
           "note": "Gov. Tina Kotek, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].",
-          "annotation": "{derived/grb_2027_29/grb_ssf_minus_2025_27} ({derived/grb_2027_29/grb_ssf_change_pct_2025_27}) more than the 2025-27 budget"
+          "annotation": "{derived/grb_2027_29/grb_ssf_minus_2025_27_billion} ({derived/grb_2027_29/grb_ssf_change_pct_2025_27}) more than the 2025-27 budget"
         },
         {
           "ref": "data/qem_gap/qem-2027-29-ssf-csl",
