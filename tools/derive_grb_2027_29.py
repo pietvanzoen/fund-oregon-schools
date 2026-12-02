@@ -120,10 +120,10 @@ out = [
             "school day in 2028-29, statewide"
         ),
         "$275.0M / 4 added days",
-        "gov/budget/2027-29_gb_education.pdf p.5",
+        "gov/budget/2027-29_gb_education.pdf p.5; gov/budget/2027-29_grb_building_oregons_future_together.pdf p.12",
         (
-            "assumes all $275.0M pays for the four days districts are to add in 2028-29; the budget documents don't "
-            "say how the money is split or shared among districts"
+            "assumes all $275.0M pays for the four days districts are to add in 2028-29 (the summary book ties the "
+            "money to those days but doesn't break down how it's spent or shared among districts)"
         ),
     ),
 ]

@@ -67,7 +67,7 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - Analysis: as of Nov. 20, 2026, no proposal from her on virtual schools is in the archive; see `topics/virtual-charters.md`.
 
 ## On the Education Stability Fund
-- Her 2027-29 recommended budget, released Dec. 1, 2026, proposes no draw on the fund and counts its forecasted
+- Her 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its forecasted
   ending balance toward reserves; it proposes a one-time $595.0 million transfer from the Rainy Day Fund
   for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 - Using its principal requires a three-fifths vote in each chamber plus either an economic trigger or a governor's
