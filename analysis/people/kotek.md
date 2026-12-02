@@ -39,7 +39,7 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 - The same release: "The budget pressures facing our state require difficult choices, fiscal discipline, and a
   commitment to making every public dollar count". It lists State School Fund operational support, literacy,
   attendance and student well-being among her school priorities, plus targeting a portion of Student Success Act
-  money to help schools add four instructional days by the end of the 2027-29 budget, all without dollar amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
+  money to help schools add four instructional days by the end of the 2027-29 budget period, all without dollar amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
 
 ## On school outcomes (2026 platform and actions)
 - Her September 2026 platform: instructional time at the national average by the end of a second term; fewer student
@@ -79,8 +79,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   ending balance toward reserves; it proposes a one-time $595.0 million transfer from the Rainy Day Fund
   for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. Her press release calls the $595 million "one-time
   investments funded by Oregon’s Rainy Day Fund" and says reserves would stay at "more than 8.5% of General Fund tax
-  dollars" [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]; the budget's revenue section puts the two reserve funds' forecasted 2027-29 ending
-  balances at 8.4% of 2027-29 General Fund expenditures [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
+  dollars" [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]; the budget's revenue section puts the forecasted 2027-29 ending balances of the
+  Rainy Day Fund (after the $595.0 million transfer) and the Education Stability Fund together at 8.4% of 2027-29
+  General Fund expenditures [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 - Using its principal requires a three-fifths vote in each chamber plus either an economic trigger or a governor's
   emergency declaration [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1] [SRC:legislature/constitution/oregon-constitution.html] (OPB described it as an emergency declaration and a
   three-fifths vote [NEWS:NEWS-20261102-opb-1]).
