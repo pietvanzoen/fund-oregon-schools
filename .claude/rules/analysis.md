@@ -59,12 +59,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` is a numbered footnote: who produced
-     the figure and its status. Background (a fuller definition, a pointer to another chart) is a chart-level note;
+     the figure, its status and what it measures. Background (a report's line name, a finding about the estimate, a
+     pointer to another chart) is a chart-level note;
      a fact goes in one or the other, never both. Text never types a figure: `{data/<file>/<id>}` or
      `{derived/<topic>/<id>}` is filled from the row. A note may link to a heading in a topic or profile,
-     `[text](topics/<file>.md#<heading-id>)`. Embedded in a page, a chart's footnotes sit in a collapsed "Notes"
-     section without citations, and text around the chart needn't repeat them; its own page has the footnotes and
-     the chart-level notes with citations. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
+     `[text](topics/<file>.md#<heading-id>)`. Under the chart, one numbered list is both its notes and its text
+     version: each bar's label, value and note, then the chart-level notes. Embedded in a page it's collapsed and
+     without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
      `adr/20261202-2144-simpler-bar-charts.md`.
    - Outside `topics/`, our figures go in their own sentences, marked "our sum" or "our estimate" with
      the DER tag; inference elsewhere starts its own paragraph or list item with "Analysis:". The site shows that

@@ -13,11 +13,13 @@ job is to make the comparison visual, and text around it negates that. Pages tha
   a power of ten, at most nine lines; the subtitle states it), and for each bar a label that says what kind of figure
   it is ("2025-27 budget, adopted", "2027-29 current service level, estimate") and its value. Bars sit in `bars`.
 - No key, except a list under a stacked bar naming its `parts`: hatched and dotted fills have no label of their own.
-- A bar's `note` is a numbered footnote, its number on the label. Embedded, the footnotes sit in a collapsed
-  "Notes (n)" section without citations; following a number opens it. On the chart's own page they're open and cited,
-  followed by the chart's `notes`.
-- Footnote or chart note, never both: what a reader needs to read a bar (who produced the figure, its status) is a
-  footnote; background (a fuller definition, a pointer to another chart) is a chart note, own page only.
+- One numbered list under the chart is both its notes and its text version: each bar's label, value and `note`, then
+  the chart's `notes`. A bar with a note carries its number on its label. Embedded, the list sits in a collapsed "Notes
+  and text version" section without citations; following a number opens it. On the chart's own page it's open and
+  cited. A flow keeps its separate text version.
+- Footnote or chart note, never both: what a reader needs to read a bar (who produced the figure, its status, what it
+  measures) is a footnote; background (a report's line name, a finding about the estimate, a pointer to another chart)
+  is a chart note, listed after the bars.
 - No panels, no dashed `line`, no `annotation`: our figures go in the page's text with their DER tags. The check
   rejects those fields.
 - Text around an embedded chart needn't repeat its notes: they're one click away.

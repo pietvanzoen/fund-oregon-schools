@@ -242,8 +242,6 @@ const vizLinks = (s) =>
     if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
     return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
   });
-const andList = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join("; ")}; and ${a.at(-1)}`);
-const noCites = (s) => s.replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
 const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
@@ -264,19 +262,10 @@ const visualTags = (v) => [
   ),
 ];
 
-// The text version, generated from the same file so it can't disagree with the picture: a list, since it's mostly listing
+// A flow's text version, generated from the same file so it can't disagree with the picture
 function visualText(v) {
   const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
   const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
-  if (v.kind === "bars") {
-    const bar = (b) =>
-      `${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.` +
-      (b.parts
-        ? ` Made up of ${andList(b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`))}.`
-        : "") +
-      (b.note ? ` ${vizLinks(esc(noCites(fill(v, b.note))))}` : "");
-    return li(v.bars.map(bar)) + notes;
-  }
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
     li(
@@ -297,8 +286,8 @@ function visualText(v) {
 }
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
-// figure its bar is, so colour is never the only cue; a bar's note is a numbered footnote, collapsed where the chart is
-// embedded and open on its own page, where the chart's other notes follow it.
+// figure its bar is, so colour is never the only cue. Under it, one numbered list is both the notes and the text version:
+// each bar's label, value and note, then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
   const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
   // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
@@ -306,8 +295,7 @@ function barsHtml(v, here) {
   const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
   const top = Math.ceil(max / step) * step;
   const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
-  const noted = v.bars.filter((b) => b.note);
-  const fn = (b) => noted.indexOf(b) + 1;
+  const fn = (b) => v.bars.indexOf(b) + 1;
   const row = (b) => {
     const r = rowOf(v, b.ref);
     const style = b.style || "budgeted";
@@ -329,23 +317,18 @@ function barsHtml(v, here) {
       `</td></tr>`
     );
   };
-  const fns = noted.length
-    ? `<ol class="viz-fn">${noted.map((b) => `<li id="fn-${v.id}-${fn(b)}">${vizLinks(esc(fill(v, b.note)))}</li>`).join("")}</ol>`
-    : "";
+  const list =
+    `<ol class="viz-fn">${v.bars.map((b) => `<li id="fn-${v.id}-${fn(b)}"><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ol>` +
+    (v.notes?.length
+      ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
+      : "");
   return (
     `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here
-      ? fns || v.notes?.length
-        ? `<h3 class="viz-notes-title">Notes</h3>${fns}` +
-          (v.notes?.length
-            ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
-            : "")
-        : ""
-      : noted.length
-        ? `<details class="viz-fns"><summary>Notes (${noted.length})</summary>${fns}</details>`
-        : "")
+      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
+      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
   ); // the rows' sources are listed on the chart's own page, under Sources
 }
 
@@ -482,12 +465,12 @@ function visualHtml(id, here) {
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
-    (here && v.notes?.length && v.kind !== "bars" // a bar chart lists its notes under its footnotes
+    (here && v.notes?.length && v.kind !== "bars" // a bar chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here && v.kind === "flow"
+    (here || v.kind === "bars" // a flow's page lists each step; a bar chart's notes are its text version
       ? ""
-      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) + // a flow's page lists each step instead
+      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
       : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +

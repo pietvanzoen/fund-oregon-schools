@@ -1,8 +1,8 @@
 {
   "id": "funding-2027-29",
   "kind": "bars",
-  "title": "State School Fund: 2025-27 budget, 2027-29 recommendation and 2027-29 current service level",
-  "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 proposal and the fund's 2027-29 current service level.",
+  "title": "State School Fund: 2025-27 budget, Governor's 2027-29 recommendation and 2027-29 current service level",
+  "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 recommendation and the fund's 2027-29 current service level.",
   "column": "amount_billion",
   "unit": "billion",
   "subtitle": "Billions of dollars, not adjusted for inflation.",
@@ -19,7 +19,7 @@
       "label": "2027-29 Governor's recommendation",
       "group": "Proposed",
       "style": "proposed",
-      "note": "Gov. Tina Kotek, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]."
+      "note": "Gov. Tina Kotek's recommendation, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]."
     },
     {
       "ref": "data/qem_gap/qem-2027-29-ssf-csl",
