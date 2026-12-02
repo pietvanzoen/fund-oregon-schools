@@ -151,7 +151,7 @@ document from the Governor with the $12.57 billion figure.
   [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1] [SRC:legislature/members/lieber.html].
   Other 2027 roles aren't announced yet.
 - The session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html] and is limited to 160 days,
-  through June 27, unless two-thirds of each chamber votes to extend it
+  through June 27, unless extended
   [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
   Revenue forecasts are tentatively set for Feb. 24 and May 12 [SRC:fiscal/oea/2027_forecast-calendar.pdf].
 - The current service level is $12.56 billion, the full Quality Education Model $16.21 billion, and the adopted
