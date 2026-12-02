@@ -345,7 +345,7 @@ function barsHtml(v, here) {
         : "") +
       (b.note ? `<span class="viz-note">${vizLinks(esc(b.note))}</span>` : "") +
       (b.annotation
-        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation).replace("our ", '<span class="vh">our </span>')}</span>`}</span>` // on its own page the DER chips say "sum" or "estimate" and link to the row
+        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation).replace("our ", '<span class="vh">our&nbsp;</span>')}</span>`}</span>` // on its own page the DER chips say "sum" or "estimate" and link to the row
         : "") +
       `</td></tr>`
     );
@@ -568,7 +568,7 @@ function citeCard(kind, body) {
       lines: [r.method && `Method: ${r.method}`, r.assumptions && `Assumes: ${r.assumptions}`].filter(Boolean),
       icon: "calc",
       chip: est ? "estimate" : "sum",
-      sr: "our ", // read aloud, not shown: the chip stays short, the card says "Our estimate"
+      sr: "our&nbsp;", // a plain space would collapse and copy as "ourestimate"; read aloud, not shown: the chip stays short, the card says "Our estimate"
       cls: "der",
     };
   }
@@ -693,7 +693,7 @@ class Page {
         ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
         : `<span ${attrs} tabindex="0">${chip}</span>`;
     });
-    return this.linkMentions(md.render(text));
+    return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
   }
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>

@@ -385,4 +385,4 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 .source-list li{margin-bottom:12px;overflow-wrap:anywhere}
 .source-list .muted{font-size:14px}
 article{overflow-wrap:break-word}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* screen readers only */
+.src-line{font-size:15px;color:var(--muted);margin:-4px 0 12px} /* a topic subsection's pointer to its evidence, quieter than the prose */
