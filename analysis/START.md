@@ -15,7 +15,7 @@ Run by Oregon public school parents. [About this site](about.md)
 ## Key numbers for 2027-29
 
 - **State School Fund, Gov. Tina Kotek's recommended budget for 2027-29 (released Dec. 1, 2026
-  [NEWS:NEWS-20261201-katu-1]):** $12.61 billion ($12,606.0 million) [SRC:gov/budget/2027-29_gb_education.pdf p.2].
+  [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]):** $12.61 billion ($12,606.0 million) [SRC:gov/budget/2027-29_gb_education.pdf p.2].
   Our estimate: $47.6 million above the current service level below, assuming both include the Student Success Act transfer to the State School Fund and that the August estimate wasn't revised for the budget
   [DER:grb_2027_29/grb_ssf_minus_csl]. The Legislature decides the final amount
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]. More: `topics/grb-2027-29.md`.

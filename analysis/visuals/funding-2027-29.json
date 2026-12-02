@@ -24,7 +24,7 @@
           "group": "Proposed",
           "style": "proposed",
           "line": "Governor's proposal",
-          "note": "Gov. Tina Kotek, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].",
+          "note": "Gov. Tina Kotek, released Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. The Legislature decides [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].",
           "annotation": "{derived/grb_2027_29/grb_ssf_minus_2025_27_billion} ({derived/grb_2027_29/grb_ssf_change_pct_2025_27}) more than the 2025-27 budget"
         },
         {
@@ -58,7 +58,7 @@
   "notes": [
     "The current service level is the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2].",
     "The current service level bar is the Department of Administrative Services' estimate in the Quality Education Commission's 2026 Quality Education Model report, dated August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.13] [SRC:ode/qec/2026_qem_report.pdf p.103].",
-    "The Governor's recommended budget, released Dec. 1, 2026, provides $12,606.0 million for the State School Fund; the Legislature decides the final amount [SRC:gov/budget/2027-29_gb_education.pdf p.2] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6] [NEWS:NEWS-20261201-katu-1].",
+    "The Governor's recommended budget, released Dec. 1, 2026, provides $12,606.0 million for the State School Fund; the Legislature decides the final amount [SRC:gov/budget/2027-29_gb_education.pdf p.2] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6] [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].",
     "The commission's two estimates are core K-12 state funding, the State School Fund and other state money; its estimate for keeping 2025-27 service levels is the State School Fund's current service level plus other state money [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].",
     "Other state money is the line the report calls \"Remaining Non-SSF State Funds for Status Quo Core K-12 Education Funding\" [SRC:ode/qec/2026_qem_report.pdf p.103].",
     "The commission leaves what counts as adequate to the Legislature [SRC:ode/qec/2026_qem_report.pdf p.117]."

@@ -24,7 +24,7 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   government has steady financial footing on which to protect essential services, even as stubborn inflation persists
   as a result of tepid federal action." The statement does not mention schools or reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html].
-- Her 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12.61 billion
+- Her 2027-29 recommended budget, released Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], would provide $12.61 billion
   for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. It would direct $275.0 million of existing
   Student Investment Account money to added school days [SRC:gov/budget/2027-29_gb_education.pdf p.5] and put
   $79.4 million into summer learning, current programs plus $6 million more
@@ -32,6 +32,14 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   Governor’s Recommended Budget is a plan to confront these challenges, build on our progress, and make
   foundational investments in Oregon’s future."
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.5] See `topics/grb-2027-29.md`.
+- Her Dec. 1, 2026, press release on the budget: "Every Oregonian deserves the opportunity to build a good life
+  here. That means being able to afford a home, find a good-paying job, access health care when you need it, and know
+  your children are getting the education they deserve." And: "Despite a challenging budget environment, we cannot
+  simply protect what we have built. We must invest in what Oregon can become." [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
+- The same release: "The budget pressures facing our state require difficult choices, fiscal discipline, and a
+  commitment to making every public dollar count." It lists State School Fund operational support, literacy,
+  attendance, student well-being and four added instructional days among her school priorities, with no dollar
+  amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
 
 ## On school outcomes (2026 platform and actions)
 - Her September 2026 platform: instructional time at the national average by the end of a second term; fewer student
@@ -69,7 +77,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 ## On the Education Stability Fund
 - Her 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its forecasted
   ending balance toward reserves; it proposes a one-time $595.0 million transfer from the Rainy Day Fund
-  for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
+  for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. Her press release calls these "one-time
+  investments funded by Oregon’s Rainy Day Fund" and says reserves would stay at "more than 8.5% of General Fund tax
+  dollars" [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
 - Using its principal requires a three-fifths vote in each chamber plus either an economic trigger or a governor's
   emergency declaration [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1] [SRC:legislature/constitution/oregon-constitution.html] (OPB described it as an emergency declaration and a
   three-fifths vote [NEWS:NEWS-20261102-opb-1]).
