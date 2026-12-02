@@ -34,12 +34,12 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.5] See `topics/grb-2027-29.md`.
 - Her Dec. 1, 2026, press release on the budget: "Every Oregonian deserves the opportunity to build a good life
   here. That means being able to afford a home, find a good-paying job, access health care when you need it, and know
-  your children are getting the education they deserve." And: "Despite a challenging budget environment, we cannot
+  your children are getting the education they deserve". And: "Despite a challenging budget environment, we cannot
   simply protect what we have built. We must invest in what Oregon can become." [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
 - The same release: "The budget pressures facing our state require difficult choices, fiscal discipline, and a
-  commitment to making every public dollar count." It lists State School Fund operational support, literacy,
-  attendance, student well-being and four added instructional days among her school priorities, with no dollar
-  amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
+  commitment to making every public dollar count". It lists State School Fund operational support, literacy,
+  attendance and student well-being among her school priorities, plus using a portion of Student Success Act
+  resources for four added instructional days, all without dollar amounts [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
 
 ## On school outcomes (2026 platform and actions)
 - Her September 2026 platform: instructional time at the national average by the end of a second term; fewer student
@@ -77,9 +77,10 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
 ## On the Education Stability Fund
 - Her 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its forecasted
   ending balance toward reserves; it proposes a one-time $595.0 million transfer from the Rainy Day Fund
-  for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. Her press release calls these "one-time
+  for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. Her press release calls the $595 million "one-time
   investments funded by Oregon’s Rainy Day Fund" and says reserves would stay at "more than 8.5% of General Fund tax
-  dollars" [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
+  dollars" [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]; the budget's revenue section gives 8.4%, counting both reserve funds, as a share of 2027-29
+  General Fund expenditures [SRC:gov/budget/2027-29_gb_revenue.pdf p.2].
 - Using its principal requires a three-fifths vote in each chamber plus either an economic trigger or a governor's
   emergency declaration [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1] [SRC:legislature/constitution/oregon-constitution.html] (OPB described it as an emergency declaration and a
   three-fifths vote [NEWS:NEWS-20261102-opb-1]).
