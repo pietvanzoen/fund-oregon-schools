@@ -263,7 +263,7 @@ issues to it in the order they should run, and agents take the first free one.
 
 | Page | Built from | Job |
 |---|---|---|
-| Start here (the home page) | `analysis/START.md` | What's being decided now, the comparison set of key numbers, where to go next |
+| Start here (the home page) | `analysis/START.md` | A landing page with no figures: what's being decided, what's new, and which page to read next |
 | What's being decided | `decisions.csv`, `options.csv`, `positions.csv`, `questions.csv`, `analysis/decisions.md` | Per decision: who decides and by when, the baseline and options, who stands where and when, what's known, open questions |
 | Topics | `analysis/topics/*.md` | The evidence on one subject |
 | People, What they've said, Promises, The numbers, Timeline, Glossary, Sources | as named | Reference |

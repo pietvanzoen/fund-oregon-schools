@@ -1564,31 +1564,6 @@ function buildHome() {
       return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${icon(START_ICONS[i] || "topic", "i start-icon")}${esc(name)}</a><p>${inline(cap(desc))}</p></li>`;
     });
 
-  // Key numbers: "**Label:** $X billion" bullets as tiles, "Analysis:" as the yellow box, the rest as a list
-  const keyBlock = section("Key numbers for 2027-29");
-  const tiles = [],
-    rest = [];
-  let analysis = "";
-  for (const it of items(keyBlock, /^- /)) {
-    const t = it.match(/^\*\*(.+?):\*\*\s*\$([\d.,]+) (billion|million)([\s\S]*)$/);
-    if (t) {
-      // The tile keeps the bullet's first sentence (the figure and what it is); later sentences go to the list below
-      const [, own, after] = t[4].match(/^([\s\S]*?\])\.\s+([A-Z][\s\S]*)$/) || [null, t[4].replace(/\.\s*$/, ""), ""];
-      tiles.push(
-        `<li class="kn-tile"><p class="kn-label">${esc(t[1])}</p><p class="kn-fig"><span class="kn-num">$${t[2]}</span> <span class="kn-unit">${t[3]}</span></p><p class="kn-rest">${inline(own.replace(/^[,.]?\s*/, ""))}</p></li>`,
-      );
-      if (after.trim()) rest.push(`<li>${inline(after.trim())}</li>`);
-    } else if (it.startsWith("Analysis:"))
-      analysis = `<p class="analysis kn-think"><strong>Our analysis:</strong> ${inline(it.slice(9).trim())}</p>`;
-    else rest.push(`<li>${inline(it)}</li>`);
-  }
-  const more = (keyBlock.match(/^More: (.+)$/m) || [])[1];
-  const numbers =
-    `<section class="home-sec" aria-labelledby="key-numbers-for-2027-29"><h2 id="key-numbers-for-2027-29">Key numbers for 2027-29</h2>` +
-    `<p class="sec-note">Each figure is from the document in its pill.</p><ul class="kn-tiles">${tiles.join("")}</ul>${analysis}` +
-    (keyBlock.match(/<!-- site: visual [\w-]+ -->/g) || []).map((m) => p.render(m, "START.md")).join("") +
-    `<ul class="kn-rest-list">${rest.join("")}</ul>${more ? `<p class="sec-note">More: ${inline(more)}</p>` : ""}</section>`;
-
   // What's new: the latest three research or correction rows of updates.csv, newest first (same date: the later row first)
   const ups = csv("analysis/updates.csv")
     .map((r, i) => [r, i])
@@ -1618,7 +1593,6 @@ function buildHome() {
   p.html =
     coming +
     `<section class="home-sec" aria-labelledby="start-here"><h2 id="start-here">Start here</h2><ul class="start-cards">${starts.join("")}</ul></section>` +
-    numbers +
     `<div class="home-two"><section class="home-sec" aria-labelledby="latest-updates"><h2 id="latest-updates">What's new</h2><ol class="updates">${ups.join("")}</ol><p class="sec-more"><a href="/updates/">All updates</a></p></section>` +
     `<section class="home-sec" aria-labelledby="read-first"><h2 id="read-first">Read first</h2>${readFirst}</section></div>` +
     `<section class="home-sec" aria-labelledby="reference"><h2 id="reference">Look things up</h2><ul class="look-up">${refs.join("")}</ul></section>`;

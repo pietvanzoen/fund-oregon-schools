@@ -130,7 +130,7 @@ a.cite:hover{color:var(--ink);border-color:var(--ink)}
 a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
 
 /* small text holding pills needs lines at least as tall as a pill (about 24px) */
-.kn-rest,.chart-src,.pc-src,.foot p{line-height:1.9}
+.chart-src,.pc-src,.foot p{line-height:1.9}
 
 /* numbers we worked out */
 .tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:0 0 20px}
@@ -210,13 +210,6 @@ th{font-weight:600}
 .start-card>a{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;min-height:44px}
 .start-icon{width:24px;height:24px;flex:none}
 .start-card p{font-size:16px;color:var(--muted);margin:4px 0 12px}
-.kn-tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-.kn-tile{background:var(--white);border-radius:12px;padding:16px 18px 8px;margin:0}
-.kn-label{font-size:15px;color:var(--muted);margin:0}
-.kn-fig{margin:4px 0 6px;color:var(--deep);line-height:1.15}
-.kn-num{font-size:34px;font-weight:700}.kn-unit{font-size:18px;font-weight:600}
-.kn-rest{font-size:15px;line-height:1.5;margin:0 0 8px}
-.kn-think{display:block;background:var(--think);margin:16px 0 0;border-radius:10px;padding:12px 16px;font-size:16px}
 .chart{margin:24px 0 32px;padding:18px 22px 8px} /* a card between paragraphs needs more room than a paragraph gap */
 .chart-title{font-size:16px;font-weight:600;margin:0 0 12px}
 /* Bars (adr/20261202-2144-simpler-bar-charts.md): a table, one tbody with gridlines every --step, bar length = --size
@@ -274,7 +267,6 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .fs-head{fill:var(--deep)}
 .chart-src{font-size:14px;color:var(--muted);margin:8px 0}
 .chart-src a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
-.kn-rest-list{font-size:16px;margin:16px 0 8px}
 .home-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 24px;align-items:start}
 @media(max-width:900px){.home-two{grid-template-columns:minmax(0,1fr)}}
 .updates{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
