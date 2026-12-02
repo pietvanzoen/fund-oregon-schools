@@ -35,19 +35,20 @@ quo is the like-for-like gap between the model's two scenarios (sources below).
 
 ### How the estimates compare with the Governor's recommendation
 
-Sources: [The 2027-29 figures ↓](#the-2027-29-figures)
+Sources: [The 2027-29 figures ↓](#the-2027-29-figures), [The status quo's $1.2 billion of state money outside the State School Fund ↓](#the-status-quos-12-billion-of-state-money-outside-the-state-school-fund)
 
-Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, would give the State School Fund $12.61 billion.
-The commission's two estimates count state money beyond the fund, so a difference between either of them and the
-recommendation is not a gap in the fund itself. By our sums, the status quo is $1.17 billion above the recommended
-fund amount [DER:grb_2027_29/qem_status_quo_minus_grb_ssf_billion], and the full model $3.60 billion above it
-[DER:grb_2027_29/qem_full_minus_grb_ssf].
+By our sums, the Quality Education Commission's 2027-29 status quo is $1.17 billion
+[DER:grb_2027_29/qem_status_quo_minus_grb_ssf_billion] and its full model $3.60 billion
+[DER:grb_2027_29/qem_full_minus_grb_ssf] above the $12.61 billion that Gov. Tina Kotek's recommended budget, released
+Dec. 1, 2026, would give the State School Fund. Neither difference is a gap in the fund itself, because both of the
+commission's estimates count state money outside it.
 
-The status quo is the fund's current service level plus about $1.2 billion of other state money. Whether that money
-is there at the level the model assumes is the open question in
-[Whether state grants can fill the $1.2 billion](#whether-state-grants-can-fill-the-12-billion). Measured against the
-fund alone, the recommendation is slightly above the current service level; the
-[budget page](grb-2027-29.md#how-the-school-fund-amount-compares) gives that comparison.
+Measured against the fund alone, the recommendation is $47.6 million above the fund's current service level, by our
+estimate [DER:grb_2027_29/grb_ssf_minus_csl]; the [budget page](grb-2027-29.md#how-the-school-fund-amount-compares)
+gives its assumptions. So the status quo's $1.17 billion lead over the recommendation is close to the about $1.2
+billion of state money outside the fund that the status quo counts. Whether state grants outside the fund cover that
+$1.2 billion, or services are reduced instead, as the report puts it, is the open question in
+[Whether state grants can fill the $1.2 billion](#whether-state-grants-can-fill-the-12-billion).
 
 ### What a State School Fund at the current service level would mean
 
@@ -178,7 +179,7 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   Gov. Tina Kotek had proposed $11.36 billion [NEWS:NEWS-20241203-osba-1].
 - The Portland Public Schools board cites a $12.57 billion current service level [PPSARCH:BB:14673756 p.1].
 - News coverage reported the model's estimate of need as "$2.5B more" and "$5B more" [NEWS:NEWS-20260812-opb-1].
-- Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], provides
+- Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide
   $12,606.0 million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature decides
   the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
 - By 2024 Census data, Oregon ranked 20th in state-sourced per-pupil funding; funding at the model's level would move it

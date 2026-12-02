@@ -1,7 +1,7 @@
 {
   "id": "funding-2027-29",
   "kind": "bars",
-  "title": "State School Fund: 2025-27 budget, 2027-29 proposal and current service level",
+  "title": "State School Fund: 2025-27 budget, 2027-29 proposal and 2027-29 current service level",
   "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 proposal and the fund's 2027-29 current service level.",
   "column": "amount_billion",
   "unit": "billion",
