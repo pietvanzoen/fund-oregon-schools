@@ -286,7 +286,7 @@ function visualText(v) {
 }
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
-// figure its bar is, so colour is never the only cue. Under it, one numbered list is both the notes and the text version:
+// figure its bar is, so colour is never the only cue. Under it, one list is both the notes and the text version:
 // each bar's label, value and note, then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
   const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
@@ -295,7 +295,6 @@ function barsHtml(v, here) {
   const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
   const top = Math.ceil(max / step) * step;
   const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
-  const fn = (b) => v.bars.indexOf(b) + 1;
   const row = (b) => {
     const r = rowOf(v, b.ref);
     const style = b.style || "budgeted";
@@ -307,9 +306,7 @@ function barsHtml(v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}` +
-      (b.note ? `<sup><a class="viz-fnref" href="#fn-${v.id}-${fn(b)}">${fn(b)}</a></sup>` : "") +
-      `</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span></li>`).join("")}</ul>`
@@ -318,7 +315,7 @@ function barsHtml(v, here) {
     );
   };
   const list =
-    `<ol class="viz-fn">${v.bars.map((b) => `<li id="fn-${v.id}-${fn(b)}"><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ol>` +
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.parts ? ` Made up of ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join("; ")}.` : ""}${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
@@ -473,7 +470,7 @@ function visualHtml(id, here) {
       : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind !== "bars" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }

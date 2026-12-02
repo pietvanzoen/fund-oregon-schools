@@ -19,14 +19,14 @@
       "label": "2027-29 Governor's recommendation",
       "group": "Proposed",
       "style": "proposed",
-      "note": "Gov. Tina Kotek's recommendation, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]."
+      "note": "From Gov. Tina Kotek, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]."
     },
     {
       "ref": "data/qem_gap/qem-2027-29-ssf-csl",
       "label": "2027-29 current service level, estimate",
       "group": "Estimated cost",
       "style": "estimate",
-      "note": "A Department of Administrative Services estimate, in the Quality Education Commission's August 2026 report [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]: the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2]."
+      "note": "A Department of Administrative Services estimate, in the Quality Education Commission's August 2026 report [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103], of the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2]."
     }
   ],
   "notes": [

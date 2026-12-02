@@ -1,6 +1,6 @@
 # Calculation chips say "sum" or "estimate"; "our" is read aloud only
 
-Status: accepted (2026-12-02, PR #253). Chart annotations are gone: [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md).
+Status: accepted (2026-12-02, PR #253). Chart annotations, and the bar charts' separate text version, are gone: [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md).
 
 ## Context
 Chips for our own figures (DER tags) and chart annotations said "our sum" or "our estimate". Topic analysis often

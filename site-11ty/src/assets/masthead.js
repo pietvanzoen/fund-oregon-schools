@@ -48,10 +48,3 @@
     }
   });
 }
-
-// A chart's footnote number opens the collapsed Notes it points to (not every browser opens <details> on a fragment link)
-document.addEventListener("click", (e) => {
-  const a = e.target.closest(".viz-fnref");
-  const d = a && document.getElementById(a.hash.slice(1))?.closest("details");
-  if (d) d.open = true;
-});

@@ -58,13 +58,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
-     lines, annotations or key: our figures go in the page's text. A bar's `note` is a numbered footnote: who produced
-     the figure, its status and what it measures. Background (a report's line name, a finding about the estimate, a
+     lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
+     and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
      a fact goes in one or the other, never both. Text never types a figure: `{data/<file>/<id>}` or
      `{derived/<topic>/<id>}` is filled from the row. A note may link to a heading in a topic or profile,
-     `[text](topics/<file>.md#<heading-id>)`. Under the chart, one numbered list is both its notes and its text
-     version: each bar's label, value and note, then the chart-level notes. Embedded in a page it's collapsed and
+     `[text](topics/<file>.md#<heading-id>)`. Under the chart, one list is both its notes and its text
+     version: each bar's label, value, parts and note, then the chart-level notes. Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
      `adr/20261202-2144-simpler-bar-charts.md`.
    - Outside `topics/`, our figures go in their own sentences, marked "our sum" or "our estimate" with

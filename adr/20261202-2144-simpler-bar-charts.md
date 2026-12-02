@@ -1,4 +1,4 @@
-# Bar charts show the comparison; labels say what each figure is, notes are footnotes, and the page explains
+# Bar charts show the comparison; labels say what each figure is, notes sit in one list under the chart, and the page explains
 
 Status: accepted (2026-12-02, PR #263). Supersedes [20261201-2302-bars-in-panels-without-charts-css.md](20261201-2302-bars-in-panels-without-charts-css.md)
 
@@ -13,12 +13,12 @@ job is to make the comparison visual, and text around it negates that. Pages tha
   a power of ten, at most nine lines; the subtitle states it), and for each bar a label that says what kind of figure
   it is ("2025-27 budget, adopted", "2027-29 current service level, estimate") and its value. Bars sit in `bars`.
 - No key, except a list under a stacked bar naming its `parts`: hatched and dotted fills have no label of their own.
-- One numbered list under the chart is both its notes and its text version: each bar's label, value and `note`, then
-  the chart's `notes`. A bar with a note carries its number on its label. Embedded, the list sits in a collapsed "Notes
-  and text version" section without citations; following a number opens it. On the chart's own page it's open and
-  cited. A flow keeps its separate text version.
-- Footnote or chart note, never both: what a reader needs to read a bar (who produced the figure, its status, what it
-  measures) is a footnote; background (a report's line name, a finding about the estimate, a pointer to another chart)
+- One list under the chart is both its notes and its text version: each bar's label, value, `parts` and `note`, in
+  the bars' order, then the chart's `notes`. Embedded, it sits in a collapsed "Notes and text version" section without
+  citations; on the chart's own page it's open and cited. Labels carry no footnote numbers: the list starts each
+  item with the bar's label. A flow keeps its separate text version.
+- Bar note or chart note, never both: what a reader needs to read a bar (who produced the figure, its status, what it
+  measures) is the bar's note; background (a report's line name, a finding about the estimate, a pointer to another chart)
   is a chart note, listed after the bars.
 - No panels, no dashed `line`, no `annotation`: our figures go in the page's text with their DER tags. The check
   rejects those fields.
@@ -35,7 +35,7 @@ job is to make the comparison visual, and text around it negates that. Pages tha
   don't.
 - **Keep the panel design, drop only the key**: smallest change, but leaves the frame, the notes under every bar and
   the annotations.
-- **Footnotes always open where embedded**: attribution always visible, but three to five lines of small text under
+- **Notes always open where embedded**: attribution always visible, but three to five lines of small text under
   every chart; the maintainer chose collapsed.
 - **Keep panels, lines and annotations as optional fields**: no chart uses them now; adding them back is cheap when
   one does.
