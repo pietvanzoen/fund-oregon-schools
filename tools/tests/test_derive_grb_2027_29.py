@@ -1,5 +1,5 @@
 """Expected values are worked out by hand from the script's source constants (recommended $12,606.0M, current
-service level $12,558.429348M, 2025-27 adopted $11,359.442690M, QEM status quo $13,775.890564M) and the full-model
+service level $12,558.429348M, 2025-27 adopted $11,359.442690M, QEM status quo $13,775.890564M, $275.0M for 4 added days) and the full-model
 fixture below, not copied from the script's output. The fixture's rounded rows must match the constants."""
 
 import unittest
@@ -31,6 +31,8 @@ class DeriveGrb(ArchiveTest):
             "grb_ssf_change_pct_2025_27": 11.0,  # 1,246.557310 / 11,359.442690 = 0.109738
             "qem_status_quo_minus_grb_ssf": 1169.9,  # 13,775.890564 - 12,606.0 = 1,169.890564
             "qem_full_minus_grb_ssf": 3.39,  # (16,000 - 12,606.0) / 1,000 = 3.394
+            "grb_ssf_minus_2025_27_billion": 1.25,  # 1,246.557310 / 1,000 = 1.2466
+            "sia_days_per_added_day": 68.8,  # 275.0 / 4 = 68.75
         }, got
 
 

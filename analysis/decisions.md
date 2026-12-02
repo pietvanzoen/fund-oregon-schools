@@ -278,11 +278,12 @@ document from the Governor with the $12.57 billion figure.
   Northeast Portland) [SRC:legislature/members/sanchez.html], the Ways and Means co-chairs in 2026
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]
   [SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7].
-- Kotek's recommended budget, released Dec. 1, 2026, names no withdrawal from the fund's principal: its revenue
-  section expects $347.3 million of lottery deposits into it in 2027-29 and counts its forecasted ending balance
-  toward the state's reserves; it says 90% of those deposits, $312.5 million, "will be available for the support of
-  general education" [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. The
-  archive has no source on how that money would be spent or how it relates to the fund's balance.
+- Kotek's recommended budget, released Dec. 1, 2026, proposes no draw on the fund. Its revenue section expects the
+  fund's usual lottery deposits, $347.3 million in 2027-29, and counts its forecasted ending balance toward the state's
+  reserves [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. By law 10% of
+  those deposits is credited to the Oregon Growth Account, an account inside the fund invested to earn returns for
+  it; the other 90%, $312.5 million, stays in the fund itself [SRC:legislature/ors/ors348.html]
+  [SRC:gov/budget/2027-29_gb_revenue.pdf p.9].
   It proposes a one-time $595.0 million transfer from the Rainy Day Fund for economic development, after which the two
   funds' combined 2027-29 ending balance would be 8.4% of General Fund spending
   [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. See `topics/grb-2027-29.md`.

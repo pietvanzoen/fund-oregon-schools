@@ -157,8 +157,8 @@ positions on record, each with when it was stated and which draw it was about:
   [NEWS:NEWS-20261112-katu-2]
   [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html]
   [SRC:legislature/members/helm.html].
-- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, names no withdrawal from the fund's principal and
-  counts its forecasted ending balance toward the state's reserves; it proposes a one-time $595.0 million transfer
+- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, proposes no draw on the fund and counts its
+  forecasted ending balance toward the state's reserves; it proposes a one-time $595.0 million transfer
   from the Rainy Day Fund for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]
   [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. See `topics/grb-2027-29.md`.
 

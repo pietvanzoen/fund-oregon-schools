@@ -22,6 +22,8 @@ qem_full = float(row("qem_gap.csv", "qem-2027-29-full")["amount_billion"]) * 100
 GRB = 12606.0  # $M, recommended State School Fund, 2027-29 [SRC:gov/budget/2027-29_gb_education.pdf p.2]
 CSL = 12558.429348  # $M, DAS SSF current service level incl. SSA transfer, 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]
 ADOPTED = 11359.442690  # $M, SSF adopted for 2025-27, SB 5516 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]
+SIA_DAYS = 275.0  # $M of existing Student Investment Account money for added instructional days [SRC:gov/budget/2027-29_gb_education.pdf p.5]
+DAYS_2028_29 = 4  # instructional days districts are to add in 2028-29 [SRC:gov/budget/2027-29_gb_education.pdf p.5]
 STATUS_QUO = 13775.890564  # $M, QEM status quo core state funding, 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103]
 assert round(GRB / 1000, 2) == float(row("ssf_history.csv", "ssf-2027-29-grb")["amount_billion"])
 assert round(CSL / 1000, 2) == float(row("ssf_history.csv", "ssf-2027-29-csl")["amount_billion"])
@@ -97,6 +99,32 @@ out = [
         "full model - recommended",
         "data/qem_gap.csv (qem-2027-29-full); data/ssf_history.csv (ssf-2027-29-grb); ode/qec/2026_qem_report.pdf p.117",
         QEM_NOTE + "; the full model is printed to $0.01 billion",
+    ),
+    (
+        "grb_ssf_minus_2025_27_billion",
+        round((GRB - ADOPTED) / 1000, 2),
+        "$B",
+        "derived",
+        "Governor's recommended State School Fund for 2027-29 minus the amount adopted for 2025-27, in billions",
+        "(recommended - adopted 2025-27) / 1,000",
+        "data/ssf_history.csv (ssf-2027-29-grb, ssf-2025-27-adopted); fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1",
+        "not adjusted for inflation or enrollment; same as grb_ssf_minus_2025_27, in billions",
+    ),
+    (
+        "sia_days_per_added_day",
+        round(SIA_DAYS / DAYS_2028_29, 1),
+        "$M",
+        "est",
+        (
+            "Existing Student Investment Account money the budget directs to added instructional time, per added "
+            "school day in 2028-29, statewide"
+        ),
+        "$275.0M / 4 added days",
+        "gov/budget/2027-29_gb_education.pdf p.5",
+        (
+            "assumes all $275.0M pays for the four days districts are to add in 2028-29; the budget documents don't "
+            "say how the money is split or shared among districts"
+        ),
     ),
 ]
 with open(OUT, "w", newline="", encoding="utf-8") as f:
