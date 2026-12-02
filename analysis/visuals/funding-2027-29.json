@@ -29,10 +29,10 @@
         },
         {
           "ref": "data/qem_gap/qem-2027-29-ssf-csl",
-          "label": "Cost to keep 2025-27 service levels",
+          "label": "State School Fund current service level",
           "group": "Estimated cost",
           "style": "estimate",
-          "note": "Current service level, estimated by the Department of Administrative Services, August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
+          "note": "The cost of continuing 2025-27 programs [SRC:ode/qec/2026_qem_report.pdf p.111], estimated by the Department of Administrative Services, August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
           "annotation": "The proposal is {derived/grb_2027_29/grb_ssf_minus_csl} ({derived/grb_2027_29/grb_ssf_minus_csl_pct}) above the estimated current service level"
         }
       ]
