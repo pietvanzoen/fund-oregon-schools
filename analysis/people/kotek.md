@@ -24,9 +24,9 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   government has steady financial footing on which to protect essential services, even as stubborn inflation persists
   as a result of tepid federal action." The statement does not mention schools or reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html].
-- Her 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12,606.0 million
-  for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2], would direct $275.0 million of existing
-  Student Investment Account money to added school days [SRC:gov/budget/2027-29_gb_education.pdf p.5] and would put
+- Her 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12.61 billion
+  for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. It would direct $275.0 million of existing
+  Student Investment Account money to added school days [SRC:gov/budget/2027-29_gb_education.pdf p.5] and put
   $79.4 million into summer learning, current programs plus $6 million more
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.13]. In its opening letter: "My 2027-2029
   Governor’s Recommended Budget is a plan to confront these challenges, build on our progress, and make
