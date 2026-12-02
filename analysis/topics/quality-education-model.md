@@ -158,7 +158,7 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1], described in a press release from the offices of the Senate
   President and the House Speaker as $11.4 billion [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1].
   Gov. Tina Kotek had proposed $11.36 billion [NEWS:NEWS-20241203-osba-1].
-- The Portland Public Schools board cites a $12.57 billion current service level [PPSARCH:BB:14673756 p.1].
+- The Portland Public Schools board cites a $12.57 billion current service level [SRC:districts/pps/board/2026-11-17_14673756_2027-legislative-agenda.pdf p.1].
 - News coverage reported the model's estimate of need as "$2.5B more" and "$5B more" [NEWS:NEWS-20260812-opb-1].
 - By 2024 Census data, Oregon ranked 20th in state-sourced per-pupil funding; funding at the model's level would move it
   to 12th [SRC:ode/qec/2026_qem_report.pdf p.117].

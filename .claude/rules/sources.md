@@ -28,7 +28,8 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
        `fiscal/dor/` Department of Revenue; `fiscal/sos/` Secretary of State Audits Division reports
      - `reference/` reference works (e.g. Oregon Encyclopedia) and other agencies' explainers; prefer a primary
        source when one exists
-     - `districts/<district>/` district budget documents; `orgs/<org>/` advocacy and association documents
+     - `districts/<district>/` district budget documents; `districts/pps/board/` PPS board documents, named
+       `YYYY-MM-DD_<BoardBook document id>_<slug>.pdf` by meeting date and fetched from BoardBook's own URL; `orgs/<org>/` advocacy and association documents
 
 ## News records
 6. News is copyrighted: store metadata, a summary in your own words, and at most short quotes (< 25 words each)

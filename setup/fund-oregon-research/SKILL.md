@@ -27,7 +27,7 @@ Read `CLAUDE.md` and `.claude/plugins/fund-oregon-schools/skills/fos-research/SK
 
 Check the archive's latest commit date (`git log -1 --format=%cd --date=short`, or the latest commit through the connector) and mention it when the question touches recent events; anything newer than that won't be in the archive.
 
-For Portland Public Schools specifics (closures, the PPS budget), the archive points to a separate one, timaelliott/save-our-schools. Say so, and answer from it only if the pps-research skill is installed.
+For Portland Public Schools specifics (closures, the PPS budget), check the archive's `sources/districts/pps/` first. For anything not archived yet, the separate PPS archive (timaelliott/save-our-schools) may have it: say so, and answer from it only if the pps-research skill is installed.
 
 ## 3. Answering
 

@@ -142,7 +142,7 @@ or the statewide education groups listed below.
 
 The other proposal in the archive is from the Portland Public Schools Board of Education. Its 2027 legislative agenda, presented at a Nov. 17 work session, asks the Legislature to fund at least the
 current service level statewide, which the agenda credits to Kotek and puts at $12.57 billion
-[PPSARCH:BB:14673756 p.1]. The baseline on this page is the Department of Administrative Services' estimate in the
+[SRC:districts/pps/board/2026-11-17_14673756_2027-legislative-agenda.pdf p.1]. The baseline on this page is the Department of Administrative Services' estimate in the
 Quality Education Commission's report, $12.56 billion [SRC:ode/qec/2026_qem_report.pdf p.103]; the archive has no
 document from the Governor with the $12.57 billion figure.
 
