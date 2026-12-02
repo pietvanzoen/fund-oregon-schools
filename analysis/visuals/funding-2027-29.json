@@ -16,7 +16,7 @@
           "label": "2025-27 budget",
           "group": "Budgeted",
           "style": "budgeted",
-          "note": "Adopted by the Legislature [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]."
+          "note": "Part of the 2025-27 budget the Legislature adopted on June 27, 2025 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]."
         },
         {
           "ref": "data/ssf_history/ssf-2027-29-grb",
@@ -32,14 +32,14 @@
           "label": "Cost to keep 2025-27 service levels",
           "group": "Estimated cost",
           "style": "estimate",
-          "note": "Current service level. Dept. of Administrative Services, Aug. 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
-          "annotation": "The proposal is {derived/grb_2027_29/grb_ssf_minus_csl} ({derived/grb_2027_29/grb_ssf_minus_csl_pct}) above this"
+          "note": "Current service level, estimated by the Department of Administrative Services, August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
+          "annotation": "The proposal is {derived/grb_2027_29/grb_ssf_minus_csl} ({derived/grb_2027_29/grb_ssf_minus_csl_pct}) above the estimated current service level"
         }
       ]
     },
     {
       "title": "What the commission says is needed",
-      "note": "Quality Education Commission, August 2026. These estimates count {data/qem_gap/qem-2027-29-non-ssf-remainder} of state money outside the fund, so they are not like-for-like with the bars above [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]. The first bar is the State School Fund current service level above plus that other state money [SRC:ode/qec/2026_qem_report.pdf p.103].",
+      "note": "The Quality Education Commission, which the Legislature created in 2001 and which updates the Quality Education Model, published these estimates in August 2026 [SRC:legislature/olis/2025R1/307264_ode-qem-overview.pdf p.4] [SRC:ode/qec/2026_qem_report.pdf p.1]. They are what the state would need to pay for core K-12 education, counting other state money as well as the fund [SRC:ode/qec/2026_qem_report.pdf p.103]. The first bar is the fund's {data/qem_gap/qem-2027-29-ssf-csl} from above, plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money the commission counts [SRC:ode/qec/2026_qem_report.pdf p.103]. The second is what the commission says it would cost to reach the state's quality goals [SRC:ode/qec/2026_qem_report.pdf p.117].",
       "bars": [
         {
           "ref": "data/qem_gap/qem-2027-29-status-quo",

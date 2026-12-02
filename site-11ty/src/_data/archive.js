@@ -315,11 +315,8 @@ function barsHtml(v, here) {
       key.push({ group: b.group, html: `${sw(b.style || "budgeted")}${esc(b.group)}` });
   const broad = panels.find((p) => p.bars.some((b) => b.style === "broad"));
   if (broad?.title) key.push({ html: `${sw("broad")}Hatched: ${esc(broad.title)}` });
-  for (const p of panels)
-    for (const b of p.bars.filter((b) => b.line))
-      key.push({
-        html: `${sw("line")}Dashed line: ${esc(b.line)}, ${esc(money(rowOf(v, b.ref)))}${p.title ? ` (${esc(p.title)})` : ""}`,
-      });
+  for (const b of allBars(v).filter((b) => b.line))
+    key.push({ html: `${sw("line")}Dashed line: ${esc(b.line)}, ${esc(money(rowOf(v, b.ref)))}` });
   const row = (b, shared) => {
     const r = rowOf(v, b.ref);
     const style = b.style || "budgeted";
