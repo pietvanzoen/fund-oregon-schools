@@ -14,6 +14,5 @@ export function render({ archive: { home } }) {
     meta: home.meta,
     cards: home.cards,
     wide: true,
-    charts: home.charts,
   });
 }

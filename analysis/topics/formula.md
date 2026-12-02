@@ -8,8 +8,9 @@ summary: >
   The State School Fund is shared among school districts by a formula in state law. It counts each district's
   average enrollment and gives extra weight to some students, such as those in special education or learning
   English; the extra weight for special education stops at 11% of a district's students unless the state
-  approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment; as
-  of Nov. 22, 2026, the archive has no proposal from her for changing the formula.
+  approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
+  her recommended budget for 2027-29 would raise the special education limit to 12%; the archive has no proposal
+  from her to change the formula's basis.
 ---
 # The funding formula: how the State School Fund is shared
 
@@ -17,8 +18,10 @@ Decisions this informs: `decisions.md#formula-2027`. Open research: #17, #18, #1
 
 ## Analysis
 
-As of Nov. 22, 2026, the archive has no formula proposal from Gov. Tina Kotek. Her Nov. 6 remarks float "student need" as a
-possible basis, with no design, cost or timeline, and she framed it as a longer conversation.
+Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
+education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
+no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis, with
+no design, cost or timeline, and she framed it as a longer conversation.
 
 If a formula change is proposed in 2027, it would go to the House Education Committee and the Senate Committee on
 Education, and its money to the Ways and Means Education Subcommittee, so their 2027 chairs matter. On Nov. 22, 2026,

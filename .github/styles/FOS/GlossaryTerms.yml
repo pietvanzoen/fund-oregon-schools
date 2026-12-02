@@ -1,0 +1,9 @@
+# Write a glossary row's own term so the site links it on first use (STYLE.md, "One explanation, one place").
+extends: substitution
+message: "Use the glossary term '%s' instead of '%s', so the site links it (STYLE.md)."
+level: suggestion
+ignorecase: true
+swap:
+  2027 legislative session: 2027 session
+  2027 regular session: 2027 session
+  legislative session in 2027: 2027 session

@@ -107,7 +107,7 @@ Senate Bill 1555 (2026), the joint committee's bill to move the cost model to th
 not pass, so the Quality Education Commission and the model remain in law, and the 2026 model is the commission's
 estimate on record for 2027-29. Of the comparison figures on this page, the full model and the status quo are the
 model's scenarios; they would lose their standing as the state's benchmark if the model were replaced. The current
-service level, the adopted 2025-27 amount and, once released, the governor's 2027-29 budget do not depend on it.
+service level, the adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depend on it.
 
 The Quality Education Model is the state's own estimate, but it is contested: the Legislature's Joint Committee on
 Public Education Appropriation found 2025-27 funding sufficient by it while criticizing its method, and the 2027
