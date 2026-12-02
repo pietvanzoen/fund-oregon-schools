@@ -236,6 +236,14 @@ const money = (r) =>
   r.unit === "%"
     ? `${r.value}%`
     : `$${thousands(String(r.value))} ${{ $M: "million", $B: "billion" }[r.unit] || r.unit}`;
+// A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
+// spliced into a page as HTML, so Page.render's own link handling doesn't reach it
+const vizLinks = (s) =>
+  s.replace(/\[([^\]]+)\]\(([\w./-]+\.md)(#[\w-]+)?\)/g, (_, text, ref, hash = "") => {
+    if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
+    return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
+  });
+const noCites = (s) => s.replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
 const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
@@ -272,12 +280,12 @@ function visualText(v) {
       (b.parts
         ? ` Made up of ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join(", and ")}.`
         : "") +
-      (b.note ? ` ${esc(plain(b.note))}` : "") +
+      (b.note ? ` ${vizLinks(esc(noCites(b.note)))}` : "") +
       (b.line ? ` Drawn as a dashed line: ${esc(b.line)}.` : "") +
       (b.annotation ? ` ${esc(annotKind(v, b.annotation).replace(/^o/, "O"))}: ${esc(fill(v, b.annotation))}.` : "");
     const items = barPanels(v).map((p) =>
       p.title
-        ? `<strong>${esc(p.title)}</strong>${p.note ? `. ${esc(plain(fill(v, p.note)))}` : ""}${li(p.bars.map((b) => bar(b, p)))}`
+        ? `<strong>${esc(p.title)}</strong>${p.note ? `. ${vizLinks(esc(noCites(fill(v, p.note))))}` : ""}${li(p.bars.map((b) => bar(b, p)))}`
         : p.bars.map((b) => bar(b, p)),
     );
     return li(items.flat()) + notes;
@@ -328,12 +336,12 @@ function barsHtml(v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}${shared ? "" : " viz-row--tagged"}" style="--size:${(Number(r.value) / scale).toFixed(4)}">` +
-      `<th scope="row">${shared ? "" : `<span class="viz-tag">${sw(style, 1)}${esc(b.group)}</span>`}<span class="viz-name">${esc(b.label)}</span></th>` +
+      `<th scope="row">${shared ? "" : `<span class="viz-tag">${sw(style, 1)}${esc(b.group)}</span>`}<span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th>` +
       `<td><span class="viz-value">${esc(money(r))}</span><span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
       (b.parts
         ? `<span class="viz-parts">${b.parts.map((x) => `<span>${sw(x.style || style, 1)}${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span>`).join("")}</span>`
         : "") +
-      (b.note ? `<span class="viz-note">${esc(b.note)}</span>` : "") +
+      (b.note ? `<span class="viz-note">${vizLinks(esc(b.note))}</span>` : "") +
       (b.annotation
         ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation)}</span>`}</span>` // on its own page the DER chips say "our sum" or "our estimate" and link to the row
         : "") +
@@ -356,7 +364,7 @@ function barsHtml(v, here) {
               (shared
                 ? `<span class="viz-panel-group">${sw(p.bars[0].style || "budgeted")}${esc(p.bars[0].group)}</span>`
                 : "") +
-              (p.note ? `<span class="viz-panel-note">${esc(fill(v, p.note))}</span>` : "") +
+              (p.note ? `<span class="viz-panel-note">${vizLinks(esc(fill(v, p.note)))}</span>` : "") +
               `</th></tr>`
             : "") +
           p.bars.map((b) => row(b, shared)).join("") +

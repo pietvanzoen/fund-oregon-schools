@@ -16,7 +16,7 @@
           "label": "2025-27 budget",
           "group": "Budgeted",
           "style": "budgeted",
-          "note": "Part of the 2025-27 budget the Legislature adopted on June 27, 2025 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]."
+          "note": "Part of the 2025-27 budget adopted by the Legislature in June 2025 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]."
         },
         {
           "ref": "data/ssf_history/ssf-2027-29-grb",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "title": "What the commission says is needed",
-      "note": "The Quality Education Commission, which the Legislature created in 2001 and which updates the Quality Education Model, published these estimates in August 2026 [SRC:legislature/olis/2025R1/307264_ode-qem-overview.pdf p.4] [SRC:ode/qec/2026_qem_report.pdf p.1]. They are what the state would need to pay for core K-12 education, counting other state money as well as the fund [SRC:ode/qec/2026_qem_report.pdf p.103]. The first bar is the fund's {data/qem_gap/qem-2027-29-ssf-csl} from above, plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money the commission counts [SRC:ode/qec/2026_qem_report.pdf p.103]. The second is what the commission says it would cost to reach the state's quality goals [SRC:ode/qec/2026_qem_report.pdf p.117].",
+      "title": "What the Quality Education Commission says is needed",
+      "note": "The commission, created by the Legislature in 2001, published these estimates in August 2026 [SRC:legislature/olis/2025R1/307264_ode-qem-overview.pdf p.4] [SRC:ode/qec/2026_qem_report.pdf p.1]. They are what the state would need to pay for core K-12 education, counting other state money as well as the fund [SRC:ode/qec/2026_qem_report.pdf p.103]. The first bar is the fund's {data/qem_gap/qem-2027-29-ssf-csl} from above, plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money the commission counts [SRC:ode/qec/2026_qem_report.pdf p.103]. The second is what the commission says it would cost to reach the state's quality goals [SRC:ode/qec/2026_qem_report.pdf p.117]. The commission leaves which state money counts to the Legislature, so what this other money is isn't settled yet [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117]; see [Whether state grants can fill the $1.2 billion](topics/quality-education-model.md#whether-state-grants-can-fill-the-12-billion).",
       "bars": [
         {
           "ref": "data/qem_gap/qem-2027-29-status-quo",

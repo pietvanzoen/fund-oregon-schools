@@ -23,7 +23,8 @@ Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entiti
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` or in titled `panels`, with a known
 style and at most one `line` per panel; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
-rows with numbers, and an annotation (our figure) uses a derived row; every note, box and arrow is cited (or, for a box or
+rows with numbers, and an annotation (our figure) uses a derived row; a link in a note goes to a heading in a topics/ or
+people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
 
@@ -80,6 +81,16 @@ VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
 BAR_STYLES = ("budgeted", "proposed", "estimate", "broad")
+VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
+
+
+def heading_ids(path):
+    """Ids the site gives a file's headings: lower case, punctuation dropped, spaces as hyphens ("$1.2 billion" -> "12-billion")."""
+    with open(path, encoding="utf-8") as f:
+        heads = re.findall(r"^#{1,6} +(.+?) *$", f.read(), re.MULTILINE)
+    return {"#" + re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", h.lower()).strip()) for h in heads}
+
+
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 BLOCK_START = re.compile(r"^\s*(?:[-*] |\d+\. |\||#+ )")
 # shortcut: an abbreviation like "Gov. " also ends a sentence; reword the sentence if it splits a DER figure off
@@ -518,6 +529,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         tags = TAG_RE.findall(text or "")
         if not tags:
             errors.append(f"{rel}: {what} has no citation")
+        for target, hash_ in VISUAL_LINK.findall(text or ""):  # the site turns these into links to the file's page
+            path = os.path.join(ANALYSIS, target)
+            if not target.startswith(("topics/", "people/")) or not os.path.isfile(path):
+                errors.append(f"{rel}: {what} links to {target}; a visual links to a topics/ or people/ file")
+            elif hash_ and hash_ not in heading_ids(path):
+                errors.append(f"{rel}: {what} links to {target}{hash_}; that file has no heading with that id")
         for kind, body in tags:
             check_tag(rel, kind, body)
 

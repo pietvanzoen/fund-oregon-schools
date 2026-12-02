@@ -21,6 +21,10 @@ draws one flat list of bars and none of these. Rule 4 holds: a visual types no f
   ($M as "$1,246.6 million", % as "11.0%", the chart's unit otherwise). An annotation needs at least one derived
   row; it is labelled "our estimate" if any of them is `kind: est`, else "our sum", and its DER tags are added on
   the visual's own page.
+- A panel or bar note may link to a heading in a `topics/` or `people/` file, `[text](topics/<file>.md#<id>)`: the
+  renderer turns it into a link to that page (the chart is spliced into the page as HTML, so the page's own Markdown
+  link handling doesn't reach it), and the check fails if the file or heading doesn't exist. The text version
+  keeps the link.
 - A bar's group shows on its row, or once in the panel heading when every bar in the panel shares it.
 - Embedded, a chart shows panel and bar notes and annotations without citation chips; chart-level `notes` stay on
   its own page.

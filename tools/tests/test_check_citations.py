@@ -307,6 +307,14 @@ class CheckCitations(ArchiveTest):
                 }
             ],
         }
+        self.write(
+            "analysis/topics/t.md",
+            "---\nsummary: >\n  T.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
+            "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
+        )
+        ok["panels"][0]["bars"][1]["note"] = (
+            "Noted [SRC:gov/test_page.html]; see [why](topics/t.md#whether-grants-fill-the-12-billion)."
+        )
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
         r = self.run_tool("check_citations.py")
@@ -323,11 +331,17 @@ class CheckCitations(ArchiveTest):
                 "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
             },
         ]
-        panel = {"title": "", "note": "Has {data/h/gone} [SRC:gov/test_page.html].", "bars": bad_bars}
+        panel = {
+            "title": "",
+            "note": "Has {data/h/gone} [SRC:gov/test_page.html], [a](topics/t.md#nope) and [b](data/h.md).",
+            "bars": bad_bars,
+        }
         visual(dict(ok, id="bad", panels=[panel], bars=[{"ref": "data/h/t", "label": "C", "group": "G"}]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 10, out
+        assert r.returncode == 1 and out.count("ERROR") == 12, out
+        assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
+        assert "links to data/h.md; a visual links to a topics/ or people/ file" in out, out
         assert "bad.json: a bars visual needs a column, a unit and bars, either in `bars` or in `panels`" in out, out
         assert "bad.json: a panel needs a title and bars" in out and "panel '' has more than one `line`" in out, out
         assert "text ref 'data/h/gone' doesn't point to a row" in out, out
