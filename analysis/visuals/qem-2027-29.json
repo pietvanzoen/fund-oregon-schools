@@ -6,42 +6,37 @@
   "column": "amount_billion",
   "unit": "billion",
   "subtitle": "Billions of dollars, not adjusted for inflation.",
-  "panels": [
+  "bars": [
     {
-      "title": "What the Quality Education Commission says is needed",
-      "note": "The commission's August 2026 estimates of what the state would pay for core K-12 education count other state money as well as the State School Fund [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]. The bar's first two parts, {data/qem_gap/qem-2027-29-status-quo} together, are the cost to keep 2025-27 service levels: the State School Fund's current service level of {data/qem_gap/qem-2027-29-ssf-csl}, a Department of Administrative Services estimate, plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money [SRC:ode/qec/2026_qem_report.pdf p.103]. Reaching the state's quality goals takes {data/qem_gap/qem-2027-29-full-above-status-quo} more than that, {data/qem_gap/qem-2027-29-full} in all [SRC:ode/qec/2026_qem_report.pdf p.117]. The commission says the {data/qem_gap/qem-2027-29-non-ssf-remainder} remains to be covered by other state money or by reductions in the services provided [SRC:ode/qec/2026_qem_report.pdf p.13], and leaves to the Legislature which state money counts [SRC:ode/qec/2026_qem_report.pdf p.117]; see [Whether state grants can fill the $1.2 billion](topics/quality-education-model.md#whether-state-grants-can-fill-the-12-billion). Figures are rounded, so the parts don't add up exactly [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].",
-      "bars": [
+      "ref": "data/qem_gap/qem-2027-29-full",
+      "label": "2027-29 cost to meet the state's goals, estimate",
+      "group": "Estimated cost",
+      "style": "estimate",
+      "parts": [
         {
-          "ref": "data/qem_gap/qem-2027-29-full",
-          "label": "Cost to meet the state's goals",
-          "group": "Estimated cost",
-          "style": "estimate",
-          "parts": [
-            {
-              "ref": "data/qem_gap/qem-2027-29-ssf-csl",
-              "label": "State School Fund current service level",
-              "style": "estimate"
-            },
-            {
-              "ref": "data/qem_gap/qem-2027-29-non-ssf-remainder",
-              "label": "other state money the commission counts",
-              "style": "broad"
-            },
-            {
-              "ref": "data/qem_gap/qem-2027-29-full-above-status-quo",
-              "label": "more to reach the state's goals",
-              "style": "added"
-            }
-          ]
+          "ref": "data/qem_gap/qem-2027-29-ssf-csl",
+          "label": "State School Fund current service level",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/qem_gap/qem-2027-29-non-ssf-remainder",
+          "label": "other state money the commission counts",
+          "style": "broad"
+        },
+        {
+          "ref": "data/qem_gap/qem-2027-29-full-above-status-quo",
+          "label": "more to reach the state's goals",
+          "style": "added"
         }
-      ]
+      ],
+      "note": "The Quality Education Commission's August 2026 estimate, counting other state money as well as the State School Fund [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]. Its first two parts, {data/qem_gap/qem-2027-29-status-quo} together, are the cost to keep 2025-27 service levels; the current service level in them is the Department of Administrative Services' estimate [SRC:ode/qec/2026_qem_report.pdf p.103]. Figures are rounded, so the parts don't add up exactly [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117]."
     }
   ],
   "notes": [
     "The current service level is the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2].",
-    "The commission's two estimates are core K-12 state funding, the State School Fund and other state money; its estimate for keeping 2025-27 service levels is the State School Fund's current service level plus other state money [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].",
     "Other state money is the line the report calls \"Remaining Non-SSF State Funds for Status Quo Core K-12 Education Funding\" [SRC:ode/qec/2026_qem_report.pdf p.103].",
-    "The commission leaves what counts as adequate to the Legislature [SRC:ode/qec/2026_qem_report.pdf p.117].",
+    "The commission says the {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money remains to be covered by other state money or by reductions in the services provided [SRC:ode/qec/2026_qem_report.pdf p.13]; see [Whether state grants can fill the $1.2 billion](topics/quality-education-model.md#whether-state-grants-can-fill-the-12-billion).",
+    "The commission leaves to the Legislature which state money counts toward what is adequate [SRC:ode/qec/2026_qem_report.pdf p.117].",
     "The Legislature's Joint Committee on Public Education Appropriation found in November 2025 that 2025-27 funding, $11.4 billion for the State School Fund and $2.2 billion of state grants, effectively closed the gap against the $13.5 billion of state funding that the commission's 2024 report said was needed to fully implement the Quality Education Model in 2025-27. It also said problems with the model and the process behind it put the model's dollar figure in doubt [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]."
   ]
 }

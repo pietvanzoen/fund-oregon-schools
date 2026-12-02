@@ -1,34 +1,32 @@
 {
   "id": "ssf-history",
   "kind": "bars",
-  "title": "State School Fund by two-year budget, billions of dollars, not adjusted for inflation",
+  "title": "State School Fund by two-year budget",
   "description": "Bar chart of Oregon's State School Fund: the 2023-25 legislatively approved and 2025-27 adopted budgets, and the 2027-29 current service level estimate.",
   "column": "amount_billion",
   "unit": "billion",
+  "subtitle": "Billions of dollars, not adjusted for inflation.",
   "bars": [
     {
       "ref": "data/ssf_history/ssf-2023-25-approved",
-      "label": "2023-25",
+      "label": "2023-25 budget, approved",
       "group": "Legislatively approved budget",
-      "style": "budgeted"
+      "style": "budgeted",
+      "note": "The legislatively approved budget: the adopted budget updated by later legislative sessions and Emergency Board actions [SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.6] [SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.20]."
     },
     {
       "ref": "data/ssf_history/ssf-2025-27-adopted",
-      "label": "2025-27",
+      "label": "2025-27 budget, adopted",
       "group": "Adopted budget",
-      "style": "budgeted"
+      "style": "budgeted",
+      "note": "Part of the 2025-27 budget adopted by the Legislature in June 2025 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]."
     },
     {
       "ref": "data/ssf_history/ssf-2027-29-csl",
-      "label": "2027-29",
+      "label": "2027-29 current service level, estimate",
       "group": "Current service level estimate",
-      "style": "estimate"
+      "style": "estimate",
+      "note": "Not a budget the Legislature passed: estimated by the Department of Administrative Services, August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103], the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2]."
     }
-  ],
-  "notes": [
-    "The 2023-25 figure is the legislatively approved budget: the adopted budget updated by later legislative sessions and Emergency Board actions [SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.6] [SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.20].",
-    "2027-29 is the current service level estimate, not a budget the Legislature passed [SRC:ode/qec/2026_qem_report.pdf p.103].",
-    "The current service level is the cost of continuing existing programs, updating the last budget for pay, benefits, pension rates, inflation and enrollment [SRC:gov/press/2024_ssf-csl-proposal.html] [SRC:ode/qec/2026_qem_report.pdf p.111] [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.2].",
-    "The figure shown is the Department of Administrative Services' estimate in the Quality Education Commission's 2026 Quality Education Model report, dated August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.13] [SRC:ode/qec/2026_qem_report.pdf p.103]."
   ]
 }

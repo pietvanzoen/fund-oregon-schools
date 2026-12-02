@@ -267,16 +267,18 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
-    def test_visual_panels(self):
-        # panels, styles, a stacked bar's parts, a line, cited notes, and {ref} text filled from rows
+    def test_visual_bars(self):
+        # styles, a stacked bar's parts, cited footnotes and notes, {ref} text filled from rows; no panels, lines or
+        # annotations (adr/20261202-2144-simpler-bar-charts.md)
         self.write(
             "analysis/data/h.csv",
             "id,amount_billion,source\nt,1.5,[SRC:gov/test_page.html]\np1,1.2,[SRC:gov/test_page.html]\n"
             "p2,0.3,[SRC:gov/test_page.html]\nlow,1.0,[SRC:gov/test_page.html]\n",
         )
         self.write(
-            "analysis/derived/z.csv",
-            "id,value,unit,kind,label,method,inputs,assumptions\nd,0.3,$B,derived,D,t - p1,data/h.csv,\n",
+            "analysis/topics/t.md",
+            "---\nsummary: >\n  T.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
+            "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
         )
         ok = {
             "id": "ok",
@@ -285,36 +287,22 @@ class CheckCitations(ArchiveTest):
             "description": "D",
             "column": "amount_billion",
             "unit": "billion",
-            "panels": [
+            "notes": ["Counts {data/h/p2} more [SRC:gov/test_page.html]."],
+            "bars": [
+                {"ref": "data/h/p1", "label": "A, adopted", "group": "G", "style": "proposed"},
                 {
-                    "title": "One",
-                    "note": "Counts {data/h/p2} more [SRC:gov/test_page.html].",
-                    "bars": [
-                        {"ref": "data/h/p1", "label": "A", "group": "G", "style": "proposed", "line": "A line"},
-                        {
-                            "ref": "data/h/t",
-                            "label": "B",
-                            "group": "G",
-                            "style": "broad",
-                            "note": "Noted [SRC:gov/test_page.html].",
-                            "annotation": "{derived/z/d} above A",
-                            "parts": [
-                                {"ref": "data/h/p1", "label": "P1", "style": "estimate"},
-                                {"ref": "data/h/p2", "label": "P2"},
-                            ],
-                        },
+                    "ref": "data/h/t",
+                    "label": "B, estimate",
+                    "group": "G",
+                    "style": "broad",
+                    "note": "Noted [SRC:gov/test_page.html]; see [why](topics/t.md#whether-grants-fill-the-12-billion).",
+                    "parts": [
+                        {"ref": "data/h/p1", "label": "P1", "style": "estimate"},
+                        {"ref": "data/h/p2", "label": "P2", "style": "added"},
                     ],
-                }
+                },
             ],
         }
-        self.write(
-            "analysis/topics/t.md",
-            "---\nsummary: >\n  T.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
-            "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
-        )
-        ok["panels"][0]["bars"][1]["note"] = (
-            "Noted [SRC:gov/test_page.html]; see [why](topics/t.md#whether-grants-fill-the-12-billion)."
-        )
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
         r = self.run_tool("check_citations.py")
@@ -325,30 +313,24 @@ class CheckCitations(ArchiveTest):
                 "ref": "data/h/t",
                 "label": "B",
                 "group": "G",
-                "line": "y",
-                "note": "Uncited.",
-                "annotation": "{data/h/p2} more [SRC:gov/test_page.html]",
+                "note": "Uncited, with [a](topics/t.md#nope) and [b](data/h.md).",
+                "annotation": "{data/h/p2} more",
                 "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
             },
         ]
-        panel = {
-            "title": "",
-            "note": "Has {data/h/gone} [SRC:gov/test_page.html], [a](topics/t.md#nope) and [b](data/h.md).",
-            "bars": bad_bars,
-        }
-        visual(dict(ok, id="bad", panels=[panel], bars=[{"ref": "data/h/t", "label": "C", "group": "G"}]))
+        bad = dict(ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} [SRC:gov/test_page.html]."])
+        visual(dict(bad, panels=[]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 12, out
+        assert r.returncode == 1 and out.count("ERROR") == 10, out
+        assert "bad.json: bar charts have no panels; put the bars in `bars`" in out, out
+        assert "bar data/h/p1: no `line`" in out and "bar data/h/t: no `annotation`" in out, out
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
         assert "links to data/h.md; a visual links to a topics/ or people/ file" in out, out
-        assert "bad.json: a bars visual needs a column, a unit and bars, either in `bars` or in `panels`" in out, out
-        assert "bad.json: a panel needs a title and bars" in out and "panel '' has more than one `line`" in out, out
         assert "text ref 'data/h/gone' doesn't point to a row" in out, out
         assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
-        assert "an annotation takes no citation" in out and "it needs a {derived/<topic>/<id>}" in out, out
 
 
 if __name__ == "__main__":
