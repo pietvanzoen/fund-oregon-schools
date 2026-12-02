@@ -56,8 +56,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      group. A bar chart's bars sit in `bars`, or in titled `panels` (one shared scale); a bar may take a `style`
      (`budgeted`, `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row), a dashed `line` at its
      value, a cited `note` and an `annotation`. Text never types a figure: `{data/<file>/<id>}` or
-     `{derived/<topic>/<id>}` is filled from the row, and an annotation, our figure, is labelled "our sum" or "our
-     estimate" from its derived rows' `kind`. A note may link to a heading in a topic or profile,
+     `{derived/<topic>/<id>}` is filled from the row, and an annotation, our figure, is labelled "sum" or "estimate"
+     ("our" is read aloud but not shown, as on DER chips) from its derived rows' `kind`. A note may link to a heading in a topic or profile,
      `[text](topics/<file>.md#<heading-id>)`. Embedded in a page, a visual shows its panel and bar notes and
      annotations without citations, not its chart-level `notes`, and links to its own page, which has all of them
      with citations. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,

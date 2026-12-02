@@ -345,7 +345,7 @@ function barsHtml(v, here) {
         : "") +
       (b.note ? `<span class="viz-note">${vizLinks(esc(b.note))}</span>` : "") +
       (b.annotation
-        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation)}</span>`}</span>` // on its own page the DER chips say "our sum" or "our estimate" and link to the row
+        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation).replace("our ", '<span class="vh">our </span>')}</span>`}</span>` // on its own page the DER chips say "sum" or "estimate" and link to the row
         : "") +
       `</td></tr>`
     );
@@ -567,7 +567,8 @@ function citeCard(kind, body) {
       url: `${BLOB}analysis/derived/${body.split("/")[0]}.csv`,
       lines: [r.method && `Method: ${r.method}`, r.assumptions && `Assumes: ${r.assumptions}`].filter(Boolean),
       icon: "calc",
-      chip: est ? "our estimate" : "our sum",
+      chip: est ? "estimate" : "sum",
+      sr: "our ", // read aloud, not shown: the chip stays short, the card says "Our estimate"
       cls: "der",
     };
   }
@@ -687,7 +688,7 @@ class Page {
       const id = this.card(`cite:${kind}:${body.trim()}`, c);
       const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"`;
       const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
-      const chip = `<span class="nw">${icon(c.icon)}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
+      const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
       return c.url
         ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
         : `<span ${attrs} tabindex="0">${chip}</span>`;
