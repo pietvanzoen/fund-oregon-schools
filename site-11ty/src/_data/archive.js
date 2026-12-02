@@ -334,7 +334,7 @@ function barsHtml(v, here) {
       `<th scope="row">${shared ? "" : `<span class="viz-tag">${sw(style, 1)}${esc(b.group)}</span>`}<span class="viz-name">${esc(b.label)}</span></th>` +
       `<td><span class="viz-value">${esc(money(r))}</span><span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
       (b.parts
-        ? `<span class="viz-parts">${b.parts.map((x) => `<span>${sw(x.style || style, 1)}${esc(x.label)} ${esc(money(rowOf(v, x.ref)))}</span>`).join("")}</span>`
+        ? `<span class="viz-parts">${b.parts.map((x) => `<span>${sw(x.style || style, 1)}${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span>`).join("")}</span>`
         : "") +
       (b.note ? `<span class="viz-note">${esc(b.note)}</span>` : "") +
       (b.annotation

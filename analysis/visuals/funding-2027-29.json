@@ -8,7 +8,7 @@
   "subtitle": "Billions of dollars, not adjusted for inflation. Both panels use the same scale.",
   "panels": [
     {
-      "title": "State School Fund only",
+      "title": "What the State School Fund covers",
       "note": "All three bars are the State School Fund alone [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1] [SRC:gov/budget/2027-29_gb_education.pdf p.2] [SRC:ode/qec/2026_qem_report.pdf p.103].",
       "bars": [
         {
@@ -29,7 +29,7 @@
         },
         {
           "ref": "data/qem_gap/qem-2027-29-ssf-csl",
-          "label": "Cost to keep today's programs",
+          "label": "Cost to keep 2025-27 service levels",
           "group": "Estimated cost",
           "style": "estimate",
           "note": "Current service level. Dept. of Administrative Services, Aug. 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "title": "State School Fund plus other state money",
-      "note": "Quality Education Commission, August 2026. These estimates count {data/qem_gap/qem-2027-29-non-ssf-remainder} of state money outside the fund, so they are not like-for-like with the bars above [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103].",
+      "title": "What the commission says is needed",
+      "note": "Quality Education Commission, August 2026. These estimates count {data/qem_gap/qem-2027-29-non-ssf-remainder} of state money outside the fund, so they are not like-for-like with the bars above [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]. The first bar is the State School Fund current service level above plus that other state money [SRC:ode/qec/2026_qem_report.pdf p.103].",
       "bars": [
         {
           "ref": "data/qem_gap/qem-2027-29-status-quo",
@@ -47,8 +47,8 @@
           "group": "Estimated cost",
           "style": "broad",
           "parts": [
-            { "ref": "data/qem_gap/qem-2027-29-ssf-csl", "label": "State School Fund", "style": "estimate" },
-            { "ref": "data/qem_gap/qem-2027-29-non-ssf-remainder", "label": "other state money" }
+            { "ref": "data/qem_gap/qem-2027-29-ssf-csl", "label": "State School Fund, as above", "style": "estimate" },
+            { "ref": "data/qem_gap/qem-2027-29-non-ssf-remainder", "label": "other state money the commission counts" }
           ]
         },
         {
