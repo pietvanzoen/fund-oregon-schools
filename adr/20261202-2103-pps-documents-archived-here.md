@@ -1,6 +1,6 @@
 # PPS documents are archived here like any other source; the PPS archive is a finding aid
 
-Status: accepted (2026-12-02, PR #N)
+Status: accepted (2026-12-02, PR #265)
 
 ## Context
 Portland Public Schools material was cited from the PPS rightsizing archive (timaelliott/save-our-schools) as
