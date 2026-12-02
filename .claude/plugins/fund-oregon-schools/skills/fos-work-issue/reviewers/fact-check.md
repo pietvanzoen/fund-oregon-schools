@@ -69,7 +69,7 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     points to the row its `label` and `group` describe (the right year, stage and measure), the title and unit match
     those rows, and any value we calculated is a derived row, not a number typed into the file. A bar's `parts`
     together are what its row measures (the same total, split as the source splits it); its `style` fits what the
-    row is (budgeted, proposed, estimated cost, broader scope); each `{ref}` in a note or annotation reads true with
+    row is (budgeted, proposed, estimated cost, broader scope, an added amount); each `{ref}` in a note or annotation reads true with
     the row's value filled in; and an annotation's "our sum" or "our estimate" fits its rows' `kind`. A diagram: every box
     and arrow says only what its own citation supports at the cited page or section (an arrow's direction too); a
     path no source confirms is marked `open` rather than cited to something that doesn't say it; and nothing drawn

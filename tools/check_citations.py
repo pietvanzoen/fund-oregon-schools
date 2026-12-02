@@ -80,7 +80,7 @@ ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
-BAR_STYLES = ("budgeted", "proposed", "estimate", "broad")
+BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
 
 

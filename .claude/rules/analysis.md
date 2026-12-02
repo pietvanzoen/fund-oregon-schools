@@ -54,7 +54,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
      out, and the maintainer chooses which. Colour is never the only way to tell bars apart: each bar names its
      group. A bar chart's bars sit in `bars`, or in titled `panels` (one shared scale); a bar may take a `style`
-     (`budgeted`, `proposed`, `estimate`, `broad`), `parts` that add up to it (each a row), a dashed `line` at its
+     (`budgeted`, `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row), a dashed `line` at its
      value, a cited `note` and an `annotation`. Text never types a figure: `{data/<file>/<id>}` or
      `{derived/<topic>/<id>}` is filled from the row, and an annotation, our figure, is labelled "our sum" or "our
      estimate" from its derived rows' `kind`. A note may link to a heading in a topic or profile,

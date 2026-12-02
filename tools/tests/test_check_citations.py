@@ -345,7 +345,7 @@ class CheckCitations(ArchiveTest):
         assert "bad.json: a bars visual needs a column, a unit and bars, either in `bars` or in `panels`" in out, out
         assert "bad.json: a panel needs a title and bars" in out and "panel '' has more than one `line`" in out, out
         assert "text ref 'data/h/gone' doesn't point to a row" in out, out
-        assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad" in out, out
+        assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
         assert "an annotation takes no citation" in out and "it needs a {derived/<topic>/<id>}" in out, out

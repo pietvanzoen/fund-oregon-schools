@@ -243,6 +243,7 @@ const vizLinks = (s) =>
     if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
     return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
   });
+const andList = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join("; ")}; and ${a.at(-1)}`);
 const noCites = (s) => s.replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
@@ -278,7 +279,7 @@ function visualText(v) {
     const bar = (b, p) =>
       `${esc(b.label)} (${esc(b.group)}${p.title ? `, ${esc(p.title)}` : ""}): ${esc(money(rowOf(v, b.ref)))}.` +
       (b.parts
-        ? ` Made up of ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join(", and ")}.`
+        ? ` Made up of ${andList(b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`))}.`
         : "") +
       (b.note ? ` ${vizLinks(esc(noCites(b.note)))}` : "") +
       (b.line ? ` Drawn as a dashed line: ${esc(b.line)}.` : "") +

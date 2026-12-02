@@ -220,7 +220,8 @@ th{font-weight:600}
 .chart{margin:16px 0 0;padding:18px 22px 8px}
 .chart-title{font-size:16px;font-weight:600;margin:0 0 12px}
 /* Bars (adr/20261201-2302-bars-in-panels-without-charts-css.md): a table, one tbody per panel, bar length = --size of a
-   shared scale. Encodings: slate = budgeted, blue = proposed, outline = estimate, hatched outline = broader scope */
+   shared scale. Encodings: slate = budgeted, blue = proposed, outline = estimate, hatched outline = broader scope,
+   dotted outline = an added amount */
 .viz-bars,.viz-key,.viz-swatch{--slate:var(--muted);--est-fill:#e6ecf5;--hatch:repeating-linear-gradient(135deg,var(--deep) 0 2px,var(--est-fill) 2px 7px)}
 .viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
 .viz-key{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;line-height:1.4}
@@ -249,10 +250,12 @@ th{font-weight:600}
 .viz-row--tagged .viz-value{top:25px} /* level with the name, below the tag */
 .viz-track{position:relative;height:22px}
 .viz-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);display:flex;border-radius:3px;overflow:hidden}
-.viz-row--estimate .viz-bar,.viz-row--broad .viz-bar{border:2px solid var(--deep)}
+.viz-row--estimate .viz-bar,.viz-row--broad .viz-bar,.viz-row--added .viz-bar{border:2px solid var(--deep)}
+.viz-swatch--added{border:2px solid var(--deep)}
 .viz-seg+.viz-seg{border-left:2px solid var(--deep)}
 .viz-seg--budgeted{background:var(--slate)}.viz-seg--proposed{background:var(--blue)}
 .viz-seg--estimate{background:var(--est-fill)}.viz-seg--broad{background:var(--hatch)}
+.viz-seg--added,.viz-swatch--added{background:radial-gradient(var(--deep) 1px,transparent 1.6px) 0 0/6px 6px,var(--white)} /* an amount on top of the others, no funding source given */
 /* a bar marked `line`: one dashed segment per row of its panel, at that bar's value */
 .viz-panel[style*="--ref"] .viz-track::after{content:"";position:absolute;left:calc(var(--ref) * 100%);top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
 .viz-parts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;line-height:1.4}

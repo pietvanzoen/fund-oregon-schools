@@ -9,12 +9,17 @@ School Fund only, and fund plus other state money), bars told apart by fill (bud
 broader scope), a dashed line at the Governor's proposal, a short note under each bar, our sums under two bars and
 the commission's status quo drawn as the State School Fund plus about $1.2 billion of other state money. Charts.css
 draws one flat list of bars and none of these. Rule 4 holds: a visual types no figure of its own.
+In review the maintainer chose to draw the commission's panel as one bar to the full model's $16.21 billion, in
+three parts: the State School Fund current service level, the other state money that brings it to the status quo
+($13.78 billion), and the $2.42 billion more the commission says reaching the goals takes. That last part has no
+funding source in the report, so it gets its own style.
 
 ## Decision
 `kind: bars` gets optional fields, and the site draws every bar chart with its own CSS (no Charts.css):
 - `panels`: `[{title, note, bars}]`, one `tbody` each, one scale for all of them (the largest bar rounded up to a
   whole unit). A one-panel chart keeps the flat `bars` list.
-- Per bar: `style` (`budgeted`, `proposed`, `estimate`, `broad`; default `budgeted`), `parts` (`[{ref, label,
+- Per bar: `style` (`budgeted`, `proposed`, `estimate`, `broad`, `added`; default `budgeted`; `added` is an amount on top of
+  the parts before it with no funding source given, drawn dotted), `parts` (`[{ref, label,
   style}]`, a stacked bar; the check fails if they don't add up to the bar's row, within rounding), `line` (a dashed
   line at this bar's value in its panel; the text is its key entry), `note` (cited) and `annotation` (our figure).
 - `{data/<file>/<id>}` and `{derived/<topic>/<id>}` in a note or annotation are filled from the row at build time
