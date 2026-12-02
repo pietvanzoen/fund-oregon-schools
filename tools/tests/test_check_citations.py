@@ -268,7 +268,7 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
     def test_visual_bars(self):
-        # styles, a stacked bar's parts, cited footnotes and notes, {ref} text filled from rows; no panels, lines or
+        # styles, a stacked bar's parts, cited bar notes and chart notes, {ref} text filled from rows; no panels, lines or
         # annotations (adr/20261202-2144-simpler-bar-charts.md)
         self.write(
             "analysis/data/h.csv",

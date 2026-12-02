@@ -13,8 +13,8 @@ job is to make the comparison visual, and text around it negates that. Pages tha
   a power of ten, at most nine lines; the subtitle states it), and for each bar a label that says what kind of figure
   it is ("2025-27 budget, adopted", "2027-29 current service level, estimate") and its value. Bars sit in `bars`.
 - No key, except a list under a stacked bar naming its `parts`: hatched and dotted fills have no label of their own.
-- One list under the chart is both its notes and its text version: each bar's label, value, `parts` and `note`, in
-  the bars' order, then the chart's `notes`. Embedded, it sits in a collapsed "Notes and text version" section without
+- One section under the chart is both its notes and its text version: each bar's label, value and `note`, in the bars'
+  order (a stacked bar's parts are already listed under it, as text), then the chart's `notes`. Embedded, it sits in a collapsed "Notes and text version" section without
   citations; on the chart's own page it's open and cited. Labels carry no footnote numbers: the list starts each
   item with the bar's label. A flow keeps its separate text version.
 - Bar note or chart note, never both: what a reader needs to read a bar (who produced the figure, its status, what it

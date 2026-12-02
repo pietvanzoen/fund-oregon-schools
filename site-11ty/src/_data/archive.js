@@ -286,8 +286,8 @@ function visualText(v) {
 }
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
-// figure its bar is, so colour is never the only cue. Under it, one list is both the notes and the text version:
-// each bar's label, value and note, then the chart's notes; collapsed where the chart is embedded, open on its own page.
+// figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
+// each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
   const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
   // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
@@ -315,7 +315,7 @@ function barsHtml(v, here) {
     );
   };
   const list =
-    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.parts ? ` Made up of ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join("; ")}.` : ""}${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
