@@ -2,6 +2,7 @@
 
 Status: accepted (2026-12-01, PR #257). Supersedes the Charts.css part of
 [20261125-0411-visuals-as-derived-entities.md](20261125-0411-visuals-as-derived-entities.md).
+Superseded by [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md).
 
 ## Context
 The `funding-2027-29` chart (#254) was redesigned in Claude Design ("option 1b"): two panels on one scale (State
