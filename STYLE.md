@@ -97,7 +97,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   "would have" done something; a proposal "would" do it; a law "does" it.
 - **Note an absence only where its presence would be expected.** A budget that draws on no reserve in a year with no
   downturn is normal; say what it does instead.
-  - Yes: "For the Education Stability Fund, it lists only the lottery deposits the constitution requires."
+  - Yes: "The budget expects $347.3 million of lottery money, the Education Stability Fund's 18% share of lottery
+    transfers, to go into the fund in 2027-29."
   - No: "The budget names no withdrawal from the Education Stability Fund's principal."
 - **Say plainly what's known and what isn't.** No hedge words ("appears to", "seems", "may possibly").
   - Yes: "The Oregon Department of Education has not published 2027-29 estimates. The latest, from March 2026, …"
