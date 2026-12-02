@@ -54,16 +54,20 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
      column, or `derived/<topic>/<id>`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
-     out, and the maintainer chooses which. Colour is never the only way to tell bars apart: each bar names its
-     group. A bar chart's bars sit in `bars`, or in titled `panels` (one shared scale); a bar may take a `style`
-     (`budgeted`, `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row), a dashed `line` at its
-     value, a cited `note` and an `annotation`. Text never types a figure: `{data/<file>/<id>}` or
-     `{derived/<topic>/<id>}` is filled from the row, and an annotation, our figure, is labelled "sum" or "estimate"
-     ("our" is read aloud but not shown, as on DER chips) from its derived rows' `kind`. A note may link to a heading in a topic or profile,
-     `[text](topics/<file>.md#<heading-id>)`. Embedded in a page, a visual shows its panel and bar notes and
-     annotations without citations, not its chart-level `notes`, and links to its own page, which has all of them
-     with citations. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
-     `adr/20261201-2302-bars-in-panels-without-charts-css.md`.
+     out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
+     and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;
+     colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
+     `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
+     lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
+     and what it measures. Background (a report's line name, a finding about the estimate, a
+     pointer to another chart) is a chart-level note;
+     a fact goes in one or the other, never both. Text never types a figure: `{data/<file>/<id>}` or
+     `{derived/<topic>/<id>}` is filled from the row. A note may link to a heading in a topic or profile,
+     `[text](topics/<file>.md#<heading-id>)`. Under the chart, one section is both its notes and its text
+     version: each bar's label, value and note, then the chart-level notes (a
+     stacked bar's parts are listed under it). Embedded in a page it's collapsed and
+     without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
+     `adr/20261202-2144-simpler-bar-charts.md`.
    - Outside `topics/`, our figures go in their own sentences, marked "our sum" or "our estimate" with
      the DER tag; inference elsewhere starts its own paragraph or list item with "Analysis:". The site shows that
      marker, and a topic's `## Analysis` section, as "Our analysis"; files keep "Analysis:" (#167).

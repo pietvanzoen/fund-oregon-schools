@@ -230,8 +230,6 @@ function rowOf(v, ref) {
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
     : { value: r[v.column], unit: v.unit, cite: r.source };
 }
-const barPanels = (v) => v.panels || [{ bars: v.bars || [] }];
-const allBars = (v) => barPanels(v).flatMap((p) => p.bars);
 const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
   r.unit === "%"
@@ -244,16 +242,9 @@ const vizLinks = (s) =>
     if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
     return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
   });
-const andList = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join("; ")}; and ${a.at(-1)}`);
-const noCites = (s) => s.replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
 const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
-// An annotation is our figure: "our estimate" if any row it uses rests on assumptions, else "our sum"
-const annotKind = (v, text) =>
-  [...(text || "").matchAll(REF_RE)].some(([, ref]) => rowOf(v, ref).kind === "est") ? "our estimate" : "our sum";
-const annotTags = (text) =>
-  [...(text || "").matchAll(REF_RE)].filter(([, r]) => r.startsWith("derived/")).map(([, r]) => `[DER:${r.slice(8)}]`);
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -262,9 +253,8 @@ const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 const visualTags = (v) => [
   ...new Set(
     [
-      ...allBars(v).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
-      ...barPanels(v).map((p) => p.note || ""),
-      ...allBars(v).flatMap((b) => [b.note || "", ...annotTags(b.annotation)]),
+      ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
+      ...(v.bars || []).map((b) => b.note || ""),
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
@@ -272,26 +262,10 @@ const visualTags = (v) => [
   ),
 ];
 
-// The text version, generated from the same file so it can't disagree with the picture: a list, since it's mostly listing
+// A flow's text version, generated from the same file so it can't disagree with the picture
 function visualText(v) {
   const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
-  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(n))))}` : "";
-  if (v.kind === "bars") {
-    const bar = (b, p) =>
-      `${esc(b.label)} (${esc(b.group)}${p.title ? `, ${esc(p.title)}` : ""}): ${esc(money(rowOf(v, b.ref)))}.` +
-      (b.parts
-        ? ` Made up of ${andList(b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`))}.`
-        : "") +
-      (b.note ? ` ${vizLinks(esc(noCites(b.note)))}` : "") +
-      (b.line ? ` Drawn as a dashed line: ${esc(b.line)}.` : "") +
-      (b.annotation ? ` ${esc(annotKind(v, b.annotation).replace(/^o/, "O"))}: ${esc(fill(v, b.annotation))}.` : "");
-    const items = barPanels(v).map((p) =>
-      p.title
-        ? `<strong>${esc(p.title)}</strong>${p.note ? `. ${vizLinks(esc(noCites(fill(v, p.note))))}` : ""}${li(p.bars.map((b) => bar(b, p)))}`
-        : p.bars.map((b) => bar(b, p)),
-    );
-    return li(items.flat()) + notes;
-  }
+  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
     li(
@@ -311,23 +285,17 @@ function visualText(v) {
   );
 }
 
-// Bars as a table drawn with our own CSS (adr/20261201-2302-bars-in-panels-without-charts-css.md): a panel is a tbody,
-// one scale for all panels, starting at $0. Each bar names its group in text (row tag, or the panel heading when every
-// bar in the panel shares it), so colour and pattern are never the only cue.
+// Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
+// figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
+// each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
-  const panels = barPanels(v);
-  const scale = Math.ceil(Math.max(...allBars(v).map((b) => Number(rowOf(v, b.ref).value))));
-  const sw = (style, sm) =>
-    `<span class="viz-swatch viz-swatch--${style}${sm ? " viz-swatch--sm" : ""}" aria-hidden="true"></span>`;
-  const key = [];
-  for (const b of allBars(v))
-    if (!key.some((k) => k.group === b.group))
-      key.push({ group: b.group, html: `${sw(b.style || "budgeted")}${esc(b.group)}` });
-  const broad = panels.find((p) => p.bars.some((b) => b.style === "broad"));
-  if (broad?.title) key.push({ html: `${sw("broad")}Hatched: ${esc(broad.title)}` });
-  for (const b of allBars(v).filter((b) => b.line))
-    key.push({ html: `${sw("line")}Dashed line: ${esc(b.line)}, ${esc(money(rowOf(v, b.ref)))}` });
-  const row = (b, shared) => {
+  const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
+  // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
+  const mag = 10 ** Math.floor(Math.log10(max / 9));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
+  const top = Math.ceil(max / step) * step;
+  const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
+  const row = (b) => {
     const r = rowOf(v, b.ref);
     const style = b.style || "budgeted";
     const segs = (b.parts || [{ ref: b.ref }])
@@ -337,44 +305,27 @@ function barsHtml(v, here) {
       )
       .join("");
     return (
-      `<tr class="viz-row viz-row--${style}${shared ? "" : " viz-row--tagged"}" style="--size:${(Number(r.value) / scale).toFixed(4)}">` +
-      `<th scope="row">${shared ? "" : `<span class="viz-tag">${sw(style, 1)}${esc(b.group)}</span>`}<span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th>` +
-      `<td><span class="viz-value">${esc(money(r))}</span><span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
-      (b.parts
-        ? `<span class="viz-parts">${b.parts.map((x) => `<span>${sw(x.style || style, 1)}${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span>`).join("")}</span>`
-        : "") +
-      (b.note ? `<span class="viz-note">${vizLinks(esc(b.note))}</span>` : "") +
-      (b.annotation
-        ? `<span class="viz-annot"><span>${esc(fill(v, b.annotation))}</span>${here ? annotTags(b.annotation).join(" ") : `<span class="viz-oursum">${annotKind(v, b.annotation).replace("our ", '<span class="vh">our&nbsp;</span>')}</span>`}</span>` // on its own page the DER chips say "sum" or "estimate" and link to the row
+      `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
+      (b.parts // hatched and dotted parts have no label of their own, so they're named here
+        ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span></li>`).join("")}</ul>`
         : "") +
       `</td></tr>`
     );
   };
+  const list =
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    (v.notes?.length
+      ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
+      : "");
   return (
-    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
-    `<ul class="viz-key" aria-label="Key">${key.map((k) => `<li>${k.html}</li>`).join("")}</ul>` +
-    `<table class="viz-bars"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
-    panels
-      .map((p) => {
-        const groups = new Set(p.bars.map((b) => b.group));
-        const shared = p.title && groups.size === 1;
-        const line = p.bars.find((b) => b.line);
-        return (
-          `<tbody class="viz-panel"${line ? ` style="--ref:${(Number(rowOf(v, line.ref).value) / scale).toFixed(4)}"` : ""}>` +
-          (p.title
-            ? `<tr class="viz-panel-head"><th scope="rowgroup" colspan="2"><span class="viz-panel-title">${esc(p.title)}</span>` +
-              (shared
-                ? `<span class="viz-panel-group">${sw(p.bars[0].style || "budgeted")}${esc(p.bars[0].group)}</span>`
-                : "") +
-              (p.note ? `<span class="viz-panel-note">${vizLinks(esc(fill(v, p.note)))}</span>` : "") +
-              `</th></tr>`
-            : "") +
-          p.bars.map((b) => row(b, shared)).join("") +
-          `</tbody>`
-        );
-      })
-      .join("") +
-    `</table>`
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
+    `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
+    `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
+    (here
+      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
+      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
   ); // the rows' sources are listed on the chart's own page, under Sources
 }
 
@@ -511,15 +462,15 @@ function visualHtml(id, here) {
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
-    (here && v.notes?.length
+    (here && v.notes?.length && v.kind !== "bars" // a bar chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here && v.kind === "flow"
+    (here || v.kind === "bars" // a flow's page lists each step; a bar chart's notes are its text version
       ? ""
-      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) + // a flow's page lists each step instead
+      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind !== "bars" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }
