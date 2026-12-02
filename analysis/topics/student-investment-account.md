@@ -41,7 +41,7 @@ The archive can say less about results than about spending, for three reasons:
 - From the department's reports: there are only two years of target data (2023-24 and 2024-25)
   [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.39], and the department paused adding years to the targets in
   2025 in anticipation of Senate Bill 141 (2025), the Education Accountability Act, planning new ones for spring 2026
-  [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27]. The statewide SB 141 targets are in `topics/results.md`.
+  [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27]. The statewide SB 141 targets are in `topics/sb141-accountability.md`.
 - From the same reports: the progress markers (15 measures grantees rate themselves on, on a 0-4 scale) are
   self-ratings that grantees are not expected to meet in full
   [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4]
@@ -118,8 +118,9 @@ funding changes outcomes bear on that.
   the Student Investment Account, set Aug. 31, 2026 for all targets to be submitted, covering the four years
   beginning in 2026-27, and Sept. 15, 2026 for the department to review and approve them; once approved, they can't
   be changed [SRC:ode/accountability/pgt-co-development-guidance.pdf p.3]
-  [SRC:ode/accountability/pgt-co-development-guidance.pdf p.4]. As of Nov. 22, 2026, the archive has no
-  record of whether the department approved the local targets by Sept. 15.
+  [SRC:ode/accountability/pgt-co-development-guidance.pdf p.4]. As archived on Dec. 2, 2026, the
+  department's School District Performance page still says districts and charter schools "are developing" their local
+  targets [SRC:ode/accountability/school-district-performance_page.html]; see `topics/sb141-accountability.md`.
 - Grantees also rate themselves on 15 "progress markers" (a 0-4 scale) and file a yearly narrative report
   [SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4]. The department groups the markers by when
   it expects them: early signs (three to six months), intermediate changes (six to 18 months) and substantial

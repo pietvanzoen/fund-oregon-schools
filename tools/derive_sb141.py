@@ -8,7 +8,9 @@ from common import ROOT
 
 DATA = "data/sb141_targets.csv"
 OUT = os.path.join(ROOT, "analysis", "derived", "sb141.csv")
-YEARS = 5  # 2024-25 baseline to the 2029-30 target
+YEARS = (
+    5  # 2024-25 rates to 2029-30 targets [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1]
+)
 
 rows = list(csv.DictReader(open(os.path.join(ROOT, "analysis", DATA), newline="", encoding="utf-8")))
 out = [

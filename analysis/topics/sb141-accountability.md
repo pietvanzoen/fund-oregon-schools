@@ -3,14 +3,15 @@ title: >
   Education Accountability Act: targets and consequences
 description: >
   Oregon's Education Accountability Act (Senate Bill 141) sets district targets; the first year counted is
-  2026-27, and state coaching can start in 2028-29.
+  2026-27, and required coaching can start in 2028-29.
 summary: >
-  Oregon's 2025 Education Accountability Act requires every school district to set yearly targets for attendance,
-  reading, math, ninth grade and graduation, and steps up state coaching, and later state direction of part of a
+  Oregon's 2025 Education Accountability Act requires every school district to set four-year targets for attendance,
+  reading, math, ninth graders staying on track to graduate, and graduation, and steps up state coaching, and later state direction of part of a
   district's state money, for districts that keep missing them. No district has been judged yet: the first year
   that counts is 2026-27, the state's first report on each district is due in February 2028, and the earliest
   required coaching is in 2028-29. The law gave the Oregon Department of Education about $2.6 million to run the
-  system and set no separate amount for districts: budget writers said the State School Fund covered their costs.
+  system and set no amount for districts: budget writers said the State School Fund already included money for
+  districts' costs, without naming a figure.
 ---
 # The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
 
@@ -26,8 +27,8 @@ Senate Bill 141 (2025), the Education Accountability Act, the first school year 
 Department of Education's first report on each district is due Feb. 1, 2028, and a district can first be required
 to accept state coaching in 2028-29 (sources below). The steps so far are set-up: the State Board of Education
 adopted statewide targets in April 2026 and the rules on meeting them in May 2026. Districts were to have their own
-targets approved by Sept. 15, 2026, but the department's pages, as archived in December 2026, still say districts
-"are developing" them, and the archive has no list of approved district targets.
+targets approved by Sept. 15, 2026, but the department's School District Performance page, as archived in December
+2026, still says districts "are developing" them, and the archive has no list of approved district targets.
 
 ### What happens to a district that keeps missing its targets
 
@@ -37,35 +38,45 @@ The law sets a ladder of steps, each after more years of missed targets:
   directed coaching.
 - **Three or more years:** the district must join the intensive coaching program, where a state student success
   team makes recommendations the district must accept on how it spends its State School Fund and Student Investment
-  Account money, and the district gets added funding set by State Board rule.
+  Account money (the Student Success Act grants districts get on top of the State School Fund), and the district
+  gets added funding set by State Board rule; a district that doesn't accept them loses that added funding.
 - **Four or more years:** on top of intensive coaching, the department may prescribe how the district uses up to
-  25% of its State School Fund general purpose grant and its Student Investment Account grants.
+  25% of its general purpose grant (the State School Fund formula money) and its Student Investment Account grants.
 
 Counting from 2026-27, the earliest years for each step are 2028-29 for coaching (the law's own date), 2029-30 for
-intensive coaching (the department's plan) and, by our count, 2030-31 for the 25% step. The law also lets the
-State Board set criteria for a district to leave the ladder once it makes satisfactory progress. The department's
+intensive coaching (the department's plan) and, by our count, 2030-31 for the 25% step. The law also has the
+State Board set criteria for reconsidering whether a district stays on the ladder, and lets the department find that a
+district making satisfactory progress can leave it. Districts already in the department's earlier intensive program
+when the law passed may finish that agreement first. The department's
 own summaries describe the 25% step as State School Fund money only; the law includes Student Investment Account
 grants too.
 
 How the adopted rules decide that a district "missed" its targets is known in the archive only from the Oregon
-School Boards Association's account: target by target, with coaching after two straight years of missing one
-metric and intensive coaching after three straight years of missing two or more. The rule text itself isn't
+School Boards Association's account: metric by metric, a district must meet both its targets for all students and
+for its focal student groups, or meet one and pass a department review of the other. Missing a metric two years in a
+row brings coaching; intensive coaching follows if coaching doesn't lift results within two years, or after three
+straight years of missing two or more metrics. The rule text itself isn't
 archived yet.
 
 ### What the statewide numbers show so far
 
-The 2025-26 school year, the first after the 2024-25 baseline, moved most measures up by less than the average
-yearly gain the 2029-30 targets need. It isn't a year the law counts, and one year is not a trend:
+In the 2025-26 school year, the first after the 2024-25 baseline, each of the four measures with a new statewide
+reading rose by less than the average yearly gain its 2029-30 target needs. It isn't a year the law counts, and one
+year is not a trend:
 
-- Regular attendance (all grades) rose 1.3 percentage points to 67.8%; reaching 78.3% by 2029-30 needs about 2.4
+- Regular attendance (the share of students present more than 90% of their enrolled days, all grades) rose 1.3
+  percentage points to 67.8%; reaching 78.3% by 2029-30 needs about 2.4
   points a year on average.
-- Ninth graders on track rose 0.2 points to 86.8%; the target, 94.9%, needs about 1.7 points a year.
+- Ninth graders on track to graduate (those who earned at least a quarter of the credits needed by the end of the
+  summer after ninth grade) rose 0.2 points to 86.8%; the target, 94.9%, needs about 1.7 points a year.
 - Third graders proficient in English language arts went from 40% to 42% on the state's report cards, which round
-  to whole percentages; the target, 52.6%, needs about 2.5 points a year.
+  to whole percentages and note that some proficiency rates were recalculated to include Extended Assessments; the
+  target, 52.6%, needs about 2.5 points a year.
 - Eighth graders proficient in math went from 29% to 30%; the target, 52.0%, needs about 4.6 points a year, the
   steepest climb of the seven, which the department chose on purpose because current results are lowest.
-- The latest four-year graduation and five-year completion rates are the baseline cohorts themselves, so there is no
-  later reading yet.
+- The latest four-year graduation and five-year completion rates are for the same groups of students as the 2024-25
+  baseline, so there is no later reading yet. The report card gives no rate for kindergarten through second grade
+  attendance.
 
 The averages are our straight-line calculation; the department set the targets by a different method (an effect
 size) that doesn't assume equal yearly steps.
@@ -73,19 +84,25 @@ size) that doesn't assume equal yearly steps.
 ### What money comes with it
 
 SB 141 itself funds the department, not districts. It set $2.6 million for the department in 2025-27, for seven
-positions and services, from Student Success Act money. For districts, budget writers said the $11.4 billion State
+positions and services, from Corporate Activity Tax revenue moved from the Fund for Student Success. For districts, budget writers said the $11.4 billion State
 School Fund for 2025-27 assumed funding for any costs of carrying out the act, without naming an amount.
 Districts in intensive coaching are to get added money set by State Board rule, which the archive has no amount for;
-none can reach a district before 2029-30.
+under the new ladder, none can reach a district before 2029-30.
 
 Views differ on whether more money is needed:
 
 - The department's director said in April 2026 that meeting the targets doesn't require new money, and its rule
   filing on targets expected no significant cost to districts.
-- Its filing on interim tests said some districts would have to buy them.
-- At the May 2026 board meeting, as the school boards association reported it, a board member said districts expect
-  to fail without funding and supports, and department staff said the Legislature would decide in the 2027-29
-  budget how much the department can spend on coaching.
+- Its filing on the interim tests that districts must give three times a year in grades K-8 said districts without
+  an approved test will need to buy one.
+- At the May 2026 board meeting, as the school boards association reported it, a board member said she is hearing
+  that some districts expect to fail without the funding and supports they need, and department staff said the
+  Legislature would decide in the 2027-29 budget how much the department can spend on coaching. The board's chair said
+  she hoped for funded mandates before the board adopted the rules.
+
+The act's backers framed it as a response to results: Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius,
+Hillsboro, Rock Creek), who carried it for the Ways and Means committee, said success stories "remain too few and far
+between" despite significant investments (below).
 
 Whether outcome goals like these come with the money to meet them is a separate question the archive tracks with
 the other state mandates.
@@ -96,7 +113,8 @@ the other state mandates.
 - The text of the State Board's May 2026 rules on meeting targets and on intensive coaching, including how much
   added money intensive coaching brings.
 - What the Governor's 2027-29 budget proposes for coaching and support under the act.
-- The department's report on cutting district reporting requirements, due Dec. 15, 2026.
+- The department's report on which district reporting requirements can be cut back, eliminated or combined, due
+  Dec. 15, 2026.
 
 ## What the sources say
 
@@ -125,8 +143,8 @@ the other state mandates.
   accept coaching and support"; after three or more years, the district must take part in intensive coaching and
   "shall receive additional funding based on rules adopted by the State Board of Education", to be used as the
   department prescribes; after four or more years, the district must authorize the department "to prescribe the uses
-  of up to 25 percent" of its State School Fund grant (for a common or union high school district, its general
-  purpose grant) and its Student Investment Account grants [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4]
+  of up to 25 percent" of its State School Fund money (for a school district, its general purpose grant; for other
+  providers, the amount their own statute names) and its Student Investment Account grants [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4]
   [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
 - Before prescribing those uses, the department must present them to the district's board at an open meeting no later
   than Jan. 31 of the year before, and partner with an organization that specializes in K-12 budgets to train and
@@ -134,7 +152,9 @@ the other state mandates.
   to these steps, taking into account statewide and interim test data, and may let the department find that a district
   is making satisfactory progress [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
 - The first review is of the 2026-27 school year, and a district may first be required to accept coaching and
-  support for the 2028-29 school year [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
+  support for the 2028-29 school year. A district that had agreed to join the earlier intensive program before the law
+  took effect may complete its agreement and isn't reviewed until it does
+  [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
 - In the intensive coaching program, student success teams, which work on site where practicable, advise districts and
   make recommendations; district boards and superintendents must accept all of the team's recommendations on the use of
   State School Fund, Student Investment Account and added intensive-coaching money, or lose eligibility for the added
@@ -148,8 +168,9 @@ the other state mandates.
 - The department reports to the Legislature's education committees by Feb. 1 each year, with an annual performance
   review of each school district comparing its progress with its targets; the first such report is due Feb. 1, 2028,
   on the 2026-27 school year [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.7].
-- The department must report by Dec. 15, 2026, on a study of reporting requirements on districts, and by the same date
-  on an outside review of the state's standards for school districts and education service districts
+- The department must report by Dec. 15, 2026, on a study of reporting requirements on districts, identifying those that
+  can be decreased in frequency, eliminated or consolidated, and by the same date on an outside review of the state's
+  standards for school districts and education service districts [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.22]
   [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.23].
 
 ### Money attached
@@ -173,7 +194,8 @@ the other state mandates.
   districts already did for their Student Investment Account applications
   [SRC:ode/rules/oard-filing-60761_redline.pdf p.2]. Its filing on interim tests, which the State Board must select
   for districts to give three times a year in grades K-8 from 2026-27, said that districts without one of the approved
-  tests may need to buy or replace them [SRC:ode/rules/oard-filing-60764_redline.pdf p.1]
+  tests "will need to purchase from the approved list", and may need to add or replace current ones
+  [SRC:ode/rules/oard-filing-60764_redline.pdf p.1]
   [SRC:ode/rules/oard-filing-60764_redline.pdf p.2].
 - At the April 2026 vote on statewide targets, Oregon Department of Education Director Charlene Williams said meeting
   the targets "does not require new dollars"; a board member and a board adviser questioned meeting them without more
@@ -207,28 +229,36 @@ the other state mandates.
   department to review and approve them; once approved, they can't be changed. Each district sets baseline targets for
   all students and gap-closing targets for a combined group of focal students, for the seven common metrics and one
   local metric, over the four years from 2026-27 [SRC:ode/accountability/pgt-co-development-guidance.pdf p.4].
-- As archived on Dec. 2, 2026, the department's Performance Growth Targets page and its School District Performance
-  page say districts and charter schools "are developing" their local targets
-  [SRC:ode/accountability/pgt-resources_page.html] [SRC:ode/accountability/school-district-performance_page.html]. The
-  2025-26 statewide report card says the same [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.4].
+- As archived on Dec. 2, 2026, the department's School District Performance page says districts and charter schools
+  "are developing" their local targets [SRC:ode/accountability/school-district-performance_page.html], as does the
+  2025-26 statewide report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.4]; its Performance
+  Growth Targets page says they "will develop" them [SRC:ode/accountability/pgt-resources_page.html].
 - On May 21, 2026, the State Board approved or adopted rules on "Senate Bill 141 (2025) Implementation: Meeting
   Performance Growth Targets and Intensive Coaching" [SRC:ode/state-board/2026-05-21_board-actions.pdf p.1]. The
   department's rulemaking page lists rules on meeting or not meeting targets and on the continuum of supports among
   those adopted [SRC:ode/accountability/rulemaking_page.html].
 - The Oregon School Boards Association's report on that meeting says, in its words: for every metric a district must
   meet both its baseline and gap-closing targets, or meet one and satisfy a department review of progress on the other;
-  missing a metric two years in a row brings directed coaching; missing two or more metrics three years in a row brings
-  intensive coaching, which lasts at least two years; directed coaching starts in 2028-29 and intensive coaching in
+  missing a metric two years in a row brings directed coaching; a district moves to intensive coaching if directed
+  coaching doesn't lift its performance within two years, or if it misses two or more metrics three years in a row;
+  intensive coaching lasts at least two years; directed coaching starts in 2028-29 and intensive coaching in
   2029-30 [SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html].
 - The same report says State Board Second Vice Chair Cynthia Richardson said some districts expect to fail because they
   lack funding and supports, and asked whether the department has capacity for the coaching needed; a department
   assistant superintendent said the Legislature will decide in the 2027-29 budget how much the department can put into
   coaching and other supports; and the board adopted the rules unanimously
-  [SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html].
+  [SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html]. Before the vote, State Board Chair Jennifer
+  Scurlock said: "I hope we can have funded mandates, that there is money behind the decisions that are being made"
+  [VID:ode/state-board/video/2026-05-21_regular-meeting@2:28:47].
+- Sen. Janeen Sollman carried SB 141 for the Ways and Means committee
+  [SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1]. In the May 28, 2025, release on the committee's passage of
+  the bill and the State School Fund, she said: "Over the years, Oregon has made significant investments into our K-12
+  schools, but success stories remain too few and far between"
+  [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
 
 ### What the department has said and done
 
-- The department's December 2025 report to the Legislature lists set-up work: a reorganization, regional support teams,
+- The department's December 2025 report to the Legislature [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.1] lists set-up work: a reorganization, regional support teams,
   25 essential practices to align its supports to, a pilot of a unified grant application with 34 districts for
   2026-27, and fiscal dashboards [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.7]
   [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.8] [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.9] [SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.10].

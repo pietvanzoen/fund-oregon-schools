@@ -64,7 +64,7 @@ overlaps with the terms of Senate Bill 141 (2025), the Education Accountability 
 exploring resemble the metrics named in the commission's own fallback option if full funding isn't possible: money
 aimed at the SB 141 metrics (reading proficiency, regular attenders, ninth grade on-track) (sources below). The Oregon
 Department of Education's director has said the SB 141 targets don't require new money, a view some State Board
-members doubted (`topics/results.md`).
+members doubted (`topics/sb141-accountability.md`).
 
 ## What the sources say
 

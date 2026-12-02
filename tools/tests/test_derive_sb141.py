@@ -4,7 +4,7 @@ import unittest
 
 from helpers import ArchiveTest
 
-DATA = """id,metric,rate_2024_25,target_2029_30,rate_2025_26,note,source
+DATA = """id,metric,rate_2024_25,target_2029_30,report_card_2024_25,rate_2025_26,note,source
 a,Metric A,60.0,70.0,,,,x
 b,Metric B,28.9,52.0,29,30,,x
 """
