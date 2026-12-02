@@ -1,6 +1,6 @@
 # Bar charts are drawn with our own CSS, in panels, with styles, parts, a line, notes and annotations from rows
 
-Status: accepted (2026-12-01, PR #TBD). Supersedes the Charts.css part of
+Status: accepted (2026-12-01, PR #257). Supersedes the Charts.css part of
 [20261125-0411-visuals-as-derived-entities.md](20261125-0411-visuals-as-derived-entities.md).
 
 ## Context

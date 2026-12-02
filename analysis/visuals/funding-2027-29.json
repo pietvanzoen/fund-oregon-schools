@@ -2,7 +2,7 @@
   "id": "funding-2027-29",
   "kind": "bars",
   "title": "State money for K-12 schools: budgeted, proposed and estimated cost",
-  "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 proposal, its current service level and the commission's estimate of cost.",
+  "description": "Bar chart: the State School Fund budgeted for 2025-27, the Governor's 2027-29 proposal, the fund's current service level and the commission's cost estimate.",
   "column": "amount_billion",
   "unit": "billion",
   "subtitle": "Billions of dollars, not adjusted for inflation. Both panels use the same scale.",
@@ -25,7 +25,7 @@
           "style": "proposed",
           "line": "Governor's proposal",
           "note": "Gov. Tina Kotek, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1]. The Legislature decides [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].",
-          "annotation": "{derived/grb_2027_29/grb_ssf_minus_2025_27} (+{derived/grb_2027_29/grb_ssf_change_pct_2025_27}) more than the 2025-27 budget"
+          "annotation": "{derived/grb_2027_29/grb_ssf_minus_2025_27} ({derived/grb_2027_29/grb_ssf_change_pct_2025_27}) more than the 2025-27 budget"
         },
         {
           "ref": "data/qem_gap/qem-2027-29-ssf-csl",
@@ -39,7 +39,7 @@
     },
     {
       "title": "What the Quality Education Commission says is needed",
-      "note": "The commission published these estimates in August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1]. They are what the state would need to pay for core K-12 education, counting other state money as well as the State School Fund [SRC:ode/qec/2026_qem_report.pdf p.103]. The first {data/qem_gap/qem-2027-29-status-quo} keeps 2025-27 service levels: the State School Fund's {data/qem_gap/qem-2027-29-ssf-csl} plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money [SRC:ode/qec/2026_qem_report.pdf p.103]. Reaching the state's quality goals takes {data/qem_gap/qem-2027-29-full-above-status-quo} more, {data/qem_gap/qem-2027-29-full} in all [SRC:ode/qec/2026_qem_report.pdf p.117]. The commission leaves which state money counts to the Legislature, so what this other money is isn't settled yet [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117]; see [Whether state grants can fill the $1.2 billion](topics/quality-education-model.md#whether-state-grants-can-fill-the-12-billion).",
+      "note": "The commission's August 2026 estimates of what the state would pay for core K-12 education count other state money as well as the State School Fund [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]. The bar's first {data/qem_gap/qem-2027-29-status-quo} is the cost to keep 2025-27 service levels: the State School Fund's {data/qem_gap/qem-2027-29-ssf-csl} plus {data/qem_gap/qem-2027-29-non-ssf-remainder} of other state money [SRC:ode/qec/2026_qem_report.pdf p.103]. Reaching the state's quality goals takes {data/qem_gap/qem-2027-29-full-above-status-quo} more than that, {data/qem_gap/qem-2027-29-full} in all [SRC:ode/qec/2026_qem_report.pdf p.117]. The commission says the {data/qem_gap/qem-2027-29-non-ssf-remainder} is to be covered by other state money or by cutting services [SRC:ode/qec/2026_qem_report.pdf p.13], and leaves to the Legislature which state money counts [SRC:ode/qec/2026_qem_report.pdf p.117]; see [Whether state grants can fill the $1.2 billion](topics/quality-education-model.md#whether-state-grants-can-fill-the-12-billion). Figures are rounded, so the parts don't add up exactly [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].",
       "bars": [
         {
           "ref": "data/qem_gap/qem-2027-29-full",
@@ -47,7 +47,7 @@
           "group": "Estimated cost",
           "style": "estimate",
           "parts": [
-            { "ref": "data/qem_gap/qem-2027-29-ssf-csl", "label": "State School Fund, as above", "style": "estimate" },
+            { "ref": "data/qem_gap/qem-2027-29-ssf-csl", "label": "State School Fund current service level, as above", "style": "estimate" },
             { "ref": "data/qem_gap/qem-2027-29-non-ssf-remainder", "label": "other state money the commission counts", "style": "broad" },
             { "ref": "data/qem_gap/qem-2027-29-full-above-status-quo", "label": "more to reach the state's goals", "style": "added" }
           ]
