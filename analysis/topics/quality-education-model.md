@@ -43,12 +43,13 @@ By our sums, the Quality Education Commission's 2027-29 status quo is $1.17 bill
 Dec. 1, 2026, would give the State School Fund. Neither difference is a gap in the fund itself, because both of the
 commission's estimates count state money outside it.
 
-Measured against the fund alone, the recommendation is $47.6 million above the fund's current service level, by our
-estimate [DER:grb_2027_29/grb_ssf_minus_csl]; the [budget page](grb-2027-29.md#how-the-school-fund-amount-compares)
-gives its assumptions. So the status quo's $1.17 billion lead over the recommendation is close to the about $1.2
-billion of state money outside the fund that the status quo counts. Whether state grants outside the fund cover that
-$1.2 billion, or services are reduced instead, as the report puts it, is the open question in
-[Whether state grants can fill the $1.2 billion](#whether-state-grants-can-fill-the-12-billion).
+Measured against the fund alone, the recommendation is $47.6 million, or 0.38%, above the fund's current service
+level, by our estimate [DER:grb_2027_29/grb_ssf_minus_csl] [DER:grb_2027_29/grb_ssf_minus_csl_pct], which rests on two
+assumptions that the [budget page](grb-2027-29.md#how-the-school-fund-amount-compares) lists. Because the
+recommendation is close to the current service level, almost all of the status quo's $1.17 billion above it is the
+about $1.2 billion of state money outside the fund that the status quo counts. The commission's report leaves that $1.2
+billion to other state money or to reduced services. Whether state grants outside the fund can cover it is the open
+question in [Whether state grants can fill the $1.2 billion](#whether-state-grants-can-fill-the-12-billion).
 
 ### What a State School Fund at the current service level would mean
 
