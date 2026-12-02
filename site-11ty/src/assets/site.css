@@ -250,7 +250,7 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .viz-parts li{display:flex;align-items:center;gap:6px}.viz-parts li span:last-child{background:var(--white);padding-right:4px}
 .viz-fns{font-size:14px;margin:10px 0 0}.viz-fns summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500;color:var(--muted)} /* 44px target */
 .viz-fn{font-size:15px;color:var(--muted);line-height:1.9;margin:0;padding-left:20px}.viz-fn-bar{color:var(--ink);font-weight:600}.viz-fn li{margin:0 0 6px}
-.viz-fns .viz-fn{font-size:14px;line-height:1.5;margin:4px 0 8px}.viz-fns .viz-fn li{margin:0 0 4px}
+.viz-fns .viz-fn,.viz-fns .viz-notes{font-size:14px;line-height:1.5;margin:4px 0 8px;padding-left:20px}.viz-fns .viz-fn li,.viz-fns .viz-notes li{margin:0 0 4px} /* bar and chart notes read as one list */
 .viz-notes-title{font-size:16px;margin:16px 0 6px}.viz-notes{font-size:15px;color:var(--muted);line-height:1.9;margin:0 0 12px}.viz-notes li{margin:0 0 6px}
 .viz-text{font-size:15px;margin:8px 0 0;border-top:1px solid #e3e8ea}.viz-text summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500} /* 44px target */.viz-text p{margin:6px 0 0}.viz-text ul{margin:6px 0 0;padding-left:20px}.viz-text li{margin:2px 0}
 /* A flow's steps under its diagram, on its own page: each box says in text where its money goes, with citations */
