@@ -187,6 +187,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip],
           term: g.term,
+          full: g.full_name, // its full name gets the card too, in any case
         }
       : {
           kind: "Term",
@@ -707,12 +708,22 @@ class Page {
       return `<a href="${url}${anchor}" data-card="${id}"`;
     });
     // One pass per text run, longest name first: "QEM gap" wins over "QEM", and inserted markup is never rescanned
-    const names = Object.entries(entities)
-      .filter(([, e]) => e.name || e.term)
-      .sort(([, a], [, b]) => (b.name || b.term).length - (a.name || a.term).length);
-    const byWord = new Map(names.map(([id, e]) => [e.ci ? e.term.toLowerCase() : e.name || e.term, [id, e]]));
+    const words = Object.entries(entities).flatMap(([id, e]) =>
+      [
+        [e.name || e.term, e.ci],
+        [e.full, true],
+      ]
+        .filter(([w]) => w)
+        .map(([w, ci]) => [w, ci, id, e]),
+    );
+    words.sort(([a], [b]) => b.length - a.length);
+    const byWord = new Map();
+    for (const [w, ci, id, e] of words) {
+      const k = ci ? w.toLowerCase() : w;
+      if (w !== e.full || !byWord.has(k)) byWord.set(k, [id, e, ci]); // a row's own term beats another row's full name
+    }
     const any = new RegExp(
-      `(^|[^\\w-])(${names.map(([, e]) => (e.name || e.term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])`,
+      `(^|[^\\w-])(${words.map(([w]) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])`,
       "gi",
     );
     const parts = html.split(/(<[^>]+>)/);
@@ -734,7 +745,7 @@ class Page {
       }
       parts[i] = parts[i].replace(any, (m, pre, w) => {
         const ci = byWord.get(w.toLowerCase());
-        const [id, e] = byWord.get(w) || (ci?.[1].ci ? ci : []); // names and acronyms match only in their own case
+        const [id, e] = byWord.get(w) || (ci?.[2] ? ci : []); // names and acronyms match only in their own case
         if (!id || seen.has(id)) return m;
         seen.add(id);
         this.card(id, e);

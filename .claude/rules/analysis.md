@@ -88,7 +88,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
     row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    acronym's first use on each page, which links to the term's page (a term of art gets the same, its card
+    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
     showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
