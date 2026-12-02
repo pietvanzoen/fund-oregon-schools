@@ -4,7 +4,7 @@ These choices on Oregon K-12 funding will be made by a set date: the Governor's 
 whether to draw on the Education Stability Fund, the cost model and the funding formula. Each section gives the baseline and
 options on the table, who stands where and when, and what the archive can answer so far. The tables are built from the archive's decision
 files; the text is cited like any analysis. A due date for a decision by the Legislature is the latest the 2027
-session can run. Background: `topics/measures-5-and-50.md` explains why these are state decisions.
+session can run, unless extended. Background: `topics/measures-5-and-50.md` explains why these are state decisions.
 
 **How to read the tables.** Every decision has a baseline; some also have benchmarks or proposals. These labels
 are this site's own.
@@ -150,8 +150,9 @@ document from the Governor with the $12.57 billion figure.
   Lieber, D-District 14 (Beaverton & Southwest Portland), returns as Senate co-chair
   [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1] [SRC:legislature/members/lieber.html].
   Other 2027 roles aren't announced yet.
-- The session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html] and can run to June 27
-  [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf].
+- The session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html] and is limited to 160 days,
+  through June 27, unless two-thirds of each chamber votes to extend it
+  [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
   Revenue forecasts are tentatively set for Feb. 24 and May 12 [SRC:fiscal/oea/2027_forecast-calendar.pdf].
 - The current service level is $12.56 billion, the full Quality Education Model $16.21 billion, and the adopted
   2025-27 amount $11.36 billion [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117]
