@@ -75,3 +75,4 @@ The concrete signal that should reopen this.
 | [2026-12-01](20261201-2302-bars-in-panels-without-charts-css.md) | Bar charts are drawn with our own CSS, in panels, with styles, stacked parts, a line, notes and annotations filled from rows |
 | [2026-12-02](20261202-1858-acronym-full-names-get-the-card.md) | An abbreviation's full name gets its glossary card too |
 | [2026-12-02](20261202-1905-short-der-chips.md) | Calculation chips say "sum" or "estimate"; "our" is read aloud only |
+| [2026-12-02](20261202-1937-analysis-points-to-sources-per-subsection.md) | "Our analysis" cites only our own figures inline and points to its sources once per subsection |

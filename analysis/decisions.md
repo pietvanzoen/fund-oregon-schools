@@ -42,7 +42,7 @@ services is still open (`questions.csv`, "csl-meaning").
 
 Gov. Tina Kotek released her 2027-29 recommended budget, "Building Oregon's Future Together", on Dec. 1, 2026
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.5] [NEWS:NEWS-20261201-katu-1]. It would provide
-$12,606.0 million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature will
+$12.61 billion ($12,606.0 million) for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature will
 consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]. See
 `topics/grb-2027-29.md`.
 
@@ -125,8 +125,8 @@ consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_f
   their own, so this assumes both include the Student Success Act transfer to the State School Fund and that
   the August estimate wasn't revised for the budget
   [SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_gb_revenue.pdf].
-- By our sum, the recommendation is $1,246.6 million (11.0%) above the amount adopted for 2025-27, not adjusted for
-  inflation or enrollment [DER:grb_2027_29/grb_ssf_minus_2025_27] [DER:grb_2027_29/grb_ssf_change_pct_2025_27].
+- By our sum, the recommendation is $1.25 billion (11.0%) above the amount adopted for 2025-27, not adjusted for
+  inflation or enrollment [DER:grb_2027_29/grb_ssf_minus_2025_27_billion] [DER:grb_2027_29/grb_ssf_change_pct_2025_27].
 - Analysis: the commission's two estimates count other state money too, so a difference between either of them and
   the recommendation isn't a gap in the State School Fund itself (State School Fund decision below).
 
@@ -134,8 +134,8 @@ consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_f
 
 ## The State School Fund amount for 2027-29 {#ssf-2027-29}
 
-Gov. Tina Kotek's recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12,606.0
-million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Our estimate puts that $47.6
+Gov. Tina Kotek's recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide $12.61
+billion for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Our estimate puts that $47.6
 million above the current service level used on this page, assuming both include the Student Success Act transfer to the State School Fund and that the
 August estimate wasn't revised for the budget [DER:grb_2027_29/grb_ssf_minus_csl]. As of Dec. 1, 2026, the archive has no 2027-29 amount from legislative leaders
 or the statewide education groups listed below.
