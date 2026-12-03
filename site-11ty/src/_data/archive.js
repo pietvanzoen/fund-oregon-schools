@@ -111,10 +111,7 @@ for (const [p, r] of Object.entries(manifest))
 
 const people = csv("analysis/people/people.csv");
 const decisions = Object.fromEntries(csv("analysis/decisions.csv").map((r) => [r.id, r]));
-// positions.csv is append-only: a row whose line number another row `replaces` is superseded (header = line 1)
-const positionRows = csv("analysis/positions.csv");
-const replaced = new Set(positionRows.map((r) => Number(r.replaces)).filter(Boolean));
-const positions = positionRows.filter((_, i) => !replaced.has(i + 2));
+const positions = csv("analysis/positions.csv");
 const options = csv("analysis/options.csv");
 const glossaryAll = csv("analysis/glossary.csv");
 const termSlug = (t) =>
@@ -170,7 +167,7 @@ for (const f of topicFiles) {
     kind: "Topic",
     icon: "topic",
     title: h1,
-    url: `/${f.slice(0, -3)}/`,
+    url: `/topics/${f.slice(0, -3)}/`,
     lines: [summary || clip(plain(lead))],
     summary,
     text,
@@ -190,6 +187,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip],
           term: g.term,
+          full: g.full_name, // its full name gets the card too, in any case
         }
       : {
           kind: "Term",
@@ -223,12 +221,30 @@ for (const v of Object.values(visuals))
     lines: [v.description],
   };
 
-// A bar's value (as the row writes it, keeping its precision) and citation come from the row it points to
-function barRow(v, b) {
-  const r = b.ref.startsWith("derived/") ? derived[b.ref.slice(8)] : dataRows[b.ref];
-  if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${b.ref}`);
-  return b.ref.startsWith("derived/") ? [r.value, `[DER:${b.ref.slice(8)}]`] : [r[v.column], r.source];
+// A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation
+function rowOf(v, ref) {
+  const der = ref.startsWith("derived/");
+  const r = der ? derived[ref.slice(8)] : dataRows[ref];
+  if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
+  return der
+    ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
+    : { value: r[v.column], unit: v.unit, cite: r.source };
 }
+const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+const money = (r) =>
+  r.unit === "%"
+    ? `${r.value}%`
+    : `$${thousands(String(r.value))} ${{ $M: "million", $B: "billion" }[r.unit] || r.unit}`;
+// A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
+// spliced into a page as HTML, so Page.render's own link handling doesn't reach it
+const vizLinks = (s) =>
+  s.replace(/\[([^\]]+)\]\(([\w./-]+\.md)(#[\w-]+)?\)/g, (_, text, ref, hash = "") => {
+    if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
+    return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
+  });
+const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
+// {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
+const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -237,7 +253,8 @@ const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 const visualTags = (v) => [
   ...new Set(
     [
-      ...(v.bars || []).map((b) => barRow(v, b)[1]),
+      ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
+      ...(v.bars || []).map((b) => b.note || ""),
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
@@ -245,12 +262,10 @@ const visualTags = (v) => [
   ),
 ];
 
-// The text version, generated from the same file so it can't disagree with the picture: a list, since it's mostly listing
+// A flow's text version, generated from the same file so it can't disagree with the picture
 function visualText(v) {
   const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
-  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(n))))}` : "";
-  if (v.kind === "bars")
-    return li(v.bars.map((b) => `${esc(b.label)} (${esc(b.group)}): $${esc(barRow(v, b)[0])} ${esc(v.unit)}`)) + notes;
+  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
     li(
@@ -270,22 +285,48 @@ function visualText(v) {
   );
 }
 
-// Charts.css bars: the chart is a data table; the group is written on each bar, so colour isn't the only cue
-function barsHtml(v) {
-  const groups = [...new Set(v.bars.map((b) => b.group))];
-  const rows = v.bars.map((b) => [b, barRow(v, b)[0]]);
-  const max = Math.max(...rows.map(([, val]) => Number(val)));
-  return (
-    `<table class="charts-css bar show-labels data-outside viz-bars"><thead><tr><th scope="col">Bar</th><th scope="col">Amount</th></tr></thead><tbody>` +
-    rows
+// Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
+// figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
+// each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
+function barsHtml(v, here) {
+  const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
+  // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
+  const mag = 10 ** Math.floor(Math.log10(max / 9));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
+  const top = Math.ceil(max / step) * step;
+  const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
+  const row = (b) => {
+    const r = rowOf(v, b.ref);
+    const style = b.style || "budgeted";
+    const segs = (b.parts || [{ ref: b.ref }])
       .map(
-        ([b, val]) =>
-          `<tr><th scope="row">${esc(b.label)} <span class="viz-group">${esc(b.group)}</span></th>` +
-          `<td style="--size:${(Number(val) / max).toFixed(3)};--color:var(--g${groups.indexOf(b.group)})"><span class="data">$${esc(val)} ${esc(v.unit)}</span></td></tr>`,
+        (x) =>
+          `<span class="viz-seg viz-seg--${x.style || style}" style="flex:${Number(rowOf(v, x.ref).value)}"></span>`,
       )
-      .join("") +
-    `</tbody></table>`
-  ); // the figures' sources are listed on the chart's own page, under Sources
+      .join("");
+    return (
+      `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
+      (b.parts // hatched and dotted parts have no label of their own, so they're named here
+        ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span></li>`).join("")}</ul>`
+        : "") +
+      `</td></tr>`
+    );
+  };
+  const list =
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    (v.notes?.length
+      ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
+      : "");
+  return (
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
+    `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
+    `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
+    (here
+      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
+      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
+  ); // the rows' sources are listed on the chart's own page, under Sources
 }
 
 // Each step with its citations, as a list under the diagram on its own page
@@ -416,20 +457,20 @@ function flowSvg(v) {
 function visualHtml(id, here) {
   const v = visuals[id];
   if (!v) throw new Error(`no visual ${id} (analysis/visuals/${id}.json)`);
-  const body = { bars: barsHtml, flow: (v) => flowSvg(v) + (here ? flowSteps(v) : "") }[v.kind];
+  const body = { bars: (v) => barsHtml(v, here), flow: (v) => flowSvg(v) + (here ? flowSteps(v) : "") }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
-    (here && v.notes?.length
+    (here && v.notes?.length && v.kind !== "bars" // a bar chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here && v.kind === "flow"
+    (here || v.kind === "bars" // a flow's page lists each step; a bar chart's notes are its text version
       ? ""
-      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) + // a flow's page lists each step instead
+      : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind !== "bars" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }
@@ -477,7 +518,8 @@ function citeCard(kind, body) {
       url: `${BLOB}analysis/derived/${body.split("/")[0]}.csv`,
       lines: [r.method && `Method: ${r.method}`, r.assumptions && `Assumes: ${r.assumptions}`].filter(Boolean),
       icon: "calc",
-      chip: est ? "our estimate" : "our sum",
+      chip: est ? "estimate" : "sum",
+      sr: "our&nbsp;", // a plain space would collapse and copy as "ourestimate"; read aloud, not shown: the chip stays short, the card says "Our estimate"
       cls: "der",
     };
   }
@@ -570,7 +612,6 @@ class Page {
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
-      if (visuals[id]?.kind === "bars") this.charts = true; // loads Charts.css
       return visualHtml(id, this.id === `visual:${id}`);
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
@@ -598,12 +639,12 @@ class Page {
       const id = this.card(`cite:${kind}:${body.trim()}`, c);
       const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"`;
       const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
-      const chip = `<span class="nw">${icon(c.icon)}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
+      const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
       return c.url
         ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
         : `<span ${attrs} tabindex="0">${chip}</span>`;
     });
-    return this.linkMentions(md.render(text));
+    return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
   }
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>
@@ -619,12 +660,22 @@ class Page {
       return `<a href="${url}${anchor}" data-card="${id}"`;
     });
     // One pass per text run, longest name first: "QEM gap" wins over "QEM", and inserted markup is never rescanned
-    const names = Object.entries(entities)
-      .filter(([, e]) => e.name || e.term)
-      .sort(([, a], [, b]) => (b.name || b.term).length - (a.name || a.term).length);
-    const byWord = new Map(names.map(([id, e]) => [e.ci ? e.term.toLowerCase() : e.name || e.term, [id, e]]));
+    const words = Object.entries(entities).flatMap(([id, e]) =>
+      [
+        [e.name || e.term, e.ci],
+        [e.full, true],
+      ]
+        .filter(([w]) => w)
+        .map(([w, ci]) => [w, ci, id, e]),
+    );
+    words.sort(([a], [b]) => b.length - a.length);
+    const byWord = new Map();
+    for (const [w, ci, id, e] of words) {
+      const k = ci ? w.toLowerCase() : w;
+      if (w !== e.full || !byWord.has(k)) byWord.set(k, [id, e, ci]); // a row's own term beats another row's full name
+    }
     const any = new RegExp(
-      `(^|[^\\w-])(${names.map(([, e]) => (e.name || e.term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])`,
+      `(^|[^\\w-])(${words.map(([w]) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])`,
       "gi",
     );
     const parts = html.split(/(<[^>]+>)/);
@@ -646,7 +697,7 @@ class Page {
       }
       parts[i] = parts[i].replace(any, (m, pre, w) => {
         const ci = byWord.get(w.toLowerCase());
-        const [id, e] = byWord.get(w) || (ci?.[1].ci ? ci : []); // names and acronyms match only in their own case
+        const [id, e] = byWord.get(w) || (ci?.[2] ? ci : []); // names and acronyms match only in their own case
         if (!id || seen.has(id)) return m;
         seen.add(id);
         this.card(id, e);
@@ -762,8 +813,8 @@ for (const person of people) {
     gen +=
       `\n\n## Positions on decisions\n\n` +
       table(
-        ["Decision", "Date", "Position", "Source"],
-        pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.source]),
+        ["Decision", "Date", "Position", "Venue", "Source"],
+        pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
       );
   if (opts.length)
     gen +=
@@ -1006,8 +1057,15 @@ function questionRows(qs) {
         "### Who stands where",
         "",
         mdTable(
-          ["Who", "When", "On", "Stance", "Source"],
-          ps.map((r) => [actor(r.actor), r.date, optText[r.option] || "the decision as a whole", r.stance, r.source]),
+          ["Who", "When", "On", "Stance", "Venue", "Source"],
+          ps.map((r) => [
+            actor(r.actor),
+            r.date,
+            optText[r.option] || "the decision as a whole",
+            r.stance,
+            r.venue,
+            r.source,
+          ]),
         ),
       );
     const qs = questions.filter((q) => q.decision === id);
@@ -1506,31 +1564,6 @@ function buildHome() {
       return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${icon(START_ICONS[i] || "topic", "i start-icon")}${esc(name)}</a><p>${inline(cap(desc))}</p></li>`;
     });
 
-  // Key numbers: "**Label:** $X billion" bullets as tiles, "Analysis:" as the yellow box, the rest as a list
-  const keyBlock = section("Key numbers for 2027-29");
-  const tiles = [],
-    rest = [];
-  let analysis = "";
-  for (const it of items(keyBlock, /^- /)) {
-    const t = it.match(/^\*\*(.+?):\*\*\s*\$([\d.,]+) (billion|million)([\s\S]*)$/);
-    if (t) {
-      // The tile keeps the bullet's first sentence (the figure and what it is); later sentences go to the list below
-      const [, own, after] = t[4].match(/^([\s\S]*?\])\.\s+([A-Z][\s\S]*)$/) || [null, t[4].replace(/\.\s*$/, ""), ""];
-      tiles.push(
-        `<li class="kn-tile"><p class="kn-label">${esc(t[1])}</p><p class="kn-fig"><span class="kn-num">$${t[2]}</span> <span class="kn-unit">${t[3]}</span></p><p class="kn-rest">${inline(own.replace(/^[,.]?\s*/, ""))}</p></li>`,
-      );
-      if (after.trim()) rest.push(`<li>${inline(after.trim())}</li>`);
-    } else if (it.startsWith("Analysis:"))
-      analysis = `<p class="analysis kn-think"><strong>Our analysis:</strong> ${inline(it.slice(9).trim())}</p>`;
-    else rest.push(`<li>${inline(it)}</li>`);
-  }
-  const more = (keyBlock.match(/^More: (.+)$/m) || [])[1];
-  const numbers =
-    `<section class="home-sec" aria-labelledby="key-numbers-for-2027-29"><h2 id="key-numbers-for-2027-29">Key numbers for 2027-29</h2>` +
-    `<p class="sec-note">Each figure is from the document in its pill.</p><ul class="kn-tiles">${tiles.join("")}</ul>${analysis}` +
-    (keyBlock.match(/<!-- site: visual [\w-]+ -->/g) || []).map((m) => p.render(m, "START.md")).join("") +
-    `<ul class="kn-rest-list">${rest.join("")}</ul>${more ? `<p class="sec-note">More: ${inline(more)}</p>` : ""}</section>`;
-
   // What's new: the latest three research or correction rows of updates.csv, newest first (same date: the later row first)
   const ups = csv("analysis/updates.csv")
     .map((r, i) => [r, i])
@@ -1560,7 +1593,6 @@ function buildHome() {
   p.html =
     coming +
     `<section class="home-sec" aria-labelledby="start-here"><h2 id="start-here">Start here</h2><ul class="start-cards">${starts.join("")}</ul></section>` +
-    numbers +
     `<div class="home-two"><section class="home-sec" aria-labelledby="latest-updates"><h2 id="latest-updates">What's new</h2><ol class="updates">${ups.join("")}</ol><p class="sec-more"><a href="/updates/">All updates</a></p></section>` +
     `<section class="home-sec" aria-labelledby="read-first"><h2 id="read-first">Read first</h2>${readFirst}</section></div>` +
     `<section class="home-sec" aria-labelledby="reference"><h2 id="reference">Look things up</h2><ul class="look-up">${refs.join("")}</ul></section>`;
@@ -1592,7 +1624,6 @@ export default {
     stub: !!p.stub,
     seo: p.seo || "",
     wide: !!p.wide,
-    charts: !!p.charts,
     script: p.script || "",
     crumbs: p.id.startsWith("topic:")
       ? [
@@ -1620,7 +1651,6 @@ export default {
   home: {
     title: home.title,
     hero: home.hero,
-    charts: !!home.charts,
     description:
       "Primary documents and cited analysis on Oregon K-12 school funding: how much the state spends, how it's shared and what it buys, for the 2027-29 budget.",
     html: home.html,

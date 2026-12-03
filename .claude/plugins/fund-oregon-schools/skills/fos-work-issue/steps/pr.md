@@ -4,7 +4,7 @@
 
 First bring in what merged while you worked: `git fetch origin main && git merge origin/main` (merge, never
 rebase: the branch is already pushed and the fetch bot pushes to it too). Conflicts are nearly always in the
-append-only files, where both sides added rows or sections: `analysis/updates.csv`, `sources/_queue.csv`,
+files both sides add rows or sections to: `analysis/updates.csv`, `sources/_queue.csv`,
 `sources/_manifest.jsonl`, `analysis/positions.csv`, `analysis/questions.csv`, and the folder list in `.claude/rules/sources.md`. Keep both sides' lines, drop
 only exact duplicates, and keep the CSV header once. Then run `make derive`, commit any change in
 `analysis/derived/`, and run `make check`. A conflict anywhere else (a topic file, `decisions.md`, a data CSV) means

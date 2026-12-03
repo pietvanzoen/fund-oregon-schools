@@ -45,7 +45,7 @@ The concrete signal that should reopen this.
 | [2026-11-22](20261122-1551-vale-in-ci-stdlib-in-tools.md) | Python tools stay stdlib-only; heavier checks run in GitHub Actions |
 | [2026-11-22](20261122-1607-house-style.md) | Reader-facing text follows a short house style, checked by a clarity reviewer |
 | [2026-11-22](20261122-1635-runs-do-not-split-issues.md) | Runs don't split issues; scope is set when an issue is labelled `next` |
-| [2026-11-22](20261122-1718-correcting-append-only-rows.md) | A wrong append-only row is corrected by a new row that names the line it replaces |
+| [2026-11-22](20261122-1718-correcting-append-only-rows.md) | A wrong append-only row is corrected by a new row that names the line it replaces (superseded) |
 | [2026-11-22](20261122-2302-analysis-first-in-topic-files.md) | Topic files put the Analysis section first |
 | [2026-11-22](20261123-0249-correcting-news-records.md) | A wrong news record is corrected in place, with a dated note |
 | [2026-11-23](20261123-1927-vale-review-comments.md) | Vale findings are review comments on the PR, not a separate check run |
@@ -70,3 +70,11 @@ The concrete signal that should reopen this.
 | [2026-11-26](20261126-2010-makefile-for-common-commands.md) | Common commands live in a Makefile, and CI's check job runs its targets |
 | [2026-11-26](20261126-2036-partial-answers-on-open-questions.md) | An open question can link to what's known so far; there's no "partly answered" status |
 | [2026-11-27](20261127-0051-analysis-subheadings-and-lists.md) | Long Analysis sections get specific subheadings, short paragraphs and lists only for parallel items |
+| [2026-11-30](20261130-1813-which-stances-count.md) | A stance counts only if it's on the record, about this decision and from an actor with a role in it; each records its venue |
+| [2026-12-01](20261201-0646-positions-corrected-in-place.md) | A wrong positions row is corrected in place; git keeps the history |
+| [2026-12-01](20261201-2302-bars-in-panels-without-charts-css.md) | Bar charts are drawn with our own CSS, in panels, with styles, stacked parts, a line, notes and annotations filled from rows (superseded) |
+| [2026-12-02](20261202-1858-acronym-full-names-get-the-card.md) | An abbreviation's full name gets its glossary card too |
+| [2026-12-02](20261202-1905-short-der-chips.md) | Calculation chips say "sum" or "estimate"; "our" is read aloud only |
+| [2026-12-02](20261202-1937-analysis-points-to-sources-per-subsection.md) | "Our analysis" cites only our own figures inline and points to its sources once per subsection |
+| [2026-12-02](20261202-2144-simpler-bar-charts.md) | Bar charts show one comparison: labels say what each figure is, notes and text version in one collapsed list, no key, panels or annotations |
+| [2026-12-02](20261203-0019-topic-urls-under-topics.md) | Topic pages live at /topics/<slug>/; old URLs get the 404 page, no redirects |
