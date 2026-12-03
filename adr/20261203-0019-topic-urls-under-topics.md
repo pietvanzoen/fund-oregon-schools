@@ -1,6 +1,6 @@
 # Topic pages live at /topics/<slug>/
 
-Status: accepted (2026-12-02, PR #N)
+Status: accepted (2026-12-02, PR #269)
 
 ## Context
 Topic pages sat at the site root (`/reserves/`) beside `/people/`, `/glossary/` and `/visuals/`, with the topic list
