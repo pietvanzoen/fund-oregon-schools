@@ -52,11 +52,11 @@ its 2026 report in August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qe
 The 2027-29 Governor's Recommended Budget, which Gov. Tina Kotek released Dec. 1, 2026, would provide $12.61 billion
 for the State School Fund [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
 [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The budget doesn't print a current service level for the fund, so the
-archive compares the recommendation with the department's August figure [SRC:gov/budget/2027-29_gb_education.pdf]
-[SRC:gov/budget/2027-29_gb_revenue.pdf]. By our estimate, the recommendation is $47.6 million, or 0.38%, above it
-[DER:grb_2027_29/grb_ssf_minus_csl] [DER:grb_2027_29/grb_ssf_minus_csl_pct]. That assumes the recommended amount,
-like the August figure, includes the Student Success Act money transferred into the fund, and that the August figure
-wasn't revised for the budget [SRC:ode/qec/2026_qem_report.pdf p.103].
+archive compares the recommendation with the department's $12.56 billion figure, the one available in August
+[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_gb_revenue.pdf]. By our estimate, the
+recommendation is $47.6 million, or 0.38%, above that current service level [DER:grb_2027_29/grb_ssf_minus_csl] [DER:grb_2027_29/grb_ssf_minus_csl_pct]. That assumes the recommended amount,
+like the department's figure, includes the Student Success Act money transferred into the fund, and that the
+department's figure wasn't revised for the budget [SRC:ode/qec/2026_qem_report.pdf p.103].
 
 <!-- site: visual funding-2027-29 -->
 
@@ -108,9 +108,10 @@ when.
 
 The Legislature will decide the 2027-29 budget in the 2027 session, starting from the Governor's Recommended Budget
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]
-[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. Reelected in November [NEWS:NEWS-20261106-occ-1], Kotek
-released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], the deadline state law sets for
-sending it to legislators unless a new governor takes office the next January [SRC:legislature/ors/ors291.html]. For
+[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. Kotek, reelected in November 2026
+[NEWS:NEWS-20261106-occ-1], released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html].
+That is the deadline state law sets for sending it to legislators, except when a new governor takes office the next
+January [SRC:legislature/ors/ors291.html]. For
 the 2025-27 budget, the Education Subcommittee of the Legislature's Joint Committee on Ways and Means took up the
 State School Fund budget bill, Senate Bill 5516, in 2025
 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]. Who holds each role:
