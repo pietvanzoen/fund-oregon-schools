@@ -157,12 +157,17 @@ positions on record, each with when it was stated and which draw it was about:
   [NEWS:NEWS-20261112-katu-2]
   [SRC:legislature/members/2026-11-03_general-election-results_state-representative.html]
   [SRC:legislature/members/helm.html].
+- Kotek's 2027-29 recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance and counts its
+  forecasted ending balance toward the state's reserves; it proposes a one-time $595.0 million transfer
+  from the Rainy Day Fund for economic development [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]
+  [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. See `topics/grb-2027-29.md`.
 
 PERS contributions are an ongoing cost, so the objections on record to one-time money for ongoing costs (Lieber's and
 the leaders' objection Kotek described) could also apply to Ruiz's proposal, as could Sanchez's caution against
 relying on one-time dollars, though his post doesn't say what form the relief would take
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The archive has no
-statement on the fund from Lieber or Sanchez since May 2026.
+statement on the fund from Lieber or Sanchez since May 2026. What districts pay PERS in 2027-29, and why the rate rises for
+districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
 
 ### Past draws and the 2021 veto
 

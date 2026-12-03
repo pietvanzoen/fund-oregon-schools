@@ -4,7 +4,7 @@ These choices on Oregon K-12 funding will be made by a set date: the Governor's 
 whether to draw on the Education Stability Fund, the cost model and the funding formula. Each section gives the baseline and
 options on the table, who stands where and when, and what the archive can answer so far. The tables are built from the archive's decision
 files; the text is cited like any analysis. A due date for a decision by the Legislature is the latest the 2027
-session can run. Background: `topics/measures-5-and-50.md` explains why these are state decisions.
+session can run, unless extended. Background: `topics/measures-5-and-50.md` explains why these are state decisions.
 
 **How to read the tables.** Every decision has a baseline; some also have benchmarks or proposals. These labels
 are this site's own.
@@ -40,10 +40,18 @@ services is still open (`questions.csv`, "csl-meaning").
 
 ## The Governor's recommended budget for 2027-29 {#grb-2027-29}
 
+Gov. Tina Kotek released her 2027-29 recommended budget, "Building Oregon's Future Together", on Dec. 1, 2026
+[SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.5] [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. It would provide
+$12.61 billion ($12,606.0 million) for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature will
+consider it and decide the budget [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]. See
+`topics/grb-2027-29.md`.
+
 - State law sets Dec. 1 of even-numbered years for a governor continuing in office to submit a budget
   [SRC:legislature/ors/ors291.html]; Gov. Tina Kotek was reelected in November [NEWS:NEWS-20261106-occ-1].
-- The budget will be based on the December 2026 revenue forecast, released Nov. 18, 2026
-  [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. That forecast
+- The budget is based on the December 2026 revenue forecast, released Nov. 18, 2026
+  [SRC:gov/budget/2027-29_gb_special-reports.pdf p.1] [SRC:fiscal/oea/2026-12_forecast.pdf p.1]. Of the $411.1
+  million the forecast projects to be left over from 2025-27 (its beginning balance for 2027-29), the budget sets aside about $257.5 million for 2025-27 needs to be settled in the
+  2027 session and transfers $153.6 million to the Rainy Day Fund [SRC:gov/budget/2027-29_gb_revenue.pdf p.1]. That forecast
   raised its projection of net General Fund revenue for 2027-29 by $233.5 million over the previous forecast; with an
   $11.2 million larger beginning balance, projected available resources for 2027-29 rose $244.6 million
   [SRC:fiscal/oea/2026-12_forecast.pdf p.63]. That beginning balance is the current budget's projected ending balance
@@ -111,18 +119,29 @@ services is still open (`questions.csv`, "csl-meaning").
 - Kotek has said her budget will prioritize education and summer learning [NEWS:NEWS-2026-salemreporter-1]. After the
   election, speaking about revenue proposals such as a wealth tax, she said she had made no commitments on how to pay
   for things [NEWS:NEWS-20261106-occ-1].
-- Analysis: when the budget is released, compare its State School Fund amount with each figure in the comparison set
-  for the next decision, not with one benchmark alone.
+- By our estimate, the recommended State School Fund is $47.6 million (0.38%) above the current service level
+  estimate in the Quality Education Commission's August 2026 report [DER:grb_2027_29/grb_ssf_minus_csl]
+  [DER:grb_2027_29/grb_ssf_minus_csl_pct]; the budget documents print no State School Fund current service level of
+  their own, so this assumes both include the Student Success Act transfer to the State School Fund and that
+  the August estimate wasn't revised for the budget
+  [SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_gb_revenue.pdf].
+- By our sum, the recommendation is $1.25 billion (11.0%) above the amount adopted for 2025-27, not adjusted for
+  inflation or enrollment [DER:grb_2027_29/grb_ssf_minus_2025_27_billion] [DER:grb_2027_29/grb_ssf_change_pct_2025_27].
+- Analysis: the commission's two estimates count other state money too, so a difference between either of them and
+  the recommendation isn't a gap in the State School Fund itself (State School Fund decision below).
 
 <!-- site: decision grb-2027-29 -->
 
 ## The State School Fund amount for 2027-29 {#ssf-2027-29}
 
-As of Nov. 22, 2026, the archive has no 2027-29 State School Fund amount from the Governor, legislative leaders or
-the statewide education groups listed below. The Governor's recommended budget is due Dec. 1
-[SRC:legislature/ors/ors291.html]. The only proposal in the archive is from the Portland Public Schools Board of
-Education. Its 2027 legislative agenda, presented at a Nov. 17 work session, asks the Legislature to fund at least the
-current service level statewide, which the agenda credits to Gov. Tina Kotek and puts at $12.57 billion
+Gov. Tina Kotek's recommended budget, released Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], would provide $12.61
+billion for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. Our estimate puts that $47.6
+million above the current service level used on this page, assuming both include the Student Success Act transfer to the State School Fund and that the
+August estimate wasn't revised for the budget [DER:grb_2027_29/grb_ssf_minus_csl]. As of Dec. 1, 2026, the archive has no 2027-29 amount from legislative leaders
+or the statewide education groups listed below.
+
+The other proposal in the archive is from the Portland Public Schools Board of Education. Its 2027 legislative agenda, presented at a Nov. 17 work session, asks the Legislature to fund at least the
+current service level statewide, which the agenda credits to Kotek and puts at $12.57 billion
 [PPSARCH:BB:14673756 p.1]. The baseline on this page is the Department of Administrative Services' estimate in the
 Quality Education Commission's report, $12.56 billion [SRC:ode/qec/2026_qem_report.pdf p.103]; the archive has no
 document from the Governor with the $12.57 billion figure.
@@ -131,8 +150,9 @@ document from the Governor with the $12.57 billion figure.
   Lieber, D-District 14 (Beaverton & Southwest Portland), returns as Senate co-chair
   [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1] [SRC:legislature/members/lieber.html].
   Other 2027 roles aren't announced yet.
-- The session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html] and can run to June 27
-  [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf].
+- The session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html] and is limited to 160 days,
+  through June 27, unless extended
+  [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
   Revenue forecasts are tentatively set for Feb. 24 and May 12 [SRC:fiscal/oea/2027_forecast-calendar.pdf].
 - The current service level is $12.56 billion, the full Quality Education Model $16.21 billion, and the adopted
   2025-27 amount $11.36 billion [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117]
@@ -259,6 +279,16 @@ document from the Governor with the $12.57 billion figure.
   Northeast Portland) [SRC:legislature/members/sanchez.html], the Ways and Means co-chairs in 2026
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]
   [SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7].
+- Kotek's recommended budget, released Dec. 1, 2026, describes no draw on the fund's balance. Its revenue section
+  expects $347.3 million of lottery deposits into the fund in 2027-29 and counts its forecasted ending balance toward
+  the state's reserves [SRC:gov/budget/2027-29_gb_revenue.pdf p.2] [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. By
+  law 10% of those deposits is credited to the Oregon Growth Account, an account inside the fund invested to earn
+  returns for it [SRC:legislature/ors/ors348.html]; the budget describes the other 90%, $312.5 million, as "available
+  for the support of general education" [SRC:gov/budget/2027-29_gb_revenue.pdf p.9]. The archive has no source on
+  what that means for the fund's balance.
+  It proposes a one-time $595.0 million transfer from the Rainy Day Fund for economic development, after which the two
+  funds' combined 2027-29 ending balance would be 8.4% of General Fund spending
+  [SRC:gov/budget/2027-29_gb_revenue.pdf p.2]. See `topics/grb-2027-29.md`.
 - Rep. Ricki Ruiz, D-District 50 (Gresham), describes his proposal, one-time fund money for targeted relief on Public Employees Retirement System (PERS) costs, as
   immediate relief while longer-term reform is developed
   [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt] [SRC:legislature/members/ruiz.html].
@@ -271,7 +301,8 @@ document from the Governor with the $12.57 billion figure.
   [NEWS:NEWS-20261102-opb-1]. Our estimate: that is about 39% of the $1,273.3 million balance projected for the end of
   2025-27 [SRC:fiscal/oea/2026-12_forecast.pdf p.73] [DER:reserves/pps_ask_share_of_esf]. Ruiz names no amount and no test for which districts would qualify
   beyond "significant financial strain" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The
-  archive has no statewide total of district budget gaps for 2027-28.
+  archive has no statewide total of district budget gaps for 2027-28. What districts pay PERS, and why the rate rises
+  in July 2027 for districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
 - At a May 7, 2026, school funding forum, as Willamette Week reported it, the two Ways and Means co-chairs saw no
   reason to tap the fund that year. Lieber objected to one-time money for ongoing costs, and said the Legislature
   might have looked to the fund in the 2026 session had it been forced to fund schools at less than the current
@@ -343,8 +374,13 @@ document from the Governor with the $12.57 billion figure.
 
 ## Changes to the funding formula {#formula-2027}
 
-- Analysis: as of Nov. 22, 2026, the archive has no formula proposal from Kotek, and a web search found no
-  2027 committee assignment memos, so who will hear formula bills in 2027 isn't settled.
+- Kotek's recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special education
+  funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2], paid through the State School Fund
+  [SRC:gov/budget/2027-29_gb_education.pdf p.5]. The cap limits the formula's extra weight for special education to
+  11% of a district's students unless the state approves more [SRC:legislature/ors/ors327.html]. Beyond that and her
+  Nov. 6 remarks (below), the archive has no formula proposal from her.
+- Analysis: as of Nov. 22, 2026, a web search found no 2027 committee assignment memos, so who will hear formula
+  bills in 2027 isn't settled.
 - The formula's weights and caps are set in chapter 327 of the Oregon Revised Statutes [SRC:legislature/ors/ors327.html]. See
   `topics/formula.md`.
 - Kotek, Nov. 6, 2026, as quoted by KATU: "Maybe enrollment is the wrong marker. That was established almost 30 years

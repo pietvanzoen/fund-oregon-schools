@@ -43,12 +43,17 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    matching basis (the same period, unit and scope). If the archive has none (the fund is budgeted by two-year
    period but the figure is by school year), write "needs: <figure on a matching basis>" instead of suggesting a
    mismatched comparison.
-4. **Assumptions.** An estimate or forecast carries its main assumption in the same sentence or the next.
+4. **Assumptions.** An estimate or forecast carries its main assumption in the same sentence or the next, or says it
+   rests on assumptions and links to where they're listed.
 5. **Answer first.** The first sentence of each new or changed section says where things stand.
-   A topic file's `## Analysis` comes first on the page, so it reads on its own: it points to the evidence as
-   "below", never "above", and doesn't lean on a figure or term that only the sections under it introduce.
+   A topic file's `## Analysis` comes first on the page, so it reads on its own: it points to the evidence with one
+   `Sources: [Section ↓](#anchor)` line per subsection (never "above", never "(see … below)"), and doesn't lean on a
+   figure or term that only the sections under it introduce. Flag side details that belong in "What the sources
+   say", text that repeats a chart on the page, and an absence noted where none would be expected (`STYLE.md`).
 6. **References and terms.** Every "it", "this", "they" and "the fund" has one clear referent. Abbreviations and
-   terms of art are spelled out or described as `STYLE.md` says, and defined in the text on first use on the page.
+   terms of art are spelled out or described as `STYLE.md` says, and defined in a few words on first use on the
+   page. A term with an `analysis/glossary.csv` row is written as the row's term or full name, so the site links it;
+   flag variants ("the 2027 legislative session" for "the 2027 session").
 7. **House style.** Names, money, numbers and dates as in `STYLE.md`. These are `style` unless they change meaning.
    For a legislator's party, district and the district's area, look them up in `analysis/people/people.csv`
    (`party`, `district`, `area`). Each page should say where a legislator's district is at least once, and the
