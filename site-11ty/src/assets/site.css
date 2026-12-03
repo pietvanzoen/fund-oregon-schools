@@ -130,7 +130,7 @@ a.cite:hover{color:var(--ink);border-color:var(--ink)}
 a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
 
 /* small text holding pills needs lines at least as tall as a pill (about 24px) */
-.kn-rest,.chart-src,.pc-src,.foot p{line-height:1.9}
+.chart-src,.pc-src,.foot p{line-height:1.9}
 
 /* numbers we worked out */
 .tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:0 0 20px}
@@ -210,26 +210,42 @@ th{font-weight:600}
 .start-card>a{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;min-height:44px}
 .start-icon{width:24px;height:24px;flex:none}
 .start-card p{font-size:16px;color:var(--muted);margin:4px 0 12px}
-.kn-tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-.kn-tile{background:var(--white);border-radius:12px;padding:16px 18px 8px;margin:0}
-.kn-label{font-size:15px;color:var(--muted);margin:0}
-.kn-fig{margin:4px 0 6px;color:var(--deep);line-height:1.15}
-.kn-num{font-size:34px;font-weight:700}.kn-unit{font-size:18px;font-weight:600}
-.kn-rest{font-size:15px;line-height:1.5;margin:0 0 8px}
-.kn-think{display:block;background:var(--think);margin:16px 0 0;border-radius:10px;padding:12px 16px;font-size:16px}
-.chart{margin:16px 0 0;padding:18px 22px 8px}
+.chart{margin:24px 0 32px;padding:18px 22px 8px} /* a card between paragraphs needs more room than a paragraph gap */
 .chart-title{font-size:16px;font-weight:600;margin:0 0 12px}
-.viz-bars{--g0:#7ba7d6;--g1:var(--blue);--g2:var(--deep);margin:0}
-.viz-bars.charts-css.bar.show-labels{--labels-size:0px}
-/* Charts.css bars, the label above each bar so it stays legible on phones; room is left for the value after the bar */
-.viz-bars.charts-css.bar tbody,.viz-bars.charts-css.bar tbody tr{display:block}
-.viz-bars.charts-css.bar tbody tr{margin:0 0 12px}
-.viz-bars.charts-css.bar tbody tr th{position:static;display:block;width:auto;font-size:15px;font-weight:600;text-align:start;margin:0 0 4px}
-.viz-group{color:var(--muted);font-weight:400;margin-left:6px}
-.viz-bars.charts-css.bar tbody tr td{width:calc((100% - 8.5em) * var(--size));height:26px;min-height:0;padding:0;border-radius:0 6px 6px 0}
-.viz-bars .data{font-size:15px;font-weight:600;white-space:nowrap;color:var(--ink);padding-left:8px} /* padding, not margin: Charts.css shifts the value by its own width */
+/* Bars (adr/20261202-2144-simpler-bar-charts.md): a table, one tbody with gridlines every --step, bar length = --size
+   of the scale. Encodings: slate = budgeted, blue = proposed, outline = estimate, hatched outline = broader scope,
+   dotted outline = an added amount */
+.viz-bars,.viz-swatch{--slate:var(--muted);--est-fill:#e6ecf5;--hatch:repeating-linear-gradient(135deg,var(--deep) 0 2px,var(--est-fill) 2px 7px)}
+.viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
+.viz-swatch{width:16px;height:12px;border-radius:2px;flex:none;display:inline-block}
+.viz-swatch--budgeted{background:var(--slate)}.viz-swatch--proposed{background:var(--blue)}
+.viz-swatch--estimate{background:var(--est-fill);border:2px solid var(--deep)}
+.viz-swatch--broad{background:repeating-linear-gradient(135deg,var(--deep) 0 1.5px,var(--est-fill) 1.5px 4px);border:2px solid var(--deep)}
+table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only: the figure carries viz-bars too */
+/* gridlines: one every --step of the scale, from the $0 axis */
+.viz-bars tbody{display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(var(--step) * 100%))}
+.viz-bars tr{display:block;position:relative}
+.viz-bars th,.viz-bars td{display:block;padding:0;text-align:start;font-weight:inherit;border:0}
+.viz-row th{padding-right:8.5em} /* room for the value */
+.viz-name{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:normal;hyphens:auto;background:var(--white);padding:0 6px 0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(max-width:400px){.viz-row th{padding-right:7.4em}}
+.viz-row td{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.viz-value{position:absolute;top:0;right:0;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.3;background:var(--white);padding-left:6px}
+.viz-track{position:relative;height:22px}
+.viz-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);display:flex;border-radius:0 3px 3px 0;overflow:hidden}
+.viz-row--estimate .viz-bar,.viz-row--broad .viz-bar,.viz-row--added .viz-bar{border:2px solid var(--deep)}
+.viz-swatch--added{border:2px solid var(--deep)}
+.viz-seg+.viz-seg{border-left:2px solid var(--deep)}
+.viz-seg--budgeted{background:var(--slate)}.viz-seg--proposed{background:var(--blue)}
+.viz-seg--estimate{background:var(--est-fill)}.viz-seg--broad{background:var(--hatch)}
+.viz-seg--added,.viz-swatch--added{background:radial-gradient(var(--deep) 1px,transparent 1.6px) 0 0/6px 6px,var(--white)} /* an amount on top of the others, no funding source given */
+.viz-parts{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:4px;font-size:13px;line-height:1.4}
+.viz-parts li{display:flex;align-items:center;gap:6px}.viz-parts li span:last-child{background:var(--white);padding-right:4px}
+.viz-fns{font-size:14px;margin:10px 0 0}.viz-fns summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500;color:var(--muted)} /* 44px target */
+.viz-fn{font-size:15px;color:var(--muted);line-height:1.9;margin:0;padding-left:20px}.viz-fn-bar{color:var(--ink);font-weight:600}.viz-fn li{margin:0 0 6px}
+.viz-fns .viz-fn,.viz-fns .viz-notes{font-size:14px;line-height:1.5;margin:4px 0 8px;padding-left:20px}.viz-fns .viz-fn li,.viz-fns .viz-notes li{margin:0 0 4px} /* bar and chart notes read as one list */
 .viz-notes-title{font-size:16px;margin:16px 0 6px}.viz-notes{font-size:15px;color:var(--muted);line-height:1.9;margin:0 0 12px}.viz-notes li{margin:0 0 6px}
-.viz-text{font-size:15px;margin:8px 0}.viz-text summary{cursor:pointer}.viz-text p{margin:6px 0 0}.viz-text ul{margin:6px 0 0;padding-left:20px}.viz-text li{margin:2px 0}
+.viz-text{font-size:15px;margin:8px 0 0;border-top:1px solid #e3e8ea}.viz-text summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500} /* 44px target */.viz-text p{margin:6px 0 0}.viz-text ul{margin:6px 0 0;padding-left:20px}.viz-text li{margin:2px 0}
 /* A flow's steps under its diagram, on its own page: each box says in text where its money goes, with citations */
 .flow,.flow-boxes,.flow-to{list-style:none;padding:0;margin:0}
 .flow-row{padding:0 0 20px}
@@ -250,7 +266,7 @@ th{font-weight:600}
 .fs-arrow{fill:none;stroke:var(--deep);stroke-width:2}.fs-arrow.open{stroke:var(--muted);stroke-dasharray:6 4}
 .fs-head{fill:var(--deep)}
 .chart-src{font-size:14px;color:var(--muted);margin:8px 0}
-.kn-rest-list{font-size:16px;margin:16px 0 8px}
+.chart-src a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .home-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 24px;align-items:start}
 @media(max-width:900px){.home-two{grid-template-columns:minmax(0,1fr)}}
 .updates{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
@@ -349,3 +365,4 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 .source-list li{margin-bottom:12px;overflow-wrap:anywhere}
 .source-list .muted{font-size:14px}
 article{overflow-wrap:break-word}
+.src-line{font-size:15px;color:var(--muted);margin:-4px 0 12px} /* a topic subsection's pointer to its evidence, quieter than the prose */

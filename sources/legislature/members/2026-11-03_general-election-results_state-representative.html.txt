@@ -26,7 +26,7 @@ Ballots Counted2,012,211
 
 Active Registered Voters3,093,038
 
-Results last updated: 11/30/2026 | 8:45 PM PT
+Results last updated: 12/2/2026 | 12:00 PM PT
 
 Click on District Below
 
@@ -40,7 +40,7 @@ Export
 
 EXPORT:
 
-16 out of 43 Precincts Reported
+43 out of 43 Precincts Reported
 
 Court Boice
 
@@ -325,7 +325,7 @@ Export
 
 EXPORT:
 
-3 out of 42 Precincts Reported
+35 out of 42 Precincts Reported
 
 David Gomberg
 
@@ -352,7 +352,7 @@ Export
 
 EXPORT:
 
-0 out of 53 Precincts Reported
+53 out of 53 Precincts Reported
 
 Ivan Maluski
 
@@ -385,7 +385,7 @@ Export
 
 EXPORT:
 
-17 out of 18 Precincts Reported
+18 out of 18 Precincts Reported
 
 Amber Smith
 
@@ -484,7 +484,7 @@ Export
 
 EXPORT:
 
-0 out of 30 Precincts Reported
+28 out of 30 Precincts Reported
 
 Shelly Boshart Davis
 
@@ -544,7 +544,7 @@ Export
 
 EXPORT:
 
-0 out of 45 Precincts Reported
+45 out of 45 Precincts Reported
 
 David Nelson
 
@@ -577,7 +577,7 @@ Export
 
 EXPORT:
 
-11 out of 33 Precincts Reported
+33 out of 33 Precincts Reported
 
 Amanda Staehely
 
@@ -616,7 +616,7 @@ Export
 
 EXPORT:
 
-0 out of 12 Precincts Reported
+12 out of 12 Precincts Reported
 
 Anna Munson
 
@@ -649,7 +649,7 @@ Export
 
 EXPORT:
 
-7 out of 14 Precincts Reported
+14 out of 14 Precincts Reported
 
 Paul Evans
 
@@ -688,7 +688,7 @@ Export
 
 EXPORT:
 
-0 out of 15 Precincts Reported
+15 out of 15 Precincts Reported
 
 Michael Welsh
 
@@ -721,7 +721,7 @@ Export
 
 EXPORT:
 
-0 out of 19 Precincts Reported
+19 out of 19 Precincts Reported
 
 Lesly M Munoz
 

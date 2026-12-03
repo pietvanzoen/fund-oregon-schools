@@ -1,0 +1,6 @@
+extends: existence
+message: "No colon set-up: '%s'. Say it in one plain sentence ('The Legislature will consider the proposal…') (STYLE.md)."
+level: suggestion
+nonword: true
+tokens:
+  - '\b(?:It|This) is an? \w+:'
