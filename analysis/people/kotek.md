@@ -91,6 +91,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   legislature" and, of raising it with legislative leaders, "I would bring it up, and it was summarily dismissed".
   She described their argument, which she said she could understand, that "if you use one-time dollars, which is
   what a reserve fund is, that will have a greater cliff down the line" [NEWS:NEWS-20261102-opb-1].
+- February 2026, as Willamette Week reported in April: "The Legislature is not taking up any reserves"
+  [NEWS:NEWS-20260430-wweek-1].
 - The April 2026 FAQ for Executive Order 26-06: she "remains open to discussing all options to support districts," but does not plan
   to declare an emergency and call a special session for the fund unless the presiding officers indicate a three-fifths
   majority would approve it [SRC:gov/eo/eo-26-06_faq.pdf p.2] [SRC:gov/eo/eo-26-06_faq.pdf p.3]. (KTVZ described
