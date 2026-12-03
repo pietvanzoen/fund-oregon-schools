@@ -38,7 +38,8 @@ The law sets a ladder of steps, each after more years of missed targets:
   directed coaching.
 - **Three or more years:** the district must join the intensive coaching program, where a state student success
   team makes recommendations the district must accept on how it spends its State School Fund and Student Investment
-  Account money (Student Success Act grants for students' mental health and academic outcomes), and the district
+  Account money (state grants paid on top of the State School Fund for students' mental or behavioral health and
+  academic achievement), and the district
   gets added funding set by State Board rule; a district that doesn't accept them loses that added funding.
 - **Four or more years:** on top of intensive coaching, the department may prescribe how the district uses up to
   25% of its general purpose grant (the State School Fund formula money) and its Student Investment Account grants.
@@ -62,8 +63,8 @@ archived yet.
 ### What the statewide numbers show so far
 
 In the 2025-26 school year, the first after the 2024-25 baseline, each of the four measures with a 2025-26 statewide
-figure rose by less than the average yearly gain its 2029-30 target needs, though the third-grade reading figures may
-not be on the same basis (below). It isn't a year the law counts, and one year is not a trend:
+figure rose by less than the average yearly gain its 2029-30 target needs, though the two test-score figures (third-grade
+reading and eighth-grade math) may not be on the same basis from one year to the next (below). It isn't a year the law counts, and one year is not a trend:
 
 - Regular attendance (the share of students present more than 90% of their enrolled days, all grades) rose 1.3
   percentage points to 67.8%; reaching 78.3% by 2029-30 needs about 2.4
@@ -74,7 +75,7 @@ not be on the same basis (below). It isn't a year the law counts, and one year i
   to whole percentages; the 2025-26 report card says its charted proficiency rates were recalculated to include
   Extended Assessments, so the two years may not be on the same basis. The target,
   52.6%, needs about 2.5 points a year.
-- Eighth graders proficient in math went from 29% to 30%; the target, 52.0%, needs about 4.6 points a year, the
+- Eighth graders proficient in math went from 29% to 30% on the same two report cards, with the same caveat; the target, 52.0%, needs about 4.6 points a year, the
   steepest climb of the seven, which the department chose on purpose because current results are lowest.
 - The latest four-year graduation and five-year completion rates are for the same groups of students as the 2024-25
   baseline, so there is no later figure yet. The report card gives no combined kindergarten through second grade
@@ -157,6 +158,9 @@ the other state mandates.
   support for the 2028-29 school year. A district that had agreed to join the earlier intensive program before the law
   took effect may complete its agreement and isn't reviewed until it does
   [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5].
+- Student Investment Account grants are paid in addition to State School Fund money, to meet students' mental or
+  behavioral health needs and to increase academic achievement, including reducing disparities for the student groups
+  the law names [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.7].
 - In the intensive coaching program, student success teams, which work on site where practicable, advise districts and
   make recommendations; district boards and superintendents must accept all of the team's recommendations on the use of
   State School Fund, Student Investment Account and added intensive-coaching money, or lose eligibility for the added
