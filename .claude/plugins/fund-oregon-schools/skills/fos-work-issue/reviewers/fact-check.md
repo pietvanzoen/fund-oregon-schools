@@ -67,7 +67,11 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
 10. **Visuals**: for each new or changed `analysis/visuals/*.json`, and each visual whose rows changed, check it
     against its sources (`.claude/rules/analysis.md` rule 4; its page at `/visuals/<id>/` lists them). A chart: every bar's `ref`
     points to the row its `label` and `group` describe (the right year, stage and measure), the title and unit match
-    those rows, and any value we calculated is a derived row, not a number typed into the file. A diagram: every box
+    those rows, and any value we calculated is a derived row, not a number typed into the file. A bar's `parts`
+    together are what its row measures (the same total, split as the source splits it); its `style` fits what the
+    row is (budgeted, proposed, estimated cost, broader scope, an added amount); its label says what kind of figure it is
+    (adopted, recommendation, estimate) and matches its row; each `{ref}` in a note reads true with the row's value
+    filled in; and no chart-level note repeats a bar's note. A diagram: every box
     and arrow says only what its own citation supports at the cited page or section (an arrow's direction too); a
     path no source confirms is marked `open` rather than cited to something that doesn't say it; and nothing drawn
     contradicts the topic it links to. Notes are checked like any sentence. Read the generated text version (the

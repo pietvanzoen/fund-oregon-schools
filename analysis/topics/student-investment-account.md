@@ -91,6 +91,10 @@ funding changes outcomes bear on that.
 - Each grant is a recipient's share of the money available, by its weighted enrollment. That count gives each
   student in poverty an extra weight of 0.5, where the State School Fund formula uses 0.25, and leaves out virtual
   charter schools [SRC:legislature/ors/ors327.html].
+- Gov. Tina Kotek's 2027-29 recommended budget says she "intends to direct $275.0 million of existing Student
+  Investment Account (SIA) resources to support increased instructional time", four added days in 2028-29 and 12
+  by 2030-31, and that "The funding remains within the existing SIA budget"
+  [SRC:gov/budget/2027-29_gb_education.pdf p.5]. See `topics/grb-2027-29.md`.
 
 ### How grantees report and are held to it
 

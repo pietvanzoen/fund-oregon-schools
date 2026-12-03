@@ -1,0 +1,367 @@
+ECONOMIC AND REVENUE OUTLOOK FOR 2027-29
+National and state economic performance have demonstrated impressive economic resilience
+over the course of the last two years—enduring stiff headwinds from trade tariffs, geopolitics and
+elevated energy prices. Some of this resilience is attributable to substantial fiscal support
+stemming from the tax cuts embedded in House Resolution 1 (H.R. 1) (Public Law 119-21), but
+other factors, including a surge in business investment spending related to AI development, have
+also contributed to sustained economic growth.
+State level economic activity, which lagged the national trend for much of the post-pandemic
+period, has started to catch up. Whether the gap fully closes remains an open question—and the
+answer will have significant implications for the revenue forecast over the next several quarters.
+Steady economic output appears to be translating into stabilizing conditions in the labor market,
+as reflected in modestly declining unemployment rates both nationally and in Oregon. A muted
+underlying rate of turnover in employment, characterized as ‘low hire-low fire’, appears to remain
+the status quo at present—and likely reflects muted economic confidence from both workers and
+employers.
+
+It is worth noting that at the state level, an ongoing decline in layoff announcements and mildly
+improving job postings suggest the low hire-low fire dynamic may be on the cusp of some mild,
+albeit measurable, improvement. As a result, the dominant factors behind the largest source of
+tax revenue for the state— personal income taxes on wages and salaries—should be bolstered by
+steady-to-rising labor markets and elevated wage inflation. Corporate tax coffers stand to benefit
+from dynamics which are typically characteristic of the middle stages of the business cycle, which
+include stable employment trends, firm pricing power and, in turn, robust corporate profit growth.
+
+It is the view of the Office of Economic Analysis (OEA) that the main risks to continued economic
+expansion stem from the following factors: financial market instability, elevated energy prices,
+persistently above target inflation pressures (and the Federal Reserve’s need to respond
+accordingly) and more broadly, AI-related risks to labor market stability. While acknowledging
+these factors, OEA assesses recession risks as relatively low and more broadly anticipates a
+firming of economic activity (and revenue collections) through the end of the current biennium. If
+uninterrupted, this growth profile puts the state economy on a sturdy footing (with sound
+momentum) heading into the 2027-29 biennium.
+2027-29 ECONOMIC OUTLOOK AND RISKS
+The overall resilience of the economy has been impressive, as reflected in both output growth and
+unemployment trends—but this has not occurred without cost. Economic resilience appears to
+have also fortified inflation pressures, which accelerated through midyear and have now run
+above policymakers’ target for over five years. Survey and market-based measures of inflation
+expectations do not suggest an imminent retreat of price pressures. Similarly, OEA’s assessment
+of the inflation landscape sees elevated input costs extending well beyond those which can be
+attributed to potentially transitory factors, such as a one-time increase in tariff rates or a
+temporary energy shock.
+Inflation acts in a similar fashion to a tax on consumers and businesses by sapping purchasing
+power. It now also appears to be having an outsized impact on financial markets by pressuring
+interest rates higher. This can occur through two primary channels: market-determined interest
+rates rise as investors demand a higher inflation premium, or short-term interest rates increase in
+anticipation of a more hawkish monetary policy stance from the Federal Reserve. Both factors
+appear to be impacting the interest rate landscape, and guidance from Federal Reserve officials
+suggests that additional interest rate hikes may well be needed to achieve their price stability
+objective in a timely fashion.
+
+Higher interest rates drive a higher cost of financing, which stands as a material risk to the
+medium-term economic outlook, particularly for interest-sensitive sectors such as housing and
+business investment. As illustrated in the surrounding figures, the current elevated pace of
+inflation is not purely the result of tariffs and energy prices (although these are certainly
+contributing factors). Rather, the contributing factors are more broad-based, including elevated
+input prices, robust industrial pricing power and elevated wage pressures. These factors continue
+at levels which are inconsistent with a return toward the 2% inflation objective of policymakers.
+Employment Cost Index (ECI) vs Core Inflation (PCE)
+6
+
+5
+
+Consistent with
+2% Inflation
+ECI = 2.6
+
+4
+Core
+PCE 3
+(Y/Y%)
+2
+
+2026 Q3
+ECI = 3.4
+
+1
+
+0
+1
+
+2
+
+3
+
+ECI (Y/Y%)
+
+4
+
+5
+
+6
+
+It remains an open question as to how aggressively the Federal Reserve is willing to act to tighten
+financial conditions and restrain these input pressures. While the economic reality for households
+and businesses is strained by a high inflation environment, the outlook for tax revenues perversely
+benefits from the boost to topline economic activity from price and wage pressures. For example,
+wage inflation creates more taxable income while also bumping marginal taxpayers into higher
+brackets. As a result, the state revenue trajectory is more ambivalent than one might expect
+between a scenario of robust growth and low inflation compared to a scenario of low growth and
+robust inflation. However, the broader fiscal picture is more sensitive, as expenses are plagued by
+persistent, elevated cost pressures.
+
+OREGON’S UNEVEN REBOUND
+There have been varying
+degrees of recovery
+within Oregon following
+the pandemic. The
+secondary metros in
+Oregon, which consist of
+Albany, Bend, Corvallis,
+Eugene, Grants Pass,
+Medford, and Salem,
+have been the primary
+drivers of employment growth and resilience. As of September, the collective employment levels
+in these secondary metros sit 3.4% higher than the peak pre-pandemic level seen in February
+2020. This is well above the growth seen for rural counties, who managed to regain their pandemic
+job losses by 2023, before seeing declines for most of 2026. The Portland metro stands in stark
+contrast to both, where job losses have yet to be fully recovered and have seen a steady decline
+since 2023. Employment is currently 3.9% below their pre-pandemic peak.
+The primary job engine for the state has been private
+education and health care, which is one of the few
+industries to see significant post-pandemic growth.
+It has since become the largest employment sector
+in the state. The service sector has generally
+outperformed the goods sector in the postpandemic period, which can be seen in the strength
+in government and weakness in manufacturing. This
+service sector strength, which is experienced at both
+the state and national level, may be stifled as the
+state faces impending school closures due to
+declining enrollment and Medicaid cuts from H.R. 1,
+which could slow or even reverse recent job gains.
+
+Oregon Employment by Industry
+(Monthly, Seasonally Adjusted)
+400,000
+
+Private education
+and health services
+
+350,000
+
+Trade,
+transportation, and
+utilities
+
+300,000
+
+Government
+
+250,000
+
+Professional and
+business services
+
+200,000
+
+Leisure and
+hospitality
+Manufacturing
+
+150,000
+Mining, logging,
+and construction
+
+100,000
+
+Financial activities
+
+Other services
+
+50,000
+
+Information
+0
+
+2020
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025
+
+2026
+
+Source: Oregon Employment Dept, OEA
+
+These cuts also threaten recovering unemployment rates throughout the state, which have drifted
+down slowly throughout 2026 and are expected to continue to decline. The September figures
+showed that each county in Oregon experienced a decline in the unemployment rate from one
+year ago. The range of declines varies from 0.1 percentage points (Harney and Wallowa counties)
+to 1.4 percentage points (Gilliam County).
+
+POPULATION GROWTH
+Oregon’s resident population count on April 1,
+2020, was 4.237 million. This is an increase of
+406,182 residents, or 10.6%, from the 2010
+Census. Oregon was ranked the 12th highest
+growing among all the states and D.C.
+Oregon’s population was showing impressive
+growth until the COVID-19 pandemic hit.
+Population growth was the primary reason
+Oregon’s economy outpaced that of the typical
+state during the three decades preceding 2020.
+The Population Research Center of Portland State University provides the official post-census
+annual estimates of Oregon’s population. As estimated, Oregon lost population in 2021. That was
+the first population decline in nearly forty years. Since then, growth has been positive, but low.
+Oregon’s population of 4.3 million in 2025, the most recent official estimate, is expected to reach
+4.5 million in the year 2035. and during the 2027-29 biennium, population is expected to grow by
+1.0%.
+
+For the first time in recorded history, the number of deaths in Oregon exceeds the number of
+births. Therefore, the only way Oregon’s population will grow is through positive net migration.
+However, attracting potential in-migrants and retaining Oregon’s residents is influenced by the
+state’s economy, perceived quality of life, housing affordability, and more. Given the economic
+outlook and demographic trend, a modest rebound in migration is expected in the upcoming
+biennium.
+
+In terms of geography of population change data from Portland State University, Central Oregon
+along with Morrow, Sherman, and Gilliam were fast growing counties between 2020 and 2025.
+Counties in southern and eastern Oregon, along with Multnomah County, lost population during
+this time frame.
+RACIAL AND ETHNIC COMPOSITION
+Oregon has become more racially and
+ethnically diverse. According to U.S.
+Census Bureau estimates, 69.8% of
+Oregon’s population, compared to 56.1%
+nationally, identified as non-Hispanic
+White alone. The share of the population
+identifying as a racial or ethnic minority (all
+groups other than non-Hispanic White
+alone) was 30.2% in Oregon, compared to
+43.9% nationally.
+The non-Hispanic White population has
+declined in Oregon and nationally over the
+last decade. In general, racial and ethnic
+minority populations have grown faster in
+Oregon than in the United States. The
+unusual growth in the population
+identifying with two or more races reflects
+an increasing recognition and reporting of
+multiracial identities.
+Oregon’s Hispanic population has grown
+rapidly, increasing sixfold in the past 35
+years and accounting for 16.2% of Oregon’s population in 2025.
+
+CHANGE IN AGE STRUCTURE
+The figures below show that population growth differs by age group, with corresponding budgetary
+implications.
+CHILDREN
+Under age five. The size of this age group affects demand for childcare, Head Start, and Temporary
+Assistance for Needy Families (TANF). Between 2027 and 2029, the number of children under age
+five is expected to increase by 0.6%.
+School-age. The children ages five to 17 drive demand for K-12 public school enrollment.
+Continued decline in fertility and low migration have contributed to a decrease in school-age
+children. The ratio of children to the total population declined from 19.9% in 1980 to 14.6% in
+2025. The number of school-age children is expected to decline by 3.0% over the next biennium.
+
+Youth Authority Population. The youth close custody population is mostly comprised of youths
+ages 12 to 17. This population is expected to decline by 1.8% over the 2027-29 timeframe.
+ADULTS
+Ages 18 to 24. This age group drives demand for post-secondary education and entry-level jobs.
+College enrollment, however, is also associated with other competing opportunities. A high arrest
+rate in this age group affects forecasting demand for prison and jail beds, as well as probation
+services. This population is expected to change by 1.4% between 2027 and 2029.
+
+Ages 25 to 64. Working-age adults comprise over
+51% of the total population. This population group
+is a major contributor to the state’s tax revenue
+and puts very little direct pressure on state
+services. However, younger adults need entry-level
+jobs, and older adults require continued training in
+a changing technological environment. All need
+affordable housing, and young adults at the
+beginning stage of their family formation need
+childcare and safe, quality schools for their young
+children. Overall, this population group will grow
+by 0.9% between 2027 and 2029.
+Corrections Population. The adult male population aged 15-39, called the criminally ‘at risk’
+population, will continue to increase at a slow rate. The cohort is expected to increase 0.2% over
+the 2027-29 period.
+OLDER ADULTS
+Ages 65 and over. Between 2027 and 2029, the combined older adult population will grow by
+3.7%. The number of people aged 65-74 will decline by 1.4% as the baby boom cohort matures out
+to older age group. The people aged 75 to 84 will increase by 8.7% and those aged 85 and over will
+increase by 13.2%. The degree of elderly centered public assistance needed increases with age.
+Many members of the senior population require health care, pension support, and special
+housing. They are highly dependent on state long-term care services.
+2025-27 REVENUE OUTLOOK AND RISKS
+General Fund revenues are projected
+to increase by 13.4% in 2027-29 from
+the current biennium. This growth
+factor excludes the impact of tax law
+changes to provide an appropriate
+comparison with historical norms.
+This growth forecast is equal to the
+normal average experienced over the
+past 50 years. Personal income
+taxes, which are expected to
+comprise 86% of General Fund
+revenues, are anticipated to grow by
+13.8% on a tax-law adjusted basis.
+
+General Fund Revenues
+Biennial Growth Excl. Kickers; Actual - Forecast | Historical Average
+35%
+30%
+25%
+20%
+15%
+10%
+5%
+0%
+-5%
+-10%
+1979-81
+
+1987-89
+
+1995-97
+
+2003-05
+
+2011-13
+
+2019-21
+
+2027-29
+
+Corporate income taxes, accounting for 9% of the total, will increase by 6.9% adjusted for tax law
+changes. All other revenues, which include sources such as Estate and Liquor taxes, are expected
+to rise by 4.4%. However, one-time actions (e.g., fund sweeps) that occurred in 2025-27 are not
+anticipated in the future but rather get incorporated once the legislature enacts them. Finally, a
+personal income tax kicker is not currently projected for 2025-27. In fact, the current forecast is
+$536 million below the kicker threshold. Should revenues increase by more than that over the next
+eight months and a kicker credit be initiated, it would offset revenues in 2027-29.
+Major revenue sources outside the General Fund include the Corporate Activity Tax, Lottery
+Earnings, and the Marijuana Tax. The Corporate Activity Tax is expected to generate $3.4 billion in
+revenue during the 2027-29 biennium, which is 14.8% above the prior biennium. Due to the
+inflection predicted for Oregon’s economy, meaning that the slowing growth seen over the past
+four years is expected to reverse in 2027, this projected growth is somewhat higher than in
+previous biennia. In contrast, Lottery revenues are expected to increase by 3.7% to $1.9 billion.
+This growth rate is well below historical levels due to two factors: (1) jackpot games like Powerball
+are random and can experience higher-than-normal sales when jackpots are unusually high, as
+occurred in 2025-27; and (2) a ban on courier sales of jackpot game tickets outside Oregon
+caused a downward shift in sales beginning in January 2026. Finally, Marijuana Tax revenues are
+expected to decline by 5.4% from the current biennium to the next, driven primarily by ongoing
+price declines. This compares with a historical average growth rate of -3.1%.
+The projected revenue outcomes presented above represent the most likely scenario based on
+existing data and historical patterns. Less likely alternatives to both the upside and the downside
+are possible. Equity and financial market income, as well as corporate profitability, are the primary
+drivers of unanticipated swings in General Fund revenues because they are the most sensitive to
+business cycle fluctuations. A more robust acceleration in economic output and income could
+lead to revenues exceeding the baseline forecast by $5.0 billion or more. Conversely, a significant
+recession occurring in the first half of the biennium could reduce revenues by as much as $8.0
+billion.
+With respect to this latter scenario, Oregon is better suited to weather a downturn in revenues
+than it was two decades ago. The state’s two major reserve funds, the Oregon Rainy Day Fund and
+the Education Stability Fund, have grown markedly since the 2008 Financial Crisis. Reserves are
+projected to total $3.5 billion by the end of 2025-27, equivalent to 9.7% of expected General Fund
+revenues.
+
+

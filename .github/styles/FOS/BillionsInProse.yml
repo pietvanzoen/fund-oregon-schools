@@ -1,0 +1,7 @@
+extends: existence
+message: "In prose, give $1 billion or more in billions ('$12.61 billion'); the exact figure goes once in brackets where it leads, or in 'What the sources say' and tables: '%s' (STYLE.md)."
+level: suggestion
+nonword: true
+scope: ~table.cell
+tokens:
+  - '(?:^|[^(])\$\d{1,3}(?:,\d{3})+(?:\.\d+)? million' # not the exact figure in brackets after the rounded one

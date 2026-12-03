@@ -21,7 +21,9 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **"You"** only in reading guides and how-to text ("If you compare these, compare them with each other"). Facts
   are in the third person.
 - **Self-reference.** "Our analysis", "our estimate", "our sum" for our own work. "The archive" for what has been
-  collected ("The archive has no statement from Kotek on the formula"). Never a bare "we".
+  collected ("The archive has no statement from Kotek on the formula"). Never a bare "we". Put "our estimate" or
+  "our sum" next to the figure it qualifies, or in the sentence that says why the figure is ours, not trailing at the
+  end of a long sentence. Don't use "estimate" for several different things in one paragraph.
 - **The About page** (`website/about.md`, hand-written, outside the files above) speaks as the group that runs the
   site: "we" and "us" are fine there. Its other wording follows this file.
 
@@ -30,7 +32,13 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Answer first.** The first sentence of a page or section says where things stand. Background follows.
   - Yes: "Kotek has not said how much her budget will give schools; it's due Dec. 1."
   - No: "In 2024, during her campaign, Kotek said… [three sentences later] She hasn't given a figure."
-- **One idea per sentence** where you can. Active voice: say who did it.
+- **One idea per sentence** where you can. Active voice: say who did it. No colon set-ups.
+  - Yes: "The Legislature will consider the proposal in the 2027 session."
+  - No: "It is a proposal: the Legislature will consider it in the 2027 session."
+- **Proposals.** A section on a proposal leads with what it would do, says who decides and when, and gives a per-unit
+  figure from a `[DER:…]` row where it helps a reader picture the size (per added school day, per student).
+  - Yes: "The budget aims for districts to add four instructional days in the 2028-29 school year … $68.8 million for
+    each added day statewide, by our estimate, if all of it pays for the days."
 - **Analysis sections a reader can scan.** Readers scan a page before they read it. A topic's `## Analysis` longer
   than about 250 words gets `###` subheadings, one per question it answers. A subheading says what that part covers
   or finds ("What a draw needs", "Positions on record"), not a label ("Background", "Other issues"). Use `###`
@@ -47,6 +55,17 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     person, each with its date, and the inference after the list in prose.
   - No: one 250-word paragraph that runs from the vote rule through a proposal to officials' objections.
   - Why: `adr/20261127-0051-analysis-subheadings-and-lists.md`.
+  - **What stays in "Our analysis":** what a general reader needs to follow the decision. Side details go to "What
+    the sources say": how an amount splits between the General Fund and Lottery Funds, two documents giving a share
+    against different bases, an item outside the page's subject (child care buildings on a K-12 page), a document
+    not archived yet.
+  - **Charts:** don't repeat in text what a chart on the page shows. Keep the sentence that answers the
+    subsection's question, and say what the chart can't (an assumption, a gap).
+  - **Pointers to the evidence:** each `###` subsection starts with one line, `Sources: [Section ↓](#anchor)`, naming
+    the "What the sources say" subsections it draws on; a lead paragraph before the first `###` gets one after it.
+    The site shows these lines small and muted. A list item that draws on a different section ends with
+    `([Section ↓](#anchor))`. No "(see … below)". Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
+    `adr/20261202-1937-analysis-points-to-sources-per-subsection.md`.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short". Two or three sentences in
   everyday words, for a parent with no budget background: name the thing, say what the archive found, and what it
   can't yet say. Use a number only if it needs no context ("almost all", "about $2 billion") and it matches the
@@ -76,9 +95,16 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 
 - **No more and no less weight than the evidence supports.** Tense and mood match the record: a bill that died
   "would have" done something; a proposal "would" do it; a law "does" it.
+- **Note an absence only where its presence would be expected.** A budget that draws on no reserve in a year with no
+  downturn is normal; say what it does instead.
+  - Yes: "The budget expects $347.3 million of lottery money, the Education Stability Fund's 18% share of lottery
+    transfers, to go into the fund in 2027-29."
+  - No: "The budget names no withdrawal from the Education Stability Fund's principal."
 - **Say plainly what's known and what isn't.** No hedge words ("appears to", "seems", "may possibly").
   - Yes: "The Oregon Department of Education has not published 2027-29 estimates. The latest, from March 2026, …"
   - No: "It appears estimates may not yet be available."
+  - Our own inference may say how sure it is, if it's marked as ours: "most likely her April 2026 Executive Order
+    26-06, by our reading".
 - **Comparison words, not verdict words.** Our own sentences use neutral comparisons: "less than", "more than",
   "the largest in dollars, not adjusted for inflation". Verdict words ("cut", "shortfall", "record", "historic",
   "underfunded", "windfall") appear only when attributed to whoever used them, with a citation.
@@ -88,7 +114,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Every number has its scale and baseline.** Compared with what, for what period, from when. A percentage change
   gives the starting value. A big number gets a sense of scale (a share or per-student figure from a `[DER:…]` row,
   not arithmetic in the text).
-- **An estimate carries its main assumption** in the same sentence or the next.
+- **An estimate carries its main assumption** in the same sentence or the next, or says that it rests on
+  assumptions and links to where they're listed (a topic's "What the … don't say yet" list).
 
 ## Names
 
@@ -127,12 +154,21 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   familiar ones: "the Public Employees Retirement System (PERS)", then "PERS".
 - **Technical terms** (ADMw, CSL, extended ADM) belong in tables, methods and glossary rows. In text, describe
   them: "weighted enrollment", "the current service level".
-- **Define a term in the text** the first time it appears on a page; tooltips don't work on phones.
+- **Define a term in the text** the first time it appears on a page, in a few plain words: "the fund's current
+  service level, the cost of keeping existing programs going". The glossary card opens on hover or tap, but a reader
+  shouldn't need it to follow the sentence. Dates, rules and caveats go in the term's glossary row, not the text.
+- **One explanation, one place.** An explanation that repeats across pages (the 2027 session's dates and extension
+  rule) goes in a glossary row, and the text uses the row's term or full name exactly ("the 2027 session"), so the
+  site links it on first use. Variants ("the 2027 legislative session") get no card. "The 2027 Legislature" is the
+  body that sits in it, not the session, and stays as is.
 
 ## Numbers and dates (AP)
 
-- **Money:** $12.56 billion, $256.6 million, $36 million, $4,500. Keep the source's precision. A table may put the
-  unit in its column header ("$ billion").
+- **Money:** $12.56 billion, $256.6 million, $36 million, $4,500. In prose, give amounts of $1 billion or more in
+  billions to two decimals ($12.61 billion); where a figure leads a page, add the source's exact figure once in
+  brackets ($12.61 billion ($12,606.0 million)). "What the sources say", tables and derived rows keep the source's
+  precision, and a derived figure shown in billions gets its own row in billions. A chart label uses the same unit as
+  the text beside it. A table may put the unit in its column header ("$ billion").
 - **Numbers:** one through nine in words, 10 and up in figures; figures for ages, percentages and money.
 - **Percent:** 4.2%. Percentage points: "3 percentage points", not "3%".
 - **Dates:** Dec. 1, 2026; March 2026 (months with a day are abbreviated: Jan., Feb., Aug., Sept., Oct., Nov.,
