@@ -22,15 +22,19 @@ calculations: `derived/sb141.csv`. Related: `topics/results.md`, `topics/student
 
 ### Where it stands
 
+Sources: [What the law requires ↓](#what-the-law-requires), [Statewide targets and the first year of data ↓](#statewide-targets-and-the-first-year-of-data), [District targets and the rules on meeting them ↓](#district-targets-and-the-rules-on-meeting-them)
+
 No district has been judged against its targets yet, so the archive can't say whether the system is working. Under
 Senate Bill 141 (2025), the Education Accountability Act, the first school year counted is 2026-27, the Oregon
 Department of Education's first report on each district is due Feb. 1, 2028, and a district can first be required
-to accept state coaching in 2028-29 (sources below). The steps so far are set-up: the State Board of Education
+to accept state coaching in 2028-29. The steps so far are set-up: the State Board of Education
 adopted statewide targets in April 2026 and the rules on meeting them in May 2026. Districts were to have their own
 targets approved by Sept. 15, 2026, but the department's School District Performance page, as archived in December
 2026, still says districts "are developing" them, and the archive has no list of approved district targets.
 
 ### What happens to a district that keeps missing its targets
+
+Sources: [What the law requires ↓](#what-the-law-requires), [District targets and the rules on meeting them ↓](#district-targets-and-the-rules-on-meeting-them), [What the department has said and done ↓](#what-the-department-has-said-and-done)
 
 The law sets a ladder of steps, each after more years of missed targets:
 
@@ -62,9 +66,11 @@ archived yet.
 
 ### What the statewide numbers show so far
 
+Sources: [Statewide targets and the first year of data ↓](#statewide-targets-and-the-first-year-of-data)
+
 In the 2025-26 school year, the first after the 2024-25 baseline, each of the four measures with a 2025-26 statewide
 figure rose by less than the average yearly gain its 2029-30 target needs, though the two test-score figures (third-grade
-reading and eighth-grade math) may not be on the same basis from one year to the next (below). It isn't a year the law counts, and one year is not a trend:
+reading and eighth-grade math) may not be on the same basis from one year to the next. It isn't a year the law counts, and one year is not a trend:
 
 - Regular attendance (the share of students present more than 90% of their enrolled days, all grades) rose 1.3
   percentage points to 67.8%; reaching 78.3% by 2029-30 needs about 2.4
@@ -86,6 +92,8 @@ size) that doesn't assume equal yearly steps.
 
 ### What money comes with it
 
+Sources: [Money attached ↓](#money-attached), [What the law requires ↓](#what-the-law-requires), [District targets and the rules on meeting them ↓](#district-targets-and-the-rules-on-meeting-them)
+
 SB 141 itself funds the department, not districts. It set $2.6 million for the department in 2025-27, for seven
 positions and services, from Corporate Activity Tax revenue moved from the Fund for Student Success. For districts, budget writers said the $11.4 billion State
 School Fund for 2025-27 assumed funding for any costs of carrying out the act, without naming an amount.
@@ -105,12 +113,14 @@ Views differ on whether more money is needed:
 
 In the May 2025 release on the bill's passage by the Ways and Means education subcommittee, Sen. Janeen Sollman, D-District 15 (Forest
 Grove, Cornelius, Hillsboro, Rock Creek), who carried the bill for the Ways and Means committee, pointed to results: she said Oregon had
-made significant investments in K-12 schools but success stories "remain too few and far between" (below).
+made significant investments in K-12 schools but success stories "remain too few and far between" ([District targets and the rules on meeting them ↓](#district-targets-and-the-rules-on-meeting-them)).
 
 Whether outcome goals like these come with the money to meet them is a separate question the archive tracks with
 the other state mandates.
 
 ### What the archive can't yet say
+
+Sources: [What the law requires ↓](#what-the-law-requires), [District targets and the rules on meeting them ↓](#district-targets-and-the-rules-on-meeting-them)
 
 - Which district targets the department approved, and how many districts set them.
 - The text of the State Board's May 2026 rules on meeting targets and on intensive coaching, including how much
