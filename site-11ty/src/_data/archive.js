@@ -1613,7 +1613,6 @@ const nav = {
 };
 
 export default {
-  topicSlugs: topicFiles.map((f) => f.slice(0, -3)),
   pages: pages.map((p) => ({
     url: p.url,
     title: p.title,

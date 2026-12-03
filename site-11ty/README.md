@@ -14,7 +14,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js`), then Pagefind indexes
   topic, person and glossary pages for search.
-- Topic pages are at `/topics/<slug>/`; `src/redirects.11ty.js` writes a static redirect stub at each old `/<slug>/` URL (GitHub Pages has no server redirects).
+- Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
 - `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
 - The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.
 - CI also runs Biome on the JS (`npx biome check --write` fixes most of it locally) and html-validate on `_site/`
