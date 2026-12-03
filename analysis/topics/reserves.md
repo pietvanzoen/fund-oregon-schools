@@ -166,7 +166,8 @@ PERS contributions are an ongoing cost, so the objections on record to one-time 
 the leaders' objection Kotek described) could also apply to Ruiz's proposal, as could Sanchez's caution against
 relying on one-time dollars, though his post doesn't say what form the relief would take
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The archive has no
-statement on the fund from Lieber or Sanchez since May 2026.
+statement on the fund from Lieber or Sanchez since May 2026. What districts pay PERS in 2027-29, and why the rate rises for
+districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
 
 ### Past draws and the 2021 veto
 

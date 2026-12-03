@@ -301,7 +301,8 @@ document from the Governor with the $12.57 billion figure.
   [NEWS:NEWS-20261102-opb-1]. Our estimate: that is about 39% of the $1,273.3 million balance projected for the end of
   2025-27 [SRC:fiscal/oea/2026-12_forecast.pdf p.73] [DER:reserves/pps_ask_share_of_esf]. Ruiz names no amount and no test for which districts would qualify
   beyond "significant financial strain" [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt]. The
-  archive has no statewide total of district budget gaps for 2027-28.
+  archive has no statewide total of district budget gaps for 2027-28. What districts pay PERS, and why the rate rises
+  in July 2027 for districts whose prepaid pension accounts run out, is on `topics/cost-drivers.md`.
 - At a May 7, 2026, school funding forum, as Willamette Week reported it, the two Ways and Means co-chairs saw no
   reason to tap the fund that year. Lieber objected to one-time money for ongoing costs, and said the Legislature
   might have looked to the fund in the 2026 session had it been forced to fund schools at less than the current
