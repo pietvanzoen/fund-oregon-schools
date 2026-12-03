@@ -526,6 +526,12 @@ School Year 2020-2021​
 School Year 2017-2018
 ​
 
+Periodic Attendance
+
+Producing and reporting Periodic Attendance is a new requirement under HB 4154. HB 4154 requires the Oregon Department of Education to report Periodic Attendance four times a year. Periodic Attendance includes all students enrolled at a school or district with at least 10 days of enrollment. Students who transfer between schools or districts are reported separately in each school or district of enrollment.
+
+Students are considered to be regular attenders if they attended more than 90% of their enrolled days. Students are considered to be chronically absent if they were absent 10% or more of their enrolled days.
+
 Special Education
 
 School Age Special Education Child Count

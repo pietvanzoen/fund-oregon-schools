@@ -180,7 +180,7 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   Gov. Tina Kotek had proposed $11.36 billion [NEWS:NEWS-20241203-osba-1].
 - The Portland Public Schools board cites a $12.57 billion current service level [SRC:districts/pps/board/2026-11-17_14673756_2027-legislative-agenda.pdf p.1].
 - News coverage reported the model's estimate of need as "$2.5B more" and "$5B more" [NEWS:NEWS-20260812-opb-1].
-- Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026 [NEWS:NEWS-20261201-katu-1], would provide
+- Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], would provide
   $12,606.0 million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature decides
   the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
 - By 2024 Census data, Oregon ranked 20th in state-sourced per-pupil funding; funding at the model's level would move it
