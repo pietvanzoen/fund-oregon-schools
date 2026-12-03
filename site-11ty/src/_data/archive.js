@@ -167,7 +167,7 @@ for (const f of topicFiles) {
     kind: "Topic",
     icon: "topic",
     title: h1,
-    url: `/${f.slice(0, -3)}/`,
+    url: `/topics/${f.slice(0, -3)}/`,
     lines: [summary || clip(plain(lead))],
     summary,
     text,

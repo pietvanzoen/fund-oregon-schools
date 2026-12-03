@@ -77,3 +77,4 @@ The concrete signal that should reopen this.
 | [2026-12-02](20261202-1905-short-der-chips.md) | Calculation chips say "sum" or "estimate"; "our" is read aloud only |
 | [2026-12-02](20261202-1937-analysis-points-to-sources-per-subsection.md) | "Our analysis" cites only our own figures inline and points to its sources once per subsection |
 | [2026-12-02](20261202-2144-simpler-bar-charts.md) | Bar charts show one comparison: labels say what each figure is, notes and text version in one collapsed list, no key, panels or annotations |
+| [2026-12-02](20261203-0019-topic-urls-under-topics.md) | Topic pages live at /topics/<slug>/; old URLs get the 404 page, no redirects |
