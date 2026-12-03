@@ -44,7 +44,8 @@ NEWS_HOSTS = {
     "eastoregonian.com",
 }
 OFFICIAL_SUFFIXES = (".oregon.gov", ".oregonlegislature.gov", ".state.or.us", ".k12.or.us", ".gov")
-OFFICIAL_HOSTS = {"oregon.gov", "oregonlegislature.gov", "oregonencyclopedia.org", "meetings.boardbook.org"}  # BoardBook: PPS board documents
+# meetings.boardbook.org: BoardBook, where PPS publishes its board documents
+OFFICIAL_HOSTS = {"oregon.gov", "oregonlegislature.gov", "oregonencyclopedia.org", "meetings.boardbook.org"}
 OLIS_RE = re.compile(r"^legislature/olis/\d{4}[RIS]\d/[^/]+$")
 
 
