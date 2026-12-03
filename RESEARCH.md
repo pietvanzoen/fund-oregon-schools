@@ -42,7 +42,7 @@ advocacy, because options come from people who want something. So:
   2025-27 amount, the Governor's budget, the status quo and full Quality Education Model), each with who calculated
   it and when.
 - **Promises are rated on outcomes** (what was funded, enacted or voted), with interim and final ratings. Positions
-  are recorded, not rated.
+  are recorded, not rated, each with its venue and the actor's role, the way options record formality.
 
 ## The model
 
@@ -99,7 +99,7 @@ erDiagram
         file csv "analysis/options.csv: baseline, benchmark or proposal"
     }
     POSITION {
-        file csv "analysis/positions.csv: append-only"
+        file csv "analysis/positions.csv: one row per stance"
     }
     QUESTION {
         file csv "analysis/questions.csv"
@@ -180,13 +180,32 @@ cites the same source.
 
 ### `positions.csv`
 
-`decision, option, actor, date, stance, source, replaces`
+`decision, option, actor, date, stance, source, venue`
 
-One row per stance, appended, never edited. To correct a wrong row, append the corrected row with `replaces` set to
-the line number of the row it replaces (header = line 1); the site shows only the newest version
-(`adr/20261122-1718-correcting-append-only-rows.md`). `option` is empty for a stance on the decision as a whole.
+One row per stance. A new stance gets a new row, even from someone already on record. A wrong row is corrected in
+place: the PR says what changed and why, and What's new gets a `correction` row; git keeps the history
+(`adr/20261201-0646-positions-corrected-in-place.md`). `option` is empty for a stance on the decision as a whole.
 `actor` is a `people.csv` id or an organization's name. `date` is when the stance was stated or reported. `stance`
 can be `none stated` when someone was asked and declined. Only stances on the record.
+
+- `venue`: where the stance was made, one of `testimony` (written or oral testimony to a legislative committee,
+  including letters filed as testimony in OLIS), `letter` (a formal letter to deciders not filed as testimony),
+  `official document` (something an office publishes: FAQ, executive order, budget, report), `press release`,
+  `remarks` (spoken: press conference, interview, forum, hearing remarks; usually known through a news record),
+  `commentary` (op-ed, column, newsletter) or `post` (social media). Every row has one.
+- **Which stances count.** Record a stance only if all three hold:
+  - (a) it's on the record: in a primary document in the archive, or in a news record that quotes the actor or
+    reports what they said, attributed to them (venue `remarks`, or whatever the record shows). A reporter's
+    paraphrase counts if the record holds it, and the stance text says it's a paraphrase.
+  - (b) it's about this decision, or the same choice in the current budget period (a 2025-27 reserve draw for the
+    2027-29 one), with the period named in the stance. It states an amount, a direction such as more, less or no
+    new money, a condition, a priority, an objection, or a refusal to commit (`none stated` and "no commitments"
+    count). A prediction of what others will do, or a description of a proposal, doesn't.
+  - (c) the actor has a role in it: decides (Governor, legislators), formally advises (QEC, LFO, LRO), testifies to
+    the deciders, or represents the people affected (districts, school boards, unions, PTA).
+
+  The archive doesn't rank organizations: weight shows through the venue and the actor's role (`office` and
+  `role_*` in `people.csv` for people; for organizations, the venue). Why: `adr/20261130-1813-which-stances-count.md`.
 
 ### `questions.csv`
 
@@ -245,7 +264,7 @@ issues to it in the order they should run, and agents take the first free one.
 
 | Page | Built from | Job |
 |---|---|---|
-| Start here (the home page) | `analysis/START.md` | What's being decided now, the comparison set of key numbers, where to go next |
+| Start here (the home page) | `analysis/START.md` | A landing page with no figures: what's being decided, what's new, and which page to read next |
 | What's being decided | `decisions.csv`, `options.csv`, `positions.csv`, `questions.csv`, `analysis/decisions.md` | Per decision: who decides and by when, the baseline and options, who stands where and when, what's known, open questions |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
 | Topics | `analysis/topics/*.md` | The evidence on one subject |

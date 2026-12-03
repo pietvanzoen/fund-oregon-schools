@@ -38,8 +38,9 @@ Then, as the issue needs:
 - Pledges in `analysis/promises.csv` (rate on outcomes, not intentions: `rating` and `rated_on`); dates in
   `analysis/timeline.md`.
 - Decision files (`RESEARCH.md`, "The model"): new options in `options.csv` with their formality; each stance stated
-  on the record as a new row in `positions.csv` (append, never edit a row; to correct one, append the corrected row
-  with `replaces` set to the wrong row's line number, as `.claude/rules/analysis.md` rule 8 says); an answered question's `status` and
+  on the record as a new row in `positions.csv` (to correct a wrong row, edit it in place and say in the PR what
+  changed and why, as `.claude/rules/analysis.md` rule 8 says; that's a `correction` row in What's new); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
+  (`positions.csv`); an answered question's `status` and
   `answer` in `questions.csv`, and its short cited answer in that decision's section of `analysis/decisions.md`.
   Facts land in a topic, profile or data table first; the decision files cite the same source. For #57 (split
   before runs stopped splitting), only the last open sub-issue writes the question's answer.

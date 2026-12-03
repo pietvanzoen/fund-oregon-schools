@@ -1,0 +1,7 @@
+extends: existence
+message: "Point to the evidence with one 'Sources: [Section ↓](#anchor)' line per subsection, or end a list item with '([Section ↓](#anchor))', not '%s' (STYLE.md)."
+level: suggestion
+nonword: true
+ignorecase: true
+tokens:
+  - '\(see [^)]*below\)'

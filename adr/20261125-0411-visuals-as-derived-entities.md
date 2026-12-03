@@ -1,6 +1,6 @@
 # Charts and diagrams are their own files, checked once and embedded by id
 
-Status: accepted (2026-11-25, PR #196)
+Status: accepted (2026-11-25, PR #196). Bars part superseded by [20261201-2302-bars-in-panels-without-charts-css.md](20261201-2302-bars-in-panels-without-charts-css.md)
 
 ## Context
 Guides (#188) and topics need charts and diagrams. A visual restates archived figures in a new form, so it's derived

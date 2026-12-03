@@ -42,7 +42,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      no "Analysis:" label needed; first, so the page leads with it, and it reads on its own: point to the evidence as
      "below"), `## What the sources say` (only statements a cited source makes; every line cited; no inference) and
      `## Derived figures` (a table of our sums, shares and estimates, each with its `[DER:...]` tag). Why:
-     `adr/20261122-2302-analysis-first-in-topic-files.md`. Inside `## Analysis`, `###` subheadings, paragraph length
+     `adr/20261122-2302-analysis-first-in-topic-files.md`. In `## Analysis` the only inline citations are `[DER:…]`
+     tags; each `###` subsection's `Sources: [Section ↓](#anchor)` line (`STYLE.md`) points to the cited lines in
+     `## What the sources say`, so every fact the analysis states must have a cited line there. Inside `## Analysis`, `###` subheadings, paragraph length
      and lists follow `STYLE.md`, "Analysis sections a reader can scan". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`
@@ -54,8 +56,20 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
      column, or `derived/<topic>/<id>`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
-     out, and the maintainer chooses which. Colour is never the only way to tell bars apart: each bar names its
-     group. Embedded in a page, a visual shows no citations or notes and links to its own page, which has both. Why: `adr/20261125-0411-visuals-as-derived-entities.md`.
+     out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
+     and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;
+     colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
+     `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
+     lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
+     and what it measures. Background (a report's line name, a finding about the estimate, a
+     pointer to another chart) is a chart-level note;
+     a fact goes in one or the other, never both. Text never types a figure: `{data/<file>/<id>}` or
+     `{derived/<topic>/<id>}` is filled from the row. A note may link to a heading in a topic or profile,
+     `[text](topics/<file>.md#<heading-id>)`. Under the chart, one section is both its notes and its text
+     version: each bar's label, value and note, then the chart-level notes (a
+     stacked bar's parts are listed under it). Embedded in a page it's collapsed and
+     without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
+     `adr/20261202-2144-simpler-bar-charts.md`.
    - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
      `<!-- site: summary <slug> -->` (in the order of `topics`, each once) and joining the steps with a sentence or two of
      our own, cited like any analysis. A guide adds no other claims and embeds visuals by id. Why:
@@ -66,10 +80,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 5. Advocacy documents (`orgs/`, district press materials) are labeled as that group's claims or estimates.
 8\. Prefer structured outputs (CSV/JSONL) alongside readable Markdown. Every CSV row has a `source` column, except
    `analysis/derived/*.csv`, whose rows name their `inputs`, `analysis/updates.csv`, whose rows name their PR, and
-   `analysis/questions.csv`, whose rows are questions, not facts. `analysis/positions.csv` is append-only: never
-   edit or delete a row. To correct one, append the corrected row with its `replaces` column set to the line number
-   of the row it replaces (as `check_citations.py` reports it, header = line 1); the site shows only the newest
-   version. Why: `adr/20261122-1718-correcting-append-only-rows.md`.
+   `analysis/questions.csv`, whose rows are questions, not facts. In `analysis/positions.csv` a new stance gets a new
+   row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
+   (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
     `analysis/`, new news records, new quotes), it starts a separate fact-checker agent before asking for a merge.
     The fact-checker starts fresh: it gets the branch, the rule files its prompt names and a neutral checklist, not the session's reasoning
@@ -87,7 +100,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
     row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    acronym's first use on each page, which links to the term's page (a term of art gets the same, its card
+    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
     showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
@@ -101,7 +114,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, drawn with Charts.css) and diagrams (`kind: flow`): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

@@ -22,166 +22,229 @@ or business office pages (see "Still to find").
 
 ## Analysis
 
-- **Same rates for online charters.** The law sets no separate rate for virtual charters: online and
-  brick-and-mortar charters with the same kind of sponsor have the same minimum payment rates, including the lower
-  special-education minimums (the separate weighted-count calculation applies only to virtual charters).
-- **Size.** Virtual charters are about 4.2% of the statewide student count [DER:virtual_charters/admr_share_2025_26]
-  and 3.4% of the weighted count [DER:virtual_charters/admw_share_2025_26]. Their weighted count is close to their raw
-  count. That says little about the students themselves: a charter's poverty weight is copied from its sponsor (ORS
-  338.157, below), and the Oregon Department of Education's page doesn't say whether the statewide weighted count is
-  current or extended, so the two may not be on the same basis.
-- Baker Web Academy, Fossil Charter School and Oregon Charter Academy are the three largest virtual charters by
-  student count. In several sponsoring districts the virtual charter's 2025-26 weighted count is larger than the district's own: Fossil
-  (3,347.06 against 193.00), Baker (3,915.32 against 2,241.97) and Prairie City, whose two charters total 1,410
-  [DER:virtual_charters/prairie_city_virtual_admw_2025_26] against 542.36 (sources below).
-- The department lists 23 virtual charters for 2025-26 [DER:virtual_charters/virtual_charters_listed_2025_26]. The
-  three that opened in September 2025 are not in the department's 2025-26 transparency report (its count of
-  virtual charter students and weighted enrollment, dated April 27, 2026), so the totals on this page leave them out;
-  they had 113 students on Oct. 1, 2025 [DER:virtual_charters/new_charters_fall_2025_students], a small undercount.
-  Lower Columbia opened in 2026-27.
-- **Other counts.** The Quality Education Model report doesn't say how it defines a virtual school or how it counts
-  students; with 52 schools against 20 virtual charters [DER:virtual_charters/charter_count_2025_26] it likely
-  includes non-charter online schools, so it is not comparable one-for-one with the charter student count. The
-  Oregon Journalism Project's figures (about 31,000 students in "online programs", 76 virtual schools) are as of the
-  article (November 2026) and use its own definitions. The three sets of numbers measure different things and are
-  not in conflict.
-- **The grant rate.** Across the sponsors the General Purpose Grant per extended weighted student runs from
-  Mitchell's $10,801 to Paisley's $11,397. The "Charter Schools Rate" equals or exceeds the grant rate on each
-  sponsor's page. For North Bend it equals the General Purpose Grant divided by the current-year weighted count,
-  $11,514 [DER:virtual_charters/north_bend_gpg_per_current_admw], rather than the extended count; the same holds for
-  Scio, $11,796 [DER:virtual_charters/scio_gpg_per_current_admw]. The department has since confirmed that
-  calculation (sources below). Because the extended count is the greater of the two years' counts, a rate on the
-  current-year count can't be lower than the grant rate.
-- **Which rate the minimums use.** Despite its label, the Charter Schools Rate is not the base for the minimum
-  payments a sponsoring district must pass on under ORS 338.155 (80% of the grant per weighted student for K-8, 95%
-  for high school), the department says: that base is the grant per extended weighted student, the line titled
-  "General Purpose Grant per Extended ADMw" on each district's estimate. The statute alone doesn't settle this,
-  because it says "per ADMw" (per weighted student) without saying which year's count (sources below). The department
-  has no part in the contracts, which are made at the district level.
-- In our analysis, a contract that pays 80% and 95% of the Charter Schools Rate, as Baker's does, therefore pays at
-  least the statutory minimum rate per weighted student. For Baker the two rates are equal, so its 80% and 95% match
-  the statutory minimums. Where a sponsor's current-year count is below its extended count, terms like these would pay
-  a higher rate: at North Bend, for example, the Charter Schools Rate is $11,514 against a grant rate of $11,129. The
-  archive has no North Bend contract.
-- **No dollar total from the department.** The department says it doesn't publish the dollars attributable to virtual
-  schools (its term), because the money flows through the sponsoring districts, which pay the charters (sources
-  below). Our estimate below multiplies each charter's weighted count by its sponsor's grant per extended weighted
-  student. That is the rate the department names as the base for the minimums; the estimate itself wasn't put to the
-  department.
-- **The money.** Our estimate is about $257 million of formula revenue in 2025-26
-  [DER:virtual_charters/gpg_attributable_2025_26], roughly 3.3% of the school district share
-  [DER:virtual_charters/gpg_attributable_share_2025_26]. The denominator is wider than the estimate: the district
-  share also pays transportation, high-cost disability grants and the educator advancement fund, which the estimate
-  leaves out, so on a like-for-like basis the share would be a little higher. The estimate mixes state and local
-  money and multiplies each charter's weighted count by its sponsor's grant per weighted student (method below).
-- **The sponsors' share.** How much a sponsor keeps depends on each charter's contract. The archive has pass-through
-  terms for only one virtual charter, Baker Web Academy, from the Baker School District 5J's 2025-26 service agreement
-  rather than its charter contract (see "Baker School District 5J and Baker Web Academy" below). The transparency report has no grade split. A district sponsor keeps whatever it does not pass through. If every
-  contract paid exactly the statutory minimum, sponsors would keep between 5% (all high school) and 20% (all K-8) of
-  the grant, roughly $13 million [DER:virtual_charters/sponsor_keep_min_2025_26] to $51 million
-  [DER:virtual_charters/sponsor_keep_max_2025_26]. Contracts may pay more than the minimum, which would lower
-  that; the pass-through applies to the current-year weighted count while the estimate uses the extended count, which
-  could raise it a little; and the lower special-education minimums (ORS 338.165) mean sponsors could keep more than
-  the high end, though that part comes with the sponsor's duty to identify and serve those students, and the two sides
-  may negotiate a different split.
-- **With the grade split.** In fall 2025, 61.6% of the 20 report charters' students were in K-8
-  [DER:virtual_charters/k8_share_fall_2025]. Using each school's own split in place of the all-K-8 and
-  all-high-school bounds, sponsors would keep about $36 million at the statutory minimum
-  [DER:virtual_charters/sponsor_keep_gradesplit_2025_26], with the same caveats. The department's High School Success
-  figures are a check on the headcount stand-in: for the 18 charters with a row, high school is 48.0% of the 2024-25
-  weighted count [DER:virtual_charters/hs_admw_share_2024_25] against 45.8% of fall 2025 headcount
-  [DER:virtual_charters/hs_headcount_share_hss_charters_fall_2025]. The years differ, but the two splits are close. If the
-  2024-25 split holds, the headcount split slightly understates high school, which would put the true figure a little
-  below $36 million.
-- **Santiam Canyon and Oregon Charter Academy.** At the statutory minimum, with Oregon Charter Academy's grade
-  split, Santiam Canyon would keep about $3.9 million a year [DER:virtual_charters/orca_keep_at_minimum_2025_26].
-  S&P Global Ratings' April 2026 rating update on the district says it has received "about $1.5 million for
-  sponsoring the virtual charter school" in recent years, well below that; S&P doesn't say whether that is a yearly
-  or a cumulative figure. Oregon Charter Academy's own report doesn't settle it either: it took in $32.1 million of State
-  School Fund money in 2024-25, more than our $31.1 million estimate of the whole General Purpose Grant for its
-  students [DER:virtual_charters/orca_formula_revenue_2025_26]. That mismatch mostly shows the two figures aren't like
-  for like: the years differ, our estimate uses the 2024-25 weighted count at 2025-26 rates, and the academy's "State
-  School Fund" line may include money our estimate leaves out (transportation, high-cost disability). S&P doesn't
-  say how it counted either, so the contract is still needed to settle it.
-- **Baker School District 5J and Baker Web Academy.** The district's 2025-26 service agreement set Baker Web Academy's
-  payment, for the largest virtual charter by fall 2025 student count, at 80% (K-8) and 95% (9-12) of the department's
-  Charter Schools Rate on its whole weighted count. Those are the general minimum percentages in ORS 338.155,
-  applied to the Charter Schools Rate rather than the grant rate the minimums use (see "Which rate the minimums use"
-  above). The agreement
-  doesn't apply the lower special-education minimums in ORS 338.165. That law adds the special-education weight to a
-  charter's weighted count [SRC:legislature/ors/ors338.html] (ORS 338.165(2)), so the rate the agreement set for those
-  students is above the law's minimum. The district also agreed to provide those students' special-education
-  services itself. The agreement calls those services consistent with ORS 338.165 but doesn't say whether it uses that
-  law's option, in 338.165(4), to negotiate a different split case by case (sources below). For Baker the
-  Charter Schools Rate equals its grant rate, $11,223 per weighted student
-  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2]. So for this school the assumption behind the $36 million
-  estimate above, that the contract pays the general minimums, holds.
-- **What the district kept.** Our estimate is that the district kept about $5.6 million, 12.7%, of the General
-  Purpose Grant money for the academy's students in 2025-26 [DER:virtual_charters/bwa_keep_under_agreement_2025_26]
-  [DER:virtual_charters/bwa_keep_share_2025_26] and passed on about $38.3 million
-  [DER:virtual_charters/bwa_passed_through_2025_26]. It uses the academy's fall 2025 headcount split by grade in place
-  of its weighted split, and the April 2026 weighted count; the agreement reconciles payment adjustments in May of the
-  following school year. Under the same agreement the district agreed to provide special-education services to the academy and to Baker
-  Early College, another of its charters, estimated at $3,435,625 for 2025-26, plus state reporting, technology,
-  printing, mail, internet and administrative support. The agreement doesn't split those costs between the two
-  charters or say which money pays for them. It had the academy cover up to $56,100 of payroll for one new
-  special-education position and says invoices for additional service-agreement items are paid within 10 business
-  days, but it doesn't say which services are billed (sources below).
-- **Which year.** The agreement covered 2025-26 and ran to June 30, 2026; the archive has no 2026-27 terms, and Baker
-  Web Academy's charter contract isn't archived, so whether the contract sets these terms or defers to the service
-  agreement is still open.
-- **Contract terms.** The department's list gives Baker Web Academy's contract as Oct. 16, 2024, to June 30, 2032,
-  about eight years, while Baker's financial report describes a 10-year agreement renewed annually for "Baker Charter
-  School", which our analysis takes to be the two charters the report names, Baker Web Academy and Baker Early College
-  (the 2025-26 service agreement is with "Baker Charter Schools", naming both); a rolling term renewed each
-  year would fit both, but the contract is needed to say. S&P says Santiam Canyon's agreement with Oregon Charter
-  Academy was renewed for seven years starting in 2025 [SRC:districts/santiam-canyon/audit_santiam-canyon-sd-129j.pdf p.1];
-  the department gives a start of June 13, 2024, but an end of June 30, 2032, which fits a seven-year term from 2025.
-- **Oversight fees.** The Secretary of State's 2017 audit tied sponsors' fees to an incentive to let the schools grow, while noting
-  that district officials said the fees also help their other students and that one sponsor used them to pay for
-  oversight. The 2019 follow-up found sponsor standards had not been raised (see "Secretary of State audits" below).
-  No later status report is archived.
-- **No official dollar total.** Neither audit gives a total of State School Fund dollars paid for virtual charter
-  students (our review covered the 2017 report's online-schools section, pp. 34-40, and the 2019 follow-up's status
-  table), and apart from the High School Success 9-12 weighted count (18 of 20 charters, 2024-25 data) no archived
-  department document splits virtual charters' student or weighted counts by grade.
-- **Nyssa.** Nyssa's online program, the Oregon Journalism Project's main example, is set up by the district with a
-  for-profit company and isn't in the department's virtual charter report (sources below). If it is not a charter, the ORS 338.155 pass-through minimums would not govern that
-  arrangement.
-- **The Oregon Journalism Project's $11,000.** Its figure, that each student who leaves a brick-and-mortar school for
-  a virtual one costs that school more than $11,000, is in line with the 2025-26 General Purpose Grant per weighted
-  student ($10,801-$11,397 among virtual charter sponsors, above). It is mostly revenue that moves with the student
-  between districts rather than a net cost to the system, though see (a)-(d) below.
-- **Gov. Tina Kotek.** As of Nov. 20, 2026, no proposal from her on virtual schools is in the archive; her 2027-29 budget is
-  due Dec. 1 (see `decisions.md#grb-2027-29`).
-- **House Bill 3953** is about who may sponsor a charter, not about virtual charters or their funding, so it is left
-  out of the bill list below. HB 3444 gives its sponsor only as Rep. Wright. The Legislature's member
-  listing has one, Rep. Boomer Wright, R-District 9 (Coos Bay), so our analysis takes the sponsor to be him
-  [SRC:legislature/members/representatives-all.html] [SRC:legislature/members/wright.html].
-- **The bills.** Counting HB 3444's amendments, five of the six 2025 bills would have widened access to or funding
-  for virtual charters. Under the 3% rule, a district may refuse a student's move to a virtual charter it doesn't
-  sponsor once more than 3% of its resident students attend one; HB 2144 would have changed how the rule is
-  administered and had the department collect the enrollment data. Three would have loosened the 3% rule. HB 2583 would have opened Student Investment Account grants
-  to some or all virtual charters. HB 3444 as introduced was about brick-and-mortar charters; its -1 and -2
-  amendments would have raised the virtual charter minimum to 95% and opened the account's grants to virtual
-  charters. None left committee.
-- **The statute's history.** The separate calculation for virtual charters dates from 2021 and was widened in
-  2023 to cover a fall in either the student count or the weighted count. The 2021 act also had a two-year transition
-  (2021-22 and 2022-23): where a virtual charter's student count fell, the sponsor kept the greater of its two years'
-  weighted counts and the charter got its current weighted count plus 10% of the year-over-year difference. The 2025
-  change (HB 3038) is about recovery schools, not virtual charters. None of the three changed the pass-through
-  minimums.
-- **What this means for other districts' State School Fund share.** A student who moves from a district school to a
-  virtual charter mostly moves their weight from one district's count to the sponsor's rather than adding to the
-  statewide total. Where other districts' shares can change: (a) students who were not in public school before
-  (homeschooled or private) add new weight and spread the fixed state pool more thinly; (b) the extended-count
-  hold-harmless can count the student in the resident district's prior-year figure while the sponsor counts them this
-  year; (c) the charter borrows the sponsor's poverty share (ORS 338.157), so a sponsor with a higher poverty share
-  than the students' home districts adds weight statewide, and a lower one subtracts it; (d) the same hold-harmless on
-  the sponsor's side, which the separate calculation in ORS 338.155(1)(c)(C) limits. None of these can be sized from
-  the archived documents.
-- The larger questions are what the money buys: the share sponsors keep (above), what the charters' operators
-  spend it on, and outcomes. Those are outside this issue; see open questions.
+### Online charters get the same minimum rates as other charters with the same kind of sponsor
+
+The law sets no separate rate for virtual charters: online and brick-and-mortar charters with the same kind of sponsor
+have the same minimum payment rates, including the lower special-education minimums (the separate weighted-count
+calculation applies only to virtual charters).
+
+The separate calculation for virtual charters dates from 2021 and was widened in 2023 to cover a fall in either the
+student count or the weighted count. The 2021 act also had a two-year transition (2021-22 and 2022-23): where a
+virtual charter's student count fell, the sponsor kept the greater of its two years' weighted counts and the charter
+got its current weighted count plus 10% of the year-over-year difference. The 2025 change (HB 3038) is about recovery
+schools, not virtual charters. None of the three laws (2021, 2023 and 2025) changed the pass-through minimums.
+
+In 2025-26, across the districts that sponsor virtual charters, the General Purpose Grant per extended weighted
+student ran from Mitchell's $10,801 to Paisley's $11,397. The "Charter Schools Rate" equals or exceeds the grant rate
+on each sponsor's page. For North Bend it equals the General Purpose Grant divided by the current-year weighted count,
+$11,514 [DER:virtual_charters/north_bend_gpg_per_current_admw], rather than the extended count; the same holds for
+Scio, $11,796 [DER:virtual_charters/scio_gpg_per_current_admw]. The department has since confirmed that calculation
+(sources below). Because the extended count is the greater of the two years' counts, a rate on the current-year count
+can't be lower than the grant rate.
+
+### The department says the minimums use the grant per extended weighted student, not the Charter Schools Rate
+
+Despite its label, the Charter Schools Rate is not the base for the minimum payments a sponsoring district must pass
+on under ORS 338.155 (80% of the grant per weighted student for K-8, 95% for high school), the department says: that
+base is the grant per extended weighted student, the line titled "General Purpose Grant per Extended ADMw" on each
+district's estimate. The statute alone doesn't settle this, because it says "per ADMw" (per weighted student) without
+saying which year's count (sources below). The department has no part in the contracts, which are made at the district
+level.
+
+In our analysis, a contract that pays 80% and 95% of the Charter Schools Rate, as Baker's does, therefore pays at
+least the statutory minimum rate per weighted student. For Baker the two rates are equal, so its 80% and 95% match the
+statutory minimums. Where a sponsor's current-year count is below its extended count, terms like these would pay a
+higher rate: at North Bend, for example, the Charter Schools Rate is $11,514 against a grant rate of $11,129. The
+archive has no North Bend contract.
+
+### Online charters were about 4% of the statewide student count in 2025-26
+
+In 2025-26 virtual charters were about 4.2% of the statewide student count [DER:virtual_charters/admr_share_2025_26]
+and 3.4% of the weighted count [DER:virtual_charters/admw_share_2025_26]. Their weighted count is close to their raw
+count. That says little about the students themselves: a charter's poverty weight is copied from its sponsor (ORS
+338.157, below), and the Oregon Department of Education's page doesn't say whether the statewide weighted count is
+current or extended, so the two may not be on the same basis.
+
+Baker Web Academy, Fossil Charter School and Oregon Charter Academy are the three largest virtual charters by student
+count. In several sponsoring districts the virtual charter's 2025-26 weighted count is larger than the district's own:
+Fossil (3,347.06 against 193.00), Baker (3,915.32 against 2,241.97) and Prairie City, whose two charters total 1,410
+[DER:virtual_charters/prairie_city_virtual_admw_2025_26] against 542.36 (sources below).
+
+The department lists 23 virtual charters for 2025-26 [DER:virtual_charters/virtual_charters_listed_2025_26]. The three
+that opened in September 2025 are not in the department's 2025-26 transparency report (its count of virtual charter
+students and weighted enrollment, dated April 27, 2026), so the totals on this page leave them out; they had 113
+students on Oct. 1, 2025 [DER:virtual_charters/new_charters_fall_2025_students], a small undercount. Lower Columbia
+opened in 2026-27.
+
+The Quality Education Model report doesn't say how it defines a virtual school or how it counts students; with 52
+schools against 20 virtual charters [DER:virtual_charters/charter_count_2025_26] it likely includes non-charter online
+schools, so it is not comparable one-for-one with the charter student count. The Oregon Journalism Project's figures
+(about 31,000 students in "online programs", 76 virtual schools) are as of the article (November 2026) and use its own
+definitions. The three sets of numbers measure different things and are not in conflict.
+
+### About $257 million of state and local money was attributable to online charter students in 2025-26, by our estimate
+
+Our estimate, which multiplies each charter's weighted count by its sponsor's grant per extended weighted student, is
+about $257 million of formula revenue in 2025-26 [DER:virtual_charters/gpg_attributable_2025_26], roughly 3.3% of the
+school district share [DER:virtual_charters/gpg_attributable_share_2025_26]. The denominator is wider than the
+estimate: the district share also pays transportation, high-cost disability grants and the educator advancement fund,
+which the estimate leaves out, so on a like-for-like basis the share would be a little higher. The estimate mixes
+state and local money (method below).
+
+The department says it doesn't publish the dollars attributable to virtual schools (its term), because the money flows
+through the sponsoring districts, which pay the charters (sources below). The grant per extended weighted student that
+our estimate uses is the rate the department names as the base for the minimums; the estimate itself wasn't put to the
+department.
+
+### What sponsors keep depends on contracts the archive mostly lacks
+
+How much a sponsor keeps depends on each charter's contract. The archive has pass-through terms for only one virtual
+charter, Baker Web Academy, from the Baker School District 5J's 2025-26 service agreement rather than its charter
+contract (see "Baker's agreement pays the general minimums on the Charter Schools Rate" below). The transparency
+report has no grade split. A district sponsor keeps whatever it does not pass through.
+
+If every contract paid exactly the statutory minimum, sponsors would keep between 5% (all high school) and 20% (all
+K-8) of the grant, roughly $13 million [DER:virtual_charters/sponsor_keep_min_2025_26] to $51 million
+[DER:virtual_charters/sponsor_keep_max_2025_26]. Contracts may pay more than the minimum, which would lower that; the
+pass-through applies to the current-year weighted count while the estimate uses the extended count, which could raise
+it a little; and the lower special-education minimums (ORS 338.165) mean sponsors could keep more than the high end,
+though that part comes with the sponsor's duty to identify and serve those students, and the two sides may negotiate a
+different split.
+
+In fall 2025, 61.6% of the 20 report charters' students were in K-8 [DER:virtual_charters/k8_share_fall_2025]. Using
+each school's own split in place of the all-K-8 and all-high-school bounds, sponsors would keep about $36 million at
+the statutory minimum [DER:virtual_charters/sponsor_keep_gradesplit_2025_26], with the same caveats. The department's
+High School Success figures are a check on the headcount stand-in: for the 18 charters with a row, high school is
+48.0% of the 2024-25 weighted count [DER:virtual_charters/hs_admw_share_2024_25] against 45.8% of fall 2025 headcount
+[DER:virtual_charters/hs_headcount_share_hss_charters_fall_2025]. The years differ, but the two splits are close. If
+the 2024-25 split holds, the headcount split slightly understates high school, which would put the true figure a
+little below $36 million.
+
+### Santiam Canyon's share of Oregon Charter Academy's money is unsettled
+
+At the statutory minimum, with Oregon Charter Academy's grade split, Santiam Canyon would keep about $3.9 million a
+year [DER:virtual_charters/orca_keep_at_minimum_2025_26]. S&P Global Ratings' April 2026 rating update on the district
+says it has received "about $1.5 million for sponsoring the virtual charter school" in recent years, well below that;
+S&P doesn't say whether that is a yearly or a cumulative figure. Oregon Charter Academy's own report doesn't settle it
+either: it took in $32.1 million of State School Fund money in 2024-25, more than our $31.1 million estimate of the
+whole General Purpose Grant for its students [DER:virtual_charters/orca_formula_revenue_2025_26]. That mismatch mostly
+shows the two figures aren't like for like: the years differ, our estimate uses the 2024-25 weighted count at 2025-26
+rates, and the academy's "State School Fund" line may include money our estimate leaves out (transportation, high-cost
+disability). S&P doesn't say how it counted either, so the contract is still needed to settle it.
+
+### Baker's agreement pays the general minimums on the Charter Schools Rate
+
+Baker School District 5J's 2025-26 service agreement set Baker Web Academy's payment, for the largest virtual charter
+by fall 2025 student count, at 80% (K-8) and 95% (9-12) of the department's Charter Schools Rate on its whole weighted
+count. Those are the general minimum percentages in ORS 338.155, applied to the Charter Schools Rate rather than the
+grant rate the minimums use (see "The department says the minimums use the grant per extended weighted student, not
+the Charter Schools Rate" above).
+
+The agreement doesn't apply the lower special-education minimums in ORS 338.165. That law adds the special-education
+weight to a charter's weighted count [SRC:legislature/ors/ors338.html] (ORS 338.165(2)), so the rate the agreement set
+for those students is above the law's minimum. The district also agreed to provide those students' special-education
+services itself. The agreement calls those services consistent with ORS 338.165 but doesn't say whether it uses that
+law's option, in 338.165(4), to negotiate a different split case by case (sources below).
+
+For Baker the Charter Schools Rate equals its grant rate, $11,223 per weighted student
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2]. So for this school the assumption behind the $36 million
+estimate above, that the contract pays the general minimums, holds.
+
+Our estimate is that the district kept about $5.6 million, 12.7%, of the General Purpose Grant money for the academy's
+students in 2025-26 [DER:virtual_charters/bwa_keep_under_agreement_2025_26]
+[DER:virtual_charters/bwa_keep_share_2025_26] and passed on about $38.3 million
+[DER:virtual_charters/bwa_passed_through_2025_26]. It uses the academy's fall 2025 headcount split by grade in place
+of its weighted split, and the April 2026 weighted count; the agreement reconciles payment adjustments in May of the
+following school year.
+
+Under the same agreement the district agreed to provide special-education services to the academy and to Baker Early
+College, another of its charters, estimated at $3,435,625 for 2025-26, plus state reporting, technology, printing,
+mail, internet and administrative support. The agreement doesn't split those costs between the two charters or say
+which money pays for them. It had the academy cover up to $56,100 of payroll for one new special-education position
+and says invoices for additional service-agreement items are paid within 10 business days, but it doesn't say which
+services are billed (sources below).
+
+### How long the contracts run can't be settled without the contracts
+
+The department's list gives Baker Web Academy's contract as Oct. 16, 2024, to June 30, 2032, about eight years, while
+Baker's financial report describes a 10-year agreement renewed annually for "Baker Charter School", which our analysis
+takes to be the two charters the report names, Baker Web Academy and Baker Early College (the 2025-26 service
+agreement is with "Baker Charter Schools", naming both); a rolling term renewed each year would fit both, but the
+contract is needed to say. S&P says Santiam Canyon's agreement with Oregon Charter Academy was renewed for seven years
+starting in 2025 [SRC:districts/santiam-canyon/audit_santiam-canyon-sd-129j.pdf p.1]; the department gives a start of
+June 13, 2024, but an end of June 30, 2032, which fits a seven-year term from 2025.
+
+Baker's agreement covered 2025-26 and ran to June 30, 2026; the archive has no 2026-27 terms, and Baker Web Academy's
+charter contract isn't archived, so whether the contract sets these terms or defers to the service agreement is still
+open.
+
+### What the state audits found
+
+The Secretary of State's 2017 audit tied sponsors' fees to an incentive to let the schools grow, while noting that
+district officials said the fees also help their other students and that one sponsor used them to pay for oversight.
+The 2019 follow-up found sponsor standards had not been raised (see "Secretary of State audits" below). No later
+status report is archived.
+
+Neither audit gives a total of State School Fund dollars paid for virtual charter students (our review covered the
+2017 report's online-schools section, pp. 34-40, and the 2019 follow-up's status table), and apart from the High
+School Success 9-12 weighted count (18 of 20 charters, 2024-25 data) no archived department document splits virtual
+charters' student or weighted counts by grade.
+
+### What the Oregon Journalism Project's figures measure
+
+Nyssa's online program, the Oregon Journalism Project's main example, is set up by the district with a for-profit
+company and isn't in the department's virtual charter report (sources below). If it is not a charter, the ORS 338.155
+pass-through minimums would not govern that arrangement.
+
+The Oregon Journalism Project's figure, that each student who leaves a brick-and-mortar school for a virtual one costs
+that school more than $11,000, is in line with the 2025-26 General Purpose Grant per weighted student ($10,801-$11,397
+among virtual charter sponsors, above). It is mostly revenue that moves with the student between districts rather than
+a net cost to the system, though see the cases (a)-(d) under "What moving to an online charter does to other
+districts' shares" below.
+
+### None of the six 2025 bills that would have changed online charters' rules or funding left committee
+
+None of the six 2025 bills left committee. Counting HB 3444's amendments, five would have widened access to or funding
+for virtual charters.
+
+Under the 3% rule, a district may refuse a student's move to a virtual charter it doesn't sponsor once more than 3% of
+its resident students attend one; HB 2144 would have changed how the rule is administered and had the department
+collect the enrollment data. Three would have loosened the 3% rule. HB 2583 would have opened Student Investment
+Account grants to some or all virtual charters. HB 3444 as introduced was about brick-and-mortar charters; its -1 and
+-2 amendments would have raised the virtual charter minimum to 95% and opened the account's grants to virtual
+charters.
+
+House Bill 3953 is about who may sponsor a charter, not about virtual charters or their funding, so it is left out of
+the bill list below. HB 3444 gives its sponsor only as Rep. Wright. The Legislature's member listing has one, Rep.
+Boomer Wright, R-District 9 (Coos Bay), so our analysis takes the sponsor to be him
+[SRC:legislature/members/representatives-all.html] [SRC:legislature/members/wright.html].
+
+### No proposal on online charters from Gov. Tina Kotek is in the archive yet
+
+As of Dec. 1, 2026, no proposal from Gov. Tina Kotek on virtual schools is in the archive. Her 2027-29 recommended
+budget, released that day, names no virtual or online charter item in its education section or summary book
+[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf] (see
+`decisions.md#grb-2027-29`).
+
+### What moving to an online charter does to other districts' shares
+
+A student who moves from a district school to a virtual charter mostly moves their weight from one district's count to
+the sponsor's rather than adding to the statewide total. Other districts' shares can change in these cases:
+
+- (a) students who were not in public school before (homeschooled or private) add new weight and spread the fixed
+  state pool more thinly.
+- (b) the extended-count hold-harmless can count the student in the resident district's prior-year figure while the
+  sponsor counts them this year [SRC:legislature/ors/ors327.html] (ORS 327.013(1), (1)(c))
+  [SRC:ode/qec/2026_qem_report.pdf p.114].
+- (c) the charter borrows the sponsor's poverty share (ORS 338.157) [SRC:legislature/ors/ors338.html], so a sponsor
+  with a higher poverty share than the students' home districts adds weight statewide, and a lower one subtracts it.
+- (d) the same hold-harmless on the sponsor's side, which the separate calculation in ORS 338.155(1)(c)(C) limits
+  [SRC:legislature/ors/ors338.html].
+
+None of these can be sized from the archived documents.
+
+The larger questions are what the money buys: the share sponsors keep (above), what the charters' operators spend it
+on, and outcomes. Those are outside this issue; see open questions.
 
 ### Still to find
 
@@ -192,8 +255,8 @@ or business office pages (see "Still to find").
   District 21J's were not found by web search, and the district's site (`fossil.k12.or.us`) and the school's
   (`fossilschools.com`) blocked our browser with a bot check. A public records request has been made.
 - An official dollar total for State School Fund money paid for virtual charter students: none in the department's
-  archived documents or the 2017 and 2019 Secretary of State reports, and the department says it doesn't publish
-  one (sources below). It pointed to its Fiscal Transparency Unit's School Level Expenditure Report Dashboard, which isn't
+  archived documents or the 2017 and 2019 Secretary of State reports, and the department says it doesn't publish one
+  (sources below). It pointed to its Fiscal Transparency Unit's School Level Expenditure Report Dashboard, which isn't
   archived or checked yet.
 - A 9-12 weighted count for Fossil Charter School and Paisley School: the High School Success allocations print only
   their sponsor districts' rows (Fossil School District 21J 25.53, Paisley School District 11 43.12), so this would

@@ -18,15 +18,15 @@ November 3, 2026
 
 Statewide Voter Turnout(details)
 
-64.33%
+65.06%
 
-64.33%
+65.06%
 
-Ballots Counted2,000,055
+Ballots Counted2,012,211
 
-Active Registered Voters3,109,150
+Active Registered Voters3,093,038
 
-Results last updated: 11/23/2026 | 5:45 PM PT
+Results last updated: 12/2/2026 | 12:00 PM PT
 
 Click on District Below
 
@@ -40,27 +40,27 @@ Export
 
 EXPORT:
 
-0 out of 43 Precincts Reported
+43 out of 43 Precincts Reported
 
 Court Boice
 
 Republican
 
-22,590
+22,822
 
 Bret Cecil
 
 Democrat
 
-12,284
+12,428
 
 Write-in
 
-92
+90
 
 total votes
 
-34,966
+35,340
 
 for State Representative, 1st District contest
 for State Representative, 1st District contest
@@ -73,21 +73,21 @@ Export
 
 EXPORT:
 
-0 out of 18 Precincts Reported
+18 out of 18 Precincts Reported
 
 Virgle J Osborne
 
 Republican, Democrat
 
-23,592
+23,771
 
 Write-in
 
-1,385
+1,399
 
 total votes
 
-24,977
+25,170
 
 for State Representative, 2nd District contest
 for State Representative, 2nd District contest
@@ -100,27 +100,27 @@ Export
 
 EXPORT:
 
-0 out of 34 Precincts Reported
+34 out of 34 Precincts Reported
 
 Dwayne Yunker
 
 Republican
 
-18,531
+18,555
 
 Susan Fischer-Maki
 
 Democrat
 
-12,468
+12,503
 
 Write-in
 
-68
+54
 
 total votes
 
-31,067
+31,112
 
 for State Representative, 3rd District contest
 for State Representative, 3rd District contest
@@ -133,21 +133,21 @@ Export
 
 EXPORT:
 
-0 out of 29 Precincts Reported
+29 out of 29 Precincts Reported
 
 Alek Skarlatos
 
 Republican
 
-24,093
+24,169
 
 Write-in
 
-1,212
+1,161
 
 total votes
 
-25,305
+25,330
 
 for State Representative, 4th District contest
 for State Representative, 4th District contest
@@ -160,19 +160,19 @@ Export
 
 EXPORT:
 
-0 out of 16 Precincts Reported
+16 out of 16 Precincts Reported
 
 Alexander Krigsvold
 
 Republican
 
-11,540
+11,562
 
 Pam Marsh
 
 Democrat, Independent
 
-25,016
+25,086
 
 Write-in
 
@@ -180,7 +180,7 @@ Write-in
 
 total votes
 
-36,589
+36,681
 
 for State Representative, 5th District contest
 for State Representative, 5th District contest
@@ -193,27 +193,27 @@ Export
 
 EXPORT:
 
-0 out of 11 Precincts Reported
+11 out of 11 Precincts Reported
 
 Kim Wallan
 
 Republican
 
-15,246
+15,264
 
 John P Holm
 
 Democrat
 
-12,230
+12,268
 
 Write-in
 
-82
+81
 
 total votes
 
-27,558
+27,613
 
 for State Representative, 6th District contest
 for State Representative, 6th District contest
@@ -226,27 +226,27 @@ Export
 
 EXPORT:
 
-0 out of 8 Precincts Reported
+8 out of 8 Precincts Reported
 
 Adam Wilson
 
 Republican, Libertarian
 
-12,656
+12,730
 
 Kori Rodley
 
 Democrat, Working Families
 
-16,964
+17,098
 
 Write-in
 
-157
+172
 
 total votes
 
-29,777
+30,000
 
 for State Representative, 7th District contest
 for State Representative, 7th District contest
@@ -259,27 +259,27 @@ Export
 
 EXPORT:
 
-0 out of 13 Precincts Reported
+13 out of 13 Precincts Reported
 
 Bill Vivian
 
 Republican
 
-4,367
+4,402
 
 Lisa Fragala
 
 Democrat
 
-25,529
+25,679
 
 Write-in
 
-63
+64
 
 total votes
 
-29,959
+30,145
 
 for State Representative, 8th District contest
 for State Representative, 8th District contest
@@ -292,27 +292,27 @@ Export
 
 EXPORT:
 
-0 out of 17 Precincts Reported
+17 out of 17 Precincts Reported
 
 John Ezra Scheirman
 
 Democrat
 
-14,540
+14,677
 
 Claire Lynn
 
 Republican
 
-18,720
+18,910
 
 Write-in
 
-52
+49
 
 total votes
 
-33,312
+33,636
 
 for State Representative, 9th District contest
 for State Representative, 9th District contest
@@ -325,21 +325,21 @@ Export
 
 EXPORT:
 
-0 out of 42 Precincts Reported
+35 out of 42 Precincts Reported
 
 David Gomberg
 
 Democrat, Independent, Republican
 
-26,247
+26,532
 
 Write-in
 
-947
+951
 
 total votes
 
-27,194
+27,483
 
 for State Representative, 10th District contest
 for State Representative, 10th District contest
@@ -352,27 +352,27 @@ Export
 
 EXPORT:
 
-0 out of 53 Precincts Reported
+53 out of 53 Precincts Reported
 
 Ivan Maluski
 
 Democrat, Independent, Working Families
 
-10,801
+10,813
 
 Ken Jackola
 
 Republican
 
-22,902
+22,922
 
 Write-in
 
-58
+59
 
 total votes
 
-33,761
+33,794
 
 for State Representative, 11th District contest
 for State Representative, 11th District contest
@@ -385,27 +385,27 @@ Export
 
 EXPORT:
 
-0 out of 18 Precincts Reported
+18 out of 18 Precincts Reported
 
 Amber Smith
 
 Democrat
 
-15,367
+15,462
 
 Darin Harbick
 
 Republican
 
-20,634
+20,777
 
 Write-in
 
-382
+408
 
 total votes
 
-36,383
+36,647
 
 for State Representative, 12th District contest
 for State Representative, 12th District contest
@@ -418,27 +418,27 @@ Export
 
 EXPORT:
 
-0 out of 11 Precincts Reported
+11 out of 11 Precincts Reported
 
 Nancy Nathanson
 
 Democrat
 
-26,248
+26,366
 
 Jonathan T Abrahamsen
 
 Republican
 
-10,900
+10,956
 
 Write-in
 
-62
+63
 
 total votes
 
-37,210
+37,385
 
 for State Representative, 13th District contest
 for State Representative, 13th District contest
@@ -451,27 +451,27 @@ Export
 
 EXPORT:
 
-0 out of 13 Precincts Reported
+13 out of 13 Precincts Reported
 
 Kevin T Burton
 
 Republican
 
-11,087
+11,140
 
 Julie Fahey
 
 Democrat
 
-20,165
+20,278
 
 Write-in
 
-46
+47
 
 total votes
 
-31,298
+31,465
 
 for State Representative, 14th District contest
 for State Representative, 14th District contest
@@ -484,19 +484,19 @@ Export
 
 EXPORT:
 
-0 out of 30 Precincts Reported
+28 out of 30 Precincts Reported
 
 Shelly Boshart Davis
 
 Republican
 
-18,212
+18,236
 
 Joanna Robinson
 
 Democrat, Independent, Working Families
 
-16,903
+16,925
 
 Write-in
 
@@ -504,7 +504,7 @@ Write-in
 
 total votes
 
-35,147
+35,193
 
 for State Representative, 15th District contest
 for State Representative, 15th District contest
@@ -523,15 +523,15 @@ Sarah Finger McDonald
 
 Democrat, Republican
 
-22,459
+22,560
 
 Write-in
 
-597
+601
 
 total votes
 
-23,056
+23,161
 
 for State Representative, 16th District contest
 for State Representative, 16th District contest
@@ -544,27 +544,27 @@ Export
 
 EXPORT:
 
-0 out of 45 Precincts Reported
+45 out of 45 Precincts Reported
 
 David Nelson
 
 Democrat
 
-12,020
+12,133
 
 Dan Farrington
 
 Republican
 
-20,568
+20,705
 
 Write-in
 
-38
+39
 
 total votes
 
-32,626
+32,877
 
 for State Representative, 17th District contest
 for State Representative, 17th District contest
@@ -577,33 +577,33 @@ Export
 
 EXPORT:
 
-0 out of 33 Precincts Reported
+33 out of 33 Precincts Reported
 
 Amanda Staehely
 
 Republican
 
-22,189
+22,314
 
 Roy Kaufmann
 
 Independent, Working Families, Democrat
 
-12,111
+12,180
 
 Patrick Marnell
 
 Libertarian
 
-524
+535
 
 Write-in
 
-22
+21
 
 total votes
 
-34,846
+35,050
 
 for State Representative, 18th District contest
 for State Representative, 18th District contest
@@ -616,19 +616,19 @@ Export
 
 EXPORT:
 
-0 out of 12 Precincts Reported
+12 out of 12 Precincts Reported
 
 Anna Munson
 
 Republican, Libertarian
 
-11,580
+11,672
 
 Tom Andersen
 
 Democrat, Independent, Working Families
 
-17,736
+17,850
 
 Write-in
 
@@ -636,7 +636,7 @@ Write-in
 
 total votes
 
-29,343
+29,549
 
 for State Representative, 19th District contest
 for State Representative, 19th District contest
@@ -649,25 +649,25 @@ Export
 
 EXPORT:
 
-0 out of 14 Precincts Reported
+14 out of 14 Precincts Reported
 
 Paul Evans
 
 Democrat, Working Families
 
-17,825
+18,095
 
 Andrew Fudge
 
 Republican, Independent
 
-13,852
+13,993
 
 Taylor A Rickey
 
 Libertarian
 
-866
+875
 
 Write-in
 
@@ -675,7 +675,7 @@ Write-in
 
 total votes
 
-32,612
+33,032
 
 for State Representative, 20th District contest
 for State Representative, 20th District contest
@@ -688,27 +688,27 @@ Export
 
 EXPORT:
 
-0 out of 15 Precincts Reported
+15 out of 15 Precincts Reported
 
 Michael Welsh
 
 Democrat, Working Families
 
-14,529
+14,643
 
 Kevin L Mannix
 
 Republican
 
-11,925
+12,020
 
 Write-in
 
-38
+39
 
 total votes
 
-26,492
+26,702
 
 for State Representative, 21st District contest
 for State Representative, 21st District contest
@@ -721,27 +721,27 @@ Export
 
 EXPORT:
 
-0 out of 19 Precincts Reported
+19 out of 19 Precincts Reported
 
 Lesly M Munoz
 
 Democrat, Independent, Working Families
 
-12,532
+12,686
 
 Noemi Legaspi
 
 Republican, Libertarian
 
-7,770
+7,826
 
 Write-in
 
-36
+37
 
 total votes
 
-20,338
+20,549
 
 for State Representative, 22nd District contest
 for State Representative, 22nd District contest
@@ -754,19 +754,19 @@ Export
 
 EXPORT:
 
-0 out of 14 Precincts Reported
+14 out of 14 Precincts Reported
 
 Anna M Scharf
 
 Republican
 
-21,575
+21,742
 
 Kriss Wright
 
 Democrat
 
-14,440
+14,574
 
 Write-in
 
@@ -774,7 +774,7 @@ Write-in
 
 total votes
 
-36,052
+36,353
 
 for State Representative, 23rd District contest
 for State Representative, 23rd District contest
@@ -787,21 +787,21 @@ Export
 
 EXPORT:
 
-0 out of 16 Precincts Reported
+16 out of 16 Precincts Reported
 
 Lucetta A Elmer
 
 Republican
 
-19,167
+19,219
 
 Write-in
 
-1,628
+1,635
 
 total votes
 
-20,795
+20,854
 
 for State Representative, 24th District contest
 for State Representative, 24th District contest
@@ -814,19 +814,19 @@ Export
 
 EXPORT:
 
-0 out of 12 Precincts Reported
+12 out of 12 Precincts Reported
 
 Ben Bowman
 
 Democrat, Working Families
 
-22,780
+22,820
 
 Bob Niemeyer
 
 Republican
 
-9,468
+9,484
 
 Write-in
 
@@ -834,7 +834,7 @@ Write-in
 
 total votes
 
-32,298
+32,354
 
 for State Representative, 25th District contest
 for State Representative, 25th District contest
@@ -847,25 +847,25 @@ Export
 
 EXPORT:
 
-0 out of 22 Precincts Reported
+22 out of 22 Precincts Reported
 
 Stephanie Carkin
 
 Republican, Libertarian
 
-14,020
+14,059
 
 Steph Terrio
 
 Pacific Green, Progressive
 
-1,052
+1,058
 
 Sue R Rieke Smith
 
 Democrat, Independent
 
-19,100
+19,152
 
 Write-in
 
@@ -873,7 +873,7 @@ Write-in
 
 total votes
 
-34,199
+34,296
 
 for State Representative, 26th District contest
 for State Representative, 26th District contest
@@ -886,27 +886,27 @@ Export
 
 EXPORT:
 
-0 out of 15 Precincts Reported
+15 out of 15 Precincts Reported
 
 Tammy Carpenter
 
 Democrat, Progressive, Working Families
 
-23,398
+23,451
 
 G Mark Norman
 
 Republican
 
-8,649
+8,672
 
 Write-in
 
-62
+63
 
 total votes
 
-32,109
+32,186
 
 for State Representative, 27th District contest
 for State Representative, 27th District contest
@@ -919,27 +919,27 @@ Export
 
 EXPORT:
 
-0 out of 14 Precincts Reported
+14 out of 14 Precincts Reported
 
 Dacia Grayber
 
 Democrat, Independent, Working Families
 
-31,333
+31,572
 
 Randall Fryer
 
 Republican
 
-5,785
+5,809
 
 Write-in
 
-35
+28
 
 total votes
 
-37,153
+37,409
 
 for State Representative, 28th District contest
 for State Representative, 28th District contest
@@ -952,19 +952,19 @@ Export
 
 EXPORT:
 
-0 out of 17 Precincts Reported
+17 out of 17 Precincts Reported
 
 Brian Schimmel
 
 Independent, Republican
 
-10,908
+10,920
 
 Susan McLain
 
 Democrat
 
-16,142
+16,187
 
 Write-in
 
@@ -972,7 +972,7 @@ Write-in
 
 total votes
 
-27,117
+27,174
 
 for State Representative, 29th District contest
 for State Representative, 29th District contest
@@ -985,27 +985,27 @@ Export
 
 EXPORT:
 
-0 out of 14 Precincts Reported
+14 out of 14 Precincts Reported
 
 Nathan Sosa
 
 Democrat
 
-19,375
+19,420
 
 Charles A Ross
 
 Republican
 
-7,184
+7,200
 
 Write-in
 
-45
+46
 
 total votes
 
-26,604
+26,666
 
 for State Representative, 30th District contest
 for State Representative, 30th District contest

@@ -23,7 +23,9 @@ or an organization's name. A people.csv area must appear on the legislature/memb
 questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
-column) or a derived row (derived/<topic>/<id>) with a number; every note, box and arrow is cited (or, for a box or
+column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
+with a known style; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
+rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
 
@@ -72,12 +74,25 @@ NOT_READER_FACING = {"analysis/updates.csv"}  # not shown on the site
 QUESTIONS = os.path.join(ANALYSIS, "questions.csv")
 DATE_RE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 KINDS = {"baseline", "benchmark", "proposal"}
+VENUES = {"testimony", "letter", "official document", "press release", "remarks", "commentary", "post"}
 DECISION_STATUS = {"open", "decided", "implemented"}
 QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")
+VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
+BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added")
+VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
+
+
+def heading_ids(path):
+    """Ids the site gives a file's headings: lower case, punctuation dropped, spaces as hyphens ("$1.2 billion" -> "12-billion")."""
+    with open(path, encoding="utf-8") as f:
+        heads = re.findall(r"^#{1,6} +(.+?) *$", f.read(), re.MULTILINE)
+    return {"#" + re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", h.lower()).strip()) for h in heads}
+
+
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 BLOCK_START = re.compile(r"^\s*(?:[-*] |\d+\. |\||#+ )")
 # shortcut: an abbreviation like "Gov. " also ends a sentence; reword the sentence if it splits a DER figure off
@@ -333,8 +348,8 @@ def check_model(errors):
             errors.append(f"{where}: kind must be one of {', '.join(sorted(KINDS))}")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
-        if p.get("replaces") and not (p["replaces"].isdigit() and 2 <= int(p["replaces"]) < n):
-            errors.append(f"{where}: replaces must be the line number of an earlier row")
+        if p.get("venue") not in VENUES:
+            errors.append(f"{where}: venue must be one of {', '.join(sorted(VENUES))}")
         if p["decision"] not in ids:
             errors.append(f"{where}: decision {p['decision']} isn't in decisions.csv")
         if p["option"] and p["option"] not in opt_ids:
@@ -364,9 +379,7 @@ def measures():
         if d["status"] != "open":
             continue
         kinds = {o["kind"] for o in model_csv("options.csv") if o["decision"] == d["id"]}
-        ps = model_csv("positions.csv")
-        replaced = {p["replaces"] for p in ps if p.get("replaces")}
-        stances = sum(p["decision"] == d["id"] and str(n) not in replaced for n, p in enumerate(ps, 2))
+        stances = sum(p["decision"] == d["id"] for p in model_csv("positions.csv"))
         print(
             f"{d['id']} (due {d['due']}): baseline {'yes' if 'baseline' in kinds else 'NO'}, "
             f"proposals {'yes' if 'proposal' in kinds else 'none'}, {stances} stances"
@@ -432,22 +445,51 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         errors.append(f"{rel}: description is {len(v['description'])} characters; search results show about {DESC_MAX}")
     cited = [("note", n) for n in v.get("notes", [])]  # (what, text) that must carry a citation
     if v.get("kind") == "bars":
-        if not v.get("bars") or not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a bars visual needs bars, a column and a unit")
-        for b in v.get("bars", []):
+        bars = v.get("bars") or []
+        if not bars or not v.get("column") or not v.get("unit"):
+            errors.append(f"{rel}: a bars visual needs a column, a unit and bars")
+        if "panels" in v:  # adr/20261202-2144-simpler-bar-charts.md: one comparison per chart
+            errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
+
+        def value(ref, what="bar"):  # the number a ref points to, or None
+            topic, _, did = ref[len("derived/") :].partition("/")
+            row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
+            try:
+                return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
+            except (TypeError, ArithmeticError):
+                errors.append(
+                    f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
+                    f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
+                )
+
+        def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
+            for ref in VISUAL_REF.findall(text or ""):
+                value(ref, "text ref")
+
+        for n in v.get("notes", []):
+            refs_in(n)
+        for b in bars:
             ref, label = b.get("ref", ""), b.get("label")
             if not label or not b.get("group"):
                 errors.append(f"{rel}: bar {ref} needs a label and a group (colour is never the only cue)")
-            topic, _, did = ref[len("derived/") :].partition("/")
-            row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
-            value = (row or {}).get("value" if ref.startswith("derived/") else v.get("column"))
-            try:
-                Decimal(value)
-            except (TypeError, ArithmeticError):
-                errors.append(
-                    f"{rel}: bar {ref!r} doesn't point to a row with a number in it"
-                    f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
-                )
+            for x in [b] + (b.get("parts") or []):
+                if x.get("style", "budgeted") not in BAR_STYLES:
+                    errors.append(f"{rel}: bar {ref}: style must be one of {', '.join(BAR_STYLES)}")
+            total = value(ref)
+            parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
+            if any(not x.get("label") for x in b.get("parts") or []):
+                errors.append(f"{rel}: bar {ref}: every part needs a label")
+            # each figure is rounded, so parts and total may each be off by half a unit in the last digit
+            if parts and None not in parts and total is not None:
+                tol = (len(parts) + 1) * Decimal("0.5").scaleb(total.as_tuple().exponent)
+                if abs(sum(parts) - total) > tol:
+                    errors.append(f"{rel}: bar {ref}: its parts add up to {sum(parts)}, not {total}")
+            if b.get("note"):
+                refs_in(b["note"])
+                cited.append((f"bar {ref} note", b["note"]))
+            for gone in ("line", "annotation"):
+                if gone in b:
+                    errors.append(f"{rel}: bar {ref}: no `{gone}`; our figures go in the page's text")
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
@@ -482,6 +524,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         tags = TAG_RE.findall(text or "")
         if not tags:
             errors.append(f"{rel}: {what} has no citation")
+        for target, hash_ in VISUAL_LINK.findall(text or ""):  # the site turns these into links to the file's page
+            path = os.path.join(ANALYSIS, target)
+            if not target.startswith(("topics/", "people/")) or not os.path.isfile(path):
+                errors.append(f"{rel}: {what} links to {target}; a visual links to a topics/ or people/ file")
+            elif hash_ and hash_ not in heading_ids(path):
+                errors.append(f"{rel}: {what} links to {target}{hash_}; that file has no heading with that id")
         for kind, body in tags:
             check_tag(rel, kind, body)
 

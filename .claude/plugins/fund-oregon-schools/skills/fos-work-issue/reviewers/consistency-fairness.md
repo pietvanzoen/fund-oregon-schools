@@ -62,11 +62,13 @@ dismiss it over.
 9. **No campaign content**: no talking points, asks or calls to action in `analysis/`.
 10. **Glossary**: every abbreviation or term of art the change uses has a row in `analysis/glossary.csv`
     (`.claude/rules/analysis.md` rule 11), and no abbreviation means two things.
+11. **Which stances count**: each new `positions.csv` row passes the inclusion rule (a) to (c) in `RESEARCH.md`
+    ("The model", `positions.csv`). A stance that fails is an **error**.
 
 ## Copyright and privacy
 
-11. News records: no full or near-full article text; quotes under 25 words.
-12. No members of the public named (parents, students, commenters). Officials, legislators, staff and
+12. News records: no full or near-full article text; quotes under 25 words.
+13. No members of the public named (parents, students, commenters). Officials, legislators, staff and
     organizations can be named.
 
 ## Report
