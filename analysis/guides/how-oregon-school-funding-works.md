@@ -49,17 +49,17 @@ department's 2027-29 figure is $12.56 billion, the estimate available when the Q
 its 2026 report in August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103]
 [SRC:ode/qec/2026_qem_report.pdf p.117].
 
-Gov. Tina Kotek's recommended budget, released Dec. 1, 2026, is her proposal for 2027-29: $12.61 billion
-($12,606.0 million) for the State School Fund [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
-[SRC:gov/budget/2027-29_gb_education.pdf p.2]. The Legislature decides the final amount
-[SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
+The 2027-29 Governor's Recommended Budget, which Gov. Tina Kotek released Dec. 1, 2026, would provide $12.61 billion
+for the State School Fund [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
+[SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, that is $47.6 million above the current service
+level, assuming both include the Student Success Act transfer to the fund and the August estimate wasn't revised for
+the budget [DER:grb_2027_29/grb_ssf_minus_csl].
 
 <!-- site: visual funding-2027-29 -->
 
-The Quality Education Commission also publishes a separate estimate of what schools need, the
-[Quality Education Model](topics/quality-education-model.md); it counts other state money as well as the State School
-Fund, so its figures don't compare directly with the fund's amount [SRC:ode/qec/2026_qem_report.pdf p.103]
-[SRC:ode/qec/2026_qem_report.pdf p.117].
+The Quality Education Commission also publishes the [Quality Education Model](topics/quality-education-model.md), its
+estimate of what schools need. Its figures count other state money as well as the State School Fund, so they're
+larger than the fund alone [SRC:ode/qec/2026_qem_report.pdf p.103].
 
 Where the 2027-29 amount stands, and who has proposed what: `decisions.md#ssf-2027-29`. Step 3 follows the amount,
 once set, to the districts.
@@ -102,12 +102,12 @@ when.
 
 ## 6. Who decides, and when {#who-decides-and-when}
 
-Gov. Tina Kotek, reelected in November [NEWS:NEWS-20261106-occ-1], released her 2027-29 recommended budget on Dec. 1,
-2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], the deadline state law sets
-[SRC:legislature/ors/ors291.html]. The Legislature now considers it and decides the budget
-[SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6] in the 2027 session, which begins Jan. 19, 2027
-[SRC:legislature/ors/ors171.html]. In 2025, the Education Subcommittee of the Legislature's Joint Committee on Ways
-and Means took up the State School Fund budget bill, Senate Bill 5516
+Kotek released the budget on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], the deadline
+state law sets for a governor who stays in office [SRC:legislature/ors/ors291.html]; she was reelected in November
+[NEWS:NEWS-20261106-occ-1]. The Legislature will consider it and decide the budget in the 2027 session
+[SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]
+[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. For the last budget, in 2025, the Education Subcommittee of
+the Legislature's Joint Committee on Ways and Means took up the State School Fund budget bill, Senate Bill 5516
 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]. Who holds each role:
 [Who decides](people/people.csv). What's being decided now, with each option and where it stands:
 [What's being decided](decisions.md).
