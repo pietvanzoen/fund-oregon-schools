@@ -17,7 +17,7 @@ summary: >
 Standing research for the 2027-29 State School Fund (#61): why a larger State School Fund can still leave districts
 cutting. PERS relief from the Education Stability Fund is on "The Education Stability Fund: Oregon's school reserve";
 spending and staffing since 2013 are on "Spending rose, results fell? Checking the spending and staffing figures".
-The Portland Public Schools section cites the PPS archive, timaelliott/save-our-schools (#247).
+The Portland Public Schools section cites PPS board documents archived here, found through the PPS archive (#247).
 
 ## Analysis
 
@@ -322,21 +322,21 @@ budget gap comes from pensions, health care or pay.
   Pension Obligation", "the combined percentage of payroll required to pay the PERS employer rate and the debt service
   for the Pension Obligation Bonds", against a "School Pool Rate": 23.77% against 26.43% in 2025-26 (actual), 24.27%
   against 26.43% in 2026-27, 33.51% against 27.99% in 2027-28, 26.39% against 27.99% in 2028-29, 27.55% against 30.27%
-  in 2029-30 and 27.56% against 30.27% in 2030-31, the years after 2025-26 projected [PPSARCH:BB:14330795 p.12]. The
+  in 2029-30 and 27.56% against 30.27% in 2030-31, the years after 2025-26 projected [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.12]. The
   values are the chart's labels; the presentation doesn't say which PERS rate the "School Pool Rate" is. The data are in
-  `data/cost_drivers.csv` [PPSARCH:BB:14330795 p.12].
+  `data/cost_drivers.csv` [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.12].
 - **PPS side accounts.** PERS lists two PPS side accounts among those expiring in 2027, with offset rates of 6.27% and
   8.55% of payroll in effect from July 1, 2025, to June 30, 2027, and balances of $59,976,590 and $84,238,388 at
   Dec. 31, 2025 [SRC:fiscal/pers/list-of-2027-expiring-side-accounts.pdf p.10].
 - **Side accounts.** The same presentation: "Expiration of side accounts eliminates the rate credit which increases
   employer rates", and debt service on pension obligation bonds "is paid from the operating budget"
-  [PPSARCH:BB:14330795 p.9]. That presentation and a Feb. 24, 2026, one both say: "For PPS, the 2021-23 valuation period that set employer rates for 2025-27 increased by
+  [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.9]. That presentation and a Feb. 24, 2026, one [SRC:districts/pps/board/2026-02-24_3996942_finance-focus-on-pers.pdf p.1] both say: "For PPS, the 2021-23 valuation period that set employer rates for 2025-27 increased by
   5.33 percentage points and is equivalent to $28 million each year in additional employer contributions"
-  [PPSARCH:BB:14330795 p.9] [PPSARCH:BB:3996942 p.10].
+  [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.9] [SRC:districts/pps/board/2026-02-24_3996942_finance-focus-on-pers.pdf p.10].
 - **Rates in the budget.** The 2026-27 proposed budget assumes a "PERS employer contribution blended rate of 4.18% +
-  18.79% PERS Unfunded Actuarial Liability (UAL) = 22.97% payroll rate" [PPSARCH:BB:3997181 p.19]. Among its
+  18.79% PERS Unfunded Actuarial Liability (UAL) = 22.97% payroll rate" [SRC:districts/pps/board/2026-04-28_3997181_2026-27-proposed-budget.pdf p.19]. Among its
   2027-29 deficit factors: "NEW PERS employer rates (2024 advisory rate increases from 4.18% to 20.82%)"
-  [PPSARCH:BB:3997181 p.52].
+  [SRC:districts/pps/board/2026-04-28_3997181_2026-27-proposed-budget.pdf p.52].
 - **PPS PERS rates.** PERS's rate tables, which "exclude contributions to the IAP and debt service for pension
   obligation bonds", give Portland Public Schools net rates of 6.92% (Tier One/Tier Two payroll), 3.74% (OPSRP general
   service) and 9.01% (OPSRP police and fire) for 2025-27, reflecting the 1.68% SB 849 offset, and 21.07%, 18.48% and
@@ -354,13 +354,13 @@ budget gap comes from pensions, health care or pay.
   payable annually through June 2040"
   [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.149].
 - **Personnel.** "82% of Expenditures are Personnel Costs (Salaries and Associated Payroll Costs)"
-  [PPSARCH:BB:3997150 p.13]. Average teacher salary $104,579; insurance $23,561; PERS and PERS UAL $22,578; total cost
-  per full-time equivalent $160,851 [PPSARCH:BB:3997181 p.21].
+  [SRC:districts/pps/board/2026-04-14_3997150_budget-development-presentation.pdf p.13]. Average teacher salary $104,579; insurance $23,561; PERS and PERS UAL $22,578; total cost
+  per full-time equivalent $160,851 [SRC:districts/pps/board/2026-04-28_3997181_2026-27-proposed-budget.pdf p.21].
 - **Staffing.** In an answer to board questions, full-time equivalents for all funds, fiscal 2019 to fiscal 2025: teachers
   2,697.3 to 2,665.7, educational assistants 647.1 to 677.4, school administrators 165.5 to 167.2, district
   administrators 16.0 to 4.0, other staff 2,048.1 to 2,607.5. "Student Investment Account and High School Success are
   funding sources that became available after 2019 and fund many FTE"; the count leaves out contracted support
-  [PPSARCH:BB:14493920 p.13].
+  [SRC:districts/pps/board/2026-10-06_14493920_board-questions-and-answers.pdf p.13].
 
 ## Derived figures
 
