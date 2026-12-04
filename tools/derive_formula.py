@@ -130,7 +130,7 @@ out = [
         "$M",
         "derived",
         "The three state lines of the 2025-27 formula revenue table added up (General Fund, Lottery Funds, Other Funds)",
-        "sum of the three lines; differs from the table's state total by rounding",
+        "sum of the three lines; the table prints a state total 0.1 lower",
         f"{DATA}: {', '.join(STATE_LINES)}",
         "",
     ),
