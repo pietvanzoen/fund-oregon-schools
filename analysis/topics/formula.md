@@ -7,9 +7,9 @@ description: >
 summary: >
   The State School Fund is shared among school districts by a formula in state law; in the 2025-27 budget, which
   covers two years, the fund is about two-thirds of the roughly $17 billion the formula counts for schools, and local
-  revenue, mostly property taxes, is the rest. The formula counts each district's average enrollment and gives extra weight to some students, such as those in special education or learning
-  English; the extra weight for special education stops at 11% of a district's students unless the state
-  approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
+  revenue, mostly property taxes, is the rest. The formula counts each district's average enrollment and gives extra
+  weight to some students, such as those in special education or learning English; the extra weight for special
+  education stops at 11% of a district's students unless the state approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
   her recommended budget for 2027-29 would raise the special education limit to 12%; the archive has no proposal
   from her to change the formula's basis.
 ---
