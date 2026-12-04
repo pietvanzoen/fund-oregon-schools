@@ -45,7 +45,7 @@ class DeriveFormula(ArchiveTest):
             "gb_2027_29_total_est_bn": 2.0,  # (1400 + 600) / 1000
             "gb_2027_29_state_share_est": 70.0,  # 1400 / 2000
             "local_2027_29_vs_2025_27": 50.0,  # 600 - 550
-            "lfo_2025_27_state_lines": 1100.1,  # 900.1 + 100 + 100
+            "lfo_2025_27_state_lines": 1100.1,  # 900.1 + 100 + 90 + 9 + 1
             # shares of the 2000.0 total
             "lfo_2025_27_share_state": 55.0,  # 1100 / 2000
             "lfo_2025_27_share_local": 27.5,  # 550 / 2000

@@ -31,7 +31,13 @@ GB_NOTE = (
     "set aside before the formula)"
 )
 
-STATE_LINES = ("lfo-2025-27-general-fund", "lfo-2025-27-lottery", "lfo-2025-27-other-funds")
+STATE_LINES = (
+    "lfo-2025-27-general-fund",
+    "lfo-2025-27-lottery",
+    "lfo-2025-27-fund-for-student-success",
+    "lfo-2025-27-marijuana-taxes",
+    "lfo-2025-27-timber-revenues",
+)
 
 out = [
     (
@@ -129,8 +135,8 @@ out = [
         round(sum(v[k] for k in STATE_LINES), 1),
         "$M",
         "derived",
-        "The three state lines of the 2025-27 formula revenue table added up (General Fund, Lottery Funds, Other Funds)",
-        "sum of the three lines; the table prints a state total 0.1 lower",
+        "The five state lines of the 2025-27 formula revenue table added up (General Fund, Lottery Funds and the three parts of Other Funds)",
+        "sum of the five lines; the table prints a state total 0.1 lower",
         f"{DATA}: {', '.join(STATE_LINES)}",
         "",
     ),

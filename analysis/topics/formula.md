@@ -41,9 +41,8 @@ and poverty weights, and the 2027 reform proposals.
 Sources: [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
 
 The 2025-27 budget counts $16.98 billion ($16,978.1 million) of formula revenue: the State School Fund plus the local
-revenue the formula takes into account. State money is about two-thirds of it (67%) and local revenue about a third
-(33%). The formula subtracts each district's local revenue from what it is due, so the
-local third is money the state grant does not have to cover.
+revenue the formula takes into account. The formula subtracts each district's local revenue from what it is due, so local
+revenue is money the state grant does not have to cover.
 
 <!-- site: visual formula-revenue-2025-27 -->
 
