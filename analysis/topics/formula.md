@@ -71,7 +71,7 @@ money and goes back to 2003-05.
 
 - The Legislature's budget office, the Legislative Fiscal Office, charts total school formula resources for each two-year
   budget from 2003-05 to 2025-27: $7.3 billion in 2003-05, and in 2025-27 $17 billion, of which state money is
-  67 percent and local money 33 percent [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+  67% and local money 33% [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
 - The office's table gives the 2025-27 budget the Legislature adopted in 2025 as $16.98 billion: $11.36 billion from
   the State School Fund, the state's money, and $5.62 billion local. For 2023-25, the legislatively approved budget, it
   gives $15.39 billion: $10.20 billion state and $5.19 billion local [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
