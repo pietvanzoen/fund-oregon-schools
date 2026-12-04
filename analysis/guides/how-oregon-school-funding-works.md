@@ -23,8 +23,8 @@ to the page that holds the documents behind it.
 
 ## 1. Where the money comes from {#where-the-money-comes-from}
 
-State money is about two-thirds of the money the funding formula shares out, and local revenue, mostly property taxes,
-is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. The state's part of the State School Fund is General
+State money is about two-thirds of the money the funding formula shares out, and local revenue, mostly property
+taxes, is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. The state's part of the State School Fund is General
 Fund money, from the state's main budget account, along with Lottery Funds, marijuana tax revenue and Corporate
 Activity Tax revenue [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
