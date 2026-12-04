@@ -124,7 +124,7 @@
           "style": "part-2"
         }
       ],
-      "note": "Figure 8 prints {data/formula_resources_history/formula-2017-19-total} above this bar too; this chart shows the two printed parts without a total (see notes) [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]."
+      "note": "No total shown; see notes [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]."
     },
     {
       "ref": "data/formula_resources_history/formula-2017-19-total",
@@ -216,7 +216,7 @@
     "The figures are read from the printed labels of the Legislative Fiscal Office's Figure 8, which gives each part to the nearest $0.1 billion; the chart also prints the percent change from each budget to the next [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. The 2023-25 and 2025-27 bars match the office's table of the same totals, Figure 7 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
     "Figure 8 prints the same total above both the 2015-17 and 2017-19 bars ({data/formula_resources_history/formula-2017-19-total}). Its 2015-17 bar is drawn at the height of the two printed parts, and the 10% changes it prints into and out of 2015-17 fit that height, so this chart shows the parts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
     "The 2013-15 parts, {data/formula_resources_history/formula-2013-15-state} and {data/formula_resources_history/formula-2013-15-local}, don't add up exactly to the printed total of {data/formula_resources_history/formula-2013-15-total}; each label is rounded [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
-    "The chart's data line cites the 2025-27 legislatively adopted budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]; the table on p.22 calls 2023-25 legislatively approved and 2025-27 adopted [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. Neither says which stage the earlier bars show.",
+    "The chart's data line cites the 2025-27 legislatively adopted budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]; Figure 7 calls 2023-25 legislatively approved and 2025-27 adopted [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. Neither says which stage the earlier bars show.",
     "Figure 7's data line lists the Legislative Revenue Office's March 2024 school revenue forecast among its sources, beside the two budgets, and doesn't say which figures come from it [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
     "State funding is the State School Fund [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. Local funding is money not in the state budget, mostly property taxes, plus the Common School Fund, the County School Fund and state timber [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
   ]
