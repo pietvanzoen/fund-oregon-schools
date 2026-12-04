@@ -374,7 +374,10 @@ class CheckCitations(ArchiveTest):
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
         assert "links to data/h.md; a visual links to a topics/ or people/ file" in out, out
         assert "text ref 'data/h/gone' doesn't point to a row" in out, out
-        assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added, part-1, part-2, part-3, part-4" in out, out
+        assert (
+            "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added, part-1, part-2, part-3, part-4"
+            in out
+        ), out
         assert "a bar with no `ref` needs `parts`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
