@@ -228,7 +228,7 @@ th{font-weight:600}
 .viz-pie-in{position:absolute;inset:21%;border-radius:50%;box-shadow:0 0 0 3px var(--white)}
 .viz-pie-tag{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:600;line-height:1}
 .viz-pie-key{flex:1 1 220px;font-size:15px}.viz-pie-key p{margin:0 0 4px}
-.viz-pie-total{font-weight:700}.viz-pie-group{display:flex;align-items:center;gap:6px;font-weight:600;margin-top:10px!important}
+.viz-pie-total{font-weight:700}.viz-pie-note{font-size:13px;color:var(--muted)}.viz-pie-group{display:flex;align-items:center;gap:6px;font-weight:600;margin-top:10px!important}
 .viz-pie-key .viz-parts{font-size:15px;padding-left:22px;margin-bottom:6px}
 .viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
 .viz-swatch{width:16px;height:12px;border-radius:2px;flex:none;display:inline-block}

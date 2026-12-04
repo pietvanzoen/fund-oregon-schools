@@ -135,6 +135,34 @@ out = [
         "",
     ),
 ]
+# Each line's and each part's share of 2025-27 formula revenue, for the pie chart's key (visuals/formula-revenue-2025-27)
+SHARES = {
+    "state": "state resources",
+    "local": "local resources",
+    "general-fund": "General Fund",
+    "lottery": "Lottery Funds",
+    "fund-for-student-success": "transfer from the Fund for Student Success",
+    "marijuana-taxes": "marijuana taxes",
+    "timber-revenues": "timber revenues",
+    "property-taxes": "net property taxes",
+    "common-school-fund": "Common School Fund",
+    "county-school-fund": "County School Fund",
+    "state-timber": "state timber",
+}
+for k, name in SHARES.items():
+    out.append(
+        (
+            f"lfo_2025_27_share_{k.replace('-', '_')}",
+            round(100 * v[f"lfo-2025-27-{k}"] / v["lfo-2025-27-total"], 1),
+            "%",
+            "derived",
+            f"Share of 2025-27 formula revenue: {name}",
+            "line / total K-12 formula resources",
+            f"{DATA}: lfo-2025-27-{k}, lfo-2025-27-total",
+            "",
+        )
+    )
+
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])

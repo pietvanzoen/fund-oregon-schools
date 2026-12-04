@@ -75,7 +75,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A list beside it names each group and slice with its
-     value (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
+     value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
    - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
      `<!-- site: summary <slug> -->` (in the order of `topics`, each once) and joining the steps with a sentence or two of
      our own, cited like any analysis. A guide adds no other claims and embeds visuals by id. Why:

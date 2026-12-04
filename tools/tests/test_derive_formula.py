@@ -10,6 +10,14 @@ lfo-2025-27-local,2025-27,biennium,l,x,550.0,,x
 lfo-2025-27-general-fund,2025-27,biennium,s,x,900.1,,x
 lfo-2025-27-lottery,2025-27,biennium,s,x,100.0,,x
 lfo-2025-27-other-funds,2025-27,biennium,s,x,100.0,,x
+lfo-2025-27-total,2025-27,biennium,t,x,2000.0,,x
+lfo-2025-27-fund-for-student-success,2025-27,biennium,s,x,90.0,,x
+lfo-2025-27-marijuana-taxes,2025-27,biennium,s,x,9.0,,x
+lfo-2025-27-timber-revenues,2025-27,biennium,s,x,1.0,,x
+lfo-2025-27-property-taxes,2025-27,biennium,l,x,500.0,,x
+lfo-2025-27-common-school-fund,2025-27,biennium,l,x,30.0,,x
+lfo-2025-27-county-school-fund,2025-27,biennium,l,x,5.0,,x
+lfo-2025-27-state-timber,2025-27,biennium,l,x,15.0,,x
 ode-2025-26-state,2025-27,2025-26,s,x,500.0,,x
 ode-2025-26-local,2025-27,2025-26,l,x,250.0,,x
 ode-2025-26-total,2025-27,2025-26,t,x,750.0,,x
@@ -38,6 +46,18 @@ class DeriveFormula(ArchiveTest):
             "gb_2027_29_state_share_est": 70.0,  # 1400 / 2000
             "local_2027_29_vs_2025_27": 50.0,  # 600 - 550
             "lfo_2025_27_state_lines": 1100.1,  # 900.1 + 100 + 100
+            # shares of the 2000.0 total
+            "lfo_2025_27_share_state": 55.0,  # 1100 / 2000
+            "lfo_2025_27_share_local": 27.5,  # 550 / 2000
+            "lfo_2025_27_share_general_fund": 45.0,  # 900.1 / 2000 = 45.005%
+            "lfo_2025_27_share_lottery": 5.0,  # 100 / 2000
+            "lfo_2025_27_share_fund_for_student_success": 4.5,  # 90 / 2000
+            "lfo_2025_27_share_marijuana_taxes": 0.5,  # 9 / 2000 = 0.45%, rounds up
+            "lfo_2025_27_share_timber_revenues": 0.1,  # 1 / 2000 = 0.05%
+            "lfo_2025_27_share_property_taxes": 25.0,  # 500 / 2000
+            "lfo_2025_27_share_common_school_fund": 1.5,  # 30 / 2000
+            "lfo_2025_27_share_county_school_fund": 0.2,  # 5 / 2000 = 0.25%
+            "lfo_2025_27_share_state_timber": 0.8,  # 15 / 2000 = 0.75%
         }, got
 
 

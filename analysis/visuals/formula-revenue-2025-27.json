@@ -14,25 +14,31 @@
       "slices": [
         {
           "ref": "data/formula_revenue/lfo-2025-27-general-fund",
-          "label": "General Fund"
+          "label": "General Fund",
+          "share": "derived/formula/lfo_2025_27_share_general_fund"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-lottery",
-          "label": "Lottery Funds"
+          "label": "Lottery Funds",
+          "share": "derived/formula/lfo_2025_27_share_lottery"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-fund-for-student-success",
-          "label": "Transfer from the Fund for Student Success"
+          "label": "Transfer from the Fund for Student Success",
+          "share": "derived/formula/lfo_2025_27_share_fund_for_student_success"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-marijuana-taxes",
-          "label": "Marijuana taxes"
+          "label": "Marijuana taxes",
+          "share": "derived/formula/lfo_2025_27_share_marijuana_taxes"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-timber-revenues",
-          "label": "Timber revenues"
+          "label": "Timber revenues",
+          "share": "derived/formula/lfo_2025_27_share_timber_revenues"
         }
-      ]
+      ],
+      "share": "derived/formula/lfo_2025_27_share_state"
     },
     {
       "ref": "data/formula_revenue/lfo-2025-27-local",
@@ -40,27 +46,33 @@
       "slices": [
         {
           "ref": "data/formula_revenue/lfo-2025-27-property-taxes",
-          "label": "Net property taxes"
+          "label": "Net property taxes",
+          "share": "derived/formula/lfo_2025_27_share_property_taxes"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-common-school-fund",
-          "label": "Common School Fund"
+          "label": "Common School Fund",
+          "share": "derived/formula/lfo_2025_27_share_common_school_fund"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-county-school-fund",
-          "label": "County School Fund"
+          "label": "County School Fund",
+          "share": "derived/formula/lfo_2025_27_share_county_school_fund"
         },
         {
           "ref": "data/formula_revenue/lfo-2025-27-state-timber",
-          "label": "State timber"
+          "label": "State timber",
+          "share": "derived/formula/lfo_2025_27_share_state_timber"
         }
-      ]
+      ],
+      "share": "derived/formula/lfo_2025_27_share_local"
     }
   ],
   "notes": [
     "From the Legislative Fiscal Office's table of total school formula revenue, which combines the State School Fund with the local revenue the formula counts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. The office draws the same figures as a two-ring pie, with each line its own slice [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].",
     "The table groups the Fund for Student Success transfer, marijuana taxes and timber revenues as Other Funds, {data/formula_revenue/lfo-2025-27-other-funds} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
     "State timber is local revenue in the table, separate from the timber revenues in the state's Other Funds [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
-    "The table's three state lines add up to {derived/formula/lfo_2025_27_state_lines} by our sum, against its state total of {data/formula_revenue/lfo-2025-27-state} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_state_lines]. The outer ring is drawn from the lines, the inner ring from the totals."
+    "The table's three state lines add up to {derived/formula/lfo_2025_27_state_lines} by our sum, against its state total of {data/formula_revenue/lfo-2025-27-state} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_state_lines]. The outer ring is drawn from the lines, the inner ring from the totals.",
+    "Percentages are each line's share of the total formula revenue, by our calculation [DER:formula/lfo_2025_27_share_state]."
   ]
 }

@@ -163,5 +163,16 @@ service districts, federal money included, the state share was 59.4% in the 2024
 | State share of that total (our estimate) | 67.5% | [DER:formula/gb_2027_29_state_share_est] |
 | Local formula revenue, 2027-29 projection minus 2025-27 budget (our estimate) | $442.4 million | [DER:formula/local_2027_29_vs_2025_27] |
 | State lines of the 2025-27 formula revenue table, added up (our sum) | $11,359.5 million | [DER:formula/lfo_2025_27_state_lines] |
+| Share of 2025-27 formula revenue: state resources (our share) | 66.9% | [DER:formula/lfo_2025_27_share_state] |
+| Share of 2025-27 formula revenue: local resources (our share) | 33.1% | [DER:formula/lfo_2025_27_share_local] |
+| Share of 2025-27 formula revenue: General Fund (our share) | 58.1% | [DER:formula/lfo_2025_27_share_general_fund] |
+| Share of 2025-27 formula revenue: Lottery Funds (our share) | 3.6% | [DER:formula/lfo_2025_27_share_lottery] |
+| Share of 2025-27 formula revenue: transfer from the Fund for Student Success (our share) | 4.9% | [DER:formula/lfo_2025_27_share_fund_for_student_success] |
+| Share of 2025-27 formula revenue: marijuana taxes (our share) | 0.3% | [DER:formula/lfo_2025_27_share_marijuana_taxes] |
+| Share of 2025-27 formula revenue: timber revenues (our share) | 0.0% | [DER:formula/lfo_2025_27_share_timber_revenues] |
+| Share of 2025-27 formula revenue: net property taxes (our share) | 31.7% | [DER:formula/lfo_2025_27_share_property_taxes] |
+| Share of 2025-27 formula revenue: Common School Fund (our share) | 0.9% | [DER:formula/lfo_2025_27_share_common_school_fund] |
+| Share of 2025-27 formula revenue: County School Fund (our share) | 0.2% | [DER:formula/lfo_2025_27_share_county_school_fund] |
+| Share of 2025-27 formula revenue: state timber (our share) | 0.3% | [DER:formula/lfo_2025_27_share_state_timber] |
 
 Online charter figures are in `topics/virtual-charters.md`.

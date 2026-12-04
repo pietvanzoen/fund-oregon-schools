@@ -276,7 +276,7 @@ const visualTags = (v) => [
     [
       ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
       ...(v.bars || []).map((b) => b.note || ""),
-      ...[v.total, ...(v.groups || []).flatMap((g) => [g.ref, ...g.slices.map((x) => x.ref)])]
+      ...[v.total, ...(v.groups || []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share]))]
         .filter(Boolean)
         .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
@@ -389,14 +389,19 @@ function pieHtml(v, here) {
     return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${esc(x.label)}</span>`;
   };
   const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
-  const amount = (ref) => esc(money(rowOf(v, ref)));
+  // a share is our derived row; under 0.1% it would print as 0.0%
+  const amount = (x) => {
+    const pct = x.share && Number(rowOf(v, x.share).value);
+    return `${esc(money(rowOf(v, x.ref ?? x)))}${x.share ? ` (${pct ? `${pct}%` : "under 0.1%"})` : ""}`;
+  };
+  const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
   const key =
-    `<div class="viz-pie-key">${v.total ? `<p class="viz-pie-total">Total: ${amount(v.total)}</p>` : ""}` +
+    `<div class="viz-pie-key">${v.total ? `<p class="viz-pie-total">Total: ${amount(v.total)}</p>` : ""}${shared ? `<p class="viz-pie-note">Percentages: our shares of the total.</p>` : ""}` +
     v.groups
       .map(
         (g, i) =>
-          `<p class="viz-pie-group">${sw(PIE_INNER[i])}<span>${esc(g.label)}: ${amount(g.ref)}</span></p>` +
-          `<ul class="viz-parts">${g.slices.map((x, j) => `<li>${sw(PIE[i][j])}<span>${esc(x.label)}: ${amount(x.ref)}</span></li>`).join("")}</ul>`,
+          `<p class="viz-pie-group">${sw(PIE_INNER[i])}<span>${esc(g.label)}: ${amount(g)}</span></p>` +
+          `<ul class="viz-parts">${g.slices.map((x, j) => `<li>${sw(PIE[i][j])}<span>${esc(x.label)}: ${amount(x)}</span></li>`).join("")}</ul>`,
       )
       .join("") +
     `</div>`;

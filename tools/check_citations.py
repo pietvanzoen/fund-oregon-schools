@@ -24,7 +24,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it; a pie's slices add up to their group and its groups to its `total`; {data/...} and {derived/...} in text point to
+with a known style; a bar's `parts` add up to it; a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
@@ -506,8 +506,19 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             sums.append(value(g.get("ref", ""), "group"))
             slices = [value(x.get("ref", ""), "slice") for x in g.get("slices") or []]
             adds_up(f"group {g.get('ref')}: its slices", sums[-1], slices)
+        whole = value(v["total"], "total") if v.get("total") else None
         if v.get("total"):
-            adds_up("the groups", value(v["total"], "total"), sums)
+            adds_up("the groups", whole, sums)
+        for x in groups + [x for g in groups for x in g.get("slices") or []]:
+            if not x.get("share"):
+                continue
+            share, part = value(x["share"], "share"), value(x.get("ref", ""), "slice")
+            if whole is None:
+                errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total`")
+            elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
+                share.as_tuple().exponent
+            ):
+                errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
