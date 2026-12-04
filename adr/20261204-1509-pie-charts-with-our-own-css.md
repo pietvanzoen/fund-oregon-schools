@@ -1,6 +1,6 @@
 # A share of a whole is a two-ring pie (`kind: pie`), drawn with our own CSS, with a labelled list as its key
 
-Status: accepted (2026-12-04, PR #TBD). Amends [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md):
+Status: accepted (2026-12-04, PR #291). Amends [20261202-2144-simpler-bar-charts.md](20261202-2144-simpler-bar-charts.md):
 that record's one-renderer, no-key rules still hold for bar charts.
 
 ## Context
