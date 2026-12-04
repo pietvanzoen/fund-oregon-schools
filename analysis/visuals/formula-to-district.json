@@ -78,12 +78,12 @@
     {
       "from": "admw",
       "to": "gpg",
-      "label": "the grant is the funding percentage times a target grant per weighted student times extended ADMw, the greater of this year's and last year's ADMw; the state sets the funding percentage so grants add up to the money available",
+      "label": "the grant is the funding percentage times a target grant per weighted student times extended ADMw, the greater of this year's and last year's ADMw; the funding percentage is set to distribute as nearly as practicable the money available",
       "cite": "[SRC:legislature/ors/ors327.html]"
     }
   ],
   "notes": [
     "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html].",
-    "Not drawn: ADMw also counts 0.25 times the sum of the district's enrolled students in poverty families (as the Department of Education determines them) and its children in foster homes and in facilities for neglected and delinquent children (from Department of Human Services counts); 0.2 for each student in a union high school district or the grades 9-12 part of a unified district; -0.1 for each student in an elementary-only district or the kindergarten-to-grade-8 part of a unified district; and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from the 0.25 amounts and the small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
+    "Not drawn: ADMw also counts 0.25 times the sum of the district's enrolled students in poverty families (as the Department of Education determines them) and its children in foster homes and in facilities for neglected and delinquent children (from Department of Human Services counts); 0.2 for each student in a union high school district or in an area where a unified district educates only grades 9-12; -0.1 for each student in an elementary-only district or in an area where a unified district educates only kindergarten through grade 8; and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from the 0.25 amounts and the small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
   ]
 }
