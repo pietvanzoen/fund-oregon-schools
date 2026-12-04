@@ -5,7 +5,7 @@ description: >
   Oregon shares its State School Fund among school districts by a formula in state law that counts enrollment and
   gives extra weight to some students.
 summary: >
-  The State School Fund is shared among school districts by a formula in state law; in the 2025-27 budget the fund is
+  The State School Fund is shared among school districts by a formula in state law; in the 2025-27 budget, which covers two years, the fund is
   about two-thirds of the roughly $17 billion the formula counts for schools, and local revenue, mostly property taxes, is the
   rest. The formula counts each district's
   average enrollment and gives extra weight to some students, such as those in special education or learning
@@ -47,23 +47,23 @@ $5.62 billion, about a third (33%). Property taxes are $5.38 billion of the loca
 district's local revenue from what it is due, so the local third is money the state grant does not have to cover.
 
 The Oregon Department of Education's estimates for the 2025-26 and 2026-27 school years, made in May and November
-2026, put local revenue $31.5 million below the budget's amount [DER:formula/lfo_minus_ode_2025_27_local]. The
-department's state figure is $129.2 million less than the State School Fund's 2025-27 appropriation
-[DER:formula/ssf_2025_27_outside_formula], because it first takes out transfers and deductions, such as a reserve
-account and small high school grants.
+2026, come out close to the budget. Their local revenue is $31.5 million below the budget's $5.62 billion
+[DER:formula/lfo_minus_ode_2025_27_local]. The department's state revenue for the formula, $11.23 billion for the two
+years [DER:formula/ode_2025_27_state_bn], is $129.2 million less than the State School Fund's 2025-27 appropriation
+[DER:formula/ssf_2025_27_outside_formula], because the department first takes out transfers and deductions, such as a
+reserve account and small high school grants.
 
-For 2027-29, the Governor's budget says state money provides "approximately two-thirds of formula revenue" but prints
-no total or local amount. The Quality Education Commission's August 2026 report counts $6.06 billion of local formula
-revenue for 2027-29, $442.4 million more than in the 2025-27 budget [DER:formula/local_2027_29_vs_2025_27]. The
-report says budget analysts use the Legislative Revenue Office's estimates of local revenue. Added to the Governor's $12.61 billion State
-School Fund, formula revenue would be $18.67 billion, 67.5% of it state money, by our estimate
-[DER:formula/gb_2027_29_total_est_bn] [DER:formula/gb_2027_29_state_share_est]. The estimate assumes the commission's
-local figure still holds, and that the Governor's fund amount is counted as the 2025-27 one is, as the whole fund.
+The Governor's 2027-29 budget describes state money as providing "approximately two-thirds of formula revenue" but
+prints no total or local amount for 2027-29. The Quality Education Commission's August 2026 report projects $6.06
+billion of local formula revenue for 2027-29, $442.4 million more than in the 2025-27 budget
+[DER:formula/local_2027_29_vs_2025_27]. Added to the Governor's $12.61 billion State School Fund, formula revenue would
+be $18.67 billion by our estimate, 67.5% of it state money [DER:formula/gb_2027_29_total_est_bn]
+[DER:formula/gb_2027_29_state_share_est]. Our figure assumes the commission's local projection still holds, and that
+all of the Governor's State School Fund counts as formula revenue, including amounts set aside before the formula, as
+in the 2025-27 budget.
 
-Other documents give slightly different shares for other years or on other bases: about 32% local, from the
-Legislative Revenue Office, and roughly 34%, from the commission. Counted against all operating revenue of school
-districts and education service districts, federal money included, the state share was 59.4% in the 2024-25 school
-year.
+Two-thirds is the state's share of formula revenue only. Counted against all operating revenue of school districts and
+education service districts, federal money included, the state share was 59.4% in the 2024-25 school year.
 
 ## What the sources say
 
