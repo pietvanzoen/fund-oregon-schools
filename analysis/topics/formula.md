@@ -39,8 +39,8 @@ and poverty weights, and the 2027 reform proposals.
 
 Sources: [Total formula resources ↓](#total-formula-resources)
 
-The formula shares out two kinds of money: state money from the State School Fund and local money, mostly property
-taxes. Together they grew in every two-year budget from 2003-05 to 2025-27 except 2009-11, in dollars not adjusted for
+The formula counts two kinds of money: state money from the State School Fund and local money, mostly property taxes,
+which it takes into account when it divides the State School Fund. Together they grew in every two-year budget from 2003-05 to 2025-27 except 2009-11, in dollars not adjusted for
 inflation, and local money is the smaller part in every budget. This chart differs from the
 [State School Fund chart](/visuals/ssf-history/): that one shows only the state's fund, and this one adds local
 money and goes back to 2003-05.
@@ -72,9 +72,14 @@ money and goes back to 2003-05.
 - The Legislature's budget office, the Legislative Fiscal Office, charts total school formula resources for each two-year
   budget from 2003-05 to 2025-27: $7.3 billion in 2003-05, and in 2025-27 $17 billion, of which state money is
   67% and local money 33% [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
-- The office's table gives the 2025-27 budget the Legislature adopted in 2025 as $16.98 billion: $11.36 billion from
-  the State School Fund, the state's money, and $5.62 billion local. For 2023-25, the legislatively approved budget, it
-  gives $15.39 billion: $10.20 billion state and $5.19 billion local [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
+- The office's table gives the 2025-27 budget the Legislature adopted as $16.98 billion: $11.36 billion from the State
+  School Fund, the state's money [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21], and $5.62 billion local. For 2023-25, the legislatively approved budget, it
+  gives $15.39 billion: $10.20 billion state and $5.19 billion local [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The table's data line lists the Legislative
+  Revenue Office's March 2024 school revenue forecast among its sources, beside the two budgets, and doesn't say which
+  figures come from it [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
+- Figure 8 prints a rise from each budget to the next except 2009-11 (down 2%), and a local part smaller than the state
+  part in every budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
+- Local resources are mostly net property taxes: $5,383.1 million of the $5,618.7 million in 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
 
 ### Who handles formula bills
 
