@@ -509,7 +509,7 @@ function citeCard(kind, body) {
       title: s.title || path.basename(p),
       url,
       external: true,
-      lines: [[s.date && `Dated ${s.date}`, page && `cited at page ${page}`].filter(Boolean).join(", ")],
+      lines: [meta(s.url, [s.date && `Dated ${s.date}`, page && `cited at page ${page}`])],
       also: { label: "Archived copy", url: `${BLOB}sources/${p}` },
       icon: "doc",
       chip: `${shortTitle(s.title || path.basename(p))}${page ? `, p.${page}` : ""}`,
@@ -566,12 +566,18 @@ function citeCard(kind, body) {
     title: s.title || path.basename(p),
     url: s.url ? s.url + at : null,
     external: true,
-    lines: [[s.date && `Dated ${s.date}`, ts && `cited at ${ts}`].filter(Boolean).join(", ")],
+    lines: [meta(s.url, [s.date && `Dated ${s.date}`, ts && `cited at ${ts}`])],
     also: file ? { label: "Archived copy", url: `${BLOB}sources/${file}` } : undefined,
     icon: "video",
     chip: `${shortTitle(s.title || "Recording")}${ts ? `, ${ts}` : ""}`,
     cls: "vid",
   };
+}
+
+// A card's source line: the publisher's domain, then date and place cited
+function meta(url, parts) {
+  const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
+  return [host, parts.filter(Boolean).join(", ")].filter(Boolean).join(" · ");
 }
 
 function shortTitle(t) {
@@ -698,9 +704,7 @@ class Page {
           return Object.assign(c, {
             chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
             label: `${shortTitle(c.title)}, pages ${list}`,
-            lines: [
-              [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`].filter(Boolean).join(", "),
-            ],
+            lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
             pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
           });
         });
