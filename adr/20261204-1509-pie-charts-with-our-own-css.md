@@ -20,9 +20,10 @@ and a second renderer for bars, and allows no key.
   each slice with its swatch and value. That list is the key and the text version at once, so a pie has a key where a
   bar chart has none: a slice has no room for a label at 360px, and leader lines don't fit either. State and local
   read from the list's headings and the inner ring's words, never from colour alone.
+- The list is a table: name, amount, share, with the unit named once in its header and the total in its last row.
 - Percentages in the list, not on the pie: a group or slice may take a `share`, a derived row (a share we work out is
   our figure, rule 4), and the list says the percentages are ours. The check fails if a share isn't its row's value
-  over the `total`, within rounding. Under 0.1% shows as "under 0.1%". Groups get blue and slate families, from the site's tokens plus lighter tints; no new colour meanings.
+  over the `total`, within rounding. Under 0.1% shows as "<0.1%". Groups get blue and slate families, from the site's tokens plus lighter tints; no new colour meanings.
 - Notes sit under the list, collapsed where the chart is embedded, as for bars.
 
 ## Options weighed

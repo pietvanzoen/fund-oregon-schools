@@ -389,22 +389,34 @@ function pieHtml(v, here) {
     return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${esc(x.label)}</span>`;
   };
   const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
-  // a share is our derived row; under 0.1% it would print as 0.0%
-  const amount = (x) => {
-    const pct = x.share && Number(rowOf(v, x.share).value);
-    return `${esc(money(rowOf(v, x.ref ?? x)))}${x.share ? ` (${pct ? `${pct}%` : "under 0.1%"})` : ""}`;
+  // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
+  // it would print as 0.0%, so it shows as <0.1%
+  const num = (ref) => {
+    const raw = String(rowOf(v, ref).value);
+    const d = (raw.split(".")[1] || "").length;
+    return Number(raw).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  const pct = (x) => {
+    if (!x.share) return "";
+    const n = Number(rowOf(v, x.share).value);
+    return n ? `${n}%` : "&lt;0.1%";
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
+  const row = (cls, col, label, x) =>
+    `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? sw(col) : ""}<span>${esc(label)}</span></span></th>` +
+    `<td>${num(x.ref ?? x)}</td>${shared ? `<td>${pct(x)}</td>` : ""}</tr>`;
   const key =
-    `<div class="viz-pie-key">${v.total ? `<p class="viz-pie-total">Total: ${amount(v.total)}</p>` : ""}${shared ? `<p class="viz-pie-note">Percentages: our shares of the total.</p>` : ""}` +
+    `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">Source</th>` +
+    `<th scope="col">$ ${esc(v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
     v.groups
       .map(
         (g, i) =>
-          `<p class="viz-pie-group">${sw(PIE_INNER[i])}<span>${esc(g.label)}: ${amount(g)}</span></p>` +
-          `<ul class="viz-parts">${g.slices.map((x, j) => `<li>${sw(PIE[i][j])}<span>${esc(x.label)}: ${amount(x)}</span></li>`).join("")}</ul>`,
+          `<tbody>${row("viz-pie-group", PIE_INNER[i], g.label, g)}` +
+          `${g.slices.map((x, j) => row("viz-pie-slice", PIE[i][j], x.label, x)).join("")}</tbody>`,
       )
       .join("") +
-    `</div>`;
+    (v.total ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>` : "") +
+    `</table>${shared ? `<p class="viz-pie-note">Shares of the total are our calculation.</p>` : ""}</div>`;
   const notes = v.notes?.length
     ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
     : "";
