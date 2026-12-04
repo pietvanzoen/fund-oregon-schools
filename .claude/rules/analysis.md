@@ -15,7 +15,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      Action writes a machine transcript next to each media file (`<file>.mp4.txt`, lines `H:MM:SS text`);
      `tools/search.py` searches it and returns `[VID:...@H:MM:SS]` hits.
    - News: `[NEWS:<id from sources/news/index.jsonl>]`
-   - PPS archive: `[PPSARCH:<that repo's own tag>]`, e.g. `[PPSARCH:BB:14673756 p.2]`. Don't copy its files here.
+   - PPS documents are archived here under `sources/districts/pps/` and cited as `[SRC:...]`, fetched from PPS's own
+     URLs (the PPS archive, timaelliott/save-our-schools, lists them in its manifests). Never copy that repo's files.
+     Older `[PPSARCH:<that repo's own tag>]` citations stay valid until the document is archived here, then switch to
+     SRC. Why: `adr/20261202-2103-pps-documents-archived-here.md`.
    - Our own calculation: `[DER:<topic>/<id>]`, a row in `analysis/derived/<topic>.csv`. It is not a source: the
      number next to it must match the row's value at the precision shown, and the row names its inputs.
    - A queued source that hasn't been fetched yet may be cited by its planned path; `tools/check_citations.py`
