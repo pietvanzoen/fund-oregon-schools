@@ -68,7 +68,7 @@ once set, to the districts.
 Once the Legislature sets the amount, the formula in chapter 327 of the Oregon Revised Statutes divides the State
 School Fund among districts [SRC:legislature/ors/ors327.html]. Each district's amount is its General Purpose Grant
 plus transportation and high-cost disability grants, minus its local revenue, which is mostly property taxes
-[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]:
+[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
 <!-- site: visual formula-to-district -->
 

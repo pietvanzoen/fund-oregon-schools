@@ -2,7 +2,7 @@
   "id": "formula-to-district",
   "kind": "flow",
   "title": "How enrollment becomes a district's General Purpose Grant",
-  "description": "Diagram of how Oregon's funding formula turns a district's enrollment and student weights into weighted enrollment and then its General Purpose Grant.",
+  "description": "Diagram of the State School Fund formula: how a district's enrollment and student weights become weighted enrollment and then its General Purpose Grant.",
   "columns": 2,
   "rows": [
     {
@@ -39,7 +39,7 @@
           "boxes": [
             {
               "id": "admw",
-              "label": "Weighted average daily membership (ADMw)",
+              "label": "Weighted enrollment (average daily membership, weighted; ADMw)",
               "cite": "[SRC:legislature/ors/ors327.html]"
             }
           ]
@@ -54,8 +54,8 @@
           "boxes": [
             {
               "id": "gpg",
-              "label": "General Purpose Grant",
-              "cite": "[SRC:legislature/ors/ors327.html]"
+              "label": "General Purpose Grant, the main part of a district's State School Fund amount",
+              "cite": "[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2]"
             }
           ]
         }
@@ -72,17 +72,18 @@
     {
       "from": "weights",
       "to": "admw",
-      "label": "added to enrollment for each student who counts for extra weight",
+      "label": "an extra amount for some students, such as 1.0 for a student in special education and 0.5 for one learning English, with caps",
       "cite": "[SRC:legislature/ors/ors327.html]"
     },
     {
       "from": "admw",
       "to": "gpg",
-      "label": "the grant is the funding percentage times a target grant per weighted student times the district's weighted enrollment, this year's or last year's, whichever is greater",
+      "label": "the grant is the funding percentage times a target grant per weighted student times extended ADMw, the greater of this year's and last year's ADMw; the state sets the funding percentage so grants add up to the money available",
       "cite": "[SRC:legislature/ors/ors327.html]"
     }
   ],
   "notes": [
-    "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html]."
+    "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html].",
+    "Not drawn: ADMw also counts 0.25 times the district's poverty, foster-home and neglected-or-delinquent children (counts the district reports, not students in enrollment), 0.2 for each student in a union high school district, -0.1 for each student in an elementary-only district, and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from poverty and small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
   ]
 }
