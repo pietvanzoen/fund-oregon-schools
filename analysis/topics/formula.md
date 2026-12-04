@@ -5,10 +5,11 @@ description: >
   Oregon shares its State School Fund among school districts by a formula in state law that counts enrollment and
   gives extra weight to some students.
 summary: >
-  The State School Fund is shared among school districts by a formula in state law. It counts each district's
-  average enrollment and gives extra weight to some students, such as those in special education or learning
-  English; the extra weight for special education stops at 11% of a district's students unless the state
-  approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
+  The State School Fund is shared among school districts by a formula in state law; in the 2025-27 budget, which
+  covers two years, the fund is about two-thirds of the roughly $17 billion the formula counts for schools, and local
+  revenue, mostly property taxes, is the rest. The formula counts each district's average enrollment and gives extra
+  weight to some students, such as those in special education or learning English; the extra weight for special
+  education stops at 11% of a district's students unless the state approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
   her recommended budget for 2027-29 would raise the special education limit to 12%; the archive has no proposal
   from her to change the formula's basis.
 ---
@@ -35,6 +36,31 @@ Still to research: the final status of House Bill 2953 (2025), which as introduc
 education weight (extra weight only up to 11% of a district's enrollment without state approval), how closures change transportation costs, the English learner
 and poverty weights, and the 2027 reform proposals.
 
+### How much money the formula counts
+
+Sources: [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
+
+The 2025-27 budget counts $16.98 billion ($16,978.1 million) of formula revenue: the State School Fund plus the local
+revenue the formula takes into account. State money is $11.36 billion of it, about two-thirds (67%), and local revenue
+$5.62 billion, about a third (33%). Property taxes are $5.38 billion of the local part. The formula subtracts each
+district's local revenue from what it is due, so the local third is money the state grant does not have to cover.
+
+The Oregon Department of Education's estimates for the 2025-26 and 2026-27 school years, made in May and November
+2026, come within $31.5 million of the budget's local revenue [DER:formula/lfo_minus_ode_2025_27_local].
+
+The Governor's 2027-29 budget describes state money as providing "approximately two-thirds of formula revenue" but
+prints no total or local amount for 2027-29. The Quality Education Commission's August 2026 report projects $6.06
+billion of local formula revenue for 2027-29, $442.4 million more than in the 2025-27 budget
+[DER:formula/local_2027_29_vs_2025_27]. Added to the Governor's $12.61 billion State School Fund, formula revenue would
+be $18.67 billion by our estimate, 67.5% of it state money [DER:formula/gb_2027_29_total_est_bn]
+[DER:formula/gb_2027_29_state_share_est]. Our figure assumes the commission's local projection still holds. It
+counts the whole State School Fund as the 2025-27 total does, including amounts set aside before the formula ($129.2
+million in 2025-27 [DER:formula/ssf_2025_27_outside_formula]).
+
+The two-thirds counts formula revenue alone. Counted against all operating revenue of school districts and education
+service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
+2025-27 budget.
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
@@ -54,6 +80,46 @@ and poverty weights, and the 2027 reform proposals.
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
+
+### Formula revenue: state and local
+
+- The Legislative Fiscal Office's table of "Total School Formula Revenue" gives $16,978.1 million for the 2025-27
+  adopted budget: $11,359.4 million of state resources (General Fund $9,869.0 million, Lottery Funds $606.5 million,
+  Other Funds $884.0 million) and $5,618.7 million of local resources (net property taxes $5,383.1 million, Common
+  School Fund $158.5 million, County School Fund $28.1 million, state timber $49.0 million). For 2023-25 it gives
+  $15,390.6 million: $10,200.0 million state and $5,190.6 million local
+  [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The table's local subtotal line is labelled
+  "TOTAL STATE RESOURCES" [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]; the chart of the same
+  figures labels that part "LOCAL" [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- The Joint Committee on Public Education Appropriations' November 2025 report says: "The formula funding (SSF
+  combined with local revenues) in the 2025-27 biennium totals $17 billion. State resources represent just over
+  two-thirds of the total formula resources (67 percent), and local resources represent slightly less than a third of
+  the total (33 percent)" [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- The formula's state grant to a district is its formula amount reduced by its local revenue
+  [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. The Legislative Revenue Office puts local revenue at about 32% of state
+  and local formula operating revenue and the State School Fund at about 67% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
+- The Department of Education's State School Fund estimates give, for 2025-26 (May 1, 2026), $5,504,883,786 of state
+  revenue for the formula and $2,743,635,524 of local revenue, $8,248,519,310 in all
+  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]; and for 2026-27 (Nov. 16, 2026), $5,725,353,839 of state
+  revenue and $2,843,556,242 of local revenue, $8,568,910,081 in all [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
+  The state figure is each year's appropriation less transfers and deductions such as the reserve account and the
+  small high school grant ($61,222,214 in 2025-26, $67,940,161 in 2026-27); property taxes and other local revenues are
+  marked as estimates [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]
+  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
+- For 2027-29, the Governor's budget says state resources "provide approximately two-thirds of formula revenue, with
+  local property taxes providing most of the remaining funding" [SRC:gov/budget/2027-29_gb_education.pdf p.9] and
+  provides $12,606.0 million for the State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2].
+- The Quality Education Commission's August 2026 report subtracts $6,061,084,185 of "Local Revenue Distributed by
+  Formula" for 2027-29, next to the Department of Administrative Services' State School Fund current service level of
+  $12,558,429,348 [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.102]
+  [SRC:ode/qec/2026_qem_report.pdf p.1]. Its 2024 report subtracted $5,618,650,490 for 2025-27
+  [SRC:ode/qec/2024_qem_report.pdf p.65]. The report says budget analysts use Legislative Revenue Office estimates of
+  local revenue, "which historically account for roughly 34% of the total formula allocation"
+  [SRC:ode/qec/2026_qem_report.pdf p.111].
+- Counted against all operating revenue of school districts and education service districts, "In 2024-25, state
+  revenues accounted for 59.4 percent of operating revenues for Oregon school districts and education service
+  districts, while local revenues accounted for 31.4 percent"; federal revenue was 7.7%
+  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
 
 ### Who handles formula bills
 
@@ -83,4 +149,16 @@ and poverty weights, and the 2027 reform proposals.
 
 ## Derived figures
 
-None here; online charter figures are in `topics/virtual-charters.md`.
+| Figure | Value | Tag |
+|---|---|---|
+| State revenue for the formula, 2025-27, Department of Education estimates (our sum) | $11.23 billion | [DER:formula/ode_2025_27_state_bn] |
+| Local revenue for the formula, 2025-27, Department of Education estimates (our sum) | $5.59 billion | [DER:formula/ode_2025_27_local_bn] |
+| Total revenue for the formula, 2025-27, Department of Education estimates (our sum) | $16.82 billion | [DER:formula/ode_2025_27_total_bn] |
+| State share, Department of Education estimates | 66.8% | [DER:formula/ode_2025_27_state_share] |
+| State School Fund taken out before the formula, 2025-27 | $129.2 million | [DER:formula/ssf_2025_27_outside_formula] |
+| Adopted budget's local revenue minus the Department of Education's estimate, 2025-27 | $31.5 million | [DER:formula/lfo_minus_ode_2025_27_local] |
+| Formula revenue with the Governor's 2027-29 State School Fund (our estimate) | $18.67 billion | [DER:formula/gb_2027_29_total_est_bn] |
+| State share of that total (our estimate) | 67.5% | [DER:formula/gb_2027_29_state_share_est] |
+| Local formula revenue, 2027-29 projection minus 2025-27 budget (our estimate) | $442.4 million | [DER:formula/local_2027_29_vs_2025_27] |
+
+Online charter figures are in `topics/virtual-charters.md`.
