@@ -12,9 +12,11 @@ with its printed parts. The text version showed only a stacked bar's total, thou
 ## Decision
 - Four neutral styles, `part-1` to `part-4`, for stacked parts that need telling apart and nothing more: slate, pale grey,
   stripes and dots, each stacked bar outlined, so colour is never the only cue. The older styles keep their meanings.
-- A bar with `parts` may omit `ref`: its value is the sum of its parts' rows. The renderer adds them; the check still
-  requires every part to resolve and skips the adds-up check, since the parts are the total.
+- A bar with `parts` may omit `ref`: it shows no total, in the chart or the text version, only its label and parts. The renderer
+  adds the parts only to size the bar; the check still requires every part to resolve and skips the adds-up check. A
+  sum of rounded parts (100.1%) or of figures with a different printed total would read as a source figure.
 - The text version lists a stacked bar's parts under it, with their values.
+- The check rejects a `:column` on a `{derived/...}` text ref: derived rows only have `value`.
 
 ## Options weighed
 - **Neutral styles and a ref-less bar** (chosen): least code, no new data rows, no invented numbers.

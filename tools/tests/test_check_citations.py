@@ -364,11 +364,13 @@ class CheckCitations(ArchiveTest):
             },
             {"label": "C", "group": "G"},
         ]
-        bad = dict(ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} [SRC:gov/test_page.html]."])
+        bad = dict(
+            ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} and {derived/t/x:unit} [SRC:gov/test_page.html]."]
+        )
         visual(dict(bad, panels=[]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 11, out
+        assert r.returncode == 1 and out.count("ERROR") == 12, out
         assert "bad.json: bar charts have no panels; put the bars in `bars`" in out, out
         assert "bar data/h/p1: no `line`" in out and "bar data/h/t: no `annotation`" in out, out
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
@@ -379,6 +381,7 @@ class CheckCitations(ArchiveTest):
             in out
         ), out
         assert "a bar with no `ref` needs `parts`" in out, out
+        assert "derived rows only have `value`; drop the `:column`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
