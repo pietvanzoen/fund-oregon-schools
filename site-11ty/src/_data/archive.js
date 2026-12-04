@@ -175,6 +175,27 @@ for (const f of topicFiles) {
     description: data.description?.trim(),
   };
 }
+// Guides walk through topics in order: each step places a topic's summary (adr/20261128-0005-guides-built-from-topic-summaries.md)
+const guideFiles = fs
+  .readdirSync(path.join(ROOT, "analysis/guides"))
+  .filter((f) => f.endsWith(".md"))
+  .sort();
+for (const f of guideFiles) {
+  const { data, content: text } = matter(read(`analysis/guides/${f}`));
+  const summary = String(data.summary || "").trim();
+  entities[`guide:${f.slice(0, -3)}`] = {
+    kind: "Guide",
+    icon: "topic",
+    title: (text.match(/^# (.+)$/m)?.[1] ?? f).trim(),
+    url: `/guides/${f.slice(0, -3)}/`,
+    lines: [summary],
+    summary,
+    text,
+    topics: data.topics || [],
+    seo: data.title?.trim(),
+    description: data.description?.trim(),
+  };
+}
 // Each row links to its term page on first use (a term of art in any case, its card showing the start of its definition).
 // A label, a word this site gives its own meaning, gets no link in running text but still lists in Terms on this page.
 for (const g of glossaryAll.filter((g) => g.kind !== "label"))
@@ -566,6 +587,7 @@ function shortTitle(t) {
 const FILE_ENTITY = Object.fromEntries([
   ...people.map((p) => [`people/${p.id}.md`, `person:${p.id}`]),
   ...topicFiles.map((f) => [`topics/${f}`, `topic:${f.slice(0, -3)}`]),
+  ...guideFiles.map((f) => [`guides/${f}`, `guide:${f.slice(0, -3)}`]),
 ]);
 // Files with a page of their own that isn't a topic or person: [link text, where it goes]
 const LINKS = {
@@ -608,11 +630,30 @@ class Page {
     return id;
   }
 
+  // A citation chip and its card
+  chip(id, c) {
+    this.card(id, c);
+    // Icon only: the name is read aloud and shown in the card, not printed in the text
+    const name =
+      c.label || [`${c.sr ? "our " : ""}${c.chip}`, c.kind === "News report" && c.title].filter(Boolean).join(": ");
+    const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}" aria-label="${esc(name)}"`;
+    const inner = `${icon(c.icon)}${c.count ? `<span class="cite-n" aria-hidden="true">${c.count}</span>` : ""}`;
+    return c.url
+      ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<button type="button" ${attrs}>${inner}</button>`;
+  }
+
   // Markdown with our conventions -> HTML
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
       return visualHtml(id, this.id === `visual:${id}`);
+    });
+    // A guide step: the topic's own summary, which its page backs with citations, and a link to that page
+    text = text.replace(/<!-- site: summary ([\w-]+) -->/g, (_, id) => {
+      const e = entities[`topic:${id}`];
+      if (!e?.summary) throw new Error(`${srcFile}: no topic summary ${id}`);
+      return `<div class="guide-topic" role="group" aria-label="In short, from the topic ${esc(e.title)}">\n\n${e.summary}\n\n<p class="guide-more">The evidence: <a href="${e.url}">${esc(e.title)}</a></p>\n\n</div>`;
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
       const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));
@@ -621,8 +662,8 @@ class Page {
       const link = LINKS[key] || LINKS[ref];
       return link ? `[${link[0]}](${link[1]}${anchor})` : m;
     });
-    // Plain Markdown links to those files, e.g. [About this site](about.md)
-    text = text.replace(/\]\(([\w./-]+\.md)(#[\w-]+)?\)/g, (_, ref, anchor = "") => {
+    // Plain Markdown links to those files, e.g. [About this site](about.md) or [Who decides](people/people.csv)
+    text = text.replace(/\]\(([\w./-]+\.(?:md|csv))(#[\w-]+)?\)/g, (_, ref, anchor = "") => {
       const ent = FILE_ENTITY[ref] || FILE_ENTITY[`topics/${ref}`];
       const url = ent ? entities[ent].url : LINKS[ref]?.[1] || PAGE_FILES[ref];
       if (!url) throw new Error(`${srcFile}: link to ${ref} has no page`);
@@ -634,16 +675,53 @@ class Page {
       return `[${entities[id].title}](${entities[id].url})`;
     });
     text = markAnalysis(text);
-    text = text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g, (_, kind, body) => {
-      const c = citeCard(kind, body);
-      const id = this.card(`cite:${kind}:${body.trim()}`, c);
-      const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"`;
-      const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
-      const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
-      return c.url
-        ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
-        : `<span ${attrs} tabindex="0">${chip}</span>`;
-    });
+    // A run of back-to-back citation tags renders as one chip whose card lists each source; pages of one document
+    // share an entry. The source text keeps one tag per claim and page for the checks.
+    const TAG = /\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g;
+    text = text.replace(
+      /\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\](?:\s+\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\])*/g,
+      (run) => {
+        const entries = [];
+        for (const [, kind, raw] of run.matchAll(TAG)) {
+          const body = raw.trim();
+          const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
+          const last = entries.at(-1);
+          if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
+            if (!last.pages.includes(page)) last.pages.push(page);
+          } else if (!entries.some((e) => e.kind === kind && e.body === body))
+            entries.push({ kind, body, p, pages: [page] });
+        }
+        const cards = entries.map(({ kind, body, p, pages }) => {
+          const c = citeCard(kind, body);
+          if (pages.length < 2) return c;
+          const list = new Intl.ListFormat("en-GB").format(pages);
+          return Object.assign(c, {
+            chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
+            label: `${shortTitle(c.title)}, pages ${list}`,
+            lines: [
+              [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`].filter(Boolean).join(", "),
+            ],
+            pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          });
+        });
+        const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
+        if (cards.length === 1) return this.chip(id, cards[0]);
+        const same = cards.every((c) => c.cls === cards[0].cls);
+        // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
+        for (const c of cards)
+          if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
+        return this.chip(id, {
+          kind: `${cards.length} sources`,
+          title: "",
+          lines: [],
+          items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
+          icon: same ? cards[0].icon : "doc",
+          cls: same ? cards[0].cls : "src",
+          count: cards.length,
+          label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
+        });
+      },
+    );
     return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
   }
 
@@ -954,6 +1032,35 @@ for (const v of Object.values(visuals)) {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",
     description: "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
+  });
+  pages.push(p);
+}
+
+for (const f of guideFiles) {
+  const e = entities[`guide:${f.slice(0, -3)}`];
+  const p = new Page(`guide:${f.slice(0, -3)}`, e.url, e.title);
+  p.summaryHtml = e.summary && p.render(e.summary, `guides/${f}`);
+  p.body = p.render(e.text, `guides/${f}`);
+  // "Last updated" counts the topics whose summaries the guide shows
+  const files = [`analysis/guides/${f}`, ...e.topics.map((t) => `analysis/topics/${t}.md`)];
+  Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description, sourceFile: files });
+  p.boxes = true;
+  pages.push(p);
+}
+{
+  const p = new Page("guides", "/guides/", "Guides");
+  p.body = `<ul class="topic-list box">${guideFiles
+    .map((f) => {
+      const id = p.card(`guide:${f.slice(0, -3)}`, entities[`guide:${f.slice(0, -3)}`]);
+      const e = entities[id];
+      return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.description)}</p></li>`;
+    })
+    .join("")}</ul>`;
+  Object.assign(p, {
+    sourceFile: "analysis/guides",
+    seo: "Guides to Oregon school funding",
+    description:
+      "Step-by-step walkthroughs of Oregon K-12 funding, each step linked to the topic page that holds its evidence.",
   });
   pages.push(p);
 }
@@ -1451,7 +1558,8 @@ for (const p of pages) {
         p.html;
   }
   p.aside = "";
-  if (p.id.startsWith("topic:") && heads.length > 1)
+  const walk = p.id.startsWith("guide:");
+  if ((p.id.startsWith("topic:") || walk) && heads.length > 1)
     p.aside += `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul></nav>`;
   if (p.backlinks.length)
     p.aside += `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2><ul class="side-list">${p.backlinks
@@ -1488,6 +1596,8 @@ for (const p of pages) {
       /<h2 id="([^"]+)">[\s\S]*?(?=<h2 id=|$)/g,
       (sec, id) => `<section class="box" aria-labelledby="${id}">${sec}</section>`,
     );
+  if (walk && p.summary)
+    p.html = `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>${p.html}`;
   p.meta = (p.note || "") + pageMeta([p.sourceFile].flat());
   p.back = p.id.startsWith("person:")
     ? ["Who decides", "/who-decides/"]
@@ -1495,8 +1605,13 @@ for (const p of pages) {
       ? ["Glossary", "/glossary/"]
       : p.id.startsWith("visual:")
         ? ["Charts and diagrams", "/visuals/"]
-        : null;
-  p.kind = { topic: "Topic", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[p.id.split(":")[0]] || "";
+        : walk
+          ? ["Guides", "/guides/"]
+          : null;
+  p.kind =
+    { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
+      p.id.split(":")[0]
+    ] || "";
 }
 
 // "Last updated" and the files a page is built from, at its foot
@@ -1651,6 +1766,8 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
+          items: c.items,
         },
       ]),
     ),
@@ -1674,6 +1791,8 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
+          items: c.items,
         },
       ]),
     ),
