@@ -341,6 +341,7 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .sheet .btn-2{min-height:48px}
 .sheet .card-also{text-align:center;margin-top:8px!important}
 .sheet .card-also a{display:inline-flex;align-items:center;min-height:44px}
+.sheet .card-pages a{display:inline-flex;align-items:center;min-height:44px}
 @media(prefers-reduced-motion:no-preference){.card:not([hidden]){animation:rise .15s ease-out}@keyframes rise{from{transform:translateY(4px);opacity:0}}}
 
 /* generated pages: decisions, numbers, timeline, quotes, promises, sources */

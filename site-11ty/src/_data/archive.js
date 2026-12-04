@@ -608,6 +608,17 @@ class Page {
     return id;
   }
 
+  // A citation chip and its card
+  chip(id, c) {
+    this.card(id, c);
+    const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"${c.label ? ` aria-label="${esc(c.label)}"` : ""}`;
+    const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
+    const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
+    return c.url
+      ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
+      : `<span ${attrs} tabindex="0">${chip}</span>`;
+  }
+
   // Markdown with our conventions -> HTML
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
@@ -634,16 +645,37 @@ class Page {
       return `[${entities[id].title}](${entities[id].url})`;
     });
     text = markAnalysis(text);
-    text = text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g, (_, kind, body) => {
-      const c = citeCard(kind, body);
-      const id = this.card(`cite:${kind}:${body.trim()}`, c);
-      const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"`;
-      const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
-      const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
-      return c.url
-        ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
-        : `<span ${attrs} tabindex="0">${chip}</span>`;
+    // Back-to-back SRC tags for pages of one document render as one chip; the source text keeps a tag per page
+    text = text.replace(/\[SRC:[^\]]+\](?:\s+\[SRC:[^\]]+\])+/g, (run) => {
+      const groups = [];
+      for (const t of run.match(/\[SRC:[^\]]+\]/g)) {
+        const body = t.slice(5, -1).trim();
+        const [, p, page] = body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/);
+        if (groups.at(-1)?.p === p) groups.at(-1).items.push({ body, page });
+        else groups.push({ p, items: [{ body, page }] });
+      }
+      return groups
+        .map(({ p, items }) => {
+          const pages = [...new Set(items.map((i) => i.page))];
+          if (pages.length < 2 || pages.includes(undefined)) return items.map((i) => `[SRC:${i.body}]`).join(" ");
+          const c = citeCard("SRC", items[0].body);
+          const short = shortTitle(c.title);
+          const list = new Intl.ListFormat("en-GB").format(pages);
+          Object.assign(c, {
+            chip: `${short}, pp.${pages.join(", ")}`,
+            label: `${short}, pages ${list}`,
+            lines: [
+              [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`].filter(Boolean).join(", "),
+            ],
+            pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          });
+          return this.chip(`cite:SRC:${p} pp.${pages.join(",")}`, c);
+        })
+        .join(" ");
     });
+    text = text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g, (_, kind, body) =>
+      this.chip(`cite:${kind}:${body.trim()}`, citeCard(kind, body)),
+    );
     return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
   }
 
@@ -1651,6 +1683,7 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
         },
       ]),
     ),
@@ -1674,6 +1707,7 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
         },
       ]),
     ),

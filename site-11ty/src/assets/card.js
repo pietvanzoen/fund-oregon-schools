@@ -26,8 +26,16 @@
     $("card-kind").textContent = c.kind;
     $("card-icon").setAttribute("href", `#i-${c.icon || "doc"}`);
     $("card-title").textContent = c.title;
+    // A merged citation chip (several pages of one document): one link per page
+    const pages = c.pages && Object.assign(document.createElement("p"), { className: "card-pages" });
+    c.pages?.forEach((p, i) => {
+      const a = Object.assign(document.createElement("a"), { href: p.url, target: "_blank", rel: "noopener" });
+      a.append(`page ${p.page}`, newTab());
+      pages.append(i ? ", " : "Open ", a);
+    });
     $("card-lines").replaceChildren(
       ...c.lines.map((l) => Object.assign(document.createElement("p"), { textContent: l })),
+      ...(pages ? [pages] : []),
     );
     const open = $("card-open");
     open.hidden = !c.url;

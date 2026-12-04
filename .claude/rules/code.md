@@ -59,3 +59,5 @@ Least new code that fully does the job; adapted from the ponytail rules
 - Site: `site-11ty/` builds oregonedtrail.org with Eleventy (`make serve`);
   every page but About (`website/about.md`) is generated from `analysis/` and `sources/` in `src/_data/archive.js`.
   Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`
+- Citation chips: `Page.render` shows back-to-back `[SRC:…]` tags for different pages of one document as one chip
+  ("pp.1, 103, 117") whose card links each page; the source text keeps one tag per page for the checks.
