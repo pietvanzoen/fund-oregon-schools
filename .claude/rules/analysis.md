@@ -67,7 +67,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
      a fact goes in one or the other, never both. Text never types a figure: `{data/<file>/<id>}` or
-     `{derived/<topic>/<id>}` is filled from the row. A note may link to a heading in a topic or profile,
+     `{derived/<topic>/<id>}` (or `{data/<file>/<id>:<column>}`) is filled from the row. A note may link to a heading in a topic or profile,
      `[text](topics/<file>.md#<heading-id>)`. Under the chart, one section is both its notes and its text
      version: each bar's label, value and note, then the chart-level notes (a
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and

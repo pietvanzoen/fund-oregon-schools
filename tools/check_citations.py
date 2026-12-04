@@ -464,7 +464,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
 
         def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
             for ref in VISUAL_REF.findall(text or ""):
-                value(ref, "text ref")
+                row, _, column = ref.partition(":")  # {data/<file>/<id>:<column>}
+                value(row, "text ref", column or None)
 
         for n in v.get("notes", []):
             refs_in(n)

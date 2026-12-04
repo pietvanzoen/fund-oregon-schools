@@ -380,6 +380,12 @@ class CheckCitations(ArchiveTest):
         visual([bar("a"), bar("b")])
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        visual([bar("a")], notes=["{data/y/r:b} [SRC:gov/test_page.html]"])  # a text ref may name a column
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        visual([bar("a")], notes=["{data/y/r:zz} [SRC:gov/test_page.html]"])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "text ref 'data/y/r'" in r.stdout, r.stdout
         visual([bar("a"), bar("nope")])
         r = self.run_tool("check_citations.py")
         assert r.returncode == 1 and "doesn't point to a row with a number" in r.stdout, r.stdout

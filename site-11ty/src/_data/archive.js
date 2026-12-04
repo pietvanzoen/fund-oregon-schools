@@ -266,7 +266,11 @@ const vizLinks = (s) =>
   });
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
-const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
+const fill = (v, text) =>
+  (text || "").replace(REF_RE, (_, ref) => {
+    const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
+    return money(rowOf(v, row, column));
+  });
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
