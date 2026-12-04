@@ -25,7 +25,7 @@ The spending picture is clear and consistent. Grantees (districts, eligible char
 juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three
 of the law's four allowed uses lead every year: health and safety first, then well-rounded education and smaller
 classes. (The department reports six spending categories, adding community engagement and administration.) By the law's list, health and safety covers student mental and behavioral health and school health professionals,
-among other health and safety uses, which fits the first of the law's two purposes (meeting students' mental or
+among other health and safety uses. That fits the first of the law's two purposes (meeting students' mental or
 behavioral health needs; the second is raising academic achievement). The reports don't break the category down
 further, but in 2021-22, 19.3% of the licensed positions the account funded were mental health professionals or school
 counselors (source below).
