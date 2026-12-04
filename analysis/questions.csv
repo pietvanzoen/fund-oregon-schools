@@ -1,5 +1,5 @@
 id,question,decision,criterion,asked_by,needed_by,status,answer,issue
-esf-pers-relief,"Could the Education Stability Fund pay down districts' PERS costs: what do the rules allow, what would it cost, and which districts would qualify?",esf-draw-2027-29,cost; one-time vs ongoing; who qualifies,the maintainer,2027-01-19,open,decisions.md#esf-draw-2027-29,
+esf-pers-relief,"Could the Education Stability Fund pay down districts' PERS costs: what do the rules allow, what would it cost, and which districts would qualify?",esf-draw-2027-29,cost; one-time vs ongoing; who qualifies,the maintainer,2027-01-19,open,decisions.md#esf-draw-2027-29; topics/cost-drivers.md,
 pers-funding,"How could PERS costs be funded differently to take the burden off districts, and how do other states fund school employees' pensions?",,cost; fairness between districts,the maintainer,,open,,87
 ruiz-cost-model,What would a cost model with more prototype school models change compared with the Quality Education Model?,cost-model-2027,what the estimate of need rests on,the maintainer (drafted from his comment on Rep. Ruiz's Nov 2026 post),2027-01-19,open,,25
 csl-meaning,"What would a State School Fund at the current service level mean for schools, given that the Quality Education Model's status quo counts about $1.2B of other state money?",ssf-2027-29,what today's services cost; how the baseline is measured,a parent volunteer (from a PTA post),2026-12-01,open,,146
@@ -22,8 +22,9 @@ transport-closures,How do school closures change the state transportation grant?
 el-poverty-weights,How do the formula's English learner and poverty weights work?,formula-2027,fairness between districts,the maintainer,,open,,19
 sia-results,"What has the Student Investment Account paid for, and what do audits and reviews say about its results?",,results,the maintainer,,open,,57
 outcomes-over-time,"How have student outcomes changed over time, set against funding?",,results,the maintainer,,open,,58
-sb141-accountability,"How is accountability under Senate Bill 141 (2025) working: what progress has been made, and what happens to districts that miss their targets?",,results,the maintainer,,open,,71
-cost-drivers,"Where do funding increases go: pensions, benefits or staffing?",,cost,the maintainer,,open,topics/spending-and-results.md#where-the-rise-went,61
+sb141-accountability,"How is accountability under Senate Bill 141 (2025) working: what progress has been made, and what happens to districts that miss their targets?",,results,the maintainer,,open,topics/sb141-accountability.md#where-it-stands,71
+sb141-rules,"How do the State Board's rules decide that a district missed its Senate Bill 141 targets, how much added money does intensive coaching bring, and which district targets were approved?",,results,the maintainer,,open,topics/sb141-accountability.md#what-the-archive-cant-yet-say,259
+cost-drivers,"Where do funding increases go: pensions, benefits or staffing?",,cost,the maintainer,,open,topics/cost-drivers.md,61
 funding-outcomes-research,What does research find about whether school funding changes student outcomes?,,results,the maintainer,,open,,63
 esf-principal-rule,"What does a draw on the Education Stability Fund's principal take?",esf-draw-2027-29,what the rules allow,the maintainer,2027-01-19,answered,topics/reserves.md#what-a-draw-needs,220
 base-year-spending,"How much has Oregon's per-student school spending risen since 2013 after inflation, and does the answer change with the start year?",ssf-2027-29,cost; how the baseline is measured,the maintainer,,answered,topics/spending-and-results.md#the-start-year,148

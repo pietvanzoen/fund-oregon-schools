@@ -1,7 +1,7 @@
 # House style
 
 How the archive's reader-facing text sounds and looks: `analysis/START.md`, `analysis/decisions.md`,
-`analysis/topics/`, `analysis/people/` pages and `analysis/timeline.md`. It applies to our own sentences; quotes stay
+`analysis/guides/`, `analysis/topics/`, `analysis/people/` pages and `analysis/timeline.md`. It applies to our own sentences; quotes stay
 verbatim. The rules on citations, sections and quotes are in `.claude/rules/analysis.md`; this file covers wording. Where AP style
 covers something this file doesn't, follow AP. Why these choices: `adr/20261122-1607-house-style.md`.
 
@@ -74,6 +74,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - Yes: "Schools and other grantees spent almost all of this money each year, mostly on staff. The state's reports
     don't yet show whether it changed results for students."
   - No: "The money didn't work." (the reports can't tell, which isn't the same)
+  - A guide's `summary` follows the same rules; each sentence restates a joining sentence or a topic summary on the
+    guide's page.
 - **Search titles and descriptions.** Topic files and person profiles have a `description` in front matter, shown
   under the page's link in search results and link previews; a topic with a long H1 also has a
   shorter `title` (the lengths: `.claude/rules/analysis.md` rule 4, enforced by `tools/check_citations.py`). The
@@ -111,6 +113,15 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - Yes: "$400 million less than the current service level. The Oregon School Boards Association calls this a cut
     [SRC:…]."
   - No: "a $400 million cut"
+- **Name the source in the sentence only when it changes what the sentence means.** The citation chip already names
+  the document. Write "according to …" or "… estimates" for an estimate, a position, a contested claim, an advocacy
+  group's claim, or a secondary or news source; an estimate or projection gets it even when an agency publishes it. A
+  fact an official document states about its own subject (a statute, a budget, an agency report giving its own actual
+  figures) carries no attribution beyond its citation.
+  - Yes: "State money is about two-thirds of the formula's money [SRC:…]." / "The commission estimates $16.2 billion
+    [SRC:…]." / "…, according to the Oregon Encyclopedia [SRC:…]."
+  - No: "State money is about two-thirds of the formula's money, according to the Legislative Fiscal Office's 2025-27
+    budget review [SRC:…]." (repeats the chip)
 - **Every number has its scale and baseline.** Compared with what, for what period, from when. A percentage change
   gives the starting value. A big number gets a sense of scale (a share or per-student figure from a `[DER:…]` row,
   not arithmetic in the text).

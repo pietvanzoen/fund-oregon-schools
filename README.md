@@ -18,8 +18,8 @@ How the research is organized: [`RESEARCH.md`](RESEARCH.md).
 **Who runs it:** a volunteer group of Oregon public school parents. Contact: hello@oregonedtrail.org
 
 Modeled on the PPS rightsizing archive ([timaelliott/save-our-schools](https://github.com/timaelliott/save-our-schools)):
-primary sources kept untouched in `sources/`, and everything in `analysis/` cites back to them. Portland-specific
-material stays in that archive and is cited from here as `[PPSARCH:...]`.
+primary sources kept untouched in `sources/`, and everything in `analysis/` cites back to them. Portland Public Schools
+documents are archived here from PPS's own URLs, using that archive to find them.
 
 ## Layout
 - `sources/`: primary documents, untouched, with provenance in `_manifest.jsonl`; `_queue.csv` is what to fetch.

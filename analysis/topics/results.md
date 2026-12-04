@@ -19,8 +19,11 @@ Standing research: what state funding buys, and the outcome goals and mandates a
 
 The archive so far covers mostly how much is spent; what the money buys is the least-researched part. Still to
 research: Student Investment Account audits and reviews (spending and the department's outcome reports are in
-`topics/student-investment-account.md`), outcomes over time set against funding, progress and consequences under Senate Bill 141 (2025), the Education Accountability Act, where
-increases go, research on whether funding changes outcomes, and unfunded mandates.
+`topics/student-investment-account.md`), outcomes over time set against funding, research
+on whether funding changes outcomes, and unfunded mandates. Where cost increases go (pensions, health care and staff)
+is on "Where school cost increases go: pensions, health care and staff". How Senate Bill 141 (2025), the Education
+Accountability Act, measures districts and what happens to those that miss their targets is in
+`topics/sb141-accountability.md`.
 
 ## What the sources say
 
@@ -30,7 +33,7 @@ increases go, research on whether funding changes outcomes, and unfunded mandate
 - Oregon Department of Education Director Charlene Williams said meeting the targets "does not require new dollars", framing the work as districts
   using or redirecting the resources they have; a board member and a board adviser voiced doubts about meeting them
   without more money, and the board then voted unanimously [NEWS:NEWS-20260429-oregonian-1].
-- Under SB 141, state help and oversight step up for districts that show no progress [NEWS:NEWS-20260429-oregonian-1].
+- Under SB 141, state help and oversight step up for districts that show no progress [NEWS:NEWS-20260429-oregonian-1]. See `topics/sb141-accountability.md`.
 - **Executive Order 26-06**, signed by Gov. Tina Kotek on April 15, 2026
   [SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3]: no further cuts to instructional time; a district that cut it for 2025-26 or 2026-27
   before the order took effect must submit, within 90 days, a plan to restore it to no less than 2024-25 levels by the
