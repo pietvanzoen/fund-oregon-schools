@@ -26,8 +26,34 @@
     $("card-kind").textContent = c.kind;
     $("card-icon").setAttribute("href", `#i-${c.icon || "doc"}`);
     $("card-title").textContent = c.title;
+    $("card-title").hidden = !c.title;
+    const el_ = (tag, props, ...kids) => {
+      const e = Object.assign(document.createElement(tag), props);
+      e.append(...kids);
+      return e;
+    };
+    const ext = (href, ...kids) => el_("a", { href, target: "_blank", rel: "noopener" }, ...kids, newTab());
+    // Several pages of one document: one link per page
+    const pageLinks = (pages) =>
+      el_(
+        "p",
+        { className: "card-pages" },
+        ...pages.flatMap((p, i) => [i ? ", " : "Open ", ext(p.url, `page ${p.page}`)]),
+      );
+    // A chip for several sources: each one listed, with its own link
+    const items = (c.items || []).map((it) =>
+      el_(
+        "div",
+        { className: "card-item" },
+        el_("p", { className: "card-item-title" }, it.url ? ext(it.url, it.title) : it.title),
+        ...it.lines.filter(Boolean).map((l) => el_("p", { textContent: l })),
+        ...(it.pages ? [pageLinks(it.pages)] : []),
+      ),
+    );
     $("card-lines").replaceChildren(
-      ...c.lines.map((l) => Object.assign(document.createElement("p"), { textContent: l })),
+      ...c.lines.map((l) => el_("p", { textContent: l })),
+      ...(c.pages ? [pageLinks(c.pages)] : []),
+      ...items,
     );
     const open = $("card-open");
     open.hidden = !c.url;
@@ -80,7 +106,13 @@
 
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-card]");
-    if (el && touch.matches && owner !== el) {
+    if (el?.tagName === "BUTTON" && e.detail === 0) {
+      // Enter or Space on a chip for several sources: move into its card, where the links are
+      show(el);
+      card.querySelector("#card-lines a")?.focus();
+      return;
+    }
+    if (el && (touch.matches || el.tagName === "BUTTON") && owner !== el) {
       e.preventDefault();
       show(el);
       return;
@@ -106,6 +138,16 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Tab") touch.matches = false;
+    // Tabbing off either end of the card goes back to its chip, not to the end of the page
+    if (e.key === "Tab" && card.contains(document.activeElement)) {
+      const stops = [...card.querySelectorAll("a, button")].filter((x) => x.offsetParent);
+      if (document.activeElement === stops[e.shiftKey ? 0 : stops.length - 1]) {
+        e.preventDefault();
+        const o = owner;
+        hide(true);
+        o?.focus();
+      }
+    }
     if (e.key === "Escape" && !card.hidden) {
       const o = owner;
       hide(true);
