@@ -109,7 +109,10 @@ released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.htm
 sets for sending it to legislators, except when a new governor takes office the next January
 [SRC:legislature/ors/ors291.html]. For the 2025-27 budget, the Education Subcommittee of the Legislature's Joint
 Committee on Ways and Means took up the State School Fund budget bill, Senate Bill 5516, in 2025
-[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]. Who holds each role:
-[Who decides](people/people.csv). What's being decided now, with each option and where it stands:
-[What's being decided](decisions.md). What the archive is still looking for:
-[Research in progress](questions.csv#open).
+[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+
+## Where to go next {#where-to-go-next}
+
+- [What's being decided](decisions.md): each decision for 2027-29, its options and where it stands.
+- [Who decides](people/people.csv): the officials and committees with a role in it.
+- [Research in progress](questions.csv#open): what the archive is still looking for.
