@@ -72,7 +72,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      version: each bar's label, value and note, then the chart-level notes (a
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
-     `adr/20261202-2144-simpler-bar-charts.md`.
+     `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
+     (the inner ring, each a row) of one to three `slices` (the outer ring, each a row), and an optional `total`;
+     slices add up to their group and groups to the total. A list beside it names each group and slice with its
+     value (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
    - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
      `<!-- site: summary <slug> -->` (in the order of `topics`, each once) and joining the steps with a sentence or two of
      our own, cited like any analysis. A guide adds no other claims and embeds visuals by id. Why:
@@ -117,7 +120,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars` and `kind: pie`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

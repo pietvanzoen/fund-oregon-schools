@@ -31,6 +31,8 @@ GB_NOTE = (
     "set aside before the formula)"
 )
 
+LOCAL_OTHER = ("lfo-2025-27-common-school-fund", "lfo-2025-27-county-school-fund", "lfo-2025-27-state-timber")
+
 out = [
     (
         "ode_2025_27_state_bn",
@@ -121,6 +123,16 @@ out = [
         "QEC 2027-29 local - LFO 2025-27 local",
         f"{DATA}: qec-2027-29-local, lfo-2025-27-local",
         "a projection set against a budget estimate; both rest on Legislative Revenue Office local revenue estimates",
+    ),
+    (
+        "lfo_2025_27_other_local",
+        round(sum(v[k] for k in LOCAL_OTHER), 1),
+        "$M",
+        "derived",
+        "Local formula revenue other than property taxes, 2025-27 adopted budget (three smaller local lines)",
+        "sum of the three lines",
+        f"{DATA}: {', '.join(LOCAL_OTHER)}",
+        "",
     ),
 ]
 with open(OUT, "w", newline="", encoding="utf-8") as f:

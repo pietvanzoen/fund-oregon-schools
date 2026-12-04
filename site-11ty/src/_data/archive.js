@@ -276,6 +276,9 @@ const visualTags = (v) => [
     [
       ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
       ...(v.bars || []).map((b) => b.note || ""),
+      ...[v.total, ...(v.groups || []).flatMap((g) => [g.ref, ...g.slices.map((x) => x.ref)])]
+        .filter(Boolean)
+        .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
@@ -348,6 +351,61 @@ function barsHtml(v, here) {
       ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
       : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
   ); // the rows' sources are listed on the chart's own page, under Sources
+}
+
+// A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
+// local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
+// value, so it is both the key and the text version, and colour is never the only cue. Notes sit under it, collapsed
+// where the chart is embedded
+const PIE = [
+  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)"],
+  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)"],
+];
+const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
+function pieHtml(v, here) {
+  const val = (ref) => Number(rowOf(v, ref).value);
+  // each ring is scaled to its own sum, so a rounding gap between the slices and their group doesn't open a hole
+  const ring = (items) => {
+    const sum = items.reduce((a, x) => a + x.n, 0);
+    let at = 0;
+    return items.map((x) => {
+      const from = (at / sum) * 360;
+      at += x.n;
+      return { ...x, from, to: (at / sum) * 360 };
+    });
+  };
+  const gradient = (segs) =>
+    `conic-gradient(var(--white) 0 0.4deg, ${segs.map((x) => `${x.col} ${(x.from + 0.4).toFixed(2)}deg ${(x.to - 0.4).toFixed(2)}deg, var(--white) 0 ${x.to.toFixed(2)}deg`).join(", ")})`;
+  const outer = ring(v.groups.flatMap((g, i) => g.slices.map((x, j) => ({ n: val(x.ref), col: PIE[i][j] }))));
+  const inner = ring(v.groups.map((g, i) => ({ n: val(g.ref), col: PIE_INNER[i], label: g.label })));
+  const tag = (x) => {
+    const a = (((x.from + x.to) / 2) * Math.PI) / 180;
+    return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${esc(x.label)}</span>`;
+  };
+  const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
+  const amount = (ref) => esc(money(rowOf(v, ref)));
+  const key =
+    `<div class="viz-pie-key">${v.total ? `<p class="viz-pie-total">Total: ${amount(v.total)}</p>` : ""}` +
+    v.groups
+      .map(
+        (g, i) =>
+          `<p class="viz-pie-group">${sw(PIE_INNER[i])}<span>${esc(g.label)}: ${amount(g.ref)}</span></p>` +
+          `<ul class="viz-parts">${g.slices.map((x, j) => `<li>${sw(PIE[i][j])}<span>${esc(x.label)}: ${amount(x.ref)}</span></li>`).join("")}</ul>`,
+      )
+      .join("") +
+    `</div>`;
+  const notes = v.notes?.length
+    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
+    : "";
+  return (
+    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    `<div class="viz-pie-wrap"><div class="viz-pie-disc" aria-hidden="true" style="background:${gradient(outer)}">` +
+    `<div class="viz-pie-in" style="background:${gradient(inner)}"></div>${inner.map(tag).join("")}</div>${key}</div>` +
+    (notes &&
+      (here
+        ? `<h3 class="viz-notes-title">Notes</h3>${notes}`
+        : `<details class="viz-fns"><summary>Notes</summary>${notes}</details>`))
+  );
 }
 
 // Each step with its citations, as a list under the diagram on its own page
@@ -478,20 +536,24 @@ function flowSvg(v) {
 function visualHtml(id, here) {
   const v = visuals[id];
   if (!v) throw new Error(`no visual ${id} (analysis/visuals/${id}.json)`);
-  const body = { bars: (v) => barsHtml(v, here), flow: (v) => flowSvg(v) + (here ? flowSteps(v) : "") }[v.kind];
+  const body = {
+    bars: (v) => barsHtml(v, here),
+    pie: (v) => pieHtml(v, here),
+    flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
+  }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
-    (here && v.notes?.length && v.kind !== "bars" // a bar chart's notes are in its own list
+    (here && v.notes?.length && v.kind === "flow" // a chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here || v.kind === "bars" // a flow's page lists each step; a bar chart's notes are its text version
+    (here || v.kind !== "flow" // a flow's page lists each step; a chart's labels and notes are its text version
       ? ""
       : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind !== "bars" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }
