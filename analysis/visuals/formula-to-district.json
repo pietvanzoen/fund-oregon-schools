@@ -1,0 +1,88 @@
+{
+  "id": "formula-to-district",
+  "kind": "flow",
+  "title": "How enrollment becomes a district's General Purpose Grant",
+  "description": "Diagram of how Oregon's funding formula turns a district's enrollment and student weights into weighted enrollment and then its General Purpose Grant.",
+  "columns": 2,
+  "rows": [
+    {
+      "groups": [
+        {
+          "name": "What the formula counts",
+          "span": 1,
+          "boxes": [
+            {
+              "id": "adm",
+              "label": "Enrollment (average daily membership, ADM)",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        },
+        {
+          "name": "Extra weight",
+          "span": 1,
+          "boxes": [
+            {
+              "id": "weights",
+              "label": "Weights for some students, such as those in special education or learning English",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "Weighted enrollment",
+          "span": 2,
+          "boxes": [
+            {
+              "id": "admw",
+              "label": "Weighted average daily membership (ADMw)",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "The district's grant",
+          "span": 2,
+          "boxes": [
+            {
+              "id": "gpg",
+              "label": "General Purpose Grant",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "adm",
+      "to": "admw",
+      "label": "the starting count",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    },
+    {
+      "from": "weights",
+      "to": "admw",
+      "label": "added to enrollment for each student who counts for extra weight",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    },
+    {
+      "from": "admw",
+      "to": "gpg",
+      "label": "the grant is the funding percentage times a target grant per weighted student times the district's weighted enrollment, this year's or last year's, whichever is greater",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    }
+  ],
+  "notes": [
+    "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html]."
+  ]
+}

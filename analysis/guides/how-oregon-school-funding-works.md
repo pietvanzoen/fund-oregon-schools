@@ -70,6 +70,8 @@ School Fund among districts [SRC:legislature/ors/ors327.html]. Each district's a
 plus transportation and high-cost disability grants, minus its local revenue, which is mostly property taxes
 [SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]:
 
+<!-- site: visual formula-to-district -->
+
 <!-- site: summary formula -->
 
 Because local revenue is subtracted [SRC:legislature/ors/ors327.html], step 4 turns to what a district can raise
