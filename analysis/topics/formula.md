@@ -41,8 +41,8 @@ and poverty weights, and the 2027 reform proposals.
 Sources: [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
 
 The 2025-27 budget counts $16.98 billion ($16,978.1 million) of formula revenue: the State School Fund plus the local
-revenue the formula takes into account. State money is $11.36 billion of it, about two-thirds (67%), and local revenue
-$5.62 billion, about a third (33%). The formula subtracts each district's local revenue from what it is due, so the
+revenue the formula takes into account. State money is about two-thirds of it (67%) and local revenue about a third
+(33%). The formula subtracts each district's local revenue from what it is due, so the
 local third is money the state grant does not have to cover.
 
 <!-- site: visual formula-revenue-2025-27 -->
@@ -162,6 +162,7 @@ service districts, federal money included, the state share was 59.4% in the 2024
 | Formula revenue with the Governor's 2027-29 State School Fund (our estimate) | $18.67 billion | [DER:formula/gb_2027_29_total_est_bn] |
 | State share of that total (our estimate) | 67.5% | [DER:formula/gb_2027_29_state_share_est] |
 | Local formula revenue, 2027-29 projection minus 2025-27 budget (our estimate) | $442.4 million | [DER:formula/local_2027_29_vs_2025_27] |
+| State lines of the 2025-27 formula revenue table, added up (our sum) | $11,359.5 million | [DER:formula/lfo_2025_27_state_lines] |
 | Local formula revenue other than property taxes, 2025-27 budget (our sum) | $235.6 million | [DER:formula/lfo_2025_27_other_local] |
 
 Online charter figures are in `topics/virtual-charters.md`.

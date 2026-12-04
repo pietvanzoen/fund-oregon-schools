@@ -12,23 +12,39 @@
       "ref": "data/formula_revenue/lfo-2025-27-state",
       "label": "State",
       "slices": [
-        { "ref": "data/formula_revenue/lfo-2025-27-general-fund", "label": "General Fund" },
-        { "ref": "data/formula_revenue/lfo-2025-27-lottery", "label": "Lottery Funds" },
-        { "ref": "data/formula_revenue/lfo-2025-27-other-funds", "label": "Other Funds" }
+        {
+          "ref": "data/formula_revenue/lfo-2025-27-general-fund",
+          "label": "General Fund"
+        },
+        {
+          "ref": "data/formula_revenue/lfo-2025-27-lottery",
+          "label": "Lottery Funds"
+        },
+        {
+          "ref": "data/formula_revenue/lfo-2025-27-other-funds",
+          "label": "Other Funds"
+        }
       ]
     },
     {
       "ref": "data/formula_revenue/lfo-2025-27-local",
       "label": "Local",
       "slices": [
-        { "ref": "data/formula_revenue/lfo-2025-27-property-taxes", "label": "Net property taxes" },
-        { "ref": "derived/formula/lfo_2025_27_other_local", "label": "Other local" }
+        {
+          "ref": "data/formula_revenue/lfo-2025-27-property-taxes",
+          "label": "Net property taxes"
+        },
+        {
+          "ref": "derived/formula/lfo_2025_27_other_local",
+          "label": "Other local (our sum)"
+        }
       ]
     }
   ],
   "notes": [
-    "From the Legislative Fiscal Office's table of total school formula revenue, the State School Fund plus the local revenue the formula counts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The office draws the same figures as a two-ring pie [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].",
+    "From the Legislative Fiscal Office's table of total school formula revenue [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], the State School Fund plus the local revenue the formula counts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. The office draws the same table as a two-ring pie, with each line its own slice [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].",
     "Other Funds is the transfer from the Fund for Student Success, marijuana taxes and timber revenues [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
-    "Other local is our sum of the Common School Fund ({data/formula_revenue/lfo-2025-27-common-school-fund}), the County School Fund ({data/formula_revenue/lfo-2025-27-county-school-fund}) and state timber ({data/formula_revenue/lfo-2025-27-state-timber}) [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_other_local]."
+    "Other local is our sum of the Common School Fund ({data/formula_revenue/lfo-2025-27-common-school-fund}), the County School Fund ({data/formula_revenue/lfo-2025-27-county-school-fund}) and state timber ({data/formula_revenue/lfo-2025-27-state-timber}) [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_other_local]. State timber is a local line in the table, separate from the timber revenues in the state's Other Funds [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "The table's three state lines add up to {derived/formula/lfo_2025_27_state_lines} by our sum, against its state total of {data/formula_revenue/lfo-2025-27-state} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_state_lines]. The outer ring is drawn from the lines, the inner ring from the totals."
   ]
 }
