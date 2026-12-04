@@ -131,22 +131,23 @@ its pension bonds, rising from
 
 PERS's own rate tables show the expiring credits at work. The district has two side accounts on PERS's list of those
 expiring in 2027, with 2025-27 credits of 6.27% and 8.55% of payroll. Its net PERS rate, which leaves out pension bond
-payments, goes from 6.92% to 21.07% of Tier One/Tier Two payroll and from 3.74% to 18.48% of payroll for members
-hired after 2003, both after the Senate Bill 849 reduction, the 2027-29 one an estimate (below). Those are rises of
-14.15 [DER:cost_drivers/pps_pers_rise_t1t2_pts] and 14.74 percentage points
+payments, goes from 6.92% to 21.07% of payroll for members hired before Aug. 29, 2003 (Tier One/Tier Two), and from
+3.74% to 18.48% for general-service members hired after that date, both after the SB 849 reduction, the 2027-29 one
+an estimate (below). Those are rises of 14.15 [DER:cost_drivers/pps_pers_rise_t1t2_pts] and 14.74 percentage points
 [DER:cost_drivers/pps_pers_rise_opsrp_pts], close to the two credits together, 14.82 points if they add
-[DER:cost_drivers/pps_expiring_credits_sum_pts].
+[DER:cost_drivers/pps_expiring_credits_sum_pts]. So the rule of thumb holds for the district's PERS rate.
 
-The pension bonds explain the rest. The 18.79% in the district's budget is a charge on payroll that pays its pension
-bond debt, not a PERS rate, and two of its three pension bond series, from 2002 and 2003, are paid off in June 2028;
-the third, from 2021, runs to 2040 (below). So in 2027-28 the higher PERS rate starts while the older bonds are still
-being paid, and in 2028-29 those payments stop, which fits the chart's rise and fall; the archive doesn't hold the
-district's bond payments by year to confirm the size of each. The chart also shows a "School Pool Rate" that the
-district doesn't define and that matches none of the PERS pool figures on this page (below).
+The district's total, PERS rate plus pension bond payments, moves differently, and the archive can explain only part of
+it. Its 2026-27 budget applies an 18.79% "fringe rate" to payroll for its PERS unfunded liability, which it ties to
+payments on bonds it issued for that liability; that charge isn't in PERS's rate tables. Its older pension bonds, from
+2002 and 2003, are scheduled to make their last payments in June 2028; the 2021 bonds run to June 2040 (below). That
+schedule fits the chart's fall in 2028-29. It doesn't explain the 2027-28 rise: at 9.24 points, it is smaller than the
+rise in the PERS rate alone, and the archive doesn't hold the district's bond payments by year. The chart also shows a
+"School Pool Rate" that the district doesn't define and that matches none of the PERS pool figures on this page (below).
 
-The district's April 2026 proposed budget lists, among its 2027-29 deficit factors, PERS employer rates rising from
-4.18% to 20.82% under PERS's 2024 advisory rates, set before the PERS Board adopted the 2027-29 rates in September
-2026 (below).
+The district's April 2026 proposed budget lists, among its 2027-29 deficit factors, PERS employer rates rising from a
+blended 4.18% to 20.82% under PERS's 2024 advisory rates, set before the PERS Board adopted the 2027-29 rates in
+September 2026; that blended figure isn't on the same basis as the adopted rates above (below).
 
 In an April 14, 2026, budget presentation the district says 82% of its spending is personnel, and its 2026-27 proposed
 budget puts an average teacher's cost at $160,851 a year with benefits, of which $22,578 is listed as PERS and PERS
@@ -161,9 +162,10 @@ Whatever the State School Fund's level, a district whose side account runs out i
 PERS from July 2027, roughly by the size of its expiring credit less the small fall in the base rate (in PERS's sample
 district a 2.73% credit runs out and the rate rises 2.46 percentage points
 [DER:cost_drivers/sample_district_rise_pts]); a district
-without one sees little change in its pension rate. That is the PERS rate alone: a district that borrowed to fund its
-side account also pays on those bonds, so its total pension cost can move differently, as Portland Public Schools'
-does when its older pension bonds are paid off in June 2028. If the fund lands at the current service level, that rise competes
+without one sees little change in its pension rate. Those changes are in the PERS rate alone: a district that borrowed
+to fund its side account also pays on those bonds, so its total pension cost can move differently. Portland Public
+Schools projects its total rising less than its PERS rate in 2027-28 and falling in 2028-29, after its older pension
+bonds' last payments in June 2028 (above). If the fund lands at the current service level, that rise competes
 with growth in the district's other costs. If the Legislature or PERS lowers school district rates, for example
 through more money for the School District Unfunded Liability Fund or Portland Public Schools' request to use the
 Education Stability Fund to lower PERS rates (below), the reduction a district sees depends on its own side account. PERS
@@ -344,8 +346,9 @@ budget gap comes from pensions, health care or pay.
 - **PPS budget and pension bonds.** The 2026-27 proposed budget, Volume 1: "Portland Public Schools is anticipating a
   blended 4.18% PERS contribution rate" and "The PERS Unfunded Actuarial Liability (UAL) requires a fringe rate of
   18.79% to be applied to all payroll" [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.27].
-  "In 2026-27, the District will have debt service payments on bonds issued to address PERS Unfunded Actuarial
-  Liability (UAL)"; the fringe rate is "up from 17.39% in 2025-26"
+  Fund 300 resources grow with "increased internal service charges to fund payment of pension debt", and "In 2026-27,
+  the District will have debt service payments on bonds issued to address PERS Unfunded Actuarial Liability (UAL)";
+  the fringe rate, applied there to "PERS eligible payroll", is "up from 17.39% in 2025-26"
   [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.145]. The 2002B and 2003 limited
   tax pension bonds "are payable annually through June 2028"; the 2021 full faith and credit pension bonds "are
   payable annually through June 2040"
