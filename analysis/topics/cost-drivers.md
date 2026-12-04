@@ -129,17 +129,24 @@ its pension bonds, rising from
 [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts], then falling to 26.39% in 2028-29. All years after
 2025-26 on the district's chart are its projections, and they are one district's, not a statewide figure (below).
 
-The district has two side accounts on PERS's list of those expiring in 2027, with 2025-27 credits of 6.27% and 8.55%
-of payroll (below). The chart doesn't separate the PERS rate from bond payments, so it doesn't show how much of the
-2027-28 rise is the expiring credit or why the figure falls in 2028-29, although PERS sets one rate for July 2027 to June 2029. The chart
-also shows a "School Pool Rate" that the district doesn't define and that matches none of the PERS pool figures on
-this page (below).
+PERS's own rate tables show the expiring credits at work. The district has two side accounts on PERS's list of those
+expiring in 2027, with 2025-27 credits of 6.27% and 8.55% of payroll. Its net PERS rate, which leaves out pension bond
+payments, goes from 6.92% to 21.07% of Tier One/Tier Two payroll and from 3.74% to 18.48% of payroll for members
+hired after 2003, both after the Senate Bill 849 reduction, the 2027-29 one an estimate (below). Those are rises of
+14.15 [DER:cost_drivers/pps_pers_rise_t1t2_pts] and 14.74 percentage points
+[DER:cost_drivers/pps_pers_rise_opsrp_pts], close to the two credits together, 14.82 points if they add
+[DER:cost_drivers/pps_expiring_credits_sum_pts].
 
-The district's April 2026 proposed budget assumes, for 2026-27, a PERS rate of 4.18% plus 18.79% for paying down
-unfunded pension liabilities, 22.97% of payroll. Among its 2027-29 deficit factors it lists PERS employer rates rising
-from 4.18% to 20.82%, from PERS's 2024 advisory rates, set before the PERS Board adopted the 2027-29 rates in
-September 2026. The budget doesn't say what happens to the 18.79% part, and its figures aren't on the same basis as
-the chart's (below).
+The pension bonds explain the rest. The 18.79% in the district's budget is a charge on payroll that pays its pension
+bond debt, not a PERS rate, and two of its three pension bond series, from 2002 and 2003, are paid off in June 2028;
+the third, from 2021, runs to 2040 (below). So in 2027-28 the higher PERS rate starts while the older bonds are still
+being paid, and in 2028-29 those payments stop, which fits the chart's rise and fall; the archive doesn't hold the
+district's bond payments by year to confirm the size of each. The chart also shows a "School Pool Rate" that the
+district doesn't define and that matches none of the PERS pool figures on this page (below).
+
+The district's April 2026 proposed budget lists, among its 2027-29 deficit factors, PERS employer rates rising from
+4.18% to 20.82% under PERS's 2024 advisory rates, set before the PERS Board adopted the 2027-29 rates in September
+2026 (below).
 
 In an April 14, 2026, budget presentation the district says 82% of its spending is personnel, and its 2026-27 proposed
 budget puts an average teacher's cost at $160,851 a year with benefits, of which $22,578 is listed as PERS and PERS
@@ -154,7 +161,9 @@ Whatever the State School Fund's level, a district whose side account runs out i
 PERS from July 2027, roughly by the size of its expiring credit less the small fall in the base rate (in PERS's sample
 district a 2.73% credit runs out and the rate rises 2.46 percentage points
 [DER:cost_drivers/sample_district_rise_pts]); a district
-without one sees little change in its pension rate. If the fund lands at the current service level, that rise competes
+without one sees little change in its pension rate. That is the PERS rate alone: a district that borrowed to fund its
+side account also pays on those bonds, so its total pension cost can move differently, as Portland Public Schools'
+does when its older pension bonds are paid off in June 2028. If the fund lands at the current service level, that rise competes
 with growth in the district's other costs. If the Legislature or PERS lowers school district rates, for example
 through more money for the School District Unfunded Liability Fund or Portland Public Schools' request to use the
 Education Stability Fund to lower PERS rates (below), the reduction a district sees depends on its own side account. PERS
@@ -326,6 +335,21 @@ budget gap comes from pensions, health care or pay.
   18.79% PERS Unfunded Actuarial Liability (UAL) = 22.97% payroll rate" [PPSARCH:BB:3997181 p.19]. Among its
   2027-29 deficit factors: "NEW PERS employer rates (2024 advisory rate increases from 4.18% to 20.82%)"
   [PPSARCH:BB:3997181 p.52].
+- **PPS PERS rates.** PERS's rate tables, which "exclude contributions to the IAP and debt service for pension
+  obligation bonds", give Portland Public Schools net rates of 6.92% (Tier One/Tier Two payroll), 3.74% (OPSRP general
+  service) and 9.01% (OPSRP police and fire) for 2025-27, reflecting the 1.68% SB 849 offset, and 21.07%, 18.48% and
+  24.00% for 2027-29, reflecting the estimated 1.37% offset
+  [SRC:fiscal/pers/2026-09_2027-29-employer-rates-all-employers.pdf p.8]. Before SB 849, PERS's 2024 table gave
+  8.60%, 5.42% and 10.69% for 2025-27 [SRC:fiscal/pers/2024_2025-27-employer-rates-all-employers.pdf p.8].
+- **PPS budget and pension bonds.** The 2026-27 proposed budget, Volume 1: "Portland Public Schools is anticipating a
+  blended 4.18% PERS contribution rate" and "The PERS Unfunded Actuarial Liability (UAL) requires a fringe rate of
+  18.79% to be applied to all payroll" [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.27].
+  "In 2026-27, the District will have debt service payments on bonds issued to address PERS Unfunded Actuarial
+  Liability (UAL)"; the fringe rate is "up from 17.39% in 2025-26"
+  [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.145]. The 2002B and 2003 limited
+  tax pension bonds "are payable annually through June 2028"; the 2021 full faith and credit pension bonds "are
+  payable annually through June 2040"
+  [SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.149].
 - **Personnel.** "82% of Expenditures are Personnel Costs (Salaries and Associated Payroll Costs)"
   [PPSARCH:BB:3997150 p.13]. Average teacher salary $104,579; insurance $23,561; PERS and PERS UAL $22,578; total cost
   per full-time equivalent $160,851 [PPSARCH:BB:3997181 p.21].
@@ -348,6 +372,9 @@ Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 bi
 | School districts' yearly PERS pension contributions at the 2027-29 average net rate (estimate) | $1.33 billion | [DER:cost_drivers/net_contrib_2027_29_per_year] |
 | Rise in yearly contributions from the change in net rate (estimate) | $225 million | [DER:cost_drivers/net_contrib_rise_per_year] |
 | Yearly value of the preliminary 2027-29 SB 849 reduction (estimate) | $74 million | [DER:cost_drivers/sb849_offset_per_year] |
+| Rise in Portland Public Schools' net PERS rate on Tier One/Tier Two payroll, 2025-27 to 2027-29 (after SB 849; 2027-29 offset estimated) | 14.15 percentage points | [DER:cost_drivers/pps_pers_rise_t1t2_pts] |
+| Rise in Portland Public Schools' net PERS rate on OPSRP general service payroll, 2025-27 to 2027-29 (after SB 849; 2027-29 offset estimated) | 14.74 percentage points | [DER:cost_drivers/pps_pers_rise_opsrp_pts] |
+| Portland Public Schools' two expiring side account credits together (estimate: assumes they add) | 14.82 percentage points | [DER:cost_drivers/pps_expiring_credits_sum_pts] |
 | Rise in Portland Public Schools' projected pension obligation, 2026-27 to 2027-28 (from the district's projections) | 9.24 percentage points | [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts] |
 | Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20, not adjusted for inflation | 19.6% | [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct] |
 | OEBB third-round 2026-27 renewal above the 3.4% adopted increase | 9.0 percentage points | [DER:cost_drivers/oebb_board_reduction_pts] |
