@@ -10,7 +10,7 @@ A bar chart compares amounts; it doesn't show parts of one whole at a glance. 20
 and a second renderer for bars, and allows no key.
 
 ## Decision
-- A fourth visual kind, `pie`: `groups` (one or two) form the inner ring, each group's `slices` (one to four) the
+- A fourth visual kind, `pie`: `groups` (one or two) form the inner ring, each group's `slices` (one to five) the
   outer ring, and an optional `total`. Every group, slice and total is a row ref, as bars are. The check fails if a
   group's slices don't add up to it, or the groups to the total, within rounding (the same test as a stacked bar's
   `parts`).
@@ -34,6 +34,6 @@ and a second renderer for bars, and allows no key.
 - **SVG arcs**: exact shapes and a place for labels, but more code (path maths, label placement) for the same picture.
 
 ## Revisit when
-A pie needs more than two groups or four slices a group, or labels on the slices themselves; or readers miss slices
-too thin to see (the 2025-27 chart has two under 0.3% of the whole, named only in the list), or find the list beside
+A pie needs more than two groups or five slices a group, or labels on the slices themselves; or readers miss slices
+too thin to see (the 2025-27 chart has four under 0.3% of the whole, named only in the list), or find the list beside
 the pie harder to read than a bar chart.

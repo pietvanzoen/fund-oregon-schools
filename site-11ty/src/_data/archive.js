@@ -358,8 +358,8 @@ function barsHtml(v, here) {
 // value, so it is both the key and the text version, and colour is never the only cue. Notes sit under it, collapsed
 // where the chart is embedded
 const PIE = [
-  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)", "var(--pie-blue-4)"],
-  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)"],
+  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)", "var(--pie-blue-4)", "var(--pie-blue-5)"],
+  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)", "var(--pie-slate-5)"],
 ];
 const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 function pieHtml(v, here) {

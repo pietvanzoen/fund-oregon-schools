@@ -412,7 +412,7 @@ class CheckCitations(ArchiveTest):
         assert "bad.json: a pie visual needs a column and a unit" in out and "bad.json: note has no citation" in out, (
             out
         )
-        assert "a pie has one or two groups of one to four slices" in out, out
+        assert "a pie has one or two groups of one to five slices" in out, out
         assert "group data/h/s: the group and every slice need a label" in out, out
         assert "group data/h/s: its slices add up to 5.6, not 7.0" in out, out  # 5.1 + 0.5
         assert "group data/h/l: its slices add up to 9.0, not 3.0" in out, out  # (2.5 + 0.5) three times

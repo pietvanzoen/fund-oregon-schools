@@ -497,8 +497,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     errors.append(f"{rel}: bar {ref}: no `{gone}`; our figures go in the page's text")
     elif v.get("kind") == "pie":  # adr/20261204-1509-pie-charts-with-our-own-css.md
         groups = v.get("groups") or []
-        if not 1 <= len(groups) <= 2 or any(not 1 <= len(g.get("slices") or []) <= 4 for g in groups):
-            errors.append(f"{rel}: a pie has one or two groups of one to four slices (more don't read at 360px)")
+        if not 1 <= len(groups) <= 2 or any(not 1 <= len(g.get("slices") or []) <= 5 for g in groups):
+            errors.append(f"{rel}: a pie has one or two groups of one to five slices (more don't read at 360px)")
         sums = []
         for g in groups:
             if not g.get("label") or any(not x.get("label") for x in g.get("slices") or []):
