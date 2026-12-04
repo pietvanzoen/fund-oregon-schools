@@ -19,9 +19,10 @@ Standing research: what state funding buys, and the outcome goals and mandates a
 
 The archive so far covers mostly how much is spent; what the money buys is the least-researched part. Still to
 research: Student Investment Account audits and reviews (spending and the department's outcome reports are in
-`topics/student-investment-account.md`), outcomes over time set against funding, where
-increases go, research on whether funding changes outcomes, and unfunded mandates. How Senate Bill 141 (2025), the
-Education Accountability Act, measures districts and what happens to those that miss their targets is in
+`topics/student-investment-account.md`), outcomes over time set against funding, research
+on whether funding changes outcomes, and unfunded mandates. Where cost increases go (pensions, health care and staff)
+is on "Where school cost increases go: pensions, health care and staff". How Senate Bill 141 (2025), the Education
+Accountability Act, measures districts and what happens to those that miss their targets is in
 `topics/sb141-accountability.md`.
 
 ## What the sources say

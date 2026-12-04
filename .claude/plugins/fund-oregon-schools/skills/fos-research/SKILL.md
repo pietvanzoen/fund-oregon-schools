@@ -49,7 +49,7 @@ follow its citation to the page before stating what the source says.
 | Where does someone stand? | `analysis/positions.csv` (dated stances; say each one's venue: "said at a press conference", "in testimony"), `analysis/people/<id>.md`; recordings under `sources/` (`[VID:...]`) |
 | What's being decided, and the options? | `analysis/decisions.md`, `decisions.csv`, `options.csv` |
 | What's still open? | `analysis/questions.csv` |
-| PPS specifics (closures, PPS budget) | the PPS archive (`anthropic-skills:pps-research` / timaelliott/save-our-schools); cite as `[PPSARCH:...]` |
+| PPS specifics (closures, PPS budget) | `sources/districts/pps/` first; for what isn't archived yet, the PPS archive (`anthropic-skills:pps-research` / timaelliott/save-our-schools): queue the original from PPS's URL rather than citing `[PPSARCH:...]` |
 | What's coming up? | `analysis/timeline.md` |
 
 ## 4. Answering
