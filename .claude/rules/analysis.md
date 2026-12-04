@@ -57,7 +57,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      copied from sources.
    - Charts and diagrams are visuals, `analysis/visuals/<id>.json`, embedded with `<!-- site: visual <id> -->`.
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
-     column, or `derived/<topic>/<id>`), and a value we calculate gets a derive row first. Every note, diagram box
+     column, or `derived/<topic>/<id>`; a bar reads the visual's `column` unless it names its own `column`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
      out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
      and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;

@@ -24,7 +24,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
+with a known style, in the visual's `column` or its own; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
@@ -446,16 +446,16 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     cited = [("note", n) for n in v.get("notes", [])]  # (what, text) that must carry a citation
     if v.get("kind") == "bars":
         bars = v.get("bars") or []
-        if not bars or not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a bars visual needs a column, a unit and bars")
+        if not bars or not v.get("unit") or not all(b.get("column") or v.get("column") for b in bars):
+            errors.append(f"{rel}: a bars visual needs a unit, bars, and a column (its own, or on each bar)")
         if "panels" in v:  # adr/20261202-2144-simpler-bar-charts.md: one comparison per chart
             errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
 
-        def value(ref, what="bar"):  # the number a ref points to, or None
+        def value(ref, what="bar", column=None):  # the number a ref points to, or None; a bar's own column wins
             topic, _, did = ref[len("derived/") :].partition("/")
             row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
             try:
-                return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
+                return Decimal((row or {}).get("value" if ref.startswith("derived/") else column or v.get("column")))
             except (TypeError, ArithmeticError):
                 errors.append(
                     f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
@@ -475,8 +475,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
                     errors.append(f"{rel}: bar {ref}: style must be one of {', '.join(BAR_STYLES)}")
-            total = value(ref)
-            parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
+            total = value(ref, column=b.get("column"))
+            parts = [value(x.get("ref", ""), "part", x.get("column") or b.get("column")) for x in b.get("parts") or []]
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref}: every part needs a label")
             # each figure is rounded, so parts and total may each be off by half a unit in the last digit

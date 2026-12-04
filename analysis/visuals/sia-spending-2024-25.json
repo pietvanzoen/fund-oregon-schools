@@ -1,0 +1,67 @@
+{
+  "id": "sia-spending-2024-25",
+  "kind": "bars",
+  "title": "Health and safety, well-rounded education and smaller classes took most Student Investment Account spending in 2024-25",
+  "description": "Bar chart: Student Investment Account spending in 2024-25 by allowable use, as grantees reported it to the Oregon Department of Education.",
+  "column": "spent",
+  "unit": "$",
+  "subtitle": "Dollars spent by grantees in 2024-25, as they reported it; not adjusted for inflation.",
+  "bars": [
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "health_safety",
+      "label": "Health and safety, reported",
+      "group": "Reported spending",
+      "style": "budgeted"
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "well_rounded",
+      "label": "Well-rounded education, reported",
+      "group": "Reported spending",
+      "style": "budgeted"
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "reduced_class_size",
+      "label": "Reduced class size, reported",
+      "group": "Reported spending",
+      "style": "budgeted"
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "instructional_time",
+      "label": "Instructional time, reported",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Examples are summer school, before- and after-school programs and tutoring [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "community_engagement",
+      "label": "Community engagement, reported",
+      "group": "Reported spending",
+      "style": "budgeted"
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "administration",
+      "label": "Administration, reported",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Allowed indirect costs and grant administration [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "uncategorized",
+      "label": "Uncategorized, reported",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Spending the department could not assign to a category because grantees' data were missing [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    }
+  ],
+  "notes": [
+    "Grantees (districts, eligible charter schools and youth corrections and juvenile detention programs) reported these expenditures to the Oregon Department of Education, which extracted them in early January 2026; the department's report draws them as its Figure 1 [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].",
+    "The total spent was {data/sia_spending/sia-2024-25}. The report prints the total once with different last digits; the page's sources section gives both [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+  ]
+}

@@ -369,6 +369,27 @@ class CheckCitations(ArchiveTest):
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
+    def test_visual_bar_own_column(self):
+        # a bar's own `column` is read instead of the visual's; the visual needs none if every bar names one
+        self.write("analysis/data/y.csv", "id,a,b,source\nr,1,2,[SRC:gov/test_page.html]\n")
+        bar = lambda col: {"ref": "data/y/r", "label": "L", "group": "G", "column": col}
+        visual = lambda bars, **kw: self.write(
+            "analysis/visuals/own.json",
+            json.dumps(dict(id="own", kind="bars", title="T", description="D", unit="$", bars=bars, **kw)),
+        )
+        visual([bar("a"), bar("b")])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        visual([bar("a"), bar("nope")])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "doesn't point to a row with a number" in r.stdout, r.stdout
+        visual([bar("a"), {"ref": "data/y/r", "label": "L", "group": "G"}])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "needs a unit, bars, and a column" in r.stdout, r.stdout
+        visual([{"ref": "data/y/r", "label": "L", "group": "G"}], column="b")
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+
 
 if __name__ == "__main__":
     unittest.main()
