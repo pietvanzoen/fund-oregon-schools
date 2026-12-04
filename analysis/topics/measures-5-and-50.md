@@ -23,20 +23,21 @@ below), so school operating budgets now depend mainly on the state General Fund 
 only a capped local option levy. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
 
 The cap on a local option levy works through the State School Fund formula. The formula counts a district's
-property taxes as its local revenue and subtracts that from what the state pays it. Levy money up to the cap is
-left out of local revenue, so only levy money above the cap lowers the district's state grant.
+property taxes as its local revenue and subtracts that from the sum of its formula grants to set its state grant.
+Levy money up to the cap is left out of local revenue, so only levy money above the cap lowers the district's state
+grant.
 
-The cap is the smallest of three amounts: what the levy raised; 25% of the district's General Purpose Grant (the
-main part of its formula amount), transportation grant and high-cost disability grants; or $2,000 per weighted
-student, raised 3% a year. House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19. Until Senate
-Bill 1002 (2023) ended the facility grant for new school buildings, starting in 2023-24, the 25% also counted that
-grant. Before HB 4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92
-per weighted student in 2017-18.
+The cap is the smallest of three amounts: what the levy raised; 25% of the total of the district's General Purpose
+Grant, transportation grant and high-cost disability grants; or $2,000 per weighted student, raised 3% a year.
+House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19. From 2018-19 until Senate Bill 1002
+(2023) ended the facility grant for new school buildings in 2023-24, the 25% also counted that grant. Before HB
+4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92 per weighted
+student in 2017-18.
 
 The archive doesn't have the per-student limit in dollars for any recent year. The law raises the $2,000 by 3% a
-year but doesn't say from which year; the 2007 law that set the old $1,000 started its increases in 2008-09.
-Neither the Legislative Revenue Office's nor the Oregon Department of Education's 2018 summary of HB 4117 gives
-that year, and the department's 2025-26 State School Fund estimates (as of May 1, 2026) don't print the limit.
+year but doesn't say from which year. Neither the Legislative Revenue Office's nor the Oregon Department of
+Education's 2018 summary of HB 4117 says which year the $2,000 is raised from, and the department's 2025-26 State
+School Fund estimates (as of May 1, 2026) don't print the limit.
 
 Sources: [What the sources say ↓](#what-the-sources-say)
 
@@ -82,8 +83,8 @@ general elections) for some elections, and the kicker, the law that returns inco
   send over-the-cap levy money to the pool of formula revenue shared by school districts and education service
   districts: an estimated $3.8 million for 2015-16 and $8.7 million for 2016-17, and most likely some for 2017-18,
   which it didn't estimate. Its revenue-impact statement says the bill doesn't change the formula revenue
-  available for distribution in 2015-17 or 2017-19 [SRC:fiscal/lro/2018_2018-measures-passed.pdf p.14]. The
-  ODE's summary of the bill
+  available for distribution in 2015-17 or 2017-19 [SRC:fiscal/lro/2018_2018-measures-passed.pdf p.14]. ODE's summary
+  of the bill
   says levy revenue over the ORS 327.011 limits counts as local revenue and so reduces a district's State School
   Fund grant [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9]. Neither summary gives the year
   the $2,000 is raised from, or a dollar limit for a later year.
@@ -96,7 +97,8 @@ general elections) for some elections, and the kicker, the law that returns inco
   revenues out of local revenues [SRC:legislature/laws/2023orlaw0537.pdf p.1]
   [SRC:fiscal/lro/2023_2023-measures-passed-draft.pdf p.32], and House Bill 2339 (2025, chapter 321) dropped a reference to
   ORS 311.175 [SRC:legislature/laws/2025orlaw0321.pdf p.1] [SRC:legislature/laws/2025orlaw0321.pdf p.3].
-- **Where the dollar figure isn't.** ODE's 2025-26 State School Fund estimates list each district's local revenue
+- **Where the dollar figure isn't.** ODE's 2025-26 State School Fund estimates, dated May 1, 2026
+  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1], list each district's local revenue
   (Portland's, for example) without a local option line or a per-student limit
   [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
 - **Before 2018.** The Legislative Revenue Office described the cap in February 2018
