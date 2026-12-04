@@ -24,7 +24,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` is the sum of its parts); {data/...} and {derived/...} in text point to
+with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
@@ -452,6 +452,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
 
         def value(ref, what="bar"):  # the number a ref points to, or None
+            if ref.startswith("derived/") and ":" in ref:
+                errors.append(f"{rel}: {what} {ref!r}: derived rows only have `value`; drop the `:column`")
+                return None
             topic, _, did = ref[len("derived/") :].partition("/")
             row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
             try:
@@ -475,7 +478,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
                     errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
-            total = value(ref) if ref else None  # a stacked bar may omit `ref`: its value is the sum of its parts
+            total = value(ref) if ref else None  # a stacked bar may omit `ref`: its parts are shown without a total
             if not ref and not b.get("parts"):
                 errors.append(f"{rel}: a bar with no `ref` needs `parts`")
             parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]

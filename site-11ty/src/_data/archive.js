@@ -251,7 +251,7 @@ function rowOf(v, ref) {
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
     : { value: r[v.column], unit: v.unit, cite: r.source };
 }
-// A bar's row: the row its `ref` points to, or, for a stacked bar with no `ref`, the sum of its parts' rows (adr/20261204-0600-stacked-bar-parts.md)
+// A bar's row: the row its `ref` points to, or, for a stacked bar with no `ref`, the sum of its parts' rows, used only to size the bar and never shown (adr/20261204-0600-stacked-bar-parts.md)
 function barRow(v, b) {
   if (b.ref) return rowOf(v, b.ref);
   const vals = b.parts.map((x) => rowOf(v, x.ref).value);
@@ -334,7 +334,7 @@ function barsHtml(v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td>${b.ref ? `<span class="viz-value">${esc(money(r))}</span>` : ""}` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar${b.parts ? " viz-stack" : ""}">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span></li>`).join("")}</ul>`
@@ -343,7 +343,7 @@ function barsHtml(v, here) {
     );
   };
   const list =
-    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(barRow(v, b)))}.</span>${b.parts ? ` Parts: ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join("; ")}.` : ""}${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}${b.ref ? `: ${esc(money(rowOf(v, b.ref)))}` : ""}.</span>${b.parts ? ` Parts: ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref)))}`).join("; ")}.` : ""}${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
