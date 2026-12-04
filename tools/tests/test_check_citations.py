@@ -338,6 +338,14 @@ class CheckCitations(ArchiveTest):
                         {"ref": "data/h/p2", "label": "P2", "style": "added"},
                     ],
                 },
+                {  # no ref: the bar is the sum of its parts, so nothing to add up
+                    "label": "C, stacked",
+                    "group": "G",
+                    "parts": [
+                        {"ref": "data/h/p1", "label": "P1", "style": "part-1"},
+                        {"ref": "data/h/low", "label": "L", "style": "part-4"},
+                    ],
+                },
             ],
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
@@ -354,18 +362,23 @@ class CheckCitations(ArchiveTest):
                 "annotation": "{data/h/p2} more",
                 "parts": [{"ref": "data/h/low", "label": "L"}, {"ref": "data/h/p2"}],
             },
+            {"label": "C", "group": "G"},
         ]
         bad = dict(ok, id="bad", bars=bad_bars, notes=["Has {data/h/gone} [SRC:gov/test_page.html]."])
         visual(dict(bad, panels=[]))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 10, out
+        assert r.returncode == 1 and out.count("ERROR") == 11, out
         assert "bad.json: bar charts have no panels; put the bars in `bars`" in out, out
         assert "bar data/h/p1: no `line`" in out and "bar data/h/t: no `annotation`" in out, out
         assert "links to topics/t.md#nope; that file has no heading with that id" in out, out
         assert "links to data/h.md; a visual links to a topics/ or people/ file" in out, out
         assert "text ref 'data/h/gone' doesn't point to a row" in out, out
-        assert "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added" in out, out
+        assert (
+            "bar data/h/p1: style must be one of budgeted, proposed, estimate, broad, added, part-1, part-2, part-3, part-4"
+            in out
+        ), out
+        assert "a bar with no `ref` needs `parts`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
