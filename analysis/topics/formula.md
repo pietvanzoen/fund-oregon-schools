@@ -35,13 +35,15 @@ Still to research: the final status of House Bill 2953 (2025), which as introduc
 education weight (extra weight only up to 11% of a district's enrollment without state approval), how closures change transportation costs, the English learner
 and poverty weights, and the 2027 reform proposals.
 
-### Total formula resources
+### School formula money grew in every two-year budget but one since 2003-05
 
-The Legislative Fiscal Office counts state and local money together: $7.3 billion in
-2003-05 and $17.0 billion in 2025-27, of which $11.4 billion is State School Fund (state) and $5.6 billion local
-[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. This chart differs from the State School Fund
-chart, which shows only the state fund's budgets; this one adds the local part and goes back to 2003-05
-[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
+Sources: [Total formula resources ↓](#total-formula-resources)
+
+The formula shares out two kinds of money: state money from the State School Fund and local money, mostly property
+taxes. Together they grew in every two-year budget from 2003-05 to 2025-27 except 2009-11, in dollars not adjusted for
+inflation, and local money is the smaller part in every budget. This chart differs from the
+[State School Fund chart](/visuals/ssf-history/): that one shows only the state's fund, and this one adds local
+money and goes back to 2003-05.
 
 <!-- site: visual formula-resources-history -->
 
@@ -64,6 +66,15 @@ chart, which shows only the state fund's budgets; this one adds the local part a
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
+
+### Total formula resources
+
+- The Legislature's budget office, the Legislative Fiscal Office, charts total school formula resources for each two-year
+  budget from 2003-05 to 2025-27: $7.3 billion in 2003-05, and in 2025-27 $17 billion, of which state money is
+  67 percent and local money 33 percent [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- The office's table gives the 2025-27 budget the Legislature adopted in 2025 as $16.98 billion: $11.36 billion from
+  the State School Fund, the state's money, and $5.62 billion local. For 2023-25, the legislatively approved budget, it
+  gives $15.39 billion: $10.20 billion state and $5.19 billion local [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
 
 ### Who handles formula bills
 

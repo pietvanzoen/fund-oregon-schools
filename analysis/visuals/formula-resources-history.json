@@ -1,232 +1,234 @@
 {
   "id": "formula-resources-history",
   "kind": "bars",
-  "title": "Oregon's school formula resources have more than doubled since 2003-05, with state money still about two-thirds",
+  "title": "Oregon's school formula money rose in every two-year budget from 2003-05 to 2025-27 except 2009-11",
   "description": "Stacked bar chart: total school formula resources from state and local sources in each two-year budget from 2003-05 through 2025-27.",
   "column": "amount_billion",
   "unit": "billion",
   "subtitle": "Billions of dollars, not adjusted for inflation.",
   "bars": [
     {
-        "ref": "data/formula_resources_history/formula-2003-05-total",
-        "label": "2003-05 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2003-05-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2003-05-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2003-05-total",
+      "label": "2003-05 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2003-05-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2003-05-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2005-07-total",
-        "label": "2005-07 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2005-07-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2005-07-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2005-07-total",
+      "label": "2005-07 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2005-07-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2005-07-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2007-09-total",
-        "label": "2007-09 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2007-09-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2007-09-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2007-09-total",
+      "label": "2007-09 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2007-09-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2007-09-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2009-11-total",
-        "label": "2009-11 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2009-11-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2009-11-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2009-11-total",
+      "label": "2009-11 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2009-11-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2009-11-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2011-13-total",
-        "label": "2011-13 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2011-13-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2011-13-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2011-13-total",
+      "label": "2011-13 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2011-13-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2011-13-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2013-15-total",
-        "label": "2013-15 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2013-15-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2013-15-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2013-15-total",
+      "label": "2013-15 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2013-15-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2013-15-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2015-17-total",
-        "label": "2015-17 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2015-17-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2015-17-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "label": "2015-17 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2015-17-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2015-17-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2017-19-total",
-        "label": "2017-19 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2017-19-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2017-19-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2017-19-total",
+      "label": "2017-19 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2017-19-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2017-19-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2019-21-total",
-        "label": "2019-21 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2019-21-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2019-21-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2019-21-total",
+      "label": "2019-21 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2019-21-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2019-21-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2021-23-total",
-        "label": "2021-23 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2021-23-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2021-23-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2021-23-total",
+      "label": "2021-23 formula resources",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2021-23-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2021-23-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2023-25-total",
-        "label": "2023-25 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2023-25-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2023-25-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2023-25-total",
+      "label": "2023-25 formula resources, legislatively approved",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2023-25-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2023-25-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     },
     {
-        "ref": "data/formula_resources_history/formula-2025-27-total",
-        "label": "2025-27 total formula resources",
-        "group": "State and local",
-        "style": "budgeted",
-        "parts": [
-            {
-                "ref": "data/formula_resources_history/formula-2025-27-state",
-                "label": "state funding",
-                "style": "budgeted"
-            },
-            {
-                "ref": "data/formula_resources_history/formula-2025-27-local",
-                "label": "local funding",
-                "style": "broad"
-            }
-        ]
+      "ref": "data/formula_resources_history/formula-2025-27-total",
+      "label": "2025-27 formula resources, legislatively adopted",
+      "group": "State and local",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/formula_resources_history/formula-2025-27-state",
+          "label": "state funding",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/formula_resources_history/formula-2025-27-local",
+          "label": "local funding",
+          "style": "part-2"
+        }
+      ]
     }
   ],
   "notes": [
-    "The figures are read from the printed labels of the Legislative Fiscal Office's Figure 8, which gives each part to the nearest $0.1 billion [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. The 2023-25 and 2025-27 bars match the office's table of the same totals: $15,390.6 million and $16,978.1 million [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
-    "The chart prints $12.2 billion above the 2015-17 bar, but its parts, $7.4 billion and $3.7 billion, add up to $11.1 billion, and the bar is drawn at that height. The total shown here is the sum of the parts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
-    "State funding is the State School Fund. Local funding is money raised in districts and not in the state budget, such as property taxes [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The office's 2025-27 data are the Legislatively Adopted Budget; the chart doesn't say which budget stage each earlier bar uses [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]."
+    "The figures are read from the printed labels of the Legislative Fiscal Office's Figure 8, which gives each part to the nearest $0.1 billion; the chart also prints the percent change from each budget to the next [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. The 2023-25 and 2025-27 bars match the office's table of the same totals, Figure 7 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "The chart prints the same total above its 2015-17 bar as above 2017-19 ({data/formula_resources_history/formula-2017-19-total}), but the bar is drawn at the height of its two printed parts and its percent changes fit their sum, so the bar here is the sum of its parts [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
+    "The 2013-15 parts, {data/formula_resources_history/formula-2013-15-state} and {data/formula_resources_history/formula-2013-15-local}, don't add up exactly to the printed total of {data/formula_resources_history/formula-2013-15-total}; each label is rounded [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
+    "The chart names a budget stage only for 2025-27, the budget the Legislature adopted [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]; its table calls 2023-25 legislatively approved [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. It doesn't say which stage the earlier bars show.",
+    "The recent local amounts rest on a forecast: the table's data line cites the Legislative Revenue Office's March 2024 school revenue forecast [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "State funding is the State School Fund [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. Local funding is money not in the state budget, mostly property taxes, plus the Common School Fund, the County School Fund and state timber [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
   ]
 }
