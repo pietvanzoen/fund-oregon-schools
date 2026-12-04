@@ -40,11 +40,9 @@ step 2 covers how.
 The Legislature sets the State School Fund amount in each two-year budget; for 2025-27 it adopted $11.36 billion
 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The State School Fund's current service level, the amount needed
 to continue existing programs, is the baseline that [What's being decided](decisions.md) compares 2027-29 proposals
-against [SRC:gov/press/2024_ssf-csl-proposal.html]. The Department of Administrative Services works the current
-service level out by adjusting the last budget's State School Fund spending for inflation and enrollment
-[SRC:ode/qec/2026_qem_report.pdf p.100]. The department's 2027-29 figure is $12.56 billion, the estimate available
-when the Quality Education Commission published its 2026 report in August 2026 [SRC:ode/qec/2026_qem_report.pdf p.1]
-[SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
+against [SRC:gov/press/2024_ssf-csl-proposal.html]. The Department of Administrative Services' 2027-29 figure is
+$12.56 billion, the estimate available when the Quality Education Commission published its 2026 report in August 2026
+[SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
 
 The 2027-29 Governor's Recommended Budget, which Gov. Tina Kotek released Dec. 1, 2026, would provide $12.61 billion
 for the State School Fund [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]
@@ -97,19 +95,17 @@ Appropriation counted as core K-12 funding for 2025-27, the largest is the Stude
 <!-- site: summary student-investment-account -->
 
 The State Board of Education's statewide targets for student results in 2029-30, adopted April 28, 2026, are on
-[Results](topics/results.md) [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1]. Step 6 covers who
-sets the budget, and when.
+[Results](topics/results.md) [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1]. Step 6
+covers who sets the budget, and when.
 
 ## 6. Who decides, and when {#who-decides-and-when}
 
 The Legislature will decide the 2027-29 budget in the 2027 session, starting from the Governor's Recommended Budget
 [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6]
 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. Kotek, reelected in November 2026 [NEWS:NEWS-20261106-occ-1],
-released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. That is the deadline state law
-sets for sending it to legislators, except when a new governor takes office the next January
-[SRC:legislature/ors/ors291.html]. For the 2025-27 budget, the Education Subcommittee of the Legislature's Joint
-Committee on Ways and Means took up the State School Fund budget bill, Senate Bill 5516, in 2025
-[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. For the 2025-27 budget, the
+Education Subcommittee of the Legislature's Joint Committee on Ways and Means took up the State School Fund budget
+bill, Senate Bill 5516, in 2025 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
 
 ## Where to go next {#where-to-go-next}
 
