@@ -19,13 +19,13 @@
       "label": "2023-25 Scenario 1, status quo, estimate",
       "group": "2023-25",
       "style": "estimate",
-      "note": "The Quality Education Commission's Scenario 1 estimate of state money to keep the current service level, which the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
+      "note": "The Quality Education Commission's Scenario 1 estimate of the state money needed to keep 2021-23 service levels, which Exhibit 1 lists under \"Current Service Level\" and the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
       "ref": "data/qem_gap/qem-2023-25-full",
       "label": "2023-25 Scenario 2, full model, estimate",
       "group": "2023-25",
-      "style": "broad",
+      "style": "estimate",
       "note": "The Quality Education Commission's Scenario 2 estimate of state money to fully implement the Quality Education Model, which the report calls the \"Full QEM Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
@@ -40,13 +40,13 @@
       "label": "2025-27 Scenario 1, status quo, estimate",
       "group": "2025-27",
       "style": "estimate",
-      "note": "The Quality Education Commission's Scenario 1 estimate of state money to keep the current service level, which the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
+      "note": "The Quality Education Commission's Scenario 1 estimate of the state money needed to keep 2023-25 service levels, which Exhibit 1 lists under \"Current Service Level\" and the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
       "ref": "data/qem_gap/qem-2025-27-full",
       "label": "2025-27 Scenario 2, full model, estimate",
       "group": "2025-27",
-      "style": "broad",
+      "style": "estimate",
       "note": "The Quality Education Commission's Scenario 2 estimate of state money to fully implement the Quality Education Model, which the report calls the \"Full QEM Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
@@ -61,18 +61,20 @@
       "label": "2027-29 Scenario 1, status quo, estimate",
       "group": "2027-29",
       "style": "estimate",
-      "note": "The Quality Education Commission's Scenario 1 estimate of state money to keep the current service level, which the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
+      "note": "The Quality Education Commission's Scenario 1 estimate of the state money needed to keep 2025-27 service levels, which Exhibit 1 lists under \"Current Service Level\" and the report calls the \"QEM Status Quo Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     },
     {
       "ref": "data/qem_gap/qem-2027-29-full",
       "label": "2027-29 Scenario 2, full model, estimate",
       "group": "2027-29",
-      "style": "broad",
+      "style": "estimate",
       "note": "The Quality Education Commission's Scenario 2 estimate of state money to fully implement the Quality Education Model, which the report calls the \"Full QEM Core K-12 State Funding Estimate\" [SRC:ode/qec/2026_qem_report.pdf p.14]."
     }
   ],
   "notes": [
-    "Scenario 1 estimates the state money needed to keep the current service level; Scenario 2 estimates the state money needed to fully implement the Quality Education Model. Both estimates count state money outside the State School Fund, so neither compares like for like with the fund alone [SRC:ode/qec/2026_qem_report.pdf p.14] [SRC:ode/qec/2026_qem_report.pdf p.103].",
-    "For 2027-29, the report assumes the State School Fund amount is the Department of Administrative Services' current service level projection, because the report is published before the budget is legislatively adopted [SRC:ode/qec/2026_qem_report.pdf p.14]."
+    "For 2027-29, Scenario 1 counts state money outside the State School Fund: {data/qem_gap/qem-2027-29-non-ssf-remainder} of it [SRC:ode/qec/2026_qem_report.pdf p.103]. For 2025-27, the status quo estimate is below the adopted fund, and the archive can't yet say why; the 2024 report described its full-model line as the \"State School Fund Allocated Funding Requirements\" [SRC:ode/qec/2024_qem_report.pdf p.16] and said the full model \"models only those funds allocated to districts through the State School Funding Formula\" [SRC:ode/qec/2024_qem_report.pdf p.64].",
+    "Each scenario is a total requirement from all sources less \"Local, federal, and non-State School Fund sources\" [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the report describes 44.4% of the status quo's required funds as \"non-state funds, such as federal or local funds\" [SRC:ode/qec/2026_qem_report.pdf p.13].",
+    "For 2027-29, the report assumes the State School Fund amount is the Department of Administrative Services' current service level projection, because the report was published before the budget was legislatively adopted [SRC:ode/qec/2026_qem_report.pdf p.14].",
+    "The Legislature's Joint Committee on Public Education Appropriation found in November 2025 that 2025-27 funding, $11.4 billion for the State School Fund and $2.2 billion of state grants, \"effectively closes the funding gap\" against the commission's 2024 full-model figure, and said problems with the model and the process behind it put the model's dollar figure in doubt [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] [SRC:legislature/olis/2025I1/310695_jpea.pdf p.5]."
   ]
 }
