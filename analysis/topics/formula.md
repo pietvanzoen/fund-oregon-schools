@@ -36,7 +36,7 @@ Still to research: the final status of House Bill 2953 (2025), which as introduc
 education weight (extra weight only up to 11% of a district's enrollment without state approval), how closures change transportation costs, the English learner
 and poverty weights, and the 2027 reform proposals.
 
-### How much money the formula shares
+### How much money the formula counts
 
 Sources: [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
 
