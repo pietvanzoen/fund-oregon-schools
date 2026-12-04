@@ -8,9 +8,8 @@
   "subtitle": "Percent of audited operating revenue of school districts and education service districts, by source of funds. It includes State School Fund formula money and funds outside the formula.",
   "bars": [
     {
-      "label": "2018-19, audited operating revenue shares",
+      "label": "2018-19",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2018-19-state",
@@ -35,9 +34,8 @@
       ]
     },
     {
-      "label": "2019-20, audited operating revenue shares",
+      "label": "2019-20",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2019-20-state",
@@ -62,9 +60,8 @@
       ]
     },
     {
-      "label": "2020-21, audited operating revenue shares",
+      "label": "2020-21",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2020-21-state",
@@ -89,9 +86,8 @@
       ]
     },
     {
-      "label": "2021-22, audited operating revenue shares",
+      "label": "2021-22",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2021-22-state",
@@ -116,9 +112,8 @@
       ]
     },
     {
-      "label": "2022-23, audited operating revenue shares",
+      "label": "2022-23",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2022-23-state",
@@ -143,9 +138,8 @@
       ]
     },
     {
-      "label": "2023-24, audited operating revenue shares",
+      "label": "2023-24",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2023-24-state",
@@ -170,9 +164,8 @@
       ]
     },
     {
-      "label": "2024-25, audited operating revenue shares",
+      "label": "2024-25",
       "group": "Audited operating revenues",
-      "style": "budgeted",
       "parts": [
         {
           "ref": "data/operating_revenue_by_source/orr-2024-25-state",
@@ -198,9 +191,10 @@
     }
   ],
   "notes": [
-    "The report card's formula table covers only funds distributed through the State School Fund formula. Total operating revenues, shown in this chart, also include federal, state and local funds outside the formula [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "The 2025-26 report card's table of formula revenue (p.23) covers only funds distributed through the State School Fund formula. Total operating revenues, shown in this chart, also include federal, state and local funds outside the formula [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
     "Intermediate refers to revenues from other levels of government, such as counties and cities [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27].",
-    "The department describes a substantial, but temporary, increase in federal funds in response to the COVID-19 pandemic [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27]. The federal share of operating revenue was {data/operating_revenue_by_source/orr-2021-22-federal} in 2021-22. It fell from {data/operating_revenue_by_source/orr-2023-24-federal} in 2023-24 to {data/operating_revenue_by_source/orr-2024-25-federal} in 2024-25 as temporary federal pandemic-relief funding continued to phase out [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
-    "The 2020-21 to 2024-25 shares come from the 2025-26 report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. The 2019-20 shares come from the 2024-25 report card [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] and the 2018-19 shares from the 2023-24 report card [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27]; the report cards print the same shares for the years they all cover."
+    "The department describes a substantial, but temporary, increase in federal funds in response to the COVID-19 pandemic [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27]. The federal share of operating revenue rose from {data/operating_revenue_by_source/orr-2019-20-federal} in 2019-20 to {data/operating_revenue_by_source/orr-2021-22-federal} in 2021-22 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. It fell from {data/operating_revenue_by_source/orr-2023-24-federal} in 2023-24 to {data/operating_revenue_by_source/orr-2024-25-federal} in 2024-25, which the department attributes to temporary federal pandemic-relief funding phasing out [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "The 2020-21 to 2024-25 shares come from the 2025-26 report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. The 2019-20 shares come from the 2024-25 report card [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] and the 2018-19 shares from the 2023-24 report card [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27]. Where two or more report cards print the same year, they print the same shares.",
+    "The data file also holds the dollar amounts, in millions of dollars as the 2024-25 report card labels the same table, and not adjusted for inflation [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27]."
   ]
 }
