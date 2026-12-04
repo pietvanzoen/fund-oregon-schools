@@ -113,6 +113,14 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - Yes: "$400 million less than the current service level. The Oregon School Boards Association calls this a cut
     [SRC:…]."
   - No: "a $400 million cut"
+- **Name the source in the sentence only when it changes what the sentence means.** The citation chip already names
+  the document. Write "according to …" or "… estimates" for an estimate, a position, a contested claim, an advocacy
+  group's claim, or a secondary or news source. A fact an official document states about its own subject (a statute,
+  a budget, an agency report giving its own figures) carries no attribution beyond its citation.
+  - Yes: "State money is about two-thirds of the formula's money [SRC:…]." / "The commission estimates $16.2 billion
+    [SRC:…]." / "…, according to the Oregon Encyclopedia [SRC:…]."
+  - No: "State money is about two-thirds of the formula's money, according to the Legislative Fiscal Office's 2025-27
+    budget review [SRC:…]." (repeats the chip)
 - **Every number has its scale and baseline.** Compared with what, for what period, from when. A percentage change
   gives the starting value. A big number gets a sense of scale (a share or per-student figure from a `[DER:…]` row,
   not arithmetic in the text).
