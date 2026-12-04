@@ -46,11 +46,7 @@ $5.62 billion, about a third (33%). Property taxes are $5.38 billion of the loca
 district's local revenue from what it is due, so the local third is money the state grant does not have to cover.
 
 The Oregon Department of Education's estimates for the 2025-26 and 2026-27 school years, made in May and November
-2026, come out close to the budget. Their local revenue is $31.5 million below the budget's $5.62 billion
-[DER:formula/lfo_minus_ode_2025_27_local]. The department's state revenue for the formula, $11.23 billion for the two
-years [DER:formula/ode_2025_27_state_bn], is $129.2 million less than the State School Fund's 2025-27 appropriation
-[DER:formula/ssf_2025_27_outside_formula], because the department first takes out transfers and deductions, such as a
-reserve account and small high school grants.
+2026, come within $31.5 million of the budget's local revenue [DER:formula/lfo_minus_ode_2025_27_local].
 
 The Governor's 2027-29 budget describes state money as providing "approximately two-thirds of formula revenue" but
 prints no total or local amount for 2027-29. The Quality Education Commission's August 2026 report projects $6.06
