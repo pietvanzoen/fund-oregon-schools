@@ -33,6 +33,18 @@ quo is the like-for-like gap between the model's two scenarios (sources below).
 
 <!-- site: visual qem-2027-29 -->
 
+### How the two scenarios have moved since 2023-25
+
+Sources: [Exhibit 1: the two scenarios, 2023-25 to 2027-29 ↓](#exhibit-1-the-two-scenarios-2023-25-to-2027-29)
+
+The commission's 2026 report gives both scenarios for the last two budgets as well as 2027-29, so each can be read
+against the State School Fund over three budgets. The 2027-29 State School Fund bar is the Department of
+Administrative Services' current service level projection, not an adopted budget. Both scenarios count state money
+outside the fund, so the bars are not a like-for-like gap. The report's percent changes show how fast each estimate
+rose, which the bars don't: both rose much less for 2025-27 than for 2027-29.
+
+<!-- site: visual qem-scenarios -->
+
 ### How the estimates compare with the Governor's recommendation
 
 Sources: [The 2027-29 figures ↓](#the-2027-29-figures), [The status quo's $1.2 billion of state money outside the State School Fund ↓](#the-status-quos-12-billion-of-state-money-outside-the-state-school-fund)
@@ -185,6 +197,22 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
 - By 2024 Census data, Oregon ranked 20th in state-sourced per-pupil funding; funding at the model's level would move it
   to 12th [SRC:ode/qec/2026_qem_report.pdf p.117].
+
+### Exhibit 1: the two scenarios, 2023-25 to 2027-29
+
+- Exhibit 1 of the 2026 report lists the State School Fund at $10,200.0 million for 2023-25, $11,359.4 million for
+  2025-27 and $12,558.4 million for 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.14].
+- It puts Scenario 1's (current service level) Core K-12 State Funding Estimate at $10,709.8 million, $11,332.1 million
+  and $13,775.8 million for the same three budgets, and Scenario 2's (fully implemented model) at $13,227.0 million,
+  $13,526.9 million and $16,207.9 million [SRC:ode/qec/2026_qem_report.pdf p.14].
+- Its percent changes from the prior budget are +16.9%, +5.8% and +21.6% for Scenario 1 and +18.4%, +2.3% and +19.8%
+  for Scenario 2 [SRC:ode/qec/2026_qem_report.pdf p.14].
+- Both scenarios subtract $8,508.0 million (2023-25), $11,516.6 million (2025-27) and $10,978.9 million (2027-29) of
+  local, federal and non-State School Fund sources from their total requirements from all sources
+  [SRC:ode/qec/2026_qem_report.pdf p.14].
+- For 2027-29, "the State School Fund amount is assumed to be the Department of Admin Services State School Fund Current
+  Service Level Projection, as the QEM Report is published before the budget is legislatively adopted"
+  [SRC:ode/qec/2026_qem_report.pdf p.14].
 
 ### The status quo's $1.2 billion of state money outside the State School Fund
 
