@@ -1,0 +1,214 @@
+{
+  "id": "operating-revenue-by-source",
+  "kind": "bars",
+  "title": "State money is most of Oregon schools' operating revenue; federal pandemic aid rose, then fell back",
+  "description": "Stacked bars: share of audited operating revenue for Oregon school districts and ESDs from state, local, federal and intermediate sources, 2018-19 to 2024-25.",
+  "column": "share_percent",
+  "unit": "%",
+  "subtitle": "Percent of audited operating revenues of school districts and education service districts (ESDs), by source of funds. Not the State School Fund formula revenue.",
+  "bars": [
+    {
+      "ref": "data/operating_revenue_by_source/orr-2018-19-all",
+      "label": "2018-19, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2018-19-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2018-19-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2018-19-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2018-19-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2019-20-all",
+      "label": "2019-20, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2019-20-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2019-20-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2019-20-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2019-20-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2020-21-all",
+      "label": "2020-21, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2020-21-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2020-21-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2020-21-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2020-21-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2021-22-all",
+      "label": "2021-22, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2021-22-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2021-22-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2021-22-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2021-22-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2022-23-all",
+      "label": "2022-23, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2022-23-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2022-23-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2022-23-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2022-23-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2023-24-all",
+      "label": "2023-24, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2023-24-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2023-24-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2023-24-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2023-24-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    },
+    {
+      "ref": "data/operating_revenue_by_source/orr-2024-25-all",
+      "label": "2024-25, audited operating revenue shares",
+      "group": "Audited operating revenues",
+      "style": "budgeted",
+      "parts": [
+        {
+          "ref": "data/operating_revenue_by_source/orr-2024-25-state",
+          "label": "State",
+          "style": "budgeted"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2024-25-local",
+          "label": "Local",
+          "style": "estimate"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2024-25-federal",
+          "label": "Federal",
+          "style": "broad"
+        },
+        {
+          "ref": "data/operating_revenue_by_source/orr-2024-25-intermediate",
+          "label": "Intermediate",
+          "style": "added"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "These are the audited operating revenues of school districts and education service districts, all the money they receive to operate, as the Oregon Department of Education's statewide report card prints them. They are not formula revenue: the report card's formula table covers only funds distributed through the state's equalization formula, and districts also receive federal, state and local funds outside it [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "Intermediate refers to revenues from other levels of government, such as counties and cities [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27].",
+    "The department says federal revenue fell from 11.1 percent in 2023-24 to 7.7 percent in 2024-25 as temporary federal pandemic-relief funding continued to phase out [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "The department prints each share rounded to one decimal place, so the four parts of a bar may not add to exactly 100 percent [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27].",
+    "The 2020-21 to 2024-25 shares come from the 2025-26 report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. The 2019-20 shares come from the 2024-25 report card [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] and the 2018-19 shares from the 2023-24 report card [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27]; the three report cards print the same shares for the years they share."
+  ]
+}

@@ -341,7 +341,7 @@ function barsHtml(v, here) {
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here
