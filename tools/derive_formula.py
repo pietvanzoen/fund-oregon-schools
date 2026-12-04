@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Write analysis/derived/formula.csv: our sums and shares of the money the school funding formula shares out
+(state and local), for topics/formula.md."""
+
+import csv
+import os
+
+from common import ROOT
+
+DATA = "data/formula_revenue.csv"
+OUT = os.path.join(ROOT, "analysis", "derived", "formula.csv")
+
+v = {
+    r["id"]: float(r["amount_million"])
+    for r in csv.DictReader(open(os.path.join(ROOT, "analysis", DATA), newline="", encoding="utf-8"))
+}
+
+ode_state = v["ode-2025-26-state"] + v["ode-2026-27-state"]
+ode_local = v["ode-2025-26-local"] + v["ode-2026-27-local"]
+ode_total = v["ode-2025-26-total"] + v["ode-2026-27-total"]
+gb_total = v["gb-2027-29-ssf"] + v["qec-2027-29-local"]
+ODE_IN = f"{DATA}: ode-2025-26-*, ode-2026-27-*"
+ODE_NOTE = "ODE's latest estimates for each year (May 1, 2026 and Nov. 16, 2026); local revenue is estimated in both"
+GB_IN = f"{DATA}: gb-2027-29-ssf, qec-2027-29-local"
+GB_NOTE = (
+    "the Governor's budget prints no local revenue figure; this adds the Quality Education Commission's August 2026 "
+    "projection of local formula revenue to the budget's State School Fund amount, and assumes the fund amount is "
+    "counted the way the Legislative Fiscal Office counts state formula resources (the whole fund, including amounts "
+    "set aside before the formula)"
+)
+
+out = [
+    (
+        "ode_2025_27_state_bn",
+        round(ode_state / 1000, 2),
+        "$B",
+        "derived",
+        "State revenue for the formula, 2025-26 plus 2026-27 (ODE estimates)",
+        "sum of the two years",
+        ODE_IN,
+        ODE_NOTE,
+    ),
+    (
+        "ode_2025_27_local_bn",
+        round(ode_local / 1000, 2),
+        "$B",
+        "derived",
+        "Local revenue for the formula, districts and ESDs, 2025-26 plus 2026-27 (ODE estimates)",
+        "sum of the two years",
+        ODE_IN,
+        ODE_NOTE,
+    ),
+    (
+        "ode_2025_27_total_bn",
+        round(ode_total / 1000, 2),
+        "$B",
+        "derived",
+        "Total revenue for the formula, 2025-26 plus 2026-27 (ODE estimates)",
+        "sum of the two years",
+        ODE_IN,
+        ODE_NOTE,
+    ),
+    (
+        "ode_2025_27_state_share",
+        round(100 * ode_state / ode_total, 1),
+        "%",
+        "derived",
+        "State share of revenue for the formula, 2025-27 (ODE estimates)",
+        "state / total",
+        ODE_IN,
+        ODE_NOTE,
+    ),
+    (
+        "ssf_2025_27_outside_formula",
+        round(v["lfo-2025-27-state"] - ode_state, 1),
+        "$M",
+        "derived",
+        "2025-27 State School Fund minus ODE's state revenue for the formula: transfers and deductions taken out first",
+        "LFO state resources - ODE state revenue for formula (both years)",
+        f"{DATA}: lfo-2025-27-state, ode-2025-26-state, ode-2026-27-state",
+        "LFO's figure is rounded to $0.1 million",
+    ),
+    (
+        "lfo_minus_ode_2025_27_local",
+        round(v["lfo-2025-27-local"] - ode_local, 1),
+        "$M",
+        "derived",
+        "Local formula revenue in the 2025-27 adopted budget minus ODE's estimates for the two years",
+        "LFO local - ODE local (both years)",
+        f"{DATA}: lfo-2025-27-local, ode-2025-26-local, ode-2026-27-local",
+        ODE_NOTE,
+    ),
+    (
+        "gb_2027_29_total_est_bn",
+        round(gb_total / 1000, 2),
+        "$B",
+        "est",
+        "Formula revenue in 2027-29 with the Governor's State School Fund amount",
+        "GB SSF + QEC local formula revenue",
+        GB_IN,
+        GB_NOTE,
+    ),
+    (
+        "gb_2027_29_state_share_est",
+        round(100 * v["gb-2027-29-ssf"] / gb_total, 1),
+        "%",
+        "est",
+        "State share of 2027-29 formula revenue with the Governor's State School Fund amount",
+        "GB SSF / (GB SSF + QEC local)",
+        GB_IN,
+        GB_NOTE,
+    ),
+    (
+        "local_2027_29_vs_2025_27",
+        round(v["qec-2027-29-local"] - v["lfo-2025-27-local"], 1),
+        "$M",
+        "est",
+        "Local formula revenue projected for 2027-29 minus the amount in the 2025-27 adopted budget",
+        "QEC 2027-29 local - LFO 2025-27 local",
+        f"{DATA}: qec-2027-29-local, lfo-2025-27-local",
+        "a projection set against a budget estimate; both rest on Legislative Revenue Office local revenue estimates",
+    ),
+]
+with open(OUT, "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])
+    w.writerows(out)

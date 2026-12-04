@@ -24,7 +24,9 @@ to the page that holds the documents behind it.
 ## 1. Where the money comes from {#where-the-money-comes-from}
 
 Of the money the funding formula shares out, state money is about two-thirds, and local revenue, mostly property
-taxes, is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. The state's part of the State
+taxes, is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. In the 2025-27 budget that is
+$11.36 billion of state money and $5.62 billion of local revenue, out of $16.98 billion
+[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The state's part of the State
 School Fund is General Fund money, from the state's main budget account, along with Lottery Funds, marijuana tax
 revenue and Corporate Activity Tax revenue [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
