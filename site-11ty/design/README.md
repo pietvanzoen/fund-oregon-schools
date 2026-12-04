@@ -21,8 +21,8 @@ Work happens on `site-11ty/` (#155). Light only, no dark mode for now.
 | Accent | `#ffb81c` | the logo mark's dot only (decorative; never carries text) |
 | Focus | `#ffeb3b` with `#212b32` border | keyboard focus and the pill being previewed |
 
-Pie charts (`.viz-pie-wrap`): the first group's slices in Deep blue, Blue and `#8fb8e3`, its inner ring `#d3e4f5`;
-the second group's in Muted, `#9aabb7` and `#c9d2d8`, its inner ring `#d5dde2`. Every slice is named in the list
+Pie charts (`.viz-pie-wrap`): the first group's slices in Deep blue, Blue, `#8fb8e3` and `#c3daf1`, its inner ring `#d3e4f5`;
+the second group's in Muted, `#9aabb7`, `#c9d2d8` and `#e1e6e9`, its inner ring `#d5dde2`. Every slice is named in the list
 beside the pie, so colour is a second cue.
 
 Pills by kind (background / border / text). Kinds differ by icon and word first; colour is a second cue:

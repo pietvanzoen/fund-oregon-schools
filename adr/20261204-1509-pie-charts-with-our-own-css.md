@@ -10,12 +10,12 @@ A bar chart compares amounts; it doesn't show parts of one whole at a glance. 20
 and a second renderer for bars, and allows no key.
 
 ## Decision
-- A fourth visual kind, `pie`: `groups` (one or two) form the inner ring, each group's `slices` (one to three) the
+- A fourth visual kind, `pie`: `groups` (one or two) form the inner ring, each group's `slices` (one to four) the
   outer ring, and an optional `total`. Every group, slice and total is a row ref, as bars are. The check fails if a
   group's slices don't add up to it, or the groups to the total, within rounding (the same test as a stacked bar's
   `parts`).
 - Drawn with CSS `conic-gradient` from the rows' values at build time: no library, no script in the page. Each ring is
-  scaled to its own sum, so a rounding gap in the source can't open a hole. Thin white gaps separate slices.
+  scaled to its own sum, so a rounding gap in the source can't open a hole. Thin white gaps separate slices, narrower on a slice too thin to keep its colour otherwise.
 - The picture is `aria-hidden`. Beside it (under it on phones) a list gives the total, each group with its value and
   each slice with its swatch and value. That list is the key and the text version at once, so a pie has a key where a
   bar chart has none: a slice has no room for a label at 360px, and leader lines don't fit either. State and local
@@ -34,5 +34,6 @@ and a second renderer for bars, and allows no key.
 - **SVG arcs**: exact shapes and a place for labels, but more code (path maths, label placement) for the same picture.
 
 ## Revisit when
-A pie needs more than two groups or three slices a group, slices too small to see (under about 1% of the whole), or
-labels on the slices themselves; or readers find the list beside the pie harder to read than a bar chart.
+A pie needs more than two groups or four slices a group, or labels on the slices themselves; or readers miss slices
+too thin to see (the 2025-27 chart has two under 0.3% of the whole, named only in the list), or find the list beside
+the pie harder to read than a bar chart.

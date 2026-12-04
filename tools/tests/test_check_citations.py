@@ -403,7 +403,7 @@ class CheckCitations(ArchiveTest):
         visual(ok)  # state's slices are 7.1 against 7.0: within the three half-units of rounding
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
-        wide = dict(local, slices=local["slices"] * 2)  # four slices
+        wide = dict(local, slices=local["slices"] * 3)  # six slices
         short = dict(state, slices=[{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/l2"}])  # 5.6, not 7.0
         visual(dict(ok, id="bad", total="data/h/s", unit="", notes=["Uncited."], groups=[short, wide]))
         r = self.run_tool("check_citations.py")
@@ -412,10 +412,10 @@ class CheckCitations(ArchiveTest):
         assert "bad.json: a pie visual needs a column and a unit" in out and "bad.json: note has no citation" in out, (
             out
         )
-        assert "a pie has one or two groups of one to three slices" in out, out
+        assert "a pie has one or two groups of one to four slices" in out, out
         assert "group data/h/s: the group and every slice need a label" in out, out
         assert "group data/h/s: its slices add up to 5.6, not 7.0" in out, out  # 5.1 + 0.5
-        assert "group data/h/l: its slices add up to 6.0, not 3.0" in out, out  # (2.5 + 0.5) twice
+        assert "group data/h/l: its slices add up to 9.0, not 3.0" in out, out  # (2.5 + 0.5) three times
         assert "the groups add up to 10.0, not 7.0" in out, out  # 7.0 + 3.0 against the wrong total
 
 

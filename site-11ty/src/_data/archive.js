@@ -358,8 +358,8 @@ function barsHtml(v, here) {
 // value, so it is both the key and the text version, and colour is never the only cue. Notes sit under it, collapsed
 // where the chart is embedded
 const PIE = [
-  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)"],
-  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)"],
+  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)", "var(--pie-blue-4)"],
+  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)"],
 ];
 const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 function pieHtml(v, here) {
@@ -374,8 +374,14 @@ function pieHtml(v, here) {
       return { ...x, from, to: (at / sum) * 360 };
     });
   };
+  // a white gap of up to 0.4deg at each edge, smaller on a slice too thin to keep its colour otherwise
   const gradient = (segs) =>
-    `conic-gradient(var(--white) 0 0.4deg, ${segs.map((x) => `${x.col} ${(x.from + 0.4).toFixed(2)}deg ${(x.to - 0.4).toFixed(2)}deg, var(--white) 0 ${x.to.toFixed(2)}deg`).join(", ")})`;
+    `conic-gradient(${segs
+      .map((x) => {
+        const g = Math.min(0.4, (x.to - x.from) / 4);
+        return `var(--white) ${x.from.toFixed(2)}deg ${(x.from + g).toFixed(2)}deg, ${x.col} 0 ${(x.to - g).toFixed(2)}deg, var(--white) 0 ${x.to.toFixed(2)}deg`;
+      })
+      .join(", ")})`;
   const outer = ring(v.groups.flatMap((g, i) => g.slices.map((x, j) => ({ n: val(x.ref), col: PIE[i][j] }))));
   const inner = ring(v.groups.map((g, i) => ({ n: val(g.ref), col: PIE_INNER[i], label: g.label })));
   const tag = (x) => {

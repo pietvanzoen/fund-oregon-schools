@@ -10,9 +10,6 @@ lfo-2025-27-local,2025-27,biennium,l,x,550.0,,x
 lfo-2025-27-general-fund,2025-27,biennium,s,x,900.1,,x
 lfo-2025-27-lottery,2025-27,biennium,s,x,100.0,,x
 lfo-2025-27-other-funds,2025-27,biennium,s,x,100.0,,x
-lfo-2025-27-common-school-fund,2025-27,biennium,l,x,20.5,,x
-lfo-2025-27-county-school-fund,2025-27,biennium,l,x,3.1,,x
-lfo-2025-27-state-timber,2025-27,biennium,l,x,6.0,,x
 ode-2025-26-state,2025-27,2025-26,s,x,500.0,,x
 ode-2025-26-local,2025-27,2025-26,l,x,250.0,,x
 ode-2025-26-total,2025-27,2025-26,t,x,750.0,,x
@@ -41,7 +38,6 @@ class DeriveFormula(ArchiveTest):
             "gb_2027_29_state_share_est": 70.0,  # 1400 / 2000
             "local_2027_29_vs_2025_27": 50.0,  # 600 - 550
             "lfo_2025_27_state_lines": 1100.1,  # 900.1 + 100 + 100
-            "lfo_2025_27_other_local": 29.6,  # 20.5 + 3.1 + 6.0
         }, got
 
 

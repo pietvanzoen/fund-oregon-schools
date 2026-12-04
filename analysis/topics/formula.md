@@ -163,6 +163,5 @@ service districts, federal money included, the state share was 59.4% in the 2024
 | State share of that total (our estimate) | 67.5% | [DER:formula/gb_2027_29_state_share_est] |
 | Local formula revenue, 2027-29 projection minus 2025-27 budget (our estimate) | $442.4 million | [DER:formula/local_2027_29_vs_2025_27] |
 | State lines of the 2025-27 formula revenue table, added up (our sum) | $11,359.5 million | [DER:formula/lfo_2025_27_state_lines] |
-| Local formula revenue other than property taxes, 2025-27 budget (our sum) | $235.6 million | [DER:formula/lfo_2025_27_other_local] |
 
 Online charter figures are in `topics/virtual-charters.md`.

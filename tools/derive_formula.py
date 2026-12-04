@@ -32,7 +32,6 @@ GB_NOTE = (
 )
 
 STATE_LINES = ("lfo-2025-27-general-fund", "lfo-2025-27-lottery", "lfo-2025-27-other-funds")
-LOCAL_OTHER = ("lfo-2025-27-common-school-fund", "lfo-2025-27-county-school-fund", "lfo-2025-27-state-timber")
 
 out = [
     (
@@ -133,16 +132,6 @@ out = [
         "The three state lines of the 2025-27 formula revenue table added up (General Fund, Lottery Funds, Other Funds)",
         "sum of the three lines; differs from the table's state total by rounding",
         f"{DATA}: {', '.join(STATE_LINES)}",
-        "",
-    ),
-    (
-        "lfo_2025_27_other_local",
-        round(sum(v[k] for k in LOCAL_OTHER), 1),
-        "$M",
-        "derived",
-        "Local formula revenue other than property taxes, 2025-27 adopted budget (three smaller local lines)",
-        "sum of the three lines",
-        f"{DATA}: {', '.join(LOCAL_OTHER)}",
         "",
     ),
 ]

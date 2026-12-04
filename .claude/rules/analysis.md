@@ -73,7 +73,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      stacked bar's parts are listed under it). Embedded in a page it's collapsed and
      without citations, and text around the chart needn't repeat it; on the chart's own page it's open and cited. Why: `adr/20261125-0411-visuals-as-derived-entities.md`,
      `adr/20261202-2144-simpler-bar-charts.md`. A share of a whole is a pie (`kind: pie`): one or two `groups`
-     (the inner ring, each a row) of one to three `slices` (the outer ring, each a row), and an optional `total`;
+     (the inner ring, each a row) of one to four `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A list beside it names each group and slice with its
      value (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
    - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
