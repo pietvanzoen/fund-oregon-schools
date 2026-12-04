@@ -54,7 +54,7 @@
           "boxes": [
             {
               "id": "gpg",
-              "label": "General Purpose Grant, the main part of a district's State School Fund amount",
+              "label": "General Purpose Grant, the main part of a district's State School Fund formula amount, before local revenue is subtracted",
               "cite": "[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2]"
             }
           ]
@@ -84,6 +84,6 @@
   ],
   "notes": [
     "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html].",
-    "Not drawn: ADMw also counts 0.25 times the district's poverty, foster-home and neglected-or-delinquent children (counts the district reports, not students in enrollment), 0.2 for each student in a union high school district, -0.1 for each student in an elementary-only district, and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from poverty and small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
+    "Not drawn: ADMw also counts 0.25 times the sum of the district's enrolled students in poverty families (as the Department of Education determines them) and its children in foster homes and in facilities for neglected and delinquent children (from Department of Human Services counts); 0.2 for each student in a union high school district or the grades 9-12 part of a unified district; -0.1 for each student in an elementary-only district or the kindergarten-to-grade-8 part of a unified district; and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from the 0.25 amounts and the small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
   ]
 }
