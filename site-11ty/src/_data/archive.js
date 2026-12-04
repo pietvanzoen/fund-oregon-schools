@@ -608,6 +608,19 @@ class Page {
     return id;
   }
 
+  // A citation chip and its card
+  chip(id, c) {
+    this.card(id, c);
+    // Icon only: the name is read aloud and shown in the card, not printed in the text
+    const name =
+      c.label || [`${c.sr ? "our " : ""}${c.chip}`, c.kind === "News report" && c.title].filter(Boolean).join(": ");
+    const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}" aria-label="${esc(name)}"`;
+    const inner = `${icon(c.icon)}${c.count ? `<span class="cite-n" aria-hidden="true">${c.count}</span>` : ""}`;
+    return c.url
+      ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<button type="button" ${attrs}>${inner}</button>`;
+  }
+
   // Markdown with our conventions -> HTML
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
@@ -634,16 +647,53 @@ class Page {
       return `[${entities[id].title}](${entities[id].url})`;
     });
     text = markAnalysis(text);
-    text = text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g, (_, kind, body) => {
-      const c = citeCard(kind, body);
-      const id = this.card(`cite:${kind}:${body.trim()}`, c);
-      const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}"`;
-      const [first, ...more] = c.chip.split(" "); // the icon stays on the line with the first word
-      const chip = `<span class="nw">${icon(c.icon)}${c.sr ? `<span class="vh">${c.sr}</span>` : ""}${esc(first)}</span>${more.length ? ` ${esc(more.join(" "))}` : ""}`;
-      return c.url
-        ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${chip}</a>`
-        : `<span ${attrs} tabindex="0">${chip}</span>`;
-    });
+    // A run of back-to-back citation tags renders as one chip whose card lists each source; pages of one document
+    // share an entry. The source text keeps one tag per claim and page for the checks.
+    const TAG = /\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g;
+    text = text.replace(
+      /\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\](?:\s+\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\])*/g,
+      (run) => {
+        const entries = [];
+        for (const [, kind, raw] of run.matchAll(TAG)) {
+          const body = raw.trim();
+          const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
+          const last = entries.at(-1);
+          if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
+            if (!last.pages.includes(page)) last.pages.push(page);
+          } else if (!entries.some((e) => e.kind === kind && e.body === body))
+            entries.push({ kind, body, p, pages: [page] });
+        }
+        const cards = entries.map(({ kind, body, p, pages }) => {
+          const c = citeCard(kind, body);
+          if (pages.length < 2) return c;
+          const list = new Intl.ListFormat("en-GB").format(pages);
+          return Object.assign(c, {
+            chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
+            label: `${shortTitle(c.title)}, pages ${list}`,
+            lines: [
+              [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`].filter(Boolean).join(", "),
+            ],
+            pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          });
+        });
+        const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
+        if (cards.length === 1) return this.chip(id, cards[0]);
+        const same = cards.every((c) => c.cls === cards[0].cls);
+        // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
+        for (const c of cards)
+          if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
+        return this.chip(id, {
+          kind: `${cards.length} sources`,
+          title: "",
+          lines: [],
+          items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
+          icon: same ? cards[0].icon : "doc",
+          cls: same ? cards[0].cls : "src",
+          count: cards.length,
+          label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
+        });
+      },
+    );
     return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
   }
 
@@ -1651,6 +1701,8 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
+          items: c.items,
         },
       ]),
     ),
@@ -1674,6 +1726,8 @@ export default {
           external: !!c.external,
           lines: c.lines.filter(Boolean),
           also: c.also,
+          pages: c.pages,
+          items: c.items,
         },
       ]),
     ),

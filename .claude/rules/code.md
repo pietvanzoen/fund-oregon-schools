@@ -59,3 +59,6 @@ Least new code that fully does the job; adapted from the ponytail rules
 - Site: `site-11ty/` builds oregonedtrail.org with Eleventy (`make serve`);
   every page but About (`website/about.md`) is generated from `analysis/` and `sources/` in `src/_data/archive.js`.
   Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`
+- Citation chips (`Page.render`, `card.js`): each chip is only its icon, named by `aria-label`. A run of back-to-back
+  tags becomes one chip; with several sources it's a button with a count whose card lists each source (pages of one
+  document share an entry, our figures start "Sum:" or "Estimate:"). The source text keeps one tag per page.
