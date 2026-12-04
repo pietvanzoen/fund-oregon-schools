@@ -318,7 +318,7 @@ budget gap comes from pensions, health care or pay.
 ### One district: Portland Public Schools
 
 - **Pension obligation.** A Sept. 1, 2026, Portland Public Schools (PPS) presentation to the board's Intergovernmental Affairs
-  Committee charts "PPS
+  Committee [SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.1] charts "PPS
   Pension Obligation", "the combined percentage of payroll required to pay the PERS employer rate and the debt service
   for the Pension Obligation Bonds", against a "School Pool Rate": 23.77% against 26.43% in 2025-26 (actual), 24.27%
   against 26.43% in 2026-27, 33.51% against 27.99% in 2027-28, 26.39% against 27.99% in 2028-29, 27.55% against 30.27%
