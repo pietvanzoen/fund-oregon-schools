@@ -24,7 +24,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it; {data/...} and {derived/...} in text point to
+with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` is the sum of its parts); {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
@@ -82,7 +82,7 @@ VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
-BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added")
+BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added", "part-1", "part-2", "part-3", "part-4")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
 
 
@@ -474,22 +474,24 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: bar {ref} needs a label and a group (colour is never the only cue)")
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
-                    errors.append(f"{rel}: bar {ref}: style must be one of {', '.join(BAR_STYLES)}")
-            total = value(ref)
+                    errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
+            total = value(ref) if ref else None  # a stacked bar may omit `ref`: its value is the sum of its parts
+            if not ref and not b.get("parts"):
+                errors.append(f"{rel}: a bar with no `ref` needs `parts`")
             parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
             if any(not x.get("label") for x in b.get("parts") or []):
-                errors.append(f"{rel}: bar {ref}: every part needs a label")
+                errors.append(f"{rel}: bar {ref or label}: every part needs a label")
             # each figure is rounded, so parts and total may each be off by half a unit in the last digit
             if parts and None not in parts and total is not None:
                 tol = (len(parts) + 1) * Decimal("0.5").scaleb(total.as_tuple().exponent)
                 if abs(sum(parts) - total) > tol:
-                    errors.append(f"{rel}: bar {ref}: its parts add up to {sum(parts)}, not {total}")
+                    errors.append(f"{rel}: bar {ref or label}: its parts add up to {sum(parts)}, not {total}")
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
             for gone in ("line", "annotation"):
                 if gone in b:
-                    errors.append(f"{rel}: bar {ref}: no `{gone}`; our figures go in the page's text")
+                    errors.append(f"{rel}: bar {ref or label}: no `{gone}`; our figures go in the page's text")
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:

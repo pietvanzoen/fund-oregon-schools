@@ -62,7 +62,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
      and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
-     `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
+     `proposed`, `estimate`, `broad`, `added`, which mean something, and `part-1` to `part-4`, which only tell a
+     stacked bar's parts apart), `parts` (each a row; they add up to the bar's row, or the bar has no `ref` and is
+     their sum, for a stacked bar with no printed total) and a cited `note`. No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status
      and what it measures. Background (a report's line name, a finding about the estimate, a
      pointer to another chart) is a chart-level note;
