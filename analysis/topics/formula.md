@@ -53,7 +53,7 @@ prints no total or local amount for 2027-29. The Quality Education Commission's 
 billion of local formula revenue for 2027-29, $442.4 million more than in the 2025-27 budget
 [DER:formula/local_2027_29_vs_2025_27]. Added to the Governor's $12.61 billion State School Fund, formula revenue would
 be $18.67 billion by our estimate, 67.5% of it state money [DER:formula/gb_2027_29_total_est_bn]
-[DER:formula/gb_2027_29_state_share_est]. Our figure assumes the commission's local projection still holds, and
+[DER:formula/gb_2027_29_state_share_est]. Our figure assumes the commission's local projection still holds. It
 counts the whole State School Fund as the 2025-27 total does, including amounts set aside before the formula ($129.2
 million in 2025-27 [DER:formula/ssf_2025_27_outside_formula]).
 
