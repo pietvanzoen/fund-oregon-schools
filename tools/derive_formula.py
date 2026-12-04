@@ -20,7 +20,9 @@ ode_local = v["ode-2025-26-local"] + v["ode-2026-27-local"]
 ode_total = v["ode-2025-26-total"] + v["ode-2026-27-total"]
 gb_total = v["gb-2027-29-ssf"] + v["qec-2027-29-local"]
 ODE_IN = f"{DATA}: ode-2025-26-*, ode-2026-27-*"
-ODE_NOTE = "the archived ODE estimates for each year (May 1, 2026, and Nov. 16, 2026); local revenue is estimated in both"
+ODE_NOTE = (
+    "the archived ODE estimates for each year (May 1, 2026, and Nov. 16, 2026); local revenue is estimated in both"
+)
 GB_IN = f"{DATA}: gb-2027-29-ssf, qec-2027-29-local"
 GB_NOTE = (
     "the Governor's budget prints no local revenue figure; this adds the Quality Education Commission's August 2026 "
