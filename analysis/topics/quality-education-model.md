@@ -35,21 +35,24 @@ quo is the like-for-like gap between the model's two scenarios (sources below).
 
 ### How the two scenarios have moved since 2023-25
 
-Sources: [Exhibit 1: the two scenarios, 2023-25 to 2027-29 ↓](#exhibit-1-the-two-scenarios-2023-25-to-2027-29), [The 2027-29 figures ↓](#the-2027-29-figures), [The status quo's $1.2 billion of state money outside the State School Fund ↓](#the-status-quos-12-billion-of-state-money-outside-the-state-school-fund)
+Sources: [Exhibit 1: the two scenarios, 2023-25 to 2027-29 ↓](#exhibit-1-the-two-scenarios-2023-25-to-2027-29), [The 2027-29 figures ↓](#the-2027-29-figures), [The status quo's $1.2 billion of state money outside the State School Fund ↓](#the-status-quos-12-billion-of-state-money-outside-the-state-school-fund), [Whether the Quality Education Model is the right yardstick ↓](#whether-the-quality-education-model-is-the-right-yardstick)
 
 The Quality Education Commission's 2026 report puts the full model above the status quo in all three budgets. The
-status quo is above the State School Fund for 2023-25 and 2027-29 but below the adopted fund for 2025-27, and the
-archive can't yet say why: the 2024 report described its full-model line as the State School Fund amount the model
-calls for, and said the model counts only the money allocated through the formula. For 2027-29 the status quo counts
-$1.2 billion of state money outside the fund, so the gap to the fund isn't like for like. The 2027-29 State School
-Fund bar is the Department of Administrative Services' current service level projection, not an adopted budget.
+status quo is above the State School Fund for 2023-25 and 2027-29. For 2025-27 it was above the $11.27 billion
+projection of the fund's current service level that the 2024 report used, and below the $11.36 billion the
+Legislature adopted later. The archive can't yet say why. The 2024 report said the full model counts only funds
+allocated through the formula, while accounting for other funds, such as federal money and Student Investment Account
+grants, before it sets the State School Fund level. For 2027-29 the status quo counts $1.2 billion of state money
+outside the fund, so its gap to the fund isn't like for like, and the 2027-29 fund bar is the Department of
+Administrative Services' projection, not an adopted budget.
 
-The report's percent changes are not changes in what schools cost. Each estimate is a total requirement less local,
-federal and other sources, and that subtracted amount rose for 2025-27 ($11.52 billion) and fell for 2027-29 ($10.98
-billion). So the status quo's rise of 5.8% for 2025-27 and 21.6% for 2027-29, and the full model's 2.3% and 19.8%, move
-with both the total and the subtraction. The Legislature's joint committee read 2025-27 funding, with state grants
-counted, as closing the model's gap, and criticized the model; see
-[If the model is changed or replaced](#if-the-model-is-changed-or-replaced).
+The report's percent changes are not only changes in what schools cost. Each estimate is a total requirement less
+local, federal and non-State School Fund sources, and that subtracted amount rose from $8.51 billion for 2023-25 to
+$11.52 billion for 2025-27, then fell to $10.98 billion for 2027-29. The status quo rose 5.8%, from $10.71 billion to
+$11.33 billion, then 21.6% to $13.78 billion; the full model rose 2.3%, from $13.23 billion to $13.53 billion, then
+19.8% to $16.21 billion. The Legislature's Joint Committee on Public Education Appropriation counted $2.2 billion of
+state grants alongside the fund and found that 2025-27 funding closed the gap to the 2024 report's full model; it also
+criticized the model's method.
 
 <!-- site: visual qem-scenarios -->
 
@@ -107,7 +110,12 @@ question to Department of Education staff is drafted. The sources point both way
   out" within its local, federal and food service revenue lines, without saying how much
   [SRC:ode/qec/2026_qem_report.pdf p.129].
 - Exhibit 1 subtracts a line it labels "Local, federal, and non-State School Fund sources" from each scenario's total
-  requirement [SRC:ode/qec/2026_qem_report.pdf p.14].
+  requirement [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the same $10,978.9 million is listed on p.103 as local,
+  federal, food service and PERS side account revenue, with no state grant line [SRC:ode/qec/2026_qem_report.pdf p.103].
+- The 2024 report says the Full QEM "does not model available funds outside of the SSF, though they are accounted for
+  in the model": once "the funds that are available from federal sources, some local revenues, Student Investment
+  Account grants, etc., have been accounted for, the QEM determines what the SSF allocated funding level needs to be"
+  [SRC:ode/qec/2024_qem_report.pdf p.64].
 - The commission's October 2026 slides also list fitting the grants into the model as a challenge
   [SRC:ode/qec/minutes/2026-10-21.pdf p.63].
 
@@ -226,8 +234,11 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   Service Level Projection, as the QEM Report is published before the budget is legislatively adopted"
   [SRC:ode/qec/2026_qem_report.pdf p.14].
 - The 2024 report's table gives the full-model line for 2025-27, $13,526.90 million, with the label "State School Fund
-  Allocated Funding Requirements for Fully-Implemented Quality Education Model" [SRC:ode/qec/2024_qem_report.pdf p.16],
-  and says the "Full QEM models only those funds allocated to districts through the State School Funding Formula"
+  Allocated Funding Requirements for Fully-Implemented Quality Education Model". It sets the 2025-27 status quo,
+  $11,332.10 million, against a State School Fund amount of $11,274.50 million, "assumed to be the DAS SSF CSL
+  Projection" [SRC:ode/qec/2024_qem_report.pdf p.16].
+- The 2024 report says the "Full QEM models only those funds allocated to districts through the State School Funding
+  Formula" and "does not model available funds outside of the SSF, though they are accounted for in the model"
   [SRC:ode/qec/2024_qem_report.pdf p.64].
 
 ### The status quo's $1.2 billion of state money outside the State School Fund
