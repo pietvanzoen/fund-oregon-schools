@@ -35,6 +35,16 @@ Still to research: the final status of House Bill 2953 (2025), which as introduc
 education weight (extra weight only up to 11% of a district's enrollment without state approval), how closures change transportation costs, the English learner
 and poverty weights, and the 2027 reform proposals.
 
+### Total formula resources
+
+The Legislative Fiscal Office counts state and local money together: $7.3 billion in
+2003-05 and $17.0 billion in 2025-27, of which $11.4 billion is State School Fund (state) and $5.6 billion local
+[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. This chart differs from the State School Fund
+chart, which shows only the state fund's budgets; this one adds the local part and goes back to 2003-05
+[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
+
+<!-- site: visual formula-resources-history -->
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
