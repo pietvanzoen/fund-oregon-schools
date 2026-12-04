@@ -74,6 +74,6 @@
     "Source table: the Fiscal Office's table groups the Fund for Student Success transfer, marijuana taxes and timber revenues as Other Funds, {data/formula_revenue/lfo-2025-27-other-funds} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
     "Local timber: state timber is counted as local revenue in the Fiscal Office's table, separate from the state's timber revenues [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
     "Totals: the state lines add up to {derived/formula/lfo_2025_27_state_lines} by our sum, against the Fiscal Office's state total of {data/formula_revenue/lfo-2025-27-state} [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [DER:formula/lfo_2025_27_state_lines]. The outer ring is drawn from the lines, the inner ring from the totals.",
-    "Shares: percentages are each line's share of the total formula revenue, by our calculation [DER:formula/lfo_2025_27_share_state]."
+    "Shares: percentages are each line's and each group's share of the total formula revenue, by our calculation [DER:formula/lfo_2025_27_share_state]."
   ]
 }
