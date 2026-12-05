@@ -94,8 +94,8 @@ Sources: [Federal money ↓](#federal-money)
 
 Federal money was $870.3 million, or 7.7%, of district and education service district operating revenue in
 2024-25. Gov. Tina Kotek's 2027-29 budget for the Department of Education says the department's federal money supports
-programs including Title I aid for schools serving students from low-income families, special education under the
-Individuals with Disabilities Education Act (IDEA) and child nutrition. The formula counts some federal money, such as
+programs including Title I, special education and child nutrition. Title I is aid for schools serving students from
+low-income families; the special education money comes under the Individuals with Disabilities Education Act (IDEA). The formula counts some federal money, such as
 federal forest payments, as local revenue; the report card doesn't say which source it puts that money under.
 
 For the 2025-26 school year, the Department of Education's revised February 2026 table gives Oregon school districts
@@ -121,7 +121,7 @@ revenue over time.
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
 - The department's audited operating revenues for 2024-25, in millions of dollars: state $6,679.7, local $3,535.0,
   federal $870.3 and intermediate $167.7 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.25].
-- The same report's table of biennial formula revenue "includes only funds distributed through the state's
+- The same report's table of two-year formula revenue "includes only funds distributed through the state's
   equalization formula. Districts also receive federal, state and local funds that are not distributed through the
   formula. Total Operating Revenues, which include those dollars, are shown in the charts on the following page"
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23].
