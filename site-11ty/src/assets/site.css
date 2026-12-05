@@ -238,6 +238,42 @@ th{font-weight:600}
 @media (max-width:420px){.viz-pie-key{font-size:14px}.viz-pie-table th,.viz-pie-table td{padding-left:6px}.viz-pie-slice th[scope=row]{padding-left:12px}}
 .viz-pie-table .viz-pie-total>*{font-weight:700!important;border-top:1px solid var(--line);padding-top:6px}
 .viz-pie-name{display:flex;gap:6px;align-items:flex-start}.viz-pie-key .viz-swatch{margin-top:.3em;flex:none} /* swatch beside the first line when a label wraps */
+/* Lines (adr/20261205-1430-line-charts.md): an SVG stretched to the plot (strokes keep their width) for the lines; dots and
+   labels are HTML placed by percentage, so text keeps its size. A line is named at its end; dash pattern second, colour third */
+.viz-line-wrap{container-type:inline-size;position:relative;padding:10px 128px 0 0;margin:0 0 4px;--l1:var(--deep);--l2:#5f93cc;--l3:var(--muted);--l4:var(--deep)}
+.viz-line-plot{position:relative}
+.viz-line-grid{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.viz-line-grid:nth-child(1){border-top-color:var(--muted)} /* $0, drawn first */
+.viz-line-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.viz-line-plot path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+path.viz-line-s1{stroke:var(--l1)}path.viz-line-s2{stroke:var(--l2)}
+path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:var(--l4);stroke-dasharray:1.5 4}
+.viz-line-dot{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--white)}
+.viz-line-dot.viz-line-s1{background:var(--l1)}.viz-line-dot.viz-line-s2{background:var(--l2)}
+.viz-line-dot.viz-line-s3{background:var(--l3)}.viz-line-dot.viz-line-s4{background:var(--white);border:2px solid var(--l4)}
+.viz-line-start{position:absolute;transform:translate(0,calc(-100% - 6px));font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;background:var(--white);padding:0 3px;margin-left:-3px;font-variant-numeric:tabular-nums}
+.viz-line-ends{position:absolute;left:100%;top:0;bottom:0;width:128px}
+.viz-line-end{position:absolute;left:0;right:0;transform:translateY(-50%);display:flex;gap:6px;align-items:flex-start;padding-left:10px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}
+.viz-line-end b{font-weight:600}.viz-line-v{white-space:nowrap}
+.viz-line-key{flex:none;width:16px;height:0;margin-top:.6em;border-top:3px solid}
+.viz-line-key.viz-line-s1{border-color:var(--l1)}.viz-line-key.viz-line-s2{border-color:var(--l2)}
+.viz-line-key.viz-line-s3{border-top-style:dashed;border-color:var(--l3)}.viz-line-key.viz-line-s4{border-top-style:dotted;border-color:var(--l4)}
+.viz-line-xs{position:relative;height:26px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.viz-line-x{position:absolute;top:0;padding-top:7px;transform:translateX(-50%);white-space:nowrap}
+.viz-line-x::before{content:"";position:absolute;top:0;left:50%;height:4px;border-left:1px solid var(--muted)}
+.viz-line-x-first{transform:none}.viz-line-x-first::before{left:0}
+.viz-line-x-last{transform:translateX(-100%)}.viz-line-x-last::before{left:auto;right:0}
+@container (max-width:640px){.viz-line-x-minor{color:transparent}}
+@container (max-width:300px){.viz-line-x:not(.viz-line-x-first,.viz-line-x-last){color:transparent}}
+/* a dot's value on hover, only where the plot (the container's content box) is wide enough to aim at one dot; the table has every value */
+.viz-line-tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);z-index:2;background:var(--ink);color:var(--white);font-size:13px;line-height:1.3;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.viz-line-dot--r .viz-line-tip{left:auto;right:-4px;transform:none}
+.viz-line-dot--low .viz-line-tip{bottom:auto;top:calc(100% + 8px)}
+@container (min-width:400px){.viz-line-dot::after{content:"";position:absolute;inset:-9px}.viz-line-dot:hover{z-index:3}.viz-line-dot:hover .viz-line-tip{display:block}}
+.viz-line-table{display:block;overflow-x:auto;border-collapse:collapse;margin:4px 0 10px;font-variant-numeric:tabular-nums;font-size:14px}
+.viz-line-table th,.viz-line-table td{padding:3px 0 3px 14px;text-align:right;vertical-align:bottom;font-weight:400;white-space:nowrap}
+.viz-line-table th[scope=row],.viz-line-table thead th:first-child{padding-left:0;text-align:left}
+.viz-line-table thead th{font-size:13px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:normal}
 .viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
 .viz-swatch{width:16px;height:12px;border-radius:2px;flex:none;display:inline-block}
 .viz-swatch--budgeted{background:var(--slate)}.viz-swatch--proposed{background:var(--blue)}
@@ -403,7 +439,7 @@ main.grid{display:block}
 h1{font-size:20pt;margin:0 0 10pt;line-height:1.2}h2{font-size:14pt}h3{font-size:12pt}
 h1,h2,h3,h4,summary,figcaption,.viz-sub,.viz-notes-title,.chart-title{break-after:avoid}
 p,li{orphans:3;widows:3}
-figure:not(.viz),.viz-pie-wrap,table.viz-bars,.tile,blockquote,.guide-topic{break-inside:avoid}
+figure:not(.viz),.viz-pie-wrap,.viz-line-wrap,table.viz-bars,.tile,blockquote,.guide-topic{break-inside:avoid}
 thead{display:table-header-group}
 .box{background:none;border:1pt solid #999;border-radius:4pt;padding:8pt 10pt 2pt}
 .box-short>h2:first-child{background:none;color:#000;border-bottom:1pt solid #999;padding:6pt 10pt;font-size:12pt}

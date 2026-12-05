@@ -25,6 +25,10 @@ Pie charts (`.viz-pie-wrap`): the first group's slices in Deep blue, Blue, `#5f9
 the second group's in Muted, `#9aabb7`, `#c9d2d8`, `#e1e6e9` and `#eef1f3`, its inner ring `#d5dde2`. Every slice is named in the list
 beside the pie, so colour is a second cue.
 
+Line charts (`.viz-line-wrap`): lines in Deep blue (solid), `#5f93cc` (solid), Muted (dashed) and Deep blue (dotted), in
+series order. Each line is named at its end, so the dash pattern is the second cue and colour the third. Gridlines in
+`--line` (`#d8dde0`), the $0 line in Muted. Hover values (wide plots only) are white on Ink.
+
 Pills by kind (background / border / text). Kinds differ by icon and word first; colour is a second cue:
 - Document: `#e8f1fa` / `#b9d3ee` / `#003087`, page icon
 - News: `#f3ecfa` / `#d6c3ea` / `#4a2a7a`, newspaper icon
