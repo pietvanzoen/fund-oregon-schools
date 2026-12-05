@@ -88,4 +88,9 @@ sideways), and one white card per result: kind label with icon, title link, one 
 person's office and area, a term's tooltip, else the matching passage with the term highlighted in `#fff4cc`). With no
 results it says so and points to the topic list and Who decides.
 
+Bars (`.viz-*` in `site.css`): `budgeted` is slate, `proposed` blue, `estimate` a pale fill with a deep-blue outline, `broad`
+hatched and `added` dotted; each means something (STYLE.md names the figure kind in the label). `part-1` to `part-4`
+only tell a stacked bar's parts apart: slate, pale grey, diagonal stripes, dots, each stacked bar outlined in deep blue
+and its parts listed under it, so colour is never the only cue. No green, red or party colours.
+
 Every sentence must still read without the cards, pills and colours (STYLE.md). AA contrast for all text.
