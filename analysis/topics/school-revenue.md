@@ -8,8 +8,7 @@ summary: >
   federal money under a tenth. Most of the state's part comes from a state budget
   account paid for mostly by personal income taxes, so when the state's income tax forecast changes, so does how much
   the Legislature has available for schools. Federal money pays for programs including school meals, special education
-  and help for schools serving students from low-income families; the archive doesn't yet have the dollar amount for
-  school meals.
+  and help for schools serving students from low-income families.
 ---
 # Where Oregon's school money comes from
 
