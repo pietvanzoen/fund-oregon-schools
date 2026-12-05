@@ -14,7 +14,8 @@ outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  -
 (analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each placed
 once, in that order, by a `<!-- site: summary <slug> -->` marker; a topic file without the three sections in order (Analysis first), or a line under
 "What the sources say" with no source citation or with "Analysis:".
-Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites.
+Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites, and a
+topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,
@@ -241,12 +242,12 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description"}, errors)
+                    check_front_matter(rel, meta, body, {"summary", "description"}, errors, warnings)
                     check_sections(rel, body_lines, news_text, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
-                    check_front_matter(rel, meta, body, {"description"}, errors)
+                    check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
-                    check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors)
+                    check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors, warnings)
                     check_guide(rel, meta, body, errors)
                 elif meta:
                     errors.append(
@@ -708,9 +709,41 @@ def check_glossary(rel, lines, glossary, warnings):
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160
 TITLE_MAX, DESC_MAX = 55, 160
+SUMMARY_WORDS_MAX, SUMMARY_SENTENCE_WORDS_MAX = 40, 25  # STYLE.md "In short": about 35 words, 25 a sentence
+ABBREVIATIONS = re.compile(r"\b(?:Gov|Sen|Rep|Dr|St|No|U\.S|Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.$")
 
 
-def check_front_matter(rel, meta, body, required, errors):
+def summary_sentences(text):
+    """A summary's sentences: split at SENTENCE_END, but not after an abbreviation like "Gov." or "U.S."."""
+    out = []
+    for part in SENTENCE_END.split(" ".join(text.split())):
+        if out and ABBREVIATIONS.search(out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
+
+
+def check_summary_length(rel, summary, warnings):
+    """Warn when a summary breaks STYLE.md's length rules (2 or 3 sentences, 25 words each, 40 in all)."""
+    sentences = summary_sentences(summary)
+    if len(sentences) not in (2, 3):
+        warnings.append(
+            f'{rel}: the summary has {len(sentences)} sentences; STYLE.md, "In short", asks for two or three'
+        )
+    for s in sentences:
+        if len(s.split()) > SUMMARY_SENTENCE_WORDS_MAX:
+            warnings.append(
+                f'{rel}: summary sentence "{" ".join(s.split()[:5])} …" has {len(s.split())} words; '
+                f"at most {SUMMARY_SENTENCE_WORDS_MAX}"
+            )
+    if len(summary.split()) > SUMMARY_WORDS_MAX:
+        warnings.append(
+            f"{rel}: the summary has {len(summary.split())} words; STYLE.md asks for about 35, at most {SUMMARY_WORDS_MAX}"
+        )
+
+
+def check_front_matter(rel, meta, body, required, errors, warnings):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
@@ -730,6 +763,8 @@ def check_front_matter(rel, meta, body, required, errors):
         errors.append(
             f"{rel}: description is {len(meta['description'])} characters; search results show about {DESC_MAX}"
         )
+    if isinstance(meta.get("summary"), str):
+        check_summary_length(rel, meta["summary"], warnings)
     h1 = (re.search(r"^# (.+)$", body, re.MULTILINE) or [None, ""])[1].strip()
     title = meta.get("title", h1)
     if len(title) > TITLE_MAX:
