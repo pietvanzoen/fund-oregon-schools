@@ -1,0 +1,89 @@
+{
+  "id": "formula-to-district",
+  "kind": "flow",
+  "title": "How enrollment becomes a district's General Purpose Grant",
+  "description": "Diagram of the State School Fund formula: how a district's enrollment and student weights become weighted enrollment and then its General Purpose Grant.",
+  "columns": 2,
+  "rows": [
+    {
+      "groups": [
+        {
+          "name": "What the formula counts",
+          "span": 1,
+          "boxes": [
+            {
+              "id": "adm",
+              "label": "Enrollment (average daily membership, ADM)",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        },
+        {
+          "name": "Extra weight",
+          "span": 1,
+          "boxes": [
+            {
+              "id": "weights",
+              "label": "Weights for some students, such as those in special education or learning English",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "Weighted enrollment",
+          "span": 2,
+          "boxes": [
+            {
+              "id": "admw",
+              "label": "Weighted enrollment (average daily membership, weighted; ADMw)",
+              "cite": "[SRC:legislature/ors/ors327.html]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "name": "The district's grant",
+          "span": 2,
+          "boxes": [
+            {
+              "id": "gpg",
+              "label": "General Purpose Grant, the main part of a district's State School Fund formula amount, before local revenue is subtracted",
+              "cite": "[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "adm",
+      "to": "admw",
+      "label": "the starting count",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    },
+    {
+      "from": "weights",
+      "to": "admw",
+      "label": "an extra amount for some students, such as 1.0 for a student in special education and 0.5 for one learning English, with caps",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    },
+    {
+      "from": "admw",
+      "to": "gpg",
+      "label": "the grant is the funding percentage times a target grant per weighted student times extended ADMw, the greater of this year's and last year's ADMw; the funding percentage is set to distribute as nearly as practicable the money available",
+      "cite": "[SRC:legislature/ors/ors327.html]"
+    }
+  ],
+  "notes": [
+    "A district's State School Fund amount is its General Purpose Grant plus its transportation and high-cost disability grants, minus its local revenue [SRC:legislature/ors/ors327.html].",
+    "Not drawn: ADMw also counts 0.25 times the sum of the district's enrolled students in poverty families (as the Department of Education determines them) and its children in foster homes and in facilities for neglected and delinquent children (from Department of Human Services counts); 0.2 for each student in a union high school district or in an area where a unified district educates only grades 9-12; -0.1 for each student in an elementary-only district or in an area where a unified district educates only kindergarten through grade 8; and set amounts for remote small elementary schools and small high schools. The 1.0 for special education stops at 11% of a district's enrollment without Department of Education approval, and a student's weights, apart from the 0.25 amounts and the small-school amounts, may not exceed 2.0 [SRC:legislature/ors/ors327.html]."
+  ]
+}
