@@ -48,11 +48,13 @@ Of the $11.36 billion State School Fund as adopted for 2025-27, the General Fund
 [DER:school_revenue/ssf_2025_27_share_other_funds]. Almost all of the Other Funds are the transfer from the Fund for
 Student Success, which receives the Corporate Activity Tax, revenue the Student Success Act dedicated to education.
 These are shares of the State School Fund alone; the chart on the [funding formula page](formula.md) gives each
-part's share of formula revenue, local money included.
+part's share of formula revenue, local money included. Documents give different amounts for the 2025-27 transfer
+($839.6 million adopted, $792.4 million after the 2026 session, about $832 million in the department's report card)
+and don't say why they differ; the shares here use the adopted amounts.
 
 General Fund money in the State School Fund was 26.4% of all General Fund appropriations in the 2025-27 budget, by
 our estimate [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27]. The share uses both amounts as adopted
-in 2025; the state's latest revenue forecast gives a higher current appropriations figure. The rest of the General Fund pays for every other state
+in 2025; the December 2026 revenue forecast, released Nov. 18, 2026, gives a higher current appropriations figure. The rest of the General Fund pays for every other state
 program it supports.
 
 Most Corporate Activity Tax money goes around the State School Fund, not into it. In the 2025-27 budget, after the
@@ -65,15 +67,13 @@ transferred to the Department of Early Learning and Care for that agency's progr
 
 Sources: [General Fund revenue ↓](#general-fund-revenue)
 
-Personal income taxes are 84.4% of the General Fund revenue the December 2026 revenue forecast, released Nov. 18,
-2026, expects for 2025-27
+Personal income taxes are 84.4% of the General Fund revenue the December 2026 forecast expects for 2025-27
 [DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
 [DER:school_revenue/pit_share_gross_gf_2027_29]. Because the General Fund pays for most of the State School Fund,
 our analysis is that a change in the income tax forecast changes what the Legislature can put into the fund.
 
 The kicker ties school money to income taxes in a second way. When personal income tax and other non-corporate
-revenue comes in more than 2% above the close-of-session forecast, the forecast the budget was built on, all of the
-excess goes back to
+revenue comes in more than 2% above the close-of-session forecast, all of the excess goes back to
 taxpayers instead of into the next budget. A corporate kicker, by contrast, goes to K-12 education. The December 2026
 forecast puts the revenue that sets the personal kicker $524 million below its threshold, and corporate taxes just
 above theirs, which would send $71 million to education in 2027-29 if the forecast holds.
@@ -99,9 +99,9 @@ Individuals with Disabilities Education Act (IDEA) and child nutrition. The form
 federal forest payments, as local revenue; the report card doesn't say which source it puts that money under.
 
 For the 2025-26 school year, the Department of Education's revised February 2026 table gives Oregon school districts
-$163.4 million of Title I, Part A money, by our sum [DER:school_revenue/title_ia_2025_26_total_m]. Its final IDEA
-special education awards, for children aged 3 to 21 and aged 3 to 5, come to $143.6 million, by our sum
-[DER:school_revenue/idea_2025_26_total_m]. That total includes amounts sent to regional programs, the Oregon School
+$163.4 million of Title I, Part A money, by our sum [DER:school_revenue/title_ia_2025_26_total_m]. The department's final
+IDEA special education awards, for children aged 3 to 21 and aged 3 to 5, come to $143.6 million, by our sum
+[DER:school_revenue/idea_2025_26_total_m]. That total includes amounts that are almost all sent to regional programs, the Oregon School
 for the Deaf, early childhood special education and other state-run programs; the net awards to school districts
 come to $106.0 million, by our sum [DER:school_revenue/idea_2025_26_net_districts_m]. These are a later school year
 than the $870.3 million, so they can't be compared with it directly. The archive has no statewide total for federal
@@ -211,8 +211,8 @@ revenue over time.
   [SRC:ode/grants/2025-26_title-ia-final-allocations_2026-02-16.docx].
 - The department's 2025-26 final IDEA Part B awards give gross totals of $140,628,420 under Section 611 (children
   aged 3 to 21) and $2,961,308 under Section 619 (aged 3 to 5), counting district, regional, Oregon School for the
-  Deaf, long-term care and treatment, hospital and early childhood special education amounts. The amounts other than
-  the district column are "sent to State Programs"; the net awards to school districts total $105,296,628 (Section
+  Deaf, long-term care and treatment, hospital and early childhood special education amounts. Almost all of the
+  amounts outside the district column are "sent to State Programs"; the net awards to school districts total $105,296,628 (Section
   611) and $715,259 (Section 619) [SRC:ode/grants/2025-26_idea-final-allocations.xlsx].
 - State law counts as a district's local revenue federal money it receives without applying for it, unless federal
   law bars counting it [SRC:legislature/ors/ors327.html].
@@ -227,6 +227,6 @@ revenue over time.
 | Lottery Funds, share of the 2025-27 State School Fund | 5.3% | [DER:school_revenue/ssf_2025_27_share_lottery] |
 | Other Funds, share of the 2025-27 State School Fund | 7.8% | [DER:school_revenue/ssf_2025_27_share_other_funds] |
 | State School Fund General Fund, share of all 2025-27 General Fund appropriations (our estimate) | 26.4% | [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27] |
-| Title I-A allocations to Oregon school districts, 2025-26 (our sum) | $163.4 million | [DER:school_revenue/title_ia_2025_26_total_m] |
-| IDEA Part B awards to Oregon local education agencies, gross, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
+| Title I, Part A allocations to Oregon school districts, 2025-26 (our sum) | $163.4 million | [DER:school_revenue/title_ia_2025_26_total_m] |
+| IDEA Part B awards to Oregon districts and state-run programs, gross, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
 | IDEA Part B net awards to Oregon school districts, 2025-26 (our sum) | $106.0 million | [DER:school_revenue/idea_2025_26_net_districts_m] |
