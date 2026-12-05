@@ -3,8 +3,7 @@ description: >
   How Oregon pays for K-12 schools, step by step: the Legislature sets the State School Fund and shares it by a
   formula; a district's voters can add a levy.
 summary: >
-  The State School Fund, the state's part of school funding, pays about two-thirds of what the funding formula
-  counts. The formula divides it among districts. Up to a cap, districts keep extra property taxes their voters
+  The State School Fund, the state's part, pays about two-thirds of what the school funding formula counts. The formula divides it among districts. Up to a cap, districts keep extra property taxes their voters
   approve without losing state money.
 topics:
   - school-revenue
