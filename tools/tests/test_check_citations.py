@@ -452,6 +452,67 @@ class CheckCitations(ArchiveTest):
         assert "s.json: step 1 has no citation" in out and "s.json: step 1 note has no citation" in out, out
         assert "step 1: every bar part needs a label" in out, out
 
+    def test_visual_line(self):
+        # one point per x label, each a row or null (a gap, which needs a cited `gap` note); 1-4 series; one unit
+        # (adr/20261205-1430-line-charts.md)
+        self.write(
+            "analysis/data/y.csv", "id,v,w,source\na,1,4,[SRC:gov/test_page.html]\nb,2,5,[SRC:gov/test_page.html]\n"
+        )
+        self.write(
+            "analysis/derived/z.csv",
+            "id,value,unit,kind,label,method,inputs,assumptions\nm,3,$M,derived,M,a + b,data/y.csv,\n"
+            "p,30,%,derived,P,m / 10,data/y.csv,\n",
+        )
+        ok = {
+            "id": "ok",
+            "kind": "line",
+            "title": "T",
+            "description": "D",
+            "column": "v",
+            "unit": "million",
+            "x_label": "Year",
+            "x": ["1", "2", "3"],
+            "series": [
+                {"label": "L", "points": ["data/y/a", "data/y/b", "derived/z/m"]},
+                {
+                    "label": "W",
+                    "column": "w",
+                    "points": ["data/y/a", None, "data/y/b"],
+                    "gap": "None for 2 [SRC:gov/test_page.html].",
+                },
+            ],
+            "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        no_gap_note = {"label": "W", "column": "w", "points": ["data/y/a", None, "data/y/b"]}
+        lonely = {"label": "One", "points": ["data/y/a", None, None], "gap": "Uncited."}
+        short = {"label": "S" * 25, "points": ["data/y/a", "data/y/nope"]}
+        mixed = {"label": "P", "points": ["derived/z/m", "derived/z/p", "derived/z/m"]}
+        visual(dict(ok, id="bad", x=["1", "1", "3"], bars=[], series=[no_gap_note, lonely, short, mixed]))
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1, r.stdout
+        for msg in (
+            "bad.json: a line visual needs at least 3 x labels, none repeated",
+            "series 'W' has a gap (null point) and needs a `gap` note",
+            "series 'One' needs at least 2 points",
+            "series 'One' gap has no citation",
+            f"series '{'S' * 25}' needs a label of at most 24 characters",
+            f"series '{'S' * 25}' has 2 points for 3 x labels",
+            "point 'data/y/nope' doesn't point to a row with a number",
+            "derived points mix units ($M, %)",
+            "a line chart has no `bars`",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        visual(dict(ok, id="bad", x_label=""))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
+
     def test_visual_pie(self):
         # groups inside, slices outside; slices add up to their group and groups to the total, within rounding
         # (adr/20261204-1509-pie-charts-with-our-own-css.md)
