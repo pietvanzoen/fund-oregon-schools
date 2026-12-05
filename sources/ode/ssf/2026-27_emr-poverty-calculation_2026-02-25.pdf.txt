@@ -1,0 +1,1705 @@
+Oregon Department of Education
+Office of Finance and Administration
+School Finance
+2/25/2026
+Report:
+2026-27 State School Fund Poverty Calculations based on December 2024 SAIPE data as of 12/1/2025 and Estimate of Membership and Revenue ADM as of 2/25/26.
+
+Inst_Id
+County
+1894 Baker
+1895 Baker
+1896 Baker
+1897 Baker
+1898 Benton
+1899 Benton
+1900 Benton
+1901 Benton
+1922 Clackamas
+1923 Clackamas
+1924 Clackamas
+1925 Clackamas
+1926 Clackamas
+1927 Clackamas
+1928 Clackamas
+1929 Clackamas
+1930 Clackamas
+1931 Clackamas
+1933 Clatsop
+1934 Clatsop
+1935 Clatsop
+1936 Clatsop
+2262 Clatsop
+1944 Columbia
+1945 Columbia
+1946 Columbia
+1947 Columbia
+1948 Columbia
+1964 Coos
+1965 Coos
+1966 Coos
+
+Dist Name
+Baker SD 5J
+Huntington SD 16J
+Burnt River SD 30J
+Pine Eagle SD 61
+Monroe SD 1J
+Alsea SD 7J
+Philomath SD 17J
+Corvallis SD 509J
+West Linn-Wilsonville SD 3J
+Lake Oswego SD 7J
+North Clackamas SD 12
+Molalla River SD 35
+Oregon Trail SD 46
+Colton SD 53
+Oregon City SD 62
+Canby SD 86
+Estacada SD 108
+Gladstone SD 115
+Astoria SD 1
+Jewell SD 8
+Seaside SD 10
+Warrenton-Hammond SD 30
+Knappa SD 4
+Scappoose SD 1J
+Clatskanie SD 6J
+Rainier SD 13
+Vernonia SD 47J
+St Helens SD 502
+Coquille SD 8
+Coos Bay SD 9
+North Bend SD 13
+
+ADMr [A]
+6,537.00
+65.00
+51.00
+202.00
+340.00
+255.00
+1,602.00
+5,473.30
+8,569.00
+6,650.00
+16,735.00
+2,477.00
+4,021.00
+563.00
+6,859.00
+3,974.00
+3,431.00
+1,436.20
+1,690.00
+113.00
+1,385.00
+859.00
+411.00
+4,382.00
+767.00
+803.00
+545.00
+2,636.00
+1,130.00
+2,917.00
+2,654.00
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+2,095.00
+100.00%
+332
+332.00
+83.00
+86.00
+75.58%
+25
+18.90
+4.73
+41.00
+100.00%
+11
+11.00
+2.75
+270.00
+74.81%
+41
+30.67
+7.67
+496.00
+68.55%
+49
+33.59
+8.40
+167.00
+100.00%
+17
+17.00
+4.25
+1,485.00
+100.00%
+118
+118.00
+29.50
+7,486.00
+73.11%
+725
+530.08
+132.52
+9,121.00
+93.95%
+468
+439.68
+109.92
+7,627.00
+87.19%
+274
+238.90
+59.73
+18,885.00
+88.62%
+1,782
+1,579.12
+394.78
+3,542.00
+69.93%
+314
+219.59
+54.90
+5,070.00
+79.31%
+379
+300.58
+75.15
+693.00
+81.24%
+62
+50.37
+12.59
+72.31%
+726
+525.00
+131.25
+9,485.00
+4,870.00
+81.60%
+396
+323.14
+80.79
+2,358.00
+100.00%
+182
+182.00
+45.50
+1,668.00
+86.10%
+133
+114.52
+28.63
+1,863.00
+90.71%
+284
+257.63
+64.41
+150.00
+75.33%
+34
+25.61
+6.40
+1,611.00
+85.97%
+273
+234.70
+58.68
+1,122.00
+76.56%
+152
+116.37
+29.09
+611.00
+67.27%
+91
+61.21
+15.30
+2,456.00
+100.00%
+201
+201.00
+50.25
+776.00
+98.84%
+87
+85.99
+21.50
+1,170.00
+68.63%
+173
+118.73
+29.68
+685.00
+79.56%
+81
+64.45
+16.11
+3,411.00
+77.28%
+401
+309.89
+77.47
+993.00
+100.00%
+184
+184.00
+46.00
+3,505.00
+83.22%
+801
+666.62
+166.66
+2,221.00
+100.00%
+446
+446.00
+111.50
+
+Page 1 of 6
+
+Inst_Id
+County
+1967 Coos
+1968 Coos
+1969 Coos
+1970 Crook
+1972 Curry
+1973 Curry
+1974 Curry
+1976 Deschutes
+1977 Deschutes
+1978 Deschutes
+1990 Douglas
+1991 Douglas
+1992 Douglas
+1993 Douglas
+1994 Douglas
+1995 Douglas
+1996 Douglas
+1997 Douglas
+1998 Douglas
+1999 Douglas
+2000 Douglas
+2001 Douglas
+2002 Douglas
+2003 Douglas
+2005 Gilliam
+2006 Gilliam
+2008 Grant
+2009 Grant
+2010 Grant
+2011 Grant
+2012 Grant
+2014 Harney
+2015 Harney
+2016 Harney
+2017 Harney
+2018 Harney
+2019 Harney
+2020 Harney
+2021 Harney
+
+Dist Name
+Powers SD 31
+Myrtle Point SD 41
+Bandon SD 54
+Crook County SD
+Central Curry SD 1
+Port Orford-Langlois SD 2CJ
+Brookings-Harbor SD 17C
+Bend-LaPine Administrative SD 1
+Redmond SD 2J
+Sisters SD 6
+Oakland SD 1
+Douglas County SD 4
+Glide SD 12
+Douglas County SD 15
+South Umpqua SD 19
+Camas Valley SD 21J
+North Douglas SD 22
+Yoncalla SD 32
+Elkton SD 34
+Riddle SD 70
+Glendale SD 77
+Reedsport SD 105
+Winston-Dillard SD 116
+Sutherlin SD 130
+Arlington SD 3
+Condon SD 25J
+John Day SD 3
+Prairie City SD 4
+Monument SD 8
+Dayville SD 16J
+Long Creek SD 17
+Harney County SD 3
+Harney County SD 4
+Pine Creek SD 5
+Diamond SD 7
+Suntex SD 10
+Drewsey SD 13
+Frenchglen SD 16
+Double O SD 28
+
+ADMr [A]
+122.00
+550.00
+610.00
+3,314.40
+353.00
+222.00
+1,160.00
+16,327.00
+7,274.70
+1,160.00
+600.00
+5,310.00
+745.00
+225.00
+1,360.00
+178.00
+315.00
+252.00
+205.00
+344.00
+290.00
+510.00
+1,280.00
+1,240.00
+113.00
+117.00
+450.00
+1,992.30
+58.00
+37.00
+22.00
+660.00
+1,060.00
+2.00
+12.00
+5.00
+5.00
+1.00
+5.00
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+122.00
+100.00%
+13
+13.00
+3.25
+744.00
+73.92%
+130
+96.10
+24.03
+696.00
+87.64%
+155
+135.85
+33.96
+3,976.00
+83.36%
+567
+472.65
+118.16
+582.00
+60.65%
+128
+77.64
+19.41
+337.00
+65.88%
+133
+87.61
+21.90
+1,516.00
+76.52%
+271
+207.36
+51.84
+19,879.00
+82.13%
+1,449
+1,190.09
+297.52
+8,376.00
+86.85%
+791
+687.00
+171.75
+1,234.00
+94.00%
+100
+94.00
+23.50
+492.00
+100.00%
+81
+81.00
+20.25
+7,024.00
+75.60%
+1,139
+861.06
+215.27
+863.00
+86.33%
+114
+98.41
+24.60
+152.00
+100.00%
+30
+30.00
+7.50
+1,838.00
+73.99%
+266
+196.82
+49.21
+165.00
+100.00%
+22
+22.00
+5.50
+393.00
+80.15%
+68
+54.50
+13.63
+404.00
+62.38%
+64
+39.92
+9.98
+162.00
+100.00%
+18
+18.00
+4.50
+383.00
+89.82%
+64
+57.48
+14.37
+404.00
+71.78%
+65
+46.66
+11.67
+770.00
+66.23%
+177
+117.23
+29.31
+1,698.00
+75.38%
+247
+186.20
+46.55
+1,554.00
+79.79%
+252
+201.08
+50.27
+146.00
+77.40%
+24
+18.58
+4.65
+144.00
+81.25%
+15
+12.19
+3.05
+637.00
+70.64%
+67
+47.33
+11.83
+152.00
+100.00%
+33
+33.00
+8.25
+41.00
+100.00%
+20
+20.00
+5.00
+54.00
+68.52%
+9
+6.17
+1.54
+71.00
+30.99%
+41
+12.70
+3.18
+874.00
+75.51%
+137
+103.46
+25.87
+72.00
+100.00%
+20
+20.00
+5.00
+0.33
+9.00
+22.22%
+6
+1.33
+9.00
+100.00%
+18.00
+27.78%
+3
+0.83
+0.21
+11.00
+45.45%
+8
+3.64
+0.91
+9.00
+11.11%
+1
+0.11
+0.03
+-
+
+Page 2 of 6
+
+Inst_Id
+County
+2022 Harney
+2023 Harney
+2024 Hood River
+2039 Jackson
+2041 Jackson
+2042 Jackson
+2043 Jackson
+2044 Jackson
+2045 Jackson
+2046 Jackson
+2047 Jackson
+2048 Jackson
+2050 Jefferson
+2051 Jefferson
+2052 Jefferson
+2053 Jefferson
+2054 Josephine
+2055 Josephine
+2056 Klamath
+2057 Klamath
+2059 Lake
+2060 Lake
+2061 Lake
+2062 Lake
+2063 Lake
+2081 Lane
+2082 Lane
+2083 Lane
+2084 Lane
+2085 Lane
+2086 Lane
+2087 Lane
+2088 Lane
+2089 Lane
+2090 Lane
+2091 Lane
+2092 Lane
+2093 Lane
+2094 Lane
+
+Dist Name
+South Harney SD 33
+Harney County Union High SD 1J
+Hood River County SD
+Phoenix-Talent SD 4
+Ashland SD 5
+Central Point SD 6
+Eagle Point SD 9
+Rogue River SD 35
+Prospect SD 59
+Butte Falls SD 91
+Pinehurst SD 94
+Medford SD 549C
+Culver SD 4
+Ashwood SD 8
+Black Butte SD 41
+Jefferson County SD 509J
+Grants Pass SD 7
+Three Rivers/Josephine County SD
+Klamath Falls City Schools
+Klamath County SD
+Lake County SD 7
+Paisley SD 11
+North Lake SD 14
+Plush SD 18
+Adel SD 21
+Pleasant Hill SD 1
+Eugene SD 4J
+Springfield SD 19
+Fern Ridge SD 28J
+Mapleton SD 32
+Creswell SD 40
+South Lane SD 45J3
+Bethel SD 52
+Crow-Applegate-Lorane SD 66
+McKenzie SD 68
+Junction City SD 69
+Lowell SD 71
+Oakridge SD 76
+Marcola SD 79J
+
+ADMr [A]
+10.00
+1,485.00
+3,703.00
+2,235.00
+2,350.00
+4,600.00
+3,968.00
+993.00
+212.00
+100.00
+15.00
+13,444.00
+624.00
+6.00
+28.00
+2,654.00
+5,495.00
+4,285.40
+2,633.00
+6,927.00
+646.00
+376.00
+200.00
+8.00
+16.00
+945.00
+15,429.00
+8,525.10
+1,342.00
+135.00
+1,095.00
+2,620.00
+4,775.10
+355.00
+190.00
+1,510.00
+904.00
+489.00
+953.00
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+16.00
+62.50%
+4
+2.50
+0.63
+72.00
+100.00%
+18
+18.00
+4.50
+3,791.00
+97.68%
+456
+445.41
+111.35
+3,320.00
+67.32%
+444
+298.90
+74.73
+2,947.00
+79.74%
+370
+295.05
+73.76
+5,100.00
+90.20%
+559
+504.20
+126.05
+5,194.00
+76.40%
+604
+461.43
+115.36
+1,168.00
+85.02%
+171
+145.38
+36.35
+124.00
+100.00%
+18
+18.00
+4.50
+189.00
+52.91%
+17
+8.99
+2.25
+23.00
+65.22%
+3
+1.96
+0.49
+15,467.00
+86.92%
+1,971
+1,713.20
+428.30
+703.00
+88.76%
+64
+56.81
+14.20
+18.00
+33.33%
+3
+1.00
+0.25
+27.00
+100.00%
+15
+15.00
+3.75
+3,167.00
+83.80%
+610
+511.19
+127.80
+6,493.00
+84.63%
+1,172
+991.86
+247.97
+6,544.00
+65.49%
+1,159
+758.98
+189.75
+3,834.00
+68.68%
+791
+543.22
+135.81
+7,514.00
+92.19%
+1,129
+1,040.80
+260.20
+852.00
+75.82%
+174
+131.93
+32.98
+88.00
+100.00%
+12
+12.00
+3.00
+300.00
+66.67%
+78
+52.00
+13.00
+11.00
+72.73%
+2
+1.45
+0.36
+5.00
+100.00%
+950.00
+99.47%
+99
+98.48
+24.62
+19,170.00
+80.49%
+2,387
+1,921.18
+480.30
+11,097.00
+76.82%
+1,724
+1,324.44
+331.11
+1,866.00
+71.92%
+205
+147.43
+36.86
+194.00
+69.59%
+33
+22.96
+5.74
+1,551.00
+70.60%
+180
+127.08
+31.77
+2,877.00
+91.07%
+528
+480.83
+120.21
+6,196.00
+77.07%
+947
+729.83
+182.46
+8.00
+307.00
+100.00%
+32
+32.00
+219.00
+86.76%
+35
+30.37
+7.59
+2,127.00
+70.99%
+233
+165.41
+41.35
+477.00
+100.00%
+40
+40.00
+10.00
+597.00
+81.91%
+134
+109.76
+27.44
+267.00
+100.00%
+16
+16.00
+4.00
+
+Page 3 of 6
+
+Inst_Id
+County
+2095 Lane
+2096 Lane
+2097 Lincoln
+2099 Linn
+2100 Linn
+2101 Linn
+2102 Linn
+2103 Linn
+2104 Linn
+2105 Linn
+2107 Malheur
+2108 Malheur
+2109 Malheur
+2110 Malheur
+2111 Malheur
+2112 Malheur
+2113 Malheur
+2114 Malheur
+2115 Malheur
+2116 Malheur
+2137 Marion
+2138 Marion
+2139 Marion
+2140 Marion
+2141 Marion
+2142 Marion
+2143 Marion
+2144 Marion
+2145 Marion
+2146 Marion
+2147 Morrow
+3997 Morrow
+2180 Multnomah
+2181 Multnomah
+2182 Multnomah
+2183 Multnomah
+2185 Multnomah
+2186 Multnomah
+2187 Multnomah
+
+Dist Name
+Blachly SD 90
+Siuslaw SD 97J
+Lincoln County SD
+Harrisburg SD 7J
+Greater Albany Public SD 8J
+Lebanon Community SD 9
+Sweet Home SD 55
+Scio SD 95
+Santiam Canyon SD 129J
+Central Linn SD 552
+Jordan Valley SD 3
+Ontario SD 8C
+Juntura SD 12
+Nyssa SD 26
+Annex SD 29
+Malheur County SD 51
+Adrian SD 61
+Harper SD 66
+Arock SD 81
+Vale SD 84
+Gervais SD 1
+Silver Falls SD 4J
+Cascade SD 5
+Jefferson SD 14J
+North Marion SD 15
+Salem-Keizer SD 24J
+North Santiam SD 29J
+St Paul SD 45
+Mt Angel SD 91
+Woodburn SD 103
+Morrow SD 1
+Ione SD R2
+Portland SD 1J
+Parkrose SD 3
+Reynolds SD 7
+Gresham-Barlow SD 10J
+Centennial SD 28J
+Corbett SD 39
+David Douglas SD 40
+
+ADMr [A]
+370.00
+1,146.00
+4,464.00
+870.00
+8,350.00
+3,828.90
+2,175.00
+2,117.00
+3,370.00
+470.00
+54.00
+2,372.00
+15.00
+2,296.00
+119.00
+1.00
+280.00
+245.00
+15.00
+845.00
+1,230.00
+3,575.00
+2,785.00
+632.00
+1,501.00
+34,889.00
+2,015.00
+243.60
+676.00
+5,000.00
+2,182.00
+117.00
+41,661.10
+2,719.00
+9,345.00
+11,318.00
+5,200.00
+1,200.00
+8,379.10
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+98.00
+100.00%
+15
+15.00
+3.75
+1,415.00
+80.99%
+247
+200.04
+50.01
+5,833.00
+76.53%
+1,174
+898.46
+224.62
+1,016.00
+85.63%
+95
+81.35
+20.34
+11,422.00
+73.10%
+1,193
+872.14
+218.04
+5,418.00
+70.67%
+715
+505.29
+126.32
+2,638.00
+82.45%
+374
+308.36
+77.09
+751.00
+100.00%
+59
+59.00
+14.75
+694.00
+100.00%
+75
+75.00
+18.75
+980.00
+47.96%
+78
+37.41
+9.35
+69.00
+78.26%
+15
+11.74
+2.94
+3,397.00
+69.83%
+853
+595.62
+148.91
+6.00
+100.00%
+1,330.00
+100.00%
+220
+220.00
+55.00
+67.00
+100.00%
+15
+15.00
+3.75
+10.00
+10.00%
+1
+0.10
+0.03
+234.00
+100.00%
+31
+31.00
+7.75
+64.00
+100.00%
+16
+16.00
+4.00
+35.00
+42.86%
+10
+4.29
+1.07
+1,023.00
+82.60%
+186
+153.64
+38.41
+1,350.00
+91.11%
+128
+116.62
+29.16
+3,934.00
+90.87%
+298
+270.81
+67.70
+2,719.00
+100.00%
+245
+245.00
+61.25
+1,192.00
+53.02%
+101
+53.55
+13.39
+1,960.00
+76.58%
+210
+160.82
+40.21
+46,225.00
+75.48%
+6,181
+4,665.20
+1,166.30
+2,856.00
+70.55%
+225
+158.74
+39.69
+260.00
+93.69%
+7
+6.56
+1.64
+736.00
+91.85%
+55
+50.52
+12.63
+5,590.00
+89.45%
+855
+764.76
+191.19
+2,376.00
+91.84%
+265
+243.36
+60.84
+119.00
+98.32%
+59
+58.01
+14.50
+54,218.00
+76.84%
+4,551
+3,496.99
+874.25
+106.53
+3,433.00
+79.20%
+538
+426.11
+12,165.00
+76.82%
+2,151
+1,652.37
+413.09
+13,155.00
+86.04%
+1,507
+1,296.56
+324.14
+7,448.00
+69.82%
+1,168
+815.47
+203.87
+621.00
+100.00%
+48
+48.00
+12.00
+10,295.00
+81.39%
+2,048
+1,666.87
+416.72
+
+Page 4 of 6
+
+Inst_Id
+County
+2188 Multnomah
+2190 Polk
+2191 Polk
+2192 Polk
+2193 Polk
+2195 Sherman
+2197 Tillamook
+2198 Tillamook
+2199 Tillamook
+2201 Umatilla
+2202 Umatilla
+2203 Umatilla
+2204 Umatilla
+2205 Umatilla
+2206 Umatilla
+2207 Umatilla
+2208 Umatilla
+2209 Umatilla
+2210 Umatilla
+2212 Union
+2213 Union
+2214 Union
+2215 Union
+2216 Union
+2217 Union
+2219 Wallowa
+2220 Wallowa
+2221 Wallowa
+2222 Wallowa
+2225 Wasco
+2229 Wasco
+4131 Wasco
+2239 Washington
+2240 Washington
+2241 Washington
+2242 Washington
+2243 Washington
+2244 Washington
+2245 Washington
+
+Dist Name
+Riverdale SD 51J
+Dallas SD 2
+Central SD 13J
+Perrydale SD 21
+Falls City SD 57
+Sherman County SD
+Tillamook SD 9
+Neah-Kah-Nie SD 56
+Nestucca Valley SD 101J
+Helix SD 1
+Pilot Rock SD 2
+Echo SD 5
+Umatilla SD 6R
+Milton-Freewater Unified SD 7
+Hermiston SD 8
+Pendleton SD 16
+Athena-Weston SD 29RJ
+Stanfield SD 61
+Ukiah SD 80R
+La Grande SD 1
+Union SD 5
+North Powder SD 8J
+Imbler SD 11
+Cove SD 15
+Elgin SD 23
+Joseph SD 6
+Wallowa SD 12
+Enterprise SD 21
+Troy SD 54
+South Wasco County SD 1
+Dufur SD 29
+North Wasco County SD 21
+Hillsboro SD 1J
+Banks SD 13
+Forest Grove SD 15
+Tigard-Tualatin SD 23J
+Beaverton SD 48J
+Sherwood SD 88J
+Gaston SD 511J
+
+ADMr [A]
+507.00
+2,815.00
+2,915.00
+320.00
+171.00
+295.00
+1,969.00
+709.00
+511.00
+213.00
+264.00
+326.00
+1,450.00
+1,500.00
+5,124.00
+2,780.00
+450.00
+532.00
+29.00
+1,995.00
+361.00
+247.00
+286.00
+259.00
+346.00
+232.00
+213.00
+439.00
+5.00
+191.00
+348.00
+2,725.00
+17,932.00
+1,060.00
+5,406.00
+10,611.00
+36,112.00
+4,712.00
+415.00
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+470.00
+100.00%
+18
+18.00
+4.50
+3,705.00
+75.98%
+426
+323.67
+80.92
+3,970.00
+73.43%
+489
+359.05
+89.76
+191.00
+100.00%
+28
+28.00
+7.00
+210.00
+81.43%
+49
+39.90
+9.98
+305.00
+96.72%
+55
+53.20
+13.30
+2,240.00
+87.90%
+664
+583.67
+145.92
+895.00
+79.22%
+202
+160.02
+40.01
+616.00
+82.95%
+141
+116.97
+29.24
+121.00
+100.00%
+5
+5.00
+1.25
+264.00
+100.00%
+19
+19.00
+4.75
+169.00
+100.00%
+14
+14.00
+3.50
+1,549.00
+93.61%
+215
+201.26
+50.32
+2,139.00
+70.13%
+327
+229.31
+57.33
+5,894.00
+86.94%
+800
+695.49
+173.87
+3,472.00
+80.07%
+432
+345.90
+86.48
+488.00
+92.21%
+46
+42.42
+10.61
+555.00
+95.86%
+25
+23.96
+5.99
+30.00
+96.67%
+1
+0.97
+0.24
+2,669.00
+74.75%
+418
+312.44
+78.11
+455.00
+79.34%
+56
+44.43
+11.11
+171.00
+100.00%
+18
+18.00
+4.50
+207.00
+100.00%
+27
+27.00
+6.75
+313.00
+82.75%
+32
+26.48
+6.62
+467.00
+74.09%
+73
+54.09
+13.52
+264.00
+87.88%
+46
+40.42
+10.11
+302.00
+70.53%
+48
+33.85
+8.46
+590.00
+74.41%
+58
+43.16
+10.79
+5.00
+100.00%
+284.00
+67.25%
+45
+30.26
+7.57
+339.00
+100.00%
+33
+33.00
+8.25
+3,388.00
+80.43%
+548
+440.76
+110.19
+22,232.00
+80.66%
+1,714
+1,382.49
+345.62
+11.12
+1,168.00
+90.75%
+49
+44.47
+7,015.00
+77.06%
+610
+470.09
+117.52
+12,865.00
+82.48%
+999
+823.97
+205.99
+45,628.00
+79.14%
+3,124
+2,472.47
+618.12
+6,763.00
+69.67%
+214
+149.10
+37.28
+504.00
+82.34%
+36
+29.64
+7.41
+
+Page 5 of 6
+
+Inst_Id
+County
+2247 Wheeler
+2248 Wheeler
+2249 Wheeler
+2251 Yamhill
+2252 Yamhill
+2253 Yamhill
+2254 Yamhill
+2255 Yamhill
+2256 Yamhill
+2257 Yamhill
+
+Dist Name
+Spray SD 1
+Fossil SD 21J
+Mitchell SD 55
+Yamhill Carlton SD 1
+Amity SD 4J
+Dayton SD 8
+Newberg SD 29J
+Willamina SD 30J
+McMinnville SD 40
+Sheridan SD 48J
+
+ADMr [A]
+56.00
+3,790.00
+1,881.00
+1,070.00
+796.00
+767.00
+3,718.00
+762.00
+5,694.00
+975.00
+528,654.20
+
+ADM/SAIPE %
+Adjusted Poverty
+26-27 SSF
+SAIPE 5-17
+(A/B, max 100%)
+for Public K-12
+Poverty
+Population [B]
+[C]
+SAIPE Poverty [D]
+(D*C) [E]
+weights (.25*E)
+39.00
+100.00%
+8
+8.00
+2.00
+62.00
+100.00%
+7
+7.00
+1.75
+39.00
+100.00%
+16
+16.00
+4.00
+1,188.00
+90.07%
+89
+80.16
+20.04
+816.00
+97.55%
+71
+69.26
+17.32
+1,103.00
+69.54%
+101
+70.23
+17.56
+5,918.00
+62.83%
+483
+303.45
+75.86
+1,106.00
+68.90%
+144
+99.21
+24.80
+6,569.00
+86.68%
+778
+674.37
+168.59
+1,020.00
+95.59%
+125
+119.49
+29.87
+624,816.00
+72,345
+57,941.21
+14,485.30
+
+Page 6 of 6
+
+
