@@ -117,7 +117,7 @@ erDiagram
         file csv "analysis/glossary.csv"
     }
     VISUAL {
-        file json "analysis/visuals/*.json: bars or flow"
+        file json "analysis/visuals/*.json: bars, pie or flow"
     }
     GUIDE {
         file md "analysis/guides/*.md: topic summaries in order, cited joining sentences"
