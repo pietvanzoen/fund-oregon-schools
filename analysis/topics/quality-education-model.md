@@ -124,7 +124,7 @@ the figures here and below.
 Senate Bill 1555 (2026), the joint committee's bill to move the cost model to the Legislature's research office, did
 not pass [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4] [SRC:ode/qec/minutes/2026-10-21.pdf p.78], and the 2025 edition of the statutes establishes the Quality Education Commission and its duty to
 estimate, each two-year budget period, the money needed to meet the state's quality goals
-[SRC:legislature/ors/ors327.html]. The only chapter 327 sections the 2026 session amended were 327.008 and 327.342
+[SRC:legislature/ors/ors327.html]. The only chapter 327 sections the 2026 regular session amended were 327.008 and 327.342, and it repealed none
 [SRC:legislature/laws/2026_ors-amended-repealed-table.pdf p.3], so the commission and that duty remain in law, and the 2026 model is the commission's estimate on record for 2027-29. Of the comparison figures on this page, the full model and the status quo are the
 model's scenarios; they would lose their standing as the state's benchmark if the model were replaced. The current
 service level, the adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depend on it.
@@ -358,7 +358,7 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   ensure that the state's system of kindergarten through grade 12 public education meets the quality goals" (ORS
   327.506) [SRC:legislature/ors/ors327.html]. The Legislature's web page for ORS chapter 327 notes that some sections of the chapter were amended or repealed in
   the 2026 session and links to a table of them [SRC:legislature/ors/ors327.html]. That table lists two chapter 327
-  sections, 327.008 and 327.342, as amended in 2026, and no others [SRC:legislature/laws/2026_ors-amended-repealed-table.pdf p.3].
+  sections, 327.008 and 327.342, as amended in the 2026 regular session, no others, and no chapter 327 section as repealed [SRC:legislature/laws/2026_ors-amended-repealed-table.pdf p.3].
 - **How often.** A new cost model at least once every eight years; in the two-year budget periods between, the
   Department of Administrative Services would have updated the model's cost estimates for inflation and other costs,
   consistent with how the governor's budget is prepared [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.3].
