@@ -3,12 +3,10 @@ description: >
   How Oregon pays for K-12 schools, step by step: the Legislature sets the State School Fund and shares it by a
   formula; a district's voters can add a levy.
 summary: >
-  Statewide, about two-thirds of the money Oregon's school funding formula counts comes from the state, and the rest
-  is local, mostly property taxes. The Legislature sets the State School Fund in each two-year budget and shares it
-  among school districts by that formula, which takes each district's local revenue into account, and the state pays
-  some grants on top of the fund. A district's voters can approve an extra local tax for day-to-day costs, and up to
-  a cap the district keeps that money without losing state money.
+  The state pays about two-thirds of the money the formula counts for schools. The Legislature sets the State
+  School Fund and divides it among districts by formula. Voters can add a local levy up to a cap.
 topics:
+  - school-revenue
   - formula
   - measures-5-and-50
   - student-investment-account
@@ -80,7 +78,10 @@ School Fund among districts [SRC:legislature/ors/ors327.html]. Each district's a
 plus transportation and high-cost disability grants, minus its local revenue, which is mostly property taxes
 [SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
-<!-- site: summary formula -->
+The formula counts each district's average enrollment and gives extra weight to some students, such as those in
+special education or learning English [SRC:legislature/ors/ors327.html]. [How the State School Fund is shared among
+districts](topics/formula.md) covers the 11% limit on the extra weight for special education, which the state can
+approve exceeding [SRC:legislature/ors/ors327.html].
 
 The diagram works the formula through for one district, Molalla River School District 35 in Clackamas County, with the
 Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
@@ -94,9 +95,12 @@ locally and keep.
 
 A district's voters can approve a local option levy, an extra property tax for day-to-day costs
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4]. Up to a cap, that money isn't subtracted from the
-district's State School Fund grant, but its regular property taxes are [SRC:legislature/ors/ors327.html]:
+district's State School Fund grant, but its regular property taxes are [SRC:legislature/ors/ors327.html].
 
-<!-- site: summary measures-5-and-50 -->
+The cap is the least of what the levy raised, 25% of the district's main state grants, or $2,000 per weighted student,
+raised 3% a year [SRC:legislature/ors/ors327.html]. The 25% and $2,000 limits start in 2018-19, when House Bill 4117
+raised them from 20% and $1,000 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. [Measures 5 and 50: why schools rely on
+the state](topics/measures-5-and-50.md) covers the property tax limits behind all this.
 
 Step 5 turns from how much money there is to what it's meant to buy.
 
@@ -105,9 +109,16 @@ Step 5 turns from how much money there is to what it's meant to buy.
 Some state money comes as grants paid in addition to the State School Fund, with purposes set in law
 [SRC:legislature/ors/ors327.html]. Of the state grants the Legislature's Joint Committee on Public Education
 Appropriation counted as core K-12 funding for 2025-27, the largest is the Student Investment Account
-[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.29]:
+[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.29].
 
-<!-- site: summary student-investment-account -->
+Grantees reported spending almost all of the money each year [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13]
+[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22]
+[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]. Most of it
+paid for salaries and benefits [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.14]
+[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]
+[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.24]. The
+department describes the share of grantees meeting their targets as mixed [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41]. [The Student Investment Account: what it funds](topics/student-investment-account.md)
+has the spending by year and the results.
 
 The State Board of Education's statewide targets for student results in 2029-30, adopted April 28, 2026, are on
 [Results](topics/results.md) [SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1]. Step 6

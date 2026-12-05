@@ -84,8 +84,7 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     can spend its balance only with a three-fifths vote plus an economic trigger, a downturn condition in the
     constitution, or a governor's emergency."
   - No: a 220-word summary with forecast dates, a 2021 veto and three officials' positions.
-  - A guide's `summary` follows the same rules; each sentence restates a joining sentence or a topic summary on the
-    guide's page.
+  - A guide's `summary` follows the same rules; each sentence restates a cited sentence in the guide.
 - **Search titles and descriptions.** Topic files and person profiles have a `description` in front matter, shown
   under the page's link in search results and link previews; a topic with a long H1 also has a
   shorter `title` (the lengths: `.claude/rules/analysis.md` rule 4, enforced by `tools/check_citations.py`). The

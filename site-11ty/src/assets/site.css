@@ -115,8 +115,6 @@ article>.box+h2{margin-top:16px}
 /* our interpretation inside a list of facts */
 aside.analysis{background:var(--think);border-radius:10px;padding:14px 18px 2px;margin:0 0 18px}
 .box-analysis aside.analysis{background:var(--white)}
-.guide-topic{border-left:4px solid var(--blue);padding:2px 0 2px 16px;margin:0 0 18px}
-.guide-more{font-size:16px;color:var(--muted)}
 span.analysis{background:var(--think);border-radius:6px;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
 /* source pills: kinds differ by icon and word first, colour second */
@@ -440,7 +438,7 @@ main.grid{display:block}
 h1{font-size:20pt;margin:0 0 10pt;line-height:1.2}h2{font-size:14pt}h3{font-size:12pt}
 h1,h2,h3,h4,summary,figcaption,.viz-sub,.viz-notes-title,.chart-title{break-after:avoid}
 p,li{orphans:3;widows:3}
-figure:not(.viz),.viz-pie-wrap,.viz-line-wrap,table.viz-bars,.tile,blockquote,.guide-topic{break-inside:avoid}
+figure:not(.viz),.viz-pie-wrap,.viz-line-wrap,table.viz-bars,.tile,blockquote{break-inside:avoid}
 thead{display:table-header-group}
 .box{background:none;border:1pt solid #999;border-radius:4pt;padding:8pt 10pt 2pt}
 .box-short>h2:first-child{background:none;color:#000;border-bottom:1pt solid #999;padding:6pt 10pt;font-size:12pt}

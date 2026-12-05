@@ -1,6 +1,6 @@
 # Guides walk through topics in order, built from each topic's summary
 
-Status: accepted (2026-11-28, PR #234)
+Status: accepted (2026-11-28, PR #234). Superseded in part by [20261205-2242-guides-write-their-own-step-text.md](20261205-2242-guides-write-their-own-step-text.md)
 
 ## Context
 Each topic holds the evidence on one subject, and Start here and What's being decided assume the reader knows how

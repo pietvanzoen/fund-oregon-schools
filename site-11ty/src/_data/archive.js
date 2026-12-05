@@ -175,7 +175,7 @@ for (const f of topicFiles) {
     description: data.description?.trim(),
   };
 }
-// Guides walk through topics in order: each step places a topic's summary (adr/20261128-0005-guides-built-from-topic-summaries.md)
+// Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)
 const guideFiles = fs
   .readdirSync(path.join(ROOT, "analysis/guides"))
   .filter((f) => f.endsWith(".md"))
@@ -1021,12 +1021,6 @@ class Page {
       this.refs.add(`visual:${id}`);
       return visualHtml(id, this.id === `visual:${id}`);
     });
-    // A guide step: the topic's own summary, which its page backs with citations, and a link to that page
-    text = text.replace(/<!-- site: summary ([\w-]+) -->/g, (_, id) => {
-      const e = entities[`topic:${id}`];
-      if (!e?.summary) throw new Error(`${srcFile}: no topic summary ${id}`);
-      return `<div class="guide-topic" role="group" aria-label="In short, from the topic ${esc(e.title)}">\n\n${e.summary}\n\n<p class="guide-more">The evidence: <a href="${e.url}">${esc(e.title)}</a></p>\n\n</div>`;
-    });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
       const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));
       const ent = FILE_ENTITY[key] || FILE_ENTITY[ref];
@@ -1415,7 +1409,7 @@ for (const f of guideFiles) {
   const p = new Page(`guide:${f.slice(0, -3)}`, e.url, e.title);
   p.summaryHtml = e.summary && p.render(e.summary, `guides/${f}`);
   p.body = p.render(e.text, `guides/${f}`);
-  // "Last updated" counts the topics whose summaries the guide shows
+  // "Last updated" counts the topics its steps are built from
   const files = [`analysis/guides/${f}`, ...e.topics.map((t) => `analysis/topics/${t}.md`)];
   Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description, sourceFile: files });
   p.boxes = true;
