@@ -1,0 +1,72 @@
+{
+  "id": "sia-spending-2024-25",
+  "kind": "bars",
+  "title": "Health and safety, well-rounded education and smaller classes took most Student Investment Account spending in 2024-25",
+  "description": "Bar chart: 2024-25 Student Investment Account spending by category, as districts and other grant recipients reported it to the Oregon Department of Education.",
+  "column": "spent",
+  "unit": "$",
+  "subtitle": "Dollars spent in 2024-25, as reported by districts and other grant recipients; not adjusted for inflation.",
+  "bars": [
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "health_safety",
+      "label": "Health and safety",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Spending on students' health or safety; the law's examples include mental and behavioral health and school health professionals [SRC:legislature/ors/ors327.html]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "well_rounded",
+      "label": "Well-rounded education",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "The law's examples for this use include art, music and career and technical education [SRC:legislature/ors/ors327.html]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "reduced_class_size",
+      "label": "Reduced class size",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Spending under the law's use for smaller classes or staff caseloads; it is a dollar figure, not a measure of class size [SRC:legislature/ors/ors327.html]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "instructional_time",
+      "label": "More instructional time",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "The department's examples are summer school, before- and after-school programs and tutoring [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "community_engagement",
+      "label": "Community engagement",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Spending on ongoing community engagement, one of the department's six categories [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "administration",
+      "label": "Administration",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Allowed indirect costs and grant administration [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    },
+    {
+      "ref": "data/sia_spending/sia-2024-25",
+      "column": "uncategorized",
+      "label": "Uncategorized",
+      "group": "Reported spending",
+      "style": "budgeted",
+      "note": "Spending the department could not categorize at the time of the report because grantees' data were missing; it says it follows up with grantees on these expenditures [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+    }
+  ],
+  "notes": [
+    "School districts and other grant recipients (eligible charter schools and youth corrections and juvenile detention education programs) [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.3] reported these expenditures to the Oregon Department of Education, which extracted them in early January 2026. The bars are the department's six spending categories (the law's four allowed uses [SRC:legislature/ors/ors327.html] plus community engagement and administration) and an uncategorized remainder; the department draws them as its Figure 1 [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].",
+    "Grantees reported spending {data/sia_spending/sia-2024-25} of the {data/sia_spending/sia-2024-25:allocated} allocated for 2024-25; the report gives the spending as a share of the {data/sia_spending/sia-2024-25:claimed} claimed [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].",
+    "In one place the report prints the total spent with different last digits; both figures are in [the topic page's sources](topics/student-investment-account.md#how-much-was-spent-by-year) [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
+  ]
+}

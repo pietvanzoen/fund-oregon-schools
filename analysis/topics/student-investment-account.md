@@ -24,11 +24,15 @@ Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).
 The spending picture is clear and consistent. Grantees (districts, eligible charter schools, and youth corrections and
 juvenile detention programs) reported spending almost all of each year's allocation, mostly on staff. The same three
 of the law's four allowed uses lead every year: health and safety first, then well-rounded education and smaller
-classes. By the law's list, that category covers student mental and behavioral health and school health professionals,
-among other health and safety uses, which fits the first of the law's two purposes (meeting students' mental or
+classes. (The department reports six spending categories, adding community engagement and administration.)
+
+By the law's list, health and safety covers student mental and behavioral health and school health professionals,
+among other health and safety uses. That fits the first of the law's two purposes (meeting students' mental or
 behavioral health needs; the second is raising academic achievement). The reports don't break the category down
 further, but in 2021-22, 19.3% of the licensed positions the account funded were mental health professionals or school
 counselors (source below).
+
+<!-- site: visual sia-spending-2024-25 -->
 
 ### What the results can and can't show
 
@@ -162,7 +166,7 @@ funding changes outcomes bear on that.
   2020 special session because of COVID-19's effect on the Corporate Activity Tax
   [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13].
 - **Health and safety has been the largest category every year:** 41.7% of the allocation in 2020-21, and of
-  spending 33.9% in 2021-22, 36.7% in 2022-23, 35.7% in 2023-24 and 33.5% ($184.9 million) in 2024-25.
+  spending 33.9% in 2021-22, 36.7% in 2022-23, 35.7% in 2023-24 and 33.5% in 2024-25.
   Well-rounded education and smaller classes come next [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13]
   [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]
   [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].
