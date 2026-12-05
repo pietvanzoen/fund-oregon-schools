@@ -46,8 +46,8 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 4. **Assumptions.** An estimate or forecast carries its main assumption in the same sentence or the next, or says it
    rests on assumptions and links to where they're listed.
 5. **Answer first.** The first sentence of each new or changed section says where things stand.
-   A topic file's `## Analysis` comes first on the page, so it reads on its own: it points to the evidence with one
-   `Sources: [Section ↓](#anchor)` line per subsection (never "above", never "(see … below)"), and doesn't lean on a
+   A topic file's `## Analysis` comes first on the page, so it reads on its own: it cites source facts inline with chips (never "above", never "(see … below)"; flag a
+   source chip on our own inference), and doesn't lean on a
    figure or term that only the sections under it introduce. Flag side details that belong in "What the sources
    say", text that repeats a chart on the page, and an absence noted where none would be expected (`STYLE.md`).
 6. **References and terms.** Every "it", "this", "they" and "the fund" has one clear referent. Abbreviations and

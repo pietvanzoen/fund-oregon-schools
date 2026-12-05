@@ -61,11 +61,11 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     not archived yet.
   - **Charts:** don't repeat in text what a chart on the page shows. Keep the sentence that answers the
     subsection's question, and say what the chart can't (an assumption, a gap).
-  - **Pointers to the evidence:** each `###` subsection starts with one line, `Sources: [Section ↓](#anchor)`, naming
-    the "What the sources say" subsections it draws on; a lead paragraph before the first `###` gets one after it.
-    The site shows these lines small and muted. A list item that draws on a different section ends with
-    `([Section ↓](#anchor))`. No "(see … below)". Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
-    `adr/20261202-1937-analysis-points-to-sources-per-subsection.md`.
+  - **Citations in the analysis:** cite each source fact inline, with the tag its line under "What the sources say"
+    uses, right after the fact and before the comma or period. Tags back to back show as one chip. Put no source
+    chip on our own reading ("by our count", "most likely"), and no "Sources:" lines or "(see … below)" pointers.
+    Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
+    `adr/20261205-2215-analysis-cites-sources-inline.md`.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
   sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py` warns
