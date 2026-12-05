@@ -24,16 +24,18 @@ pct = lambda a, b: round(100 * a / b, 1)
 out = []
 for b in ("2025_27", "2027_29"):
     p = b.replace("_", "-")
-    out.append((
-        f"pit_share_gross_gf_{b}",
-        pct(rev[f"oea-{p}-pit"], rev[f"oea-{p}-gross"]),
-        "%",
-        "derived",
-        f"Personal income taxes as a share of gross General Fund revenue, {p}",
-        "personal income taxes / gross General Fund revenue",
-        f"{DATA}: oea-{p}-pit, oea-{p}-gross",
-        "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
-    ))
+    out.append(
+        (
+            f"pit_share_gross_gf_{b}",
+            pct(rev[f"oea-{p}-pit"], rev[f"oea-{p}-gross"]),
+            "%",
+            "derived",
+            f"Personal income taxes as a share of gross General Fund revenue, {p}",
+            "personal income taxes / gross General Fund revenue",
+            f"{DATA}: oea-{p}-pit, oea-{p}-gross",
+            "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
+        )
+    )
 
 state = frm["lfo-2025-27-state"]
 for key, label in (
@@ -41,60 +43,70 @@ for key, label in (
     ("lottery", "Lottery Funds"),
     ("other-funds", "Other Funds"),
 ):
-    out.append((
-        f"ssf_2025_27_share_{key.replace('-', '_')}",
-        pct(frm[f"lfo-2025-27-{key}"], state),
-        "%",
-        "derived",
-        f"{label} as a share of the 2025-27 State School Fund (state formula resources)",
-        f"{label} / total state resources",
-        f"{FORMULA}: lfo-2025-27-{key}, lfo-2025-27-state",
-        "",
-    ))
+    out.append(
+        (
+            f"ssf_2025_27_share_{key.replace('-', '_')}",
+            pct(frm[f"lfo-2025-27-{key}"], state),
+            "%",
+            "derived",
+            f"{label} as a share of the 2025-27 State School Fund (state formula resources)",
+            f"{label} / total state resources",
+            f"{FORMULA}: lfo-2025-27-{key}, lfo-2025-27-state",
+            "",
+        )
+    )
 
-out.append((
-    "ssf_gf_share_of_gf_appropriations_2025_27",
-    pct(frm["lfo-2025-27-general-fund"], rev["oea-2025-27-appropriations"]),
-    "%",
-    "est",
-    "General Fund in the 2025-27 State School Fund as a share of all 2025-27 General Fund appropriations",
-    "State School Fund General Fund / General Fund appropriations",
-    f"{FORMULA}: lfo-2025-27-general-fund; {DATA}: oea-2025-27-appropriations",
-    "both figures are as adopted in 2025: the fund's General Fund from the Legislative Fiscal Office's formula revenue table, appropriations from the forecast's close-of-session column",
-))
+out.append(
+    (
+        "ssf_gf_share_of_gf_appropriations_2025_27",
+        pct(frm["lfo-2025-27-general-fund"], rev["oea-2025-27-appropriations"]),
+        "%",
+        "est",
+        "General Fund in the 2025-27 State School Fund as a share of all 2025-27 General Fund appropriations",
+        "State School Fund General Fund / General Fund appropriations",
+        f"{FORMULA}: lfo-2025-27-general-fund; {DATA}: oea-2025-27-appropriations",
+        "both figures are as adopted in 2025: the fund's General Fund from the Legislative Fiscal Office's formula revenue table, appropriations from the forecast's close-of-session column",
+    )
+)
 
 with open(os.path.join(ROOT, "analysis", TITLE_I), newline="", encoding="utf-8") as f:
     title_i = sum(int(r["allocation_revised_feb_2026"]) for r in csv.DictReader(f))
-out.append((
-    "title_ia_2025_26_total_m",
-    round(title_i / 1e6, 1),
-    "$M",
-    "derived",
-    "Title I, Part A allocations to Oregon school districts, 2025-26 (revised final, February 2026)",
-    "sum of every district's revised final allocation",
-    f"{TITLE_I}: all rows",
-    "",
-))
-out.append((
-    "idea_2025_26_total_m",
-    round(rev["ode-2025-26-idea-611-gross"] + rev["ode-2025-26-idea-619-gross"], 1),
-    "$M",
-    "derived",
-    "IDEA Part B awards to Oregon districts and state-run programs, 2025-26 final (Section 611 plus Section 619, gross totals)",
-    "Section 611 gross total + Section 619 gross total",
-    f"{DATA}: ode-2025-26-idea-611-gross, ode-2025-26-idea-619-gross",
-    "",
-))
-out.append((
-    "idea_2025_26_net_districts_m",
-    round(rev["ode-2025-26-idea-611-net"] + rev["ode-2025-26-idea-619-net"], 1),
-    "$M",
-    "derived",
-    "IDEA Part B net awards to Oregon school districts, 2025-26 final (Section 611 plus Section 619)",
-    "Section 611 net award to school districts + Section 619 net award to school districts",
-    f"{DATA}: ode-2025-26-idea-611-net, ode-2025-26-idea-619-net",
-    "",
-))
+out.append(
+    (
+        "title_ia_2025_26_total_m",
+        round(title_i / 1e6, 1),
+        "$M",
+        "derived",
+        "Title I, Part A allocations to Oregon school districts, 2025-26 (revised final, February 2026)",
+        "sum of every district's revised final allocation",
+        f"{TITLE_I}: all rows",
+        "",
+    )
+)
+out.append(
+    (
+        "idea_2025_26_total_m",
+        round(rev["ode-2025-26-idea-611-gross"] + rev["ode-2025-26-idea-619-gross"], 1),
+        "$M",
+        "derived",
+        "IDEA Part B awards to Oregon districts and state-run programs, 2025-26 final (Section 611 plus Section 619, gross totals)",
+        "Section 611 gross total + Section 619 gross total",
+        f"{DATA}: ode-2025-26-idea-611-gross, ode-2025-26-idea-619-gross",
+        "",
+    )
+)
+out.append(
+    (
+        "idea_2025_26_net_districts_m",
+        round(rev["ode-2025-26-idea-611-net"] + rev["ode-2025-26-idea-619-net"], 1),
+        "$M",
+        "derived",
+        "IDEA Part B net awards to Oregon school districts, 2025-26 final (Section 611 plus Section 619)",
+        "Section 611 net award to school districts + Section 619 net award to school districts",
+        f"{DATA}: ode-2025-26-idea-611-net, ode-2025-26-idea-619-net",
+        "",
+    )
+)
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
