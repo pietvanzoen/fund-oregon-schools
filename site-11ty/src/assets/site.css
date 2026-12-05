@@ -450,6 +450,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .steps-seg{display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
 .steps-seg--0{background:var(--muted);color:var(--white)}.steps-seg--1{background:#c9d3da;color:var(--ink);border-left:2px solid var(--deep)}
 .steps-key{font-size:13px;color:var(--muted);margin:6px 0 0}
+.steps-more{background:var(--ground);border-radius:10px;padding:2px 16px 10px;margin:4px 0 8px;font-size:15px}
+.steps-more summary{cursor:pointer;color:var(--blue);text-decoration:underline;min-height:44px;display:flex;align-items:center}
+.steps-more .steps-table{background:var(--white)}
 .steps-pair{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}

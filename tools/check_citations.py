@@ -558,9 +558,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if not v.get("steps"):
             errors.append(f"{rel}: a steps visual needs steps")
         table = v.get("table")  # a reference table collapsed under the steps: rows and a citation, no equation
-        if table and not table.get("summary"):
+        if table is not None and not isinstance(table, dict):
+            errors.append(f"{rel}: table must be an object")
+            table = None
+        if table is not None and not table.get("summary"):
             errors.append(f"{rel}: the table needs a summary, the line readers tap to open it")
-        for n, st in [*enumerate(v.get("steps") or [], 1)] + ([("table", table)] if table else []):
+        for n, st in [*enumerate(v.get("steps") or [], 1)] + ([("table", table)] if table is not None else []):
             if n != "table" and (not st.get("title") or not st.get("equation") or not st.get("rows")):
                 errors.append(f"{rel}: step {n} needs a title, an equation and rows")
             if n == "table" and not st.get("rows"):

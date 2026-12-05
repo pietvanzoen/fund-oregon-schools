@@ -257,11 +257,11 @@
     }
   ],
   "table": {
-    "summary": "Who gets extra weight",
+    "summary": "How much each kind of student, district or school counts for",
     "head": [
       "Category",
       "Extra weight",
-      "Counts as"
+      "Each counts as"
     ],
     "rows": [
       {
@@ -314,30 +314,30 @@
         ]
       },
       {
-        "label": "Elementary-only district",
+        "label": "Student in an elementary-only district",
         "cells": [
           "{data/student_weights/elementary-district:extra_weight}",
           "{data/student_weights/elementary-district:counts_as}"
         ]
       },
       {
-        "label": "Union high school district",
+        "label": "Student in a union high school district",
         "cells": [
           "{data/student_weights/union-high-district:extra_weight}",
           "{data/student_weights/union-high-district:counts_as}"
         ]
       },
       {
-        "label": "Remote small school",
+        "label": "Student in a remote small school",
         "cells": [
           "varies",
-          "varies"
+          ""
         ]
       }
     ],
     "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]",
     "notes": [
-      "Students in some categories count as more than one student, and a few count as less, depending also on the kind of district or school. The extra weight for special education stops at {data/formula_example/sped-cap} of a district's average daily membership without the Department of Education's approval [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]."
+      "Students in some categories count as more than one student, and a few count as less, depending also on the kind of district or school [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]."
     ]
   }
 }

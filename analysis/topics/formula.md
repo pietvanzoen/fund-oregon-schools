@@ -66,8 +66,10 @@ service districts, federal money included, the state share was 59.4% in the 2024
 
 Sources: [One district's grant, worked through ↓](#one-districts-grant-worked-through)
 
-The diagram follows Molalla River School District 35 through the formula with the Oregon Department of Education's
-2026-27 estimate, from its weighted students to its State School Fund grant.
+In the Oregon Department of Education's Nov. 16, 2026, estimate for Molalla River School District 35 in Clackamas
+County, the state covers $24.77 million of the district's $36.86 million in 2026-27 formula revenue, and local
+revenue, mostly property taxes, the other $12.09 million. The high-cost disability grant isn't included. The diagram
+follows each step, from the district's weighted students to its State School Fund grant.
 
 <!-- site: visual formula-worked-example -->
 
@@ -90,12 +92,6 @@ The diagram follows Molalla River School District 35 through the formula with th
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
-
-### One district's grant, worked through
-
-- The Oregon Department of Education's 2026-27 estimate for Molalla River School District 35 shows each step of the
-  formula, from weighted students to the district's State School Fund grant
-  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
 
 ### Formula revenue: state and local
 
@@ -136,6 +132,14 @@ The diagram follows Molalla River School District 35 through the formula with th
   revenues accounted for 59.4 percent of operating revenues for Oregon school districts and education service
   districts, while local revenues accounted for 31.4 percent"; federal revenue was 7.7%
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
+
+### One district's grant, worked through
+
+- The Oregon Department of Education's 2026-27 estimate for Molalla River School District 35 in Clackamas County (Nov.
+  16, 2026) gives formula revenue of $36,855,302.58, the General Purpose Grant plus the transportation grant; local
+  revenue of $12,085,451.76; and a State School Fund grant of $24,769,850.82, the formula revenue minus the local
+  revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The district page leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The department's breakout of the
+  district's weighted students is on another page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
 
 ### Who handles formula bills
 
