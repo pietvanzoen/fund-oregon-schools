@@ -1,6 +1,6 @@
 # Guides write their own cited step text and link the topic page
 
-Status: accepted (2026-12-05, PR #TBD)
+Status: accepted (2026-12-05, PR #321)
 
 Supersedes part of [20261128-0005-guides-built-from-topic-summaries.md](20261128-0005-guides-built-from-topic-summaries.md): the placed topic summaries.
 
