@@ -682,7 +682,7 @@ function stepsHtml(v, here) {
       )
       .join("")}</ol>` +
     (v.table // a reference table for every district, collapsed under the steps
-      ? `<details class="steps-more"><summary>${esc(v.table.summary)}</summary>${table(v.table)}${(v.table.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(v.table) : ""}</details>`
+      ? `<details class="viz-fns steps-more"><summary>${esc(v.table.summary)}</summary>${table(v.table)}${(v.table.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(v.table) : ""}</details>`
       : "")
   );
 }
