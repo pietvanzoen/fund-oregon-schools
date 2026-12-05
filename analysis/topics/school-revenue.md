@@ -178,8 +178,8 @@ revenue over time.
   Legislative Revenue Office says: "Local option revenue is limited to the least of (1) the district Measures 5 and
   50 tax gap, (2) 25% of formula revenue or (3) $2,000 per weighted student. The $2,000 is indexed to increase 3% per
   year beginning in 2018-19" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
-- "School districts may ask voters to approve temporary local option levies" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. The Department of Revenue's 2009
-  history of property taxation says local option taxes are "the only way taxing districts can raise operating revenue beyond the permanent rate
+- "School districts may ask voters to approve temporary local option levies" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. The Department of Revenue's history of
+  property taxation, revised June 2009 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.1], says local option taxes are "the only way taxing districts can raise operating revenue beyond the permanent rate
   amount" and that voters at the local level must approve them [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4].
 - For State School Fund distributions, a district's local revenue doesn't include its local option revenue up to a
   cap, the least of what the levy raised, 25% of its general purpose, transportation and high-cost disability grants,
