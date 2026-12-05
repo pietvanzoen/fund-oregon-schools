@@ -17,13 +17,6 @@ share over time), #136 (federal H.R. 1 effects).
 
 ## Analysis
 
-State money paid for most of the day-to-day operations of Oregon's school districts and education service districts
-in the 2024-25 school year, local money for about three-tenths and federal money for under a tenth. The state's part
-comes mainly from the General Fund, a state budget account, and the General Fund comes mainly from personal income
-taxes.
-
-Sources: [Operating revenue by source ↓](#operating-revenue-by-source) · [The State School Fund by fund type ↓](#the-state-school-fund-by-fund-type) · [General Fund revenue ↓](#general-fund-revenue)
-
 ### State, local and federal shares
 
 Sources: [Operating revenue by source ↓](#operating-revenue-by-source)
@@ -41,7 +34,7 @@ state share is higher on that count. The [funding formula page](formula.md) cove
 
 Sources: [The State School Fund by fund type ↓](#the-state-school-fund-by-fund-type) · [Student Success Act money outside the fund ↓](#student-success-act-money-outside-the-fund)
 
-Of the $11.36 billion State School Fund as adopted for 2025-27, the General Fund was 86.9%
+Of the $11.36 billion State School Fund as adopted for 2025-27, the General Fund, a state budget account, was 86.9%
 [DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds were 5.3%
 [DER:school_revenue/ssf_2025_27_share_lottery], and Other Funds, state revenue restricted to set purposes, were 7.8%
 [DER:school_revenue/ssf_2025_27_share_other_funds]. Almost all of the Other Funds are the transfer from the Fund for
