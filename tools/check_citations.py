@@ -548,8 +548,47 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if x.get("open"):
                 continue  # a path no archived source confirms, drawn as open (the maintainer chose to keep it)
             cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
+    elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
+        x, series = v.get("x") or [], v.get("series") or []
+        if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
+            errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
+        if len(x) < 3 or len(set(x)) != len(x):
+            errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
+        if not 1 <= len(series) <= 4:
+            errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        units = set()
+        for s in series:
+            label, points = s.get("label") or "", s.get("points") or []
+            if not label or len(label) > 24:
+                errors.append(
+                    f"{rel}: series {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                )
+            if len(points) != len(x):
+                errors.append(f"{rel}: series {label!r} has {len(points)} points for {len(x)} x labels")
+            if sum(p is not None for p in points) < 2:
+                errors.append(f"{rel}: series {label!r} needs at least 2 points")
+            for p in points:
+                if p is not None:
+                    value(p, "point", s.get("column"))
+                if str(p).startswith("derived/"):
+                    topic, _, did = p[len("derived/") :].partition("/")
+                    units.add((derived.get(topic, {}).get(did) or {}).get("unit"))
+            if None in points and not s.get("gap"):
+                errors.append(f"{rel}: series {label!r} has a gap (null point) and needs a `gap` note saying why")
+            if s.get("gap"):
+                refs_in(s["gap"])
+                cited.append((f"series {label!r} gap", s["gap"]))
+        if len(units) > 1:
+            errors.append(
+                f"{rel}: derived points mix units ({', '.join(sorted(map(str, units)))}); one chart, one unit"
+            )
+        for n in v.get("notes", []):
+            refs_in(n)
+        for gone in ("bars", "panels", "line", "annotation"):
+            if gone in v:
+                errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
     else:
-        errors.append(f"{rel}: kind must be bars, pie or flow")
+        errors.append(f"{rel}: kind must be bars, pie, line or flow")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
