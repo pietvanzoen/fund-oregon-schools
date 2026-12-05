@@ -24,8 +24,10 @@ education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf 
 no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis [NEWS:NEWS-2026-katu-kotek-pps-1], with
 no design, cost or timeline, and she framed it as a longer conversation [NEWS:NEWS-2026-katu-kotek-pps-1].
 
-If a formula change is proposed in 2027, it would go to the House Education Committee and the Senate Committee on
-Education, and its money to the Ways and Means Education Subcommittee, so their 2027 chairs matter. On Nov. 22, 2026,
+In 2024, House Bill 4079, which would have removed the special education cap, was heard in the House Committee On
+Education [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1], and the Ways and Means Education Subcommittee takes up the State School Fund budget bill [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]. A formula
+change proposed in 2027 would likely take the same path, starting in the House or Senate education committee, so their
+2027 chairs and the subcommittee's matter. On Nov. 22, 2026,
 a web search of oregonlegislature.gov found no 2027 committee assignment memos, only 2026 ones; they're to be archived
 once they are posted. Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock Creek), the
 2026 Senate co-chair of the Education Subcommittee [SRC:legislature/members/sollman.html]
@@ -164,6 +166,9 @@ follows each step, from the district's weighted students to its State School Fun
 
 ### Who handles formula bills
 
+- House Bill 4079 (2024) would have removed "the cap on special education weights in the State School Fund
+  distribution formula for school districts". The House Committee On Education voted 7-0 on Feb. 7, 2024, "Do pass
+  and be referred to Revenue by prior reference" [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1].
 - Senate Democrats chose Sen. Rob Wagner, D-District 19 (Lake Oswego, Tualatin, West Linn, S/SW Portland), to run again
   for Senate President, and named Sen. Kate Lieber, D-District 14
   (Beaverton & Southwest Portland), co-chair of the full Joint Committee on Ways and Means, the Legislature's budget

@@ -44,8 +44,7 @@ and don't say why they differ; the shares here use the adopted amounts.
 
 General Fund money in the State School Fund was 26.4% of all General Fund appropriations in the 2025-27 budget, by
 our estimate [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27]. The share uses both amounts as adopted
-in 2025 [SRC:fiscal/oea/2026-12_forecast.pdf p.29]; the December 2026 revenue forecast, released Nov. 18, 2026 [SRC:fiscal/oea/2026-12_forecast.pdf p.1], gives a higher current appropriations figure [SRC:fiscal/oea/2026-12_forecast.pdf p.29]. The rest of the General Fund pays for every other state
-program it supports.
+in 2025 [SRC:fiscal/oea/2026-12_forecast.pdf p.29]; the December 2026 revenue forecast, released Nov. 18, 2026 [SRC:fiscal/oea/2026-12_forecast.pdf p.1], gives a higher current appropriations figure [SRC:fiscal/oea/2026-12_forecast.pdf p.29].
 
 Most Corporate Activity Tax money goes around the State School Fund, not into it. In the 2025-27 budget, after the
 transfer to the fund, the Student Investment Account was allocated about $1.1 billion, the Statewide Education
@@ -68,10 +67,10 @@ above theirs, which would send $71 million to education in 2027-29 if the foreca
 
 ### Local money
 
-Local money is mostly property taxes, limited by Measures 5 and 50, plus small state and county funds that the
-formula counts as local [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. The formula subtracts each district's local revenue from what the district is due, so more
+Local money is mostly property taxes, limited by Measures 5 and 50 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59], plus small state and county funds that the
+formula counts as local [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. The formula subtracts each district's local revenue from what the district is due [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59], so more
 property tax means a smaller State School Fund grant for a district that gets one, not more money in all. A local
-option levy, an extra property tax a district's voters approve, is the exception. Up to a cap, the formula leaves
+option levy, an extra property tax a district's voters approve [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4], is the exception. Up to a cap, the formula leaves
 levy money out of local revenue [SRC:legislature/ors/ors327.html]. The [Measures 5 and 50 page](measures-5-and-50.md) covers the limits and the levy cap.
 
 ### Federal money
@@ -173,10 +172,14 @@ revenue over time.
   [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - The 2025-27 formula counts $5,618.7 million of local resources, $5,383.1 million of it net property taxes
   [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
-- A district's state grant is its formula amount reduced by its local revenue. On what a levy may raise, the
+- The state's share of school formula operating revenue rose from about 30% before Measure 5 (1990) to about 70% after
+  Measure 50 (1997): "State revenue replaced reduced local revenue because of these property tax limitations" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
+- A district's state grant is its formula amount reduced by its local revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. On what a levy may raise, the
   Legislative Revenue Office says: "Local option revenue is limited to the least of (1) the district Measures 5 and
   50 tax gap, (2) 25% of formula revenue or (3) $2,000 per weighted student. The $2,000 is indexed to increase 3% per
   year beginning in 2018-19" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
+- Local option taxes are "the only way taxing districts can raise operating revenue beyond the permanent rate
+  amount", and voters at the local level must approve them [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4].
 - For State School Fund distributions, a district's local revenue doesn't include its local option revenue up to a
   cap, the least of what the levy raised, 25% of its general purpose, transportation and high-cost disability grants,
   or $2,000 per weighted student raised 3% a year [SRC:legislature/ors/ors327.html].

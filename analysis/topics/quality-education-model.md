@@ -122,7 +122,7 @@ the figures here and below.
 ### If the model is changed or replaced
 
 Senate Bill 1555 (2026), the joint committee's bill to move the cost model to the Legislature's research office, did
-not pass [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4], so the Quality Education Commission and the model remain in law, and the 2026 model is the commission's
+not pass [SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4], so the Quality Education Commission and the model remain in law [SRC:legislature/ors/ors327.html], and the 2026 model is the commission's
 estimate on record for 2027-29. Of the comparison figures on this page, the full model and the status quo are the
 model's scenarios; they would lose their standing as the state's benchmark if the model were replaced. The current
 service level, the adopted 2025-27 amount and the governor's 2027-29 recommended budget do not depend on it.
@@ -350,7 +350,11 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   Education Appropriation and the Quality Education Commission [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1] by repealing sections 171.857
   and 327.500 of the Oregon Revised Statutes, among others, on Jan. 1, 2027 [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.19]; those are
   the statutes for the Committee on Public Education Appropriation and the Quality Education Commission
-  [SRC:legislature/ors/ors171.html] [SRC:legislature/ors/ors327.html]. Because it did not pass, both remain in law.
+  [SRC:legislature/ors/ors171.html] [SRC:legislature/ors/ors327.html].
+- **Still in law.** The 2025 edition of ORS chapter 327 establishes the Quality Education Commission (ORS 327.500)
+  and says that "each biennium the Quality Education Commission shall determine the amount of moneys sufficient to
+  ensure that the state's system of kindergarten through grade 12 public education meets the quality goals" (ORS
+  327.506) [SRC:legislature/ors/ors327.html].
 - **How often.** A new cost model at least once every eight years; in the two-year budget periods between, the
   Department of Administrative Services would have updated the model's cost estimates for inflation and other costs,
   consistent with how the governor's budget is prepared [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.3].
