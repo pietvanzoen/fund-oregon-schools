@@ -235,7 +235,7 @@ const visuals = Object.fromEntries(
 );
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
-    kind: v.kind === "flow" ? "Diagram" : "Chart",
+    kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
     icon: "calc",
     title: v.title,
     url: `/visuals/${v.id}/`,
@@ -250,7 +250,7 @@ function rowOf(v, ref, column = v.column) {
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
   return der
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
-    : { value: r[column], unit: v.unit, cite: r.source };
+    : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit
 }
 const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
@@ -259,6 +259,11 @@ const money = (r) =>
     : `$${thousands(String(r.value))}${{ $M: " million", $B: " billion", $: "" }[r.unit] ?? ` ${r.unit}`}`; // unit "$": whole dollars
 // On a bar and in the gridline note, whole dollars of $1 million or more read as millions ($184.9 million); the text
 // version keeps money()'s exact figure. A gridline step is a round number, so it drops the decimal ($50 million)
+// A row's value with thousands separators and the row's own decimals, for tables that name the unit once
+const plainNum = (value) => {
+  const d = (String(value).split(".")[1] || "").length;
+  return Number(value).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+};
 const barMoney = (r, step = false) =>
   r.unit === "$" && Math.abs(Number(r.value)) >= 1e6
     ? `$${(Number(r.value) / 1e6).toFixed(step ? 0 : 1)} million`
@@ -277,6 +282,32 @@ const fill = (v, text) =>
     const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
     return money(rowOf(v, row, column));
   });
+// A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
+// the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
+// a negative figure gets a minus sign before the $ (−$41.75)
+const STEP_REF = /\{((?:data|derived)\/[^}|:]+)(?::([\w-]+))?(?:\|([^}]*))?\}/g;
+function figure(r, spec = "") {
+  const m = spec.match(/^([M#]?)(\d?)$/);
+  if (!m) throw new Error(`bad display spec |${spec}`);
+  const [, mode, d] = m;
+  const n = Number(r.value);
+  const abs =
+    mode === "M" ? (Math.abs(n) / 1e6).toFixed(d || 2) : d ? Math.abs(n).toFixed(d) : String(r.value).replace(/^-/, "");
+  const s = `${n < 0 ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
+  if (mode === "M" || r.unit === "$M") return `${s} million`;
+  if (mode === "#" || !r.unit || r.unit === "$") return s;
+  return r.unit === "%" ? `${s}%` : `${s} ${r.unit}`;
+}
+const stepRefs = (text) => [...(text || "").matchAll(STEP_REF)];
+const fillStep = (v, text) =>
+  (text || "").replace(STEP_REF, (_, ref, column, spec) => figure(rowOf(v, ref, column || "value"), spec));
+// Every text in a step, and the rows its bar points to
+const stepTexts = (st) => [
+  ...st.equation,
+  ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])]),
+  ...(st.notes || []),
+  st.bar?.label || "",
+];
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -287,12 +318,35 @@ const visualTags = (v) => [
     [
       ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref, x.column ?? b.column).cite)),
       ...(v.bars || []).map((b) => b.note || ""),
+      ...(v.series || []).flatMap((x) => [
+        ...lineRows(v, x)
+          .filter(Boolean)
+          .map((r) => r.cite),
+        x.gap || "",
+      ]),
       ...[v.total, ...(v.groups || []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share]))]
         .filter(Boolean)
         .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
+      ...(v.steps || []).flatMap((st) => [
+        st.cite,
+        ...(st.notes || []),
+        ...stepTexts(st)
+          .flatMap(stepRefs)
+          .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+        ...(st.bar?.parts || []).map((x) => rowOf(v, x.ref, "value").cite),
+      ]),
+      ...(v.table
+        ? [
+            v.table.cite,
+            ...(v.table.notes || []),
+            ...stepTexts({ equation: [], ...v.table })
+              .flatMap(stepRefs)
+              .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+          ]
+        : []),
     ].flatMap(tagsIn),
   ),
 ];
@@ -355,7 +409,7 @@ function barsHtml(v, here) {
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here
@@ -402,11 +456,7 @@ function pieHtml(v, here) {
   const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
   // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
   // it would print as 0.0%, so it shows as <0.1%
-  const num = (ref) => {
-    const raw = String(rowOf(v, ref).value);
-    const d = (raw.split(".")[1] || "").length;
-    return Number(raw).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-  };
+  const num = (ref) => plainNum(rowOf(v, ref).value);
   const pct = (x) => {
     if (!x.share) return "";
     const n = Number(rowOf(v, x.share).value);
@@ -439,6 +489,145 @@ function pieHtml(v, here) {
       (here
         ? `<h3 class="viz-notes-title">Notes</h3>${notes}`
         : `<details class="viz-fns"><summary>Notes</summary>${notes}</details>`))
+  );
+}
+
+// Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
+// dots, value labels and x labels are HTML placed by percentage, so text keeps its size on a phone. Each line is named at
+// its end with its last value and shows its first value at its start; a dash pattern is the second cue, colour the third.
+// A null point is a gap: the line breaks. Hovering a dot shows its value where the chart is wide enough to aim at one.
+// Under the plot, one section is the text version (a table of every value) and the notes
+const LINE_H = 240; // the plot's height in px, at every width
+const lineRows = (v, s) => s.points.map((ref) => (ref ? rowOf(v, ref, s.column) : null));
+function lineHtml(v, here) {
+  const n = v.x.length;
+  const rows = v.series.map((s) => lineRows(v, s));
+  const max = Math.max(
+    ...rows
+      .flat()
+      .filter(Boolean)
+      .map((r) => Number(r.value)),
+  );
+  // gridlines: a step of 1, 2 or 5 times a power of ten, at most six lines, the scale ending on one
+  const mag = 10 ** Math.floor(Math.log10(max / 5));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 5);
+  const top = Math.ceil(max / step) * step;
+  const X = (i) => (n === 1 ? 0 : (i / (n - 1)) * 100);
+  const Y = (r) => (1 - Number(r.value) / top) * 100;
+  const xLabel = (x) => esc(x).replace(/(\d)-(\d)/g, "$1‑$2");
+  const grid = Array.from(
+    { length: Math.round(top / step) + 1 },
+    (_, k) => `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
+  ).join("");
+  const paths = rows
+    .map((rs, j) => {
+      let pen = false;
+      const d = rs
+        .map((r, i) => {
+          const seg = r ? `${pen ? "L" : "M"}${(X(i) * 10).toFixed(1)} ${(Y(r) * 10).toFixed(1)}` : "";
+          pen = Boolean(r);
+          return seg;
+        })
+        .join("");
+      return `<path class="viz-line-s${j + 1}" d="${d}"/>`;
+    })
+    .join("");
+  // a dot's value opens left in the right third and below in the top quarter, so it stays inside the chart
+  const dots = rows
+    .map((rs, j) =>
+      rs
+        .map((r, i) =>
+          r
+            ? `<span class="viz-line-dot viz-line-s${j + 1}${X(i) > 66 ? " viz-line-dot--r" : ""}${Y(r) < 25 ? " viz-line-dot--low" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(r).toFixed(2)}%">` +
+              `<span class="viz-line-tip">${esc(v.series[j].label)}, ${xLabel(v.x[i])}: ${esc(barMoney(r))}</span></span>`
+            : "",
+        )
+        .join(""),
+    )
+    .join("");
+  // Labels pushed apart so none overlap. The plot has a fixed height, so positions are in px; a label's height is
+  // estimated from its words (about 12 characters fit a line of the end column) plus a line for its value
+  const spread = (items, gap) => {
+    items.sort((a, b) => a.y - b.y);
+    const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
+    for (let i = 1; i < items.length; i++)
+      items[i].y = Math.max(items[i].y, items[i - 1].y + d(items[i - 1], items[i]));
+    for (let i = items.length - 1; i >= 0; i--)
+      items[i].y = Math.min(items[i].y, i === items.length - 1 ? LINE_H : items[i + 1].y - d(items[i], items[i + 1]));
+    return items;
+  };
+  const wrapped = (t) => {
+    let lines = 1;
+    let len = 0;
+    for (const w of t.split(" ")) {
+      if (len && len + w.length >= 12) [lines, len] = [lines + 1, 0];
+      len += w.length + 1;
+    }
+    return lines;
+  };
+  const ends = rows.map((rs) => rs.findLastIndex(Boolean));
+  const firsts = rows.map((rs) => rs.findIndex(Boolean));
+  const endLabels = spread(
+    rows.map((rs, j) => ({ j, y: (Y(rs[ends[j]]) / 100) * LINE_H, h: (wrapped(v.series[j].label) + 1) * 16 })),
+  )
+    .map(
+      ({ j, y }) =>
+        `<span class="viz-line-end" style="top:${y.toFixed(0)}px"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
+        `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(barMoney(rows[j][ends[j]]))}</span></span></span>`,
+    )
+    .join("");
+  // a first value sits about 6-22px above its point; it's left out where it would cover another line's first point
+  const firstY = (j) => (Y(rows[j][firsts[j]]) / 100) * LINE_H;
+  const startLabels = spread(
+    rows.map((_, j) => ({ j, y: firstY(j) })),
+    17,
+  )
+    .filter(
+      ({ j, y }) => !rows.some((_, k) => k !== j && firsts[k] === firsts[j] && firstY(k) > y - 26 && firstY(k) < y - 2),
+    )
+    .map(
+      ({ j, y }) =>
+        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(firsts[j]).toFixed(2)}%">${esc(barMoney(rows[j][firsts[j]]))}</span>`,
+    )
+    .join("");
+  // x labels: all when there's room; first, last and up to two between at article width; first and last on a phone
+  const every = Math.ceil((n - 1) / 3);
+  const xs = v.x
+    .map((x, i) => {
+      const cls =
+        i === 0 ? " viz-line-x-first" : i === n - 1 ? " viz-line-x-last" : i % every ? " viz-line-x-minor" : "";
+      return `<span class="viz-line-x${cls}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
+    })
+    .join("");
+  // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
+  const named = rows.flat().find(Boolean).unit !== "$";
+  const unitWords = (u) => ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
+  const cell = (r) => (named ? plainNum(r.value) : money(r));
+  const table =
+    (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
+    `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
+    `${v.series.map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    v.x
+      .map(
+        (x, i) =>
+          `<tr><th scope="row">${esc(x)}</th>${rows.map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
+      )
+      .join("") +
+    `</tbody></table>`;
+  const notes = [
+    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(esc(fill(v, s.gap)))}`),
+    ...(v.notes || []).map((t) => vizLinks(esc(fill(v, t)))),
+  ];
+  const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
+  return (
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
+    `<div class="viz-line-wrap"><div class="viz-line-plot" style="height:${LINE_H}px">${grid}` +
+    `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
+    `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
+    `<div class="viz-line-xs" aria-hidden="true">${xs}</div></div>` +
+    (here
+      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
+      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
   );
 }
 
@@ -565,6 +754,85 @@ function flowSvg(v) {
   );
 }
 
+// A worked example in steps (adr/20261205-0547-worked-example-steps-from-data-rows.md): each step an equation in boxes,
+// then the example district's figures as a calculation table, one labelled operation per row with the result in bold.
+// Plain HTML, so it reflows on phones and screen readers read the tables; every figure is filled from a row
+const STEP_OPS = new Set(["+", "−", "×", "="]);
+function stepsHtml(v, here) {
+  const f = (t) => vizLinks(esc(fillStep(v, t)));
+  // an operator stays on the line of the box after it when the equation wraps
+  const eq = (items) =>
+    `<p class="steps-eq">${items
+      .map((t, i) => {
+        const box = `<span class="steps-box${i === items.length - 1 ? " out" : ""}">${f(t)}</span>`;
+        return STEP_OPS.has(t)
+          ? null
+          : STEP_OPS.has(items[i - 1])
+            ? `<span class="steps-pair"><span class="steps-op">${items[i - 1]}</span> ${box}</span>`
+            : box;
+      })
+      .filter(Boolean)
+      .join(" ")}</p>`;
+  const table = (st) => {
+    const head = st.head || ["Step", "Amount"];
+    const row = (r) =>
+      `<tr${r.style ? ` class="steps-${r.style}"` : ""}><th scope="row">${f(r.label)}</th>` +
+      (r.pending
+        ? `<td class="steps-na" colspan="${head.length - 1}">${esc(r.pending)}</td>`
+        : r.cells.map((c) => `<td>${f(c)}</td>`).join("")) +
+      `</tr>`;
+    return (
+      `<table class="steps-table${st.head ? " steps-cols" : ""}"><thead${st.head ? "" : ' class="vh"'}><tr>` +
+      head
+        .map((h, i) => `<th scope="col">${i || !st.head ? esc(h) : `<span class="vh">${esc(h)}</span>`}</th>`)
+        .join("") +
+      `</tr></thead><tbody>${st.rows.map(row).join("")}</tbody></table>`
+    );
+  };
+  // the step's own citation and those of the rows its table and equation show; notes carry their own
+  const src = (st) => {
+    const tags = [
+      ...new Set(
+        [
+          st.cite,
+          ...[...(st.equation || []), ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
+            .flatMap(stepRefs)
+            .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+        ].flatMap(tagsIn),
+      ),
+    ];
+    return `<p class="steps-src">Sources: ${tags.join(" ")}</p>`;
+  };
+  const bar = (b) => {
+    const parts = b.parts.map((x) => ({ label: x.label, r: rowOf(v, x.ref, "value") }));
+    const label = esc(fillStep(v, b.label));
+    return (
+      `<div class="steps-split"><div class="steps-bar" role="img" aria-label="${label}: ${parts.map((x) => `${esc(x.label)} ${esc(figure(x.r, "M2"))}`).join(", ")}">` +
+      parts
+        .map(
+          (x, i) =>
+            `<span class="steps-seg steps-seg--${i}" style="flex:${Number(x.r.value)}">${esc(x.label)} ${esc(figure(x.r, "M2").replace(" million", "M"))}</span>`,
+        )
+        .join("") +
+      `</div><p class="steps-key">${label}</p></div>`
+    );
+  };
+  return (
+    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    `<ol class="steps">${v.steps
+      .map(
+        (st, i) =>
+          `<li class="steps-step"><h3 class="steps-title"><span class="steps-n" aria-hidden="true">${i + 1}</span>${esc(st.title)}</h3>${eq(st.equation)}` +
+          `<div class="steps-ex"><p class="steps-k">${esc(st.example)}</p>${table(st)}${(st.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(st) : ""}</div>` +
+          `${st.bar ? bar(st.bar) : ""}</li>`,
+      )
+      .join("")}</ol>` +
+    (v.table // a reference table for every district, collapsed under the steps
+      ? `<details class="viz-fns steps-more"><summary>${esc(v.table.summary)}</summary>${table(v.table)}${(v.table.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(v.table) : ""}</details>`
+      : "")
+  );
+}
+
 // One visual, its citation tags left raw for Page.render to turn into chips. On its own page (`here`) it carries its
 // notes and every citation; embedded elsewhere it shows neither and links to that page, so the picture stays readable
 function visualHtml(id, here) {
@@ -573,7 +841,9 @@ function visualHtml(id, here) {
   const body = {
     bars: (v) => barsHtml(v, here),
     pie: (v) => pieHtml(v, here),
+    line: (v) => lineHtml(v, here),
     flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
+    steps: (v) => stepsHtml(v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
@@ -582,12 +852,12 @@ function visualHtml(id, here) {
     (here && v.notes?.length && v.kind === "flow" // a chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here || v.kind !== "flow" // a flow's page lists each step; a chart's labels and notes are its text version
+    (here || v.kind !== "flow" // a flow's page lists each step; a steps visual is its own text version; a chart's labels and notes are its text version
       ? ""
       : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }

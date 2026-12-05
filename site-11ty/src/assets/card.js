@@ -201,7 +201,7 @@
     textContent: `Printed from ${location.href}`,
   });
   document.querySelector(".foot .wrap")?.prepend(src);
-  // Chart notes print open; the reader's own open or closed state comes back after
+  // Chart notes (and a worked example's reference table) print open; the reader's own open or closed state comes back after
   let closed = [];
   addEventListener("beforeprint", () => {
     closed = [...document.querySelectorAll("details.viz-fns:not([open])")];
