@@ -24,7 +24,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); {data/...} and {derived/...} in text point to
+with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A data file with an `id` column needs a unique id on every row.
@@ -444,33 +444,42 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     if len(v.get("description") or "") > DESC_MAX:
         errors.append(f"{rel}: description is {len(v['description'])} characters; search results show about {DESC_MAX}")
     cited = [("note", n) for n in v.get("notes", [])]  # (what, text) that must carry a citation
-    if v.get("kind") == "bars":
-        bars = v.get("bars") or []
-        if not bars or not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a bars visual needs a column, a unit and bars")
-        if "panels" in v:  # adr/20261202-2144-simpler-bar-charts.md: one comparison per chart
-            errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
 
-        def value(ref, what="bar"):  # the number a ref points to, or None
-            if ref.startswith("derived/") and ":" in ref:
-                errors.append(f"{rel}: {what} {ref!r}: derived rows only have `value`; drop the `:column`")
-                return None
-            topic, _, did = ref[len("derived/") :].partition("/")
-            row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
-            try:
-                return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
-            except (TypeError, ArithmeticError):
-                errors.append(
-                    f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
-                    f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
-                )
+    def value(ref, what="bar"):  # the number a ref points to, or None
+        if ref.startswith("derived/") and ":" in ref:
+            errors.append(f"{rel}: {what} {ref!r}: derived rows only have `value`; drop the `:column`")
+            return None
+        topic, _, did = ref[len("derived/") :].partition("/")
+        row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
+        try:
+            return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
+        except (TypeError, ArithmeticError):
+            errors.append(
+                f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
+                f"{'' if ref.startswith('derived/') else ' (data/<file>/<id>, the id column)'}"
+            )
 
-        def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
-            for ref in VISUAL_REF.findall(text or ""):
-                value(ref, "text ref")
+    def adds_up(what, total, parts):  # each figure is rounded: parts and total may each be off by half a unit
+        if parts and None not in parts and total is not None:
+            tol = (len(parts) + 1) * Decimal("0.5").scaleb(total.as_tuple().exponent)
+            if abs(sum(parts) - total) > tol:
+                errors.append(f"{rel}: {what} add up to {sum(parts)}, not {total}")
 
+    def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
+        for ref in VISUAL_REF.findall(text or ""):
+            value(ref, "text ref")
+
+    if v.get("kind") in ("bars", "pie"):
         for n in v.get("notes", []):
             refs_in(n)
+        if not v.get("column") or not v.get("unit"):
+            errors.append(f"{rel}: a {v['kind']} visual needs a column and a unit")
+    if v.get("kind") == "bars":
+        bars = v.get("bars") or []
+        if not bars:
+            errors.append(f"{rel}: a bars visual needs bars")
+        if "panels" in v:  # adr/20261202-2144-simpler-bar-charts.md: one comparison per chart
+            errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
         for b in bars:
             ref, label = b.get("ref", ""), b.get("label")
             if not label or not b.get("group"):
@@ -484,17 +493,37 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref or label}: every part needs a label")
-            # each figure is rounded, so parts and total may each be off by half a unit in the last digit
-            if parts and None not in parts and total is not None:
-                tol = (len(parts) + 1) * Decimal("0.5").scaleb(total.as_tuple().exponent)
-                if abs(sum(parts) - total) > tol:
-                    errors.append(f"{rel}: bar {ref or label}: its parts add up to {sum(parts)}, not {total}")
+            adds_up(f"bar {ref or label}: its parts", total, parts)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
             for gone in ("line", "annotation"):
                 if gone in b:
                     errors.append(f"{rel}: bar {ref or label}: no `{gone}`; our figures go in the page's text")
+    elif v.get("kind") == "pie":  # adr/20261204-1509-pie-charts-with-our-own-css.md
+        groups = v.get("groups") or []
+        if not 1 <= len(groups) <= 2 or any(not 1 <= len(g.get("slices") or []) <= 5 for g in groups):
+            errors.append(f"{rel}: a pie has one or two groups of one to five slices (more don't read at 360px)")
+        sums = []
+        for g in groups:
+            if not g.get("label") or any(not x.get("label") for x in g.get("slices") or []):
+                errors.append(f"{rel}: group {g.get('ref')}: the group and every slice need a label")
+            sums.append(value(g.get("ref", ""), "group"))
+            slices = [value(x.get("ref", ""), "slice") for x in g.get("slices") or []]
+            adds_up(f"group {g.get('ref')}: its slices", sums[-1], slices)
+        whole = value(v["total"], "total") if v.get("total") else None
+        if v.get("total"):
+            adds_up("the groups", whole, sums)
+        for x in groups + [x for g in groups for x in g.get("slices") or []]:
+            if not x.get("share"):
+                continue
+            share, part = value(x["share"], "share"), value(x.get("ref", ""), "slice")
+            if whole is None:
+                errors.append(f"{rel}: {x.get('ref')}: a share needs the pie's `total`")
+            elif None not in (share, part) and abs(share - 100 * part / whole) > Decimal("0.5").scaleb(
+                share.as_tuple().exponent
+            ):
+                errors.append(f"{rel}: {x.get('ref')}: share {share}% isn't its value over the total")
     elif v.get("kind") == "flow":
         cols = v.get("columns")
         if not isinstance(cols, int) or cols < 1:
@@ -524,7 +553,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 continue  # a path no archived source confirms, drawn as open (the maintainer chose to keep it)
             cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     else:
-        errors.append(f"{rel}: kind must be bars or flow")
+        errors.append(f"{rel}: kind must be bars, pie or flow")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:

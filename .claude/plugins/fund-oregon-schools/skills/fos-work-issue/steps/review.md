@@ -49,3 +49,11 @@ They report only. For each finding:
 4. A sentence reworded for clarity can change what it claims. If clarity fixes reword any sentence that states a
    fact, include `fact-check.md` in the next round for those sentences (list their file:line in the prompt), even
    if the fact-checker raised nothing on them.
+
+## The reviewers' smoke test
+
+The three reviewers have a smoke test: a fictional source and topic pages with planted errors and clean controls,
+scored against an answer key. It lives in the maintainer's Claude Project "Oregon Ed Trail", under
+`claude/reviewer-smoke-test/`, not in this repo, because the reviewers read the repo. Rerun it after any change to
+the reviewer prompts, the rules they check against (`.claude/rules/`, `STYLE.md`) or the model they run on. Its
+README says how, and `results.md` there holds each run.

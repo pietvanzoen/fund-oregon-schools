@@ -385,6 +385,79 @@ class CheckCitations(ArchiveTest):
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
 
+    def test_visual_pie(self):
+        # groups inside, slices outside; slices add up to their group and groups to the total, within rounding
+        # (adr/20261204-1509-pie-charts-with-our-own-css.md)
+        self.write(
+            "analysis/data/h.csv",
+            "id,amount_million,source\nt,10.0,[SRC:gov/test_page.html]\ns,7.0,[SRC:gov/test_page.html]\n"
+            "l,3.0,[SRC:gov/test_page.html]\ns1,5.1,[SRC:gov/test_page.html]\ns2,2.0,[SRC:gov/test_page.html]\n"
+            "l1,2.5,[SRC:gov/test_page.html]\nl2,0.5,[SRC:gov/test_page.html]\n",
+        )
+        state = {
+            "ref": "data/h/s",
+            "label": "State",
+            "slices": [{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/s2", "label": "B"}],
+        }
+        local = {
+            "ref": "data/h/l",
+            "label": "Local",
+            "slices": [{"ref": "data/h/l1", "label": "C"}, {"ref": "data/h/l2", "label": "D"}],
+        }
+        ok = {
+            "id": "ok",
+            "kind": "pie",
+            "title": "T",
+            "description": "D",
+            "column": "amount_million",
+            "unit": "million",
+            "total": "data/h/t",
+            "notes": ["Adopted, with {data/h/l2} of D [SRC:gov/test_page.html]."],
+            "groups": [state, local],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        self.write(
+            "analysis/derived/z.csv",
+            "id,value,unit,kind,label,method,inputs,assumptions\ns,70.0,%,derived,S,s / t,data/h.csv,\n"
+            "c,25.0,%,derived,C,l1 / t,data/h.csv,\n",
+        )
+        visual(dict(ok, groups=[dict(state, share="derived/z/s"), local]))  # 7.0 / 10.0 = 70.0%
+        # state's slices are 7.1 against 7.0: within the three half-units of rounding
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        # c is l1's share (2.5 / 10.0 = 25.0%); on l2 (0.5 / 10.0 = 5.0%) it's wrong
+        visual(
+            dict(
+                ok,
+                id="share",
+                groups=[state, dict(local, slices=[local["slices"][0], dict(local["slices"][1], share="derived/z/c")])],
+            )
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "share.json: data/h/l2: share 25.0% isn't its value over the total" in r.stdout, (
+            r.stdout
+        )
+        visual(
+            dict(ok, id="share", total=None, groups=[dict(state, share="derived/z/s"), local])
+        )  # nothing to divide by
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "share.json: data/h/s: a share needs the pie's `total`" in r.stdout, r.stdout
+        self.write("analysis/visuals/share.json", json.dumps(dict(ok, id="share")))
+        wide = dict(local, slices=local["slices"] * 3)  # six slices
+        short = dict(state, slices=[{"ref": "data/h/s1", "label": "A"}, {"ref": "data/h/l2"}])  # 5.6, not 7.0
+        visual(dict(ok, id="bad", total="data/h/s", unit="", notes=["Uncited."], groups=[short, wide]))
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 7, out
+        assert "bad.json: a pie visual needs a column and a unit" in out and "bad.json: note has no citation" in out, (
+            out
+        )
+        assert "a pie has one or two groups of one to five slices" in out, out
+        assert "group data/h/s: the group and every slice need a label" in out, out
+        assert "group data/h/s: its slices add up to 5.6, not 7.0" in out, out  # 5.1 + 0.5
+        assert "group data/h/l: its slices add up to 9.0, not 3.0" in out, out  # (2.5 + 0.5) three times
+        assert "the groups add up to 10.0, not 7.0" in out, out  # 7.0 + 3.0 against the wrong total
+
 
 if __name__ == "__main__":
     unittest.main()

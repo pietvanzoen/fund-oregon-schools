@@ -223,6 +223,21 @@ th{font-weight:600}
    of the scale. Encodings: slate = budgeted, blue = proposed, outline = estimate, hatched outline = broader scope,
    dotted outline = an added amount */
 .viz-bars,.viz-swatch{--slate:var(--muted);--est-fill:#e6ecf5;--hatch:repeating-linear-gradient(135deg,var(--deep) 0 2px,var(--est-fill) 2px 7px)}
+.viz-pie-wrap{--pie-blue-3:#5f93cc;--pie-blue-4:#9dc1e8;--pie-blue-5:#cfe1f4;--pie-blue-in:#d3e4f5;--pie-slate-2:#9aabb7;--pie-slate-3:#c9d2d8;--pie-slate-4:#e1e6e9;--pie-slate-5:#eef1f3;--pie-slate-in:#d5dde2;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.viz-pie-disc{position:relative;width:min(240px,100%);aspect-ratio:1;border-radius:50%;flex:none}
+.viz-pie-in{position:absolute;inset:21%;border-radius:50%;box-shadow:0 0 0 3px var(--white)}
+.viz-pie-tag{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:600;line-height:1}
+.viz-pie-key{flex:1 1 260px;font-size:15px}.viz-pie-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.viz-pie-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.viz-pie-table th,.viz-pie-table td{padding:3px 0 3px 10px;text-align:right;vertical-align:top;white-space:nowrap;font-weight:400}
+.viz-pie-table th[scope=row],.viz-pie-table thead th:first-child{padding-left:0;text-align:left;white-space:normal}
+.viz-pie-table thead th{font-size:13px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.viz-pie-table td:nth-child(3){font-size:14px;color:var(--muted)}
+.viz-pie-group th,.viz-pie-group td:nth-child(2){font-weight:600}.viz-pie-table .viz-pie-group>*{padding-top:10px}
+.viz-pie-slice th[scope=row]{padding-left:22px}
+@media (max-width:420px){.viz-pie-key{font-size:14px}.viz-pie-table th,.viz-pie-table td{padding-left:6px}.viz-pie-slice th[scope=row]{padding-left:12px}}
+.viz-pie-table .viz-pie-total>*{font-weight:700!important;border-top:1px solid var(--line);padding-top:6px}
+.viz-pie-name{display:flex;gap:6px;align-items:flex-start}.viz-pie-key .viz-swatch{margin-top:.3em;flex:none} /* swatch beside the first line when a label wraps */
 .viz-sub{font-size:14px;color:var(--muted);margin:-8px 0 12px}
 .viz-swatch{width:16px;height:12px;border-radius:2px;flex:none;display:inline-block}
 .viz-swatch--budgeted{background:var(--slate)}.viz-swatch--proposed{background:var(--blue)}
