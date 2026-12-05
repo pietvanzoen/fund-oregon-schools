@@ -74,7 +74,25 @@ School Fund among districts [SRC:legislature/ors/ors327.html]. Each district's a
 plus transportation and high-cost disability grants, minus its local revenue, which is mostly property taxes
 [SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
-<!-- site: visual formula-to-district -->
+<!-- site: visual formula-worked-example -->
+
+The Legislative Revenue Office lists the extra weight for each kind of student [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]:
+
+| Category | Extra weight | Counts as |
+|---|--:|--:|
+| Student in special education (individual education program) | 1.00 | 2.00 |
+| English learner | 0.50 | 1.50 |
+| Pregnant or parenting student | 1.00 | 2.00 |
+| Student in poverty (adjusted) | 0.25 | 1.25 |
+| Neglected or delinquent | 0.25 | 1.25 |
+| Student in foster care | 0.25 | 1.25 |
+| Half-day kindergarten | −0.50 | 0.50 |
+| Elementary-only district | −0.10 | 0.90 |
+| Union high school district | 0.20 | 1.20 |
+| Remote small school | varies | varies |
+
+The special education count can't go above 11% of a district's average daily membership without the Department of
+Education's approval [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html].
 
 <!-- site: summary formula -->
 

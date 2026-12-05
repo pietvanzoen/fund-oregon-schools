@@ -1,0 +1,259 @@
+{
+  "id": "formula-worked-example",
+  "kind": "steps",
+  "title": "How the formula turns students into a district's state grant",
+  "subtitle": "Worked example: Molalla River School District 35, Clackamas County, 2026-27 estimate.",
+  "description": "The State School Fund formula in four steps, worked through with the Department of Education's 2026-27 estimate for Molalla River School District 35.",
+  "steps": [
+    {
+      "title": "Count students, with extra weight for some",
+      "equation": [
+        "Students",
+        "+",
+        "Extra weight",
+        "=",
+        "Weighted students (ADMw)"
+      ],
+      "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
+      "example": "Molalla River, 2026-27",
+      "head": [
+        "Category",
+        "Students",
+        "Counts as"
+      ],
+      "rows": [
+        {
+          "label": "All students (average daily membership), each counted once",
+          "cells": [
+            "{data/formula_example/admr}",
+            "{data/formula_example/admr:weighted}"
+          ]
+        },
+        {
+          "label": "Special education, +{data/formula_example/sped-capped:weight|0} more, up to {data/formula_example/sped-cap} of students",
+          "cells": [
+            "{data/formula_example/sped-capped}",
+            "+{data/formula_example/sped-capped:weighted}"
+          ]
+        },
+        {
+          "label": "Special education above the {data/formula_example/sped-cap} cap, +{data/formula_example/sped-above-cap:weight|0} more",
+          "cells": [
+            "{data/formula_example/sped-above-cap}",
+            "+{data/formula_example/sped-above-cap:weighted}"
+          ]
+        },
+        {
+          "label": "English learners, +{data/formula_example/el:weight|1} more",
+          "cells": [
+            "{data/formula_example/el}",
+            "+{data/formula_example/el:weighted}"
+          ]
+        },
+        {
+          "label": "In poverty, +{data/formula_example/poverty:weight} more",
+          "cells": [
+            "{data/formula_example/poverty}",
+            "+{data/formula_example/poverty:weighted}"
+          ]
+        },
+        {
+          "label": "Foster care, neglected or delinquent, +{data/formula_example/foster-nd:weight} more",
+          "cells": [
+            "{data/formula_example/foster-nd}",
+            "+{data/formula_example/foster-nd:weighted}"
+          ]
+        },
+        {
+          "label": "Weighted students",
+          "cells": [
+            "",
+            "{data/formula_example/admw}"
+          ],
+          "style": "final"
+        }
+      ],
+      "notes": [
+        "Special education students above {data/formula_example/sped-cap} of enrollment count only with the Department of Education's approval [SRC:legislature/ors/ors327.html]. The formula counts average daily membership, not a single day's headcount; ODE's latest headcount, on Oct. 1, 2025, was {data/formula_example/headcount} [SRC:ode/enrollment/fallmembershipreport_2025-26.xlsx] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].",
+        "The formula uses this year's count or last year's, whichever is greater. This year's, {data/formula_example/admw}, is higher than last year's {data/formula_example/admw-prior}, so it counts [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13] [SRC:legislature/ors/ors327.html]."
+      ]
+    },
+    {
+      "title": "General Purpose Grant",
+      "equation": [
+        "Weighted students",
+        "×",
+        "{data/formula_example/base}, adjusted for teacher experience",
+        "×",
+        "Funding ratio",
+        "=",
+        "General Purpose Grant"
+      ],
+      "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
+      "example": "Molalla River",
+      "rows": [
+        {
+          "label": "Base amount per weighted student, set in law",
+          "cells": [
+            "{data/formula_example/base}"
+          ]
+        },
+        {
+          "label": "Teacher experience compared with the state average ({data/formula_example/experience-district|#} vs {data/formula_example/experience-state})",
+          "cells": [
+            "{data/formula_example/experience-adjustment}"
+          ]
+        },
+        {
+          "label": "× {data/formula_example/experience-rate} per year of difference",
+          "cells": [
+            "{derived/formula/molalla_2026_27_experience_dollars}"
+          ]
+        },
+        {
+          "label": "Adjusted amount",
+          "cells": [
+            "{data/formula_example/adjusted-base}"
+          ],
+          "style": "result"
+        },
+        {
+          "label": "× Funding ratio, the same for every district",
+          "cells": [
+            "× {data/formula_example/funding-ratio|4}"
+          ]
+        },
+        {
+          "label": "Per weighted student",
+          "cells": [
+            "{data/formula_example/gpg-per-admw}"
+          ],
+          "style": "result"
+        },
+        {
+          "label": "× Weighted students, from step 1",
+          "cells": [
+            "× {data/formula_example/extended-admw}"
+          ]
+        },
+        {
+          "label": "General Purpose Grant",
+          "cells": [
+            "{data/formula_example/gpg|M2}"
+          ],
+          "style": "final"
+        }
+      ],
+      "notes": [
+        "ODE sets the funding ratio so that all districts' grants add up to the money available [SRC:legislature/ors/ors327.html]. Before the teacher experience adjustment, that's {data/formula_example/base} × {data/formula_example/funding-ratio|4}, about {derived/formula/base_times_ratio_2026_27|0} per weighted student this year [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1] [DER:formula/base_times_ratio_2026_27]."
+      ]
+    },
+    {
+      "title": "Add the transportation and high-cost disability grants",
+      "equation": [
+        "General Purpose Grant",
+        "+",
+        "Transportation grant",
+        "+",
+        "High-cost disability grant",
+        "=",
+        "Formula revenue"
+      ],
+      "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
+      "example": "Molalla River",
+      "rows": [
+        {
+          "label": "Eligible busing costs",
+          "cells": [
+            "{data/formula_example/transport-costs|M2}"
+          ]
+        },
+        {
+          "label": "× Share the state pays",
+          "cells": [
+            "× {data/formula_example/transport-rate|0}"
+          ]
+        },
+        {
+          "label": "Transportation grant",
+          "cells": [
+            "{data/formula_example/transport-grant|M2}"
+          ],
+          "style": "result"
+        },
+        {
+          "label": "+ General Purpose Grant, from step 2",
+          "cells": [
+            "+ {data/formula_example/gpg|M2}"
+          ]
+        },
+        {
+          "label": "+ High-cost disability grant",
+          "pending": "not published yet"
+        },
+        {
+          "label": "Formula revenue, without the high-cost disability grant",
+          "cells": [
+            "{data/formula_example/formula-revenue|M2}"
+          ],
+          "style": "final"
+        }
+      ],
+      "notes": [
+        "The state pays {data/formula_example/transport-rate-base} of busing costs, or {data/formula_example/transport-rate-mid} or {data/formula_example/transport-rate-top} for the districts with the highest busing costs per student [SRC:legislature/ors/ors327.html]. High-cost disability grants are also part of formula revenue in law [SRC:legislature/ors/ors327.html]. They pay a district each special education student's approved costs above {data/formula_example/hcd-threshold}, reduced in proportion when claims exceed the {data/formula_example/hcd-pool} pool [SRC:legislature/ors/ors327.html]. ODE pays them separately, so its district pages leave them out [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]."
+      ]
+    },
+    {
+      "title": "Subtract local revenue: the state pays the rest",
+      "equation": [
+        "Formula revenue",
+        "−",
+        "Local revenue, mostly property taxes",
+        "=",
+        "State School Fund grant"
+      ],
+      "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
+      "example": "Molalla River",
+      "rows": [
+        {
+          "label": "Formula revenue, from step 3",
+          "cells": [
+            "{data/formula_example/formula-revenue|M2}"
+          ]
+        },
+        {
+          "label": "− Property taxes",
+          "cells": [
+            "− {data/formula_example/property-taxes|M2}"
+          ]
+        },
+        {
+          "label": "− Other revenue ODE counts as local (Common School Fund, state timber)",
+          "cells": [
+            "− {derived/formula/molalla_2026_27_other_local|M2}"
+          ]
+        },
+        {
+          "label": "State School Fund grant",
+          "cells": [
+            "{data/formula_example/ssf-grant|M2}"
+          ],
+          "style": "final"
+        }
+      ],
+      "bar": {
+        "label": "Molalla River's {data/formula_example/formula-revenue|M2} of formula revenue",
+        "parts": [
+          {
+            "label": "State",
+            "ref": "data/formula_example/ssf-grant"
+          },
+          {
+            "label": "Local",
+            "ref": "data/formula_example/local-revenue"
+          }
+        ]
+      }
+    }
+  ]
+}

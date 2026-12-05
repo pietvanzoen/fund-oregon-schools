@@ -27,6 +27,14 @@ ode-2026-27-total,2025-27,2026-27,t,x,840.0,,x
 qec-2027-29-local,2027-29,biennium,l,x,600.0,,x
 gb-2027-29-ssf,2027-29,biennium,s,x,1400.0,,x
 """
+EXAMPLE = """id,district,school_year,item,value,weight,weighted,unit,source
+experience-adjustment,d,y,i,-2.5,,,years,x
+experience-rate,d,y,i,25,,,$,x
+local-revenue,d,y,i,1000.50,,,$,x
+property-taxes,d,y,i,900.25,,,$,x
+base,d,y,i,4500,,,$,x
+funding-ratio,d,y,i,2.5,,,,x
+"""
 
 
 class DeriveFormula(ArchiveTest):
@@ -34,6 +42,7 @@ class DeriveFormula(ArchiveTest):
 
     def test_values(self):
         self.write("analysis/data/formula_revenue.csv", DATA)
+        self.write("analysis/data/formula_example.csv", EXAMPLE)
         got = {k: r["value"] for k, r in self.derive("formula").items()}
         assert got == {
             "ode_2025_27_state_bn": 1.05,  # (500 + 550) / 1000
@@ -46,6 +55,9 @@ class DeriveFormula(ArchiveTest):
             "gb_2027_29_state_share_est": 70.0,  # 1400 / 2000
             "local_2027_29_vs_2025_27": 50.0,  # 600 - 550
             "lfo_2025_27_state_lines": 1100.5,  # 900.1 + 100 + 90 + 9.2 + 1.2
+            "molalla_2026_27_experience_dollars": -62.5,  # -2.5 x 25
+            "molalla_2026_27_other_local": 100.25,  # 1000.50 - 900.25
+            "base_times_ratio_2026_27": 11250.0,  # 4500 x 2.5
             # shares of the 2000.0 total
             "lfo_2025_27_share_state": 55.0,  # 1100 / 2000
             "lfo_2025_27_share_local": 27.5,  # 550 / 2000

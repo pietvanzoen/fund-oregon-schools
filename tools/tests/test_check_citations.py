@@ -396,6 +396,39 @@ class CheckCitations(ArchiveTest):
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0, r.stdout
 
+    def test_visual_steps(self):
+        # a worked example: figures only through rows, with a display spec; rows have cells or `pending`; steps cited
+        self.write("analysis/data/w.csv", "id,value,unit,source\na,1500.5,$,[SRC:gov/test_page.html]\n")
+        step = {
+            "title": "T",
+            "equation": ["A", "×", "B", "=", "C"],
+            "cite": "[SRC:gov/test_page.html]",
+            "rows": [
+                {"label": "Amount", "cells": ["× {data/w/a|M2}"]},
+                {"label": "Grant", "pending": "not published yet", "style": "final"},
+            ],
+            "notes": ["About {data/w/a|0} [SRC:gov/test_page.html]."],
+            "bar": {"label": "{data/w/a}", "parts": [{"label": "S", "ref": "data/w/a"}]},
+        }
+        visual = lambda steps: self.write(
+            "analysis/visuals/s.json",
+            json.dumps({"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": steps}),
+        )
+        visual([step])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad_rows = [{"label": "Typed $25"}, {"label": "L", "cells": ["{data/w/a|K}", "{data/w/gone}"], "style": "big"}]
+        visual([dict(step, cite="", rows=bad_rows, notes=["Uncited."], bar={"parts": [{"ref": "data/w/a"}]})])
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 8, out
+        assert "step 1: a row needs a label and cells, or `pending`" in out, out
+        assert "step 1: 'Typed $25' types a number" in out and "step 1: a row's style is result or final" in out, out
+        assert "a display spec is decimals (2), millions (M2) or no unit (#)" in out, out
+        assert "text ref 'data/w/gone' doesn't point to a row" in out, out
+        assert "s.json: step 1 has no citation" in out and "s.json: step 1 note has no citation" in out, out
+        assert "step 1: every bar part needs a label" in out, out
+
     def test_visual_pie(self):
         # groups inside, slices outside; slices add up to their group and groups to the total, within rounding
         # (adr/20261204-1509-pie-charts-with-our-own-css.md)
