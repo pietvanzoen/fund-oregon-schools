@@ -80,9 +80,19 @@ out.append((
     round(rev["ode-2025-26-idea-611-gross"] + rev["ode-2025-26-idea-619-gross"], 1),
     "$M",
     "derived",
-    "IDEA Part B awards in Oregon, 2025-26 final (Section 611 plus Section 619, gross totals)",
+    "IDEA Part B awards to Oregon local education agencies, 2025-26 final (Section 611 plus Section 619, gross totals, including amounts sent to state-run programs)",
     "Section 611 gross total + Section 619 gross total",
     f"{DATA}: ode-2025-26-idea-611-gross, ode-2025-26-idea-619-gross",
+    "",
+))
+out.append((
+    "idea_2025_26_net_districts_m",
+    round(rev["ode-2025-26-idea-611-net"] + rev["ode-2025-26-idea-619-net"], 1),
+    "$M",
+    "derived",
+    "IDEA Part B net awards to Oregon school districts, 2025-26 final (Section 611 plus Section 619)",
+    "Section 611 net award to school districts + Section 619 net award to school districts",
+    f"{DATA}: ode-2025-26-idea-611-net, ode-2025-26-idea-619-net",
     "",
 ))
 

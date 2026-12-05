@@ -7,7 +7,7 @@ summary: >
   service districts received for day-to-day operations, local money such as property taxes about three-tenths, and
   federal money under a tenth. Most of the state's part comes from a state budget
   account paid for mostly by personal income taxes, so when the state's income tax forecast changes, so does how much
-  the Legislature has to put into schools. Federal money pays for programs including school meals, special education
+  the Legislature has available for schools. Federal money pays for programs including school meals, special education
   and help for schools serving students from low-income families; the archive doesn't yet have the dollar amount for
   school meals.
 ---
@@ -43,24 +43,23 @@ state share is higher on that count. The [funding formula page](formula.md) cove
 Sources: [The State School Fund by fund type ↓](#the-state-school-fund-by-fund-type) · [Student Success Act money outside the fund ↓](#student-success-act-money-outside-the-fund)
 
 Of the $11.36 billion State School Fund as adopted for 2025-27, the General Fund was 86.9%
-[DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds, money from Oregon Lottery proceeds, were 5.3%
+[DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds were 5.3%
 [DER:school_revenue/ssf_2025_27_share_lottery], and Other Funds, state revenue restricted to set purposes, were 7.8%
-[DER:school_revenue/ssf_2025_27_share_other_funds]. Almost all of the Other Funds are the transfer of Corporate
-Activity Tax money, a state business tax, from the Fund for Student Success. These are shares of the State School
-Fund alone; the chart on the [funding formula page](formula.md) gives each part's share of formula revenue, local
-money included. Later documents give other amounts for the transfer ($792.4 million after the 2026 session, about
-$832 million in the department's report card) and don't say why they differ from the adopted $839.6 million.
+[DER:school_revenue/ssf_2025_27_share_other_funds]. Almost all of the Other Funds are the transfer from the Fund for
+Student Success, which receives the Corporate Activity Tax, revenue the Student Success Act dedicated to education.
+These are shares of the State School Fund alone; the chart on the [funding formula page](formula.md) gives each
+part's share of formula revenue, local money included.
 
 General Fund money in the State School Fund was 26.4% of all General Fund appropriations in the 2025-27 budget, by
-our estimate [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27]. Both figures are as adopted in 2025;
-the forecast's later appropriations figure is higher. The rest of the General Fund pays for every other state
+our estimate [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27]. The share uses both amounts as adopted
+in 2025; the state's latest revenue forecast gives a higher current appropriations figure. The rest of the General Fund pays for every other state
 program it supports.
 
 Most Corporate Activity Tax money goes around the State School Fund, not into it. In the 2025-27 budget, after the
 transfer to the fund, the Student Investment Account was allocated about $1.1 billion, the Statewide Education
 Initiatives Account $559.4 million and the Early Learning Account $550.4 million. Student Investment Account grants go
-to districts and other eligible applicants on top of State School Fund money. Early Learning Account money goes to
-the Department of Early Learning and Care, not to school districts.
+to districts and other eligible applicants on top of State School Fund money. Early Learning Account money is
+transferred to the Department of Early Learning and Care for that agency's programs.
 
 ### Why the school budget follows income tax forecasts
 
@@ -73,7 +72,8 @@ Personal income taxes are 84.4% of the General Fund revenue the December 2026 re
 our analysis is that a change in the income tax forecast changes what the Legislature can put into the fund.
 
 The kicker ties school money to income taxes in a second way. When personal income tax and other non-corporate
-revenue comes in more than 2% above the forecast made at the close of the session, all of the excess goes back to
+revenue comes in more than 2% above the close-of-session forecast, the forecast the budget was built on, all of the
+excess goes back to
 taxpayers instead of into the next budget. A corporate kicker, by contrast, goes to K-12 education. The December 2026
 forecast puts the revenue that sets the personal kicker $524 million below its threshold, and corporate taxes just
 above theirs, which would send $71 million to education in 2027-29 if the forecast holds.
@@ -84,26 +84,31 @@ Sources: [Local revenue ↓](#local-revenue)
 
 Local money is mostly property taxes, limited by Measures 5 and 50, plus small state and county funds that the
 formula counts as local. The formula subtracts each district's local revenue from what the district is due, so more
-property tax means less State School Fund money for a district, not more money in all. A local option levy, an extra
-property tax a district's voters approve, is the exception: up to a cap, the formula leaves it out of local revenue. The [Measures 5 and 50 page](measures-5-and-50.md) covers the limits and the levy cap.
+property tax means a smaller State School Fund grant for a district that gets one, not more money in all. A local
+option levy, an extra property tax a district's voters approve, is the exception. Up to a cap, the formula leaves
+levy money out of local revenue. The [Measures 5 and 50 page](measures-5-and-50.md) covers the limits and the levy cap.
 
 ### Federal money
 
 Sources: [Federal money ↓](#federal-money)
 
 Federal money was $870.3 million, or 7.7%, of district and education service district operating revenue in
-2024-25. Gov. Tina Kotek's 2027-29 budget for the Department of Education says the department's Federal Funds support
+2024-25. Gov. Tina Kotek's 2027-29 budget for the Department of Education says the department's federal money supports
 programs including Title I aid for schools serving students from low-income families, special education under the
 Individuals with Disabilities Education Act (IDEA) and child nutrition. The formula counts some federal money, such as
 federal forest payments, as local revenue; the report card doesn't say which source it puts that money under.
 
-For the 2025-26 school year, the Department of Education's allocation tables give Oregon school districts $163.4
-million of Title I-A money, by our sum [DER:school_revenue/title_ia_2025_26_total_m], and IDEA special education
-awards of $143.6 million, by our sum of its two parts [DER:school_revenue/idea_2025_26_total_m]. These are a later
-school year than the $870.3 million, so the two can't be compared directly. The archive has no statewide total for
-federal child nutrition money: the department's school meal pages publish payment rates per meal, not totals.
+For the 2025-26 school year, the Department of Education's revised February 2026 table gives Oregon school districts
+$163.4 million of Title I, Part A money, by our sum [DER:school_revenue/title_ia_2025_26_total_m]. Its final IDEA
+special education awards, for children aged 3 to 21 and aged 3 to 5, come to $143.6 million, by our sum
+[DER:school_revenue/idea_2025_26_total_m]. That total includes amounts sent to regional programs, the Oregon School
+for the Deaf, early childhood special education and other state-run programs; the net awards to school districts
+come to $106.0 million, by our sum [DER:school_revenue/idea_2025_26_net_districts_m]. These are a later school year
+than the $870.3 million, so they can't be compared with it directly. The archive has no statewide total for federal
+child nutrition money.
 
-Still to research: federal child nutrition money for Oregon schools in dollars.
+Still to research: federal child nutrition money for Oregon schools in dollars, and the state share of operating
+revenue over time.
 
 ## What the sources say
 
@@ -131,6 +136,10 @@ Still to research: federal child nutrition money for Oregon schools in dollars.
   revenues ($0.8 million) [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
 - The office's 2025-27 budget summary: "State School Fund is $11.4 billion including General Fund, Lottery Funds,
   Corporate Activity Tax, and Marijuana Funds" [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.3].
+- Other Funds are "revenues received by a state agency, other than General Fund, Lottery Funds, or Federal Funds,
+  that are restricted to defined purposes" [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.18]. The Corporate
+  Activity Tax, "established as part of the Student Success Act in 2019, provides an ongoing source of dedicated
+  Other Funds revenue for education" [SRC:gov/budget/2027-29_gb_education.pdf p.6].
 - After the 2026 session, the office put the 2025-27 transfer from the Fund for Student Success to the State School
   Fund at $792.4 million, $7.2 million less than before, based on the March 2026 forecast
   [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15]. The department's 2025-26 report card puts Student
@@ -197,13 +206,14 @@ Still to research: federal child nutrition money for Oregon schools in dollars.
 - The Governor's budget table for the department gives its 2025-27 legislatively approved budget as $1,041,186,250
   of Federal Funds and $540,463,419 of nonlimited Federal Funds [SRC:gov/budget/2027-29_gb_education.pdf p.4].
 - Title I, Part A "provides financial assistance to local educational agencies (LEAs) and schools with high numbers
-  or high percentages of children from families experiencing poverty". The department's revised 2025-26 table (Feb.
-  2026) lists a final allocation for each district and prints no statewide total
+  or high percentages of children from families experiencing poverty". The department's revised 2025-26 table
+  (February 2026) lists a final allocation for each district and prints no statewide total
   [SRC:ode/grants/2025-26_title-ia-final-allocations_2026-02-16.docx].
 - The department's 2025-26 final IDEA Part B awards give gross totals of $140,628,420 under Section 611 (children
   aged 3 to 21) and $2,961,308 under Section 619 (aged 3 to 5), counting district, regional, Oregon School for the
-  Deaf, long-term care and treatment, hospital and early childhood special education amounts
-  [SRC:ode/grants/2025-26_idea-final-allocations.xlsx].
+  Deaf, long-term care and treatment, hospital and early childhood special education amounts. The amounts other than
+  the district column are "sent to State Programs"; the net awards to school districts total $105,296,628 (Section
+  611) and $715,259 (Section 619) [SRC:ode/grants/2025-26_idea-final-allocations.xlsx].
 - State law counts as a district's local revenue federal money it receives without applying for it, unless federal
   law bars counting it [SRC:legislature/ors/ors327.html].
 
@@ -218,4 +228,5 @@ Still to research: federal child nutrition money for Oregon schools in dollars.
 | Other Funds, share of the 2025-27 State School Fund | 7.8% | [DER:school_revenue/ssf_2025_27_share_other_funds] |
 | State School Fund General Fund, share of all 2025-27 General Fund appropriations (our estimate) | 26.4% | [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27] |
 | Title I-A allocations to Oregon school districts, 2025-26 (our sum) | $163.4 million | [DER:school_revenue/title_ia_2025_26_total_m] |
-| IDEA Part B awards in Oregon, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
+| IDEA Part B awards to Oregon local education agencies, gross, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
+| IDEA Part B net awards to Oregon school districts, 2025-26 (our sum) | $106.0 million | [DER:school_revenue/idea_2025_26_net_districts_m] |

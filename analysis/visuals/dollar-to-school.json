@@ -210,8 +210,8 @@
     {
       "from": "federal-other",
       "to": "district",
-      "label": "how it gets there",
-      "open": "not yet confirmed"
+      "label": "Title I and special education (IDEA) money allocated by the Oregon Department of Education to each district",
+      "cite": "[SRC:ode/grants/2025-26_title-ia-final-allocations_2026-02-16.docx] [SRC:ode/grants/2025-26_idea-final-allocations.xlsx]"
     }
   ],
   "notes": [
