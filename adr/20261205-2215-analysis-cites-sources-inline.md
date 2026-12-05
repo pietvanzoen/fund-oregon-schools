@@ -1,6 +1,6 @@
 # "Our analysis" cites its source facts inline again
 
-Status: accepted (2026-12-05, PR #TBD). Supersedes [20261202-1937-analysis-points-to-sources-per-subsection.md](20261202-1937-analysis-points-to-sources-per-subsection.md)
+Status: accepted (2026-12-05, PR #317). Supersedes [20261202-1937-analysis-points-to-sources-per-subsection.md](20261202-1937-analysis-points-to-sources-per-subsection.md)
 
 ## Context
 `20261202-1937` moved source citations out of "Our analysis" because 27 chips with document titles in them made
