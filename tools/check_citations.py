@@ -27,6 +27,8 @@ column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it; a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
+A steps visual (a worked example) has steps with a title, an equation, rows and a citation; its equation, row labels and
+cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -449,7 +451,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         topic, _, did = ref[len("derived/") :].partition("/")
         row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
         try:
-            return Decimal((row or {}).get("value" if ref.startswith("derived/") else column or v.get("column")))
+            col = "value" if ref.startswith("derived/") else column or v.get("column") or "value"
+            return Decimal((row or {}).get(col))
         except (TypeError, ArithmeticError):
             errors.append(
                 f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
@@ -464,8 +467,11 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
 
     def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
         for ref in VISUAL_REF.findall(text or ""):
+            ref, _, spec = ref.partition("|")  # {...|<spec>}: how a steps visual shows the figure
             row, _, column = ref.partition(":")  # {data/<file>/<id>:<column>}
             value(row, "text ref", column or None)
+            if spec and not re.fullmatch(r"[M#]?\d?", spec):
+                errors.append(f"{rel}: {{{ref}|{spec}}}: a display spec is decimals (2), millions (M2) or no unit (#)")
 
     if v.get("kind") in ("bars", "pie"):
         for n in v.get("notes", []):
@@ -548,6 +554,43 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if x.get("open"):
                 continue  # a path no archived source confirms, drawn as open (the maintainer chose to keep it)
             cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
+    elif v.get("kind") == "steps":  # adr/20261205-0547-worked-example-steps-from-data-rows.md
+        if not v.get("steps"):
+            errors.append(f"{rel}: a steps visual needs steps")
+        table = v.get("table")  # a reference table collapsed under the steps: rows and a citation, no equation
+        if table is not None and not isinstance(table, dict):
+            errors.append(f"{rel}: table must be an object")
+            table = None
+        if table is not None and not table.get("summary"):
+            errors.append(f"{rel}: the table needs a summary, the line readers tap to open it")
+        for n, st in [*enumerate(v.get("steps") or [], 1)] + ([("table", table)] if table is not None else []):
+            if n != "table" and (not st.get("title") or not st.get("equation") or not st.get("rows")):
+                errors.append(f"{rel}: step {n} needs a title, an equation and rows")
+            if n == "table" and not st.get("rows"):
+                errors.append(f"{rel}: step table needs rows")
+            cited.append((f"step {n}", st.get("cite", "")))
+            cited += [(f"step {n} note", x) for x in st.get("notes", [])]
+            figures = list(st.get("equation", []))  # texts that show a figure only through a row
+            for row in st.get("rows", []):
+                if not row.get("label") or not (row.get("cells") or row.get("pending")):
+                    errors.append(
+                        f"{rel}: step {n}: a row needs a label and cells, or `pending` (why it has no figure)"
+                    )
+                if row.get("style", "") not in ("", "result", "final"):
+                    errors.append(f"{rel}: step {n}: a row's style is result or final")
+                figures += [row.get("label", "")] + list(row.get("cells", []))
+            bar = st.get("bar") or {}
+            for part in bar.get("parts", []):
+                if not part.get("label"):
+                    errors.append(f"{rel}: step {n}: every bar part needs a label")
+                value(part.get("ref", ""), "bar part")
+            if bar:
+                figures.append(bar.get("label", ""))
+            for t in figures + st.get("notes", []):
+                refs_in(t)
+            for t in figures:  # a typed figure can drift from its row; "from step 2" names a step
+                if re.search(r"\d", re.sub(r"\bstep \d+\b", "", VISUAL_REF.sub("", t))):
+                    errors.append(f"{rel}: step {n}: {t!r} types a number; fill it from a row with {{data/...}}")
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
         if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
@@ -588,7 +631,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if gone in v:
                 errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line or flow")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow or steps")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:

@@ -235,7 +235,7 @@ const visuals = Object.fromEntries(
 );
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
-    kind: v.kind === "flow" ? "Diagram" : "Chart",
+    kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
     icon: "calc",
     title: v.title,
     url: `/visuals/${v.id}/`,
@@ -250,7 +250,7 @@ function rowOf(v, ref, column = v.column) {
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
   return der
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
-    : { value: r[column], unit: v.unit, cite: r.source };
+    : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit
 }
 const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
@@ -282,6 +282,32 @@ const fill = (v, text) =>
     const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
     return money(rowOf(v, row, column));
   });
+// A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
+// the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
+// a negative figure gets a minus sign before the $ (−$41.75)
+const STEP_REF = /\{((?:data|derived)\/[^}|:]+)(?::([\w-]+))?(?:\|([^}]*))?\}/g;
+function figure(r, spec = "") {
+  const m = spec.match(/^([M#]?)(\d?)$/);
+  if (!m) throw new Error(`bad display spec |${spec}`);
+  const [, mode, d] = m;
+  const n = Number(r.value);
+  const abs =
+    mode === "M" ? (Math.abs(n) / 1e6).toFixed(d || 2) : d ? Math.abs(n).toFixed(d) : String(r.value).replace(/^-/, "");
+  const s = `${n < 0 ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
+  if (mode === "M" || r.unit === "$M") return `${s} million`;
+  if (mode === "#" || !r.unit || r.unit === "$") return s;
+  return r.unit === "%" ? `${s}%` : `${s} ${r.unit}`;
+}
+const stepRefs = (text) => [...(text || "").matchAll(STEP_REF)];
+const fillStep = (v, text) =>
+  (text || "").replace(STEP_REF, (_, ref, column, spec) => figure(rowOf(v, ref, column || "value"), spec));
+// Every text in a step, and the rows its bar points to
+const stepTexts = (st) => [
+  ...st.equation,
+  ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])]),
+  ...(st.notes || []),
+  st.bar?.label || "",
+];
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -304,6 +330,23 @@ const visualTags = (v) => [
       ...(v.notes || []),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
+      ...(v.steps || []).flatMap((st) => [
+        st.cite,
+        ...(st.notes || []),
+        ...stepTexts(st)
+          .flatMap(stepRefs)
+          .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+        ...(st.bar?.parts || []).map((x) => rowOf(v, x.ref, "value").cite),
+      ]),
+      ...(v.table
+        ? [
+            v.table.cite,
+            ...(v.table.notes || []),
+            ...stepTexts({ equation: [], ...v.table })
+              .flatMap(stepRefs)
+              .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+          ]
+        : []),
     ].flatMap(tagsIn),
   ),
 ];
@@ -706,6 +749,85 @@ function flowSvg(v) {
   );
 }
 
+// A worked example in steps (adr/20261205-0547-worked-example-steps-from-data-rows.md): each step an equation in boxes,
+// then the example district's figures as a calculation table, one labelled operation per row with the result in bold.
+// Plain HTML, so it reflows on phones and screen readers read the tables; every figure is filled from a row
+const STEP_OPS = new Set(["+", "−", "×", "="]);
+function stepsHtml(v, here) {
+  const f = (t) => vizLinks(esc(fillStep(v, t)));
+  // an operator stays on the line of the box after it when the equation wraps
+  const eq = (items) =>
+    `<p class="steps-eq">${items
+      .map((t, i) => {
+        const box = `<span class="steps-box${i === items.length - 1 ? " out" : ""}">${f(t)}</span>`;
+        return STEP_OPS.has(t)
+          ? null
+          : STEP_OPS.has(items[i - 1])
+            ? `<span class="steps-pair"><span class="steps-op">${items[i - 1]}</span> ${box}</span>`
+            : box;
+      })
+      .filter(Boolean)
+      .join(" ")}</p>`;
+  const table = (st) => {
+    const head = st.head || ["Step", "Amount"];
+    const row = (r) =>
+      `<tr${r.style ? ` class="steps-${r.style}"` : ""}><th scope="row">${f(r.label)}</th>` +
+      (r.pending
+        ? `<td class="steps-na" colspan="${head.length - 1}">${esc(r.pending)}</td>`
+        : r.cells.map((c) => `<td>${f(c)}</td>`).join("")) +
+      `</tr>`;
+    return (
+      `<table class="steps-table${st.head ? " steps-cols" : ""}"><thead${st.head ? "" : ' class="vh"'}><tr>` +
+      head
+        .map((h, i) => `<th scope="col">${i || !st.head ? esc(h) : `<span class="vh">${esc(h)}</span>`}</th>`)
+        .join("") +
+      `</tr></thead><tbody>${st.rows.map(row).join("")}</tbody></table>`
+    );
+  };
+  // the step's own citation and those of the rows its table and equation show; notes carry their own
+  const src = (st) => {
+    const tags = [
+      ...new Set(
+        [
+          st.cite,
+          ...[...(st.equation || []), ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
+            .flatMap(stepRefs)
+            .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+        ].flatMap(tagsIn),
+      ),
+    ];
+    return `<p class="steps-src">Sources: ${tags.join(" ")}</p>`;
+  };
+  const bar = (b) => {
+    const parts = b.parts.map((x) => ({ label: x.label, r: rowOf(v, x.ref, "value") }));
+    const label = esc(fillStep(v, b.label));
+    return (
+      `<div class="steps-split"><div class="steps-bar" role="img" aria-label="${label}: ${parts.map((x) => `${esc(x.label)} ${esc(figure(x.r, "M2"))}`).join(", ")}">` +
+      parts
+        .map(
+          (x, i) =>
+            `<span class="steps-seg steps-seg--${i}" style="flex:${Number(x.r.value)}">${esc(x.label)} ${esc(figure(x.r, "M2").replace(" million", "M"))}</span>`,
+        )
+        .join("") +
+      `</div><p class="steps-key">${label}</p></div>`
+    );
+  };
+  return (
+    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    `<ol class="steps">${v.steps
+      .map(
+        (st, i) =>
+          `<li class="steps-step"><h3 class="steps-title"><span class="steps-n" aria-hidden="true">${i + 1}</span>${esc(st.title)}</h3>${eq(st.equation)}` +
+          `<div class="steps-ex"><p class="steps-k">${esc(st.example)}</p>${table(st)}${(st.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(st) : ""}</div>` +
+          `${st.bar ? bar(st.bar) : ""}</li>`,
+      )
+      .join("")}</ol>` +
+    (v.table // a reference table for every district, collapsed under the steps
+      ? `<details class="viz-fns steps-more"><summary>${esc(v.table.summary)}</summary>${table(v.table)}${(v.table.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(v.table) : ""}</details>`
+      : "")
+  );
+}
+
 // One visual, its citation tags left raw for Page.render to turn into chips. On its own page (`here`) it carries its
 // notes and every citation; embedded elsewhere it shows neither and links to that page, so the picture stays readable
 function visualHtml(id, here) {
@@ -716,6 +838,7 @@ function visualHtml(id, here) {
     pie: (v) => pieHtml(v, here),
     line: (v) => lineHtml(v, here),
     flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
+    steps: (v) => stepsHtml(v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
@@ -724,12 +847,12 @@ function visualHtml(id, here) {
     (here && v.notes?.length && v.kind === "flow" // a chart's notes are in its own list
       ? `<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes">${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : "") +
-    (here || v.kind !== "flow" // a flow's page lists each step; a chart's labels and notes are its text version
+    (here || v.kind !== "flow" // a flow's page lists each step; a steps visual is its own text version; a chart's labels and notes are its text version
       ? ""
       : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }

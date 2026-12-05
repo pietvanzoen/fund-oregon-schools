@@ -62,6 +62,17 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
 2025-27 budget.
 
+### One district's grant, step by step
+
+Sources: [One district's grant, worked through ↓](#one-districts-grant-worked-through)
+
+In the Oregon Department of Education's Nov. 16, 2026, estimate for Molalla River School District 35 in Clackamas
+County, the state covers $24.77 million of the district's $36.86 million in 2026-27 formula revenue. Local revenue,
+mostly property taxes, covers the other $12.09 million. That formula revenue leaves out the high-cost disability grant. The diagram
+follows each step, from the district's weighted students to its State School Fund grant.
+
+<!-- site: visual formula-worked-example -->
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
@@ -121,6 +132,14 @@ service districts, federal money included, the state share was 59.4% in the 2024
   revenues accounted for 59.4 percent of operating revenues for Oregon school districts and education service
   districts, while local revenues accounted for 31.4 percent"; federal revenue was 7.7%
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
+
+### One district's grant, worked through
+
+- The Oregon Department of Education's 2026-27 estimate for Molalla River School District 35 in Clackamas County (Nov.
+  16, 2026) gives formula revenue of $36,855,302.58, the General Purpose Grant plus the transportation grant; local
+  revenue of $12,085,451.76, of which $11,650,000.00 is property taxes; and a State School Fund grant of $24,769,850.82, the formula revenue minus the local
+  revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The page's formula revenue leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The department's breakout of the
+  district's weighted students is on another page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
 
 ### Who handles formula bills
 
