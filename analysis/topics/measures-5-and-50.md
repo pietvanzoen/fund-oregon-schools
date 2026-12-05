@@ -7,8 +7,10 @@ description: >
 summary: >
   Measure 5 (1990) and Measure 50 (1997) capped property taxes for schools. Over the same years the state's
   share of school operating money rose from under a third in 1990-91 to about 70% by 1998-99, according to the
-  Oregon Encyclopedia. A district can raise more for day-to-day operations only with a local levy, and how much
-  it can keep from a levy is capped too; the archive doesn't yet have today's state share or today's cap.
+  Oregon Encyclopedia. A district can raise more for day-to-day operations only with a local levy, and state law
+  limits how much levy money a district keeps before the state lowers its school funding to match. The archive
+  has today's rule for that limit but not the dollar amount it works out to, and doesn't yet have today's state
+  share.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -20,7 +22,26 @@ Measure 5 (1990) capped school property tax rates and Measure 50 (1997) capped g
 below), so school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
 only a capped local option levy. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
 
-Still to research: today's levy cap, "compression losses" (the gap between what
+The cap on a local option levy works through the State School Fund formula. The formula counts a district's
+property taxes as its local revenue and subtracts that from the sum of its formula grants to set its state grant.
+Levy money up to the cap is left out of local revenue, so only levy money above the cap lowers the district's state
+grant.
+
+The cap is the smallest of three amounts: what the levy raised; 25% of the total of the district's General Purpose
+Grant, transportation grant and high-cost disability grants; or $2,000 per weighted student, raised 3% a year.
+House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19. From 2018-19 until Senate Bill 1002
+(2023) ended the facility grant for new school buildings in 2023-24, the 25% also counted that grant. Before HB
+4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92 per weighted
+student in 2017-18.
+
+The archive doesn't have the per-student limit in dollars for any recent year. The law raises the $2,000 by 3% a
+year but doesn't say from which year. Neither the Legislative Revenue Office's nor the Oregon Department of
+Education's 2018 summary of HB 4117 says which year the $2,000 is raised from, and the department's 2025-26 State
+School Fund estimates (as of May 1, 2026) don't print the limit.
+
+Sources: [What the sources say ↓](#what-the-sources-say)
+
+Still to research: "compression losses" (the gap between what
 districts' operating taxes, not just levies, would raise and what the Measure 5 limits let them collect; bonds are
 exempt) [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7],
 whether Measure 56 (2008) changed Measure 50's turnout rule (at least half of registered voters must vote, outside
@@ -45,11 +66,47 @@ general elections) for some elections, and the kicker, the law that returns inco
 - **Local option levies** are the only way to raise operating money above the permanent rate. Schools could use them
   from 2000-01. Measure 50 required at least 50% of registered voters to vote in elections other than general
   elections [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4].
-- **The local option cap.** The amount kept outside the equalization formula is capped at the lesser of 20% of
-  formula revenue or an indexed per-student amount ($1,343.92 in 2017-18)
-  [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; collections over the cap go into the pool of
-  formula revenue [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.3]. Twenty districts levied one in 2016-17
-  [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.5].
+- **The local option cap today.** For State School Fund distributions, a district's local revenues include the
+  property taxes it actually receives. They don't include, for a district with local option taxes, the least of:
+  the local option revenue it actually received; 25% of what it received from the general purpose grant, the
+  transportation grant and the high cost disabilities grant; or "$2,000 per district extended ADMw, as calculated
+  under ORS 327.013, increased each fiscal year by three percent above the amount allowed per district extended
+  ADMw for the prior fiscal year" [SRC:legislature/ors/ors327.html] (ORS 327.011). The Oregon Department of Education's
+  estimate for each district subtracts its local revenue from its total formula revenue to get its State School Fund grant
+  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2].
+- **2018: House Bill 4117 (Oregon Laws 2018, chapter 33)** changed "Twenty" to "Twenty-five" percent and the per-student
+  amount from "$1,000" to "$2,000" (per district extended ADMw), for State School Fund distributions starting in 2018-19
+  [SRC:legislature/laws/2018orlaw0033.pdf p.1]. It also barred the Superintendent of Public Instruction from
+  adjusting a district's payments, or requiring a payment back, where its local revenues in 2015-16 through
+  2018-19 went over the old limits but not the new ones [SRC:legislature/laws/2018orlaw0033.pdf p.1]. The
+  Legislative Revenue Office wrote that without the bill, Portland Public Schools would have been in a position to
+  send over-the-cap levy money to the pool of formula revenue shared by school districts and education service
+  districts: an estimated $3.8 million for 2015-16 and $8.7 million for 2016-17, and most likely some for 2017-18,
+  which it didn't estimate. Its revenue-impact statement says the bill doesn't change the formula revenue
+  available for distribution in 2015-17 or 2017-19 [SRC:fiscal/lro/2018_2018-measures-passed.pdf p.14]. ODE's summary
+  of the bill
+  says levy revenue over the ORS 327.011 limits counts as local revenue and so reduces a district's State School
+  Fund grant [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9]. Neither summary gives the year
+  the $2,000 is raised from, or a dollar limit for a later year.
+- **2023: Senate Bill 1002 (Oregon Laws 2023, chapter 586)** took the facility grant out of the grants the 25% is figured on
+  [SRC:legislature/laws/2023orlaw0586.pdf p.2] and the facility grant itself, 8% of the construction costs of new
+  school buildings [SRC:legislature/laws/2023orlaw0586.pdf p.3], starting with 2023-24 distributions
+  [SRC:legislature/laws/2023orlaw0586.pdf p.5]; the Legislative Revenue Office describes the bill as ending facility
+  grants to districts [SRC:fiscal/lro/2023_2023-measures-passed-draft.pdf p.33]. Two other recent amendments
+  to ORS 327.011 changed other parts of it: House Bill 3221 (2023, chapter 537) took federal forest reserve
+  revenues out of local revenues [SRC:legislature/laws/2023orlaw0537.pdf p.1]
+  [SRC:fiscal/lro/2023_2023-measures-passed-draft.pdf p.32], and House Bill 2339 (2025, chapter 321) dropped a reference to
+  ORS 311.175 [SRC:legislature/laws/2025orlaw0321.pdf p.1] [SRC:legislature/laws/2025orlaw0321.pdf p.3].
+- **Where the dollar figure isn't.** ODE's 2025-26 State School Fund estimates, dated May 1, 2026
+  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1], list each district's local revenue
+  (Portland's, for example) without a local option line or a per-student limit
+  [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
+- **Before 2018.** The Legislative Revenue Office described the cap in February 2018
+  [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.1] as the lesser of 20% of formula revenue
+  or $1,000 per weighted student, set in 2007 and raised 3% a year from 2008-09 ($1,343.92 in 2017-18)
+  [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; collections over the cap go into the pool
+  of formula revenue [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.3]. Twenty districts levied
+  one in 2016-17 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.5].
 
 ## Derived figures
 
