@@ -1051,48 +1051,52 @@ class Page {
     // share an entry. The source text keeps one tag per claim and page for the checks.
     const TAG = /\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g;
     text = text.replace(
-      /\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\](?:\s+\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\])*/g,
-      (run) => {
-        const entries = [];
-        for (const [, kind, raw] of run.matchAll(TAG)) {
-          const body = raw.trim();
-          const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
-          const last = entries.at(-1);
-          if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
-            if (!last.pages.includes(page)) last.pages.push(page);
-          } else if (!entries.some((e) => e.kind === kind && e.body === body))
-            entries.push({ kind, body, p, pages: [page] });
-        }
-        const cards = entries.map(({ kind, body, p, pages }) => {
-          const c = citeCard(kind, body);
-          if (pages.length < 2) return c;
-          const list = new Intl.ListFormat("en-GB").format(pages);
-          return Object.assign(c, {
-            chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
-            label: `${shortTitle(c.title)}, pages ${list}`,
-            lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
-            pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
-          });
-        });
-        const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
-        if (cards.length === 1) return this.chip(id, cards[0]);
-        const same = cards.every((c) => c.cls === cards[0].cls);
-        // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
-        for (const c of cards)
-          if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
-        return this.chip(id, {
-          kind: `${cards.length} sources`,
-          title: "",
-          lines: [],
-          items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
-          icon: same ? cards[0].icon : "doc",
-          cls: same ? cards[0].cls : "src",
-          count: cards.length,
-          label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
-        });
+      /(\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\](?:\s+\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\])*)([.,;:!?)]+)?/g,
+      (_, run, punct) => {
+        // the punctuation after a chip stays on its line, so a comma can't wrap to the start of the next one
+        const chip = renderRun.call(this, run);
+        return punct ? `<span class="cite-w">${chip}${punct}</span>` : chip;
       },
     );
-    return this.linkMentions(md.render(text).replace(/<p>Sources: /g, '<p class="src-line">Sources: ')); // a topic subsection's pointer to its evidence
+    return this.linkMentions(md.render(text));
+    function renderRun(run) {
+      const entries = [];
+      for (const [, kind, raw] of run.matchAll(TAG)) {
+        const body = raw.trim();
+        const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
+        const last = entries.at(-1);
+        if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
+          if (!last.pages.includes(page)) last.pages.push(page);
+        } else if (!entries.some((e) => e.kind === kind && e.body === body))
+          entries.push({ kind, body, p, pages: [page] });
+      }
+      const cards = entries.map(({ kind, body, p, pages }) => {
+        const c = citeCard(kind, body);
+        if (pages.length < 2) return c;
+        const list = new Intl.ListFormat("en-GB").format(pages);
+        return Object.assign(c, {
+          chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
+          label: `${shortTitle(c.title)}, pages ${list}`,
+          lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
+          pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+        });
+      });
+      const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
+      if (cards.length === 1) return this.chip(id, cards[0]);
+      const same = cards.every((c) => c.cls === cards[0].cls);
+      // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
+      for (const c of cards) if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
+      return this.chip(id, {
+        kind: `${cards.length} sources`,
+        title: "",
+        lines: [],
+        items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
+        icon: same ? cards[0].icon : "doc",
+        cls: same ? cards[0].cls : "src",
+        count: cards.length,
+        label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
+      });
+    }
   }
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>

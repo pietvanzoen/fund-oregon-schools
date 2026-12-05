@@ -19,43 +19,43 @@ Decisions this informs: `decisions.md` (all). Open research: #16, #65, #66, #67.
 
 ## Analysis
 
-Measure 5 (1990) capped school property tax rates and Measure 50 (1997) capped growth in assessed value (sources
-below), so school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
-only a capped local option levy. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
+Measure 5 (1990) capped school property tax rates [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3] and Measure 50 (1997) capped growth in assessed value [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3], so
+school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
+only a capped local option levy [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4]. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
 
 The cap on a local option levy works through the State School Fund formula. The formula counts a district's
-property taxes as its local revenue and subtracts that from the sum of its formula grants to set its state grant.
-Levy money up to the cap is left out of local revenue, so only levy money above the cap lowers the district's state
-grant.
+property taxes as its local revenue [SRC:legislature/ors/ors327.html] and subtracts that from the sum of its formula grants to set its state grant
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2].
+Levy money up to the cap is left out of local revenue [SRC:legislature/ors/ors327.html], so only levy money above the cap lowers the district's state
+grant [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9].
 
 The cap is the smallest of three amounts: what the levy raised; 25% of the total of the district's General Purpose
-Grant, transportation grant and high-cost disability grants; or $2,000 per weighted student, raised 3% a year.
-House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19. From 2018-19 until Senate Bill 1002
-(2023) ended the facility grant for new school buildings in 2023-24, the 25% also counted that grant. Before HB
+Grant, transportation grant and high-cost disability grants; or $2,000 per weighted student, raised 3% a year [SRC:legislature/ors/ors327.html].
+House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. From 2018-19 until Senate Bill 1002
+(2023) ended the facility grant for new school buildings in 2023-24 [SRC:legislature/laws/2023orlaw0586.pdf p.2] [SRC:legislature/laws/2023orlaw0586.pdf p.5], the 25% also counted that grant. Before HB
 4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92 per weighted
-student in 2017-18.
+student in 2017-18 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4].
 
 By our estimate, the per-student limit is between $2,534 and $2,610 per weighted student in 2026-27
 [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20]
 [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19], and between $2,460 and $2,534 in 2025-26
 [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20]
 [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because the law, as amended by
-HB 4117, sets the $2,000 starting with 2018-19 and raises it 3% a year. It doesn't say whether the first increase
-came in 2018-19 or 2019-20, and no source in the archive prints a recent dollar figure. The Oregon Department of
-Education's 2025-26 State School Fund estimates (as of May 1, 2026) don't print the limit either.
+HB 4117, sets the $2,000 starting with 2018-19 [SRC:legislature/laws/2018orlaw0033.pdf p.1] and raises it 3% a year
+[SRC:legislature/ors/ors327.html]. It doesn't say whether the first increase came in 2018-19 or 2019-20, and no
+source in the archive prints a recent dollar figure. The Oregon Department of Education's 2025-26 State School Fund
+estimates (as of May 1, 2026) don't print the limit either [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
 
-The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19, which can be
-read either way. For the old $1,000 amount, the office wrote that the 3% increase began in 2008-09. Its printed
-limit for 2017-18, $1,343.92, is $1,000 raised 3% a year ten times from 2008-09
-[DER:measures_5_and_50/old_limit_2017_18_check], so 2008-09 was the first raised year. If its 2026 wording means
-the same, the $2,000 was first raised in 2018-19, which gives the higher figures.
+The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59], which can be read either way. For the old $1,000 amount, the office
+wrote that the 3% increase began in 2008-09 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]. Its printed limit for 2017-18, $1,343.92 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4], is $1,000 raised
+3% a year ten times from 2008-09 [DER:measures_5_and_50/old_limit_2017_18_check], so 2008-09 was the first raised
+year. If its 2026 wording means the same, the $2,000 was first raised in 2018-19, which gives the higher figures.
 
-But the old $1,000 was set by House Bill 2641 (2007) and first raised in 2008-09. Suppose the $1,000 was the
+But the old $1,000 was set by House Bill 2641 (2007) and first raised in 2008-09 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]. Suppose the $1,000 was the
 2007-08 limit and the $2,000 followed the same pattern; that is our inference, not stated in any source. Then the
 $2,000 was the 2018-19 limit and the first increase came in 2019-20, which gives the lower figures. No published
 figure settles which reading is right.
-
-Sources: [What the sources say ↓](#what-the-sources-say)
 
 Still to research: "compression losses" (the gap between what
 districts' operating taxes, not just levies, would raise and what the Measure 5 limits let them collect; bonds are
