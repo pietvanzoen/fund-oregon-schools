@@ -327,6 +327,15 @@ const visualTags = (v) => [
           .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
         ...(st.bar?.parts || []).map((x) => rowOf(v, x.ref, "value").cite),
       ]),
+      ...(v.table
+        ? [
+            v.table.cite,
+            ...(v.table.notes || []),
+            ...stepTexts({ equation: [], ...v.table })
+              .flatMap(stepRefs)
+              .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+          ]
+        : []),
     ].flatMap(tagsIn),
   ),
 ];
@@ -640,7 +649,7 @@ function stepsHtml(v, here) {
       ...new Set(
         [
           st.cite,
-          ...[...st.equation, ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
+          ...[...(st.equation || []), ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
             .flatMap(stepRefs)
             .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
         ].flatMap(tagsIn),
@@ -671,7 +680,10 @@ function stepsHtml(v, here) {
           `<div class="steps-ex"><p class="steps-k">${esc(st.example)}</p>${table(st)}${(st.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(st) : ""}</div>` +
           `${st.bar ? bar(st.bar) : ""}</li>`,
       )
-      .join("")}</ol>`
+      .join("")}</ol>` +
+    (v.table // a reference table for every district, collapsed under the steps
+      ? `<details class="steps-more"><summary>${esc(v.table.summary)}</summary>${table(v.table)}${(v.table.notes || []).map((n) => `<p class="steps-note">${f(n)}</p>`).join("")}${here ? src(v.table) : ""}</details>`
+      : "")
   );
 }
 

@@ -417,6 +417,29 @@ class CheckCitations(ArchiveTest):
         visual([step])
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        table = {
+            "summary": "S",
+            "rows": [{"label": "W", "cells": ["{data/w/a}", "varies"]}],
+            "cite": "[SRC:gov/test_page.html]",
+        }
+        self.write(
+            "analysis/visuals/s.json",
+            json.dumps({"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": [step], "table": table}),
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad_table = {"rows": [{"label": "Typed 1.00", "cells": ["x"]}]}
+        self.write(
+            "analysis/visuals/s.json",
+            json.dumps(
+                {"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": [step], "table": bad_table}
+            ),
+        )
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 3, out
+        assert "the table needs a summary" in out and "step table has no citation" in out, out
+        assert "step table: 'Typed 1.00' types a number" in out, out
         bad_rows = [{"label": "Typed $25"}, {"label": "L", "cells": ["{data/w/a|K}", "{data/w/gone}"], "style": "big"}]
         visual([dict(step, cite="", rows=bad_rows, notes=["Uncited."], bar={"parts": [{"ref": "data/w/a"}]})])
         r = self.run_tool("check_citations.py")

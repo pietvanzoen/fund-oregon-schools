@@ -1,0 +1,10 @@
+id,category,extra_weight,counts_as,source
+iep,Individual Education Program,1.00,2.00,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+english-learner,English Language Learner,0.50,1.50,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+pregnant-parenting,Pregnant and Parenting,1.00,2.00,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+poverty,Students in Poverty Adjusted,0.25,1.25,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+neglected-delinquent,Neglected and Delinquent,0.25,1.25,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+foster-care,Students in Foster Care,0.25,1.25,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+half-day-kindergarten,Kindergarten (Half-day),-0.50,0.50,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+elementary-district,Elementary District,-0.10,0.90,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]
+union-high-district,Union High District,0.20,1.20,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]

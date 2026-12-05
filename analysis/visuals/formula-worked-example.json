@@ -15,7 +15,7 @@
         "Weighted students (ADMw)"
       ],
       "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
-      "example": "Molalla River, 2026-27",
+      "example": "Example: Molalla River, 2026-27",
       "head": [
         "Category",
         "Students",
@@ -90,7 +90,7 @@
         "General Purpose Grant"
       ],
       "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
-      "example": "Molalla River",
+      "example": "Example: Molalla River, 2026-27",
       "rows": [
         {
           "label": "Base amount per weighted student, set in law",
@@ -160,7 +160,7 @@
         "Formula revenue"
       ],
       "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
-      "example": "Molalla River",
+      "example": "Example: Molalla River, 2026-27",
       "rows": [
         {
           "label": "Eligible transportation costs",
@@ -213,7 +213,7 @@
         "State School Fund grant"
       ],
       "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]",
-      "example": "Molalla River",
+      "example": "Example: Molalla River, 2026-27",
       "rows": [
         {
           "label": "Formula revenue, from step 3",
@@ -255,5 +255,89 @@
         ]
       }
     }
-  ]
+  ],
+  "table": {
+    "summary": "Who gets extra weight",
+    "head": [
+      "Category",
+      "Extra weight",
+      "Counts as"
+    ],
+    "rows": [
+      {
+        "label": "Student in special education (individual education program)",
+        "cells": [
+          "{data/student_weights/iep:extra_weight}",
+          "{data/student_weights/iep:counts_as}"
+        ]
+      },
+      {
+        "label": "English learner",
+        "cells": [
+          "{data/student_weights/english-learner:extra_weight}",
+          "{data/student_weights/english-learner:counts_as}"
+        ]
+      },
+      {
+        "label": "Pregnant or parenting student",
+        "cells": [
+          "{data/student_weights/pregnant-parenting:extra_weight}",
+          "{data/student_weights/pregnant-parenting:counts_as}"
+        ]
+      },
+      {
+        "label": "Student in poverty (adjusted)",
+        "cells": [
+          "{data/student_weights/poverty:extra_weight}",
+          "{data/student_weights/poverty:counts_as}"
+        ]
+      },
+      {
+        "label": "Neglected or delinquent",
+        "cells": [
+          "{data/student_weights/neglected-delinquent:extra_weight}",
+          "{data/student_weights/neglected-delinquent:counts_as}"
+        ]
+      },
+      {
+        "label": "Student in foster care",
+        "cells": [
+          "{data/student_weights/foster-care:extra_weight}",
+          "{data/student_weights/foster-care:counts_as}"
+        ]
+      },
+      {
+        "label": "Half-day kindergarten",
+        "cells": [
+          "{data/student_weights/half-day-kindergarten:extra_weight}",
+          "{data/student_weights/half-day-kindergarten:counts_as}"
+        ]
+      },
+      {
+        "label": "Elementary-only district",
+        "cells": [
+          "{data/student_weights/elementary-district:extra_weight}",
+          "{data/student_weights/elementary-district:counts_as}"
+        ]
+      },
+      {
+        "label": "Union high school district",
+        "cells": [
+          "{data/student_weights/union-high-district:extra_weight}",
+          "{data/student_weights/union-high-district:counts_as}"
+        ]
+      },
+      {
+        "label": "Remote small school",
+        "cells": [
+          "varies",
+          "varies"
+        ]
+      }
+    ],
+    "cite": "[SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]",
+    "notes": [
+      "Students in some categories count as more than one student, and a few count as less, depending also on the kind of district or school. The extra weight for special education stops at {data/formula_example/sped-cap} of a district's average daily membership without the Department of Education's approval [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html]."
+    ]
+  }
 }

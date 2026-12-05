@@ -62,6 +62,15 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
 2025-27 budget.
 
+### One district's grant, step by step
+
+Sources: [One district's grant, worked through ↓](#one-districts-grant-worked-through)
+
+The diagram follows Molalla River School District 35 through the formula with the Oregon Department of Education's
+2026-27 estimate, from its weighted students to its State School Fund grant.
+
+<!-- site: visual formula-worked-example -->
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
@@ -81,6 +90,12 @@ service districts, federal money included, the state share was 59.4% in the 2024
 - **Enrollment as the basis.** The formula counts students by weighted average daily membership: the district's
   average enrollment plus extra weight for some students, such as 1.0 for each student in special education and 0.5
   for each English learner [SRC:legislature/ors/ors327.html].
+
+### One district's grant, worked through
+
+- The Oregon Department of Education's 2026-27 estimate for Molalla River School District 35 shows each step of the
+  formula, from weighted students to the district's State School Fund grant
+  [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
 
 ### Formula revenue: state and local
 

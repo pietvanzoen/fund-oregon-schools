@@ -557,9 +557,14 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     elif v.get("kind") == "steps":  # adr/20261205-0547-worked-example-steps-from-data-rows.md
         if not v.get("steps"):
             errors.append(f"{rel}: a steps visual needs steps")
-        for n, st in enumerate(v.get("steps") or [], 1):
-            if not st.get("title") or not st.get("equation") or not st.get("rows"):
+        table = v.get("table")  # a reference table collapsed under the steps: rows and a citation, no equation
+        if table and not table.get("summary"):
+            errors.append(f"{rel}: the table needs a summary, the line readers tap to open it")
+        for n, st in [*enumerate(v.get("steps") or [], 1)] + ([("table", table)] if table else []):
+            if n != "table" and (not st.get("title") or not st.get("equation") or not st.get("rows")):
                 errors.append(f"{rel}: step {n} needs a title, an equation and rows")
+            if n == "table" and not st.get("rows"):
+                errors.append(f"{rel}: step table needs rows")
             cited.append((f"step {n}", st.get("cite", "")))
             cited += [(f"step {n} note", x) for x in st.get("notes", [])]
             figures = list(st.get("equation", []))  # texts that show a figure only through a row
