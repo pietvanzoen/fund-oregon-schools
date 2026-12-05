@@ -26,7 +26,7 @@ no design, cost or timeline, and she framed it as a longer conversation [NEWS:NE
 
 By our reading, a formula change proposed in 2027 would start in the House or Senate education committee. In 2024,
 the House Committee on Education heard House Bill 4079, which proposed removing the special education cap, and referred
-it on to the Revenue committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]; Senate Bill 1555 (2026), a school-funding bill that would have moved the estimate of what schools need from the
+it on to the Revenue committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. Senate Bill 1555 (2026), a school-funding bill that would have moved the estimate of what schools need from the
 Quality Education Commission to the Legislature but would not have changed the distribution formula, stayed in the
 Senate Committee on Education [SRC:legislature/bills/2026R1_SB1555_overview.html]. The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
 So the 2027 chairs of the two education committees and of that subcommittee matter. On Nov. 22, 2026,
