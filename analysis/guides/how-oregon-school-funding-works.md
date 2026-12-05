@@ -3,7 +3,7 @@ description: >
   How Oregon pays for K-12 schools, step by step: the Legislature sets the State School Fund and shares it by a
   formula; a district's voters can add a levy.
 summary: >
-  The State School Fund, the state's main school money, pays about two-thirds of what the funding formula
+  The State School Fund, the state's part of school funding, pays about two-thirds of what the funding formula
   counts. The formula divides it among districts. Up to a cap, districts keep extra property taxes their voters
   approve without losing state money.
 topics:
@@ -100,7 +100,7 @@ A district's voters can approve a local option levy, an extra property tax for d
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4]. Up to a cap, that money isn't subtracted from the
 district's State School Fund grant, but its regular property taxes are [SRC:legislature/ors/ors327.html].
 
-State law sets the cap as 25% of the three grants in step 3 or an amount per weighted student that rises 3% a year,
+State law sets the cap as 25% of the three grants in step 3 or $2,000 per weighted student, raised 3% a year,
 whichever is less [SRC:legislature/ors/ors327.html]. [Measures 5 and 50: why schools rely on the
 state](topics/measures-5-and-50.md) covers the cap, its history and the property tax limits.
 
@@ -122,7 +122,7 @@ paid for salaries and benefits [SRC:ode/sia/2022-01_sia-legislative-report.pdf p
 [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.24]. For
 2024-25, the Oregon Department of Education describes the share of districts and programs that met the
 targets they set with the department as "mixed by metric and student population"
-[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41]. [The Student Investment Account: what it
+[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41]. [The Student Investment Account: what it
 funds](topics/student-investment-account.md) has the spending by year and what the reports can and can't show about
 results.
 
