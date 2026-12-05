@@ -82,3 +82,4 @@ The concrete signal that should reopen this.
 | [2026-12-02](20261203-0019-topic-urls-under-topics.md) | Topic pages live at /topics/<slug>/; old URLs get the 404 page, no redirects |
 | [2026-12-04](20261204-1509-pie-charts-with-our-own-css.md) | A share of a whole is a two-ring pie drawn with our own CSS, with a labelled list as its key |
 | [2026-12-04](20261204-1511-per-bar-column.md) | A bar in a chart may name its own data column, so one wide data row can feed several bars |
+| [2026-12-05](20261205-0510-print-stylesheet.md) | Printed pages drop the site's controls, keep chart fills and list their sources as numbered notes |
