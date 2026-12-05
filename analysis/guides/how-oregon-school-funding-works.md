@@ -3,11 +3,11 @@ description: >
   How Oregon pays for K-12 schools, step by step: the Legislature sets the State School Fund and shares it by a
   formula; a district's voters can add a levy.
 summary: >
-  Of the money Oregon's school funding formula shares among districts, about two-thirds comes from the state and the
-  rest is local, mostly property taxes. The Legislature sets the State School Fund in each two-year budget and
-  shares it among school districts by a formula in state law, and the state pays some grants on top of the fund. A
-  district's voters can approve an extra local tax for day-to-day costs, and up to a cap the district keeps that
-  money without losing state money.
+  Statewide, about two-thirds of the money Oregon's school funding formula counts comes from the state, and the rest
+  is local, mostly property taxes. The Legislature sets the State School Fund in each two-year budget and shares it
+  among school districts by that formula, which takes each district's local revenue into account, and the state pays
+  some grants on top of the fund. A district's voters can approve an extra local tax for day-to-day costs, and up to
+  a cap the district keeps that money without losing state money.
 topics:
   - formula
   - measures-5-and-50
@@ -23,15 +23,19 @@ to the page that holds the documents behind it.
 
 ## 1. Where the money comes from {#where-the-money-comes-from}
 
-Of the money the funding formula shares out, state money is about two-thirds, and local revenue, mostly property
-taxes, is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. The state's part of the State
-School Fund is General Fund money, from the state's main budget account, along with Lottery Funds, marijuana tax
-revenue and Corporate Activity Tax revenue [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
+In the 2025-27 budget, state money is about two-thirds of formula revenue, the money the funding formula counts for
+schools [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. Local revenue, mostly property taxes, is the rest [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]. The
+formula subtracts each district's local revenue from the amount it works out for that district
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]; step 3 covers how. The State School Fund is General Fund money, from the
+state's main budget account, along with Lottery Funds, marijuana tax revenue and Corporate Activity Tax revenue
+[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
+
+<!-- site: visual formula-revenue-2025-27 -->
 
 The state's share of school operating money grew in the 1990s, as voters limited property taxes, according to the
 Oregon Encyclopedia [SRC:reference/oregon-encyclopedia_measure-5.html]; step 4 covers those limits.
 
-The state's part of the formula's money, about two-thirds, is the State School Fund, whose amount the Legislature sets
+The state's part of formula revenue is the State School Fund, whose amount the Legislature sets
 [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1];
 step 2 covers how.
 
