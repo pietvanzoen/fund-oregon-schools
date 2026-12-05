@@ -390,3 +390,37 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 .source-list .muted{font-size:14px}
 article{overflow-wrap:break-word}
 .src-line{font-size:15px;color:var(--muted);margin:-4px 0 12px} /* a topic subsection's pointer to its evidence, quieter than the prose */
+.print-notes,.print-src{display:none}
+/* Print: page content only, in black on white; chart fills kept, citation chips as numbered notes (card.js), adr/20261205-0510-print-stylesheet.md */
+@media print{
+@page{margin:15mm 14mm}
+body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search{display:none!important}
+.masthead{background:none;color:#000;border-bottom:1.5pt solid #000;margin-bottom:10pt}
+.masthead-row{padding:0 0 4pt}.brand{color:#000}.mark{display:none}.brand-name{font-size:12pt}.brand-tag{font-size:9pt;color:#333}
+.wrap{max-width:none;padding:0}
+main.grid{display:block}
+h1{font-size:20pt;margin:0 0 10pt;line-height:1.2}h2{font-size:14pt}h3{font-size:12pt}
+h1,h2,h3,h4,summary,figcaption,.viz-sub,.viz-notes-title,.chart-title{break-after:avoid}
+p,li{orphans:3;widows:3}
+figure:not(.viz),.viz-pie-wrap,table.viz-bars,.tile,blockquote,.guide-topic{break-inside:avoid}
+thead{display:table-header-group}
+.box{background:none;border:1pt solid #999;border-radius:4pt;padding:8pt 10pt 2pt}
+.box-short>h2:first-child{background:none;color:#000;border-bottom:1pt solid #999;padding:6pt 10pt;font-size:12pt}
+.box-short p{font-size:12pt;padding:8pt 10pt}
+.box-analysis{background:none;border-left:4pt solid #000}
+span.analysis{background:none;border-left:2pt solid #000;padding-left:4pt}
+a,a.gl,.page-meta,.foot{color:#000;text-decoration:none}
+main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5pt;overflow-wrap:anywhere}
+.cite{border:0;background:none!important;padding:0;font-size:inherit;color:#000}
+.cite .i,.cite .cite-n{display:none}
+.cite-num{font-size:8pt;vertical-align:super;line-height:0}
+.print-notes{display:block;border-top:1.5pt solid #000;margin-top:14pt;padding-top:6pt;font-size:9pt}
+.print-notes h2{font-size:12pt;margin:0 0 4pt}
+.print-notes ol{padding-left:2.2em;margin:0}.print-notes li{margin:0 0 3pt}
+.print-notes .u{display:block;overflow-wrap:anywhere;color:#333}
+.viz,.viz *,.viz-swatch{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.foot{border-top:1pt solid #000;padding:6pt 0 0;font-size:9pt;background:none}
+.coming-up,.coming-up *{background:none;color:#000}.coming-up{border:1pt solid #999}
+.print-src{display:block}
+}
