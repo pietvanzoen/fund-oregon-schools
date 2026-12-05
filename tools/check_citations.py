@@ -8,14 +8,14 @@ Errors: unknown SRC path (not archived and not queued), page beyond the document
 CSV row with no source, malformed JSONL, duplicate queue paths or news ids;
 malformed analysis/derived/<topic>.csv, unknown [DER:topic/id], a DER value not shown in its sentence or table row,
 a DER figure outside topics/ without "our sum"/"our estimate" in its sentence;
-a topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words is a warning;
 a topic file without an uncited `summary` and `description` in its front matter, a person profile without a
 `description`, a `title` or `description` too long for search results (or no `title` when the H1 is), front matter
 outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  - item` lists; a guide
 (analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each placed
 once, in that order, by a `<!-- site: summary <slug> -->` marker; a topic file without the three sections in order (Analysis first), or a line under
 "What the sources say" with no source citation or with "Analysis:".
-Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites.
+Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites, and a
+topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,

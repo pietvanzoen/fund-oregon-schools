@@ -19,7 +19,7 @@ part of `20261128-0005-guides-built-from-topic-summaries.md`. This record doesn'
 
 ## Options weighed
 - **Length limits of 30 words a sentence and 75 in all**: still too long for a card shown on hover.
-- **40 and 100**: roughly what a careful writer produces unprompted; it leaves room for two figures and a position.
+- **40 and 100**: matches Vale's 40-word sentence limit for body text, but leaves room for two figures and a position.
 - **55 and 130** (codify today's lengths): changes nothing.
 - **25 a sentence and about 35 in all, a warning past 40** (chosen): fits a card and one phone screen.
 - **Dated news and positions in the summary**: more current at the top, but they go stale first, and a sentence can't
