@@ -12,7 +12,7 @@ chose to have guides write their own step text. Nothing then keeps a guide in st
 ## Decision
 Guides stop placing summaries; a `<!-- site: summary <slug> -->` marker is an error. Each `##` step is our own text,
 cited like any analysis, and links the topic page it is built from. Front-matter `topics` lists those topics in step
-order, one per step; each must be linked in the body, and first links must come in that order. Three drift checks:
+order, at most one per step (a step that only points elsewhere has none); each must be linked in the body, and first links must come in that order. Three drift checks:
 - `check_citations.py` warns when a dollar amount or percentage in a step isn't anywhere on its topic page.
 - With `--pr`, it warns when a PR changes a listed topic file and not the guide.
 - The fact-check reviewer reads each step built from a topic the PR changes and reports any that no longer agrees.

@@ -792,7 +792,7 @@ def check_front_matter(rel, meta, body, required, errors, warnings):
 
 
 def check_guide(rel, meta, body, errors, warnings):
-    """A guide's `topics` lists the topics its steps are built from, one per step, in step order. Each is linked in the
+    """A guide's `topics` lists the topics its steps are built from, at most one per step, in step order. Each is linked in the
     body, and the first links come in the list's order. Returns {topic: the `## ` step heading of its first link}."""
     topics = meta.get("topics", [])
     if not isinstance(topics, list):
