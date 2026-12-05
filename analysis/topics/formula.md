@@ -62,6 +62,18 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
 2025-27 budget.
 
+### School formula money grew in every two-year budget but one since 2003-05
+
+Sources: [Total formula resources ↓](#total-formula-resources)
+
+The formula counts two kinds of money: state money from the State School Fund and local money, mostly property taxes.
+It divides the State School Fund with local money taken into account. Together they grew in every two-year budget from 2003-05 to 2025-27 except 2009-11, in dollars not adjusted for
+inflation, and local money is the smaller part in every budget. This chart differs from the
+[State School Fund chart](/visuals/ssf-history/): that one shows only the state's fund, and this one adds local
+money and goes back to 2003-05.
+
+<!-- site: visual formula-resources-history -->
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
@@ -121,6 +133,17 @@ service districts, federal money included, the state share was 59.4% in the 2024
   revenues accounted for 59.4 percent of operating revenues for Oregon school districts and education service
   districts, while local revenues accounted for 31.4 percent"; federal revenue was 7.7%
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
+
+### Total formula resources
+
+- The Legislature's budget office, the Legislative Fiscal Office, charts (Figure 8) total school formula resources for
+  each two-year budget from 2003-05 to 2025-27: $7.3 billion in 2003-05, and in 2025-27 $17 billion, of which state
+  money is 67% and local money 33% [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- The office describes the formula as meant to allocate school funding to districts and education service districts per
+  student, weighted for certain student and district characteristics, "considering the availability of local revenues"
+  [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- Figure 8 prints a rise from each budget to the next except 2009-11 (down 2%), and a local part smaller than the state
+  part in every budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
 
 ### Who handles formula bills
 
