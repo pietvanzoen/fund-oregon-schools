@@ -9,8 +9,8 @@ summary: >
   report puts that at about $16.2 billion of state money for the 2027-29 budget, about $2.4 billion more than
   its estimate of what keeping 2025-27 services would take. A legislative committee said 2025-27 funding
   effectively closed the model's gap for that budget, counting about $2.2 billion of state grants outside the
-  main school fund, while criticizing how the model is built. The archive can't yet say whether the model
-  already counts those grants, and a 2026 bill to move the model to the Legislature's research office did not
+  main school fund, while criticizing how the model is built. The 2024 report says the model first accounts for some other money, but
+  the archive can't yet say whether the 2026 estimates count the state grants, and a 2026 bill to move the model to the Legislature's research office did not
   pass.
 ---
 # The Quality Education Model: the state's estimate of what schools need
@@ -27,11 +27,37 @@ School Fund's current service level ($12.56 billion, the amount needed to contin
 Administrative Services estimate) [SRC:ode/qec/2026_qem_report.pdf p.103], the status quo ($13.78 billion of state
 funding to keep 2025-27 service levels) and the full model ($16.21 billion to meet the state's goals)
 [SRC:ode/qec/2026_qem_report.pdf p.117] [SRC:gov/press/2024_ssf-csl-proposal.html]. The current service level is the
-State School Fund alone; the status quo and the full model count other state money too. So the full model's $3.65
-billion above the current service level compares a fund with a broader total, and its $2.42 billion above the status
-quo is the like-for-like gap between the model's two scenarios (sources below).
+State School Fund alone. The 2027-29 status quo counts other state money too, while the 2024 report described the
+full model's figure as net of other money (sources below). So the full model's $3.65 billion above the current service
+level is not a clean comparison, and its $2.42 billion above the status quo is the report's own difference between
+the model's two scenarios.
 
 <!-- site: visual qem-2027-29 -->
+
+### How the two scenarios have moved since 2023-25
+
+Sources: [Exhibit 1: the two scenarios, 2023-25 to 2027-29 ↓](#exhibit-1-the-two-scenarios-2023-25-to-2027-29), [The 2027-29 figures ↓](#the-2027-29-figures), [The status quo's $1.2 billion of state money outside the State School Fund ↓](#the-status-quos-12-billion-of-state-money-outside-the-state-school-fund), [Whether the Quality Education Model is the right yardstick ↓](#whether-the-quality-education-model-is-the-right-yardstick)
+
+The Quality Education Commission's 2026 report puts the full model above the status quo in all three budgets. The
+status quo is above the State School Fund for 2023-25 and 2027-29. For 2025-27 it was above the $11.27 billion
+projection of the fund's current service level that the 2024 report used, and below the $11.36 billion the
+Legislature adopted later. The archive can't yet say why the 2025-27 status quo came out below the adopted fund.
+The 2024 report said the full model's figure covers only money sent out through the formula: the model first accounts
+for other available money, such as federal funds, some local revenue and Student Investment Account grants, and the
+figure is what the State School Fund would need to cover. For 2027-29 the status quo counts $1.2 billion of state money
+outside the fund, so its gap to the fund isn't like for like, and the 2027-29 fund bar is the Department of
+Administrative Services' projection, not an adopted budget.
+
+The report's percent changes are not only changes in what schools cost. Each estimate is a total requirement less
+local, federal and non-State School Fund sources, and that subtracted amount rose from $8.51 billion for 2023-25 to
+$11.52 billion for 2025-27, then fell to $10.98 billion for 2027-29. The status quo rose 5.8%, from $10.71 billion to
+$11.33 billion, then 21.6% to $13.78 billion; the full model rose 2.3%, from $13.23 billion to $13.53 billion, then
+19.8% to $16.21 billion. 
+The Legislature's Joint Committee on Public Education Appropriation counted $2.2 billion of state grants alongside the
+fund. It found that 2025-27 funding "effectively closes the funding gap" to the 2024 report's full model, and
+criticized the model and how it is built.
+
+<!-- site: visual qem-scenarios -->
 
 ### How the estimates compare with the Governor's recommendation
 
@@ -86,6 +112,13 @@ question to Department of Education staff is drafted. The sources point both way
 - But the report's appendix says revenue in the Student Investment Account and High School Success funds is "netted
   out" within its local, federal and food service revenue lines, without saying how much
   [SRC:ode/qec/2026_qem_report.pdf p.129].
+- Exhibit 1 subtracts a line it labels "Local, federal, and non-State School Fund sources" from each scenario's total
+  requirement [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the same $10,978.9 million is listed as local,
+  federal, food service and Public Employees Retirement System (PERS) side account revenue, with no state grant line [SRC:ode/qec/2026_qem_report.pdf p.103].
+- The 2024 report says the Full QEM "does not model available funds outside of the SSF, though they are accounted for
+  in the model": once "the funds that are available from federal sources, some local revenues, Student Investment
+  Account grants, etc., have been accounted for, the QEM determines what the SSF allocated funding level needs to be"
+  [SRC:ode/qec/2024_qem_report.pdf p.64].
 - The commission's October 2026 slides also list fitting the grants into the model as a challenge
   [SRC:ode/qec/minutes/2026-10-21.pdf p.63].
 
@@ -185,6 +218,32 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   the final amount [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf p.6].
 - By 2024 Census data, Oregon ranked 20th in state-sourced per-pupil funding; funding at the model's level would move it
   to 12th [SRC:ode/qec/2026_qem_report.pdf p.117].
+
+### Exhibit 1: the two scenarios, 2023-25 to 2027-29
+
+- Exhibit 1 of the 2026 report lists the State School Fund at $10,200.0 million for 2023-25, $11,359.4 million for
+  2025-27 and $12,558.4 million for 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.14].
+- Under Scenario 1, labeled "Current Service Level", it puts the "QEM Status Quo Core K-12 State Funding Estimate" at
+  $10,709.8 million, $11,332.1 million and $13,775.8 million for the same three budgets. Under Scenario 2 (fully
+  implemented model) it puts the "Full QEM Core K-12 State Funding Estimate" at $13,227.0 million, $13,526.9 million
+  and $16,207.9 million [SRC:ode/qec/2026_qem_report.pdf p.14].
+- Its percent changes from the prior budget for 2025-27 and 2027-29 are +5.8% and +21.6% for Scenario 1 and +2.3% and
+  +19.8% for Scenario 2 [SRC:ode/qec/2026_qem_report.pdf p.14].
+- Both scenarios subtract "Local, federal, and non-State School Fund sources" from their total requirements from all
+  sources: $8,508.0 million (2023-25), $11,516.6 million (2025-27) and $10,978.9 million (2027-29)
+  [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the report describes 44.4% of the status quo's required funds as
+  "non-state funds, such as federal or local funds" [SRC:ode/qec/2026_qem_report.pdf p.13].
+- For 2027-29, "the State School Fund amount is assumed to be the Department of Admin Services State School Fund Current
+  Service Level Projection, as the QEM Report is published before the budget is legislatively adopted"
+  (the Department of Administrative Services' current service level projection for the fund)
+  [SRC:ode/qec/2026_qem_report.pdf p.14].
+- The 2024 report's table gives the full-model line for 2025-27, $13,526.90 million, with the label "State School Fund
+  Allocated Funding Requirements for Fully-Implemented Quality Education Model". It sets the 2025-27 status quo,
+  $11,332.10 million, against a State School Fund amount of $11,274.50 million, "assumed to be the DAS SSF CSL
+  Projection" (the same projection for the fund) [SRC:ode/qec/2024_qem_report.pdf p.16].
+- The 2024 report says the "Full QEM models only those funds allocated to districts through the State School Funding
+  Formula" and "does not model available funds outside of the SSF, though they are accounted for in the model"
+  [SRC:ode/qec/2024_qem_report.pdf p.64].
 
 ### The status quo's $1.2 billion of state money outside the State School Fund
 
