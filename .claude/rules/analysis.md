@@ -80,7 +80,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
      each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
      where the source has no usable figure; a series with a `null` needs a cited `gap` note. The axis starts at $0. Under
-     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`.
+     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
    - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
      `<!-- site: summary <slug> -->` (in the order of `topics`, each once) and joining the steps with a sentence or two of
      our own, cited like any analysis. A guide adds no other claims and embeds visuals by id. Why:
@@ -125,7 +125,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

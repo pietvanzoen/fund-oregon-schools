@@ -460,3 +460,32 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .coming-up,.coming-up *{background:none;color:#000}.coming-up{border:1pt solid #999}
 .print-src{display:block}
 }
+/* A worked example in steps (kind: steps): numbered cards joined by a short line, each an equation in boxes over the
+   example's calculation table, one labelled operation per row, results in bold. One column at every width */
+.steps{list-style:none;margin:0;padding:0}
+.steps-step{border:1px solid var(--line);border-radius:10px;background:var(--ground);padding:14px 16px 16px;margin:0 0 10px;position:relative}
+.steps-step+.steps-step::before{content:"";position:absolute;left:28px;top:-11px;width:2px;height:10px;background:var(--deep)}
+.steps-title{font-size:17px;font-weight:600;margin:0;line-height:1.4}
+.steps-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:var(--white);font-size:13px;font-weight:600;margin-right:8px;vertical-align:2px}
+.steps-eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:14px}
+.steps-box{background:var(--white);border:2px solid var(--deep);border-radius:6px;padding:4px 10px;font-weight:500;line-height:1.3}
+.steps-box.out{background:var(--deep);color:var(--white)}
+.steps-op{font-weight:700;color:var(--deep);font-size:16px}
+.steps-ex{margin:12px 0 0;padding:10px 12px;background:var(--white);border-left:4px solid var(--muted);border-radius:0 6px 6px 0;font-size:15px}
+.steps-k{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 2px}
+.steps-table{border-collapse:collapse;width:100%;margin:6px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.steps-table th,.steps-table td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+.steps-table td{text-align:right;white-space:nowrap}
+.steps-cols thead th{font-size:13px;color:var(--muted);font-weight:600;text-align:right}
+.steps-result>*{font-weight:700!important;border-top:1px solid var(--deep)}
+.steps-final>*{font-weight:700!important;border-top:2px solid var(--deep);border-bottom:0!important}
+.steps-table td.steps-na{color:var(--muted);font-style:italic;font-size:13px}
+.steps-note,.steps-src{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.steps-split{margin:14px 0 4px}
+.steps-bar{display:flex;height:30px;border:2px solid var(--deep);border-radius:4px;overflow:hidden}
+.steps-seg{display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.steps-seg--0{background:var(--muted);color:var(--white)}.steps-seg--1{background:#c9d3da;color:var(--ink);border-left:2px solid var(--deep)}
+.steps-key{font-size:13px;color:var(--muted);margin:6px 0 0}
+.steps-pair{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
+  .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
