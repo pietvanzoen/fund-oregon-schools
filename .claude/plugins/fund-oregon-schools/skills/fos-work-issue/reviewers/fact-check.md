@@ -71,7 +71,9 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     together are what its row measures (the same total, split as the source splits it); its `style` fits what the
     row is (budgeted, proposed, estimated cost, broader scope, an added amount); its label says what kind of figure it is
     (adopted, recommendation, estimate) and matches its row; each `{ref}` in a note reads true with the row's value
-    filled in; and no chart-level note repeats a bar's note. A diagram: every box
+    filled in; and no chart-level note repeats a bar's note. A pie: each group's and slice's `ref` is the row its
+    label describes, the slices split their group as the source splits it, and the title's takeaway matches the
+    rows. A diagram: every box
     and arrow says only what its own citation supports at the cited page or section (an arrow's direction too); a
     path no source confirms is marked `open` rather than cited to something that doesn't say it; and nothing drawn
     contradicts the topic it links to. Notes are checked like any sentence. Read the generated text version (the

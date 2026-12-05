@@ -80,3 +80,4 @@ The concrete signal that should reopen this.
 | [2026-12-02](20261202-2103-pps-documents-archived-here.md) | PPS documents are archived here like any other source; the PPS archive is a finding aid |
 | [2026-12-02](20261202-2144-simpler-bar-charts.md) | Bar charts show one comparison: labels say what each figure is, notes and text version in one collapsed list, no key, panels or annotations |
 | [2026-12-02](20261203-0019-topic-urls-under-topics.md) | Topic pages live at /topics/<slug>/; old URLs get the 404 page, no redirects |
+| [2026-12-04](20261204-1509-pie-charts-with-our-own-css.md) | A share of a whole is a two-ring pie drawn with our own CSS, with a labelled list as its key |
