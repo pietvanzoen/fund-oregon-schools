@@ -409,7 +409,7 @@ function barsHtml(v, here) {
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here
@@ -576,10 +576,15 @@ function lineHtml(v, here) {
         `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(barMoney(rows[j][ends[j]]))}</span></span></span>`,
     )
     .join("");
+  // a first value sits about 6-22px above its point; it's left out where it would cover another line's first point
+  const firstY = (j) => (Y(rows[j][firsts[j]]) / 100) * LINE_H;
   const startLabels = spread(
-    rows.map((rs, j) => ({ j, y: (Y(rs[firsts[j]]) / 100) * LINE_H })),
+    rows.map((_, j) => ({ j, y: firstY(j) })),
     17,
   )
+    .filter(
+      ({ j, y }) => !rows.some((_, k) => k !== j && firsts[k] === firsts[j] && firstY(k) > y - 26 && firstY(k) < y - 2),
+    )
     .map(
       ({ j, y }) =>
         `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(firsts[j]).toFixed(2)}%">${esc(barMoney(rows[j][firsts[j]]))}</span>`,
@@ -615,7 +620,7 @@ function lineHtml(v, here) {
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<div class="viz-line-wrap"><div class="viz-line-plot" style="height:${LINE_H}px">${grid}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
