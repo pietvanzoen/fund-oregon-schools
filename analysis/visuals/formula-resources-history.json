@@ -1,0 +1,85 @@
+{
+  "id": "formula-resources-history",
+  "kind": "line",
+  "title": "Oregon's school formula money rose in every two-year budget from 2003-05 to 2025-27 except 2009-11",
+  "description": "Line chart: total school formula resources, and the state and local money in them, in each two-year budget from 2003-05 through 2025-27.",
+  "column": "amount_billion",
+  "unit": "billion",
+  "subtitle": "Billions of dollars per two-year budget, not adjusted for inflation.",
+  "x_label": "Budget",
+  "x": [
+    "2003-05",
+    "2005-07",
+    "2007-09",
+    "2009-11",
+    "2011-13",
+    "2013-15",
+    "2015-17",
+    "2017-19",
+    "2019-21",
+    "2021-23",
+    "2023-25",
+    "2025-27"
+  ],
+  "series": [
+    {
+      "label": "Total",
+      "points": [
+        "data/formula_resources_history/formula-2003-05-total",
+        "data/formula_resources_history/formula-2005-07-total",
+        "data/formula_resources_history/formula-2007-09-total",
+        "data/formula_resources_history/formula-2009-11-total",
+        "data/formula_resources_history/formula-2011-13-total",
+        "data/formula_resources_history/formula-2013-15-total",
+        null,
+        "data/formula_resources_history/formula-2017-19-total",
+        "data/formula_resources_history/formula-2019-21-total",
+        "data/formula_resources_history/formula-2021-23-total",
+        "data/formula_resources_history/formula-2023-25-total",
+        "data/formula_resources_history/formula-2025-27-total"
+      ],
+      "gap": "no figure for 2015-17. Figure 8 prints the same total above both the 2015-17 and 2017-19 bars ({data/formula_resources_history/formula-2017-19-total}). Its 2015-17 bar is drawn at the height of the two printed parts, and the 10% changes it prints into and out of 2015-17 fit that height, so this chart shows the parts and leaves the total out [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]."
+    },
+    {
+      "label": "State",
+      "points": [
+        "data/formula_resources_history/formula-2003-05-state",
+        "data/formula_resources_history/formula-2005-07-state",
+        "data/formula_resources_history/formula-2007-09-state",
+        "data/formula_resources_history/formula-2009-11-state",
+        "data/formula_resources_history/formula-2011-13-state",
+        "data/formula_resources_history/formula-2013-15-state",
+        "data/formula_resources_history/formula-2015-17-state",
+        "data/formula_resources_history/formula-2017-19-state",
+        "data/formula_resources_history/formula-2019-21-state",
+        "data/formula_resources_history/formula-2021-23-state",
+        "data/formula_resources_history/formula-2023-25-state",
+        "data/formula_resources_history/formula-2025-27-state"
+      ]
+    },
+    {
+      "label": "Local",
+      "points": [
+        "data/formula_resources_history/formula-2003-05-local",
+        "data/formula_resources_history/formula-2005-07-local",
+        "data/formula_resources_history/formula-2007-09-local",
+        "data/formula_resources_history/formula-2009-11-local",
+        "data/formula_resources_history/formula-2011-13-local",
+        "data/formula_resources_history/formula-2013-15-local",
+        "data/formula_resources_history/formula-2015-17-local",
+        "data/formula_resources_history/formula-2017-19-local",
+        "data/formula_resources_history/formula-2019-21-local",
+        "data/formula_resources_history/formula-2021-23-local",
+        "data/formula_resources_history/formula-2023-25-local",
+        "data/formula_resources_history/formula-2025-27-local"
+      ]
+    }
+  ],
+  "notes": [
+    "The figures are read from the printed labels of the Legislative Fiscal Office's Figure 8, which gives each part to the nearest $0.1 billion; the chart also prints the percent change from each budget to the next [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. The 2023-25 and 2025-27 totals match the office's table of the same totals, Figure 7 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "The 2013-15 parts, {data/formula_resources_history/formula-2013-15-state} and {data/formula_resources_history/formula-2013-15-local}, don't add up exactly to the printed total of {data/formula_resources_history/formula-2013-15-total}; each label is rounded [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].",
+    "The chart's data line cites the 2025-27 legislatively adopted budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]; Figure 7 calls 2023-25 legislatively approved and 2025-27 adopted [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. Neither says which stage the earlier budgets show.",
+    "Figure 7's data line lists the Legislative Revenue Office's March 2024 school revenue forecast among its sources, beside the two budgets, and doesn't say which figures come from it [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "State funding is the State School Fund [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21]. Local funding is money not in the state budget, mostly property taxes, plus the Common School Fund, the County School Fund and state timber [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
+  ]
+}
