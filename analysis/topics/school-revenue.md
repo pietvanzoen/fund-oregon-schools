@@ -26,6 +26,8 @@ just the money the funding formula shares out. On that count, in 2024-25 the sta
 federal sources 7.7% and intermediate sources, revenue from other levels of government such as counties and cities, 1.5%. The federal share
 was 11.1% in 2023-24; the department ties the fall to the phase-out of temporary federal pandemic-relief money.
 
+<!-- site: visual operating-revenue-by-source -->
+
 The better-known "two-thirds" figure counts formula revenue only: the State School Fund plus the local revenue the
 formula takes into account. It leaves out federal money and state and local money paid outside the formula, so the
 state share is higher on that count. The [funding formula page](formula.md) covers formula revenue.
