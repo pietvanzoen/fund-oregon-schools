@@ -42,12 +42,12 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      and no other file in `analysis/` has front matter. Why: `adr/20261124-0555-topic-summaries-in-front-matter.md`, `adr/20261124-1751-page-titles-and-descriptions-in-front-matter.md`. The H1
      comes right after it.
    - Topic files have three sections, in this order: `## Analysis` (our interpretation;
-     no "Analysis:" label needed; first, so the page leads with it, and it reads on its own: point to the evidence as
-     "below"), `## What the sources say` (only statements a cited source makes; every line cited; no inference) and
+     no "Analysis:" label needed; first, so the page leads with it, and it reads on its own), `## What the sources say` (only statements a cited source makes; every line cited; no inference) and
      `## Derived figures` (a table of our sums, shares and estimates, each with its `[DER:...]` tag). Why:
-     `adr/20261122-2302-analysis-first-in-topic-files.md`. In `## Analysis` the only inline citations are `[DER:…]`
-     tags; each `###` subsection's `Sources: [Section ↓](#anchor)` line (`STYLE.md`) points to the cited lines in
-     `## What the sources say`, so every fact the analysis states must have a cited line there. Inside `## Analysis`, `###` subheadings, paragraph length
+     `adr/20261122-2302-analysis-first-in-topic-files.md`. In `## Analysis` each source fact carries the same tag
+     its cited line in `## What the sources say` uses, right after the fact, and our own figures carry `[DER:…]`;
+     every fact the analysis states must also have a cited line there. Our inference carries no source tag. No
+     "Sources:" lines or "(see … below)" pointers. Why: `adr/20261205-2215-analysis-cites-sources-inline.md`. Inside `## Analysis`, `###` subheadings, paragraph length
      and lists follow `STYLE.md`, "Analysis sections a reader can scan". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`

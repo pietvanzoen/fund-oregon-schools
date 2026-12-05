@@ -125,6 +125,8 @@ span.analysis{background:var(--think);border-radius:6px;padding:2px 6px;box-deco
 .cite .i{vertical-align:-.12em}
 button.cite{font-family:inherit;cursor:pointer}
 .cite-n{margin-left:3px;font-size:12px;font-weight:600}
+.cite-w,.cite-w .cite{white-space:nowrap}
+.cite-num{display:none} /* print-only note numbers (card.js) */
 #card [hidden]{display:none!important}
 .card-item{border-top:1px solid #dde3e8;padding-top:8px;margin-top:8px}.card-item p{margin:0}.card-item-title{font-weight:600}.card-item+.card-item{margin-top:8px}
 #card-lines .card-item p:not(.card-item-title){color:var(--muted);font-size:15px}
@@ -425,7 +427,6 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 .source-list li{margin-bottom:12px;overflow-wrap:anywhere}
 .source-list .muted{font-size:14px}
 article{overflow-wrap:break-word}
-.src-line{font-size:15px;color:var(--muted);margin:-4px 0 12px} /* a topic subsection's pointer to its evidence, quieter than the prose */
 .print-notes,.print-src{display:none}
 /* Print: page content only, in black on white; chart fills kept, citation chips as numbered notes (card.js), adr/20261205-0510-print-stylesheet.md */
 @media print{
@@ -450,7 +451,7 @@ a,a.gl,.page-meta,.foot{color:#000;text-decoration:none}
 main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5pt;overflow-wrap:anywhere}
 .cite{border:0;background:none!important;padding:0;font-size:inherit;color:#000}
 .cite .i,.cite .cite-n{display:none}
-.cite-num{font-size:8pt;vertical-align:super;line-height:0}
+.cite-num{display:inline;font-size:8pt;vertical-align:super;line-height:0}
 .print-notes{display:block;border-top:1.5pt solid #000;margin-top:14pt;padding-top:6pt;font-size:9pt}
 .print-notes h2{font-size:12pt;margin:0 0 4pt}
 .print-notes ol{padding-left:2.2em;margin:0}.print-notes li{margin:0 0 3pt}

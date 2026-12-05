@@ -62,4 +62,5 @@ Least new code that fully does the job; adapted from the ponytail rules
   Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`
 - Citation chips (`Page.render`, `card.js`): each chip is only its icon, named by `aria-label`. A run of back-to-back
   tags becomes one chip; with several sources it's a button with a count whose card lists each source (pages of one
-  document share an entry, our figures start "Sum:" or "Estimate:"). The source text keeps one tag per page.
+  document share an entry, our figures start "Sum:" or "Estimate:"). The source text keeps one tag per page. Punctuation right after a chip is wrapped with it (`.cite-w`, no wrap), so a
+  comma never starts a line. `.cite-num` (print note numbers) shows only in print.
