@@ -105,7 +105,7 @@
             },
             {
               "id": "federal-other",
-              "label": "Other federal money, mainly for Title I, special education and school meals",
+              "label": "Other federal money, for programs including Title I, special education and school meals",
               "cite": "[SRC:gov/budget/2027-29_gb_education.pdf p.6] [SRC:gov/budget/2027-29_gb_education.pdf p.8]"
             }
           ]
@@ -210,8 +210,8 @@
     {
       "from": "federal-other",
       "to": "district",
-      "label": "received by the Oregon Department of Education from the U.S. Departments of Education and Agriculture and paid out as grants; part of districts' operating revenue",
-      "cite": "[SRC:gov/budget/2027-29_gb_education.pdf p.6] [SRC:gov/budget/2027-29_gb_education.pdf p.8] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]"
+      "label": "how it gets there",
+      "open": "not yet confirmed"
     }
   ],
   "notes": [

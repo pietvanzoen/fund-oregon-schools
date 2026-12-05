@@ -8,6 +8,7 @@ from common import ROOT
 
 DATA = "data/school_revenue.csv"
 FORMULA = "data/formula_revenue.csv"
+TITLE_I = "data/title_ia_allocations_2025-26.csv"
 OUT = os.path.join(ROOT, "analysis", "derived", "school_revenue.csv")
 
 
@@ -60,6 +61,29 @@ out.append((
     "State School Fund General Fund / General Fund appropriations",
     f"{FORMULA}: lfo-2025-27-general-fund; {DATA}: oea-2025-27-appropriations",
     "both figures are as adopted in 2025: the fund's General Fund from the Legislative Fiscal Office's formula revenue table, appropriations from the forecast's close-of-session column",
+))
+
+with open(os.path.join(ROOT, "analysis", TITLE_I), newline="", encoding="utf-8") as f:
+    title_i = sum(int(r["allocation_revised_feb_2026"]) for r in csv.DictReader(f))
+out.append((
+    "title_ia_2025_26_total_m",
+    round(title_i / 1e6, 1),
+    "$M",
+    "derived",
+    "Title I-A allocations to Oregon school districts, 2025-26 (revised final, February 2026)",
+    "sum of every district's revised final allocation",
+    f"{TITLE_I}: all rows",
+    "",
+))
+out.append((
+    "idea_2025_26_total_m",
+    round(rev["ode-2025-26-idea-611-gross"] + rev["ode-2025-26-idea-619-gross"], 1),
+    "$M",
+    "derived",
+    "IDEA Part B awards in Oregon, 2025-26 final (Section 611 plus Section 619, gross totals)",
+    "Section 611 gross total + Section 619 gross total",
+    f"{DATA}: ode-2025-26-idea-611-gross, ode-2025-26-idea-619-gross",
+    "",
 ))
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:

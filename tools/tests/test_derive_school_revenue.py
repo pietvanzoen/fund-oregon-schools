@@ -10,6 +10,14 @@ oea-2025-27-gross,2025-27,gross,x,100.0,,x
 oea-2027-29-pit,2027-29,pit,x,90.0,,x
 oea-2027-29-gross,2027-29,gross,x,120.0,,x
 oea-2025-27-appropriations,2025-27,appropriations,x,400.0,,x
+ode-2025-26-idea-611-gross,2025-26,611,x,10.25,,x
+ode-2025-26-idea-619-gross,2025-26,619,x,0.5,,x
+"""
+
+TITLE_I = """id,district,allocation_revised_feb_2026,source
+1,A,1000000,x
+2,B,2500000,x
+3,C,0,x
 """
 
 FORMULA = """id,biennium,period,item,stage,amount_million,note,source
@@ -26,6 +34,7 @@ class DeriveSchoolRevenue(ArchiveTest):
     def test_values(self):
         self.write("analysis/data/school_revenue.csv", REVENUE)
         self.write("analysis/data/formula_revenue.csv", FORMULA)
+        self.write("analysis/data/title_ia_allocations_2025-26.csv", TITLE_I)
         got = {k: r["value"] for k, r in self.derive("school_revenue").items()}
         assert got == {
             "pit_share_gross_gf_2025_27": 80.0,  # 80 / 100
@@ -34,6 +43,8 @@ class DeriveSchoolRevenue(ArchiveTest):
             "ssf_2025_27_share_lottery": 15.0,  # 30 / 200
             "ssf_2025_27_share_other_funds": 10.0,  # 20 / 200
             "ssf_gf_share_of_gf_appropriations_2025_27": 37.5,  # 150 / 400
+            "title_ia_2025_26_total_m": 3.5,  # (1,000,000 + 2,500,000 + 0) / 1e6
+            "idea_2025_26_total_m": 10.8,  # 10.25 + 0.5 = 10.75, rounded
         }, got
 
 

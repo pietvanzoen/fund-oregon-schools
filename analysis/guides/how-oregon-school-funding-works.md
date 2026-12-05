@@ -30,13 +30,13 @@ formula subtracts each district's local revenue from the amount it works out for
 state's main budget account, along with Lottery Funds, marijuana tax revenue and Corporate Activity Tax revenue
 [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
+<!-- site: visual formula-revenue-2025-27 -->
+
 Formula revenue leaves out federal money and other money paid outside the formula. Counted against all operating
-revenue of school districts and education service districts, the state paid 59.4%, local sources 31.4% and federal
-sources 7.7% in the 2024-25 school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23]
+revenue of school districts and education service districts, the state paid 59.4%, local sources 31.4%, federal
+sources 7.7% and intermediate sources 1.5% in the 2024-25 school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23]
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. [Where Oregon's school money comes
 from](topics/school-revenue.md) covers that split and what pays for the state's share.
-
-<!-- site: visual formula-revenue-2025-27 -->
 
 The state's share of school operating money grew in the 1990s, as voters limited property taxes, according to the
 Oregon Encyclopedia [SRC:reference/oregon-encyclopedia_measure-5.html]; step 4 covers those limits.
