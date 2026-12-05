@@ -1,6 +1,6 @@
 # A worked example is a steps visual: HTML calculation tables whose figures come from data rows
 
-Status: accepted (2026-12-05, PR #290)
+Status: accepted (2026-12-05, PR #309)
 
 ## Context
 The guide's formula diagram (#232) was redesigned with the maintainer as a worked example: the Legislative Revenue
