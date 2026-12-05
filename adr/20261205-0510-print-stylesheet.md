@@ -1,6 +1,6 @@
 # Printed pages list their sources as numbered notes
 
-Status: accepted (2026-12-05, PR #PRNUM)
+Status: accepted (2026-12-05, PR #303)
 
 ## Context
 Printed pages lost what makes the archive checkable. Citation chips are icons that open a card, so on paper they said nothing.
