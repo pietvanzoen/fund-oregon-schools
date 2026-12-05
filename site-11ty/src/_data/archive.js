@@ -257,6 +257,12 @@ const money = (r) =>
   r.unit === "%"
     ? `${r.value}%`
     : `$${thousands(String(r.value))}${{ $M: " million", $B: " billion", $: "" }[r.unit] ?? ` ${r.unit}`}`; // unit "$": whole dollars
+// On a bar and in the gridline note, whole dollars of $1 million or more read as millions ($184.9 million); the text
+// version keeps money()'s exact figure. A gridline step is a round number, so it drops the decimal ($50 million)
+const barMoney = (r, step = false) =>
+  r.unit === "$" && Math.abs(Number(r.value)) >= 1e6
+    ? `$${(Number(r.value) / 1e6).toFixed(step ? 0 : 1)} million`
+    : money(r);
 // A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
 // spliced into a page as HTML, so Page.render's own link handling doesn't reach it
 const vizLinks = (s) =>
@@ -335,7 +341,7 @@ function barsHtml(v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(barMoney(r))}</span>` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref, x.column ?? b.column)))}</span></li>`).join("")}</ul>`
@@ -349,7 +355,7 @@ function barsHtml(v, here) {
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from $0.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here

@@ -60,7 +60,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      column, or `derived/<topic>/<id>`; a bar reads the visual's `column` unless it names its own `column`), and a value we calculate gets a derive row first. Every note, diagram box
      and arrow carries its own citation; a path no archived source confirms is marked `open` (with why) or left
      out, and the maintainer chooses which. A bar chart shows one comparison at a glance: a title, a unit line,
-     and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value;
+     and for each bar a label that says what kind of figure it is (adopted, recommendation, estimate) and its value
+     (when every bar is the same kind, the unit line says it once instead);
      colour is never the only way to tell bars apart. Its bars sit in `bars`; a bar may take a `style` (`budgeted`,
      `proposed`, `estimate`, `broad`, `added`), `parts` that add up to it (each a row) and a cited `note`. No panels,
      lines, annotations or key: our figures go in the page's text. A bar's `note` says who produced the figure, its status

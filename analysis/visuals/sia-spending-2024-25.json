@@ -5,12 +5,12 @@
   "description": "Bar chart: 2024-25 Student Investment Account spending by category, as districts and other grant recipients reported it to the Oregon Department of Education.",
   "column": "spent",
   "unit": "$",
-  "subtitle": "Dollars spent in 2024-25, as districts and other grant recipients reported them; not adjusted for inflation.",
+  "subtitle": "Dollars spent in 2024-25, as reported by districts and other grant recipients; not adjusted for inflation.",
   "bars": [
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "health_safety",
-      "label": "Health and safety, reported",
+      "label": "Health and safety",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "Spending on students' health or safety; the law's examples include mental and behavioral health and school health professionals [SRC:legislature/ors/ors327.html]."
@@ -18,7 +18,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "well_rounded",
-      "label": "Well-rounded education, reported",
+      "label": "Well-rounded education",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "The law's examples for this use include art, music and career and technical education [SRC:legislature/ors/ors327.html]."
@@ -26,7 +26,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "reduced_class_size",
-      "label": "Reduced class size, reported",
+      "label": "Reduced class size",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "Spending under the law's use for smaller classes or staff caseloads; it is a dollar figure, not a measure of class size [SRC:legislature/ors/ors327.html]."
@@ -34,7 +34,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "instructional_time",
-      "label": "More instructional time, reported",
+      "label": "More instructional time",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "The department's examples are summer school, before- and after-school programs and tutoring [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
@@ -42,7 +42,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "community_engagement",
-      "label": "Community engagement, reported",
+      "label": "Community engagement",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "Spending on ongoing community engagement, one of the department's six categories [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
@@ -50,7 +50,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "administration",
-      "label": "Administration, reported",
+      "label": "Administration",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "Allowed indirect costs and grant administration [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
@@ -58,7 +58,7 @@
     {
       "ref": "data/sia_spending/sia-2024-25",
       "column": "uncategorized",
-      "label": "Uncategorized, reported",
+      "label": "Uncategorized",
       "group": "Reported spending",
       "style": "budgeted",
       "note": "Spending the department could not categorize at the time of the report because grantees' data were missing; it says it follows up with grantees on these expenditures [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]."
