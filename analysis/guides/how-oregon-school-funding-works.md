@@ -79,9 +79,8 @@ plus transportation and high-cost disability grants, minus its local revenue, wh
 [SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
 The formula counts each district's average enrollment and gives extra weight to some students, such as those in
-special education or learning English [SRC:legislature/ors/ors327.html]. [How the State School Fund is shared among
-districts](topics/formula.md) covers the 11% limit on the extra weight for special education, which the state can
-approve exceeding [SRC:legislature/ors/ors327.html].
+special education or learning English [SRC:legislature/ors/ors327.html]. The extra weight for special education stops at 11% of a district's students unless the state approves more
+[SRC:legislature/ors/ors327.html]. [How the State School Fund is shared among districts](topics/formula.md) has the details.
 
 The diagram works the formula through for one district, Molalla River School District 35 in Clackamas County, with the
 Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
@@ -97,10 +96,9 @@ A district's voters can approve a local option levy, an extra property tax for d
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4]. Up to a cap, that money isn't subtracted from the
 district's State School Fund grant, but its regular property taxes are [SRC:legislature/ors/ors327.html].
 
-The cap is the least of what the levy raised, 25% of the district's main state grants, or $2,000 per weighted student,
-raised 3% a year [SRC:legislature/ors/ors327.html]. The 25% and $2,000 limits start in 2018-19, when House Bill 4117
-raised them from 20% and $1,000 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. [Measures 5 and 50: why schools rely on
-the state](topics/measures-5-and-50.md) covers the property tax limits behind all this.
+State law sets the cap as a share of the district's main state grants or an amount per student, whichever is
+less [SRC:legislature/ors/ors327.html]. [Measures 5 and 50: why schools rely on the state](topics/measures-5-and-50.md) covers the
+property tax limits behind it.
 
 Step 5 turns from how much money there is to what it's meant to buy.
 
@@ -111,13 +109,13 @@ Some state money comes as grants paid in addition to the State School Fund, with
 Appropriation counted as core K-12 funding for 2025-27, the largest is the Student Investment Account
 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.29].
 
-Grantees reported spending almost all of the money each year [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13]
+Districts and other programs that receive the grants reported spending almost all of the money each year [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13]
 [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22]
 [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]. Most of it
 paid for salaries and benefits [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.14]
 [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]
 [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.24]. The
-department describes the share of grantees meeting their targets as mixed [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41]. [The Student Investment Account: what it funds](topics/student-investment-account.md)
+Oregon Department of Education describes the share of them meeting their targets as mixed [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41]. [The Student Investment Account: what it funds](topics/student-investment-account.md)
 has the spending by year and the results.
 
 The State Board of Education's statewide targets for student results in 2029-30, adopted April 28, 2026, are on
