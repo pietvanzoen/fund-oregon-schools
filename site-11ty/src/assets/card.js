@@ -156,3 +156,58 @@
   });
   $("card-close").addEventListener("click", () => hide(true));
 }
+
+// Print: number the citation chips and list their sources at the end, since chips are icons a reader can't open on paper
+{
+  const data = JSON.parse(document.getElementById("cards").textContent);
+  const nums = new Map();
+  const list = [];
+  for (const el of document.querySelectorAll("main .cite")) {
+    const c = data[el.dataset.card];
+    if (!c) continue;
+    if (!nums.has(c)) nums.set(c, list.push(c));
+    el.append(Object.assign(document.createElement("span"), { className: "cite-num", textContent: nums.get(c) }));
+  }
+  const entry = (li, c) => {
+    li.append(Object.assign(document.createElement("strong"), { textContent: c.title || c.kind }));
+    const line = c.lines?.find(Boolean);
+    if (line) li.append(` · ${line}`);
+    const url = c.url || c.pages?.[0]?.url;
+    if (url)
+      li.append(
+        Object.assign(document.createElement("span"), {
+          className: "u",
+          textContent: new URL(url, location.href).href,
+        }),
+      );
+  };
+  if (list.length) {
+    const ol = document.createElement("ol");
+    for (const c of list) {
+      const li = document.createElement("li");
+      if (c.items) {
+        const ul = document.createElement("ul");
+        for (const it of c.items) entry(ul.appendChild(document.createElement("li")), it);
+        li.append("Several sources:", ul);
+      } else entry(li, c);
+      ol.append(li);
+    }
+    const notes = Object.assign(document.createElement("section"), { className: "print-notes" });
+    notes.append(Object.assign(document.createElement("h2"), { textContent: "Sources cited on this page" }), ol);
+    (document.querySelector("main article") || document.querySelector("main")).append(notes);
+  }
+  const src = Object.assign(document.createElement("p"), {
+    className: "print-src",
+    textContent: `Printed from ${location.href}`,
+  });
+  document.querySelector(".foot .wrap")?.prepend(src);
+  // Chart notes print open; the reader's own open or closed state comes back after
+  let closed = [];
+  addEventListener("beforeprint", () => {
+    closed = [...document.querySelectorAll("details.viz-fns:not([open])")];
+    for (const d of closed) d.open = true;
+  });
+  addEventListener("afterprint", () => {
+    for (const d of closed) d.open = false;
+  });
+}
