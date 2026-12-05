@@ -39,18 +39,21 @@ By our estimate, the per-student limit is between $2,534 and $2,610 per weighted
 [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20]
 [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19], and between $2,460 and $2,534 in 2025-26
 [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20]
-[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because HB 4117 sets the
-$2,000 starting with 2018-19, and the law, as amended, raises it 3% a year, but it doesn't say whether the first increase came in
-2018-19 or 2019-20, and no source in the archive prints a recent dollar figure. The Legislative Revenue Office's
-February 2026 Basic Facts report says the increase begins in 2018-19, which can be read either way. For the old
-$1,000 amount, the office wrote that the 3% increase began in 2008-09, and the limits it printed for 2016-17 and
-2017-18 show that 2008-09 was the first year the amount was raised: $1,000 raised 3% a year ten times, from 2008-09,
-gives the $1,343.92 it printed for 2017-18 [DER:measures_5_and_50/old_limit_2017_18_check]. If its 2026 wording means the same, the $2,000
-was first raised in 2018-19, which gives the higher figures. But the old $1,000 was set by House Bill 2641 (2007)
-and first raised in 2008-09. If the $1,000 was the 2007-08 limit and the $2,000 followed the same pattern, which is
-our inference and not stated in any source, it was the 2018-19 limit and the first increase came in 2019-20, which gives the lower figures. The Oregon
-Department of Education's 2025-26 State School Fund estimates (as of May 1, 2026) don't print the limit, so no
-published figure settles which reading is right.
+[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because the law, as amended by
+HB 4117, sets the $2,000 starting with 2018-19 and raises it 3% a year. It doesn't say whether the first increase
+came in 2018-19 or 2019-20, and no source in the archive prints a recent dollar figure. The Oregon Department of
+Education's 2025-26 State School Fund estimates (as of May 1, 2026) don't print the limit either.
+
+The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19, which can be
+read either way. For the old $1,000 amount, the office wrote that the 3% increase began in 2008-09. Its printed
+limit for 2017-18, $1,343.92, is $1,000 raised 3% a year ten times from 2008-09
+[DER:measures_5_and_50/old_limit_2017_18_check], so 2008-09 was the first raised year. If its 2026 wording means
+the same, the $2,000 was first raised in 2018-19, which gives the higher figures.
+
+But the old $1,000 was set by House Bill 2641 (2007) and first raised in 2008-09. Suppose the $1,000 was the
+2007-08 limit and the $2,000 followed the same pattern; that is our inference, not stated in any source. Then the
+$2,000 was the 2018-19 limit and the first increase came in 2019-20, which gives the lower figures. No published
+figure settles which reading is right.
 
 Sources: [What the sources say ↓](#what-the-sources-say)
 
