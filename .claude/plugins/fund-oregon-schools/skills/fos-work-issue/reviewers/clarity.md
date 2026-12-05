@@ -63,14 +63,17 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    area in people.csv", never `must` or `should`.
 
 8. **In short.** For each added or changed `summary` in a topic file's front matter (it's our own words, so review
-   it): two or three sentences in everyday words a parent with no budget background could repeat; it names the
-   thing, says what the archive found and what it can't yet say; no abbreviations or jargon, and no
-   term of art left bare (any `analysis/glossary.csv` row, a measure such as a graduation rate, or the documents'
-   own labels such as "grantee"): it is said in plain words, as in "90% of students graduating within four years
-   of starting high school", and a bare one is `should`; any number needs no
-   context and matches the cited figures below. Retell it as in check 1 and compare with the cited lines it
+   it) against `STYLE.md`, "In short": two or three sentences, about 35 words, at most 25 a sentence, in everyday
+   words a parent with no budget background could repeat; one main question, with the first sentence saying what
+   the thing is; at most one figure, rounded, matching the cited figures below; nothing that dates (recent events,
+   release dates, "so far"); no position of an official or group; a gap only when it's the page's main point,
+   worded "No document yet shows whether …"; an official term (any `analysis/glossary.csv` row, a measure such as a
+   graduation rate, or the documents' own labels such as "grantee") carries a short plain definition, as in "an
+   economic trigger, one of three conditions in the constitution", and a bare one is `should`; no abbreviations.
+   A breach of these is `should`. Retell it as in check 1 and compare with the cited lines it
    restates: simpler words often overstate ("the money didn't work" where the source shows "the reports can't
-   tell"). Overstating is `must`. Review each added or changed `description` and `title` (topic files and person
+   tell"). Overstating is `must`. When a PR changes a topic's `## Analysis` but not its `summary`, re-read the
+   summary against the changed lines. Review each added or changed `description` and `title` (topic files and person
    profiles) the same way, and against `STYLE.md`, "Search titles and descriptions": it says what the page covers,
    in the words a reader would search for.
 

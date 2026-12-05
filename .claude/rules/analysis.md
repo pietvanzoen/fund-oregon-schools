@@ -31,9 +31,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    OCR text (below a `--- OCR of this page` line in `<file>.pdf.ocr.txt`) misreads too: check the PDF page.
 4. Keep separate what sources state (documents and what people said), what we calculated, and our own inference.
    - Topic files (`analysis/topics/*.md`) start with front matter: a `summary`, shown on the site as "In short":
-     two or three plain sentences (`STYLE.md`, "In short"); a `description` for search results and link previews
+     two or three plain sentences, about 35 words, at most 25 a sentence (`STYLE.md`, "In short"); a `description` for search results and link previews
      (one plain sentence, at most 160 characters); and a `title` when the H1 is over 55 characters (the browser tab
-     and search results; at most 55). `tools/check_citations.py` enforces all three and both lengths. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
+     and search results; at most 55). `tools/check_citations.py` enforces all three and both lengths, and warns on a summary's sentence count and length. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
      a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
      a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose summaries they
      show (below). Write each text as `key: >` with indented

@@ -85,3 +85,4 @@ The concrete signal that should reopen this.
 | [2026-12-05](20261205-0510-print-stylesheet.md) | Printed pages drop the site's controls, keep chart fills and list their sources as numbered notes |
 | [2026-12-05](20261205-0547-worked-example-steps-from-data-rows.md) | A worked example is a steps visual: HTML calculation tables filled from data rows |
 | [2026-12-05](20261205-1430-line-charts.md) | A trend over time is a line chart: SVG lines, HTML labels, each line named at its end, gaps for missing figures |
+| [2026-12-05](20261205-2225-short-durable-topic-summaries.md) | Topic summaries are about 35 words on one question, with nothing that dates and no positions; the checker warns past 40 |

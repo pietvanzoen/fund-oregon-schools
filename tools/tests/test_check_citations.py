@@ -304,6 +304,33 @@ class CheckCitations(ArchiveTest):
         assert "g.md: `topics` is a list" in out and "h.md: summary markers" in out, out
         assert "h.md: the description is text" in out and "x.md: only guides place topic summaries" in out, out
 
+    def test_summary_length_warnings(self):
+        # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
+        topic = "---\nsummary: >\n  {}\ndescription: >\n  D.\n---\n# T\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        good = (
+            "The Education Stability Fund is one of Oregon's two savings accounts, with about $1.3 billion. "
+            "Lawmakers can spend its balance only with a three-fifths vote plus an economic trigger, a downturn "
+            "condition in the constitution, or a governor's emergency."
+        )
+        words = lambda n: " ".join(["word"] * n)
+        cases = {
+            "good": (good, ""),
+            "gov": ("Gov. Tina Kotek signed it. The fund holds money.", ""),
+            "one": ("The fund holds money.", "has 1 sentences"),
+            "long": (f"Short one. A {words(29)}.", "has 30 words"),
+            "total": (f"A {words(14)}. B {words(14)}. C {words(14)}.", "has 45 words"),
+        }
+        for name, (summary, _) in cases.items():
+            self.write(f"analysis/topics/{name}.md", topic.format(summary))
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 0 and "0 errors" in out, out
+        for name, (_, warn) in cases.items():
+            lines = [x for x in out.splitlines() if f"{name}.md" in x and "summary" in x]
+            assert bool(lines) == bool(warn) and all(warn in x for x in lines[:1]), (name, lines)
+        assert 'summary sentence "A word word word word …"' in out, out
+        assert not any("gov.md" in x and "summary" in x for x in out.splitlines()), out
+
     def test_visual_bars(self):
         # styles, a stacked bar's parts, cited bar notes and chart notes, {ref} text filled from rows; no panels, lines or
         # annotations (adr/20261202-2144-simpler-bar-charts.md)
