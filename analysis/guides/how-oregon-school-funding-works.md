@@ -79,8 +79,8 @@ Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estim
 
 <!-- site: visual formula-worked-example -->
 
-Some students, and students in some kinds of district or school, count as more or less than one. The Legislative
-Revenue Office lists the weights [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]:
+Students in some categories count as more than one student, and a few count as less, depending also on the kind of
+district or school. The Legislative Revenue Office lists the weights [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]:
 
 | Category | Extra weight | Counts as |
 |---|--:|--:|

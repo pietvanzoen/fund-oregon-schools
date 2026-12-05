@@ -37,7 +37,7 @@
           ]
         },
         {
-          "label": "Special education above the {data/formula_example/sped-cap} cap, as approved, +{data/formula_example/sped-above-cap:weight|0} more",
+          "label": "Special education above the {data/formula_example/sped-cap} cap, only as approved by the Department of Education, +{data/formula_example/sped-above-cap:weight|0} more",
           "cells": [
             "{data/formula_example/sped-above-cap}",
             "+{data/formula_example/sped-above-cap:weighted}"
@@ -75,7 +75,7 @@
       ],
       "notes": [
         "Special education students above {data/formula_example/sped-cap} of average daily membership count only with the Department of Education's approval [SRC:legislature/ors/ors327.html]. Average daily membership is the average number of resident students over the school year, not a single day's headcount [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63].",
-        "The formula uses this year's count or last year's, whichever is greater. This year's, {data/formula_example/admw}, is higher than last year's {data/formula_example/admw-prior}, so it counts [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13] [SRC:legislature/ors/ors327.html]. For 2025-26, ODE's breakout lists {data/formula_example/admw-prior-district} for the district and {data/formula_example/admw-prior-charter} for its charter school, Molalla River Academy, which has none for 2026-27 [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15]."
+        "The formula uses this year's count or last year's, whichever is greater. This year's, {data/formula_example/admw}, is higher than last year's {data/formula_example/admw-prior}, so it counts [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13] [SRC:legislature/ors/ors327.html]. For 2025-26, ODE's breakout lists {data/formula_example/admw-prior-district} for the district and {data/formula_example/admw-prior-charter} for its charter school, Molalla River Academy, for which it lists 0 in 2026-27 [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15]."
       ]
     },
     {
@@ -189,7 +189,7 @@
         },
         {
           "label": "+ High-cost disability grant",
-          "pending": "not in ODE's district estimate"
+          "pending": "no amount on ODE's district page"
         },
         {
           "label": "Formula revenue, without the high-cost disability grant",
@@ -200,7 +200,7 @@
         }
       ],
       "notes": [
-        "The state pays {data/formula_example/transport-rate-base} of approved transportation costs, or {data/formula_example/transport-rate-mid} or {data/formula_example/transport-rate-top} for the districts with the highest costs per student [SRC:legislature/ors/ors327.html]. High-cost disability grants are also part of formula revenue in law [SRC:legislature/ors/ors327.html]. They pay a district each special education student's approved costs above {data/formula_example/hcd-threshold}, reduced in proportion when claims exceed the {data/formula_example/hcd-pool} set aside each year [SRC:legislature/ors/ors327.html]. ODE takes that money out before the formula, and its district pages leave the grants out of formula revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]."
+        "The state pays {data/formula_example/transport-rate-base} of these costs, or {data/formula_example/transport-rate-mid} or {data/formula_example/transport-rate-top} for the districts with the highest costs per student [SRC:legislature/ors/ors327.html]. High-cost disability grants are also part of formula revenue in law [SRC:legislature/ors/ors327.html]. They pay a district each special education student's approved costs above {data/formula_example/hcd-threshold}, reduced in proportion when claims exceed the {data/formula_example/hcd-pool} set aside each year [SRC:legislature/ors/ors327.html]. ODE takes that money out before the formula, and its district pages leave the grants out of formula revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]."
       ]
     },
     {
