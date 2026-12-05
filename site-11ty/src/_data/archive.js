@@ -242,20 +242,27 @@ for (const v of Object.values(visuals))
     lines: [v.description],
   };
 
-// A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation
-function rowOf(v, ref) {
+// A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation.
+// A bar may name its own `column` (adr/20261204-1511-per-bar-column.md); otherwise the visual's is used
+function rowOf(v, ref, column = v.column) {
   const der = ref.startsWith("derived/");
   const r = der ? derived[ref.slice(8)] : dataRows[ref];
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
   return der
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
-    : { value: r[v.column], unit: v.unit, cite: r.source };
+    : { value: r[column], unit: v.unit, cite: r.source };
 }
 const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
   r.unit === "%"
     ? `${r.value}%`
-    : `$${thousands(String(r.value))} ${{ $M: "million", $B: "billion" }[r.unit] || r.unit}`;
+    : `$${thousands(String(r.value))}${{ $M: " million", $B: " billion", $: "" }[r.unit] ?? ` ${r.unit}`}`; // unit "$": whole dollars
+// On a bar and in the gridline note, whole dollars of $1 million or more read as millions ($184.9 million); the text
+// version keeps money()'s exact figure. A gridline step is a round number, so it drops the decimal ($50 million)
+const barMoney = (r, step = false) =>
+  r.unit === "$" && Math.abs(Number(r.value)) >= 1e6
+    ? `$${(Number(r.value) / 1e6).toFixed(step ? 0 : 1)} million`
+    : money(r);
 // A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
 // spliced into a page as HTML, so Page.render's own link handling doesn't reach it
 const vizLinks = (s) =>
@@ -265,7 +272,11 @@ const vizLinks = (s) =>
   });
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
-const fill = (v, text) => (text || "").replace(REF_RE, (_, ref) => money(rowOf(v, ref)));
+const fill = (v, text) =>
+  (text || "").replace(REF_RE, (_, ref) => {
+    const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
+    return money(rowOf(v, row, column));
+  });
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
@@ -274,7 +285,7 @@ const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 const visualTags = (v) => [
   ...new Set(
     [
-      ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref).cite)),
+      ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref, x.column ?? b.column).cite)),
       ...(v.bars || []).map((b) => b.note || ""),
       ...[v.total, ...(v.groups || []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share]))]
         .filter(Boolean)
@@ -313,38 +324,38 @@ function visualText(v) {
 // figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
 // each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
-  const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref).value)));
+  const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref, b.column).value)));
   // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
   const mag = 10 ** Math.floor(Math.log10(max / 9));
   const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
   const top = Math.ceil(max / step) * step;
   const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
-    const r = rowOf(v, b.ref);
+    const r = rowOf(v, b.ref, b.column);
     const style = b.style || "budgeted";
     const segs = (b.parts || [{ ref: b.ref }])
       .map(
         (x) =>
-          `<span class="viz-seg viz-seg--${x.style || style}" style="flex:${Number(rowOf(v, x.ref).value)}"></span>`,
+          `<span class="viz-seg viz-seg--${x.style || style}" style="flex:${Number(rowOf(v, x.ref, x.column ?? b.column).value)}"></span>`,
       )
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(money(r))}</span>` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(barMoney(r))}</span>` +
       `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
-        ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref)))}</span></li>`).join("")}</ul>`
+        ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref, x.column ?? b.column)))}</span></li>`).join("")}</ul>`
         : "") +
       `</td></tr>`
     );
   };
   const list =
-    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref, b.column)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(money({ value: String(step), unit: v.unit }))}, from $0.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from $0.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
     (here
