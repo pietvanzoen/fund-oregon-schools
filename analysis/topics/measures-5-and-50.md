@@ -8,9 +8,10 @@ summary: >
   Measure 5 (1990) and Measure 50 (1997) capped property taxes for schools. Over the same years the state's
   share of school operating money rose from under a third in 1990-91 to about 70% by 1998-99, according to the
   Oregon Encyclopedia. A district can raise more for day-to-day operations only with a local levy, and state law
-  limits how much levy money a district keeps before the state lowers its school funding to match. By our
-  estimate, that limit is about $2,610 per weighted student in 2026-27. The archive doesn't yet have today's
-  state share.
+  limits how much levy money a district keeps before the state lowers its school funding to match. One of those
+  limits is a dollar amount per student, counting students who cost more to teach as more than one, that grows 3%
+  a year. The law doesn't say which year the growth starts, so by our estimate it is between about $2,530 and
+  $2,610 per student in 2026-27. The archive doesn't yet have today's state share.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -34,14 +35,19 @@ House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19. From 2
 4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92 per weighted
 student in 2017-18.
 
-No source in the archive prints the per-student limit in dollars for a recent year. The law raises the $2,000 by
-3% a year but doesn't say from which year. The Legislative Revenue Office's 2026 summary says the increase begins in
-2018-19. The office used the same words for the old $1,000 amount, and the limits it printed for 2016-17 and
-2017-18 show that the first increase applied in 2008-09 itself. Read the same way, the limit is $2,533.54 per
-weighted student in 2025-26 [DER:measures_5_and_50/local_option_limit_2025_26] and $2,609.55 in 2026-27
-[DER:measures_5_and_50/local_option_limit_2026_27]; these are our estimates. The Oregon Department of Education's
-2025-26 State School Fund estimates (as of May 1, 2026) don't print the limit, so no published figure confirms
-them.
+By our estimate, the per-student limit is between $2,534 and $2,610 per weighted student in 2026-27
+[DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20]
+[DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19], and between $2,460 and $2,534 in 2025-26
+[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20]
+[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because the law raises the
+$2,000 by 3% a year but doesn't say from which year, and no source in the archive prints a recent dollar figure.
+The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19. The office
+used similar words for the old $1,000 amount, and the limits it printed for 2016-17 and 2017-18 show that the first
+increase on that amount came in 2008-09 itself. Read that way, the $2,000 was first raised in 2018-19, which gives
+the higher figures. But HB 4117 applies the $2,000 starting with 2018-19, and the old $1,000 was set in 2007 and
+first raised the year after. Read that way, $2,000 was the 2018-19 limit and the first increase came in 2019-20,
+which gives the lower figures. The Oregon Department of Education's 2025-26 State School Fund estimates (as of May
+1, 2026) don't print the limit, so no published figure settles which reading is right.
 
 Sources: [What the sources say ↓](#what-the-sources-say)
 
@@ -121,5 +127,7 @@ general elections) for some elections, and the kicker, the law that returns inco
 | Figure | Value | Tag |
 |---|---|---|
 | Old per-student limit in 2017-18, worked out as $1,000 raised 3% a year from 2008-09 (matches the $1,343.92 the Revenue Office printed) | $1,343.92 | [DER:measures_5_and_50/old_limit_2017_18_check] |
-| Per-student local option limit, 2025-26 (our estimate: $2,000 raised 3% a year from 2018-19) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2025_26] |
-| Per-student local option limit, 2026-27 (our estimate: $2,000 raised 3% a year from 2018-19) | $2,609.55 | [DER:measures_5_and_50/local_option_limit_2026_27] |
+| Per-student local option limit, 2025-26, if the first 3% increase came in 2018-19 (our estimate) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19] |
+| Per-student local option limit, 2025-26, if the first 3% increase came in 2019-20 (our estimate) | $2,459.75 | [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20] |
+| Per-student local option limit, 2026-27, if the first 3% increase came in 2018-19 (our estimate) | $2,609.55 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19] |
+| Per-student local option limit, 2026-27, if the first 3% increase came in 2019-20 (our estimate) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20] |
