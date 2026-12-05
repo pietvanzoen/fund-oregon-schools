@@ -76,7 +76,7 @@ The concrete signal that should reopen this.
 | [2026-12-01](20261201-2302-bars-in-panels-without-charts-css.md) | Bar charts are drawn with our own CSS, in panels, with styles, stacked parts, a line, notes and annotations filled from rows (superseded) |
 | [2026-12-02](20261202-1858-acronym-full-names-get-the-card.md) | An abbreviation's full name gets its glossary card too |
 | [2026-12-02](20261202-1905-short-der-chips.md) | Calculation chips say "sum" or "estimate"; "our" is read aloud only |
-| [2026-12-02](20261202-1937-analysis-points-to-sources-per-subsection.md) | "Our analysis" cites only our own figures inline and points to its sources once per subsection |
+| [2026-12-02](20261202-1937-analysis-points-to-sources-per-subsection.md) | "Our analysis" cites only our own figures inline and points to its sources once per subsection (superseded) |
 | [2026-12-02](20261202-2103-pps-documents-archived-here.md) | PPS documents are archived here like any other source; the PPS archive is a finding aid |
 | [2026-12-02](20261202-2144-simpler-bar-charts.md) | Bar charts show one comparison: labels say what each figure is, notes and text version in one collapsed list, no key, panels or annotations |
 | [2026-12-02](20261203-0019-topic-urls-under-topics.md) | Topic pages live at /topics/<slug>/; old URLs get the 404 page, no redirects |
@@ -85,3 +85,4 @@ The concrete signal that should reopen this.
 | [2026-12-05](20261205-0510-print-stylesheet.md) | Printed pages drop the site's controls, keep chart fills and list their sources as numbered notes |
 | [2026-12-05](20261205-0547-worked-example-steps-from-data-rows.md) | A worked example is a steps visual: HTML calculation tables filled from data rows |
 | [2026-12-05](20261205-1430-line-charts.md) | A trend over time is a line chart: SVG lines, HTML labels, each line named at its end, gaps for missing figures |
+| [2026-12-05](20261205-2215-analysis-cites-sources-inline.md) | "Our analysis" cites its source facts inline again, one icon chip per run |
