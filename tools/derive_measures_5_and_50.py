@@ -55,7 +55,6 @@ base, lro_first, law_first = d["lro-2026-base"], d["lro-2026-first-year"], d["hb
 next_year = f"{start(law_first) + 1}-{str(start(law_first) + 2)[2:]}"
 readings = (
     (
-        "first_raise_2018_19",
         lro_first,
         "lro-2026-first-year",
         (
@@ -64,7 +63,6 @@ readings = (
         ),
     ),
     (
-        "first_raise_2019_20",
         next_year,
         "hb4117-first-distributions",
         (
@@ -74,11 +72,11 @@ readings = (
     ),
 )
 for year in ("2025-26", "2026-27"):
-    for key, first, ref, assumption in readings:
+    for first, ref, assumption in readings:
         n = raises(first, year)
         out.append(
             (
-                f"local_option_limit_{year.replace('-', '_')}_{key}",
+                f"local_option_limit_{year.replace('-', '_')}_first_raise_{first.replace('-', '_')}",
                 round(float(base) * rate**n, 2),
                 "USD per extended ADMw",
                 "est",

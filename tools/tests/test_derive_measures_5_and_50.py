@@ -26,10 +26,10 @@ class DeriveMeasures5And50(ArchiveTest):
         self.write("analysis/data/local_option_limit.csv", DATA)
         got = {k: r["value"] for k, r in self.derive("measures_5_and_50").items()}
         self.assertEqual(got["old_limit_2017_18_check"], 66.55)
-        self.assertEqual(got["local_option_limit_2025_26_first_raise_2018_19"], 177.16)
-        self.assertEqual(got["local_option_limit_2026_27_first_raise_2018_19"], 194.87)
-        self.assertEqual(got["local_option_limit_2025_26_first_raise_2019_20"], 161.05)
-        self.assertEqual(got["local_option_limit_2026_27_first_raise_2019_20"], 177.16)
+        self.assertEqual(got["local_option_limit_2025_26_first_raise_2020_21"], 177.16)
+        self.assertEqual(got["local_option_limit_2026_27_first_raise_2020_21"], 194.87)
+        self.assertEqual(got["local_option_limit_2025_26_first_raise_2021_22"], 161.05)
+        self.assertEqual(got["local_option_limit_2026_27_first_raise_2021_22"], 177.16)
 
 
 if __name__ == "__main__":
