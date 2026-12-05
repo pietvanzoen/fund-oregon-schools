@@ -74,9 +74,13 @@ School Fund among districts [SRC:legislature/ors/ors327.html]. Each district's a
 plus transportation and high-cost disability grants, minus its local revenue, which is mostly property taxes
 [SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
+The diagram works the formula through for one district, Molalla River School District 35 in Clackamas County, with the
+Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
+
 <!-- site: visual formula-worked-example -->
 
-The Legislative Revenue Office lists the extra weight for each kind of student [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]:
+Some students, and students in some kinds of district or school, count as more or less than one. The Legislative
+Revenue Office lists the weights [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63]:
 
 | Category | Extra weight | Counts as |
 |---|--:|--:|
@@ -90,9 +94,6 @@ The Legislative Revenue Office lists the extra weight for each kind of student [
 | Elementary-only district | −0.10 | 0.90 |
 | Union high school district | 0.20 | 1.20 |
 | Remote small school | varies | varies |
-
-The special education count can't go above 11% of a district's average daily membership without the Department of
-Education's approval [SRC:fiscal/lro/2026-02_basic-facts.pdf p.63] [SRC:legislature/ors/ors327.html].
 
 <!-- site: summary formula -->
 
