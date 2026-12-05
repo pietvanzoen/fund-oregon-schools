@@ -1,0 +1,197 @@
+41 00990 Adel School District 21                                                        96       13        3 sd16-or.txt 02NOV2017 
+41 01020 Adrian School District 61                                                    1217      217       50 sd16-or.txt 02NOV2017 
+41 01200 Alsea School District 7J                                                     1068      156       30 sd16-or.txt 02NOV2017 
+41 01230 Amity School District 4J                                                     4663      834      104 sd16-or.txt 02NOV2017 
+41 01350 Annex School District 29                                                      418       55       13 sd16-or.txt 02NOV2017 
+41 01470 Arlington School District 3                                                   799      130       38 sd16-or.txt 02NOV2017 
+41 01500 Arock School District 81                                                      142       25        7 sd16-or.txt 02NOV2017 
+41 01560 Ashland School District 5                                                   25884     3088      467 sd16-or.txt 02NOV2017 
+41 01590 Ashwood School District 8                                                      63        9        2 sd16-or.txt 02NOV2017 
+41 01620 Astoria School District 1                                                   14225     2013      321 sd16-or.txt 02NOV2017 
+41 01660 Athena-Weston School District 29J                                            2742      483       85 sd16-or.txt 02NOV2017 
+41 01710 Baker School District 5J                                                    13445     1992      502 sd16-or.txt 02NOV2017 
+41 01800 Bandon School District 54                                                    6552      764      166 sd16-or.txt 02NOV2017 
+41 01830 Banks School District 13                                                     6727     1376       64 sd16-or.txt 02NOV2017 
+41 01920 Beaverton School District 48J                                              280631    46689     4382 sd16-or.txt 02NOV2017 
+41 01980 Bend-La Pine Administrative School District 1                              123435    18492     2138 sd16-or.txt 02NOV2017 
+41 02040 Bethel School District 52                                                   39884     6610     1220 sd16-or.txt 02NOV2017 
+41 02160 Blachly School District 090                                                   640      100       28 sd16-or.txt 02NOV2017 
+41 02190 Black Butte School District 41                                                283       27        4 sd16-or.txt 02NOV2017 
+41 02310 Brookings-Harbor School District 17                                         14201     1653      312 sd16-or.txt 02NOV2017 
+41 01740 Burnt River School District 30J                                               390       39        4 sd16-or.txt 02NOV2017 
+41 02580 Butte Falls School District 91                                               1283      187       36 sd16-or.txt 02NOV2017 
+41 02610 Camas Valley School District 21J                                              819      151       27 sd16-or.txt 02NOV2017 
+41 02640 Canby School District 86                                                    32748     5390      572 sd16-or.txt 02NOV2017 
+41 02780 Cascade School District 5                                                   14583     2613      346 sd16-or.txt 02NOV2017 
+41 02800 Centennial School District 28J                                              45071     8166     1980 sd16-or.txt 02NOV2017 
+41 05760 Central Curry School District 1                                              5440      546       89 sd16-or.txt 02NOV2017 
+41 02910 Central Linn School District 552                                             5544     1026       83 sd16-or.txt 02NOV2017 
+41 02940 Central Point School District 6                                             31612     4981      655 sd16-or.txt 02NOV2017 
+41 02840 Central School District 13J                                                 23392     3717      577 sd16-or.txt 02NOV2017 
+41 03260 Clatskanie School District 6J                                                5205      831      110 sd16-or.txt 02NOV2017 
+41 03270 Colton School District 53                                                    4547      752       57 sd16-or.txt 02NOV2017 
+41 03330 Condon School District 25J                                                   1050      137       13 sd16-or.txt 02NOV2017 
+41 03660 Coos Bay School District 9                                                  27373     3768     1015 sd16-or.txt 02NOV2017 
+41 03390 Coquille School District 8                                                   7085     1036      204 sd16-or.txt 02NOV2017 
+41 03420 Corbett School District 39                                                   4169      712       50 sd16-or.txt 02NOV2017 
+41 03480 Corvallis School District 509J                                              68368     7351      849 sd16-or.txt 02NOV2017 
+41 03540 Cove School District 15                                                      1558      299       37 sd16-or.txt 02NOV2017 
+41 03690 Creswell School District 40                                                  9476     1547      228 sd16-or.txt 02NOV2017 
+41 03720 Crook County School District                                                22638     3247      646 sd16-or.txt 02NOV2017 
+41 03780 Crow-Applegate-Lorane Sd 66                                                  2434      358       63 sd16-or.txt 02NOV2017 
+41 03840 Culver School District 4                                                     3720      641      115 sd16-or.txt 02NOV2017 
+41 03860 Dallas School District 2                                                    22111     3838      499 sd16-or.txt 02NOV2017 
+41 03940 David Douglas School District 40                                            69160    12019     3128 sd16-or.txt 02NOV2017 
+41 03960 Days Creek School District 15                                                1223      167       17 sd16-or.txt 02NOV2017 
+41 03990 Dayton School District 8                                                     5655     1073      121 sd16-or.txt 02NOV2017 
+41 04020 Dayville School District 16J                                                  361       46       14 sd16-or.txt 02NOV2017 
+41 04170 Diamond School District 7                                                      89       15        5 sd16-or.txt 02NOV2017 
+41 04290 Double O School District 28                                                    27        3        1 sd16-or.txt 02NOV2017 
+41 04380 Drewsey School District 13                                                    122       16        3 sd16-or.txt 02NOV2017 
+41 04410 Dufur School District 29                                                     1727      298       58 sd16-or.txt 02NOV2017 
+41 04500 Eagle Point School District 9                                               29501     5030      695 sd16-or.txt 02NOV2017 
+41 04530 Echo School District 5                                                        998      218       48 sd16-or.txt 02NOV2017 
+41 04590 Elgin School District 23                                                     2663      435       61 sd16-or.txt 02NOV2017 
+41 04620 Elkton School District 34                                                    1303      162       23 sd16-or.txt 02NOV2017 
+41 05080 Enterprise School District 21                                                3020      443       77 sd16-or.txt 02NOV2017 
+41 04700 Estacada School District 108                                                14059     2182      231 sd16-or.txt 02NOV2017 
+41 04740 Eugene School District 4J                                                  157765    18960     2724 sd16-or.txt 02NOV2017 
+41 00003 Falls City School District 57                                                1331      227       40 sd16-or.txt 02NOV2017 
+41 04950 Fern Ridge School District 28J                                              12552     1896      359 sd16-or.txt 02NOV2017 
+41 05160 Forest Grove School District 15                                             37665     7128      981 sd16-or.txt 02NOV2017 
+41 05250 Fossil School District 21J                                                    643       78       28 sd16-or.txt 02NOV2017 
+41 05310 Frenchglen School District 16                                                  81       13        3 sd16-or.txt 02NOV2017 
+41 05430 Gaston School District 511J                                                  3205      534       70 sd16-or.txt 02NOV2017 
+41 00015 Gervais School District 1                                                    6823     1452      212 sd16-or.txt 02NOV2017 
+41 05610 Gladstone School District 115                                               11950     1919      295 sd16-or.txt 02NOV2017 
+41 05640 Glendale School District 77                                                  3003      421       61 sd16-or.txt 02NOV2017 
+41 05670 Glide School District 12                                                     5783      694      177 sd16-or.txt 02NOV2017 
+41 05910 Grants Pass School District 7                                               37737     6195     1224 sd16-or.txt 02NOV2017 
+41 01120 Greater Albany School District 8J                                           63949    10734     1708 sd16-or.txt 02NOV2017 
+41 06000 Gresham-Barlow School District 1J                                           83081    14414     2245 sd16-or.txt 02NOV2017 
+41 02490 Harney County School District 3                                              5900      868      187 sd16-or.txt 02NOV2017 
+41 03600 Harney County School District 4                                               777       69       18 sd16-or.txt 02NOV2017 
+41 03630 Harney County Union High School District 1J                                  1392       76       11 sd16-or.txt 02NOV2017 
+41 06120 Harper School District 66                                                     279       57       18 sd16-or.txt 02NOV2017 
+41 00019 Harrisburg School District 7J                                                5401     1081      173 sd16-or.txt 02NOV2017 
+41 06270 Helix School District 1                                                       435      105       10 sd16-or.txt 02NOV2017 
+41 06300 Hermiston School District 8                                                 26992     5269      889 sd16-or.txt 02NOV2017 
+41 00023 Hillsboro School District 1J                                               137840    24538     2738 sd16-or.txt 02NOV2017 
+41 06510 Hood River County School District 1                                         23232     4170      618 sd16-or.txt 02NOV2017 
+41 06600 Huntington School District 16J                                                535       61       11 sd16-or.txt 02NOV2017 
+41 06630 Imbler School District 11                                                    1399      238       19 sd16-or.txt 02NOV2017 
+41 00047 Ione School District 2                                                        649      119        9 sd16-or.txt 02NOV2017 
+41 06740 Jefferson County School District 509J                                       17011     3130      782 sd16-or.txt 02NOV2017 
+41 06710 Jefferson School District 14J                                                6702     1195      177 sd16-or.txt 02NOV2017 
+41 06750 Jewell School District 8                                                     1057      175       38 sd16-or.txt 02NOV2017 
+41 06780 John Day School District 3                                                   4843      656      142 sd16-or.txt 02NOV2017 
+41 06820 Jordan Valley School District 3                                               419       72       13 sd16-or.txt 02NOV2017 
+41 06870 Joseph School District 6                                                     2110      247       41 sd16-or.txt 02NOV2017 
+41 06930 Junction City School District 69                                            13182     2003      289 sd16-or.txt 02NOV2017 
+41 06960 Juntura School District 12                                                    116       21        7 sd16-or.txt 02NOV2017 
+41 07020 Klamath County School District                                              42825     6676     1487 sd16-or.txt 02NOV2017 
+41 07080 Klamath Falls City Schools                                                  23618     3651     1146 sd16-or.txt 02NOV2017 
+41 00040 Knappa School District 4                                                     3381      539       73 sd16-or.txt 02NOV2017 
+41 07200 La Grande School District 1                                                 17216     2638      514 sd16-or.txt 02NOV2017 
+41 07230 Lake Oswego School District 7J                                              44090     7330      463 sd16-or.txt 02NOV2017 
+41 07280 Lakeview School District 7                                                   5178      655      186 sd16-or.txt 02NOV2017 
+41 07380 Lebanon Community School District 9                                         30318     4917      841 sd16-or.txt 02NOV2017 
+41 07500 Lincoln County School District                                              47972     5983     1575 sd16-or.txt 02NOV2017 
+41 07530 Long Creek School District 17                                                 382       49        8 sd16-or.txt 02NOV2017 
+41 07590 Lowell School District 71                                                    2690      414       44 sd16-or.txt 02NOV2017 
+41 07710 Mapleton School District 32                                                  1680      186       38 sd16-or.txt 02NOV2017 
+41 07740 Marcola School District 79J                                                  1978      230       43 sd16-or.txt 02NOV2017 
+41 07880 McDermitt School District 51                                                   98       12        4 sd16-or.txt 02NOV2017 
+41 07980 McKenzie School District 68                                                  2381      272       48 sd16-or.txt 02NOV2017 
+41 08010 McMinnville School District 40                                              41957     7125     1168 sd16-or.txt 02NOV2017 
+41 08040 Medford School District 549                                                 90044    14381     2555 sd16-or.txt 02NOV2017 
+41 08160 Milton-Freewater School District 7                                          11838     2310      527 sd16-or.txt 02NOV2017 
+41 08280 Mitchell School District 55                                                   346       37       11 sd16-or.txt 02NOV2017 
+41 08310 Molalla River School District 35                                            20780     3522      336 sd16-or.txt 02NOV2017 
+41 08430 Monroe School District 1J                                                    3295      519      124 sd16-or.txt 02NOV2017 
+41 08460 Monument School District 8                                                    418       70       14 sd16-or.txt 02NOV2017 
+41 08520 Morrow School District 1                                                    10637     2226      393 sd16-or.txt 02NOV2017 
+41 08550 Mount Angel School District 91                                               4332      781       85 sd16-or.txt 02NOV2017 
+41 00640 Myrtle Point School District 41                                              5127      763      177 sd16-or.txt 02NOV2017 
+41 08650 Neah-Kah-Nie School District 56                                              7930      861      163 sd16-or.txt 02NOV2017 
+41 08700 Nestucca Valley School District 101J                                         4461      610      112 sd16-or.txt 02NOV2017 
+41 08720 Newberg School District 29J                                                 35981     5976      728 sd16-or.txt 02NOV2017 
+41 08820 North Bend School District 13                                               16229     2192      411 sd16-or.txt 02NOV2017 
+41 08830 North Clackamas School District 12                                         122852    19047     2005 sd16-or.txt 02NOV2017 
+41 04350 North Douglas School District 22                                             2682      390       70 sd16-or.txt 02NOV2017 
+41 11400 North Lake School District 14                                                1985      291       42 sd16-or.txt 02NOV2017 
+41 08880 North Marion School District 15                                             10807     2092      266 sd16-or.txt 02NOV2017 
+41 08940 North Powder School District 8J                                               784      152       52 sd16-or.txt 02NOV2017 
+41 00020 North Santiam School District 29J                                           16837     2996      369 sd16-or.txt 02NOV2017 
+41 00048 North Wasco School District 21                                              21245     3406      668 sd16-or.txt 02NOV2017 
+41 09000 Nyssa School District 26                                                     4899     1197      289 sd16-or.txt 02NOV2017 
+41 09120 Oakland School District 1                                                    3091      436       85 sd16-or.txt 02NOV2017 
+41 09150 Oakridge School District 76                                                  4700      635      213 sd16-or.txt 02NOV2017 
+41 09270 Ontario School District 8                                                   18072     3045      951 sd16-or.txt 02NOV2017 
+41 09330 Oregon City School District 62                                              59416     9667      833 sd16-or.txt 02NOV2017 
+41 10920 Oregon Trail School District 46                                             30892     4789      488 sd16-or.txt 02NOV2017 
+41 09430 Paisley School District 11                                                    492       67       17 sd16-or.txt 02NOV2017 
+41 09480 Parkrose School District 3                                                  28763     4354      873 sd16-or.txt 02NOV2017 
+41 09510 Pendleton School District 16                                                22187     3573      555 sd16-or.txt 02NOV2017 
+41 09530 Perrydale School District 21                                                 1056      172       19 sd16-or.txt 02NOV2017 
+41 09600 Philomath School District 17J                                                9046     1571      208 sd16-or.txt 02NOV2017 
+41 09630 Phoenix-Talent School District 4                                            25631     3448      690 sd16-or.txt 02NOV2017 
+41 09660 Pilot Rock School District 2                                                 2072      364       43 sd16-or.txt 02NOV2017 
+41 09690 Pine Creek School District 5                                                   51       11        3 sd16-or.txt 02NOV2017 
+41 09720 Pine-Eagle School District 61                                                1673      190       36 sd16-or.txt 02NOV2017 
+41 09750 Pinehurst School District 94                                                  228       28        4 sd16-or.txt 02NOV2017 
+41 09870 Pleasant Hill School District 1                                              6819      971      144 sd16-or.txt 02NOV2017 
+41 09960 Plush School District 18                                                       86        7        1 sd16-or.txt 02NOV2017 
+41 10020 Port Orford-Langlois School District 2J                                      3626      324      180 sd16-or.txt 02NOV2017 
+41 10040 Portland School District 1J                                                500445    56467     7235 sd16-or.txt 02NOV2017 
+41 10080 Powers School District 31                                                     841      118       41 sd16-or.txt 02NOV2017 
+41 10110 Prairie City School District 4                                               1162      155       39 sd16-or.txt 02NOV2017 
+41 10200 Prospect School District 59                                                  1028      121       26 sd16-or.txt 02NOV2017 
+41 03265 Rainier School District 13                                                   7623     1169      143 sd16-or.txt 02NOV2017 
+41 10350 Redmond School District 2J                                                  52064     8414     1370 sd16-or.txt 02NOV2017 
+41 10410 Reedsport School District 105                                                5831      663      182 sd16-or.txt 02NOV2017 
+41 10520 Reynolds School District 7                                                  78103    13843     3570 sd16-or.txt 02NOV2017 
+41 10530 Riddle School District 70                                                    2457      364      100 sd16-or.txt 02NOV2017 
+41 10560 Riverdale School District 51J                                                3080      462       32 sd16-or.txt 02NOV2017 
+41 10680 Rogue River School District 35                                               9892     1176      230 sd16-or.txt 02NOV2017 
+41 10710 Roseburg School District 4                                                  47037     6667     1101 sd16-or.txt 02NOV2017 
+41 10820 Salem-Keizer School District 24J                                           259173    46267     7592 sd16-or.txt 02NOV2017 
+41 08100 Santiam Canyon School District 129J                                          4242      701      107 sd16-or.txt 02NOV2017 
+41 10980 Scappoose School District 1J                                                14985     2252      194 sd16-or.txt 02NOV2017 
+41 11040 Scio School District 95                                                      4163      749       81 sd16-or.txt 02NOV2017 
+41 11100 Seaside School District 10                                                  12869     1579      319 sd16-or.txt 02NOV2017 
+41 11220 Sheridan School District 48J                                                 7876     1082      180 sd16-or.txt 02NOV2017 
+41 11250 Sherman School District 1                                                    1713      235       39 sd16-or.txt 02NOV2017 
+41 11290 Sherwood School District 88J                                                32097     6705      301 sd16-or.txt 02NOV2017 
+41 11470 Silver Falls School District 4J                                             20473     3934      350 sd16-or.txt 02NOV2017 
+41 11490 Sisters School District 6                                                    8731     1390      142 sd16-or.txt 02NOV2017 
+41 05100 Siuslaw School District 97J                                                 15413     1440      452 sd16-or.txt 02NOV2017 
+41 05020 South Harney School District 33                                               162       17        3 sd16-or.txt 02NOV2017 
+41 11580 South Lane School District 45J                                              19722     3002      570 sd16-or.txt 02NOV2017 
+41 11610 South Umpqua School District 19                                             12463     1845      441 sd16-or.txt 02NOV2017 
+41 00021 South Wasco County School District 1                                         2149      248       57 sd16-or.txt 02NOV2017 
+41 11640 Spray School District 1                                                       343       30       12 sd16-or.txt 02NOV2017 
+41 11670 Springfield School District 19                                              77618    11951     2364 sd16-or.txt 02NOV2017 
+41 11720 St. Helens School District 502                                              21235     3618      466 sd16-or.txt 02NOV2017 
+41 11760 St. Paul School District 45                                                  1402      319       37 sd16-or.txt 02NOV2017 
+41 11790 Stanfield School District 61                                                 2534      535       56 sd16-or.txt 02NOV2017 
+41 11910 Suntex School District 10                                                      84       11        3 sd16-or.txt 02NOV2017 
+41 11940 Sutherlin School District 130                                                9649     1390      287 sd16-or.txt 02NOV2017 
+41 11970 Sweet Home School District 55                                               15425     2596      437 sd16-or.txt 02NOV2017 
+41 06900 Three Rivers School District                                                49591     6390     1396 sd16-or.txt 02NOV2017 
+41 12240 Tigard-Tualatin School District 23J                                         85974    13645     1468 sd16-or.txt 02NOV2017 
+41 12320 Tillamook School District 9                                                 13750     2193      377 sd16-or.txt 02NOV2017 
+41 12360 Troy School District 54                                                        40        2        0 sd16-or.txt 02NOV2017 
+41 12540 Ukiah School District 80                                                      246       43       10 sd16-or.txt 02NOV2017 
+41 12600 Umatilla School District 6                                                   6412     1453      269 sd16-or.txt 02NOV2017 
+41 12690 Union School District 5                                                      2557      453       57 sd16-or.txt 02NOV2017 
+41 00014 Vale School District 84                                                      4705      908      235 sd16-or.txt 02NOV2017 
+41 12930 Vernonia School District 47J                                                 3891      657       97 sd16-or.txt 02NOV2017 
+41 12990 Wallowa School District 12                                                   1776      290       71 sd16-or.txt 02NOV2017 
+41 13080 Warrenton-Hammond School District 30                                         6407      991      140 sd16-or.txt 02NOV2017 
+41 13170 West Linn School District 3J                                                49129     9058      500 sd16-or.txt 02NOV2017 
+41 13350 Willamina School District 30J                                                6554     1151      167 sd16-or.txt 02NOV2017 
+41 13490 Winston-Dillard School District 116                                         10389     1535      377 sd16-or.txt 02NOV2017 
+41 13530 Woodburn School District 103                                                28860     5897     1810 sd16-or.txt 02NOV2017 
+41 00016 Yamhill-Carlton School District 1                                            7146     1248      119 sd16-or.txt 02NOV2017 
+41 13650 Yoncalla School District 32                                                  2695      369       76 sd16-or.txt 02NOV2017 
