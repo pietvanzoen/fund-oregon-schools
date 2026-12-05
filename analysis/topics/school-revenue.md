@@ -31,7 +31,7 @@ Sources: [Operating revenue by source ↓](#operating-revenue-by-source)
 
 The Oregon Department of Education counts all operating revenue of districts and education service districts, not
 just the money the funding formula shares out. On that count, in 2024-25 the state paid 59.4%, local sources 31.4%,
-federal sources 7.7% and intermediate sources, which the department's report doesn't define, 1.5%. The federal share
+federal sources 7.7% and intermediate sources, revenue from other levels of government such as counties and cities, 1.5%. The federal share
 was 11.1% in 2023-24; the department ties the fall to the phase-out of temporary federal pandemic-relief money.
 
 The better-known "two-thirds" figure counts formula revenue only: the State School Fund plus the local revenue the
@@ -121,6 +121,8 @@ revenue over time.
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
 - The department's audited operating revenues for 2024-25, in millions of dollars: state $6,679.7, local $3,535.0,
   federal $870.3 and intermediate $167.7 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.25].
+- The department's 2023-24 report card says: "Note that Intermediate refers to revenues from other levels of
+  government, such as counties and cities" [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27].
 - The same report's table of two-year formula revenue "includes only funds distributed through the state's
   equalization formula. Districts also receive federal, state and local funds that are not distributed through the
   formula. Total Operating Revenues, which include those dollars, are shown in the charts on the following page"
