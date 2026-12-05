@@ -28,7 +28,8 @@ was 11.1% in 2023-24; the department ties the fall to the phase-out of temporary
 
 <!-- site: visual operating-revenue-by-source -->
 
-The better-known "two-thirds" figure counts formula revenue only: the State School Fund plus the local revenue the
+The Legislative Revenue Office gives a different figure: the state pays about two-thirds. That figure counts formula
+revenue only: the State School Fund plus the local revenue the
 formula takes into account. It leaves out federal money and state and local money paid outside the formula, so the
 state share is higher on that count. The [funding formula page](formula.md) covers formula revenue.
 
