@@ -62,13 +62,13 @@ The two-thirds counts formula revenue alone. Counted against all operating reven
 service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
 2025-27 budget.
 
-### School formula money grew in every two-year budget but one since 2003-05
+### Formula revenue, not adjusted for inflation, rose in every two-year budget but one since 2003-05
 
-Sources: [Total formula resources ↓](#total-formula-resources)
+Sources: [Total formula resources ↓](#total-formula-resources) · [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
 
-The formula counts two kinds of money: state money from the State School Fund and local money, mostly property taxes.
-It divides the State School Fund with local money taken into account. Together they grew in every two-year budget from 2003-05 to 2025-27 except 2009-11, in dollars not adjusted for
-inflation, and local money is the smaller part in every budget. This chart differs from the
+Formula revenue, the State School Fund plus local revenue, rose in every two-year budget from 2003-05 to 2025-27
+except 2009-11, in dollars not adjusted for inflation. The Legislative Fiscal Office's chart prints no usable total for
+2015-17, so the rise into and out of that budget rests on the percent changes it prints. This chart differs from the
 [State School Fund chart](/visuals/ssf-history/): that one shows only the state's fund, and this one adds local
 money and goes back to 2003-05.
 
@@ -142,7 +142,8 @@ money and goes back to 2003-05.
 - The office describes the formula as meant to allocate school funding to districts and education service districts per
   student, weighted for certain student and district characteristics, "considering the availability of local revenues"
   [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
-- Figure 8 prints a rise from each budget to the next except 2009-11 (down 2%), and a local part smaller than the state
+- Figure 8 prints a percent change from each budget to the next: an increase for every budget except 2009-11 (down
+  2%). It prints the same total, $12.2 billion, above both 2015-17 and 2017-19, and a local part smaller than the state
   part in every budget [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
 
 ### Who handles formula bills
