@@ -5,13 +5,7 @@ description: >
   Oregon's Education Accountability Act (Senate Bill 141) sets district targets; the first year counted is
   2026-27, and required coaching can start in 2028-29.
 summary: >
-  Oregon's 2025 Education Accountability Act requires every school district to set targets for attendance,
-  reading, math, ninth graders staying on track to graduate, and graduation, and steps up state coaching, and later state direction of part of a
-  district's state money, for districts that keep missing them. No district has been judged yet: the first year
-  that counts is 2026-27, the state's first report on each district is due in February 2028, and the earliest
-  required coaching is in 2028-29. The law gave the Oregon Department of Education about $2.6 million to run the
-  system and set no amount for districts: budget writers said the State School Fund already included money for
-  districts' costs, without naming a figure.
+  TODO
 ---
 # The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
 

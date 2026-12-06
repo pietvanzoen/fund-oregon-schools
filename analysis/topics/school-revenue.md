@@ -3,12 +3,7 @@ description: >
   Where Oregon's K-12 operating money comes from: about 59% state, 31% local and 8% federal in 2024-25, and the state
   share rests mostly on personal income taxes.
 summary: >
-  In the 2024-25 school year, state money made up about three-fifths of what Oregon's school districts and education
-  service districts received for day-to-day operations, local money such as property taxes about three-tenths, and
-  federal money under a tenth. Most of the state's part comes from a state budget
-  account paid for mostly by personal income taxes, so when the state's income tax forecast changes, so does how much
-  the Legislature has available for schools. Federal money pays for programs including school meals, special education
-  and help for schools serving students from low-income families.
+  TODO
 ---
 # Where Oregon's school money comes from
 

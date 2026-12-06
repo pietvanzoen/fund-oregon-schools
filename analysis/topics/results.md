@@ -3,12 +3,7 @@ description: >
   The State Board of Education's April 2026 student results targets, Gov. Tina Kotek's order on school time, and
   how little is known of what the money buys.
 summary: >
-  In April 2026 the State Board of Education unanimously set statewide targets for student results to reach by
-  2029-30, after Oregon Department of Education Director Charlene Williams said meeting them doesn't require new
-  money and a board member and a board adviser doubted that. A 2026 executive order from Gov. Tina Kotek bars
-  further cuts to students' time at school, and districts that already cut it must send the state a plan to
-  restore 2024-25 levels by 2027-28. The archive has little yet on what the money buys, such as audits of the
-  Student Investment Account.
+  TODO
 ---
 # Results and accountability: what the money buys
 

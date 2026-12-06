@@ -3,18 +3,7 @@ description: >
   Oregon's Education Stability Fund: about $1.3 billion forecast for mid-2027, the vote and triggers to spend its
   balance, whether one is met, and past uses.
 summary: >
-  The Education Stability Fund is one of the state's two general savings accounts, expected to hold about $1.3
-  billion at the end of the 2025-27 budget; spending that balance takes a three-fifths vote in both the House and the
-  Senate, plus one of three economic conditions or an emergency declared by the governor, while its interest earnings
-  are paid out under state law, at present all to college financial aid. No state revenue forecast so far has fallen
-  far enough to meet a revenue condition, and two more are due in 2027; the state's first estimates showed payroll jobs
-  falling two quarters in a row in the first half of 2026, which could meet the jobs condition, but one quarter's
-  estimate was later raised, the archive can't yet say whether it still shows a fall, and it has no source on how the
-  condition's 12-month window is counted in 2027. The state has used the fund nine times, most recently $400
-  million approved in 2020, and in 2021 Gov. Kate Brown vetoed the spending of a $200 million draw, saying the
-  conditions were not met; Portland Public Schools has asked for $500 million of it to lower districts' pension
-  payments, and Gov. Tina Kotek has said tapping one-time reserves for the district's budget problems goes against what she
-  called "enrollment-driving state investment".
+  TODO
 ---
 # The Education Stability Fund: Oregon's school reserve
 

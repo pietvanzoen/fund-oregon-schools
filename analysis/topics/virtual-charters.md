@@ -5,12 +5,7 @@ description: >
   State money for online charter school students goes through sponsoring districts, which keep up to 20% for
   kindergarten to eighth grade and 5% for high school.
 summary: >
-  State school money for students at online charter schools goes first to the district where the school is
-  located; a district that sponsors one must pass on at least 80% of its per-student grant for kindergarten
-  through eighth grade and 95% for high school, and keeps the rest. The education department says it doesn't
-  publish a total for online schools; our estimate is about $257 million of state and local school money in 2025-26, a
-  little over 3% of the money shared among school districts. How much sponsors keep depends on contracts, and
-  the archive has the terms for only one online charter.
+  TODO
 ---
 # Online charters: State School Fund money that follows students
 

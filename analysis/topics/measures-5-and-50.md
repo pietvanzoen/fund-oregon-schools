@@ -5,12 +5,7 @@ description: >
   Measures 5 (1990) and 50 (1997) capped property taxes; the state's share of school operating money went
   from under a third to about 70% by 1998-99.
 summary: >
-  Measure 5 (1990) and Measure 50 (1997) capped property taxes for schools. Over the same years the state's
-  share of school operating money rose from under a third in 1990-91 to about 70% by 1998-99, according to the
-  Oregon Encyclopedia. A district can raise more for day-to-day operations only with a local levy, and state law
-  limits how much levy money a district keeps before the state lowers its school funding to match. The archive
-  has today's rule for that limit but not the dollar amount it works out to, and doesn't yet have today's state
-  share.
+  TODO
 ---
 # Measures 5 and 50: why school funding is a state decision
 
