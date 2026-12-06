@@ -37,8 +37,11 @@ sources 7.7% and intermediate sources, such as counties and cities, 1.5% in the 
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. [Where Oregon's school money comes
 from](topics/school-revenue.md) covers that split and what pays for the state's share.
 
-The state's share of school operating money grew in the 1990s, as voters limited property taxes, according to the
-Oregon Encyclopedia [SRC:reference/oregon-encyclopedia_measure-5.html]; step 4 covers those limits.
+The state's share grew in the 1990s, as voters limited property taxes. State aid paid 28.6% of school operating
+spending in 1990-91, before Measure 5's limits began, and the State School Fund paid 66.0% of formula revenue in
+1995-96, when they were fully in place [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
+[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]. The two figures are measured against different
+totals. Step 4 covers those limits.
 
 The state's part of formula revenue is the State School Fund, whose amount the Legislature sets
 [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1];
