@@ -123,6 +123,31 @@ out.append(
     )
 )
 
+# The State School Fund's share of formula revenue once Measure 5's limits were fully phased in (1995-96, DOR's
+# history p.7): its lowest and highest years in the Revenue Office's series (Basic Facts 2026, Exhibit G-2, p.62).
+SHARE = "data/state_local_share.csv"
+with open(os.path.join(ROOT, "analysis", SHARE), newline="", encoding="utf-8") as f:
+    ssf = [
+        r
+        for r in csv.DictReader(f)
+        if r["series"] == "ssf_share_of_formula_revenue" and start(r["school_year"]) >= 1995
+    ]
+years = f"{ssf[0]['school_year']} to {ssf[-1]['school_year']}"
+for name, pick in (("lowest", min), ("highest", max)):
+    r = pick(ssf, key=lambda r: float(r["state_share_percent"]))
+    out.append(
+        (
+            f"ssf_share_{name}_since_1995_96",
+            float(r["state_share_percent"]),
+            "% of formula revenue",
+            "derived",
+            f"{name.capitalize()} State School Fund share of formula revenue, {years} (in {r['school_year']})",
+            f"{name} state_share_percent of the {len(ssf)} ssf_share_of_formula_revenue rows from 1995-96 on",
+            f"{SHARE}: ssf-* rows {years}",
+            "",
+        )
+    )
+
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])
