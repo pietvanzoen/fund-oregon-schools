@@ -22,32 +22,16 @@ only a local option levy, an extra property tax its voters approve for operating
 
 The state's share of school operating money rose from under a third before Measure 5 to about two-thirds once its
 limits were in place, and has stayed near two-thirds since [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. State aid paid 28.6% of K-12 operating spending in
-1990-91, the last school year before the limits began [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
-[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]. In 1995-96, when the limits were fully phased in
-[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund paid 66.0% of formula
-revenue, a different total from the earlier figure [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Since then the
-fund's share has stayed between 63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Since 1995-96, when the limits were fully phased in
+[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund's share has stayed between
+63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
 [DER:measures_5_and_50/ssf_share_highest_since_1995_96], by our reading of the Legislative Revenue Office's table.
+
 For 1997-98 through 1999-00, the office leaves out State School Fund money that went unused because of a cap on state
 and local revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Counting that money would raise the share for those
-years, by our reading; the table doesn't give the amount. The office's figures for the last two years, 2023-24 and 2024-25, are estimates
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+years, by our reading; the table doesn't give the amount.
 
 <!-- site: visual state-share-history -->
-
-The office's table measures the share two ways. Before 1991-92 it compares state aid with what districts spent on
-operations; from 1991-92 it compares the State School Fund with the formula's state and local revenue, which leaves
-out federal money [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. In 1991-92, the one year with both, they differ by
-about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
-
-The office's own summary
-says the share rose from about 30% before Measure 5 to about 70% after Measure 50
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]; the table has 70.3% for 1998-99 and an estimated 67.1% for 2024-25
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The Oregon Encyclopedia's 70.6% for 1998-99 doesn't match the table,
-and the encyclopedia doesn't name a source for that figure [SRC:reference/oregon-encyclopedia_measure-5.html]
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The archive holds no earlier edition of the table to check whether one
-printed 70.6%.
 
 ### What the 2011 adequacy report found
 
