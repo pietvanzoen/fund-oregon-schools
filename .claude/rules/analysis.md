@@ -79,6 +79,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A table beside it names each group and slice with its
      value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
+     The same split compared across periods, or set beside another split on the same page, is a 100% stacked bar
+     instead: one bar per period with no `ref`, two to four `parts` styled `part-1` to `part-4`, each a row (two pies
+     side by side compare badly, and slices near 5% are hard to read). Two splits of different wholes go in separate
+     charts, so a shared part style never implies they're the same money. Why: `adr/20261204-0600-stacked-bar-parts.md`.
      A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
      each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
      where the source has no usable figure; a series with a `null` needs a cited `gap` note. The axis starts at $0. Under

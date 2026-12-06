@@ -72,9 +72,10 @@ three-quarters of districts with the least property wealth per student qualify i
 
 The grant is the smaller of two amounts [SRC:legislature/ors/ors327.html]:
 
-- what the district's levy rate would raise on top of its levy if its property were worth as much per weighted
-  student as the target district's (the rate, times the difference in value per weighted student, times its
-  weighted students) [SRC:legislature/ors/ors327.html];
+- what the district's levy would raise on top of itself if its property were worth as much per weighted student as
+  the target district's: its effective levy rate (the year's levy after Measure 5 compression and urban renewal,
+  divided by assessed value), times the difference in value per weighted student the year before, times its
+  weighted students the year before [SRC:legislature/ors/ors327.html];
 - the room left under the grant's own limit after the levy: the smaller of 20% of the district's general purpose,
   transportation and high-cost disability grants, or $1,000 per weighted student raised 3% a year, minus what the
   levy raises [SRC:legislature/ors/ors327.html].
@@ -88,8 +89,9 @@ By our reading, the grant's limit is lower than the levy cap: 20% against the ca
 student against the cap's $2,000, both raised 3% a year. House Bill 4117 (2018) raised the cap to 25% and $2,000 per weighted
 student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section
 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's limit at 20% and $1,000 raised 3% a
-year [SRC:legislature/ors/ors327.html]. So a levy plus its grant can reach at most the grant's limits, which match
-the cap's limits from before House Bill 4117, and a levy that already reaches them gets no grant. The Legislative
+year [SRC:legislature/ors/ors327.html]. So the grant can bring a levy up to the grant's limits at most, which match
+the cap's limits from before House Bill 4117. A levy at or above them gets no grant, and this section doesn't reduce
+the levy. The Legislative
 Revenue Office's 2008-09 start year is for the cap's old $1,000
 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; no source in the archive says from which year the grant's own $1,000 is raised or prints it
 in dollars for a recent year, so how far apart the two per-student limits are in dollars is not known.
@@ -199,7 +201,9 @@ general elections) for some elections, and the kicker, the law that returns inco
   district's. The target district is the one whose assessed value per extended ADMw for the prior year "was greater
   than all but 25 percent of the school districts in this state"; the Department of Education picks it from
   Department of Revenue figures [SRC:legislature/ors/ors327.html].
-- **How much.** The grant is the lesser of (a) the district's local option tax rate × (the target district's assessed
+- **How much.** The "local option tax rate" is the year's local option taxes after compression under ORS 310.150
+  and after subtracting the amount distributed to an urban renewal agency, divided by the district's assessed value.
+  The grant is the lesser of (a) the district's local option tax rate × (the target district's assessed
   value per extended ADMw − the district's) × the district's extended ADMw, all for the prior year except the rate;
   or (b) the lesser of 20% of the district's general purpose, transportation and high cost disabilities grants for
   the year, or "$1,000 multiplied by the extended ADMw of the school district for the current fiscal year," increased
