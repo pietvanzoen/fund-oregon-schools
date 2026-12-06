@@ -337,6 +337,7 @@ const visualTags = (v) => [
         .filter(Boolean)
         .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
+      ...(v.markers || []).map((m) => m.note || ""),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
       ...(v.steps || []).flatMap((st) => [
