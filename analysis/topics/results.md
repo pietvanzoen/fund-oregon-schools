@@ -3,9 +3,9 @@ description: >
   The State Board of Education's April 2026 student results targets, Gov. Tina Kotek's order on school time, and
   how little is known of what the money buys.
 summary: >
-  Oregon's State Board of Education has set statewide targets for student results, such as eighth-grade math. State
-  help and oversight step up for districts that show no progress. What the money buys is the archive's
-  least-researched part.
+  The State Board of Education has set statewide targets for student results, such as eighth-grade math. Under the
+  Education Accountability Act, districts showing no progress get more state help and oversight. No document yet
+  shows whether the money changes results.
 ---
 # Results and accountability: what the money buys
 

@@ -68,8 +68,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     `adr/20261205-2215-analysis-cites-sources-inline.md`.
 - **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
   on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
-  sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py` fails
-  past 40 words). Why: `adr/20261205-2225-short-durable-topic-summaries.md`.
+  sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`
+  fails a summary past 40 words, with a sentence over 25 or with one or four sentences). Why: `adr/20261205-2225-short-durable-topic-summaries.md`.
   - **One main question.** The first sentence says what the thing is; the rest says how it works or what the main
     finding is. Everything else stays in "Our analysis".
   - **At most one figure**, rounded ("about $1.3 billion"), matching the cited figures below.

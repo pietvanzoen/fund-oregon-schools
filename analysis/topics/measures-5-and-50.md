@@ -5,9 +5,9 @@ description: >
   Measures 5 (1990) and 50 (1997) capped property taxes; the state's share of school operating money went
   from under a third to about 70% by 1998-99.
 summary: >
-  Measure 5 (1990) capped school property tax rates, and Measure 50 (1997) capped growth in assessed property values.
-  School operating budgets depend mainly on state money; a district can add only a local option levy, a capped extra
-  property tax.
+  Measure 5 (1990) capped property tax rates, and Measure 50 (1997) capped growth in assessed values. So schools
+  depend mainly on state money; beyond its permanent rate, a district can add only a local option levy, a capped
+  extra tax.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -57,6 +57,8 @@ general elections) for some elections, and the kicker, the law that returns inco
   [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4].
 - The state's share of K-12 operating money went from 28.6% in 1990-91 to 70.6% in 1998-99
   [SRC:reference/oregon-encyclopedia_measure-5.html] (a reference work; the primary state series is still to find).
+- The Legislative Revenue Office puts the State School Fund at about 67% of state and local formula operating revenue
+  and local revenue at about 32% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - **Measure 50 (1997)** rolled each property's assessed value back to 90% of its 1995-96 value, capped growth in
   assessed value at 3% a year, and replaced most levies with permanent rates
   [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3].

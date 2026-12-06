@@ -6,8 +6,7 @@ description: >
   2027-29, $2.4 billion over its 2025-27 services cost.
 summary: >
   The Quality Education Model is a state commission's estimate of the money schools need to meet the state's quality
-  goals. For 2027-29 that is about $16.2 billion of state money, more than its estimate for keeping 2025-27 service
-  levels.
+  goals. For 2027-29 that is about $16.2 billion of state money, including grants beyond the State School Fund.
 ---
 # The Quality Education Model: the state's estimate of what schools need
 

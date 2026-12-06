@@ -5,8 +5,8 @@ description: >
   Oregon K-12 spending per student rose about 80% from 2013 to 2023 before inflation and about 39% after it; most
   of the rise went to salaries and benefits.
 summary: >
-  Oregon's day-to-day school spending per student rose about 80% from 2013 to 2023 before inflation. Most of the rise
-  went to staff pay and benefits. After inflation the rise is about half as large, from a low starting year.
+  Oregon's day-to-day school spending per student rose about 80% from 2013 to 2023 before inflation. Most went to
+  staff pay and benefits. After inflation, by our estimate, it is about half as large; 2013 was a low year.
 ---
 # Spending rose, results fell? Checking the spending and staffing figures
 

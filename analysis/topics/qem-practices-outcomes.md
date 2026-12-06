@@ -5,8 +5,9 @@ description: >
   The Quality Education Model prices full funding from a set list of staff and programs, such as smaller
   elementary classes, counselors and summer school.
 summary: >
-  The Quality Education Model prices full funding for schools from a set list of staff and programs, such as smaller
-  elementary classes and counselors. Its link to a 90% four-year graduation rate is a judgment, not a calculation.
+  The Quality Education Model prices full funding from a set list of staff and programs, such as smaller classes and
+  counselors. That the list would get 90% of students graduating in four years is a professional judgment, not a
+  calculation.
 ---
 # What full funding is meant to buy: the Quality Education Model's practices and outcomes
 
