@@ -37,6 +37,6 @@ jobs:
           if [ "$(asked)" != 0 ]; then echo "Copilot was already asked"; exit 0; fi
           gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" \
             -f "reviewers[]=copilot-pull-request-reviewer[bot]"
-          sleep 5
-          # GitHub answers 200 even when it drops the request, so check the timeline shows it
-          if [ "$(asked)" = 0 ]; then echo "::error::GitHub dropped the request: the token's user needs a Copilot seat"; exit 1; fi
+          # GitHub answers 200 even when it drops the request, so wait for the timeline to show it
+          for _ in 1 2 3 4 5 6; do sleep 5; [ "$(asked)" != 0 ] && exit 0; done
+          echo "::error::GitHub dropped the request: the token's user needs a Copilot seat"; exit 1
