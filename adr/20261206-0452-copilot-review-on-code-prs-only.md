@@ -1,6 +1,6 @@
 # Copilot reviews PRs that change code, requested by a path-filtered workflow
 
-Status: accepted (2026-12-06, PR #329)
+Status: accepted (2026-12-06, PR #329). Superseded by [20261206-1344-copilot-review-on-topic-pages-too.md](20261206-1344-copilot-review-on-topic-pages-too.md)
 
 ## Context
 The maintainer wants a Copilot code review on PRs that change code (`tools/`, the site build, workflows) or agent instructions (`.claude/`, `setup/`, `CLAUDE.md`), not on

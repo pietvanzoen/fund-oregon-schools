@@ -40,6 +40,20 @@ gh api -X POST repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/ccr/comments/<co
 `comment_ids` and `resolved` state. Findings past 30 have no thread until the next push posts them: give their
 reasons in **Anything odd**.
 
+**Copilot review.** A PR that changes topic pages, guides or code gets one Copilot review a few minutes after it
+opens (`.github/workflows/copilot-review.yml`). Its findings are review threads from `Copilot`. Check each one
+against the source, as you would a reviewer's finding (step 6), and fix the real ones, even those marked low
+severity: a wrong paraphrase on a reader-facing page is never optional. A fix that rewords a factual sentence gets
+the targeted fact-check rerun from step 6. For a finding you don't fix, reply with the reason and resolve the
+thread, as for Vale.
+
+**When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
+like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each
+Copilot thread, the PR text it flagged, what the source says (path and page), which reviewer should have caught it
+and in which round, how the wording got in (a reviewer's own suggested rewrite counts), and a fixture to build for
+the reviewers' smoke test (a planted error plus a clean control). If the maintainer is in the session, suggest the
+issue to him first. In an unattended run, open it and name it in the end-of-run report.
+
 PR body, in this order:
 
 1. **Summary**: two or three plain sentences on what the archive now knows that it didn't, and which core
