@@ -24,8 +24,17 @@ education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf 
 no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis [NEWS:NEWS-2026-katu-kotek-pps-1], with
 no design, cost or timeline, and she framed it as a longer conversation [NEWS:NEWS-2026-katu-kotek-pps-1].
 
-If a formula change is proposed in 2027, it would go to the House Education Committee and the Senate Committee on
-Education, and its money to the Ways and Means Education Subcommittee, so their 2027 chairs matter. On Nov. 22, 2026,
+By our reading, a formula change proposed in 2027 would start in the House or Senate education committee. In 2024,
+the House Committee on Education heard House Bill 4079, which proposed removing the special education cap, and referred
+it on to the Revenue committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. Senate Bill 1555 (2026) stayed in the Senate
+Committee on Education [SRC:legislature/bills/2026R1_SB1555_overview.html]. It was a school-funding bill that would
+have moved the estimate of what schools need from the Quality Education Commission to the Legislature, but it would
+not have changed the distribution formula.
+
+The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+So the 2027 chairs of the two education committees and of that subcommittee matter.
+
+On Nov. 22, 2026,
 a web search of oregonlegislature.gov found no 2027 committee assignment memos, only 2026 ones; they're to be archived
 once they are posted. Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock Creek), the
 2026 Senate co-chair of the Education Subcommittee [SRC:legislature/members/sollman.html]
@@ -164,6 +173,13 @@ follows each step, from the district's weighted students to its State School Fun
 
 ### Who handles formula bills
 
+- House Bill 4079 (2024) proposed to remove "the cap on special education weights in the State School Fund
+  distribution formula for school districts". The House Committee On Education voted 7-0 on Feb. 7, 2024, "Do pass
+  and be referred to Revenue by prior reference" [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1].
+- Senate Bill 1555 (2026) would have had the Joint Interim Committee on Ways and Means use a cost model to calculate
+  the money needed to meet the state's education quality goals [SRC:legislature/bills/2026R1_SB1555_overview.html].
+  The Legislature's page for it lists its current committee as the Senate Committee On
+  Education [SRC:legislature/bills/2026R1_SB1555_overview.html].
 - Senate Democrats chose Sen. Rob Wagner, D-District 19 (Lake Oswego, Tualatin, West Linn, S/SW Portland), to run again
   for Senate President, and named Sen. Kate Lieber, D-District 14
   (Beaverton & Southwest Portland), co-chair of the full Joint Committee on Ways and Means, the Legislature's budget
