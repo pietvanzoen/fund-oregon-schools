@@ -35,9 +35,21 @@ Of the $11.36 billion State School Fund as adopted for 2025-27 [SRC:legislature/
 [DER:school_revenue/ssf_2025_27_share_other_funds]. Almost all of the Other Funds are the transfer from the Fund for
 Student Success [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], which receives the Corporate Activity Tax [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15], revenue the Student Success Act dedicated to education [SRC:gov/budget/2027-29_gb_education.pdf p.6].
 These are shares of the State School Fund alone; the chart on the [funding formula page](formula.md) gives each
-part's share of formula revenue, local money included. Documents give different amounts for the 2025-27 transfer
-($839.6 million adopted [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], $792.4 million after the 2026 session [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15], about $832 million in the department's report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23])
-and don't say why they differ; the shares here use the adopted amounts.
+part's share of formula revenue, local money included. The shares use the 2025-27 budget as adopted.
+
+Documents give different 2025-27 amounts for the transfer because some count both of its parts and some count only one, and because one part fell with the March 2026 revenue forecast. By law the
+Office of Economic Analysis, the state's revenue forecasters, calculates the transfer as the sum of two parts. The
+first is at least $40 million for the High Cost Disabilities Account, an account within the State School Fund that
+pays high-cost disability grants. The second is the change in General Fund revenue from tax changes made in 2019 [SRC:legislature/ors/ors327.html].
+
+The Legislative Fiscal Office, the Legislature's budget office, lists the two parts separately: $40.0 million and $799.6
+million in the adopted budget [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. Together, by our sum, they make the $839.6 million in the Fiscal Office's table in the Joint Committee on Public Education
+Appropriation's November 2025 report on the adequacy of education funding [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
+
+With the March 2026 revenue forecast, the second part fell by $7.2 million, to $792.4 million, in the budget approved in the
+2026 session [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The Legislative Fiscal Office's 2026 budget update reports that second part alone as the transfer [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The
+department's 2025-26 statewide report card gives about $832 million [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23], which matches both parts after the March
+2026 change, by our sum.
 
 General Fund money in the State School Fund was 26.4% of all General Fund appropriations in the 2025-27 budget, by
 our estimate [DER:school_revenue/ssf_gf_share_of_gf_appropriations_2025_27]. The share uses both amounts as adopted
@@ -127,6 +139,18 @@ revenue over time.
   [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15]. The department's 2025-26 report card puts Student
   Success Act transfers at "approximately $832 million for the 2025-27 biennium and approximately $907 million for
   the 2027-29 biennium" [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23].
+- The law sends from the Fund for Student Success a "Transfer for each biennium to the State School Fund in the
+  amount calculated by the division of the Oregon Department of Administrative Services that serves as office of
+  economic analysis to be the sum of: (A) At least $40 million, for the purpose of a
+  transfer under ORS 327.008 (10) to the High Cost Disabilities Account established in ORS 327.348; and (B) The amount
+  of change in General Fund revenue to be collected in the biennium due to the amendments to ORS 316.037 by section
+  56, chapter 122, Oregon Laws 2019, and the operation of ORS 317A.100 to 317A.158" [SRC:legislature/ors/ors327.html]
+  (ORS 327.001(4)(a)). "There is established within the State School Fund a High Cost Disabilities Account," from
+  which the department pays high cost disabilities grants [SRC:legislature/ors/ors327.html] (ORS 327.348).
+- The Legislative Fiscal Office's Fund for Student Success cash flow summary for SB 5703 (March 3, 2026) lists
+  "Transfer to the High Cost Disabilities Account - ORS 327.001(4)(a)(A)" at $40,000,000 in both the 2025-27
+  legislatively adopted budget (May 2025) and the legislatively approved budget (March 2026), and "Transfer to the
+  State School Fund - ORS 327.001(4)(a)(B)" at $799,625,392 adopted and $792,442,261 approved [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8].
 - General Fund appropriations in the 2025-27 budget at the close of the 2025 session were $37,323.1 million; the
   December 2026 forecast's current figure is $37,513.1 million [SRC:fiscal/oea/2026-12_forecast.pdf p.29].
 
