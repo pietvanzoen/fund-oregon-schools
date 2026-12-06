@@ -1,34 +1,12 @@
 {
-  "id": "ssf-funding-sources",
+  "id": "gf-revenue-by-source",
   "kind": "bars",
-  "title": "The State School Fund is mostly General Fund money, and the General Fund is mostly income tax",
-  "description": "Stacked bar chart: the 2025-27 State School Fund by fund type, and gross General Fund revenue by source in 2025-27 and 2027-29.",
+  "title": "Most General Fund revenue is personal income tax",
+  "description": "Stacked bar chart: gross General Fund revenue by source in 2025-27 and 2027-29: personal income taxes, corporate income taxes and all other.",
   "column": "value",
   "unit": "%",
-  "subtitle": "Percent.",
+  "subtitle": "Percent of gross General Fund revenue.",
   "bars": [
-    {
-      "label": "2025-27 State School Fund, by fund type, adopted",
-      "group": "Budgeted",
-      "parts": [
-        {
-          "ref": "derived/school_revenue/ssf_2025_27_share_general_fund",
-          "label": "General Fund",
-          "style": "part-1"
-        },
-        {
-          "ref": "derived/school_revenue/ssf_2025_27_share_lottery",
-          "label": "Lottery Funds",
-          "style": "part-3"
-        },
-        {
-          "ref": "derived/school_revenue/ssf_2025_27_share_other_funds",
-          "label": "Other Funds",
-          "style": "part-2"
-        }
-      ],
-      "note": "Shares of the State School Fund as adopted for 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
-    },
     {
       "label": "2025-27 General Fund revenue, by source, forecast",
       "group": "Forecast",

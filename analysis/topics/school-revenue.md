@@ -29,7 +29,7 @@ local money paid outside the formula [SRC:ode/accountability/2026_statewide-repo
 
 ### What pays for the State School Fund
 
-<!-- site: visual ssf-funding-sources -->
+<!-- site: visual ssf-by-fund-type -->
 
 Of the $11.36 billion State School Fund as adopted for 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], the General Fund, a state budget account, was 86.9%
 [DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds were 5.3%
@@ -52,6 +52,8 @@ to districts and other eligible applicants on top of State School Fund money [SR
 transferred to the Department of Early Learning and Care for that agency's programs [SRC:gov/budget/2027-29_gb_education.pdf p.6].
 
 ### Why the school budget follows income tax forecasts
+
+<!-- site: visual gf-revenue-by-source -->
 
 Personal income taxes are 84.4% of the General Fund revenue the December 2026 forecast expects for 2025-27
 [DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
@@ -212,6 +214,10 @@ revenue over time.
 |---|---|---|
 | Personal income taxes, share of gross General Fund revenue, 2025-27 (forecast) | 84.4% | [DER:school_revenue/pit_share_gross_gf_2025_27] |
 | Personal income taxes, share of gross General Fund revenue, 2027-29 (forecast) | 85.7% | [DER:school_revenue/pit_share_gross_gf_2027_29] |
+| Corporate income taxes, share of gross General Fund revenue, 2025-27 (forecast) | 9.7% | [DER:school_revenue/corporate_share_gross_gf_2025_27] |
+| All other General Fund revenue, share of gross General Fund revenue, 2025-27 (forecast) | 5.9% | [DER:school_revenue/other_share_gross_gf_2025_27] |
+| Corporate income taxes, share of gross General Fund revenue, 2027-29 (forecast) | 9.2% | [DER:school_revenue/corporate_share_gross_gf_2027_29] |
+| All other General Fund revenue, share of gross General Fund revenue, 2027-29 (forecast) | 5.1% | [DER:school_revenue/other_share_gross_gf_2027_29] |
 | General Fund, share of the 2025-27 State School Fund | 86.9% | [DER:school_revenue/ssf_2025_27_share_general_fund] |
 | Lottery Funds, share of the 2025-27 State School Fund | 5.3% | [DER:school_revenue/ssf_2025_27_share_lottery] |
 | Other Funds, share of the 2025-27 State School Fund | 7.8% | [DER:school_revenue/ssf_2025_27_share_other_funds] |
