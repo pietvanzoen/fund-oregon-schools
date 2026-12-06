@@ -35,8 +35,8 @@ model's two scenarios.
 
 ### How the two scenarios have moved since 2023-25
 
-Of the three two-year periods in Exhibit 1, both of the commission's estimates rose most for 2027-29: the status quo by
-21.6%, from $11.33 billion for 2025-27 to $13.78 billion, and the full model by 19.8%, from $13.53 billion to $16.21
+Of the three two-year periods in Exhibit 1, both of the commission's estimates rose most for 2027-29. The status quo rose
+21.6%, from $11.33 billion for 2025-27 to $13.78 billion, and the full model 19.8%, from $13.53 billion to $16.21
 billion [SRC:ode/qec/2026_qem_report.pdf p.14]. The commission's estimates for 2023-25 and 2025-27 in the 2026 report
 are the 2024 report's, unchanged [SRC:ode/qec/2026_qem_report.pdf p.14] [SRC:ode/qec/2024_qem_report.pdf p.16], so
 only the 2027-29 figures are new estimates.
@@ -120,7 +120,7 @@ question to Department of Education staff is drafted. The sources point both way
   out" within its local, federal and food service revenue lines, without saying how much
   [SRC:ode/qec/2026_qem_report.pdf p.129].
 - Exhibit 1 subtracts a line it labels "Local, federal, and non-State School Fund sources" from each scenario's total
-  requirement [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the same $10,978.9 million is listed as local,
+  requirement [SRC:ode/qec/2026_qem_report.pdf p.14]. For 2027-29 the same $10.98 billion is listed as local,
   federal, food service and Public Employees Retirement System (PERS) side account earnings, with no state grant line [SRC:ode/qec/2026_qem_report.pdf p.103].
 - The 2024 report says the Full QEM "does not model available funds outside of the SSF, though they are accounted for
   in the model": once "the funds that are available from federal sources, some local revenues, Student Investment
