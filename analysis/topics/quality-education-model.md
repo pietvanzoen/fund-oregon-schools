@@ -5,13 +5,8 @@ description: >
   The Quality Education Model, the state's estimate of school needs: about $16.2 billion of state money for
   2027-29, $2.4 billion over its 2025-27 services cost.
 summary: >
-  The Quality Education Model is the state's own estimate of what schools need to meet Oregon's goals: its 2026
-  report puts that at about $16.2 billion of state money for the 2027-29 budget, about $2.4 billion more than
-  its estimate of what keeping 2025-27 services would take. A legislative committee said 2025-27 funding
-  effectively closed the model's gap for that budget, counting about $2.2 billion of state grants outside the
-  main school fund, while criticizing how the model is built. The archive can't yet say whether the model
-  already counts those grants, and a 2026 bill to move the model to the Legislature's research office did not
-  pass.
+  The Quality Education Model is a state commission's estimate of the money schools need to meet the state's quality
+  goals. For 2027-29 that is about $16.2 billion of state money, some of it outside the State School Fund.
 ---
 # The Quality Education Model: the state's estimate of what schools need
 
