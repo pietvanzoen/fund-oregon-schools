@@ -21,7 +21,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, SOURCES, manifest_by_path, read_queue
+from common import ROOT, manifest_by_path, read_queue, text_path
 from fetch_sources import VERSIONS_LOG, _describe, download
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
@@ -65,21 +65,23 @@ def rss_items(data):
 class _Links(html.parser.HTMLParser):
     def __init__(self, base, match):
         super().__init__()
-        self.base, self.match, self.out, self.open = base, match, {}, None
+        self.base, self.match, self.out, self.open, self.text = base, match, {}, None, []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "a" and self.match in (a.get("href") or ""):
-            url = urllib.parse.urljoin(self.base, a["href"])
-            self.open = url if not a.get("title") else None
-            self.out.setdefault(url, (a.get("title") or "").strip())
+            self.open, self.text = urllib.parse.urljoin(self.base, a["href"]), []
+            if self.open not in self.out or not self.out[self.open]:
+                self.out[self.open] = (a.get("title") or "").strip()
 
     def handle_data(self, data):
-        if self.open and not self.out[self.open]:
-            self.out[self.open] = " ".join(data.split())
+        if self.open:
+            self.text.append(data)
 
     def handle_endtag(self, tag):
-        if tag == "a":
+        if tag == "a" and self.open:
+            if not self.out[self.open]:
+                self.out[self.open] = " ".join("".join(self.text).split())
             self.open = None
 
 
@@ -103,8 +105,8 @@ def text_change(old, new):
 
 
 def _text(rel):
-    path = os.path.join(SOURCES, rel + ".txt")
-    return open(path, encoding="utf-8", errors="replace").read() if os.path.exists(path) else None
+    path = text_path(rel)
+    return open(path, encoding="utf-8", errors="replace").read() if path else None
 
 
 def changed_docs(seen):
@@ -113,7 +115,7 @@ def changed_docs(seen):
         return [], []
     found, quiet = [], []
     for r in csv.DictReader(open(VERSIONS_LOG, newline="", encoding="utf-8")):
-        key = f"changed:{r['path']}@{r['new_sha256']}"
+        key = f"changed:{r['path']}@{r['detected_at']}"  # the log row, not the content: A->B->A is a change too
         if key in seen:
             continue
         # shortcut: compares with the current text, so a path changed twice since the last run shows its total change

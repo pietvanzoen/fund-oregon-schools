@@ -31,11 +31,11 @@ class Helpers(unittest.TestCase):
     def test_link_items(self):
         page = (
             b'<a href="/Posts">All</a><a href="/Posts/Post/one" title="One &amp; Two">x</a>'
-            b'<a href="/Posts/Post/two"><h2>Second  post</h2></a><a href="/Posts/Post/one">again</a>'
+            b'<a href="/Posts/Post/two"><h2>Second  <em>school</em> post</h2></a><a href="/Posts/Post/one">again</a>'
         )
         assert link_items(page, "https://gov.x/list", "/Posts/Post/") == [
             ("One & Two", "https://gov.x/Posts/Post/one", ""),
-            ("Second post", "https://gov.x/Posts/Post/two", ""),
+            ("Second school post", "https://gov.x/Posts/Post/two", ""),
         ]
 
     def test_text_change(self):
@@ -55,13 +55,18 @@ class WatchSources(ArchiveTest):
         self.write("sources/_queue.csv", "https://leg.x/queued doc.pdf,leg/q.pdf,Q,,leg,\n", mode="a")
         self.write("sources/gov/a.html.txt", "Budget: $2\n")
         self.write("sources/gov/_prior/a.2026-12-01.html.txt", "Budget: $1\n")
+        self.write("sources/gov/c.pdf.txt", "")
+        self.write("sources/gov/_prior/c.2026-12-01.pdf.txt", "")
+        self.write("sources/gov/c.pdf.ocr.txt", "Total: $5\n")
+        self.write("sources/gov/_prior/c.2026-12-01.pdf.ocr.txt", "Total: $4\n")
         self.write("sources/gov/b.html.txt", "Same text\n")
         self.write("sources/gov/_prior/b.2026-12-01.html.txt", "Same   text\n\n")
         self.write(
             "sources/_versions_log.csv",
             "path,prior_copy,old_sha256,new_sha256,detected_at\n"
             "gov/a.html,gov/_prior/a.2026-12-01.html,o1,n1,2026-12-07T14:20:00+00:00\n"
-            "gov/b.html,gov/_prior/b.2026-12-01.html,o2,n2,2026-12-07T14:20:00+00:00\n",
+            "gov/b.html,gov/_prior/b.2026-12-01.html,o2,n2,2026-12-07T14:20:00+00:00\n"
+            "gov/c.pdf,gov/_prior/c.2026-12-01.pdf,o3,n3,2026-12-07T14:20:00+00:00\n",
         )
 
     def test_digest_then_nothing_new(self):
@@ -73,9 +78,14 @@ class WatchSources(ArchiveTest):
         assert "[Statement on the Revenue Forecast](https://leg.x/a%20b.pdf): Senator A. Matched: forecast" in digest
         assert "Ribbon" not in digest and "Seen before" not in digest and "Already queued" not in digest
         assert "- `gov/a.html`: changed 2026-12-07, +1/-1 text lines" in digest
+        assert "- `gov/c.pdf`: changed 2026-12-07, +1/-1 text lines" in digest  # OCR text, not the empty .txt
         assert "gov/b.html" not in digest
         seen = self.read("watch/seen.txt").splitlines()
-        assert len(seen) == 6 and "item:https://leg.x/c.pdf" in seen and "changed:gov/b.html@n2" in seen, seen
+        assert (
+            len(seen) == 7
+            and "item:https://leg.x/c.pdf" in seen
+            and "changed:gov/b.html@2026-12-07T14:20:00+00:00" in seen
+        ), seen
 
         os.remove(out)
         r = self.run_tool("watch_sources.py", "--out", out)
