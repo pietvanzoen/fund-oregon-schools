@@ -1,6 +1,6 @@
 # Copilot also reviews PRs that change topic pages or guides
 
-Status: accepted (2026-12-06, PR #TBD)
+Status: accepted (2026-12-06, PR #339)
 
 ## Context
 `20261206-0452-copilot-review-on-code-prs-only.md` kept Copilot off content PRs. On PR #336, a research PR that
