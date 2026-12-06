@@ -14,6 +14,9 @@ on:
       - "Makefile"
       - "ruff.toml"
       - ".gitattributes"
+concurrency:
+  group: copilot-review-${{ github.event.pull_request.number }}  # two quick pushes mustn't both pass the check
+  cancel-in-progress: false
 permissions: {}  # the request uses COPILOT_REVIEW_TOKEN, not the Actions token
 jobs:
   request:
