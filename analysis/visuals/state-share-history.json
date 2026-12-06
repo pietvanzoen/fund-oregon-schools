@@ -5,7 +5,7 @@
   "description": "Line chart: state aid as a share of Oregon K-12 operating spending, 1980-81 to 1991-92, and the State School Fund's share of formula revenue to 2024-25.",
   "column": "state_share_percent",
   "unit": "%",
-  "subtitle": "State money as a percent of school operating money, by school year. The Legislative Revenue Office measures it two ways; both cover 1991-92.",
+  "subtitle": "State money as a percent of school operating money, by school year. The Legislative Revenue Office measures it one way through 1991-92 and another from 1991-92 on, so that year has both.",
   "x_label": "School year",
   "x": [
     "1980-81",

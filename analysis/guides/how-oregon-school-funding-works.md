@@ -37,7 +37,7 @@ sources 7.7% and intermediate sources, such as counties and cities, 1.5% in the 
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. [Where Oregon's school money comes
 from](topics/school-revenue.md) covers that split and what pays for the state's share.
 
-The state's share of school formula operating revenue rose from about 30% before Measure 5 (1990) to about 70% after
+The state's share of school operating money rose from about 30% before Measure 5 (1990) to about 70% after
 Measure 50 (1997), as voters limited property taxes [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. Step 4 covers
 those limits.
 
@@ -105,7 +105,10 @@ State law sets the cap as 25% of the three grants in step 3 or $2,000 per weight
 whichever is less [SRC:legislature/ors/ors327.html]. [Measures 5 and 50: why schools rely on the
 state](topics/measures-5-and-50.md) covers the cap, its history and the property tax limits.
 
-Those limits are why the state pays most of the cost. State aid paid 28.6% of school operating spending in 1990-91,
+Measure 5 (1990) capped school property tax rates at $5 per $1,000 of real market value, and Measure 50 (1997)
+capped growth in assessed value [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3]. State revenue
+replaced the local revenue these limits cut, so the state now pays most of schools' operating money
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. State aid paid 28.6% of school operating spending in 1990-91,
 before Measure 5's limits began [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]. In 1995-96, when the limits were fully in place
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund paid 66.0% of formula
