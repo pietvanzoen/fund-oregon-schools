@@ -40,7 +40,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 
 - **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
-- **Triage:** the digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
+- **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
+  the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.

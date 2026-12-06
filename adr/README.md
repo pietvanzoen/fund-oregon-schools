@@ -91,3 +91,4 @@ The concrete signal that should reopen this.
 | [2026-12-06](20261206-0048-summary-length-rules-fail-the-check.md) | The checker fails a topic or guide summary that breaks the In short length rules |
 | [2026-12-06](20261206-0452-copilot-review-on-code-prs-only.md) | Copilot reviews only PRs that change code, requested by a path-filtered workflow |
 | [2026-12-06](20261206-0524-watch-feeds-with-an-action-and-a-digest-issue.md) | Watched feeds are read by a daily Action that writes a digest issue; triage is separate |
+| [2026-12-06](20261206-0527-watch-digest-triaged-by-an-unattended-weekly-session.md) | The watch digest is triaged by an unattended weekly session that never merges |
