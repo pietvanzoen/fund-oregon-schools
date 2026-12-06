@@ -73,8 +73,8 @@ three-quarters of districts with the least property wealth per student qualify i
 The grant is the smaller of two amounts [SRC:legislature/ors/ors327.html]:
 
 - what the district's levy would raise on top of itself if its property were worth as much per weighted student as
-  the target district's: its effective levy rate (the year's levy after Measure 5 compression and urban renewal,
-  divided by assessed value), times the difference in value per weighted student the year before, times its
+  the target district's: its effective levy rate (the year's levy after compression under ORS 310.150, minus the
+  part paid to urban renewal agencies, divided by assessed value), times the difference in value per weighted student the year before, times its
   weighted students the year before [SRC:legislature/ors/ors327.html];
 - the room left under the grant's own limit after the levy: the smaller of 20% of the district's general purpose,
   transportation and high-cost disability grants, or $1,000 per weighted student raised 3% a year, minus what the
@@ -89,8 +89,8 @@ By our reading, the grant's limit is lower than the levy cap: 20% against the ca
 student against the cap's $2,000, both raised 3% a year. House Bill 4117 (2018) raised the cap to 25% and $2,000 per weighted
 student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section
 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's limit at 20% and $1,000 raised 3% a
-year [SRC:legislature/ors/ors327.html]. So the grant can bring a levy up to the grant's limits at most, which match
-the cap's limits from before House Bill 4117. A levy at or above them gets no grant, and this section doesn't reduce
+year [SRC:legislature/ors/ors327.html]. So the grant can bring a levy up to the grant's limits at most. Those use the
+same 20% and $1,000 as the cap did before House Bill 4117. A levy at or above them gets no grant, and this section doesn't reduce
 the levy. The Legislative
 Revenue Office's 2008-09 start year is for the cap's old $1,000
 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; no source in the archive says from which year the grant's own $1,000 is raised or prints it
