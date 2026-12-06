@@ -56,7 +56,7 @@ above the other causes it names [SRC:legislature/lpro/2011-11_jspea-adequacy-rep
 
 The committee found the state's 2011-13 appropriation for K-12, $5.71 billion, was 65% of the $8.75 billion the
 Quality Education Model estimated the state needed to spend, or $3.04 billion less. The model's figure is for 90% of
-Oregon students to meet the state's academic standards. It called the amount "insufficient"
+Oregon students to meet the state's academic standards. The committee called the amount "insufficient"
 [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13]. The report says every earlier report of its
 kind found funding insufficient because of "inadequate revenue growth and rapid cost increases" [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
