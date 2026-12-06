@@ -1,6 +1,6 @@
 # Watched feeds are read by a daily Action that writes a digest issue; triage is a separate step
 
-Status: accepted (2026-12-06, PR #TBD)
+Status: accepted (2026-12-06, PR #333)
 
 ## Context
 Key people put out positions in press releases before news covers them. On 2026-11-22 a manual check found four
