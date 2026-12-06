@@ -15,9 +15,13 @@ Decisions this informs: `decisions.md` (all). Open research: #16, #65, #66, #67.
 
 ## Analysis
 
+### Why schools depend on the state
+
 Measure 5 (1990) capped school property tax rates [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3] and Measure 50 (1997) capped growth in assessed value [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3], so
 school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
 only a capped local option levy [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4]. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
+
+### How the levy cap works
 
 The cap on a local option levy works through the State School Fund formula. The formula counts a district's
 property taxes as its local revenue [SRC:legislature/ors/ors327.html] and subtracts that from the sum of its formula grants to set its state grant
@@ -52,6 +56,66 @@ But the old $1,000 was set by House Bill 2641 (2007) and first raised in 2008-09
 2007-08 limit and the $2,000 followed the same pattern; that is our inference, not stated in any source. Then the
 $2,000 was the 2018-19 limit and the first increase came in 2019-20, which gives the lower figures. No published
 figure settles which reading is right.
+
+### State grants for levies in lower-wealth districts
+
+The Local Option Equalization Grant adds state money for districts that have a local option levy and "lower property
+wealth per student" [SRC:legislature/ors/ors327.html]. The Oregon Department of Education's list for 2024-25 gives grants to five districts,
+totaling $2,608,688, and $0 to a sixth [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1]. The department's estimates set aside $2,402,835 for the grant in 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1].
+That is 0.04% of that year's $5.57 billion State School Fund appropriation for districts and education service
+districts, by our calculation [DER:measures_5_and_50/loeg_share_of_appropriation_2025_26].
+
+A district qualifies in a year when it has a local option levy, if its assessed property value per weighted student
+the year before was no higher than that of a "target district" [SRC:legislature/ors/ors327.html]. The target district is the one whose value
+per weighted student was higher than all but 25% of districts [SRC:legislature/ors/ors327.html]. By our reading, that lets about the
+three-quarters of districts with the least property wealth per student qualify if they levy.
+
+The grant is the smaller of two amounts [SRC:legislature/ors/ors327.html]:
+
+- what the district's levy rate would raise on top of its levy if its property were worth as much per weighted
+  student as the target district's (the rate, times the difference in value per weighted student, times its
+  weighted students) [SRC:legislature/ors/ors327.html];
+- the room left under the grant's own limit after the levy: the smaller of 20% of the district's general purpose,
+  transportation and high-cost disability grants, or $1,000 per weighted student raised 3% a year, minus what the
+  levy raises [SRC:legislature/ors/ors327.html].
+
+A district whose levy already reaches that limit gets no grant [SRC:legislature/ors/ors327.html]. When the levy election comes after a two-year
+budget period has started, that period's grants are paid only in the next period's first year [SRC:legislature/ors/ors327.html]. The
+department lists Sweet Home's levy, passed in November 2023 and starting in 2024-25, at $0 for 2024-25 under a note
+on that rule [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1].
+
+By our reading, the grant's limit is lower than the levy cap: 20% against the cap's 25%, and $1,000 per weighted
+student against the cap's $2,000, both raised 3% a year. House Bill 4117 (2018) raised the cap to 25% and $2,000 per weighted
+student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section
+[SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's limit at 20% and $1,000 raised 3% a
+year [SRC:legislature/ors/ors327.html]. So a levy plus its grant can reach at most the grant's limits, which match
+the cap's limits from before House Bill 4117, and a levy that already reaches them gets no grant. The Legislative
+Revenue Office's 2008-09 start year is for the cap's old $1,000
+[SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; no source in the archive says from which year the grant's own $1,000 is raised or prints it
+in dollars for a recent year, so how far apart the two per-student limits are in dollars is not known.
+
+### How the grant is paid for
+
+The grant's money is moved out of the State School Fund before the formula shares the rest
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Senate Bill 5514, the 2021-23 State School Fund bill and the latest whose enacted text is in the
+archive, transferred $4 million from the fund to the grant's account [SRC:legislature/laws/2021orlaw0289.pdf p.1], the
+amount the department estimated would cover payments on the levies then in place [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3]. The account itself sits in
+the General Fund, and the law reduces payments in proportion if it runs short [SRC:legislature/ors/ors327.html].
+
+For 2025-27 the department's estimates deduct $2,402,835 for 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] and $2,000,000 for 2026-27 [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1], on
+a line that cites ORS 327.339, the account's law [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Together that is $4,402,835, our sum
+[DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. By our reading, that is the $4 million at which the grant is funded for
+2025-27, according to the Legislative Policy and Research Office [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5] plus $402,835 that House Bill 5204 (2026) added for 2025-26
+only, according to the Oregon School Boards Association and the Coalition of Oregon School Administrators
+[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.13] [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14].
+
+No archived 2027-29 budget document shows whether the Governor's Recommended Budget from Gov. Tina Kotek changes the
+grant; none mentions it [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf]
+[SRC:gov/budget/2027-29_gb_education.pdf]. Legislative concept (LC) 1002, a draft bill for the 2027 session on
+special education, would count a new special education grant in place of the high-cost disability grants in the
+Local Option Equalization Grant's 20% limit [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.27].
+
+### Property tax questions still open
 
 Still to research: "compression losses" (the gap between what
 districts' operating taxes, not just levies, would raise and what the Measure 5 limits let them collect; bonds are
@@ -126,6 +190,82 @@ general elections) for some elections, and the kicker, the law that returns inco
   of formula revenue [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.3]. Twenty districts levied
   one in 2016-17 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.5].
 
+- **The Local Option Equalization Grant: the policy.** ORS 327.333 says "it is the policy of this state to provide
+  substantial equity in opportunity among school districts in which electors support local option taxes for primary
+  and secondary education," by grants
+  to districts "that enact local option taxes and that have lower property wealth per student" [SRC:legislature/ors/ors327.html].
+- **Who qualifies (ORS 327.336).** A common or union high school district gets a grant for a year in which it imposes
+  local option taxes, if its total assessed value per extended ADMw for the prior year doesn't exceed the target
+  district's. The target district is the one whose assessed value per extended ADMw for the prior year "was greater
+  than all but 25 percent of the school districts in this state"; the Department of Education picks it from
+  Department of Revenue figures [SRC:legislature/ors/ors327.html].
+- **How much.** The grant is the lesser of (a) the district's local option tax rate × (the target district's assessed
+  value per extended ADMw − the district's) × the district's extended ADMw, all for the prior year except the rate;
+  or (b) the lesser of 20% of the district's general purpose, transportation and high cost disabilities grants for
+  the year, or "$1,000 multiplied by the extended ADMw of the school district for the current fiscal year," increased
+  3% each year over the prior year, minus the local option tax it imposes after compression. If (b) is zero or less,
+  no grant is made. The Department of Revenue reports which districts certify local option taxes and their rates, and
+  the Department of Education calculates the grants. If the levy election is held after the start of the two-year
+  budget period in which the tax is imposed, that period's grants "may not be paid to the school district until the
+  first fiscal year of the next succeeding biennium" [SRC:legislature/ors/ors327.html]. Senate Bill 1002 (2023) [SRC:legislature/laws/2023orlaw0586.pdf p.1] took the facility grant out of the
+  grants the 20% is figured on [SRC:legislature/laws/2023orlaw0586.pdf p.5].
+- **Not changed in 2018.** House Bill 4117 (2018), which raised the local option cap's limits, amends ORS 327.011
+  only [SRC:legislature/laws/2018orlaw0033.pdf p.1].
+- **The account (ORS 327.339).** The Local Option Equalization Grants Account is in the General Fund. Amounts needed
+  for the grants are continuously appropriated to the department from the biennial appropriation to the account. The
+  department makes estimated payments by March 31 of each year and may correct them in a State School Fund grant that
+  year or the next. If the account is short, payments are "proportionally reduced so that the state does not accrue a
+  debt" [SRC:legislature/ors/ors327.html].
+- **District by district.** The department's lists for 2023-24 and 2024-25 [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1]:
+
+  | District | 2023-24 | 2024-25 | Source |
+  |---|---|---|---|
+  | Beaverton 48J | $1,771,327 | $736,866 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | Crow-Applegate-Lorane 66 | $13,527 | $60,575 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | Hood River 1 | $767,701 | $752,182 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | Philomath 17J | $736,746 | $844,599 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | Sweet Home 55 | $290,105 | $0 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | Falls City 57 | $202,057 | $214,466 | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+  | **Total (as printed)** | **$3,781,463** | **$2,608,688** | [SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1] [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1] |
+
+  Each row gives the levy's timeline. For 2024-25, Sweet Home's is a "5‐year levy passed November 2023. Starts
+  2024‐25", marked with a note that levies taking effect in the biennium they were passed qualify for a grant, "but it
+  is not paid until the next biennium" [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1]. The Legislative Fiscal Office's 2025-27 budget review says six
+  districts received grants in 2023-24 [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
+- **Taken off the top of the State School Fund.** The department's 2025-26 estimates deduct $2,402,835 on the line for the Local
+  Option Equalization Grant, which cites ORS 327.339, among the deductions from the $5,566,106,000 appropriation for
+  school districts and education service districts [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Its 2026-27 estimates, dated Nov. 16, 2026, deduct
+  $2,000,000 on the same line [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
+- **Set in the State School Fund bill.** Senate Bill 5514 (Oregon Laws 2021, chapter 289): "The amount of $4,000,000
+  is transferred from the State School Fund to the Local Option Equalization Grants Account created in ORS 327.339"
+  [SRC:legislature/laws/2021orlaw0289.pdf p.1]. The bill's budget report says the amount "is set at $4,000,000, which is the amount estimated by the Oregon
+  Department of Education to be sufficient to make payments based on the levies currently in place" [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3].
+- **2026 change (as the school boards and administrators describe it).** The Oregon School Boards Association and the
+  Coalition of Oregon School Administrators' 2026 legislative report says that under House Bill 5204 (chapter 129)
+  "The Local Option Equalization Grants carve-out was increased by $402,835 on a one-time basis to fully cover
+  payments for the 2025-26 school year," paid for by an equal decrease in the transfer to the Oregon Virtual School
+  District Fund [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14] [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.13].
+- **Funding in budget summaries.** The Legislative Policy and Research Office says the grant "is funded at $4 million
+  for 2025-2027" [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5]. The Legislative Fiscal Office's budget highlights give $600,000 General Fund for 2001-03
+  [SRC:fiscal/lfo/2001-10_budget-highlights-2001-03.pdf p.14], $400,000 for 2003-05
+  [SRC:fiscal/lfo/2003-09_budget-highlights-2003-05.pdf p.24], $1.2 million for 2005-07 (House Bill 5023)
+  [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.31] and, in a separate list of special purpose
+  appropriations to the Emergency Board, $0.8 million [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.55]
+  [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.56] (the summary doesn't say whether this is part of the
+  $1.2 million), $400,000 General Fund in the State School Fund budget for 2007-09 plus an $800,000 special purpose
+  appropriation to the Emergency Board "to fully fund the program" [SRC:fiscal/lfo/2007-09_budget-highlights-2007-09.pdf p.37],
+  $1.4 million General Fund for the 2009-10 school year plus $900,000 General Fund for the second year as a special
+  purpose appropriation to the Emergency Board [SRC:fiscal/lfo/2009-08_budget-highlights-2009-11.pdf p.47], $1.9 million General Fund for 2011-13
+  [SRC:fiscal/lfo/2011-08_budget-highlights-2011-13.pdf p.47] and "$3.5 million General Fund" assumed for 2013-15
+  [SRC:fiscal/lfo/2013-09_budget-highlights-2013-15.pdf p.47]. From 2015-17 they describe an estimated amount "of the SSF"
+  assumed to cover the grants: $2.9 million for 2015-17 [SRC:fiscal/lfo/2015-09_budget-highlights-2015-17.pdf p.48],
+  $3.9 million for 2017-19 [SRC:fiscal/lfo/2017-09_budget-highlights-2017-19.pdf p.56] and $4 million for 2019-21
+  [SRC:fiscal/lfo/2019-09_budget-highlights-2019-21.pdf p.65].
+- **2027 proposals.** The 2027-29 Governor's Recommended Budget and its education section don't mention the grant
+  [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf] [SRC:gov/budget/2027-29_gb_education.pdf]. Legislative concept (LC) 1002,
+  a draft bill for the 2027 session dated Nov. 24, 2026 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1], would replace "high cost disabilities grant" with "special
+  education grant" in the grant's 20% test [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.27].
+
 ## Derived figures
 
 | Figure | Value | Tag |
@@ -135,3 +275,5 @@ general elections) for some elections, and the kicker, the law that returns inco
 | Per-student local option limit, 2025-26, if the first 3% increase came in 2019-20 (our estimate) | $2,459.75 | [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20] |
 | Per-student local option limit, 2026-27, if the first 3% increase came in 2018-19 (our estimate) | $2,609.55 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19] |
 | Per-student local option limit, 2026-27, if the first 3% increase came in 2019-20 (our estimate) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20] |
+| Local Option Equalization Grant: the State School Fund deductions for 2025-26 and 2026-27 in the Oregon Department of Education's estimates, added together (our sum) | $4,402,835 | [DER:measures_5_and_50/loeg_ssf_deductions_2025_27] |
+| The 2025-26 grant deduction as a share of the 2025-26 State School Fund appropriation for districts and education service districts | 0.043% | [DER:measures_5_and_50/loeg_share_of_appropriation_2025_26] |
