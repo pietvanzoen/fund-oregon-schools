@@ -1,0 +1,33 @@
+{
+  "id": "ssf-by-fund-type",
+  "kind": "bars",
+  "title": "Most of the 2025-27 State School Fund is General Fund money",
+  "description": "Stacked bar chart: the 2025-27 State School Fund by fund type: General Fund, Lottery Funds and Other Funds.",
+  "column": "value",
+  "unit": "%",
+  "subtitle": "Percent of the fund.",
+  "bars": [
+    {
+      "label": "2025-27 State School Fund, by fund type, adopted",
+      "group": "Budgeted",
+      "parts": [
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_general_fund",
+          "label": "General Fund",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_lottery",
+          "label": "Lottery Funds",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_other_funds",
+          "label": "Other Funds",
+          "style": "part-2"
+        }
+      ],
+      "note": "Our shares, from the 2025-27 State School Fund amounts as adopted by the Legislature [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
+    }
+  ]
+}
