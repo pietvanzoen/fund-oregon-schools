@@ -128,7 +128,9 @@ By our reading, the grant's limit is lower than the levy cap: 20% against the ca
 student against the cap's $2,000, both raised 3% a year. House Bill 4117 (2018) raised the cap to 25% and $2,000 per weighted
 student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section
 [SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's limit at 20% and $1,000 raised 3% a
-year [SRC:legislature/ors/ors327.html]. So the grant can bring a levy up to the grant's limits at most. Those use the
+year [SRC:legislature/ors/ors327.html].
+
+So the grant can bring a levy up to the grant's limits at most. Those use the
 same 20% and $1,000 as the cap did before House Bill 4117. A levy at or above them gets no grant, and this section doesn't reduce
 the levy.
 
