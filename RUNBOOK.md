@@ -32,6 +32,19 @@ and is logged in `sources/_versions_log.csv`. A document removed or moved upstre
 (the run turns red); the archived copy stays. Watch `gov/budget/grb_page.html` around Dec 1 for the 2027-29
 budget link, then queue the budget PDFs themselves.
 
+## Watched feeds
+The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
+items whose title matches a school-funding keyword and that aren't queued yet, adds archived documents whose text
+changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
+open). Items it has looked at are listed in `watch/seen.txt`, so each one appears once.
+
+- **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
+  all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
+- **Triage:** the digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
+  add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
+  issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
+- **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
+
 ## Things the fetcher can't do
 - **Hearing video.** Legislative video is on the Legislature's own player, not YouTube. Save the audio or video
   by hand under `sources/legislature/video/<date>_<committee>.<mp4|m4a|mp3|wav|webm>` with a manifest line, and

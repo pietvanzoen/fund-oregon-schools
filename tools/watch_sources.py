@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Find new school-funding items on watched feeds and archived documents whose text changed; write a digest.
+
+    python3 tools/watch_sources.py --out digest.md
+
+Feeds are listed in watch/feeds.csv (kind `rss`, or `links`: every <a> whose href contains `match`). A feed item is
+new if its URL isn't in watch/seen.txt or already queued; it goes in the digest only if its title or description matches a keyword.
+Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
+text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
+nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
+"""
+
+import argparse
+import csv
+import difflib
+import html.parser
+import os
+import re
+import sys
+import urllib.parse
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, SOURCES, manifest_by_path, read_queue
+from fetch_sources import VERSIONS_LOG, _describe, download
+
+FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
+SEEN = os.path.join(ROOT, "watch", "seen.txt")
+KEYWORDS = (
+    "school",
+    "education",
+    "student",
+    "teacher",
+    "State School Fund",
+    "Education Stability Fund",
+    "reserve",
+    "Rainy Day",
+    "forecast",
+    "budget",
+    "PERS",
+    "QEM",
+    "kicker",
+)
+# longest first, so "Education Stability Fund" wins over "education"
+KEYWORD_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in sorted(KEYWORDS, key=len, reverse=True)) + r")s?\b", re.IGNORECASE
+)
+
+
+def keywords(text):
+    """Distinct keywords in text, lowercased, in order of first match."""
+    return list(dict.fromkeys(m.lower() for m in KEYWORD_RE.findall(text)))
+
+
+def rss_items(data):
+    """(title, url, description) per <item>."""
+    out = []
+    for item in ET.fromstring(data).iter("item"):
+        title, link = (item.findtext("title") or "").strip(), (item.findtext("link") or "").strip()
+        if link:
+            out.append((title, link, (item.findtext("description") or "").strip()))
+    return out
+
+
+class _Links(html.parser.HTMLParser):
+    def __init__(self, base, match):
+        super().__init__()
+        self.base, self.match, self.out, self.open = base, match, {}, None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a" and self.match in (a.get("href") or ""):
+            url = urllib.parse.urljoin(self.base, a["href"])
+            self.open = url if not a.get("title") else None
+            self.out.setdefault(url, (a.get("title") or "").strip())
+
+    def handle_data(self, data):
+        if self.open and not self.out[self.open]:
+            self.out[self.open] = " ".join(data.split())
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.open = None
+
+
+def link_items(data, base, match):
+    """(title, url, '') per distinct link whose href contains match; title from the title attribute or link text."""
+    p = _Links(base, match)
+    p.feed(data.decode("utf-8", "replace"))
+    return [(t, u, "") for u, t in p.out.items()]
+
+
+def text_change(old, new):
+    """(lines added, lines removed) between two extracted texts, ignoring blank lines and spacing."""
+    old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
+    added = removed = 0
+    for line in difflib.unified_diff(old, new, lineterm="", n=0):
+        if line.startswith("+") and not line.startswith("+++"):
+            added += 1
+        elif line.startswith("-") and not line.startswith("---"):
+            removed += 1
+    return added, removed
+
+
+def _text(rel):
+    path = os.path.join(SOURCES, rel + ".txt")
+    return open(path, encoding="utf-8", errors="replace").read() if os.path.exists(path) else None
+
+
+def changed_docs(seen):
+    """(key, digest line) for each versions-log row not yet seen whose extracted text changed."""
+    if not os.path.exists(VERSIONS_LOG):
+        return [], []
+    found, quiet = [], []
+    for r in csv.DictReader(open(VERSIONS_LOG, newline="", encoding="utf-8")):
+        key = f"changed:{r['path']}@{r['new_sha256']}"
+        if key in seen:
+            continue
+        # shortcut: compares with the current text, so a path changed twice since the last run shows its total change
+        old, new = _text(r["prior_copy"]), _text(r["path"])
+        if old is None or new is None:
+            found.append((key, f"- `{r['path']}`: changed {r['detected_at'][:10]}, no extracted text to compare"))
+        elif (change := text_change(old, new)) == (0, 0):
+            quiet.append(key)
+        else:
+            plus, minus = change
+            found.append((key, f"- `{r['path']}`: changed {r['detected_at'][:10]}, +{plus}/-{minus} text lines"))
+    return found, quiet
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+
+    seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
+    new_keys, releases, failures = [], [], []
+    have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
+    for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
+        try:
+            data, final_url, _ = download(feed["url"])
+            items = rss_items(data) if feed["kind"] == "rss" else link_items(data, final_url, feed["match"])
+        except Exception as e:  # noqa: BLE001
+            failures.append(f"{feed['name']}: {_describe(e)}")
+            continue
+        if not items:
+            failures.append(f"{feed['name']}: no items found (has the page layout changed?)")
+        for title, url, desc in items:
+            key = f"item:{url}"
+            if key in seen or key in new_keys:
+                continue
+            new_keys.append(key)
+            if urllib.parse.unquote(url) in have:
+                continue
+            if hits := keywords(f"{title} {desc}"):
+                who = desc or feed["name"]
+                link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
+                releases.append(f"- [{title or url}]({link}): {who}. Matched: {', '.join(hits)}")
+    docs, quiet = changed_docs(seen)
+    new_keys += [k for k, _ in docs] + quiet
+
+    if releases or docs:
+        parts = []
+        if releases:
+            parts += [f"### New press releases ({len(releases)})", "", *releases, ""]
+        if docs:
+            parts += [f"### Archived documents whose text changed ({len(docs)})", "", *(d for _, d in docs), ""]
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write("\n".join(parts))
+    if new_keys:
+        with open(SEEN, "w", encoding="utf-8") as f:
+            f.write("\n".join(sorted((seen | set(new_keys)) - {""})) + "\n")
+    print(f"new press releases {len(releases)}, changed documents {len(docs)}, feeds failed {len(failures)}")
+    for msg in failures:
+        print(f"  ! {msg}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=Feed not read::{msg}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
