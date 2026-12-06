@@ -61,7 +61,7 @@ figure settles which reading is right.
 
 The Local Option Equalization Grant adds state money for districts that have a local option levy and "lower property
 wealth per student" [SRC:legislature/ors/ors327.html]. The Oregon Department of Education's list for 2024-25 gives grants to five districts,
-totaling $2,608,688, and $0 to a sixth [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1]. Its estimates set aside $2,402,835 for the grant in 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1].
+totaling $2,608,688, and $0 to a sixth [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1]. The department's estimates set aside $2,402,835 for the grant in 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1].
 That is 0.04% of that year's $5.57 billion State School Fund appropriation for districts and education service
 districts, by our calculation [DER:measures_5_and_50/loeg_share_of_appropriation_2025_26].
 
@@ -84,29 +84,31 @@ budget period has started, that period's grants are paid only in the next period
 department lists Sweet Home's levy, passed in November 2023 and starting in 2024-25, at $0 for 2024-25 under a note
 on that rule [SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1].
 
-By our reading, the grant's limit is lower than the levy cap. House Bill 4117 (2018) raised the cap to 25% and $2,000
-per weighted student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section [SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's
-limit at 20% and $1,000 raised 3% a year [SRC:legislature/ors/ors327.html]. So a levy plus its grant can reach at most those older limits, not
-the cap. No source in the archive prints the grant's per-student limit in dollars for a recent year, so the dollar
-gap between the two limits is not known.
+By our reading, the grant's limit is lower than the levy cap: 20% against the cap's 25%, and $1,000 per weighted
+student raised 3% a year against the cap's $2,000. House Bill 4117 (2018) raised the cap to 25% and $2,000 per weighted
+student [SRC:legislature/laws/2018orlaw0033.pdf p.1] and amended only ORS 327.011, the cap's section
+[SRC:legislature/laws/2018orlaw0033.pdf p.1]. ORS 327.336 still sets the grant's limit at 20% and $1,000 raised 3% a
+year [SRC:legislature/ors/ors327.html]. So the grant tops a levy up only to those older limits, and a levy that
+reaches them gets no grant. No source in the archive says from which year the grant's $1,000 is raised or prints it
+in dollars for a recent year, so how far apart the two per-student limits are in dollars is not known.
 
 ### How the grant is paid for
 
 The grant's money is moved out of the State School Fund before the formula shares the rest
-[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. For 2021-23, the State School Fund bill, Senate Bill 5514,
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. For 2021-23, the latest State School Fund bill in the archive, Senate Bill 5514,
 transferred $4 million from the fund to the grant's account [SRC:legislature/laws/2021orlaw0289.pdf p.1], the
 amount the department estimated would cover payments on the levies then in place [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3]. The account itself sits in
 the General Fund, and the law reduces payments in proportion if it runs short [SRC:legislature/ors/ors327.html].
 
 For 2025-27 the department's estimates deduct $2,402,835 for 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] and $2,000,000 for 2026-27 [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1], on
 a line that cites ORS 327.339, the account's law [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Together that is $4,402,835, our sum
-[DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. The Legislative Policy and Research Office gives the grant $4
-million for 2025-27 [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5]. According to the Oregon School Boards Association and the Coalition of Oregon School
-Administrators, a 2026 budget bill added $402,835 for one year to cover all 2025-26 payments, taken from the transfer
-to the Oregon Virtual School District Fund [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14].
+[DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. By our reading, that is the $4 million the Legislative Policy
+and Research Office gives the grant for 2025-27 [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5] plus $402,835 that House Bill 5204 (2026) added for 2025-26
+only, according to the Oregon School Boards Association and the Coalition of Oregon School Administrators
+[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.13] [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14].
 
-No archived 2027-29 budget document shows whether Gov. Tina Kotek's 2027-29 Governor's Recommended Budget changes
-the grant; none lists it separately [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf]
+No archived 2027-29 budget document shows whether the Governor's Recommended Budget from Gov. Tina Kotek changes the
+grant; none mentions it [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf]
 [SRC:gov/budget/2027-29_gb_education.pdf]. Legislative concept (LC) 1002, a draft bill for the 2027 session on
 special education, would count a new special education grant in place of the high-cost disability grants in the
 Local Option Equalization Grant's 20% limit [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.27].
@@ -245,8 +247,11 @@ general elections) for some elections, and the kicker, the law that returns inco
   for 2025-2027" [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5]. The Legislative Fiscal Office's budget highlights give $600,000 General Fund for 2001-03
   [SRC:fiscal/lfo/2001-10_budget-highlights-2001-03.pdf p.14], $400,000 for 2003-05
   [SRC:fiscal/lfo/2003-09_budget-highlights-2003-05.pdf p.24], $1.2 million for 2005-07 (House Bill 5023)
-  [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.31], $1.4 million General Fund for 2009-10
-  [SRC:fiscal/lfo/2009-08_budget-highlights-2009-11.pdf p.47], $1.9 million General Fund for 2011-13
+  [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.31] plus a $0.8 million special purpose appropriation
+  [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.55] [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.56],
+  a $0.8 million special purpose appropriation for 2007-09 [SRC:fiscal/lfo/2007-09_budget-highlights-2007-09.pdf p.66],
+  $1.4 million General Fund for the 2009-10 school year plus $900,000 General Fund for the second year as a special
+  purpose appropriation to the Emergency Board [SRC:fiscal/lfo/2009-08_budget-highlights-2009-11.pdf p.47], $1.9 million General Fund for 2011-13
   [SRC:fiscal/lfo/2011-08_budget-highlights-2011-13.pdf p.47] and "$3.5 million General Fund" assumed for 2013-15
   [SRC:fiscal/lfo/2013-09_budget-highlights-2013-15.pdf p.47]. From 2015-17 they describe an estimated amount "of the SSF"
   assumed to cover the grants: $2.9 million for 2015-17 [SRC:fiscal/lfo/2015-09_budget-highlights-2015-17.pdf p.48],
@@ -254,7 +259,7 @@ general elections) for some elections, and the kicker, the law that returns inco
   [SRC:fiscal/lfo/2019-09_budget-highlights-2019-21.pdf p.65].
 - **2027 proposals.** The 2027-29 Governor's Recommended Budget and its education section don't mention the grant
   [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf] [SRC:gov/budget/2027-29_gb_education.pdf]. Legislative concept (LC) 1002,
-  a draft bill for the 2027 session dated Nov. 24, 2026, would replace "high cost disabilities grant" with "special
+  a draft bill for the 2027 session dated Nov. 24, 2026 [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.1], would replace "high cost disabilities grant" with "special
   education grant" in the grant's 20% test [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.27].
 
 ## Derived figures
