@@ -29,6 +29,8 @@ local money paid outside the formula [SRC:ode/accountability/2026_statewide-repo
 
 ### What pays for the State School Fund
 
+<!-- site: visual ssf-funding-sources -->
+
 Of the $11.36 billion State School Fund as adopted for 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], the General Fund, a state budget account, was 86.9%
 [DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds were 5.3%
 [DER:school_revenue/ssf_2025_27_share_lottery], and Other Funds, state revenue restricted to set purposes [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.18], were 7.8%
