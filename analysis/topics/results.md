@@ -4,8 +4,7 @@ description: >
   how little is known of what the money buys.
 summary: >
   The State Board of Education has set statewide targets for student results, such as eighth-grade math. Under the
-  Education Accountability Act, districts showing no progress get more state help and oversight. No document yet
-  shows whether the money changes results.
+  Education Accountability Act, districts showing no progress get more state help and oversight.
 ---
 # Results and accountability: what the money buys
 

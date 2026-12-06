@@ -5,9 +5,9 @@ description: >
   Measures 5 (1990) and 50 (1997) capped property taxes; the state's share of school operating money went
   from under a third to about 70% by 1998-99.
 summary: >
-  Measure 5 (1990) capped property tax rates, and Measure 50 (1997) capped growth in assessed values. So schools
-  depend mainly on state money; beyond its permanent rate, a district can add only a local option levy, a capped
-  extra tax.
+  Measure 5 (1990) capped property tax rates, and Measure 50 (1997) capped growth in assessed values. So schools'
+  operating money comes mainly from the state; a district can add only a local option levy, a capped extra property
+  tax.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
