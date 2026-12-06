@@ -5,7 +5,7 @@
   "description": "Line chart: state aid as a share of Oregon K-12 operating spending, 1980-81 to 1991-92, and the State School Fund's share of formula revenue to 2024-25.",
   "column": "state_share_percent",
   "unit": "%",
-  "subtitle": "State money as a percent of school operating money, by school year. The Legislative Revenue Office measures it two ways, before and after the 1991-92 school year.",
+  "subtitle": "State money as a percent of school operating money, by school year. The Legislative Revenue Office measures it two ways; both cover 1991-92.",
   "x_label": "School year",
   "x": [
     "1980-81",
@@ -56,7 +56,7 @@
   ],
   "series": [
     {
-      "label": "Before the formula",
+      "label": "State aid, old measure",
       "points": [
         "data/state_local_share/bssf-1980-81",
         "data/state_local_share/bssf-1981-82",
@@ -159,7 +159,7 @@
     }
   ],
   "notes": [
-    "Before the formula: the Basic School Support appropriation as a share of K-12 audited current operating expenditures. State School Fund: the fund's state resources as a share of K-12 and education service district formula revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The two measures overlap in 1991-92: {data/state_local_share/bssf-1991-92} on the first, {data/state_local_share/ssf-1991-92} on the second [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].",
+    "State aid, old measure: the Basic School Support appropriation as a share of K-12 audited current operating expenditures. State School Fund: the fund's state resources as a share of K-12 and education service district formula revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The two measures overlap in 1991-92: {data/state_local_share/bssf-1991-92} on the first, {data/state_local_share/ssf-1991-92} on the second [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].",
     "Operating revenue in the table doesn't include federal and other non-formula revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].",
     "The Revenue Office marks 2023-24 and 2024-25 as estimates and 2016-17 as revised [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].",
     "Measure 5's limits on school property taxes were phased in between 1991-92 and 1995-96 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]; Measure 50 first took effect in the 1997-98 tax year [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]."

@@ -2,12 +2,11 @@
 title: >
   Measures 5 and 50: why schools rely on the state
 description: >
-  Measures 5 (1990) and 50 (1997) capped property taxes; the state's share of school operating money went
-  from under a third in 1990-91 to about two-thirds.
+  Measures 5 (1990) and 50 (1997) capped property taxes; the state's share of school operating money rose
+  from under a third to about two-thirds by the mid-1990s.
 summary: >
-  Measure 5 (1990) capped property tax rates, and Measure 50 (1997) capped growth in assessed values. So schools'
-  operating money comes mainly from the state; a district's only extra operating tax is a local option levy, which
-  is capped.
+  Measures 5 (1990) and 50 (1997) capped property taxes, so schools' operating money comes mainly from the state. A
+  district can add a local option levy, but levy money above a cap lowers its state grant.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -17,42 +16,48 @@ Decisions this informs: `decisions.md` (all). Open research: #16, #66, #67.
 
 Measure 5 (1990) capped school property tax rates [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3] and Measure 50 (1997) capped growth in assessed value [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3], so
 school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
-only a local option levy [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4], and the formula leaves out levy money only up to a cap [SRC:legislature/ors/ors327.html]. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
+only a local option levy [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4], and levy money above a cap lowers the district's State School Fund grant [SRC:legislature/ors/ors327.html] [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9]. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
 
 ### How the state's share changed
 
-State aid paid 28.6% of K-12 operating spending in 1990-91, the last school year before Measure 5's limits began
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62] [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7].
-In 1995-96, when the limits were fully phased in [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7],
-the State School Fund paid 66.0% of formula revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. In every year
-since, the fund's share has stayed between 63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
-[DER:measures_5_and_50/ssf_share_highest_since_1995_96], by our reading of the Legislative Revenue Office's table;
-the office estimates 67.1% for 2024-25 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+The state's share of school operating money rose from under a third before Measure 5 to about two-thirds once its
+limits were in place, and has stayed near two-thirds since. State aid paid 28.6% of K-12 operating spending in
+1990-91, the last school year before the limits began [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
+[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7]. In 1995-96, when the limits were fully phased in
+[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund paid 66.0% of formula
+revenue, a different total from the earlier figure [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Since then the
+fund's share has stayed between 63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
+[DER:measures_5_and_50/ssf_share_highest_since_1995_96], by our reading of the Legislative Revenue Office's table.
+The office's figures for the last two years, 2023-24 and 2024-25, are estimates
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 
 <!-- site: visual state-share-history -->
 
-The two figures measure different things. Before 1991-92 the office compares state aid with what districts spent on
-operations; from 1991-92 it compares the State School Fund with the formula's state and local revenue. In 1991-92,
-the one year with both, they differ by about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Neither counts federal money [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
-
-The Oregon Encyclopedia gives 28.6% in 1990-91 and a high of 70.6% in 1998-99, without naming its source
-[SRC:reference/oregon-encyclopedia_measure-5.html]. The first matches the Revenue Office's table; the
-second doesn't, since the table's highest year is 1998-99 at 70.3% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
-[DER:measures_5_and_50/ssf_share_highest_since_1995_96]. By our reading, the encyclopedia most likely used an earlier
-edition of the same table; the archive doesn't hold one to check.
+The office's table measures the share two ways. Before 1991-92 it compares state aid with what districts spent on
+operations; from 1991-92 it compares the State School Fund with the formula's state and local revenue, which leaves
+out federal money [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. In 1991-92, the one year with both, they differ by
+about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The office's own summary
+says the share rose from about 30% before Measure 5 to about 70% after Measure 50
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]; the table peaks at 70.3% in 1998-99 and has 67.1% for 2024-25
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The Oregon Encyclopedia's 70.6% for 1998-99 doesn't match the table
+[SRC:reference/oregon-encyclopedia_measure-5.html] [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]; the archive holds
+no earlier edition of the table to check it against.
 
 ### What the 2011 adequacy report found
 
-The legislative panel the encyclopedia cites is most likely the Joint Special Committee on Public Education
-Appropriation, whose November 2011 report found the 2011-13 K-12 budget, $5.71 billion, was $3.04 billion less than
-the $8.75 billion the Quality Education Model called for, and called the amount "insufficient"
-[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13]. The report's own wording is narrower than
-the encyclopedia's. It says every earlier report found the cause in "inadequate revenue growth and rapid cost
-increases," and puts Measures 5 and 50 first under revenue growth
-[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14]. It doesn't rank them as the foremost cause,
-as the encyclopedia says it did [SRC:reference/oregon-encyclopedia_measure-5.html].
+The Oregon Encyclopedia says a 2011 legislative panel found Measures 5 and 50 the foremost reason K-12 funding fell
+more than $3 billion short of what state goals required [SRC:reference/oregon-encyclopedia_measure-5.html]. The
+report that fits, by our reading, is the November 2011 adequacy report of the Joint Special Committee on Public
+Education Appropriation. It lists the two measures first among causes of slow revenue growth, but doesn't rank them
+above the other causes it names [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
-The report names other factors beside the two measures:
+The committee found the state's 2011-13 appropriation for K-12, $5.71 billion, was $3.04 billion less than the
+$8.75 billion in state funding the Quality Education Model called for, or 65% of it, and called the amount
+"insufficient" [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13]. The model is the state's
+estimate of what schools need to meet the goals in law. The report says every earlier report traced the gap to
+"inadequate revenue growth and rapid cost increases" [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
+
+The report names other factors besides the two measures:
 - the recession that limited funding in 2001-03 and 2003-05, and voters' defeat of two tax measures, Measure 28
   (2003) and Measure 30 (2004) [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14];
 - the volatility of the personal income tax [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14]
@@ -101,11 +106,11 @@ figure settles which reading is right.
 
 ### Still to research
 
-"Compression losses" (the gap between what
+Still to research are "compression losses" (the gap between what
 districts' operating taxes, not just levies, would raise and what the Measure 5 limits let them collect; bonds are
 exempt) [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7],
 whether Measure 56 (2008) changed Measure 50's turnout rule (at least half of registered voters must vote, outside
-general elections) for some elections, and the kicker, the law that returns income tax surpluses to taxpayers
+general elections) for some elections, and how the kicker has affected school funding
 [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.1].
 
 ## What the sources say
@@ -128,13 +133,18 @@ general elections) for some elections, and the kicker, the law that returns inco
   - State School Fund share: 34.4% in 1991-92, 42.5% in 1992-93, 54.8% in 1994-95, 66.0% in 1995-96, 69.3% in
     1997-98, 70.3% in 1998-99, 63.0% in 2010-11, 66.1% in 2018-19, and 67.0% (2023-24) and 67.1% (2024-25), both
     marked estimates [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
-- The same table's notes say state aid shifted to the State School Fund,
-  with a new distribution formula, in 1992-93; that operating revenue excludes federal and other non-formula revenue;
-  and that from 1993-94 the fund includes money for schooling in state youth corrections
-  [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+- The same table's notes say state aid shifted to the State School Fund, with a new distribution formula, in 1992-93;
+  that "Operating revenue does not include federal and other non-formula revenue"; that from 1993-94 the fund
+  includes money for schooling in state youth corrections; that "1997-98 to 99-00 State School Fund excludes funds
+  not used due to a state and local revenue cap"; and that more money was paid outside the fund from 1997-98 through
+  2001-02, such as lottery bonds for school buildings [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+- The same report's summary says "The state's share increased from about 30% before Measure 5 (1990) to about 70%
+  after Measure 50 (1997)," and puts the State School Fund at about 67% of school formula operating revenue now
+  [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - The Oregon Encyclopedia says the share of K-12 operating expenses funded by the state's Basic School Support Fund
-  "went from 28.6 percent in 1990-1991 to a high of 70.6 percent in 1998-1999"
-  [SRC:reference/oregon-encyclopedia_measure-5.html].
+  "went from 28.6 percent in 1990-1991 to a high of 70.6 percent in 1998-1999," without naming a source
+  [SRC:reference/oregon-encyclopedia_measure-5.html]. The Revenue Office's table prints 28.6% for 1990-91 and 70.3%
+  for 1998-99 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 - A November 2011 legislative report says Oregon schools "have historically received about 30 percent of their
   funding from state sources," that Measure 5 shifted the bulk of school funding to the General Fund, and that the
   state then provided about two-thirds of the K-12 budget [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.10].
