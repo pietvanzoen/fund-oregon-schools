@@ -1,6 +1,6 @@
-# Asks Copilot to review a PR once, when it changes code. GitHub's automatic Copilot review (a ruleset option)
-# can't be limited by path, so this workflow's paths filter does it. Content-only PRs (analysis/, sources/,
-# reader docs) never start it.
+# Asks Copilot to review a PR once, when it changes code or a topic page or guide. GitHub's automatic Copilot review
+# (a ruleset option) can't be limited by path, so this workflow's paths filter does it. Other content-only PRs
+# (data and derived CSVs, sources/, reader docs) never start it.
 name: copilot-review
 on:
   pull_request:
@@ -18,6 +18,9 @@ on:
       - ".claude/**"
       - "setup/**"
       - "CLAUDE.md"
+      # reader-facing prose: on PR #336 Copilot caught two statute paraphrase errors all three reviewers missed (#338)
+      - "analysis/topics/**"
+      - "analysis/guides/**"
 concurrency:
   group: copilot-review-${{ github.event.pull_request.number }}  # two quick pushes mustn't both pass the check
   cancel-in-progress: false
