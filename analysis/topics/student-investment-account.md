@@ -6,8 +6,8 @@ description: >
   alone can't show if they changed results.
 summary: >
   The Student Investment Account pays state grants, on top of the State School Fund, for students' mental or
-  behavioral health and academic achievement. The grants mostly pay for staff. State reports alone can't show
-  whether the grants changed results.
+  behavioral health and academic achievement. The grants mostly pay for staff, and state reports alone can't show
+  whether they changed results.
 ---
 # The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
 
