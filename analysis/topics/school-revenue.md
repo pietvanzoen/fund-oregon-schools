@@ -40,16 +40,16 @@ Student Success [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.2
 These are shares of the State School Fund alone; the chart on the [funding formula page](formula.md) gives each
 part's share of formula revenue, local money included. The shares use the 2025-27 budget as adopted.
 
-Documents give different 2025-27 amounts for the transfer because they count different parts of it. By law the
+Documents give different 2025-27 amounts for the transfer because some count both of its parts and some count only one, and because one part fell with the March 2026 revenue forecast. By law the
 Office of Economic Analysis, the state's revenue forecasters, calculates the transfer as the sum of two parts: at
 least $40 million for the High Cost Disabilities Account, an account within the State School Fund that pays
 high-cost disability grants, and the change in General Fund revenue from tax changes made in 2019 [SRC:legislature/ors/ors327.html]. The
 Legislative Fiscal Office, the Legislature's budget office, lists the two parts separately: $40.0 million and $799.6
-million in the adopted budget [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. Together they make the $839.6 million in the Joint Committee on Public Education
-Appropriations' November 2025 report on the adequacy of education funding [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
+million in the adopted budget [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. Together, by our sum, they make the $839.6 million in the Fiscal Office's table in the Joint Committee on Public Education
+Appropriation's November 2025 report on the adequacy of education funding [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].
 
-With the March 2026 forecast, the second part fell by $7.2 million, to $792.4 million, in the budget approved in the
-2026 session [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The office's 2026 budget update reports that second part alone as the transfer [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The
+With the March 2026 revenue forecast, the second part fell by $7.2 million, to $792.4 million, in the budget approved in the
+2026 session [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The Legislative Fiscal Office's 2026 budget update reports that second part alone as the transfer [SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8]. The
 department's 2025-26 statewide report card gives about $832 million [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23], which matches both parts after the March
 2026 change, by our sum.
 
