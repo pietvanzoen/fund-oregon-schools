@@ -27,7 +27,7 @@
           "style": "part-2"
         }
       ],
-      "note": "Shares of gross General Fund revenue in the Office of Economic Analysis's December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. The largest parts of all other are estate taxes, interest earnings, liquor apportionment and insurance taxes [SRC:fiscal/oea/2026-12_forecast.pdf p.62]."
+      "note": "Our shares, from the dollar amounts in the Office of Economic Analysis's December 2026 revenue forecast, under current law [SRC:fiscal/oea/2026-12_forecast.pdf p.33]."
     },
     {
       "label": "2027-29 General Fund revenue, by source, forecast",
@@ -49,7 +49,10 @@
           "style": "part-2"
         }
       ],
-      "note": "Shares of gross General Fund revenue in the Office of Economic Analysis's December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.33], under current law. The largest parts of all other are estate taxes, interest earnings, insurance taxes and liquor apportionment [SRC:fiscal/oea/2026-12_forecast.pdf p.63]."
+      "note": "Our shares, from the dollar amounts in the Office of Economic Analysis's December 2026 revenue forecast, under current law [SRC:fiscal/oea/2026-12_forecast.pdf p.33]."
     }
+  ],
+  "notes": [
+    "The largest parts of all other General Fund revenue are estate taxes, interest earnings, insurance taxes and liquor revenue [SRC:fiscal/oea/2026-12_forecast.pdf p.62] [SRC:fiscal/oea/2026-12_forecast.pdf p.63]."
   ]
 }

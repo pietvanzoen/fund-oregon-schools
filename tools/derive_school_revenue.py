@@ -36,7 +36,10 @@ for b in ("2025_27", "2027_29"):
             "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
         )
     )
-    for key, label in (("corporate", "Corporate income taxes"), ("other", "All other General Fund revenue")):
+    for key, label, measure in (
+        ("corporate", "Corporate income taxes", "corporate income taxes"),
+        ("other", "All other General Fund revenue", "all other General Fund revenue"),
+    ):
         out.append(
             (
                 f"{key}_share_gross_gf_{b}",
@@ -44,7 +47,7 @@ for b in ("2025_27", "2027_29"):
                 "%",
                 "derived",
                 f"{label} as a share of gross General Fund revenue, {p}",
-                f"{label.lower()} / gross General Fund revenue",
+                f"{measure} / gross General Fund revenue",
                 f"{DATA}: oea-{p}-{key}, oea-{p}-gross",
                 "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
             )
