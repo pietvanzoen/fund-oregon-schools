@@ -293,6 +293,13 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .viz-bar{position:absolute;inset:0 auto 0 0;width:calc(var(--size) * 100%);display:flex;border-radius:0 3px 3px 0;overflow:hidden}
 .viz-row--estimate .viz-bar,.viz-row--broad .viz-bar,.viz-row--added .viz-bar{border:2px solid var(--deep)}
 .viz-swatch--added{border:2px solid var(--deep)}
+/* part-1 to part-4: told apart by fill and pattern, no meaning of their own (adr/20261204-0600-stacked-bar-parts.md) */
+.viz-swatch--part-1,.viz-seg--part-1{background:var(--slate)}
+.viz-swatch--part-2,.viz-seg--part-2{background:#c9d3da}
+.viz-swatch--part-3,.viz-seg--part-3{background:repeating-linear-gradient(135deg,var(--deep) 0 2px,var(--white) 2px 7px)}
+.viz-swatch--part-4,.viz-seg--part-4{background:radial-gradient(var(--deep) 1px,transparent 1.6px) 0 0/6px 6px,var(--white)}
+.viz-swatch--part-2,.viz-swatch--part-3,.viz-swatch--part-4{border:2px solid var(--deep)}
+.viz-stack{border:2px solid var(--deep)}
 .viz-seg+.viz-seg{border-left:2px solid var(--deep)}
 .viz-seg--budgeted{background:var(--slate)}.viz-seg--proposed{background:var(--blue)}
 .viz-seg--estimate{background:var(--est-fill)}.viz-seg--broad{background:var(--hatch)}

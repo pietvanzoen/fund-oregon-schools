@@ -252,6 +252,13 @@ function rowOf(v, ref, column = v.column) {
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
     : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit
 }
+// A bar's row: the row its `ref` points to, or, for a stacked bar with no `ref`, the sum of its parts' rows, used only to size the bar and never shown (adr/20261204-0600-stacked-bar-parts.md)
+function barRow(v, b) {
+  if (b.ref) return rowOf(v, b.ref, b.column);
+  const vals = b.parts.map((x) => rowOf(v, x.ref, x.column ?? b.column).value);
+  const dec = Math.max(...vals.map((x) => (String(x).split(".")[1] || "").length));
+  return { value: vals.reduce((a, x) => a + Number(x), 0).toFixed(dec), unit: v.unit };
+}
 const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
   r.unit === "%"
@@ -316,7 +323,9 @@ const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 const visualTags = (v) => [
   ...new Set(
     [
-      ...(v.bars || []).flatMap((b) => [b, ...(b.parts || [])].map((x) => rowOf(v, x.ref, x.column ?? b.column).cite)),
+      ...(v.bars || []).flatMap((b) =>
+        [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => rowOf(v, x.ref, x.column ?? b.column).cite),
+      ),
       ...(v.bars || []).map((b) => b.note || ""),
       ...(v.series || []).flatMap((x) => [
         ...lineRows(v, x)
@@ -378,14 +387,14 @@ function visualText(v) {
 // figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
 // each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 function barsHtml(v, here) {
-  const max = Math.max(...v.bars.map((b) => Number(rowOf(v, b.ref, b.column).value)));
+  const max = Math.max(...v.bars.map((b) => Number(barRow(v, b).value)));
   // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
   const mag = 10 ** Math.floor(Math.log10(max / 9));
   const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
   const top = Math.ceil(max / step) * step;
   const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
-    const r = rowOf(v, b.ref, b.column);
+    const r = barRow(v, b);
     const style = b.style || "budgeted";
     const segs = (b.parts || [{ ref: b.ref }])
       .map(
@@ -395,8 +404,8 @@ function barsHtml(v, here) {
       .join("");
     return (
       `<tr class="viz-row viz-row--${style}" style="--size:${(Number(r.value) / top).toFixed(4)}">` +
-      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td><span class="viz-value">${esc(barMoney(r))}</span>` +
-      `<span class="viz-track" aria-hidden="true"><span class="viz-bar">${segs}</span></span>` +
+      `<th scope="row"><span class="viz-name">${esc(b.label).replace(/(\d)-(\d)/g, "$1\u2011$2")}</span></th><td>${b.ref ? `<span class="viz-value">${esc(barMoney(r))}</span>` : ""}` +
+      `<span class="viz-track" aria-hidden="true"><span class="viz-bar${b.parts ? " viz-stack" : ""}">${segs}</span></span>` +
       (b.parts // hatched and dotted parts have no label of their own, so they're named here
         ? `<ul class="viz-parts">${b.parts.map((x) => `<li>${sw(x.style || style)}<span>${esc(x.label)}: ${esc(money(rowOf(v, x.ref, x.column ?? b.column)))}</span></li>`).join("")}</ul>`
         : "") +
@@ -404,7 +413,7 @@ function barsHtml(v, here) {
     );
   };
   const list =
-    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}: ${esc(money(rowOf(v, b.ref, b.column)))}.</span>${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
+    `<ul class="viz-fn">${v.bars.map((b) => `<li><span class="viz-fn-bar">${esc(b.label)}${b.ref ? `: ${esc(money(rowOf(v, b.ref, b.column)))}` : ""}.</span>${b.parts ? ` Parts: ${b.parts.map((x) => `${esc(x.label)}, ${esc(money(rowOf(v, x.ref, x.column ?? b.column)))}`).join("; ")}.` : ""}${b.note ? ` ${vizLinks(esc(fill(v, b.note)))}` : ""}</li>`).join("")}</ul>` +
     (v.notes?.length
       ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
       : "");

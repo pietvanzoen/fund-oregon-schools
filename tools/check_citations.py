@@ -28,7 +28,7 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style, in the visual's `column` or its own; a bar's `parts` add up to it; a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
+with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A steps visual (a worked example) has steps with a title, an equation, rows and a citation; its equation, row labels and
@@ -91,7 +91,7 @@ TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topi
 # A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
 FIGURE = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?: (?:billion|million|thousand))?|\d+(?:\.\d+)?%")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
-BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added")
+BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added", "part-1", "part-2", "part-3", "part-4")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
 
 
@@ -487,6 +487,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         for ref in VISUAL_REF.findall(text or ""):
             ref, _, spec = ref.partition("|")  # {...|<spec>}: how a steps visual shows the figure
             row, _, column = ref.partition(":")  # {data/<file>/<id>:<column>}
+            if row.startswith("derived/") and column:
+                errors.append(f"{rel}: text ref {ref!r}: derived rows only have `value`; drop the `:column`")
+                continue
             value(row, "text ref", column or None)
             if spec and not re.fullmatch(r"[M#]?\d?", spec):
                 errors.append(f"{rel}: {{{ref}|{spec}}}: a display spec is decimals (2), millions (M2) or no unit (#)")
@@ -508,18 +511,22 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: bar {ref} needs a label and a group (colour is never the only cue)")
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
-                    errors.append(f"{rel}: bar {ref}: style must be one of {', '.join(BAR_STYLES)}")
-            total = value(ref, column=b.get("column"))
+                    errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
+            total = (
+                value(ref, column=b.get("column")) if ref else None
+            )  # a stacked bar may omit `ref`: its parts are shown without a total
+            if not ref and not b.get("parts"):
+                errors.append(f"{rel}: a bar with no `ref` needs `parts`")
             parts = [value(x.get("ref", ""), "part", x.get("column") or b.get("column")) for x in b.get("parts") or []]
             if any(not x.get("label") for x in b.get("parts") or []):
-                errors.append(f"{rel}: bar {ref}: every part needs a label")
-            adds_up(f"bar {ref}: its parts", total, parts)
+                errors.append(f"{rel}: bar {ref or label}: every part needs a label")
+            adds_up(f"bar {ref or label}: its parts", total, parts)
             if b.get("note"):
                 refs_in(b["note"])
                 cited.append((f"bar {ref} note", b["note"]))
             for gone in ("line", "annotation"):
                 if gone in b:
-                    errors.append(f"{rel}: bar {ref}: no `{gone}`; our figures go in the page's text")
+                    errors.append(f"{rel}: bar {ref or label}: no `{gone}`; our figures go in the page's text")
     elif v.get("kind") == "pie":  # adr/20261204-1509-pie-charts-with-our-own-css.md
         groups = v.get("groups") or []
         if not 1 <= len(groups) <= 2 or any(not 1 <= len(g.get("slices") or []) <= 5 for g in groups):
