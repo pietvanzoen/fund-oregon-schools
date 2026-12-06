@@ -57,7 +57,11 @@ transferred to the Department of Early Learning and Care for that agency's progr
 
 Personal income taxes are 84.4% of the General Fund revenue the December 2026 forecast expects for 2025-27
 [DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
-[DER:school_revenue/pit_share_gross_gf_2027_29]. Because the General Fund pays for most of the State School Fund,
+[DER:school_revenue/pit_share_gross_gf_2027_29]. Corporate income taxes are 9.7% and 9.2%
+[DER:school_revenue/corporate_share_gross_gf_2025_27] [DER:school_revenue/corporate_share_gross_gf_2027_29], and
+everything else is 5.9% and 5.1% [DER:school_revenue/other_share_gross_gf_2025_27]
+[DER:school_revenue/other_share_gross_gf_2027_29]. The largest part of everything else is estate taxes, about $1.06
+billion in 2027-29 [SRC:fiscal/oea/2026-12_forecast.pdf p.63]. Because the General Fund pays for most of the State School Fund,
 our analysis is that a change in the income tax forecast changes what the Legislature can put into the fund.
 
 The kicker ties school money to income taxes in a second way. When personal income tax and other non-corporate
@@ -153,6 +157,13 @@ revenue over time.
   in 2025-27: personal income taxes $30,347.7 million, corporate income taxes $3,501.7 million and all others
   $2,116.1 million. For 2027-29 it expects $42,893.0 million: $36,751.9 million, $3,934.0 million and $2,207.1 million
   [SRC:fiscal/oea/2026-12_forecast.pdf p.33].
+- The forecast's revenue statements list what makes up all other General Fund revenue. For 2027-29 the largest
+  lines are estate taxes $1,058.9 million, interest earnings $333.5 million, insurance taxes $228.7 million, liquor
+  apportionment $222.5 million, state court fees $118.1 million and Secretary of State fees $104.5 million
+  [SRC:fiscal/oea/2026-12_forecast.pdf p.63]. For 2025-27 they are estate taxes $850.6 million, interest earnings
+  $308.2 million, liquor apportionment $270.0 million and insurance taxes $231.8 million
+  [SRC:fiscal/oea/2026-12_forecast.pdf p.62]. Cigarette, other tobacco and liquor amounts are the General Fund
+  portions only [SRC:fiscal/oea/2026-12_forecast.pdf p.63].
 - The forecast says "the large percentage changes between biennia are due to kicker credits affecting personal
   income tax collections" [SRC:fiscal/oea/2026-12_forecast.pdf p.33].
 - The department's report card describes the General Fund as "composed primarily of state income taxes"
