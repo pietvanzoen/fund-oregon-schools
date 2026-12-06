@@ -287,6 +287,12 @@ class CheckCitations(ArchiveTest):
         out = r.stdout
         assert r.returncode == 0 and out.count("isn't on topics/a.md") == 2, out
         assert 'step "One": $7 million isn\'t on topics/a.md' in out and "12% isn't on topics/a.md" in out, out
+        # whole figures only: "$50" and "13%" on the page don't cover "$5" and "3%"; a figure wrapped across lines matches
+        self.write("analysis/topics/a.md", topic.format("A").replace("$5 million", "$5\nmillion, $50 and 13%"))
+        self.write("analysis/guides/g.md", good.replace("Costs $5 million", "Costs $5 million, $5 and 3%"))
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("isn't on topics/a.md") == 2 and "$5 isn't" in out and "3% isn't" in out, out
+        self.write("analysis/topics/a.md", topic.format("A"))
         # a marker is an error anywhere; an unlinked topic; links out of order; an unknown topic
         self.write("analysis/guides/g.md", good + "\n<!-- site: summary a -->\n")
         self.write("analysis/x.md", "---\nk: v\n---\n# X\n\n<!-- site: summary a -->\n")

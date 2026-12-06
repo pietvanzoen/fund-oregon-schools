@@ -87,7 +87,7 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     changed guide, check **every sentence** of its steps like any claim above, and check **every visual it embeds**
     (`<!-- site: visual <id> -->`) as in item 10, whether or not the visual changed in this branch. Also check that
     the guide's front-matter `summary` and `description` say nothing its cited sentences don't back. When a PR
-    changes a topic file, find the guides that link it (`grep -l "topics/<slug>.md" analysis/guides/`), read each step
+    changes a topic file, find the guides that link it (`grep -lF "topics/<slug>.md" analysis/guides/*.md`), read each step
     built from it, and report any step that no longer agrees with the topic (a finding, `should`).
 
 ## Scope

@@ -830,9 +830,10 @@ def check_guide(rel, meta, body, errors, warnings):
         topic_path = os.path.join(ANALYSIS, "topics", f"{t}.md")
         if not os.path.exists(topic_path):
             continue
-        on_page = open(topic_path, encoding="utf-8").read()
+        # whole figures, whitespace normalized on both sides, so "13%" or "$50" on the page can't stand in for "3%" or "$5"
+        on_page = set(FIGURE.findall(" ".join(open(topic_path, encoding="utf-8").read().split())))
         prose = TAG_RE.sub("", first[t][2])
-        prose = re.sub(r"\]\([^)]*\)", "]", prose)  # link targets
+        prose = " ".join(re.sub(r"\]\([^)]*\)", "]", prose).split())  # link targets
         for fig in dict.fromkeys(FIGURE.findall(prose)):
             if fig not in on_page:
                 warnings.append(
