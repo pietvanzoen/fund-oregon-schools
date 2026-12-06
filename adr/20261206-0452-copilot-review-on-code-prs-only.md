@@ -10,7 +10,8 @@ that applies to every PR on the branch, with no path filter.
 ## Decision
 `.github/workflows/copilot-review.yml` runs on PRs whose changed files match its `paths:` list and asks Copilot to
 review through the REST review-requests endpoint (`copilot-pull-request-reviewer[bot]`). It asks once per PR: it
-skips when Copilot was already asked or has reviewed, so later pushes don't trigger re-reviews. It skips drafts
+skips when the PR's timeline shows Copilot was already asked (the pulls API never lists Copilot as a requested
+reviewer), so later pushes don't trigger re-reviews. It skips drafts
 until they're marked ready, and PRs from forks (they get no secrets).
 
 The request is made with `COPILOT_REVIEW_TOKEN`, a repository secret holding the maintainer's fine-grained personal
