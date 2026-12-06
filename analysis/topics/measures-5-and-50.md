@@ -23,10 +23,11 @@ only a local option levy, an extra property tax its voters approve for operating
 The state's share of school operating money rose from under a third before Measure 5 to about two-thirds once its
 limits were in place, and has stayed near two-thirds since [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Since 1995-96, when the limits were fully phased in
-[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund's share of formula revenue,
-which leaves out federal money, has stayed between 63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and
-70.3% [DER:measures_5_and_50/ssf_share_highest_since_1995_96] through 2024-25, by our reading of the Legislative
-Revenue Office's table [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund's share has stayed between
+63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
+[DER:measures_5_and_50/ssf_share_highest_since_1995_96] through 2024-25, by our reading of the Legislative Revenue
+Office's table. The table measures this share against formula revenue, which leaves out federal money
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 
 The high, 70.3% in 1998-99, falls in the years 1997-98 through 1999-00, when the office leaves out State School Fund
 money not used because of a cap on state and local revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The table
