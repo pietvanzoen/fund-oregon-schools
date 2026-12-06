@@ -5,7 +5,9 @@ description: >
   Student Investment Account grants, on top of regular state school funding, went mostly to staff; state reports
   alone can't show if they changed results.
 summary: >
-  TODO
+  The Student Investment Account pays state grants, on top of the State School Fund, for students' mental or
+  behavioral health and academic achievement. Most of the money pays for staff. State reports alone can't show whether
+  the grants changed results.
 ---
 # The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
 

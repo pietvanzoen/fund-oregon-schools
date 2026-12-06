@@ -5,7 +5,9 @@ description: >
   Oregon shares its State School Fund among school districts by a formula in state law that counts enrollment and
   gives extra weight to some students.
 summary: >
-  TODO
+  Oregon divides the State School Fund among school districts by a formula in state law. The formula counts each
+  district's enrollment, adds weight for some students, such as English learners, and subtracts the district's local
+  revenue.
 ---
 # The funding formula: how the State School Fund is shared
 
