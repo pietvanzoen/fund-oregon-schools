@@ -11,11 +11,14 @@ a DER figure outside topics/ without "our sum"/"our estimate" in its sentence;
 a topic file without an uncited `summary` and `description` in its front matter, a person profile without a
 `description`, a `title` or `description` too long for search results (or no `title` when the H1 is), front matter
 outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  - item` lists; a guide
-(analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each placed
-once, in that order, by a `<!-- site: summary <slug> -->` marker; a topic file without the three sections in order (Analysis first), or a line under
+(analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each listed
+once, linked in the body (topics/<slug>.md) and first linked in the list's order; any `<!-- site: summary <slug> -->`
+marker in analysis/ (guides write their own step text, adr/20261205-2242-guides-write-their-own-step-text.md); a topic file without the three sections in order (Analysis first), or a line under
 "What the sources say" with no source citation or with "Analysis:".
 Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites, and a
-topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words.
+topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words, and a
+guide step whose dollar amount or percentage isn't on the topic page it links (the step may have fallen out of step
+with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,
@@ -83,7 +86,10 @@ QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
-SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")
+SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")  # no longer used: guides write their own step text
+TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topics/<slug>.md#anchor) in a guide
+# A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
+FIGURE = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?: (?:billion|million|thousand))?|\d+(?:\.\d+)?%")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
 BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
@@ -137,6 +143,7 @@ def main():
     ap.add_argument("--measures", action="store_true", help="print RESEARCH.md's review measures")
     a = ap.parse_args()
     errors, warnings = [], []
+    guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
     if a.measures:
         return measures()
 
@@ -248,13 +255,16 @@ def main():
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
                     check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors, warnings)
-                    check_guide(rel, meta, body, errors)
+                    guide_steps[rel] = check_guide(rel, meta, body, errors, warnings)
                 elif meta:
                     errors.append(
                         f"{rel}: only topic files, person profiles and guides may have front matter (.claude/rules/analysis.md rule 4)"
                     )
-                if SUMMARY_MARKER.search(text) and os.path.dirname(full) != os.path.join(ANALYSIS, "guides"):
-                    errors.append(f"{rel}: only guides place topic summaries (<!-- site: summary ... -->)")
+                if SUMMARY_MARKER.search(text):
+                    errors.append(
+                        f"{rel}: guides write their own step text and link the topic "
+                        "(adr/20261205-2242-guides-write-their-own-step-text.md)"
+                    )
             elif dirpath == DERIVED:
                 continue  # checked above
             elif full == UPDATES:
@@ -299,7 +309,7 @@ def main():
     if os.path.exists(os.path.join(ANALYSIS, "decisions.csv")):
         check_model(errors)
     if a.pr:
-        check_pr_update(a.pr, a.base, errors)
+        check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
     for w in sorted(set(warnings)):
         print("warn ", w)
@@ -415,7 +425,7 @@ def check_updates(rel, errors):
             errors.append(f"{rel}:{n}: kind must be one of {', '.join(sorted(UPDATE_KINDS))}")
 
 
-def check_pr_update(pr, base, errors):
+def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
     """Readers learn about new research from What's new, so a PR that changes what the site shows adds a row."""
     out = subprocess.run(
         ["git", "-C", ROOT, "diff", "--name-only", f"{base}...HEAD"], capture_output=True, text=True, check=False
@@ -423,9 +433,16 @@ def check_pr_update(pr, base, errors):
     if out.returncode:
         errors.append(f"--pr: git diff against {base} failed: {out.stderr.strip()}")
         return
+    names = out.stdout.split()
+    for rel, steps in sorted((guide_steps or {}).items()):  # a changed topic may leave a guide step out of date
+        for slug, heading in steps.items():
+            if f"analysis/topics/{slug}.md" in names and rel not in names:
+                warnings.append(
+                    f'guide {rel} step "{heading}" is built from topics/{slug}.md, which this PR changes; re-read the step'
+                )
     changed = [
         f
-        for f in out.stdout.split()
+        for f in names
         if (f.startswith("analysis/") and f not in NOT_READER_FACING) or f == "sources/news/index.jsonl"
     ]
     if changed and not any(r["pr"] == str(pr) for r in read_updates()[1]):
@@ -774,18 +791,55 @@ def check_front_matter(rel, meta, body, required, errors, warnings):
         )
 
 
-def check_guide(rel, meta, body, errors):
-    """A guide's `topics` list is its steps' order; each topic's summary is placed once, in that order, by a marker."""
+def check_guide(rel, meta, body, errors, warnings):
+    """A guide's `topics` lists the topics its steps are built from, at most one per step, in step order. Each is linked in the
+    body, and the first links come in the list's order. Returns {topic: the `## ` step heading of its first link}."""
     topics = meta.get("topics", [])
     if not isinstance(topics, list):
         errors.append(f"{rel}: `topics` is a list (`topics:` then `  - <topic>` lines)")
-        return
+        return {}
     for t in topics:
         if not os.path.exists(os.path.join(ANALYSIS, "topics", f"{t}.md")):
             errors.append(f"{rel}: no topic {t} (analysis/topics/{t}.md)")
-    placed = SUMMARY_MARKER.findall(body)
-    if placed != topics or len(set(topics)) != len(topics):
-        errors.append(f"{rel}: summary markers {placed} must match `topics` {topics}: each once, in the same order")
+    if len(set(topics)) != len(topics):
+        errors.append(f"{rel}: `topics` {topics} lists a topic twice")
+    sections, heading = [], ""  # (heading, text) for each `## ` step
+    for line in body.split("\n"):
+        if line.startswith("## "):
+            heading = re.sub(r"\s*\{#[\w-]+\}\s*$", "", line[3:]).strip()
+            sections.append((heading, []))
+        elif sections:
+            sections[-1][1].append(line)
+    first = {}  # topic -> (index of its section, heading, text)
+    for k, (h, ls) in enumerate(sections):
+        text = "\n".join(ls)
+        for t in TOPIC_LINK.findall(text):
+            first.setdefault(t, (k, h, text))
+    for t in topics:
+        if t not in first:
+            errors.append(f"{rel}: topic {t} is listed in `topics` but the body doesn't link topics/{t}.md")
+    if [t for t in first if t in topics] != [
+        t for t in dict.fromkeys(topics) if t in first
+    ]:  # `first` is in body order
+        errors.append(f"{rel}: the first links to topics must come in the order of `topics` {topics}")
+    steps = {}
+    for t in topics:
+        if t not in first:
+            continue
+        steps[t] = first[t][1]
+        topic_path = os.path.join(ANALYSIS, "topics", f"{t}.md")
+        if not os.path.exists(topic_path):
+            continue
+        # whole figures, whitespace normalized on both sides, so "13%" or "$50" on the page can't stand in for "3%" or "$5"
+        on_page = set(FIGURE.findall(" ".join(open(topic_path, encoding="utf-8").read().split())))
+        prose = TAG_RE.sub("", first[t][2])
+        prose = " ".join(re.sub(r"\]\([^)]*\)", "]", prose).split())  # link targets
+        for fig in dict.fromkeys(FIGURE.findall(prose)):
+            if fig not in on_page:
+                warnings.append(
+                    f'{rel}: step "{first[t][1]}": {fig} isn\'t on topics/{t}.md; check the figure still matches the topic'
+                )
+    return steps
 
 
 def check_sections(rel, lines, news_text, errors, warnings):

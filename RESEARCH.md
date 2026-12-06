@@ -120,14 +120,14 @@ erDiagram
         file json "analysis/visuals/*.json: bars, pie, line or flow"
     }
     GUIDE {
-        file md "analysis/guides/*.md: topic summaries in order, cited joining sentences"
+        file md "analysis/guides/*.md: steps in order, cited, linking their topics"
     }
 
     CITATION }o--o| SOURCE : "SRC, VID point to"
     CITATION }o--o| NEWS_RECORD : "NEWS points to"
     CITATION }o--o| DERIVED_ROW : "DER points to"
     TOPIC ||--o{ CITATION : carries
-    GUIDE ||--o{ CITATION : "joining sentences"
+    GUIDE ||--o{ CITATION : "step text"
     DATA_ROW ||--|{ CITATION : "source column"
     OPTION ||--|{ CITATION : "source column"
     POSITION ||--|{ CITATION : "source column"
