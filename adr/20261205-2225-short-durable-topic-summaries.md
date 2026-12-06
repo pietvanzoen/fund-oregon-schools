@@ -13,6 +13,7 @@ most 25 a sentence; one main question, the first sentence saying what the thing 
 dated news; no position of an official or group; a gap only when it's the page's main point, worded "No document yet
 shows whether …"; official terms with a short definition; no abbreviations. `tools/check_citations.py` warns on a
 topic or guide summary whose sentence count isn't two or three, with a sentence over 25 words, or over 40 words in all.
+Those warnings became errors on Dec. 6, 2026, in the PR that rewrote every topic summary to these rules.
 
 Guides will stop placing topic summaries and write their own cited step text, in a separate PR; that will supersede
 part of `20261128-0005-guides-built-from-topic-summaries.md`. This record doesn't change guides.
