@@ -57,12 +57,7 @@ transferred to the Department of Early Learning and Care for that agency's progr
 
 Personal income taxes are 84.4% of the gross General Fund revenue the December 2026 forecast expects, under current
 law, for 2025-27 [DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
-[DER:school_revenue/pit_share_gross_gf_2027_29]. Corporate income taxes are 9.7% of the gross General Fund revenue the forecast expects for 2025-27
-[DER:school_revenue/corporate_share_gross_gf_2025_27] and 9.2% for 2027-29
-[DER:school_revenue/corporate_share_gross_gf_2027_29], and all other General Fund revenue is 5.9%
-for 2025-27 [DER:school_revenue/other_share_gross_gf_2025_27] and 5.1% for 2027-29
-[DER:school_revenue/other_share_gross_gf_2027_29].
-Because the General Fund pays for most of the State School Fund,
+[DER:school_revenue/pit_share_gross_gf_2027_29]. Because the General Fund pays for most of the State School Fund,
 our analysis is that a change in the income tax forecast changes what the Legislature can put into the fund.
 
 The kicker ties school money to income taxes in a second way. When personal income tax and other non-corporate
