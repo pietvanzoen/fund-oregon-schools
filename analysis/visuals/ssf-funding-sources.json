@@ -2,7 +2,7 @@
   "id": "ssf-funding-sources",
   "kind": "bars",
   "title": "The State School Fund is mostly General Fund money, and the General Fund is mostly income tax",
-  "description": "Stacked bar chart: the 2025-27 State School Fund by fund type, and personal income tax as a share of General Fund revenue in 2025-27 and 2027-29.",
+  "description": "Stacked bar chart: the 2025-27 State School Fund by fund type, and gross General Fund revenue by source in 2025-27 and 2027-29.",
   "column": "value",
   "unit": "%",
   "subtitle": "Percent.",
@@ -11,23 +11,67 @@
       "label": "2025-27 State School Fund, by fund type, adopted",
       "group": "Budgeted",
       "parts": [
-        {"ref": "derived/school_revenue/ssf_2025_27_share_general_fund", "label": "General Fund", "style": "part-1"},
-        {"ref": "derived/school_revenue/ssf_2025_27_share_lottery", "label": "Lottery Funds", "style": "part-3"},
-        {"ref": "derived/school_revenue/ssf_2025_27_share_other_funds", "label": "Other Funds", "style": "part-2"}
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_general_fund",
+          "label": "General Fund",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_lottery",
+          "label": "Lottery Funds",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/ssf_2025_27_share_other_funds",
+          "label": "Other Funds",
+          "style": "part-2"
+        }
       ],
       "note": "Shares of the State School Fund as adopted for 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]."
     },
     {
-      "ref": "derived/school_revenue/pit_share_gross_gf_2025_27",
-      "label": "2025-27 income tax share of General Fund revenue, forecast",
-      "group": "Estimated",
-      "style": "estimate"
+      "label": "2025-27 General Fund revenue, by source, forecast",
+      "group": "Forecast",
+      "parts": [
+        {
+          "ref": "derived/school_revenue/pit_share_gross_gf_2025_27",
+          "label": "Personal income taxes",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/corporate_share_gross_gf_2025_27",
+          "label": "Corporate income taxes",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/other_share_gross_gf_2025_27",
+          "label": "All other",
+          "style": "part-2"
+        }
+      ],
+      "note": "Shares of gross General Fund revenue in the Office of Economic Analysis's December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.33]. The largest parts of all other are estate taxes, interest earnings, liquor apportionment and insurance taxes [SRC:fiscal/oea/2026-12_forecast.pdf p.62]."
     },
     {
-      "ref": "derived/school_revenue/pit_share_gross_gf_2027_29",
-      "label": "2027-29 income tax share of General Fund revenue, forecast",
-      "group": "Estimated",
-      "style": "estimate"
+      "label": "2027-29 General Fund revenue, by source, forecast",
+      "group": "Forecast",
+      "parts": [
+        {
+          "ref": "derived/school_revenue/pit_share_gross_gf_2027_29",
+          "label": "Personal income taxes",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/corporate_share_gross_gf_2027_29",
+          "label": "Corporate income taxes",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/other_share_gross_gf_2027_29",
+          "label": "All other",
+          "style": "part-2"
+        }
+      ],
+      "note": "Shares of gross General Fund revenue in the Office of Economic Analysis's December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.33], under current law. The largest parts of all other are estate taxes, interest earnings, insurance taxes and liquor apportionment [SRC:fiscal/oea/2026-12_forecast.pdf p.63]."
     }
   ]
 }
