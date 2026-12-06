@@ -1,0 +1,34 @@
+# Asks Copilot to review a PR once, when it changes code. GitHub's automatic Copilot review (a ruleset option)
+# can't be limited by path, so this workflow's paths filter does it. Content-only PRs (analysis/, sources/, docs)
+# never start it.
+name: copilot-review
+on:
+  pull_request:
+    # synchronize: a PR that starts as content and later gets code is still reviewed (once, see the check below)
+    types: [opened, reopened, ready_for_review, synchronize]
+    paths:
+      - "tools/**"
+      - "site-11ty/**"
+      - "!site-11ty/**/*.md"
+      - ".github/workflows/**"
+      - "Makefile"
+      - "ruff.toml"
+      - ".gitattributes"
+permissions:
+  pull-requests: write
+jobs:
+  request:
+    # Fork PRs get a read-only token, so the request would fail; drafts wait for ready_for_review.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Copilot review unless it was already requested or given
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BOT: copilot-pull-request-reviewer[bot]
+        run: |
+          done=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews?per_page=100" --jq "[.[] | select(.user.login == \"$BOT\")] | length")
+          asked=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" --jq "[.users[] | select(.login == \"$BOT\")] | length")
+          if [ "$done" != 0 ] || [ "$asked" != 0 ]; then echo "Copilot already reviewed or was asked"; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" -f "reviewers[]=$BOT"
