@@ -1,0 +1,49 @@
+# Asks Copilot to review a PR once, when it changes code. GitHub's automatic Copilot review (a ruleset option)
+# can't be limited by path, so this workflow's paths filter does it. Content-only PRs (analysis/, sources/,
+# reader docs) never start it.
+name: copilot-review
+on:
+  pull_request:
+    # synchronize: a PR that starts as content and later gets code is still reviewed (once, see the check below)
+    types: [opened, reopened, ready_for_review, synchronize]
+    paths:
+      - "tools/**"
+      - "site-11ty/**"
+      - "!site-11ty/**/*.md"
+      - ".github/workflows/**"
+      - "Makefile"
+      - "ruff.toml"
+      - ".gitattributes"
+      # agent instructions: a wrong flag or path in them breaks the next session like a code bug
+      - ".claude/**"
+      - "setup/**"
+      - "CLAUDE.md"
+concurrency:
+  group: copilot-review-${{ github.event.pull_request.number }}  # two quick pushes mustn't both pass the check
+  cancel-in-progress: false
+permissions: {}  # the request uses COPILOT_REVIEW_TOKEN, not the Actions token
+jobs:
+  request:
+    # Fork PRs get no secrets; drafts wait for ready_for_review.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      # A Copilot review is billed to whoever requests it, so the request needs the token of a user with a Copilot
+      # seat: GitHub silently drops requests made with the Actions token or a bot account (tested on PR #329).
+      - name: Request Copilot review unless it was already requested
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_REVIEW_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        # The pulls API never lists Copilot as a requested reviewer, so the PR timeline is the record of requests
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::notice::No COPILOT_REVIEW_TOKEN secret; skipping"; exit 0; fi
+          asked() {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/timeline?per_page=100" \
+              --jq '.[] | select(.event == "review_requested" and .requested_reviewer.login == "Copilot") | .event' | wc -l
+          }
+          if [ "$(asked)" != 0 ]; then echo "Copilot was already asked"; exit 0; fi
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" \
+            -f "reviewers[]=copilot-pull-request-reviewer[bot]"
+          # GitHub answers 200 even when it drops the request, so wait for the timeline to show it
+          for _ in 1 2 3 4 5 6; do sleep 5; [ "$(asked)" != 0 ] && exit 0; done
+          echo "::error::GitHub dropped the request: the token's user needs a Copilot seat"; exit 1

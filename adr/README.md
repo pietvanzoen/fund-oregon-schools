@@ -90,3 +90,6 @@ The concrete signal that should reopen this.
 | [2026-12-05](20261205-2225-short-durable-topic-summaries.md) | Topic summaries are about 35 words on one question, with nothing that dates and no positions; the checker warns past 40 (now fails) |
 | [2026-12-05](20261205-2242-guides-write-their-own-step-text.md) | Guides write their own cited step text and link the topic page; three checks catch drift from the topics |
 | [2026-12-06](20261206-0048-summary-length-rules-fail-the-check.md) | The checker fails a topic or guide summary that breaks the In short length rules |
+| [2026-12-06](20261206-0452-copilot-review-on-code-prs-only.md) | Copilot reviews only PRs that change code, requested by a path-filtered workflow |
+| [2026-12-06](20261206-0524-watch-feeds-with-an-action-and-a-digest-issue.md) | Watched feeds are read by a daily Action that writes a digest issue; triage is separate |
+| [2026-12-06](20261206-0527-watch-digest-triaged-by-an-unattended-weekly-session.md) | The watch digest is triaged by an unattended weekly session that never merges |
