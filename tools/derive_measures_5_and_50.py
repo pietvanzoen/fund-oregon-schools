@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write analysis/derived/measures_5_and_50.csv: the per-student local option limit by year (topics/measures-5-and-50.md).
+"""Write analysis/derived/measures_5_and_50.csv for topics/measures-5-and-50.md: the per-student local option limit
+by year, and sums and a share for the Local Option Equalization Grant.
 
 The law (ORS 327.011) raises the $2,000 amount 3% a year over the prior year but doesn't say from which year, and
 no published document prints a recent dollar figure. Two readings fit the sources, so we give both:
@@ -86,6 +87,41 @@ for year in ("2025-26", "2026-27"):
                 assumption,
             )
         )
+
+# Local Option Equalization Grant (ORS 327.336). ODE's district lists print a total; check our rows add up to it.
+GRANTS = "data/local_option_equalization_grants.csv"
+with open(os.path.join(ROOT, "analysis", GRANTS), newline="", encoding="utf-8") as f:
+    g = list(csv.DictReader(f))
+gv = {r["id"]: float(r["value"]) for r in g}
+for year in sorted({r["year"] for r in g if r["id"].startswith("grant-")}):
+    rows = sum(float(r["value"]) for r in g if r["id"].startswith(f"grant-{year}-"))
+    assert rows == gv[f"total-{year}"], (year, rows, gv[f"total-{year}"])
+
+ded = ("ssf-deduction-2025-26", "ssf-deduction-2026-27")
+out.append(
+    (
+        "loeg_ssf_deductions_2025_27",
+        int(sum(gv[k] for k in ded)),
+        "USD",
+        "derived",
+        "Local Option Equalization Grant: ODE's State School Fund deductions for 2025-26 and 2026-27 added together",
+        f"{money(gv[ded[0]])} + {money(gv[ded[1]])}",
+        f"{GRANTS}: {', '.join(ded)}",
+        "",
+    )
+)
+out.append(
+    (
+        "loeg_share_of_appropriation_2025_26",
+        round(gv["ssf-deduction-2025-26"] / gv["ssf-appropriation-2025-26"] * 100, 3),
+        "%",
+        "derived",
+        "Local Option Equalization Grant deduction as a share of the 2025-26 State School Fund appropriation for districts and ESDs",
+        f"{money(gv['ssf-deduction-2025-26'])} / {money(gv['ssf-appropriation-2025-26'])} x 100",
+        f"{GRANTS}: ssf-deduction-2025-26, ssf-appropriation-2025-26",
+        "",
+    )
+)
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
