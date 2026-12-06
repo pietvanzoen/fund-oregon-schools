@@ -33,9 +33,25 @@ for b in ("2025_27", "2027_29"):
             f"Personal income taxes as a share of gross General Fund revenue, {p}",
             "personal income taxes / gross General Fund revenue",
             f"{DATA}: oea-{p}-pit, oea-{p}-gross",
-            "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
+            "December 2026 forecast; current law",
         )
     )
+    for key, label, measure in (
+        ("corporate", "Corporate income taxes", "corporate income taxes"),
+        ("other", "All other General Fund revenue", "all other General Fund revenue"),
+    ):
+        out.append(
+            (
+                f"{key}_share_gross_gf_{b}",
+                pct(rev[f"oea-{p}-{key}"], rev[f"oea-{p}-gross"]),
+                "%",
+                "derived",
+                f"{label} as a share of gross General Fund revenue, {p}",
+                f"{measure} / gross General Fund revenue",
+                f"{DATA}: oea-{p}-{key}, oea-{p}-gross",
+                "December 2026 forecast; current law",
+            )
+        )
 
 state = frm["lfo-2025-27-state"]
 for key, label in (

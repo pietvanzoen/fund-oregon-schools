@@ -6,8 +6,12 @@ from helpers import ArchiveTest
 
 REVENUE = """id,period,item,stage,amount_million,note,source
 oea-2025-27-pit,2025-27,pit,x,80.0,,x
+oea-2025-27-corporate,2025-27,corporate,x,15.0,,x
+oea-2025-27-other,2025-27,other,x,5.0,,x
 oea-2025-27-gross,2025-27,gross,x,100.0,,x
 oea-2027-29-pit,2027-29,pit,x,90.0,,x
+oea-2027-29-corporate,2027-29,corporate,x,18.0,,x
+oea-2027-29-other,2027-29,other,x,12.0,,x
 oea-2027-29-gross,2027-29,gross,x,120.0,,x
 oea-2025-27-appropriations,2025-27,appropriations,x,400.0,,x
 ode-2025-26-idea-611-gross,2025-26,611,x,10.25,,x
@@ -41,6 +45,10 @@ class DeriveSchoolRevenue(ArchiveTest):
         assert got == {
             "pit_share_gross_gf_2025_27": 80.0,  # 80 / 100
             "pit_share_gross_gf_2027_29": 75.0,  # 90 / 120
+            "corporate_share_gross_gf_2025_27": 15.0,  # 15 / 100
+            "other_share_gross_gf_2025_27": 5.0,  # 5 / 100
+            "corporate_share_gross_gf_2027_29": 15.0,  # 18 / 120
+            "other_share_gross_gf_2027_29": 10.0,  # 12 / 120
             "ssf_2025_27_share_general_fund": 75.0,  # 150 / 200
             "ssf_2025_27_share_lottery": 15.0,  # 30 / 200
             "ssf_2025_27_share_other_funds": 10.0,  # 20 / 200
