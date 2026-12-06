@@ -29,7 +29,9 @@ limits were in place, and has stayed near two-thirds since [SRC:fiscal/lro/2026-
 revenue, a different total from the earlier figure [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Since then the
 fund's share has stayed between 63.0% [DER:measures_5_and_50/ssf_share_lowest_since_1995_96] and 70.3%
 [DER:measures_5_and_50/ssf_share_highest_since_1995_96], by our reading of the Legislative Revenue Office's table.
-The office's figures for the last two years, 2023-24 and 2024-25, are estimates
+For 1997-98 through 1999-00, the office leaves out State School Fund money that went unused because of a cap on state
+and local revenue [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. Counting that money would raise the share for those
+years, by our reading; the table doesn't give the amount. The office's figures for the last two years, 2023-24 and 2024-25, are estimates
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 
 <!-- site: visual state-share-history -->
