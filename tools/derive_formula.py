@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write analysis/derived/formula.csv: our sums and shares of the money the school funding formula shares out
-(state and local), for topics/formula.md."""
+(state and local), for topics/formula.md, and the steps of the worked example in visuals/formula-worked-example."""
 
 import csv
 import os
@@ -13,6 +13,12 @@ OUT = os.path.join(ROOT, "analysis", "derived", "formula.csv")
 v = {
     r["id"]: float(r["amount_million"])
     for r in csv.DictReader(open(os.path.join(ROOT, "analysis", DATA), newline="", encoding="utf-8"))
+}
+
+EX = "data/formula_example.csv"
+ex = {
+    r["id"]: float(r["value"])
+    for r in csv.DictReader(open(os.path.join(ROOT, "analysis", EX), newline="", encoding="utf-8"))
 }
 
 ode_state = v["ode-2025-26-state"] + v["ode-2026-27-state"]
@@ -138,6 +144,39 @@ out = [
         "The five state lines of the 2025-27 formula revenue table added up (General Fund, Lottery Funds and the three parts of Other Funds)",
         "sum of the five lines; the table prints a state total 0.1 lower",
         f"{DATA}: {', '.join(STATE_LINES)}",
+        "",
+    ),
+]
+# Steps of the worked example (Molalla River SD 35, 2026-27) that ODE's district page doesn't print
+out += [
+    (
+        "molalla_2026_27_experience_dollars",
+        round(ex["experience-adjustment"] * ex["experience-rate"], 2),
+        "$",
+        "derived",
+        "Molalla River SD 35, 2026-27: teacher experience adjustment in dollars per weighted student",
+        "experience adjustment (years) x dollars per year",
+        f"{EX}: experience-adjustment, experience-rate",
+        "",
+    ),
+    (
+        "molalla_2026_27_other_local",
+        round(ex["local-revenue"] - ex["property-taxes"], 2),
+        "$",
+        "derived",
+        "Molalla River SD 35, 2026-27: local revenue other than property taxes (Common School Fund, state managed timber)",
+        "sum of local revenue - property taxes",
+        f"{EX}: local-revenue, property-taxes",
+        "",
+    ),
+    (
+        "base_times_ratio_2026_27",
+        round(ex["base"] * ex["funding-ratio"], 2),
+        "$",
+        "derived",
+        "2026-27 statewide target per weighted student times the funding ratio, before any teacher experience adjustment",
+        "statewide target x funding ratio",
+        f"{EX}: base, funding-ratio",
         "",
     ),
 ]

@@ -1,6 +1,6 @@
 # "Our analysis" cites only our own figures inline and points to its sources once per subsection
 
-Status: accepted (2026-12-02, PR #253)
+Status: accepted (2026-12-02, PR #253). Superseded by [20261205-2215-analysis-cites-sources-inline.md](20261205-2215-analysis-cites-sources-inline.md)
 
 ## Context
 The 2027-29 budget page's "Our analysis" grew to 27 citation chips in about 700 words, and the text read as

@@ -31,23 +31,23 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
    OCR text (below a `--- OCR of this page` line in `<file>.pdf.ocr.txt`) misreads too: check the PDF page.
 4. Keep separate what sources state (documents and what people said), what we calculated, and our own inference.
    - Topic files (`analysis/topics/*.md`) start with front matter: a `summary`, shown on the site as "In short":
-     two or three plain sentences (`STYLE.md`, "In short"); a `description` for search results and link previews
+     two or three plain sentences, about 35 words, at most 25 a sentence (`STYLE.md`, "In short"); a `description` for search results and link previews
      (one plain sentence, at most 160 characters); and a `title` when the H1 is over 55 characters (the browser tab
-     and search results; at most 55). `tools/check_citations.py` enforces all three and both lengths. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
+     and search results; at most 55). `tools/check_citations.py` enforces all three and both lengths, and warns on a summary's sentence count and length. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
      a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
-     a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose summaries they
-     show (below). Write each text as `key: >` with indented
+     a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose pages their steps
+     are built from (below). Write each text as `key: >` with indented
      lines. Like the summary, a description or title carries no citations and says nothing the cited lines below
      don't. Only `key: value`, folded `>` and a block list (`key:` then `  - item` lines) are read (no YAML library),
      and no other file in `analysis/` has front matter. Why: `adr/20261124-0555-topic-summaries-in-front-matter.md`, `adr/20261124-1751-page-titles-and-descriptions-in-front-matter.md`. The H1
      comes right after it.
    - Topic files have three sections, in this order: `## Analysis` (our interpretation;
-     no "Analysis:" label needed; first, so the page leads with it, and it reads on its own: point to the evidence as
-     "below"), `## What the sources say` (only statements a cited source makes; every line cited; no inference) and
+     no "Analysis:" label needed; first, so the page leads with it, and it reads on its own), `## What the sources say` (only statements a cited source makes; every line cited; no inference) and
      `## Derived figures` (a table of our sums, shares and estimates, each with its `[DER:...]` tag). Why:
-     `adr/20261122-2302-analysis-first-in-topic-files.md`. In `## Analysis` the only inline citations are `[DER:…]`
-     tags; each `###` subsection's `Sources: [Section ↓](#anchor)` line (`STYLE.md`) points to the cited lines in
-     `## What the sources say`, so every fact the analysis states must have a cited line there. Inside `## Analysis`, `###` subheadings, paragraph length
+     `adr/20261122-2302-analysis-first-in-topic-files.md`. In `## Analysis` each source fact carries the same tag
+     its cited line in `## What the sources say` uses, right after the fact, and our own figures carry `[DER:…]`;
+     every fact the analysis states must also have a cited line there. Our inference carries no source tag. No
+     "Sources:" lines or "(see … below)" pointers. Why: `adr/20261205-2215-analysis-cites-sources-inline.md`. Inside `## Analysis`, `###` subheadings, paragraph length
      and lists follow `STYLE.md`, "Analysis sections a reader can scan". A total the document prints itself is a source fact; it's derived only when we do the adding.
      Plain unit rescaling ($1,271M as $1.271 billion) is allowed under sources.
    - Every calculated value lives in `analysis/derived/<topic>.csv`, written only by `tools/derive_<topic>.py`
@@ -77,10 +77,15 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      (the inner ring, each a row) of one to five `slices` (the outer ring, each a row), and an optional `total`;
      slices add up to their group and groups to the total. A table beside it names each group and slice with its
      value and, if it has a `share` (a derived row), its percentage of the total (its key and text version); notes sit under it. Why: `adr/20261204-1509-pie-charts-with-our-own-css.md`.
-   - Guides walk through topics in order: one `##` section per step, each placing a topic's summary with
-     `<!-- site: summary <slug> -->` (in the order of `topics`, each once) and joining the steps with a sentence or two of
-     our own, cited like any analysis. A guide adds no other claims and embeds visuals by id. Why:
-     `adr/20261128-0005-guides-built-from-topic-summaries.md`.
+     A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
+     each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
+     where the source has no usable figure; a series with a `null` needs a cited `gap` note. The axis starts at $0. Under
+     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
+   - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
+     analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
+     adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
+     dollar amount or percentage isn't on its topic page, and in a PR when a listed topic changes but the guide
+     doesn't. A `<!-- site: summary <slug> -->` marker is an error. Why: `adr/20261205-2242-guides-write-their-own-step-text.md`.
    - Outside `topics/`, our figures go in their own sentences, marked "our sum" or "our estimate" with
      the DER tag; inference elsewhere starts its own paragraph or list item with "Analysis:". The site shows that
      marker, and a topic's `## Analysis` section, as "Our analysis"; files keep "Analysis:" (#167).
@@ -121,13 +126,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars` and `kind: pie`, drawn with the site's own CSS) and diagrams (`kind: flow`): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
 - `analysis/topics/<topic>.md` — topic files: `summary`, `description` (and `title` if the H1 is long) in front matter, then the three sections; each is published on the website automatically
 - `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
-  step with topic summaries placed by marker and cited joining sentences; published at `/guides/<slug>/`
+  step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition
 - `analysis/START.md` (home page), `analysis/timeline.md`
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
