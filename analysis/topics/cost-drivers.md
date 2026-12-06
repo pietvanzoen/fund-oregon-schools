@@ -5,8 +5,8 @@ description: >
   Oregon school district costs into 2027-29: pensions rising as prepaid pension accounts run out, a 3.4% legal limit on
   health plan cost growth, and staffing.
 summary: >
-  Staff pay and benefits, which include pensions and health care, are school districts' largest cost. Pension rates
-  rise for districts whose prepaid pension accounts, lump sums paid in earlier years, run out, as many do in 2027.
+  Staff pay and benefits, which include pensions and health care, are school districts' largest cost. A district's
+  pension rate rises when its prepaid pension account, a lump sum paid in earlier years, runs out.
 ---
 # Where school cost increases go: pensions, health care and staff
 
