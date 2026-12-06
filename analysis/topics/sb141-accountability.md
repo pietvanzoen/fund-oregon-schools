@@ -5,9 +5,9 @@ description: >
   Oregon's Education Accountability Act (Senate Bill 141) sets district targets; the first year counted is
   2026-27, and required coaching can start in 2028-29.
 summary: >
-  Oregon's Education Accountability Act has each district set results targets. A district missing them for two years
-  must accept state coaching. After four years, the state may direct how the district uses up to 25% of its main
-  state grants.
+  Oregon's Education Accountability Act has districts set targets for student results. Districts missing them for
+  two years must accept state coaching. After four years, the state may direct how a district uses up to 25% of its
+  main state grants.
 ---
 # The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
 
