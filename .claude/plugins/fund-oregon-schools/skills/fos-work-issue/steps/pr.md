@@ -44,8 +44,9 @@ reasons in **Anything odd**.
 opens (`.github/workflows/copilot-review.yml`). Its findings are review threads from `Copilot`. Check each one
 against the source, as you would a reviewer's finding (step 6), and fix the real ones, even those marked low
 severity: a wrong paraphrase on a reader-facing page is never optional. A fix that rewords a factual sentence gets
-the targeted fact-check rerun from step 6. For a finding you don't fix, reply with the reason and resolve the
-thread, as for Vale.
+the targeted fact-check rerun from step 6. After pushing a fix, reply on the thread with the commit and resolve it:
+unlike reviewdog, Copilot doesn't remove a fixed finding, and an open thread blocks the merge. For a finding you
+don't fix, reply with the reason and resolve the thread, as for Vale.
 
 **When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
 like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each
