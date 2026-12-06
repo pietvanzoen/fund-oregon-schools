@@ -33,7 +33,7 @@ for b in ("2025_27", "2027_29"):
             f"Personal income taxes as a share of gross General Fund revenue, {p}",
             "personal income taxes / gross General Fund revenue",
             f"{DATA}: oea-{p}-pit, oea-{p}-gross",
-            "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
+            "December 2026 forecast; current law",
         )
     )
     for key, label, measure in (
@@ -49,7 +49,7 @@ for b in ("2025_27", "2027_29"):
                 f"{label} as a share of gross General Fund revenue, {p}",
                 f"{measure} / gross General Fund revenue",
                 f"{DATA}: oea-{p}-{key}, oea-{p}-gross",
-                "December 2026 forecast" + ("; current law" if b == "2027_29" else ""),
+                "December 2026 forecast; current law",
             )
         )
 
