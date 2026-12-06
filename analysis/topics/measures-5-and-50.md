@@ -6,7 +6,7 @@ description: >
   from under a third to about two-thirds by the mid-1990s.
 summary: >
   Measures 5 (1990) and 50 (1997) capped property taxes, so schools' operating money comes mainly from the state. A
-  district's voters can add a local option levy, an extra property tax, but money above a cap lowers its state grant.
+  district can add a local option levy, an extra property tax, but levy money above a cap lowers its state grant.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -41,21 +41,20 @@ about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.
 says the share rose from about 30% before Measure 5 to about 70% after Measure 50
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]; the table has 70.3% for 1998-99 and an estimated 67.1% for 2024-25
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The Oregon Encyclopedia's 70.6% for 1998-99 doesn't match the table,
-and the encyclopedia doesn't name its source [SRC:reference/oregon-encyclopedia_measure-5.html]
-[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. By our reading, it may have used an earlier edition of the table,
-which the archive doesn't hold.
+and the encyclopedia doesn't name a source for that figure [SRC:reference/oregon-encyclopedia_measure-5.html]
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The archive holds no earlier edition of the table to check whether one
+printed 70.6%.
 
 ### What the 2011 adequacy report found
 
-The Oregon Encyclopedia says that by 2011 a state legislative panel found Measures 5 and 50 the foremost reason K-12 funding fell
-more than $3 billion short of what state goals required [SRC:reference/oregon-encyclopedia_measure-5.html]. The
-report that fits, by our reading, is the November 2011 adequacy report of the Joint Special Committee on Public
+The Oregon Encyclopedia says a state legislative panel found Measures 5 and 50 the foremost reason K-12 funding fell
+more than $3 billion short of what state goals required [SRC:reference/oregon-encyclopedia_measure-5.html]. The report that fits, by our reading, is the November 2011 adequacy report of the Joint Special Committee on Public
 Education Appropriation. It lists the two measures first among causes of slow revenue growth, but doesn't rank them
 above the other causes it names [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
-The committee found the state's 2011-13 appropriation for K-12, $5.71 billion, was $3.04 billion less than the
-$8.75 billion in state funding the Quality Education Model said was needed for 90% of Oregon students to meet the
-state's academic standards, or 65% of it, and called the amount "insufficient"
+The committee found the state's 2011-13 appropriation for K-12, $5.71 billion, was 65% of the $8.75 billion the
+Quality Education Model estimated the state needed to spend for 90% of Oregon students to meet the state's academic
+standards, or $3.04 billion less. It called the amount "insufficient"
 [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13]. The report says every earlier report of its
 kind found funding insufficient because of "inadequate revenue growth and rapid cost increases" [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
@@ -140,7 +139,7 @@ general elections) for some elections; and how the kicker has affected school fu
   not used due to a state and local revenue cap"; and that more money was paid outside the fund from 1997-98 through
   2001-02, such as lottery bonds for capital [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 - The same report's summary says "The state's share increased from about 30% before Measure 5 (1990) to about 70%
-  after Measure 50 (1997)," and puts the State School Fund at about 67% of school formula operating revenue in its February 2026 edition
+  after Measure 50 (1997)," and puts the State School Fund at about 67% of school formula operating revenue as of February 2026
   [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - The Oregon Encyclopedia says the share of K-12 operating expenses funded by the state's Basic School Support Fund
   "went from 28.6 percent in 1990-1991 to a high of 70.6 percent in 1998-1999," without naming a source
@@ -157,7 +156,7 @@ general elections) for some elections; and how the kicker has affected school fu
   [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.1], found the 2011-13 appropriation for K-12
   public education "insufficient to meet the recommended funding levels" of the Quality Education Commission: the
   model's $8.75 billion against a state appropriation of $5.71 billion, "a difference of $3.04 billion," which it
-  put at 65% of the model and called the largest gap to date [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13].
+  called the largest gap to date, with funding at 65% of the model [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13].
   It says all earlier reports "determined that funding insufficiencies resulted from inadequate revenue growth and
   rapid cost increases in the delivery of educational services"
   [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14]. Under revenue growth it describes Measures

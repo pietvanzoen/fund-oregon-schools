@@ -37,7 +37,7 @@ sources 7.7% and intermediate sources, such as counties and cities, 1.5% in the 
 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. [Where Oregon's school money comes
 from](topics/school-revenue.md) covers that split and what pays for the state's share.
 
-The state's share of school operating money rose from about 30% before Measure 5 (1990) to about 70% after
+The state's share of school formula operating revenue rose from about 30% before Measure 5 (1990) to about 70% after
 Measure 50 (1997), as voters limited property taxes [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]. Step 4 covers
 those limits.
 
