@@ -1,6 +1,6 @@
 # Asks Copilot to review a PR once, when it changes code. GitHub's automatic Copilot review (a ruleset option)
-# can't be limited by path, so this workflow's paths filter does it. Content-only PRs (analysis/, sources/, docs)
-# never start it.
+# can't be limited by path, so this workflow's paths filter does it. Content-only PRs (analysis/, sources/,
+# reader docs) never start it.
 name: copilot-review
 on:
   pull_request:
@@ -14,6 +14,10 @@ on:
       - "Makefile"
       - "ruff.toml"
       - ".gitattributes"
+      # agent instructions: a wrong flag or path in them breaks the next session like a code bug
+      - ".claude/**"
+      - "setup/**"
+      - "CLAUDE.md"
 concurrency:
   group: copilot-review-${{ github.event.pull_request.number }}  # two quick pushes mustn't both pass the check
   cancel-in-progress: false

@@ -3,7 +3,7 @@
 Status: accepted (2026-12-06, PR #329)
 
 ## Context
-The maintainer wants a Copilot code review on PRs that change code (`tools/`, the site build, workflows), not on
+The maintainer wants a Copilot code review on PRs that change code (`tools/`, the site build, workflows) or agent instructions (`.claude/`, `setup/`, `CLAUDE.md`), not on
 the many content PRs (`analysis/`, `sources/`, docs). GitHub's automatic Copilot review is a branch ruleset option
 that applies to every PR on the branch, with no path filter.
 
