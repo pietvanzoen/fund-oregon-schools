@@ -105,8 +105,8 @@
             },
             {
               "id": "federal-other",
-              "label": "Other federal money",
-              "open": "no primary source in the archive yet"
+              "label": "Other federal money, for programs including Title I, special education and school meals",
+              "cite": "[SRC:gov/budget/2027-29_gb_education.pdf p.6] [SRC:gov/budget/2027-29_gb_education.pdf p.8]"
             }
           ]
         }
@@ -210,8 +210,8 @@
     {
       "from": "federal-other",
       "to": "district",
-      "label": "how it gets there",
-      "open": "not yet confirmed"
+      "label": "Title I and special education (IDEA) money, allocated to districts by formula, as Department of Education tables show; part of IDEA awards goes to regional and other state programs",
+      "cite": "[SRC:ode/grants/2025-26_title-ia-final-allocations_2026-02-16.docx] [SRC:ode/grants/2025-26_idea-final-allocations.xlsx]"
     }
   ],
   "notes": [

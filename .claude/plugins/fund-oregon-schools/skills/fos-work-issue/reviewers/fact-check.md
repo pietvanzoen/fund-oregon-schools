@@ -83,13 +83,12 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     shows (an article reporting remarks is `remarks`; a filed testimony letter is `testimony`; a press release is
     `press release`), and the row's date and actor match the source too. A changed row is a correction: the
     PR description says what changed and why, and the new text matches the source.
-12. **Guides** (`analysis/guides/*.md`; `adr/20261128-0005-guides-built-from-topic-summaries.md`): for each new or
-    changed guide, check **every joining sentence** (the guide's own text between and around the
-    `<!-- site: summary <slug> -->` markers) like any claim above, and check **every visual it embeds**
+12. **Guides** (`analysis/guides/*.md`; `adr/20261205-2242-guides-write-their-own-step-text.md`): for each new or
+    changed guide, check **every sentence** of its steps like any claim above, and check **every visual it embeds**
     (`<!-- site: visual <id> -->`) as in item 10, whether or not the visual changed in this branch. Also check that
-    no joining sentence contradicts the topic summary it introduces, and that the guide's front-matter `summary` and
-    `description` say nothing the joining sentences or the placed topic summaries don't back. The topic summaries
-    themselves are checked where they live, unless this branch changes them.
+    the guide's front-matter `summary` and `description` say nothing its cited sentences don't back. When a PR
+    changes a topic file, find the guides that link it (`grep -lF "topics/<slug>.md" analysis/guides/*.md`), read each step
+    built from it, and report any step that no longer agrees with the topic (a finding, `should`).
 
 ## Scope
 
@@ -110,7 +109,9 @@ Report any failure, and each checker warning (a number not found in its cited so
 
 ## Report
 
-Plain Markdown, in this shape:
+Plain Markdown, in this shape. In **Where**, give `path:line` with the line number in the file on the branch
+(`grep -n "<words>" <path>`), never a position in the diff output; for a sentence that runs over several lines,
+give the line it starts on.
 
 ```
 ## Fact-check: <branch>

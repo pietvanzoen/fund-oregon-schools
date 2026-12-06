@@ -5,13 +5,9 @@ description: >
   Oregon shares its State School Fund among school districts by a formula in state law that counts enrollment and
   gives extra weight to some students.
 summary: >
-  The State School Fund is shared among school districts by a formula in state law; in the 2025-27 budget, which
-  covers two years, the fund is about two-thirds of the roughly $17 billion the formula counts for schools, and local
-  revenue, mostly property taxes, is the rest. The formula counts each district's average enrollment and gives extra
-  weight to some students, such as those in special education or learning English; the extra weight for special
-  education stops at 11% of a district's students unless the state approves more. In November 2026 Gov. Tina Kotek said student need might be a better basis than enrollment, and
-  her recommended budget for 2027-29 would raise the special education limit to 12%; the archive has no proposal
-  from her to change the formula's basis.
+  Oregon divides the State School Fund, the main state money for schools, among districts by a formula in state law.
+  The formula counts each district's students, weighting some more, such as English learners, and subtracts local
+  revenue, mainly property taxes.
 ---
 # The funding formula: how the State School Fund is shared
 
@@ -21,27 +17,35 @@ Decisions this informs: `decisions.md#formula-2027`. Open research: #17, #18, #1
 
 Gov. Tina Kotek's 2027-29 recommended budget, released Dec. 1, 2026, "provides $27.0 million to increase the special
 education funding cap from 11% to 12%" [SRC:gov/budget/2027-29_gb_education.pdf p.2]. As of that date the archive has
-no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis, with
-no design, cost or timeline, and she framed it as a longer conversation.
+no proposal from her to change the formula's basis. Her Nov. 6 remarks float "student need" as a possible basis [NEWS:NEWS-2026-katu-kotek-pps-1], with
+no design, cost or timeline, and she framed it as a longer conversation [NEWS:NEWS-2026-katu-kotek-pps-1].
 
-If a formula change is proposed in 2027, it would go to the House Education Committee and the Senate Committee on
-Education, and its money to the Ways and Means Education Subcommittee, so their 2027 chairs matter. On Nov. 22, 2026,
+By our reading, a formula change proposed in 2027 would start in the House or Senate education committee. In 2024,
+the House Committee on Education heard House Bill 4079, which proposed removing the special education cap, and referred
+it on to the Revenue committee [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. Senate Bill 1555 (2026) stayed in the Senate
+Committee on Education [SRC:legislature/bills/2026R1_SB1555_overview.html]. It was a school-funding bill that would
+have moved the estimate of what schools need from the Quality Education Commission to the Legislature, but it would
+not have changed the distribution formula.
+
+The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+So the 2027 chairs of the two education committees and of that subcommittee matter.
+
+On Nov. 22, 2026,
 a web search of oregonlegislature.gov found no 2027 committee assignment memos, only 2026 ones; they're to be archived
 once they are posted. Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock Creek), the
-2026 Senate co-chair of the Education Subcommittee, will not return (she lost her
+2026 Senate co-chair of the Education Subcommittee [SRC:legislature/members/sollman.html]
+[SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7], will not return (she lost her
 May 2026 primary [NEWS:NEWS-20260521-wweek-1]), so that seat will change. Neither chamber's 2027 subcommittee
 co-chairs are in the archive's sources yet.
 
 Still to research: the final status of House Bill 2953 (2025), which as introduced would remove the cap on special
-education weight (extra weight only up to 11% of a district's enrollment without state approval), how closures change transportation costs, the English learner
+education weight [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1] (extra weight only up to 11% of a district's enrollment without state approval [SRC:legislature/ors/ors327.html]), how closures change transportation costs, the English learner
 and poverty weights, and the 2027 reform proposals.
 
 ### How much money the formula counts
 
-Sources: [Formula revenue: state and local ↓](#formula-revenue-state-and-local)
-
 The 2025-27 budget counts $16.98 billion ($16,978.1 million) of formula revenue: the State School Fund plus the local
-revenue the formula takes into account. The formula subtracts each district's local revenue from what it is due, so local
+revenue the formula takes into account [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. The formula subtracts each district's local revenue from what it is due [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59], so local
 revenue is money the state grant does not have to cover.
 
 <!-- site: visual formula-revenue-2025-27 -->
@@ -49,18 +53,38 @@ revenue is money the state grant does not have to cover.
 The Oregon Department of Education's estimates for the 2025-26 and 2026-27 school years, made in May and November
 2026, come within $31.5 million of the budget's local revenue [DER:formula/lfo_minus_ode_2025_27_local].
 
-The Governor's 2027-29 budget describes state money as providing "approximately two-thirds of formula revenue" but
+The Governor's 2027-29 budget describes state money as providing "approximately two-thirds of formula revenue" [SRC:gov/budget/2027-29_gb_education.pdf p.9] but
 prints no total or local amount for 2027-29. The Quality Education Commission's August 2026 report projects $6.06
-billion of local formula revenue for 2027-29, $442.4 million more than in the 2025-27 budget
-[DER:formula/local_2027_29_vs_2025_27]. Added to the Governor's $12.61 billion State School Fund, formula revenue would
+billion of local formula revenue for 2027-29 [SRC:ode/qec/2026_qem_report.pdf p.103], $442.4 million more than in the 2025-27 budget
+[DER:formula/local_2027_29_vs_2025_27]. Added to the Governor's $12.61 billion State School Fund [SRC:gov/budget/2027-29_gb_education.pdf p.2], formula revenue would
 be $18.67 billion by our estimate, 67.5% of it state money [DER:formula/gb_2027_29_total_est_bn]
 [DER:formula/gb_2027_29_state_share_est]. Our figure assumes the commission's local projection still holds. It
 counts the whole State School Fund as the 2025-27 total does, including amounts set aside before the formula ($129.2
 million in 2025-27 [DER:formula/ssf_2025_27_outside_formula]).
 
 The two-thirds counts formula revenue alone. Counted against all operating revenue of school districts and education
-service districts, federal money included, the state share was 59.4% in the 2024-25 school year, the year before the
+service districts, federal money included, the state share was 59.4% in the 2024-25 school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24], the year before the
 2025-27 budget.
+
+### Formula revenue, not adjusted for inflation, rose in every two-year budget but one since 2003-05
+
+Formula revenue, the State School Fund plus local revenue, rose in every two-year budget from 2003-05 to 2025-27
+except 2009-11, in dollars not adjusted for inflation [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23]. For one budget, 2015-17, the rise rests on the Legislative
+Fiscal Office's state and local parts and the 10% rises it prints, because the total it prints for 2015-17 repeats
+2017-19's and is more than the two parts together [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] (the chart's notes explain this). The chart on this page differs from the
+[State School Fund chart](/visuals/ssf-history/): that one shows only the state's fund, and this one adds local
+money and goes back to 2003-05.
+
+<!-- site: visual formula-resources-history -->
+
+### One district's grant, step by step
+
+In the Oregon Department of Education's Nov. 16, 2026, estimate for Molalla River School District 35 in Clackamas
+County, the state covers $24.77 million of the district's $36.86 million in 2026-27 formula revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Local revenue,
+mostly property taxes, covers the other $12.09 million [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. That formula revenue leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The diagram
+follows each step, from the district's weighted students to its State School Fund grant.
+
+<!-- site: visual formula-worked-example -->
 
 ## What the sources say
 
@@ -122,8 +146,36 @@ service districts, federal money included, the state share was 59.4% in the 2024
   districts, while local revenues accounted for 31.4 percent"; federal revenue was 7.7%
   [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].
 
+### Total formula resources
+
+- The Legislature's budget office, the Legislative Fiscal Office, charts (Figure 8) total school formula resources for
+  each two-year budget from 2003-05 to 2025-27: $7.3 billion in 2003-05, and in 2025-27 $17 billion, of which state
+  money is 67% and local money 33% [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- The office describes the formula as meant to allocate school funding to districts and education service districts per
+  student, weighted for certain student and district characteristics, "considering the availability of local revenues"
+  [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21].
+- Figure 8 prints a percent change from each budget to the next: an increase for every budget except 2009-11 (down
+  2%). It prints the same total, $12.2 billion, above both 2015-17 and 2017-19; it draws the 2015-17 bar at the
+  height of its parts, $7.4 billion state and $3.7 billion local, and prints 10% rises into and out of 2015-17. In
+  every budget, the local part is smaller than the state part [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23].
+
+### One district's grant, worked through
+
+- The Oregon Department of Education's 2026-27 estimate for Molalla River School District 35 in Clackamas County (Nov.
+  16, 2026) gives formula revenue of $36,855,302.58, the General Purpose Grant plus the transportation grant; local
+  revenue of $12,085,451.76, of which $11,650,000.00 is property taxes; and a State School Fund grant of $24,769,850.82, the formula revenue minus the local
+  revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The page's formula revenue leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The department's breakout of the
+  district's weighted students is on another page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
+
 ### Who handles formula bills
 
+- House Bill 4079 (2024) proposed to remove "the cap on special education weights in the State School Fund
+  distribution formula for school districts". The House Committee On Education voted 7-0 on Feb. 7, 2024, "Do pass
+  and be referred to Revenue by prior reference" [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1].
+- Senate Bill 1555 (2026) would have had the Joint Interim Committee on Ways and Means use a cost model to calculate
+  the money needed to meet the state's education quality goals [SRC:legislature/bills/2026R1_SB1555_overview.html].
+  The Legislature's page for it lists its current committee as the Senate Committee On
+  Education [SRC:legislature/bills/2026R1_SB1555_overview.html].
 - Senate Democrats chose Sen. Rob Wagner, D-District 19 (Lake Oswego, Tualatin, West Linn, S/SW Portland), to run again
   for Senate President, and named Sen. Kate Lieber, D-District 14
   (Beaverton & Southwest Portland), co-chair of the full Joint Committee on Ways and Means, the Legislature's budget

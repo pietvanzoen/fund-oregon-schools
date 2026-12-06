@@ -1,0 +1,76 @@
+{
+  "id": "operating-revenue-by-source",
+  "kind": "line",
+  "title": "State money is most of Oregon schools' operating revenue; the federal share rose, then fell back",
+  "description": "Line chart: state, local, federal and intermediate shares of operating revenue for Oregon school districts and education service districts, 2018-19 to 2024-25.",
+  "column": "share_percent",
+  "unit": "%",
+  "subtitle": "Percent of audited operating revenue of school districts and education service districts, by source of funds. It includes State School Fund formula money and funds outside the formula.",
+  "x_label": "School year",
+  "x": [
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25"
+  ],
+  "series": [
+    {
+      "label": "State",
+      "points": [
+        "data/operating_revenue_by_source/orr-2018-19-state",
+        "data/operating_revenue_by_source/orr-2019-20-state",
+        "data/operating_revenue_by_source/orr-2020-21-state",
+        "data/operating_revenue_by_source/orr-2021-22-state",
+        "data/operating_revenue_by_source/orr-2022-23-state",
+        "data/operating_revenue_by_source/orr-2023-24-state",
+        "data/operating_revenue_by_source/orr-2024-25-state"
+      ]
+    },
+    {
+      "label": "Local",
+      "points": [
+        "data/operating_revenue_by_source/orr-2018-19-local",
+        "data/operating_revenue_by_source/orr-2019-20-local",
+        "data/operating_revenue_by_source/orr-2020-21-local",
+        "data/operating_revenue_by_source/orr-2021-22-local",
+        "data/operating_revenue_by_source/orr-2022-23-local",
+        "data/operating_revenue_by_source/orr-2023-24-local",
+        "data/operating_revenue_by_source/orr-2024-25-local"
+      ]
+    },
+    {
+      "label": "Federal",
+      "points": [
+        "data/operating_revenue_by_source/orr-2018-19-federal",
+        "data/operating_revenue_by_source/orr-2019-20-federal",
+        "data/operating_revenue_by_source/orr-2020-21-federal",
+        "data/operating_revenue_by_source/orr-2021-22-federal",
+        "data/operating_revenue_by_source/orr-2022-23-federal",
+        "data/operating_revenue_by_source/orr-2023-24-federal",
+        "data/operating_revenue_by_source/orr-2024-25-federal"
+      ]
+    },
+    {
+      "label": "Intermediate",
+      "points": [
+        "data/operating_revenue_by_source/orr-2018-19-intermediate",
+        "data/operating_revenue_by_source/orr-2019-20-intermediate",
+        "data/operating_revenue_by_source/orr-2020-21-intermediate",
+        "data/operating_revenue_by_source/orr-2021-22-intermediate",
+        "data/operating_revenue_by_source/orr-2022-23-intermediate",
+        "data/operating_revenue_by_source/orr-2023-24-intermediate",
+        "data/operating_revenue_by_source/orr-2024-25-intermediate"
+      ]
+    }
+  ],
+  "notes": [
+    "The 2025-26 report card's table of biennial formula revenue covers only funds distributed through the State School Fund formula. Total operating revenues, shown in this chart, also include federal, state and local funds outside the formula [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "The Oregon Department of Education's 2023-24 statewide report card says \"Intermediate refers to revenues from other levels of government, such as counties and cities\" [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27].",
+    "The department describes \"the substantial, but temporary, increase in Federal Funds in response to the COVID-19 pandemic\" [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27]. The federal share of operating revenue rose from {data/operating_revenue_by_source/orr-2019-20-federal} in 2019-20 to {data/operating_revenue_by_source/orr-2021-22-federal} in 2021-22 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. It fell from {data/operating_revenue_by_source/orr-2023-24-federal} in 2023-24 to {data/operating_revenue_by_source/orr-2024-25-federal} in 2024-25, which the department attributes to temporary federal pandemic-relief funding phasing out [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24].",
+    "The 2020-21 to 2024-25 shares come from the 2025-26 report card [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24]. The 2019-20 shares come from the 2024-25 report card [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] and the 2018-19 shares from the 2023-24 report card [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27]. For each year that more than one report card covers, the report cards that cover it print the same shares, by our comparison.",
+    "The archive's data file for this chart also holds the dollar amounts, in millions of dollars and not adjusted for inflation, as the 2024-25 report card labels its figure of operating revenues by source [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.27] [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.27]."
+  ]
+}

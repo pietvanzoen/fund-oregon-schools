@@ -3,18 +3,9 @@ description: >
   Oregon's Education Stability Fund: about $1.3 billion forecast for mid-2027, the vote and triggers to spend its
   balance, whether one is met, and past uses.
 summary: >
-  The Education Stability Fund is one of the state's two general savings accounts, expected to hold about $1.3
-  billion at the end of the 2025-27 budget; spending that balance takes a three-fifths vote in both the House and the
-  Senate, plus one of three economic conditions or an emergency declared by the governor, while its interest earnings
-  are paid out under state law, at present all to college financial aid. No state revenue forecast so far has fallen
-  far enough to meet a revenue condition, and two more are due in 2027; the state's first estimates showed payroll jobs
-  falling two quarters in a row in the first half of 2026, which could meet the jobs condition, but one quarter's
-  estimate was later raised, the archive can't yet say whether it still shows a fall, and it has no source on how the
-  condition's 12-month window is counted in 2027. The state has used the fund nine times, most recently $400
-  million approved in 2020, and in 2021 Gov. Kate Brown vetoed the spending of a $200 million draw, saying the
-  conditions were not met; Portland Public Schools has asked for $500 million of it to lower districts' pension
-  payments, and Gov. Tina Kotek has said tapping one-time reserves for the district's budget problems goes against what she
-  called "enrollment-driving state investment".
+  The Education Stability Fund, one of Oregon's two general reserves, is projected at about $1.3 billion for
+  mid-2027. Lawmakers can spend its savings only with a three-fifths vote, plus either an economic condition in the
+  constitution or a governor's emergency.
 ---
 # The Education Stability Fund: Oregon's school reserve
 
@@ -401,8 +392,8 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   and Rep. Tawna Sanchez said they saw no reason to tap the fund that year. Lieber said "If you use one-time money to
   pay for ongoing expenses, then you're still going to have a cliff"; Sanchez said worse years are coming as federal
   changes shift social-service costs to the state in 2027-29 and 2029-31 [NEWS:NEWS-20260510-wweek-1].
-- Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. The
-  district's chief financial officer said it would shrink its gap from $65 million to about $42.7 million
+- Portland Public Schools asked for $500 million of the Education Stability Fund to buy down Public Employees Retirement System (PERS) rates statewide [NEWS:NEWS-20261102-opb-1]. Michelle
+  Morrison, the district's chief financial officer, said in an email shared with Willamette Week that the relief would shrink its 2027-28 gap from $65 million to $42.7 million
   [NEWS:NEWS-20261116-wweek-1].
 - Rep. Ricki Ruiz, D-District 50 (Gresham) [SRC:legislature/members/ruiz.html], co-chair of the Ways and Means
   Education Subcommittee in the 2026 assignments [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], discussed "an initial proposal to use one-time Education

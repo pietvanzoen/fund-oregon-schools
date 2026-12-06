@@ -61,21 +61,30 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     not archived yet.
   - **Charts:** don't repeat in text what a chart on the page shows. Keep the sentence that answers the
     subsection's question, and say what the chart can't (an assumption, a gap).
-  - **Pointers to the evidence:** each `###` subsection starts with one line, `Sources: [Section ↓](#anchor)`, naming
-    the "What the sources say" subsections it draws on; a lead paragraph before the first `###` gets one after it.
-    The site shows these lines small and muted. A list item that draws on a different section ends with
-    `([Section ↓](#anchor))`. No "(see … below)". Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
-    `adr/20261202-1937-analysis-points-to-sources-per-subsection.md`.
-- **In short.** Each topic file has a `summary` in its front matter, shown as "In short". Two or three sentences in
-  everyday words, for a parent with no budget background: name the thing, say what the archive found, and what it
-  can't yet say. Use a number only if it needs no context ("almost all", "about $2 billion") and it matches the
-  cited figures below. No abbreviations or jargon. No new claims: every sentence restates something cited further
-  down the page.
-  - Yes: "Schools and other grantees spent almost all of this money each year, mostly on staff. The state's reports
-    don't yet show whether it changed results for students."
-  - No: "The money didn't work." (the reports can't tell, which isn't the same)
-  - A guide's `summary` follows the same rules; each sentence restates a joining sentence or a topic summary on the
-    guide's page.
+  - **Citations in the analysis:** cite each source fact inline, with the tag its line under "What the sources say"
+    uses, right after the fact and before the comma or period. Tags back to back show as one chip. Put no source
+    chip on our own reading ("by our count", "most likely"), and no "Sources:" lines or "(see … below)" pointers.
+    Rule 4 in `.claude/rules/analysis.md` covers the citations; why:
+    `adr/20261205-2215-analysis-cites-sources-inline.md`.
+- **In short.** Each topic file has a `summary` in its front matter, shown as "In short" at the top of the page and
+  on the topic's card wherever the topic is linked. Write it for a parent with no budget background: two or three
+  sentences of prose, about 35 words in all and no more than 25 words a sentence (`tools/check_citations.py`
+  fails a summary that runs past 40 words, has a sentence over 25 words, or isn't two or three sentences). Why: `adr/20261205-2225-short-durable-topic-summaries.md`.
+  - **One main question.** The first sentence says what the thing is; the rest says how it works or what the main
+    finding is. Everything else stays in "Our analysis".
+  - **At most one figure**, rounded ("about $1.3 billion"), matching the cited figures below.
+  - **Nothing that dates.** No recent events, release dates or "so far": the summary stays true until the law or
+    the facts change.
+  - **No positions.** No statement or stance of an official or group, attributed or not.
+  - **A gap only when it's the page's main point**, worded "No document yet shows whether …".
+  - **Terms:** the official term with a short plain definition beside it ("an economic trigger, one of three
+    conditions in the constitution"). No abbreviations.
+  - **No new claims:** every sentence restates something cited further down the page.
+  - Yes: "The Education Stability Fund is one of Oregon's two savings accounts, with about $1.3 billion. Lawmakers
+    can spend its balance only with a three-fifths vote plus an economic trigger, a downturn condition in the
+    constitution, or a governor's emergency."
+  - No: a 220-word summary with forecast dates, a 2021 veto and three officials' positions.
+  - A guide's `summary` follows the same rules; each sentence restates a cited sentence in the guide.
 - **Search titles and descriptions.** Topic files and person profiles have a `description` in front matter, shown
   under the page's link in search results and link previews; a topic with a long H1 also has a
   shorter `title` (the lengths: `.claude/rules/analysis.md` rule 4, enforced by `tools/check_citations.py`). The

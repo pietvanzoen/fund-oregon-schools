@@ -11,10 +11,14 @@ a DER figure outside topics/ without "our sum"/"our estimate" in its sentence;
 a topic file without an uncited `summary` and `description` in its front matter, a person profile without a
 `description`, a `title` or `description` too long for search results (or no `title` when the H1 is), front matter
 outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  - item` lists; a guide
-(analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each placed
-once, in that order, by a `<!-- site: summary <slug> -->` marker; a topic file without the three sections in order (Analysis first), or a line under
-"What the sources say" with no source citation or with "Analysis:".
-Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites.
+(analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each listed
+once, linked in the body (topics/<slug>.md) and first linked in the list's order; any `<!-- site: summary <slug> -->`
+marker in analysis/ (guides write their own step text, adr/20261205-2242-guides-write-their-own-step-text.md); a topic file without the three sections in order (Analysis first), or a line under
+"What the sources say" with no source citation or with "Analysis:"; a topic or guide `summary` that isn't 2 or 3
+sentences, has a sentence over 25 words or runs past 40 words (STYLE.md, "In short").
+Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites, and a
+guide step whose dollar amount or percentage isn't on the topic page it links (the step may have fallen out of step
+with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,
@@ -24,9 +28,11 @@ questions.csv has no source column; tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
-with a known style; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
+with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
+A steps visual (a worked example) has steps with a title, an equation, rows and a citation; its equation, row labels and
+cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -80,7 +86,10 @@ QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
-SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")
+SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")  # no longer used: guides write their own step text
+TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topics/<slug>.md#anchor) in a guide
+# A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
+FIGURE = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?(?: (?:billion|million|thousand))?|\d+(?:\.\d+)?%")
 VISUAL_REF = re.compile(r"\{((?:data|derived)/[^}]+)\}")  # a row's value in a visual's text, filled by the site build
 BAR_STYLES = ("budgeted", "proposed", "estimate", "broad", "added", "part-1", "part-2", "part-3", "part-4")
 VISUAL_LINK = re.compile(r"\]\(([\w./-]+\.md)(#[\w-]+)?\)")  # [text](topics/<file>.md#heading) in a visual's text
@@ -134,6 +143,7 @@ def main():
     ap.add_argument("--measures", action="store_true", help="print RESEARCH.md's review measures")
     a = ap.parse_args()
     errors, warnings = [], []
+    guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
     if a.measures:
         return measures()
 
@@ -239,19 +249,22 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description"}, errors)
+                    check_front_matter(rel, meta, body, {"summary", "description"}, errors, warnings)
                     check_sections(rel, body_lines, news_text, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
-                    check_front_matter(rel, meta, body, {"description"}, errors)
+                    check_front_matter(rel, meta, body, {"description"}, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "guides"):
-                    check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors)
-                    check_guide(rel, meta, body, errors)
+                    check_front_matter(rel, meta, body, {"summary", "description", "topics"}, errors, warnings)
+                    guide_steps[rel] = check_guide(rel, meta, body, errors, warnings)
                 elif meta:
                     errors.append(
                         f"{rel}: only topic files, person profiles and guides may have front matter (.claude/rules/analysis.md rule 4)"
                     )
-                if SUMMARY_MARKER.search(text) and os.path.dirname(full) != os.path.join(ANALYSIS, "guides"):
-                    errors.append(f"{rel}: only guides place topic summaries (<!-- site: summary ... -->)")
+                if SUMMARY_MARKER.search(text):
+                    errors.append(
+                        f"{rel}: guides write their own step text and link the topic "
+                        "(adr/20261205-2242-guides-write-their-own-step-text.md)"
+                    )
             elif dirpath == DERIVED:
                 continue  # checked above
             elif full == UPDATES:
@@ -296,7 +309,7 @@ def main():
     if os.path.exists(os.path.join(ANALYSIS, "decisions.csv")):
         check_model(errors)
     if a.pr:
-        check_pr_update(a.pr, a.base, errors)
+        check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
     for w in sorted(set(warnings)):
         print("warn ", w)
@@ -412,7 +425,7 @@ def check_updates(rel, errors):
             errors.append(f"{rel}:{n}: kind must be one of {', '.join(sorted(UPDATE_KINDS))}")
 
 
-def check_pr_update(pr, base, errors):
+def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
     """Readers learn about new research from What's new, so a PR that changes what the site shows adds a row."""
     out = subprocess.run(
         ["git", "-C", ROOT, "diff", "--name-only", f"{base}...HEAD"], capture_output=True, text=True, check=False
@@ -420,9 +433,16 @@ def check_pr_update(pr, base, errors):
     if out.returncode:
         errors.append(f"--pr: git diff against {base} failed: {out.stderr.strip()}")
         return
+    names = out.stdout.split()
+    for rel, steps in sorted((guide_steps or {}).items()):  # a changed topic may leave a guide step out of date
+        for slug, heading in steps.items():
+            if f"analysis/topics/{slug}.md" in names and rel not in names:
+                warnings.append(
+                    f'guide {rel} step "{heading}" is built from topics/{slug}.md, which this PR changes; re-read the step'
+                )
     changed = [
         f
-        for f in out.stdout.split()
+        for f in names
         if (f.startswith("analysis/") and f not in NOT_READER_FACING) or f == "sources/news/index.jsonl"
     ]
     if changed and not any(r["pr"] == str(pr) for r in read_updates()[1]):
@@ -445,14 +465,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         errors.append(f"{rel}: description is {len(v['description'])} characters; search results show about {DESC_MAX}")
     cited = [("note", n) for n in v.get("notes", [])]  # (what, text) that must carry a citation
 
-    def value(ref, what="bar"):  # the number a ref points to, or None
-        if ref.startswith("derived/") and ":" in ref:
-            errors.append(f"{rel}: {what} {ref!r}: derived rows only have `value`; drop the `:column`")
-            return None
+    def value(ref, what="bar", column=None):  # the number a ref points to, or None; a bar's own column wins
         topic, _, did = ref[len("derived/") :].partition("/")
         row = derived.get(topic, {}).get(did) if ref.startswith("derived/") else data_rows.get(ref)
         try:
-            return Decimal((row or {}).get("value" if ref.startswith("derived/") else v.get("column")))
+            col = "value" if ref.startswith("derived/") else column or v.get("column") or "value"
+            return Decimal((row or {}).get(col))
         except (TypeError, ArithmeticError):
             errors.append(
                 f"{rel}: {what} {ref!r} doesn't point to a row with a number in it"
@@ -467,17 +485,24 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
 
     def refs_in(text):  # {data/...} and {derived/...} in text are filled from the rows by the site build
         for ref in VISUAL_REF.findall(text or ""):
-            value(ref, "text ref")
+            ref, _, spec = ref.partition("|")  # {...|<spec>}: how a steps visual shows the figure
+            row, _, column = ref.partition(":")  # {data/<file>/<id>:<column>}
+            if row.startswith("derived/") and column:
+                errors.append(f"{rel}: text ref {ref!r}: derived rows only have `value`; drop the `:column`")
+                continue
+            value(row, "text ref", column or None)
+            if spec and not re.fullmatch(r"[M#]?\d?", spec):
+                errors.append(f"{rel}: {{{ref}|{spec}}}: a display spec is decimals (2), millions (M2) or no unit (#)")
 
     if v.get("kind") in ("bars", "pie"):
         for n in v.get("notes", []):
             refs_in(n)
-        if not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a {v['kind']} visual needs a column and a unit")
+    if v.get("kind") == "pie" and (not v.get("column") or not v.get("unit")):
+        errors.append(f"{rel}: a pie visual needs a column and a unit")
     if v.get("kind") == "bars":
         bars = v.get("bars") or []
-        if not bars:
-            errors.append(f"{rel}: a bars visual needs bars")
+        if not bars or not v.get("unit") or not all(b.get("column") or v.get("column") for b in bars):
+            errors.append(f"{rel}: a bars visual needs a unit, bars, and a column (its own, or on each bar)")
         if "panels" in v:  # adr/20261202-2144-simpler-bar-charts.md: one comparison per chart
             errors.append(f"{rel}: bar charts have no panels; put the bars in `bars`")
         for b in bars:
@@ -487,10 +512,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for x in [b] + (b.get("parts") or []):
                 if x.get("style", "budgeted") not in BAR_STYLES:
                     errors.append(f"{rel}: bar {ref or label}: style must be one of {', '.join(BAR_STYLES)}")
-            total = value(ref) if ref else None  # a stacked bar may omit `ref`: its parts are shown without a total
+            total = (
+                value(ref, column=b.get("column")) if ref else None
+            )  # a stacked bar may omit `ref`: its parts are shown without a total
             if not ref and not b.get("parts"):
                 errors.append(f"{rel}: a bar with no `ref` needs `parts`")
-            parts = [value(x.get("ref", ""), "part") for x in b.get("parts") or []]
+            parts = [value(x.get("ref", ""), "part", x.get("column") or b.get("column")) for x in b.get("parts") or []]
             if any(not x.get("label") for x in b.get("parts") or []):
                 errors.append(f"{rel}: bar {ref or label}: every part needs a label")
             adds_up(f"bar {ref or label}: its parts", total, parts)
@@ -552,8 +579,84 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if x.get("open"):
                 continue  # a path no archived source confirms, drawn as open (the maintainer chose to keep it)
             cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
+    elif v.get("kind") == "steps":  # adr/20261205-0547-worked-example-steps-from-data-rows.md
+        if not v.get("steps"):
+            errors.append(f"{rel}: a steps visual needs steps")
+        table = v.get("table")  # a reference table collapsed under the steps: rows and a citation, no equation
+        if table is not None and not isinstance(table, dict):
+            errors.append(f"{rel}: table must be an object")
+            table = None
+        if table is not None and not table.get("summary"):
+            errors.append(f"{rel}: the table needs a summary, the line readers tap to open it")
+        for n, st in [*enumerate(v.get("steps") or [], 1)] + ([("table", table)] if table is not None else []):
+            if n != "table" and (not st.get("title") or not st.get("equation") or not st.get("rows")):
+                errors.append(f"{rel}: step {n} needs a title, an equation and rows")
+            if n == "table" and not st.get("rows"):
+                errors.append(f"{rel}: step table needs rows")
+            cited.append((f"step {n}", st.get("cite", "")))
+            cited += [(f"step {n} note", x) for x in st.get("notes", [])]
+            figures = list(st.get("equation", []))  # texts that show a figure only through a row
+            for row in st.get("rows", []):
+                if not row.get("label") or not (row.get("cells") or row.get("pending")):
+                    errors.append(
+                        f"{rel}: step {n}: a row needs a label and cells, or `pending` (why it has no figure)"
+                    )
+                if row.get("style", "") not in ("", "result", "final"):
+                    errors.append(f"{rel}: step {n}: a row's style is result or final")
+                figures += [row.get("label", "")] + list(row.get("cells", []))
+            bar = st.get("bar") or {}
+            for part in bar.get("parts", []):
+                if not part.get("label"):
+                    errors.append(f"{rel}: step {n}: every bar part needs a label")
+                value(part.get("ref", ""), "bar part")
+            if bar:
+                figures.append(bar.get("label", ""))
+            for t in figures + st.get("notes", []):
+                refs_in(t)
+            for t in figures:  # a typed figure can drift from its row; "from step 2" names a step
+                if re.search(r"\d", re.sub(r"\bstep \d+\b", "", VISUAL_REF.sub("", t))):
+                    errors.append(f"{rel}: step {n}: {t!r} types a number; fill it from a row with {{data/...}}")
+    elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
+        x, series = v.get("x") or [], v.get("series") or []
+        if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
+            errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
+        if len(x) < 3 or len(set(x)) != len(x):
+            errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
+        if not 1 <= len(series) <= 4:
+            errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        units = set()
+        for s in series:
+            label, points = s.get("label") or "", s.get("points") or []
+            if not label or len(label) > 24:
+                errors.append(
+                    f"{rel}: series {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                )
+            if len(points) != len(x):
+                errors.append(f"{rel}: series {label!r} has {len(points)} points for {len(x)} x labels")
+            if sum(p is not None for p in points) < 2:
+                errors.append(f"{rel}: series {label!r} needs at least 2 points")
+            for p in points:
+                if p is not None:
+                    value(p, "point", s.get("column"))
+                if str(p).startswith("derived/"):
+                    topic, _, did = p[len("derived/") :].partition("/")
+                    units.add((derived.get(topic, {}).get(did) or {}).get("unit"))
+            if None in points and not s.get("gap"):
+                errors.append(f"{rel}: series {label!r} has a gap (null point) and needs a `gap` note saying why")
+            if s.get("gap"):
+                refs_in(s["gap"])
+                cited.append((f"series {label!r} gap", s["gap"]))
+        if len(units) > 1:
+            errors.append(
+                f"{rel}: derived points mix units ({', '.join(sorted(map(str, units)))}); one chart, one unit"
+            )
+        for n in v.get("notes", []):
+            refs_in(n)
+        for gone in ("bars", "panels", "line", "annotation"):
+            if gone in v:
+                errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
     else:
-        errors.append(f"{rel}: kind must be bars, pie or flow")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow or steps")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
@@ -630,9 +733,39 @@ def check_glossary(rel, lines, glossary, warnings):
 
 # Search results cut a title at about 60 characters (ours gets " · Oregon Ed Trail") and a description at about 160
 TITLE_MAX, DESC_MAX = 55, 160
+SUMMARY_WORDS_MAX, SUMMARY_SENTENCE_WORDS_MAX = 40, 25  # STYLE.md "In short": about 35 words, 25 a sentence
+ABBREVIATIONS = re.compile(r"\b(?:Gov|Sen|Rep|Dr|St|No|U\.S|Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.$")
 
 
-def check_front_matter(rel, meta, body, required, errors):
+def summary_sentences(text):
+    """A summary's sentences: split at SENTENCE_END, but not after an abbreviation like "Gov." or "U.S."."""
+    out = []
+    for part in SENTENCE_END.split(" ".join(text.split())):
+        if out and ABBREVIATIONS.search(out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
+
+
+def check_summary_length(rel, summary, errors):
+    """Fail when a summary breaks STYLE.md's length rules (2 or 3 sentences, 25 words each, 40 in all)."""
+    sentences = summary_sentences(summary)
+    if len(sentences) not in (2, 3):
+        errors.append(f'{rel}: the summary has {len(sentences)} sentences; STYLE.md, "In short", asks for two or three')
+    for s in sentences:
+        if len(s.split()) > SUMMARY_SENTENCE_WORDS_MAX:
+            errors.append(
+                f'{rel}: summary sentence "{" ".join(s.split()[:5])} …" has {len(s.split())} words; '
+                f"at most {SUMMARY_SENTENCE_WORDS_MAX}"
+            )
+    if len(summary.split()) > SUMMARY_WORDS_MAX:
+        errors.append(
+            f"{rel}: the summary has {len(summary.split())} words; STYLE.md asks for about 35, at most {SUMMARY_WORDS_MAX}"
+        )
+
+
+def check_front_matter(rel, meta, body, required, errors, warnings):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
@@ -652,6 +785,8 @@ def check_front_matter(rel, meta, body, required, errors):
         errors.append(
             f"{rel}: description is {len(meta['description'])} characters; search results show about {DESC_MAX}"
         )
+    if isinstance(meta.get("summary"), str):
+        check_summary_length(rel, meta["summary"], errors)
     h1 = (re.search(r"^# (.+)$", body, re.MULTILINE) or [None, ""])[1].strip()
     title = meta.get("title", h1)
     if len(title) > TITLE_MAX:
@@ -661,18 +796,55 @@ def check_front_matter(rel, meta, body, required, errors):
         )
 
 
-def check_guide(rel, meta, body, errors):
-    """A guide's `topics` list is its steps' order; each topic's summary is placed once, in that order, by a marker."""
+def check_guide(rel, meta, body, errors, warnings):
+    """A guide's `topics` lists the topics its steps are built from, at most one per step, in step order. Each is linked in the
+    body, and the first links come in the list's order. Returns {topic: the `## ` step heading of its first link}."""
     topics = meta.get("topics", [])
     if not isinstance(topics, list):
         errors.append(f"{rel}: `topics` is a list (`topics:` then `  - <topic>` lines)")
-        return
+        return {}
     for t in topics:
         if not os.path.exists(os.path.join(ANALYSIS, "topics", f"{t}.md")):
             errors.append(f"{rel}: no topic {t} (analysis/topics/{t}.md)")
-    placed = SUMMARY_MARKER.findall(body)
-    if placed != topics or len(set(topics)) != len(topics):
-        errors.append(f"{rel}: summary markers {placed} must match `topics` {topics}: each once, in the same order")
+    if len(set(topics)) != len(topics):
+        errors.append(f"{rel}: `topics` {topics} lists a topic twice")
+    sections, heading = [], ""  # (heading, text) for each `## ` step
+    for line in body.split("\n"):
+        if line.startswith("## "):
+            heading = re.sub(r"\s*\{#[\w-]+\}\s*$", "", line[3:]).strip()
+            sections.append((heading, []))
+        elif sections:
+            sections[-1][1].append(line)
+    first = {}  # topic -> (index of its section, heading, text)
+    for k, (h, ls) in enumerate(sections):
+        text = "\n".join(ls)
+        for t in TOPIC_LINK.findall(text):
+            first.setdefault(t, (k, h, text))
+    for t in topics:
+        if t not in first:
+            errors.append(f"{rel}: topic {t} is listed in `topics` but the body doesn't link topics/{t}.md")
+    if [t for t in first if t in topics] != [
+        t for t in dict.fromkeys(topics) if t in first
+    ]:  # `first` is in body order
+        errors.append(f"{rel}: the first links to topics must come in the order of `topics` {topics}")
+    steps = {}
+    for t in topics:
+        if t not in first:
+            continue
+        steps[t] = first[t][1]
+        topic_path = os.path.join(ANALYSIS, "topics", f"{t}.md")
+        if not os.path.exists(topic_path):
+            continue
+        # whole figures, whitespace normalized on both sides, so "13%" or "$50" on the page can't stand in for "3%" or "$5"
+        on_page = set(FIGURE.findall(" ".join(open(topic_path, encoding="utf-8").read().split())))
+        prose = TAG_RE.sub("", first[t][2])
+        prose = " ".join(re.sub(r"\]\([^)]*\)", "]", prose).split())  # link targets
+        for fig in dict.fromkeys(FIGURE.findall(prose)):
+            if fig not in on_page:
+                warnings.append(
+                    f'{rel}: step "{first[t][1]}": {fig} isn\'t on topics/{t}.md; check the figure still matches the topic'
+                )
+    return steps
 
 
 def check_sections(rel, lines, news_text, errors, warnings):

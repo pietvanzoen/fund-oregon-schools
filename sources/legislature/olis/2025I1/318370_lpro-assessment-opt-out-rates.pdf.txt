@@ -1,0 +1,456 @@
+Preliminary Findings: Oregon K-12
+Summative Assessment Participation
+PREPARED FOR: House Interim Committee on Education
+DATE: December 1, 2026
+BY: Monica Cox, LPRO Senior Research Analyst
+Derek Rury, Assistant Professor at Oregon State University School of Public Policy
+
+Background: Oregon K-12 Summative Assessment
+“Opt-Out” Policy
+In 2015, the legislature passed House Bill 2655, which:
+•
+
+Allowed a parent to excuse a student or an adult student to excuse themselves from statewide
+summative assessments each year by submitting a form
+
+•
+
+Required school districts to give parents a form explaining the purpose of assessments and their
+right to excuse their student from testing by submitting a completed form
+
+•
+
+Sunset these provisions in 2021
+
+In 2021, the legislature passed Senate Bill 602, repealing the sunset.
+
+Background: Participation Rate Thresholds
+According to the Oregon Department of Education (ODE):1
+• Proficiency rates are reflective of schools or student groups when assessment participation rates
+are high (e.g., above 95%).
+• There is less certainty about how representative proficiency rates are of all students in a school or
+a student group when participation rates are lower.
+Federal guidelines under the Every Student Succeeds Act of 2015 (ESSA) require a minimum
+95% participation rate among all students and within all student groups.2
+ODE’s standard is a minimum 80% participation rate, based on recommendations from its
+Assessment and Accountability Technical Advisory Committee in 2021.3
+1 Oregon Department of Education, “2020–2021 Statewide Assessment Results: Interpreting the Results,” accessed November 5, 2026, https://www.oregon.gov/ode/schools-and-
+
+districts/reportcards/reportcards/Pages/Statewide-Assessment-Results-2021.aspx.
+
+2 Oregon Department of Education, “Oregon’s Consolidated State Plan Under the Every Student Succeeds Act,” August 30, 2017, https://www.oregon.gov/ode/rules-and-
+
+policies/ESSA/Documents/APPROVED%20OR_ConsolidatedStateplan8-30-17.pdf.
+
+3 Oregon Department of Education, “2025 Oregon State Test Results Data Visualizations,” September 2025, 8, https://www.oregon.gov/ode/educator-
+
+resources/assessment/Documents/2025_Oregon_State_Test_Results_Visualizations.pdf; Oregon Department of Education, “Oregon TAC Webinar Meeting Summary for June 18, 2021,”
+unpublished draft version, June 22, 2021, 2.
+
+Preliminary Findings
+
+Research Questions
+1. What share of eligible students participated in statewide assessments, by student grade
+and year?
+2. What is the range of possible proficiency rates if all eligible students participated?
+3. How do participation rates differ by student group?
+4. What do participation patterns mean for statewide, district, and student group
+proficiency rates?
+
+Research Question #1
+What share of eligible students participated in
+statewide assessments, by student grade and year?
+
+English Language Arts
+(ELA) participation
+trends by grade
+• Participation falls with
+grade level and is lowest
+in grade 11.
+• Participation has been
+lower since the pandemic.
+
+100%
+
+97%
+96%
+
+90%
+89%
+
+96%
+96%
+90%
+
+96%
+
+96%
+
+96%
+93%
+
+94%
+88%
+
+94%
+
+86%
+
+94%
+
+94%
+
+94%
+
+94%
+88%
+
+86%
+
+89%
+
+88%
+
+89%
+
+Grade 3
+Grade 8
+
+80%
+COVID-19
+pandemic
+
+71%
+
+70%
+
+• Math participation trends
+are similar.
+
+72%
+
+73%
+
+Grade 11
+
+Opt-out policy
+implemented
+60%
+60%
+
+50%
+
+2014–15 2015–16 2016–17 2017–18 2018–19 2019–20 2020–21 2021–22 2022–23 2023–24 2024–25
+
+Source: Legislative Policy and Research Office.
+Data: Oregon Department of Education, State and District Level English Language Arts Assessment Group Reports, 2014–2015 to 2024–2025.
+
+Research Question #2
+What is the range of possible
+proficiency rates if all eligible students participated?
+
+Possible range of ELA
+proficiency rates if all
+eligible students
+participated, 2024–2025
+• Grade 11 is the least
+certain; the rate for all
+students could be
+anywhere from 32% to
+60%.
+• Grades 3 through 6 are
+the most certain, with
+ranges of about 8 points.
+
+Minimum
+proficiency rate
+
+Grade 3
+
+Reported
+proficiency rate
+
+37.2%
+
+Grade 4
+
+38.9%
+
+Grade 5
+38.1%
+
+Grade 7
+
+39.6%
+
+Grade 8
+Grade 11
+
+40.3%
+
+36.5%
+
+32.2%
+
+The 3rd grade ELA proficiency rate
+was 40.3% in 2024–2025. If all
+eligible students had participated,
+the proficiency rate would have been
+between 37.2% and 44.8%.
+
+44.8%
+
+42.1%
+
+46.5%
+46.7%
+
+43.2%
+
+Grade 6
+
+Maximum
+proficiency rate
+
+41.7%
+44.2%
+41.6%
+44.4%
+
+50.8%
+
+46.7%
+
+50.0%
+
+48.6%
+
+59.8%
+
+Source: Legislative Policy and Research Office.
+Data: Oregon Department of Education, State and District Level English Language Arts Assessment Group Reports, 2024–2025.
+Note: Minimum proficiency rate assumes that all students who did not test or tested without a score were not proficient. Maximum proficiency rate assumes they were
+proficient.
+
+Possible range of math
+proficiency rates if all
+eligible students
+participated, 2024–2025
+• Grade 11 is the least
+certain; the rate for all
+students could be
+anywhere from 14% to
+44%.
+• Grades 3 through 6 are
+the most certain, with
+ranges of about 8 points.
+
+Minimum
+proficiency rate
+
+Grade 3
+
+37.0%
+
+Grade 4
+
+34.0%
+
+Grade 5
+
+28.9%
+
+Grade 6
+
+26.6%
+
+Grade 7
+
+28.0%
+
+Grade 8
+Grade 11
+
+Reported
+proficiency rate
+
+25.2%
+
+14.1%
+
+20.3%
+
+31.3%
+
+29.3%
+31.5%
+28.9%
+
+40.1%
+
+36.9%
+
+Maximum
+proficiency rate
+
+44.9%
+
+41.9%
+
+36.7%
+
+35.7%
+The 8th grade math proficiency
+rate was 28.9% in 2024–2025.
+If all eligible students had
+participated, the proficiency rate
+would have been between 25.2%
+and 38.1%.
+
+39.2%
+
+38.1%
+
+44.4%
+
+Source: Legislative Policy and Research Office.
+Data: Oregon Department of Education, State and District Level Math Assessment Group Reports, 2024–2025.
+Note: Minimum proficiency rate assumes that all students who did not test or tested without a score were not proficient. Maximum proficiency rate assumes they were
+proficient.
+
+Research Question #3
+How do participation rates differ by student group?
+
+Participation rates differ by student group.
+Students with disabilities have
+lower participation rates than
+other students.
+Student group
+
+Students experiencing poverty
+have similar participation rates to
+other students in early grades and
+lower participation in later grades.
+
+English learners have higher
+participation rates than other
+students in early grades;
+participation rates for later grades
+are not available.
+
+Students experiencing poverty
+100%
+
+English learners
+100%
+
+All other students
+
+Students with disabilities
+100%
+
+90%
+
+90%
+
+90%
+
+80%
+
+80%
+
+80%
+
+74%
+70%
+
+74%
+71%
+
+70%
+
+97%
+93%
+
+70%
+
+66%
+60%
+
+3rd
+
+4th
+
+5th
+
+6th
+
+7th
+
+8th 11th grade
+
+60%
+
+3rd
+
+4th
+
+5th
+
+6th
+
+7th
+
+8th 11th grade
+
+60%
+
+3rd
+
+4th
+
+5th
+
+6th
+
+7th
+
+8th 11th grade
+
+Source: Legislative Policy and Research Office.
+Data: Oregon Department of Education, State and District Level English Language Arts Assessment Group Reports, 2024–2025.
+Note: Participation rates are not available for English learners in grades 6, 7, 8, and 11 due to data suppression. ELA participation rates are shown; math patterns are similar.
+
+Research Question #4
+What do participation patterns mean for statewide,
+district, and student group proficiency rates?
+
+How to study the relationship between nonparticipation and
+proficiency rates at the district level?
+Given the structure of the publicly available participation and proficiency rates data, we can study
+three possibilities:
+1. No pattern in which students opt out: students who do not participate in assessments would
+score like those who do
+2. Pattern within schools: students who do not participate would score differently from the
+students who do within their same school
+3. Pattern between schools: students who do not participate are concentrated in schools that
+score higher or lower than other schools
+Our attempt: Assume there is no pattern within schools and study patterns between schools
+
+Published statewide, school-level, and district-level data cannot show
+whether lower participation increases or decreases proficiency rates.
+• Among student groups with lower participation rates, some have lower proficiency rates than the
+other students in their districts, and some have higher rates.
+• Under one scenario (assuming student groups perform like their peers), there is little change to
+district or statewide results.
+• Pre-pandemic proficiency rates do not predict post-pandemic nonparticipation.
+• An analysis of longitudinal student-level data could show whether lower participation rates affect
+proficiency rates.
+
+Read the Issue Brief (forthcoming)
+An Issue Brief with additional information is in development and will be published soon on
+LPRO’s publications webpage: https://www.oregonlegislature.gov/lpro/Pages/researchanalysis.aspx
+
+Questions?
+
+

@@ -128,7 +128,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/ok.md",
-            "---\nsummary: >\n  About 4% of students.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
             "## Analysis\n\nAbout 22,100 students, about 4% (our sum [DER:t/n] [DER:t/share]).\n\n"
             "## What the sources say\n\n- The fund is $13 billion\n  [SRC:gov/test_page.html].\n\n"
             "| Bill | Fund |\n|---|---|\n| State | $13 billion [SRC:gov/test_page.html] |\n\n"
@@ -149,7 +149,7 @@ class CheckCitations(ArchiveTest):
         # front matter shifts the body down 6 lines; reported line numbers stay the file's
         self.write(
             "analysis/topics/bad.md",
-            "---\nsummary: >\n  Short [SRC:gov/test_page.html].\ndescription: Bad.\ntags: Bad\n---\n"
+            "---\nsummary: >\n  Short [SRC:gov/test_page.html]. Two.\ndescription: Bad.\ntags: Bad\n---\n"
             "# Bad, with a page title far too long to show whole in search results\n\n## Analysis\n\n"
             "No citation needed here.\n\n## What the sources say\n\n- No citation here.\n"
             "- Analysis: inference [SRC:gov/test_page.html].\n- It is $14 billion [SRC:gov/test_page.html].\n\n"
@@ -268,41 +268,116 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
     def test_guides(self):
-        # a guide's topics list sets the order; each summary is placed once by a marker; other files keep no front matter
-        topic = "---\nsummary: >\n  S.\ndescription: >\n  D.\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        # a guide's topics list is its steps' order; each topic is linked in the body, first links in that order;
+        # a marker is an error; a step figure missing from its topic warns; other files keep no front matter
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic.format("A"))
         self.write("analysis/topics/b.md", topic.format("B"))
-        head = "---\nsummary: >\n  S.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
-        self.write(
-            "analysis/guides/g.md",
-            head + "<!-- site: summary a -->\n\nJoin [SRC:gov/test_page.html].\n\n<!-- site: summary b -->\n",
+        head = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
+        good = (
+            head + "## One\n\nCosts $5 million [SRC:gov/test_page.html]; see [A](topics/a.md#x).\n\n"
+            "## Two\n\nSee [B](topics/b.md) [SRC:gov/test_page.html].\n"
         )
+        self.write("analysis/guides/g.md", good)
         r = self.run_tool("check_citations.py")
-        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
-        self.write(
-            "analysis/guides/g.md",
-            head.replace("  - b", "  - b\n  - c") + "<!-- site: summary b -->\n<!-- site: summary a -->\n",
-        )
-        self.write("analysis/x.md", "---\nk: v\n---\n# X\n")
+        assert r.returncode == 0 and not [x for x in r.stdout.splitlines() if "isn't on topics" in x], r.stdout
+        # a figure not on the topic page warns (tags and link targets are ignored); it doesn't fail
+        self.write("analysis/guides/g.md", good.replace("Costs $5 million", "Costs $7 million and 12%"))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 3, out
-        assert "g.md: no topic c" in out and "must match `topics`" in out and "x.md: only topic files" in out, out
-        # topics as a plain value, a topic listed twice, a list where text goes, a marker outside guides
+        assert r.returncode == 0 and out.count("isn't on topics/a.md") == 2, out
+        assert 'step "One": $7 million isn\'t on topics/a.md' in out and "12% isn't on topics/a.md" in out, out
+        # whole figures only: "$50" and "13%" on the page don't cover "$5" and "3%"; a figure wrapped across lines matches
+        self.write("analysis/topics/a.md", topic.format("A").replace("$5 million", "$5\nmillion, $50 and 13%"))
+        self.write("analysis/guides/g.md", good.replace("Costs $5 million", "Costs $5 million, $5 and 3%"))
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("isn't on topics/a.md") == 2 and "$5 isn't" in out and "3% isn't" in out, out
+        self.write("analysis/topics/a.md", topic.format("A"))
+        # a marker is an error anywhere; an unlinked topic; links out of order; an unknown topic
+        self.write("analysis/guides/g.md", good + "\n<!-- site: summary a -->\n")
+        self.write("analysis/x.md", "---\nk: v\n---\n# X\n\n<!-- site: summary a -->\n")
+        self.write("analysis/guides/h.md", head.replace("  - b", "  - b\n  - c") + "## One\n\nSee [A](topics/a.md).\n")
         self.write(
-            "analysis/guides/g.md", head.replace("topics:\n  - a\n  - b", "topics: a") + "<!-- site: summary a -->\n"
+            "analysis/guides/i.md",
+            head + "## One\n\nSee [B](topics/b.md).\n\n## Two\n\nSee [A](topics/a.md).\n",
         )
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 7, out
+        assert "g.md: guides write their own step text" in out and "x.md: guides write their own step text" in out, out
+        assert "x.md: only topic files" in out and "h.md: no topic c" in out, out
+        assert "h.md: topic b is listed in `topics` but the body doesn't link topics/b.md" in out, out
+        assert "h.md: topic c is listed" in out and "i.md: the first links to topics must come in the order" in out, out
+        # topics as a plain value, a topic listed twice, a list where text goes
+        self.write("analysis/x.md", "X\n")
+        self.write("analysis/guides/g.md", head.replace("topics:\n  - a\n  - b", "topics: a") + "## One\n")
         self.write(
             "analysis/guides/h.md",
             head.replace("  - b", "  - a").replace("description: >\n  D.", "description:\n  - D.")
-            + "<!-- site: summary a -->\n<!-- site: summary a -->\n",
+            + "## One\n\n[A](topics/a.md)\n",
         )
-        self.write("analysis/x.md", "<!-- site: summary a -->\n")
+        self.write("analysis/guides/i.md", good)
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 4, out
-        assert "g.md: `topics` is a list" in out and "h.md: summary markers" in out, out
-        assert "h.md: the description is text" in out and "x.md: only guides place topic summaries" in out, out
+        assert r.returncode == 1 and out.count("ERROR") == 3, out
+        assert "g.md: `topics` is a list" in out and "h.md: `topics` ['a', 'a'] lists a topic twice" in out, out
+        assert "h.md: the description is text" in out, out
+
+    def test_guide_changed_topic_warning(self):
+        # --pr: a PR that changes a listed topic and not its guide warns, naming the step; warnings don't fail the run
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# A\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        self.write("analysis/topics/a.md", topic)
+        self.write(
+            "analysis/guides/g.md",
+            "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n---\n# G\n\n## One {#one}\n\nSee [A](topics/a.md) [SRC:gov/test_page.html].\n",
+        )
+        self.write("analysis/a.md", "x [SRC:gov/test_page.html]\n")
+        self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
+        git = ["git", "-C", self.root, "-c", "user.email=t@t", "-c", "user.name=t"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        subprocess.run(git + ["checkout", "-qb", "pr"], check=True)
+        self.write("analysis/topics/a.md", "- G [SRC:gov/test_page.html]\n", mode="a")
+        self.write("analysis/updates.csv", "2026-11-22,More,a.md,7,correction\n", mode="a")
+        subprocess.run(git + ["commit", "-qam", "topic"], check=True)
+        r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
+        want = (
+            'guide analysis/guides/g.md step "One" is built from topics/a.md, which this PR changes; re-read the step'
+        )
+        assert r.returncode == 0 and want in r.stdout, r.stdout
+        assert want not in self.run_tool("check_citations.py").stdout  # only with --pr
+        self.write("analysis/guides/g.md", "More.\n", mode="a")
+        subprocess.run(git + ["commit", "-qam", "guide"], check=True)
+        r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
+        assert r.returncode == 0 and want not in r.stdout, r.stdout
+
+    def test_summary_length_errors(self):
+        # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
+        topic = "---\nsummary: >\n  {}\ndescription: >\n  D.\n---\n# T\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        good = (
+            "The Education Stability Fund is one of Oregon's two savings accounts, with about $1.3 billion. "
+            "Lawmakers can spend its balance only with a three-fifths vote plus an economic trigger, a downturn "
+            "condition in the constitution, or a governor's emergency."
+        )
+        words = lambda n: " ".join(["word"] * n)
+        cases = {
+            "good": (good, ""),
+            "gov": ("Gov. Tina Kotek signed it. The fund holds money.", ""),
+            "one": ("The fund holds money.", "has 1 sentences"),
+            "long": (f"Short one. A {words(29)}.", "has 30 words"),
+            "total": (f"A {words(14)}. B {words(14)}. C {words(14)}.", "has 45 words"),
+        }
+        for name, (summary, _) in cases.items():
+            self.write(f"analysis/topics/{name}.md", topic.format(summary))
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and "3 errors" in out, out
+        for name, (_, warn) in cases.items():
+            lines = [x for x in out.splitlines() if f"{name}.md" in x and "summary" in x]
+            assert bool(lines) == bool(warn) and all(warn in x for x in lines[:1]), (name, lines)
+        assert 'summary sentence "A word word word word …"' in out, out
+        assert not any("gov.md" in x and "summary" in x for x in out.splitlines()), out
 
     def test_visual_bars(self):
         # styles, a stacked bar's parts, cited bar notes and chart notes, {ref} text filled from rows; no panels, lines or
@@ -314,7 +389,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/t.md",
-            "---\nsummary: >\n  T.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
+            "---\nsummary: >\n  T. U.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
             "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
         )
         ok = {
@@ -384,6 +459,150 @@ class CheckCitations(ArchiveTest):
         assert "derived rows only have `value`; drop the `:column`" in out, out
         assert "bar data/h/t: its parts add up to 1.3, not 1.5" in out, out  # 1.0 + 0.3, off by 0.2
         assert "bar data/h/t: every part needs a label" in out and "bar data/h/t note has no citation" in out, out
+
+    def test_visual_bar_own_column(self):
+        # a bar's own `column` is read instead of the visual's; the visual needs none if every bar names one
+        self.write("analysis/data/y.csv", "id,a,b,source\nr,1,2,[SRC:gov/test_page.html]\n")
+        bar = lambda col: {"ref": "data/y/r", "label": "L", "group": "G", "column": col}
+        visual = lambda bars, **kw: self.write(
+            "analysis/visuals/own.json",
+            json.dumps(dict(id="own", kind="bars", title="T", description="D", unit="$", bars=bars, **kw)),
+        )
+        visual([bar("a"), bar("b")])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        visual([bar("a")], notes=["{data/y/r:b} [SRC:gov/test_page.html]"])  # a text ref may name a column
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        visual([bar("a")], notes=["{data/y/r:zz} [SRC:gov/test_page.html]"])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "text ref 'data/y/r'" in r.stdout, r.stdout
+        visual([bar("a"), bar("nope")])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "doesn't point to a row with a number" in r.stdout, r.stdout
+        visual([bar("a"), {"ref": "data/y/r", "label": "L", "group": "G"}])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1 and "needs a unit, bars, and a column" in r.stdout, r.stdout
+        visual([{"ref": "data/y/r", "label": "L", "group": "G"}], column="b")
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+
+    def test_visual_steps(self):
+        # a worked example: figures only through rows, with a display spec; rows have cells or `pending`; steps cited
+        self.write("analysis/data/w.csv", "id,value,unit,source\na,1500.5,$,[SRC:gov/test_page.html]\n")
+        step = {
+            "title": "T",
+            "equation": ["A", "×", "B", "=", "C"],
+            "cite": "[SRC:gov/test_page.html]",
+            "rows": [
+                {"label": "Amount", "cells": ["× {data/w/a|M2}"]},
+                {"label": "Grant", "pending": "not published yet", "style": "final"},
+            ],
+            "notes": ["About {data/w/a|0} [SRC:gov/test_page.html]."],
+            "bar": {"label": "{data/w/a}", "parts": [{"label": "S", "ref": "data/w/a"}]},
+        }
+        visual = lambda steps: self.write(
+            "analysis/visuals/s.json",
+            json.dumps({"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": steps}),
+        )
+        visual([step])
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        table = {
+            "summary": "S",
+            "rows": [{"label": "W", "cells": ["{data/w/a}", "varies"]}],
+            "cite": "[SRC:gov/test_page.html]",
+        }
+        self.write(
+            "analysis/visuals/s.json",
+            json.dumps({"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": [step], "table": table}),
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad_table = {"rows": [{"label": "Typed 1.00", "cells": ["x"]}]}
+        self.write(
+            "analysis/visuals/s.json",
+            json.dumps(
+                {"id": "s", "kind": "steps", "title": "T", "description": "D", "steps": [step], "table": bad_table}
+            ),
+        )
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 3, out
+        assert "the table needs a summary" in out and "step table has no citation" in out, out
+        assert "step table: 'Typed 1.00' types a number" in out, out
+        bad_rows = [{"label": "Typed $25"}, {"label": "L", "cells": ["{data/w/a|K}", "{data/w/gone}"], "style": "big"}]
+        visual([dict(step, cite="", rows=bad_rows, notes=["Uncited."], bar={"parts": [{"ref": "data/w/a"}]})])
+        r = self.run_tool("check_citations.py")
+        out = r.stdout
+        assert r.returncode == 1 and out.count("ERROR") == 8, out
+        assert "step 1: a row needs a label and cells, or `pending`" in out, out
+        assert "step 1: 'Typed $25' types a number" in out and "step 1: a row's style is result or final" in out, out
+        assert "a display spec is decimals (2), millions (M2) or no unit (#)" in out, out
+        assert "text ref 'data/w/gone' doesn't point to a row" in out, out
+        assert "s.json: step 1 has no citation" in out and "s.json: step 1 note has no citation" in out, out
+        assert "step 1: every bar part needs a label" in out, out
+
+    def test_visual_line(self):
+        # one point per x label, each a row or null (a gap, which needs a cited `gap` note); 1-4 series; one unit
+        # (adr/20261205-1430-line-charts.md)
+        self.write(
+            "analysis/data/y.csv", "id,v,w,source\na,1,4,[SRC:gov/test_page.html]\nb,2,5,[SRC:gov/test_page.html]\n"
+        )
+        self.write(
+            "analysis/derived/z.csv",
+            "id,value,unit,kind,label,method,inputs,assumptions\nm,3,$M,derived,M,a + b,data/y.csv,\n"
+            "p,30,%,derived,P,m / 10,data/y.csv,\n",
+        )
+        ok = {
+            "id": "ok",
+            "kind": "line",
+            "title": "T",
+            "description": "D",
+            "column": "v",
+            "unit": "million",
+            "x_label": "Year",
+            "x": ["1", "2", "3"],
+            "series": [
+                {"label": "L", "points": ["data/y/a", "data/y/b", "derived/z/m"]},
+                {
+                    "label": "W",
+                    "column": "w",
+                    "points": ["data/y/a", None, "data/y/b"],
+                    "gap": "None for 2 [SRC:gov/test_page.html].",
+                },
+            ],
+            "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        no_gap_note = {"label": "W", "column": "w", "points": ["data/y/a", None, "data/y/b"]}
+        lonely = {"label": "One", "points": ["data/y/a", None, None], "gap": "Uncited."}
+        short = {"label": "S" * 25, "points": ["data/y/a", "data/y/nope"]}
+        mixed = {"label": "P", "points": ["derived/z/m", "derived/z/p", "derived/z/m"]}
+        visual(dict(ok, id="bad", x=["1", "1", "3"], bars=[], series=[no_gap_note, lonely, short, mixed]))
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1, r.stdout
+        for msg in (
+            "bad.json: a line visual needs at least 3 x labels, none repeated",
+            "series 'W' has a gap (null point) and needs a `gap` note",
+            "series 'One' needs at least 2 points",
+            "series 'One' gap has no citation",
+            f"series '{'S' * 25}' needs a label of at most 24 characters",
+            f"series '{'S' * 25}' has 2 points for 3 x labels",
+            "point 'data/y/nope' doesn't point to a row with a number",
+            "derived points mix units ($M, %)",
+            "a line chart has no `bars`",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        visual(dict(ok, id="bad", x_label=""))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
 
     def test_visual_pie(self):
         # groups inside, slices outside; slices add up to their group and groups to the total, within rounding
