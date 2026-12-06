@@ -14,21 +14,28 @@ on:
       - "Makefile"
       - "ruff.toml"
       - ".gitattributes"
-permissions:
-  pull-requests: write
+permissions: {}  # the request uses COPILOT_REVIEW_TOKEN, not the Actions token
 jobs:
   request:
     # Fork PRs get a read-only token, so the request would fail; drafts wait for ready_for_review.
     if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
+      # A Copilot review is billed to whoever requests it, so the request needs the token of a user with a Copilot
+      # seat: GitHub silently drops requests made with the Actions token or a bot account (tested on PR #329).
       - name: Request Copilot review unless it was already requested or given
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.COPILOT_REVIEW_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
-          BOT: copilot-pull-request-reviewer[bot]
+          # REST shows the reviewer as copilot-pull-request-reviewer[bot] in reviews; requests may list it as Copilot
+          IS_COPILOT: 'test("copilot"; "i")'
         run: |
-          done=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews?per_page=100" --jq "[.[] | select(.user.login == \"$BOT\")] | length")
-          asked=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" --jq "[.users[] | select(.login == \"$BOT\")] | length")
+          if [ -z "$GH_TOKEN" ]; then echo "::notice::No COPILOT_REVIEW_TOKEN secret; skipping"; exit 0; fi
+          api="repos/$GITHUB_REPOSITORY/pulls/$PR"
+          done=$(gh api "$api/reviews?per_page=100" --jq "[.[] | select(.user.login | $IS_COPILOT)] | length")
+          asked=$(gh api "$api/requested_reviewers" --jq "[.users[] | select(.login | $IS_COPILOT)] | length")
           if [ "$done" != 0 ] || [ "$asked" != 0 ]; then echo "Copilot already reviewed or was asked"; exit 0; fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" -f "reviewers[]=$BOT"
+          got=$(gh api -X POST "$api/requested_reviewers" -f "reviewers[]=copilot-pull-request-reviewer[bot]" \
+            --jq "[.requested_reviewers[] | select(.login | $IS_COPILOT)] | length")
+          # GitHub answers 200 even when it drops the request, so check Copilot is now listed
+          if [ "$got" = 0 ]; then echo "::error::GitHub dropped the request: the token's user needs a Copilot seat"; exit 1; fi
