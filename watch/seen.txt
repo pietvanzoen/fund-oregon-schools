@@ -162,3 +162,55 @@ changed:reference/fred/cpiaucns.txt@2026-12-02T20:11:06+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-11-24T01:46:16+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-01T04:49:52+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-02T20:03:39+00:00
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-rob-frank-as-harney-county-judge
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-in-honor-of-fire-chief-george-martin
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-to-half-staff-in-honor-of-charlie-kirk
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-to-half-staff-in-remembrance-of-rosalynn-carter-76395
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-pauses-work-on-requests-for-state-land-to-support-new-data-centers
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-releases-2025-2027-budget-urges-building-on-progress
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-solicits-applications-to-fill-tillamook-county-district-attorney-vacancy
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-takes-action-to-protect-student-mental-health-and-increase-student-outcomes
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-unveils-2027–2029-recommended-budget
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/student-feedback-shows-promise-for-governor-koteks-cell-phone-free-school-policy
+item:https://www.oregonlegislature.gov/broadman/PressReleases/NewTaxCreditforOregonEmpoloyers.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/After Advocacy from Rep. Javadi, FEMA Releases $14.6 Million for Columbia Memorial Hospital Expansion.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/House Democrats Learn More About Corporate Price Tricks That Cost Oregonians More, Will Bring Legislation in 2027 Session.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/House Democrats Respond to Increase in Immigration Arrests Outside Big-Box Stores and Supermarkets.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/Oregon Democrats to Examine Affordability, Workforce Development, and Health Care Access as Federal Cuts Hit Home.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/Oregon House Democrats Share Results of “Outcomes Reviews,” A New Way to Measure Laws’ Impact.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/Oregon Lawmakers Stand With Student Survivors as Campus Sexual Assault Reports Highlight Need for Continued Action.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/Oregon’s Vote-By-Mail System Remains Secure.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/State Investments Have Permanently Housed 1,800 People in Central Oregon.pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/State Lawmakers Warn Trump Budget Law Will Strip Health Coverage from Hundreds of Thousands (1).pdf
+item:https://www.oregonlegislature.gov/housedemocrats/Documents/Warren, Hoyle, Wyden, Merkley, Ocasio-Cortez, Subramanyam Introduce Legislation Modeled on Oregon’s First-in-the-Nation Law to Block Corporate Takeovers of Medical Practices.pdf
+item:https://www.oregonlegislature.gov/houserepublicans/Documents/2026-11-18--revenue-forecast-release-DRAFT.pdf
+item:https://www.oregonlegislature.gov/linthicumd/PressReleases/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Central Oregon Senators Mourn Tragedy at Local Elementary School.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Legislative Committees This Week Explore Ways to Make Life Better for All Oregonians.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Democrats Envision a Better Future for Healthcare Access.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Get Set for More Progress on Job Growth, Affordable Housing, and Disability Justice.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Unite Around Leadership Team for 2027 Legislative Session.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Honors Contributions of Retiring Senator Jeff Golden (D - Rogue Valley).pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Majority Leader Responds to Increased ICE Activity in Oregon.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Majority Leader Responds to Supreme Court Ruling Against Trump Administration Meddling in Mail-in-Voting.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Supreme Court Decision Validates Gun-Purchase Background Checks and Limits on Magazine Capacity.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/PRESS RELEASE_Oregon Legislative Leaders Condemn Intimidation and Violence, Call for Respectful Civic Engagement_08 09 26.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Senate Majority Leader Kayse Jama Will Not Seek Reelection as Caucus Leader.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Senate Majority Leader Says Our Strongest Future Has All Oregonians Sharing in Rising Prosperity.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Senators Honor Dedication and Achievements of Sen Janeen Sollman (D - Hillsboro).pdf
+item:https://www.oregonlegislature.gov/senaterepublicans/Documents/2026-11-18 Strong Stock Market Is No Substitute for a Strong Oregon Economy.pdf
+item:https://www.oregonlegislature.gov/senaterepublicans/Documents/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
+item:https://www.oregonlegislature.gov/senaterepublicans/Documents/2026-12-2 Tyranny of the Majority Following Gas Tax Defeat, Democrats Seek Greater Control Over Citizen Referendums.pdf
+item:https://www.oregonlegislature.gov/senaterepublicans/Documents/2026-8-26 Revenue Forecast Proves Oregon Can’t Afford to Keep Losing Businesses and Jobs.pdf
+item:https://www.oregonlegislature.gov/senaterepublicans/Documents/2026-8-9 Senate Republican Leader Bruce Starr Responds to Incident Involving Senator Janeen Sollman.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/2026-8-17 CSG Toll.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/AG Medicaid Lawsuit.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/Applauds Coordinated Federal–Local Crackdown on Fentanyl Trafficking.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/CSG Shared State Legislation Committee.pdf
+item:https://www.oregonlegislature.gov/smithd/Documents/November Revenue Forecast.pdf
+item:https://www.oregonlegislature.gov/starr/PressReleases/2026-11-18 Strong Stock Market Is No Substitute for a Strong Oregon Economy.pdf
+item:https://www.oregonlegislature.gov/starr/PressReleases/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
+item:https://www.oregonlegislature.gov/wagner/Documents/News_release_OregonSenatePresidentRobWagner_StatementOnRevenueForecast_8_26_26.pdf
