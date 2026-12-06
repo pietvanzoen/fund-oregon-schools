@@ -37,7 +37,9 @@ The office's figures for the last two years, 2023-24 and 2024-25, are estimates
 The office's table measures the share two ways. Before 1991-92 it compares state aid with what districts spent on
 operations; from 1991-92 it compares the State School Fund with the formula's state and local revenue, which leaves
 out federal money [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. In 1991-92, the one year with both, they differ by
-about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The office's own summary
+about one percentage point: 35.6% and 34.4% [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
+
+The office's own summary
 says the share rose from about 30% before Measure 5 to about 70% after Measure 50
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59]; the table has 70.3% for 1998-99 and an estimated 67.1% for 2024-25
 [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]. The Oregon Encyclopedia's 70.6% for 1998-99 doesn't match the table,
@@ -53,8 +55,8 @@ Education Appropriation. It lists the two measures first among causes of slow re
 above the other causes it names [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
 The committee found the state's 2011-13 appropriation for K-12, $5.71 billion, was 65% of the $8.75 billion the
-Quality Education Model estimated the state needed to spend for 90% of Oregon students to meet the state's academic
-standards, or $3.04 billion less. It called the amount "insufficient"
+Quality Education Model estimated the state needed to spend, or $3.04 billion less. The model's figure is for 90% of
+Oregon students to meet the state's academic standards. It called the amount "insufficient"
 [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.13]. The report says every earlier report of its
 kind found funding insufficient because of "inadequate revenue growth and rapid cost increases" [SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14].
 
