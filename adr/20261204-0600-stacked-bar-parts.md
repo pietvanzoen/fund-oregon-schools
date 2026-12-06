@@ -24,5 +24,11 @@ with its printed parts. The text version showed only a stacked bar's total, thou
 - **A derive row for each total**: honest, but a row per bar for a sum the renderer can do.
 - **Reuse the meaningful styles**: no code, but they mislead.
 
+## Amended 2026-12-06 (#335)
+Rule 4 said every share of a whole is a pie. The maintainer chose 100% stacked bars for the State School Fund by fund
+type and General Fund revenue by source (#314): one scale for every period, readable 5% parts. Rule 4 now allows a
+stacked bar for a split compared across periods or set beside another split, and puts splits of different wholes in
+separate charts.
+
 ## Revisit when
 A stacked bar needs more than four parts, or a total that the source prints and the check should compare with.
