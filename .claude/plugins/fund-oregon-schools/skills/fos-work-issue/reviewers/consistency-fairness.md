@@ -73,7 +73,9 @@ dismiss it over.
 
 ## Report
 
-Plain Markdown, in this shape:
+Plain Markdown, in this shape. In **Where**, give `path:line` with the line number in the file on the branch
+(`grep -n "<words>" <path>`), never a position in the diff output; for a sentence that runs over several lines,
+give the line it starts on.
 
 ```
 ## Consistency and fairness: <branch>

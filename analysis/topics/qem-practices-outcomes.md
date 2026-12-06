@@ -5,13 +5,9 @@ description: >
   The Quality Education Model prices full funding from a set list of staff and programs, such as smaller
   elementary classes, counselors and summer school.
 summary: >
-  The Quality Education Model works out the cost of full funding from a set list of staff and programs, such as
-  smaller elementary classes, counselors, nurses, librarians and summer school, aimed at having 90% of students
-  graduate within four years of starting high school; districts decide how to spend the money. The commission behind
-  the model says student results inform its judgment but aren't part of the model's math, and in 2022 it said the
-  model had never directly modeled how results change with cost. The commission says that had the state fully funded
-  the model since 2012-13, the state would be positioned to reach that 90% goal by 2027-28; its 2024 report said
-  2025-26.
+  The Quality Education Model prices full funding based on a list of staff and programs, such as smaller elementary
+  classes and counselors. The commission judges this list would get 90% of students graduating on time; the model
+  doesn't calculate that.
 ---
 # What full funding is meant to buy: the Quality Education Model's practices and outcomes
 

@@ -128,7 +128,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/ok.md",
-            "---\nsummary: >\n  About 4% of students.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
             "## Analysis\n\nAbout 22,100 students, about 4% (our sum [DER:t/n] [DER:t/share]).\n\n"
             "## What the sources say\n\n- The fund is $13 billion\n  [SRC:gov/test_page.html].\n\n"
             "| Bill | Fund |\n|---|---|\n| State | $13 billion [SRC:gov/test_page.html] |\n\n"
@@ -149,7 +149,7 @@ class CheckCitations(ArchiveTest):
         # front matter shifts the body down 6 lines; reported line numbers stay the file's
         self.write(
             "analysis/topics/bad.md",
-            "---\nsummary: >\n  Short [SRC:gov/test_page.html].\ndescription: Bad.\ntags: Bad\n---\n"
+            "---\nsummary: >\n  Short [SRC:gov/test_page.html]. Two.\ndescription: Bad.\ntags: Bad\n---\n"
             "# Bad, with a page title far too long to show whole in search results\n\n## Analysis\n\n"
             "No citation needed here.\n\n## What the sources say\n\n- No citation here.\n"
             "- Analysis: inference [SRC:gov/test_page.html].\n- It is $14 billion [SRC:gov/test_page.html].\n\n"
@@ -270,10 +270,10 @@ class CheckCitations(ArchiveTest):
     def test_guides(self):
         # a guide's topics list is its steps' order; each topic is linked in the body, first links in that order;
         # a marker is an error; a step figure missing from its topic warns; other files keep no front matter
-        topic = "---\nsummary: >\n  S.\ndescription: >\n  D.\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic.format("A"))
         self.write("analysis/topics/b.md", topic.format("B"))
-        head = "---\nsummary: >\n  S.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
+        head = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
         good = (
             head + "## One\n\nCosts $5 million [SRC:gov/test_page.html]; see [A](topics/a.md#x).\n\n"
             "## Two\n\nSee [B](topics/b.md) [SRC:gov/test_page.html].\n"
@@ -325,11 +325,11 @@ class CheckCitations(ArchiveTest):
 
     def test_guide_changed_topic_warning(self):
         # --pr: a PR that changes a listed topic and not its guide warns, naming the step; warnings don't fail the run
-        topic = "---\nsummary: >\n  S.\ndescription: >\n  D.\n---\n# A\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# A\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic)
         self.write(
             "analysis/guides/g.md",
-            "---\nsummary: >\n  S.\ndescription: >\n  D.\ntopics:\n  - a\n---\n# G\n\n## One {#one}\n\nSee [A](topics/a.md) [SRC:gov/test_page.html].\n",
+            "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n---\n# G\n\n## One {#one}\n\nSee [A](topics/a.md) [SRC:gov/test_page.html].\n",
         )
         self.write("analysis/a.md", "x [SRC:gov/test_page.html]\n")
         self.write("analysis/updates.csv", "date,text,page,pr,kind\n2026-11-21,Ok,a.md,5,research\n")
@@ -352,7 +352,7 @@ class CheckCitations(ArchiveTest):
         r = self.run_tool("check_citations.py", "--pr", "7", "--base", "main")
         assert r.returncode == 0 and want not in r.stdout, r.stdout
 
-    def test_summary_length_warnings(self):
+    def test_summary_length_errors(self):
         # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
         topic = "---\nsummary: >\n  {}\ndescription: >\n  D.\n---\n# T\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         good = (
@@ -372,7 +372,7 @@ class CheckCitations(ArchiveTest):
             self.write(f"analysis/topics/{name}.md", topic.format(summary))
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 0 and "0 errors" in out, out
+        assert r.returncode == 1 and "3 errors" in out, out
         for name, (_, warn) in cases.items():
             lines = [x for x in out.splitlines() if f"{name}.md" in x and "summary" in x]
             assert bool(lines) == bool(warn) and all(warn in x for x in lines[:1]), (name, lines)
@@ -389,7 +389,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/t.md",
-            "---\nsummary: >\n  T.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
+            "---\nsummary: >\n  T. U.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
             "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
         )
         ok = {

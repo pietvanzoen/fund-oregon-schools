@@ -1,6 +1,6 @@
 # Topic summaries are short and durable: about 35 words, one question, nothing that dates
 
-Status: accepted (2026-12-05, PR #318)
+Status: accepted (2026-12-05, PR #318). Warning superseded by [20261206-0048-summary-length-rules-fail-the-check.md](20261206-0048-summary-length-rules-fail-the-check.md)
 
 ## Context
 One `summary` serves two places: the "In short" box at the top of a topic page and the topic's card, shown on hover or

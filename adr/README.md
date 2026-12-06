@@ -86,5 +86,6 @@ The concrete signal that should reopen this.
 | [2026-12-05](20261205-0547-worked-example-steps-from-data-rows.md) | A worked example is a steps visual: HTML calculation tables filled from data rows |
 | [2026-12-05](20261205-1430-line-charts.md) | A trend over time is a line chart: SVG lines, HTML labels, each line named at its end, gaps for missing figures |
 | [2026-12-05](20261205-2215-analysis-cites-sources-inline.md) | "Our analysis" cites its source facts inline again, one icon chip per run |
-| [2026-12-05](20261205-2225-short-durable-topic-summaries.md) | Topic summaries are about 35 words on one question, with nothing that dates and no positions; the checker warns past 40 |
+| [2026-12-05](20261205-2225-short-durable-topic-summaries.md) | Topic summaries are about 35 words on one question, with nothing that dates and no positions; the checker warns past 40 (now fails) |
 | [2026-12-05](20261205-2242-guides-write-their-own-step-text.md) | Guides write their own cited step text and link the topic page; three checks catch drift from the topics |
+| [2026-12-06](20261206-0048-summary-length-rules-fail-the-check.md) | The checker fails a topic or guide summary that breaks the In short length rules |

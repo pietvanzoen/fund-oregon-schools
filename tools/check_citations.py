@@ -14,9 +14,9 @@ outside topics/, people/ and guides/ or beyond `key: value`, folded `>` and `  -
 (analysis/guides/<slug>.md) without `summary`, `description` and a `topics` list of existing topic files, each listed
 once, linked in the body (topics/<slug>.md) and first linked in the list's order; any `<!-- site: summary <slug> -->`
 marker in analysis/ (guides write their own step text, adr/20261205-2242-guides-write-their-own-step-text.md); a topic file without the three sections in order (Analysis first), or a line under
-"What the sources say" with no source citation or with "Analysis:".
+"What the sources say" with no source citation or with "Analysis:"; a topic or guide `summary` that isn't 2 or 3
+sentences, has a sentence over 25 words or runs past 40 words (STYLE.md, "In short").
 Warnings also flag a number under "What the sources say" that isn't in the text of a source the line cites, and a
-topic or guide `summary` that isn't 2 or 3 sentences, has a sentence over 25 words or runs past 40 words, and a
 guide step whose dollar amount or percentage isn't on the topic page it links (the step may have fallen out of step
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
@@ -741,21 +741,19 @@ def summary_sentences(text):
     return out
 
 
-def check_summary_length(rel, summary, warnings):
-    """Warn when a summary breaks STYLE.md's length rules (2 or 3 sentences, 25 words each, 40 in all)."""
+def check_summary_length(rel, summary, errors):
+    """Fail when a summary breaks STYLE.md's length rules (2 or 3 sentences, 25 words each, 40 in all)."""
     sentences = summary_sentences(summary)
     if len(sentences) not in (2, 3):
-        warnings.append(
-            f'{rel}: the summary has {len(sentences)} sentences; STYLE.md, "In short", asks for two or three'
-        )
+        errors.append(f'{rel}: the summary has {len(sentences)} sentences; STYLE.md, "In short", asks for two or three')
     for s in sentences:
         if len(s.split()) > SUMMARY_SENTENCE_WORDS_MAX:
-            warnings.append(
+            errors.append(
                 f'{rel}: summary sentence "{" ".join(s.split()[:5])} …" has {len(s.split())} words; '
                 f"at most {SUMMARY_SENTENCE_WORDS_MAX}"
             )
     if len(summary.split()) > SUMMARY_WORDS_MAX:
-        warnings.append(
+        errors.append(
             f"{rel}: the summary has {len(summary.split())} words; STYLE.md asks for about 35, at most {SUMMARY_WORDS_MAX}"
         )
 
@@ -781,7 +779,7 @@ def check_front_matter(rel, meta, body, required, errors, warnings):
             f"{rel}: description is {len(meta['description'])} characters; search results show about {DESC_MAX}"
         )
     if isinstance(meta.get("summary"), str):
-        check_summary_length(rel, meta["summary"], warnings)
+        check_summary_length(rel, meta["summary"], errors)
     h1 = (re.search(r"^# (.+)$", body, re.MULTILINE) or [None, ""])[1].strip()
     title = meta.get("title", h1)
     if len(title) > TITLE_MAX:
