@@ -1,0 +1,145 @@
+OREGON SCHOOL BUS COMPACT
+
+Board Rule 7: Transportation Levy Equalization Grant and Long Route Supplement
+
+As amended by the Board of Directors on June 11, 2026. Effective July 1, 2026.
+
+Authority. The Oregon School Bus Compact is a membership association of 164 Oregon school
+districts. Article VI of the Compact's bylaws lets its Board of Directors make grants to member
+districts from the Compact's Equalization Fund and adopt rules for them. Neither the Compact
+nor its Board is a state agency, and this rule binds only the Compact and its member
+districts.
+
+Purpose. This rule creates two grants from the Equalization Fund:
+
+  (a) the Transportation Levy Equalization Grant (Sections 2 and 3), for member districts
+      whose voters approve a transportation levy but whose property raises less per rider
+      than the property of most member districts; and
+
+  (b) the Long Route Supplement (Section 4), for member districts that pay contractors to
+      run long bus routes.
+
+History. The Board first adopted this rule on Feb. 4, 2025. The June 11, 2026 amendments raised
+the limit in Section 3(1) from $150 to $180 per weighted rider and added Section 4.
+
+Contents
+  Section 1   Definitions ................................................. 2
+  Section 2   Amount of the Transportation Levy Equalization Grant ........ 3
+  Section 3   Limits on the Transportation Levy Equalization Grant ........ 3
+  Section 4   Long Route Supplement ....................................... 4
+  Section 5   Payment, reductions and reports ............................. 5
+SECTION 1. DEFINITIONS
+
+As used in this rule:
+
+(1) "Transportation levy" means a property tax levy that the voters of a member district
+    approve to pay only for carrying students to and from school.
+
+(2) "Transportation levy rate" means the amount of transportation levy taxes imposed by a
+    district for a fiscal year, after reduction under the constitutional limits on property
+    taxes (compression) and after subtracting the amounts distributed to urban renewal
+    agencies, divided by the assessed value of property in the district for that fiscal year.
+
+(3) "Transportation levy revenue" means the amount of transportation levy taxes imposed by a
+    district for a fiscal year, after the reduction and the subtraction described in
+    subsection (2).
+
+(4) "Weighted riders" means the number of students a district carries on its bus routes on
+    the first school day of October, counting each student once, and counting a student
+    whose one-way route is longer than 20 miles as 1.5 students.
+
+(5) "Value per weighted rider" means the assessed value of property in a district divided by
+    the district's weighted riders.
+
+(6) "Target value" means the value per weighted rider of the member district at the 75th
+    percentile of all member districts, ranked from lowest to highest.
+
+(7) "Eligible district" means a member district that imposed a transportation levy in the
+    prior fiscal year and whose value per weighted rider for the prior fiscal year is less
+    than the target value for the prior fiscal year.
+
+(8) "Net contractor cost per route mile" means the amount a district paid transportation
+    contractors to run its bus routes in the prior fiscal year, after subtracting the state
+    transportation reimbursement the district received for those routes, divided by the route
+    miles driven on those routes in the prior fiscal year.
+
+(9) "Long route" means a bus route on which a student rides more than 20 miles one way.
+SECTION 2. AMOUNT OF THE TRANSPORTATION LEVY EQUALIZATION GRANT
+
+(1) Each eligible district shall receive a Transportation Levy Equalization Grant for a
+    fiscal year, subject to Sections 3 and 5.
+
+(2) The grant for an eligible district equals:
+
+    (a) the district's transportation levy rate, multiplied by
+
+    (b) the amount by which the target value exceeds the district's value per weighted
+        rider, multiplied by
+
+    (c) the district's weighted riders.
+
+(3) For purposes of subsection (2):
+
+    (a) the target value, the district's value per weighted rider and the district's
+        weighted riders are those for the prior fiscal year; and
+
+    (b) the transportation levy rate is the rate for the fiscal year for which the grant
+        is paid.
+
+SECTION 3. LIMITS ON THE TRANSPORTATION LEVY EQUALIZATION GRANT
+
+(1) A district's grant may not exceed the amount that, added to the district's
+    transportation levy revenue, equals $180 per weighted rider.
+
+(2) A district whose transportation levy revenue equals or exceeds $180 per weighted rider
+    for the fiscal year shall receive no grant for that fiscal year.
+
+(3) For purposes of this section, weighted riders are those for the prior fiscal year.
+SECTION 4. LONG ROUTE SUPPLEMENT
+
+(1) A member district that paid transportation contractors to run one or more long routes in
+    the prior fiscal year shall receive a Long Route Supplement for a fiscal year, subject to
+    this section and Section 5.
+
+(2) The supplement equals:
+
+    (a) the amount by which the district's net contractor cost per route mile exceeds
+        $3.10, multiplied by
+
+    (b) the route miles driven on the district's long routes in the prior fiscal year.
+
+(3) A district whose net contractor cost per route mile is $3.10 or less shall receive no
+    supplement.
+
+(4) A district's supplement may not exceed 40 percent of the amount the district paid
+    transportation contractors in the prior fiscal year, after subtracting the state
+    transportation reimbursement the district received for those routes.
+
+(5) This section does not limit what a member district may pay a transportation contractor.
+SECTION 5. PAYMENT, REDUCTIONS AND REPORTS
+
+(1) The Compact shall pay each grant and supplement in two equal installments, on or before
+    Jan. 15 and May 15 of the fiscal year.
+
+(2) If the Equalization Fund does not hold enough money to pay every grant and supplement in
+    full for a fiscal year, the Board shall reduce each grant and each supplement by the same
+    percentage.
+
+(3) By Sept. 30 of each year, the Compact's staff shall report to the Board the grants and
+    supplements paid for the fiscal year just ended, by district.
+
+Grants paid for the 2025-26 fiscal year (reported to the Board Sept. 2026)
+
+  Transportation Levy Equalization Grants
+    Eligible districts .............................................. 31
+    Districts that received no grant under Section 3(2) .............. 4
+    Grants paid ................................................... $2.4 million
+    Reduction under Section 5(2) ..................................... none
+
+  The Long Route Supplement takes effect for the 2026-27 fiscal year. No supplements were paid
+  for 2025-26.
+
+Staff estimate for the 2026-27 fiscal year (an estimate, not a decision of the Board):
+    Districts with long contractor routes ............................ 22
+    Supplements ................................................... $0.9 million
+
