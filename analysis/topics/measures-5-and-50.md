@@ -7,10 +7,11 @@ description: >
 summary: >
   Measure 5 (1990) and Measure 50 (1997) capped property taxes for schools. Over the same years the state's
   share of school operating money rose from under a third in 1990-91 to about 70% by 1998-99, according to the
-  Oregon Encyclopedia. A district can raise more for day-to-day operations only with a local levy, and state law
-  limits how much levy money a district keeps before the state lowers its school funding to match. The archive
-  has today's rule for that limit but not the dollar amount it works out to, and doesn't yet have today's state
-  share.
+  Oregon Encyclopedia. The archive doesn't yet have today's share. A district can raise more for day-to-day costs
+  only with a local levy, and state law caps how much levy money a district keeps before the state lowers its
+  school funding to match. The cap is the lowest of three limits; one is a dollar amount per student, counting
+  students who cost more to teach as more than one, which by our estimate is between about $2,530 and $2,610 in
+  2026-27, because the law doesn't say which year its 3% yearly growth starts.
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -35,11 +36,26 @@ House Bill 4117 (2018) set the 25% and $2,000 limits starting in 2018-19 [SRC:le
 4117 the limits were 20% and a $1,000 base, which the 3% yearly increase had raised to $1,343.92 per weighted
 student in 2017-18 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4].
 
-The archive doesn't have the per-student limit in dollars for any recent year. The law raises the $2,000 by 3% a
-year [SRC:legislature/ors/ors327.html] but doesn't say from which year. Neither the Legislative Revenue Office's nor the Oregon Department of
-Education's 2018 summary of HB 4117 says which year the $2,000 is raised from [SRC:fiscal/lro/2018_2018-measures-passed.pdf p.14]
-[SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9], and the department's 2025-26 State
-School Fund estimates (as of May 1, 2026) don't print the limit [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
+By our estimate, the per-student limit is between $2,534 and $2,610 per weighted student in 2026-27
+[DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20]
+[DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19], and between $2,460 and $2,534 in 2025-26
+[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20]
+[DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19]. It is a range because the law, as amended by
+HB 4117, sets the $2,000 starting with 2018-19 [SRC:legislature/laws/2018orlaw0033.pdf p.1] and raises it 3% a year
+[SRC:legislature/ors/ors327.html]. It doesn't say whether the first increase came in 2018-19 or 2019-20, and no
+source in the archive prints a recent dollar figure. The Oregon Department of Education's 2025-26 State School Fund
+estimates (as of May 1, 2026) don't print the limit either [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
+
+The Legislative Revenue Office's February 2026 Basic Facts report says the increase begins in 2018-19
+[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59], which can be read either way. For the old $1,000 amount, the office
+wrote that the 3% increase began in 2008-09 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]. Its printed limit for 2017-18, $1,343.92 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4], is $1,000 raised
+3% a year ten times from 2008-09 [DER:measures_5_and_50/old_limit_2017_18_check], so 2008-09 was the first raised
+year. If its 2026 wording means the same, the $2,000 was first raised in 2018-19, which gives the higher figures.
+
+But the old $1,000 was set by House Bill 2641 (2007) and first raised in 2008-09 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]. Suppose the $1,000 was the
+2007-08 limit and the $2,000 followed the same pattern; that is our inference, not stated in any source. Then the
+$2,000 was the 2018-19 limit and the first increase came in 2019-20, which gives the lower figures. No published
+figure settles which reading is right.
 
 Still to research: "compression losses" (the gap between what
 districts' operating taxes, not just levies, would raise and what the Measure 5 limits let them collect; bonds are
@@ -97,17 +113,27 @@ general elections) for some elections, and the kicker, the law that returns inco
   revenues out of local revenues [SRC:legislature/laws/2023orlaw0537.pdf p.1]
   [SRC:fiscal/lro/2023_2023-measures-passed-draft.pdf p.32], and House Bill 2339 (2025, chapter 321) dropped a reference to
   ORS 311.175 [SRC:legislature/laws/2025orlaw0321.pdf p.1] [SRC:legislature/laws/2025orlaw0321.pdf p.3].
+- **The Revenue Office's 2026 summary.** Local option revenue "is limited to the least of (1) the district Measures
+  5 and 50 tax gap, (2) 25% of formula revenue or (3) $2,000 per weighted student. The $2,000 is indexed to increase
+  3% per year beginning in 2018-19" [SRC:fiscal/lro/2026-02_basic-facts.pdf p.59].
 - **Where the dollar figure isn't.** ODE's 2025-26 State School Fund estimates, dated May 1, 2026
   [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1], list each district's local revenue
   (Portland's, for example) without a local option line or a per-student limit
   [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.143].
 - **Before 2018.** The Legislative Revenue Office described the cap in February 2018
   [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.1] as the lesser of 20% of formula revenue
-  or $1,000 per weighted student, set in 2007 and raised 3% a year from 2008-09 ($1,343.92 in 2017-18)
+  or $1,000 per weighted student, set in 2007. House Bill 2641 (2007) "also escalated the $1,000 limit by 3% per
+  year beginning in 2008-09. In 2016-17 the limit was $1,304.77, and in 2017-18 the limit is $1,343.92"
   [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4]; collections over the cap go into the pool
   of formula revenue [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.3]. Twenty districts levied
   one in 2016-17 [SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.5].
 
 ## Derived figures
 
-None: every figure under "What the sources say" is stated in a cited source.
+| Figure | Value | Tag |
+|---|---|---|
+| Old per-student limit in 2017-18, worked out as $1,000 raised 3% a year from 2008-09 (matches the $1,343.92 the Revenue Office printed) | $1,343.92 | [DER:measures_5_and_50/old_limit_2017_18_check] |
+| Per-student local option limit, 2025-26, if the first 3% increase came in 2018-19 (our estimate) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2018_19] |
+| Per-student local option limit, 2025-26, if the first 3% increase came in 2019-20 (our estimate) | $2,459.75 | [DER:measures_5_and_50/local_option_limit_2025_26_first_raise_2019_20] |
+| Per-student local option limit, 2026-27, if the first 3% increase came in 2018-19 (our estimate) | $2,609.55 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2018_19] |
+| Per-student local option limit, 2026-27, if the first 3% increase came in 2019-20 (our estimate) | $2,533.54 | [DER:measures_5_and_50/local_option_limit_2026_27_first_raise_2019_20] |
