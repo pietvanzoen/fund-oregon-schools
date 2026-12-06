@@ -258,6 +258,10 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-key{flex:none;width:16px;height:0;margin-top:.6em;border-top:3px solid}
 .viz-line-key.viz-line-s1{border-color:var(--l1)}.viz-line-key.viz-line-s2{border-color:var(--l2)}
 .viz-line-key.viz-line-s3{border-top-style:dashed;border-color:var(--l3)}.viz-line-key.viz-line-s4{border-top-style:dotted;border-color:var(--l4)}
+.viz-line-evs{position:relative;font-size:13px;line-height:18px;color:var(--ink)}
+.viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;border-left:1px dashed var(--muted);white-space:nowrap;line-height:18px}
+.viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;border-left:0;border-right:1px dashed var(--muted)}
+.viz-line-evline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted)}
 .viz-line-xs{position:relative;height:26px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .viz-line-x{position:absolute;top:0;padding-top:7px;transform:translateX(-50%);white-space:nowrap}
 .viz-line-x::before{content:"";position:absolute;top:0;left:50%;height:4px;border-left:1px solid var(--muted)}
