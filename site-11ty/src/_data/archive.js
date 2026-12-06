@@ -623,14 +623,28 @@ function lineHtml(v, here) {
       )
       .join("") +
     `</tbody></table>`;
+  // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
+  // its own above the plot so labels never cover a line or each other; the text version lists each with its note
+  const marks = (v.markers || []).map((m, k) => ({ ...m, k, at: X(v.x.indexOf(m.x)) }));
+  const MARK_H = 18;
+  const markRow = marks.length
+    ? `<div class="viz-line-evs" aria-hidden="true" style="height:${marks.length * MARK_H}px">${marks
+        .map(
+          (m) =>
+            `<span class="viz-line-ev${m.at > 60 ? " viz-line-ev--r" : ""}" style="left:${m.at.toFixed(2)}%;top:${m.k * MARK_H}px">${esc(m.label)}</span>`,
+        )
+        .join("")}</div>`
+    : "";
+  const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
   const notes = [
+    ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(esc(fill(v, m.note)))}`),
     ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(esc(fill(v, s.gap)))}`),
     ...(v.notes || []).map((t) => vizLinks(esc(fill(v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (
     `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
-    `<div class="viz-line-wrap"><div class="viz-line-plot" style="height:${LINE_H}px">${grid}` +
+    `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
     `<div class="viz-line-xs" aria-hidden="true">${xs}</div></div>` +
@@ -1135,14 +1149,24 @@ class Page {
     );
     const parts = html.split(/(<[^>]+>)/);
     let skip = 0; // inside <a>, <code>, headings, <abbr> or an <svg> (a link there would break the drawing's text)
+    // inside an aria-hidden element (a chart's tooltips and labels) a link would be focusable but hidden: skip it too.
+    // The hidden element's own tag is counted, so its nested tags of the same name don't end it early
+    let hidden = null;
+    let hiddenDepth = 0;
     for (let i = 0; i < parts.length; i++) {
       const t = parts[i];
       if (t.startsWith("<")) {
         if (/^<(a|code|h[1-6]|abbr|script|svg)[\s>]/.test(t)) skip++;
         else if (/^<\/(a|code|h[1-6]|abbr|script|svg)>/.test(t)) skip--;
+        const open = t.match(/^<([a-z][a-z0-9]*)[\s>]/);
+        const close = t.match(/^<\/([a-z][a-z0-9]*)>/);
+        if (!hidden && open && !t.endsWith("/>") && /\saria-hidden="true"/.test(t))
+          [hidden, hiddenDepth] = [open[1], 1];
+        else if (hidden && open?.[1] === hidden && !t.endsWith("/>")) hiddenDepth++;
+        else if (hidden && close?.[1] === hidden && --hiddenDepth === 0) hidden = null;
         continue;
       }
-      if (skip) continue;
+      if (skip || hidden) continue;
       for (const [g, res] of termRes) {
         const id = `glossary:${termSlug(g.term)}`;
         if (id !== this.id && !this.terms.has(g) && res.some((re) => re.test(parts[i]))) {

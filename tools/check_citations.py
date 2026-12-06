@@ -652,6 +652,17 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             )
         for n in v.get("notes", []):
             refs_in(n)
+        markers = v.get("markers") or []
+        if len(markers) > 3:
+            errors.append(f"{rel}: a line chart has at most 3 markers (more crowd the plot)")
+        for m in markers:  # an event on the x axis: a dashed line and a short label, cited (adr/20261206-2223-line-chart-event-markers.md)
+            mx, ml = m.get("x"), m.get("label") or ""
+            if mx not in x:
+                errors.append(f"{rel}: marker {ml!r} is at {mx!r}, which isn't one of the x labels")
+            if not ml or len(ml) > 28:
+                errors.append(f"{rel}: marker {mx!r} needs a label of at most 28 characters (it sits above the plot)")
+            refs_in(m.get("note") or "")
+            cited.append((f"marker {ml!r} note", m.get("note")))
         for gone in ("bars", "panels", "line", "annotation"):
             if gone in v:
                 errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
