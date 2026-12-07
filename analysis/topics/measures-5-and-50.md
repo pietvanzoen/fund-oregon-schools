@@ -141,15 +141,16 @@ in dollars for a recent year, so how far apart the two per-student limits are in
 ### How the grant is paid for
 
 The grant's money is moved out of the State School Fund before the formula shares the rest
-[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Senate Bill 5514, the 2021-23 State School Fund bill and the latest whose enacted text is in the
-archive, transferred $4 million from the fund to the grant's account [SRC:legislature/laws/2021orlaw0289.pdf p.1], the
-amount the department estimated would cover payments on the levies then in place [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3]. The account itself sits in
+[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Senate Bill 5516, the 2025-27 State School Fund bill, transfers
+$4 million from the fund to the grant's account [SRC:legislature/laws/2025orlaw0422.pdf p.1]. The 2021-23 bill moved the
+same amount [SRC:legislature/laws/2021orlaw0289.pdf p.1], which the department then estimated would cover payments on the
+levies in place [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3]. The account itself sits in
 the General Fund, and the law reduces payments in proportion if it runs short [SRC:legislature/ors/ors327.html].
 
 For 2025-27 the department's estimates deduct $2,402,835 for 2025-26 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] and $2,000,000 for 2026-27 [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1], on
 a line that cites ORS 327.339, the account's law [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Together that is $4,402,835, our sum
-[DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. By our reading, that is the $4 million at which the grant is funded for
-2025-27, according to the Legislative Policy and Research Office [SRC:legislature/lpro/2025-08_k12-education-funding-background.pdf p.5] plus $402,835 that House Bill 5204 (2026) added for 2025-26
+[DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. By our reading, that is the $4 million Senate Bill 5516 transfers
+[SRC:legislature/laws/2025orlaw0422.pdf p.1] plus $402,835 that House Bill 5204 (2026) added for 2025-26
 only, according to the Oregon School Boards Association and the Coalition of Oregon School Administrators
 [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.13] [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14].
 
@@ -324,7 +325,10 @@ general elections) for some elections; and how the kicker has affected school fu
   Option Equalization Grant, which cites ORS 327.339, among the deductions from the $5,566,106,000 appropriation for
   school districts and education service districts [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Its 2026-27 estimates, dated Nov. 16, 2026, deduct
   $2,000,000 on the same line [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
-- **Set in the State School Fund bill.** Senate Bill 5514 (Oregon Laws 2021, chapter 289): "The amount of $4,000,000
+- **Set in the State School Fund bill.** Senate Bill 5516 (Oregon Laws 2025, chapter 422), the 2025-27 bill: "The
+  amount of $4,000,000 is transferred from the State School Fund to the Local Option Equalization Grants Account
+  created in ORS 327.339" [SRC:legislature/laws/2025orlaw0422.pdf p.1]. Senate Bill 5514 (Oregon Laws 2021, chapter 289),
+  the 2021-23 bill, has the same sentence: "The amount of $4,000,000
   is transferred from the State School Fund to the Local Option Equalization Grants Account created in ORS 327.339"
   [SRC:legislature/laws/2021orlaw0289.pdf p.1]. The bill's budget report says the amount "is set at $4,000,000, which is the amount estimated by the Oregon
   Department of Education to be sufficient to make payments based on the levies currently in place" [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3].
