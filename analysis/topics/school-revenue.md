@@ -281,4 +281,4 @@ revenue over time.
 | Title I, Part A allocations to Oregon school districts, 2025-26 (our sum) | $163.4 million | [DER:school_revenue/title_ia_2025_26_total_m] |
 | IDEA Part B awards to Oregon districts and state-run programs, gross, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
 | IDEA Part B net awards to Oregon school districts, 2025-26 (our sum) | $106.0 million | [DER:school_revenue/idea_2025_26_net_districts_m] |
-| Federal school lunch and breakfast cash payments to Oregon, the USDA tables' fiscal year 2025 (our sum) | $216.7 million | [DER:school_revenue/child_nutrition_fy2025_total_m] |
+| Federal school lunch and breakfast cash payments to Oregon, the Agriculture Department tables' fiscal year 2025 (our sum) | $216.7 million | [DER:school_revenue/child_nutrition_fy2025_total_m] |
