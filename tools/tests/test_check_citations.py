@@ -573,6 +573,7 @@ class CheckCitations(ArchiveTest):
                 },
             ],
             "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
+            "markers": [{"x": "2", "label": "Law takes effect", "note": "In 2 [SRC:gov/test_page.html]."}],
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
@@ -600,6 +601,16 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
+        visual(dict(ok, id="bad", markers=[nowhere] * 4))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a line chart has at most 3 markers",
+            f"marker '{'M' * 29}' is at '9', which isn't one of the x labels",
+            "marker '9' needs a label of at most 28 characters",
+            f"marker '{'M' * 29}' note has no citation",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
         visual(dict(ok, id="bad", x_label=""))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout

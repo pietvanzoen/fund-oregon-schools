@@ -9,8 +9,7 @@ summary: >
 ---
 # Where Oregon's school money comes from
 
-Decisions this informs: standing background for all of `decisions.md`. Open research: #182 (parent), #65 (the state
-share over time), #136 (federal H.R. 1 effects).
+Decisions this informs: standing background for all of `decisions.md`. Open research: #182 (parent), #136 (federal H.R. 1 effects).
 
 ## Analysis
 
@@ -28,6 +27,8 @@ pays about two-thirds, as the Legislative Revenue Office reports [SRC:fiscal/lro
 local money paid outside the formula [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23], so the state share is higher on it. The [funding formula page](formula.md) covers formula revenue.
 
 ### What pays for the State School Fund
+
+<!-- site: visual ssf-by-fund-type -->
 
 Of the $11.36 billion State School Fund as adopted for 2025-27 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22], the General Fund, a state budget account, was 86.9%
 [DER:school_revenue/ssf_2025_27_share_general_fund]. Lottery Funds were 5.3%
@@ -63,8 +64,10 @@ transferred to the Department of Early Learning and Care for that agency's progr
 
 ### Why the school budget follows income tax forecasts
 
-Personal income taxes are 84.4% of the General Fund revenue the December 2026 forecast expects for 2025-27
-[DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
+<!-- site: visual gf-revenue-by-source -->
+
+Personal income taxes are 84.4% of the gross General Fund revenue the December 2026 forecast expects, under current
+law, for 2025-27 [DER:school_revenue/pit_share_gross_gf_2025_27] and 85.7% of what it expects for 2027-29
 [DER:school_revenue/pit_share_gross_gf_2027_29]. Because the General Fund pays for most of the State School Fund,
 our analysis is that a change in the income tax forecast changes what the Legislature can put into the fund.
 
@@ -173,6 +176,16 @@ revenue over time.
   in 2025-27: personal income taxes $30,347.7 million, corporate income taxes $3,501.7 million and all others
   $2,116.1 million. For 2027-29 it expects $42,893.0 million: $36,751.9 million, $3,934.0 million and $2,207.1 million
   [SRC:fiscal/oea/2026-12_forecast.pdf p.33].
+- The forecast's revenue statements list what makes up all other General Fund revenue. For 2027-29 the lines over
+  $100 million are estate taxes $1,058.9 million, interest earnings $333.5 million, insurance taxes $228.7 million,
+  liquor apportionment $222.5 million, state court fees $118.1 million and Secretary of State fees $104.5 million
+  [SRC:fiscal/oea/2026-12_forecast.pdf p.63]. For 2025-27 they are estate taxes $850.6 million, interest earnings
+  $308.2 million, liquor apportionment $270.0 million, insurance taxes $231.8 million, state court fees $110.7 million
+  and one-time and miscellaneous revenues $106.6 million [SRC:fiscal/oea/2026-12_forecast.pdf p.62]. Liquor
+  apportionment is the General Fund's share of the liquor revenue the state distributes, 56% in the forecast's
+  distribution table [SRC:fiscal/oea/2026-12_forecast.pdf p.70]. The forecast's cigarette and other tobacco lines,
+  each under $100 million, also count only the General Fund portion [SRC:fiscal/oea/2026-12_forecast.pdf p.62]
+  [SRC:fiscal/oea/2026-12_forecast.pdf p.63].
 - The forecast says "the large percentage changes between biennia are due to kicker credits affecting personal
   income tax collections" [SRC:fiscal/oea/2026-12_forecast.pdf p.33].
 - The department's report card describes the General Fund as "composed primarily of state income taxes"
@@ -234,6 +247,10 @@ revenue over time.
 |---|---|---|
 | Personal income taxes, share of gross General Fund revenue, 2025-27 (forecast) | 84.4% | [DER:school_revenue/pit_share_gross_gf_2025_27] |
 | Personal income taxes, share of gross General Fund revenue, 2027-29 (forecast) | 85.7% | [DER:school_revenue/pit_share_gross_gf_2027_29] |
+| Corporate income taxes, share of gross General Fund revenue, 2025-27 (forecast) | 9.7% | [DER:school_revenue/corporate_share_gross_gf_2025_27] |
+| All other General Fund revenue, share of gross General Fund revenue, 2025-27 (forecast) | 5.9% | [DER:school_revenue/other_share_gross_gf_2025_27] |
+| Corporate income taxes, share of gross General Fund revenue, 2027-29 (forecast) | 9.2% | [DER:school_revenue/corporate_share_gross_gf_2027_29] |
+| All other General Fund revenue, share of gross General Fund revenue, 2027-29 (forecast) | 5.1% | [DER:school_revenue/other_share_gross_gf_2027_29] |
 | General Fund, share of the 2025-27 State School Fund | 86.9% | [DER:school_revenue/ssf_2025_27_share_general_fund] |
 | Lottery Funds, share of the 2025-27 State School Fund | 5.3% | [DER:school_revenue/ssf_2025_27_share_lottery] |
 | Other Funds, share of the 2025-27 State School Fund | 7.8% | [DER:school_revenue/ssf_2025_27_share_other_funds] |

@@ -1,0 +1,58 @@
+{
+  "id": "gf-revenue-by-source",
+  "kind": "bars",
+  "title": "Most General Fund revenue is personal income tax",
+  "description": "Stacked bar chart: gross General Fund revenue by source in 2025-27 and 2027-29: personal income taxes, corporate income taxes and all other.",
+  "column": "value",
+  "unit": "%",
+  "subtitle": "Percent of gross General Fund revenue.",
+  "bars": [
+    {
+      "label": "2025-27 General Fund revenue, by source, forecast",
+      "group": "Forecast",
+      "parts": [
+        {
+          "ref": "derived/school_revenue/pit_share_gross_gf_2025_27",
+          "label": "Personal income taxes",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/corporate_share_gross_gf_2025_27",
+          "label": "Corporate income taxes",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/other_share_gross_gf_2025_27",
+          "label": "All other",
+          "style": "part-2"
+        }
+      ],
+      "note": "Our shares, from the dollar amounts in the Office of Economic Analysis's December 2026 revenue forecast, under current law [SRC:fiscal/oea/2026-12_forecast.pdf p.33]."
+    },
+    {
+      "label": "2027-29 General Fund revenue, by source, forecast",
+      "group": "Forecast",
+      "parts": [
+        {
+          "ref": "derived/school_revenue/pit_share_gross_gf_2027_29",
+          "label": "Personal income taxes",
+          "style": "part-1"
+        },
+        {
+          "ref": "derived/school_revenue/corporate_share_gross_gf_2027_29",
+          "label": "Corporate income taxes",
+          "style": "part-3"
+        },
+        {
+          "ref": "derived/school_revenue/other_share_gross_gf_2027_29",
+          "label": "All other",
+          "style": "part-2"
+        }
+      ],
+      "note": "Our shares, from the dollar amounts in the Office of Economic Analysis's December 2026 revenue forecast, under current law [SRC:fiscal/oea/2026-12_forecast.pdf p.33]."
+    }
+  ],
+  "notes": [
+    "The largest parts of all other General Fund revenue are estate taxes, interest earnings, insurance taxes and the General Fund's share of state liquor revenue (liquor apportionment) [SRC:fiscal/oea/2026-12_forecast.pdf p.62] [SRC:fiscal/oea/2026-12_forecast.pdf p.63] [SRC:fiscal/oea/2026-12_forecast.pdf p.70]."
+  ]
+}

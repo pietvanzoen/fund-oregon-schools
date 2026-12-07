@@ -94,3 +94,4 @@ The concrete signal that should reopen this.
 | [2026-12-06](20261206-0524-watch-feeds-with-an-action-and-a-digest-issue.md) | Watched feeds are read by a daily Action that writes a digest issue; triage is separate |
 | [2026-12-06](20261206-0527-watch-digest-triaged-by-an-unattended-weekly-session.md) | The watch digest is triaged by an unattended weekly session that never merges |
 | [2026-12-06](20261206-1344-copilot-review-on-topic-pages-too.md) | Copilot also reviews PRs that change topic pages or guides |
+| [2026-12-06](20261206-2223-line-chart-event-markers.md) | Line charts may mark up to three events on the x axis |
