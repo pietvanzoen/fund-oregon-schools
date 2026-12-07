@@ -28,14 +28,15 @@ available to the state and reports it to the Legislature's fiscal and revenue of
 forecasts [SRC:fiscal/oea/2026-12_forecast.pdf p.1] [SRC:gov/budget/2027-29_gb_revenue.pdf p.1]. Personal income
 taxes make up most of the General Fund, the state's main budget account [SRC:gov/budget/2027-29_gb_revenue.pdf p.1].
 
-Analysis: so a change in the income tax forecast changes what the Legislature can put into the State School Fund;
 [Where Oregon's school money comes from](topics/school-revenue.md#why-the-school-budget-follows-income-tax-forecasts)
-explains why.
+explains how the income tax forecast shapes what the Legislature can put into the State School Fund.
 
 The Governor's budget and the Legislature's can rest on different forecasts. By law the Governor's budget uses the
 Department of Administrative Services' revenue estimate [SRC:legislature/ors/ors291.html]. Kotek's 2027-29 budget
 cites the December 2026 forecast, released Nov. 18, 2026 [SRC:gov/budget/2027-29_gb_revenue.pdf p.1]
-[SRC:fiscal/oea/2026-12_forecast.pdf p.1]. For 2025-27, the Legislature's budget was based on the May 2025 forecast
+[SRC:fiscal/oea/2026-12_forecast.pdf p.1].
+
+For 2025-27, the Legislature's budget was based on the May 2025 forecast
 [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.9]. Earlier in that session, the Ways and Means co-chairs'
 budget framework, their plan for the budget, used the March 2025 forecast
 [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7]. The Office of Economic Analysis plans 2027 forecasts for
