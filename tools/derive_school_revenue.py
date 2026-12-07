@@ -130,7 +130,7 @@ out.append(
         round(rev["usda-fy2025-school-lunch-cash"] + rev["usda-fy2025-school-breakfast-cash"], 1),
         "$M",
         "derived",
-        "Federal cash payments to Oregon for the National School Lunch Program and School Breakfast Program, federal FY 2025",
+        "Federal cash payments to Oregon for the National School Lunch Program and School Breakfast Program, FY 2025 (USDA tables)",
         "school lunch cash payments + school breakfast cash payments",
         f"{DATA}: usda-fy2025-school-lunch-cash, usda-fy2025-school-breakfast-cash",
         "USDA data as of Nov. 13, 2026, subject to revision",

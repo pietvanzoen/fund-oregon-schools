@@ -102,14 +102,15 @@ come to $106.0 million, by our sum [DER:school_revenue/idea_2025_26_net_district
 than the $870.3 million, so they can't be compared with it directly.
 
 For child nutrition, the U.S. Department of Agriculture's tables put federal cash payments to Oregon at $163.5 million
-for the National School Lunch Program and $53.2 million for the School Breakfast Program in federal fiscal year 2025,
-up from $136.1 million and $44.4 million in 2024; the figures are as of Nov. 13, 2026, and subject to revision
-[SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf]. Together that's $216.7 million for 2025, by our sum [DER:school_revenue/child_nutrition_fy2025_total_m].
-Cash payments are what the Agriculture Department pays state agencies at per-meal rates adjusted each year for food prices; they
-leave out administrative costs [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf], and the lunch figure includes snacks [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf].
-The tables count by federal fiscal year, not school year [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf], and don't say how much of the money reaches school
-districts. The archive doesn't show whether the report card counts this money in its federal revenue, so the
-$216.7 million can't be compared with the $870.3 million.
+for the National School Lunch Program and $53.2 million for the School Breakfast Program in fiscal year 2025, against
+$136.1 million and $44.4 million in fiscal year 2024; the figures are as of Nov. 13, 2026, and subject to revision
+[SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1]. Lunch payments were higher in fiscal year 2022, when COVID-19 waivers applied ("What the sources say", below).
+Together that's $216.7 million for fiscal year 2025, by our sum [DER:school_revenue/child_nutrition_fy2025_total_m].
+Cash payments go to state agencies, based on per-meal rates adjusted each year for food prices; they leave out
+administrative costs [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1], and the lunch figure includes snacks [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1]. The tables don't say how much of the money
+reaches school districts. They count by fiscal year, which they keep apart from the school year [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1], and the archive
+doesn't show whether the report card counts this money in its federal revenue, so the $216.7 million can't be compared
+with the $870.3 million in 2024-25.
 
 Still to research: how much of the child nutrition money reaches school districts, and the state share of operating
 revenue over time.
@@ -248,16 +249,15 @@ revenue over time.
   amounts outside the district column are "sent to State Programs"; the net awards to school districts total $105,296,628 (Section
   611) and $715,259 (Section 619) [SRC:ode/grants/2025-26_idea-final-allocations.xlsx].
 - The U.S. Department of Agriculture's table of National School Lunch Program cash payments (data as of Nov. 13,
-  2026) lists $163,459,172 for Oregon in federal fiscal year 2025, against $136,133,344 in 2024, $126,161,027 in
-  2023, $190,148,541 in 2022 and $38,436,189 in 2021. "Payments to State agencies are based on per meal rates which
+  2026) lists $163,459,172 for Oregon in fiscal year 2025, against $136,133,344 in 2024, $126,161,027 in 2023,
+  $190,148,541 in 2022 and $38,436,189 in 2021. "Payments to State agencies are based on per meal rates which
   are adjusted annually to offset changes in food prices. Administrative costs are not included." Cash payments
-  "include the costs of snacks served under the National School Lunch Program as well as lunches." In the 2020-21
-  school year "many schools served meals through the Summer Food Service Program (SFSP) due to the COVID-19 waivers",
-  and the table's figures for federal fiscal years 2021 and 2022 include meals served through the waiver that let
-  schools serve meals through the Seamless Summer Option. "All data are subject to revision" [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf].
-- The matching School Breakfast Program table lists $53,195,998 for Oregon in federal fiscal year 2025 and
-  $44,431,568 in 2024, with the same notes on per-meal rates and administrative costs
-  [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf].
+  "include the costs of snacks served under the National School Lunch Program as well as lunches." "In SY 2020-2021,
+  many schools served meals through the Summer Food Service Program (SFSP) due to the COVID-19 waivers. The COVID-19
+  waiver which allowed schools to serve meals through the Seamless Summer Option (SSO) and report separately started in
+  SY 2021-2022. FY 2021 - 2022 data includes meals served through the SSO." "All data are subject to revision" [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1].
+- The matching School Breakfast Program table lists $53,195,998 for Oregon in fiscal year 2025 and $44,431,568 in 2024,
+  with the same notes on per-meal rates and administrative costs [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1].
 - State law counts as a district's local revenue federal money it receives without applying for it, unless federal
   law bars counting it [SRC:legislature/ors/ors327.html].
 
@@ -278,4 +278,4 @@ revenue over time.
 | Title I, Part A allocations to Oregon school districts, 2025-26 (our sum) | $163.4 million | [DER:school_revenue/title_ia_2025_26_total_m] |
 | IDEA Part B awards to Oregon districts and state-run programs, gross, 2025-26 (our sum) | $143.6 million | [DER:school_revenue/idea_2025_26_total_m] |
 | IDEA Part B net awards to Oregon school districts, 2025-26 (our sum) | $106.0 million | [DER:school_revenue/idea_2025_26_net_districts_m] |
-| Federal school lunch and breakfast cash payments to Oregon, federal fiscal year 2025 (our sum) | $216.7 million | [DER:school_revenue/child_nutrition_fy2025_total_m] |
+| Federal school lunch and breakfast cash payments to Oregon, fiscal year 2025 (our sum) | $216.7 million | [DER:school_revenue/child_nutrition_fy2025_total_m] |
