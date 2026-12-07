@@ -13,7 +13,8 @@ topics:
 ---
 # How the 2027-29 school budget gets made
 
-As of December 2026, the 2027-29 State School Fund is between steps 2 and 3. Gov. Tina Kotek released her recommended
+As of December 2026, the 2027-29 State School Fund is between the Governor's proposal (step 2) and the opening of the
+2027 session (step 3). Gov. Tina Kotek released her recommended
 budget on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html], and the 2027 session begins Jan. 19,
 2027 [SRC:legislature/ors/ors171.html]. This guide follows the fund from the first revenue forecast to the money
 districts receive, in six steps, and says who acts at each one and by when. The amounts and who has proposed what
@@ -42,10 +43,11 @@ Feb. 24 and May 12, 2027, both dates tentative [SRC:fiscal/oea/2027_forecast-cal
 
 A later forecast can change the money available while the Legislature works. In 2025, the May forecast lowered the
 forecast General Fund and discretionary Lottery Funds resources by $532.2 million from the March level, and the budget plan was
-rebalanced in the last few weeks of the session [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7]. The final
-resources for a budget are set out in the close-of-session forecast, released in September 2025 for the 2025-27 budget
-[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.9]. That forecast is the May forecast plus the revenue changes
-signed into law [SRC:fiscal/oea/2025-09_forecast.pdf p.55].
+rebalanced in the last few weeks of the session [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7]. The
+resources the adopted budget rests on are set out in the close-of-session forecast: the May forecast plus the revenue
+changes signed into law [SRC:fiscal/oea/2025-09_forecast.pdf p.55]. For 2025-27 it came out in September 2025
+[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.9], and later forecasts are measured against it
+[SRC:fiscal/oea/2025-09_forecast.pdf p.6].
 
 ## 2. The Governor proposes a budget {#the-governor-proposes}
 
@@ -98,8 +100,9 @@ on special education weights and referred it to the Revenue committee
 [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. [How the State School Fund is shared among
 districts](topics/formula.md#who-handles-formula-bills) names the committees and their members.
 
-The Legislature doesn't have to adopt the Governor's figure. For 2025-27 it did. The Legislature adopted $11.36
-billion for the State School Fund [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The amount in SB 5516 "fully
+The Legislature doesn't have to adopt the Governor's figure. For 2025-27 it did. Kotek recommended $11.36 billion
+for the State School Fund [SRC:gov/press/2024-12-02_releases-2025-27-budget.html], and the Legislature adopted $11.36
+billion [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The amount in SB 5516 "fully
 matches the request made by Gov. Tina Kotek in the Governor's Recommended Budget," according to a May 28, 2025,
 release from the offices of Senate President Rob Wagner, D-District 19 (Lake Oswego, Tualatin, West
 Linn, S/SW Portland), and House Speaker Julie Fahey, D-District 14 (West Eugene & Veneta)
@@ -117,7 +120,7 @@ reserve](topics/reserves.md#what-a-draw-needs) covers the conditions.
 
 The Governor can sign a bill, or veto it, and two-thirds of the members present in each chamber can override a veto
 [SRC:legislature/constitution/oregon-constitution.html]. In an appropriation bill the Governor can also veto single
-items, and any emergency clause, a provision that lets a law take effect early, without vetoing the rest
+items, or the emergency clause (a provision that lets a law take effect early), without vetoing the rest
 [SRC:legislature/constitution/oregon-constitution.html].
 
 SB 5516 passed the Senate on June 5, 2025, and the House on June 16, 2025
@@ -138,12 +141,13 @@ A school district's fiscal year runs July 1 to June 30 [SRC:legislature/ors/ors2
 board adopts the budget and makes appropriations [SRC:legislature/ors/ors294.html]. The board can amend the budget
 before the fiscal year begins. Unless it republishes the budget and holds another hearing, it can raise a fund's
 estimated spending in an annual budget by no more than $5,000 or 10%, whichever is greater
-[SRC:legislature/ors/ors294.html]. During the year it can adopt a supplemental budget, for example when another
-government makes more money available [SRC:legislature/ors/ors294.html].
+[SRC:legislature/ors/ors294.html]. During the year it can change the budget only in certain cases, such as money from another
+government that couldn't reasonably be foreseen when the budget was prepared, or a drop in the money available
+[SRC:legislature/ors/ors294.html].
 
 Analysis: the dates put district budgets ahead of the state's. The department's estimate is due March 1, 2027, months
 before day 160 of the session, June 27, 2027. A district that adopts its 2027-28 budget before the Legislature votes
-on the State School Fund would most likely have only the department's March estimate to work from, by our reading. The archive has no
+on the State School Fund would most likely have only an estimate to work from, by our reading. The archive has no
 document yet on how districts handle this in 2027.
 
 ## Who decides, and where to go next {#where-to-go-next}
