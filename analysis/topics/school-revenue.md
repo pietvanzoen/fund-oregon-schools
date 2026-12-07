@@ -107,6 +107,7 @@ $136.1 million and $44.4 million in fiscal year 2024; the figures are as of Nov.
 [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1]. Both were higher in fiscal year 2022, at $190.1 million and $57.4 million; the tables note that their fiscal year
 2021-2022 data include meals served through the Seamless Summer Option, which a COVID-19 waiver allowed [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1].
 Together that's $216.7 million for fiscal year 2025, by our sum [DER:school_revenue/child_nutrition_fy2025_total_m].
+
 Cash payments go to state agencies, based on per-meal rates adjusted each year for food prices; they leave out
 administrative costs [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1], and the lunch figure includes snacks [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1]. The tables don't say how much of the money
 reaches school districts. Their columns are fiscal years and their notes label school years separately [SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1] [SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1];
