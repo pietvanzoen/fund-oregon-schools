@@ -340,7 +340,7 @@ general elections) for some elections; and how the kicker has affected school fu
   [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.31] and, in a separate list of special purpose
   appropriations to the Emergency Board, $0.8 million [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.55]
   [SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.56] (the summary doesn't say whether this is part of the
-  $1.2 million), $400,000 General Fund in the State School Fund budget for 2007-09 plus an $800,000 special purpose
+  $1.2 million), $400,000 General Fund in "the proposed State School Fund budget" for 2007-09 plus an $800,000 special purpose
   appropriation to the Emergency Board "to fully fund the program" [SRC:fiscal/lfo/2007-09_budget-highlights-2007-09.pdf p.37],
   $1.4 million General Fund for the 2009-10 school year plus $900,000 General Fund for the second year as a special
   purpose appropriation to the Emergency Board [SRC:fiscal/lfo/2009-08_budget-highlights-2009-11.pdf p.47], $1.9 million General Fund for 2011-13
