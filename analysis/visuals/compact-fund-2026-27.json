@@ -1,0 +1,50 @@
+{
+  "id": "compact-fund-2026-27",
+  "kind": "bars",
+  "title": "Where the Equalization Fund's money comes from and where it goes, 2026-27",
+  "description": "Stacked bar chart: the Oregon School Bus Compact Equalization Fund's 2026-27 budget, revenue by source and payments by grant.",
+  "column": "share_percent",
+  "unit": "%",
+  "subtitle": "Percent, 2026-27 budget.",
+  "bars": [
+    {
+      "label": "2026-27 revenue, by source, budget",
+      "group": "Budgeted",
+      "parts": [
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-dues",
+          "label": "Member district dues",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-state",
+          "label": "State grant to the Compact",
+          "style": "part-2"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-interest",
+          "label": "Interest earnings",
+          "style": "part-3"
+        }
+      ],
+      "note": "Percent, as printed in the staff report's appendix [SRC:reference/2026-06_school-bus-compact-board-rule-7.pdf p.6]."
+    },
+    {
+      "label": "2026-27 payments, by grant, budget",
+      "group": "Budgeted",
+      "parts": [
+        {
+          "ref": "data/school_bus_compact_fund/efp-2026-27-levy",
+          "label": "Levy equalization grants",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efp-2026-27-supplement",
+          "label": "Long Route Supplements",
+          "style": "part-2"
+        }
+      ],
+      "note": "Percent, as printed in the staff report's appendix [SRC:reference/2026-06_school-bus-compact-board-rule-7.pdf p.6]."
+    }
+  ]
+}

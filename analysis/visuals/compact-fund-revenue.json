@@ -1,0 +1,55 @@
+{
+  "id": "compact-fund-revenue",
+  "kind": "bars",
+  "title": "Member district dues are most of the Equalization Fund's revenue",
+  "description": "Stacked bar chart: the Oregon School Bus Compact Equalization Fund's revenue by source, 2025-26 received and 2026-27 budget.",
+  "column": "share_percent",
+  "unit": "%",
+  "subtitle": "Percent of the fund's revenue.",
+  "bars": [
+    {
+      "label": "2025-26, received",
+      "group": "Reported",
+      "parts": [
+        {
+          "ref": "data/school_bus_compact_fund/efr-2025-26-dues",
+          "label": "Member district dues",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2025-26-state",
+          "label": "State grant to the Compact",
+          "style": "part-2"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2025-26-interest",
+          "label": "Interest earnings",
+          "style": "part-3"
+        }
+      ],
+      "note": "Percent, as printed in the staff report's appendix [SRC:reference/2026-06_school-bus-compact-board-rule-7.pdf p.6]."
+    },
+    {
+      "label": "2026-27, budget",
+      "group": "Budgeted",
+      "parts": [
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-dues",
+          "label": "Member district dues",
+          "style": "part-1"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-state",
+          "label": "State grant to the Compact",
+          "style": "part-2"
+        },
+        {
+          "ref": "data/school_bus_compact_fund/efr-2026-27-interest",
+          "label": "Interest earnings",
+          "style": "part-3"
+        }
+      ],
+      "note": "Percent, as printed in the staff report's appendix [SRC:reference/2026-06_school-bus-compact-board-rule-7.pdf p.6]."
+    }
+  ]
+}
