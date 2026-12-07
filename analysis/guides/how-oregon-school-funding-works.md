@@ -148,6 +148,8 @@ The Legislature will decide the 2027-29 budget in the 2027 session, starting fro
 released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. For the 2025-27 budget, the
 Education Subcommittee of the Legislature's Joint Committee on Ways and Means took up the State School Fund budget
 bill, Senate Bill 5516, in 2025 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+[How the 2027-29 school budget gets made](guides/how-the-2027-29-budget-gets-made.md) follows each step, from the
+revenue forecasts to district budgets, with the dates.
 
 ## Where to go next {#where-to-go-next}
 
