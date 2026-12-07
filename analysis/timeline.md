@@ -37,5 +37,5 @@
 | 2027-02-24 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |
 | 2027-03-01 | The Oregon Department of Education's estimate of each district's 2027-28 State School Fund amount is due (the first Monday in March) | [SRC:legislature/ors/ors327.html] |
 | 2027-05-12 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |
-| 2027-06-27 | Day 160: latest the session can run | [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
+| 2027-06-27 | Day 160 of the 2027 session, its last day unless two-thirds of each chamber extend it | [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
 | 2027-07-01 | 2027-29 budget period begins | [SRC:legislature/ors/ors291.html] |
