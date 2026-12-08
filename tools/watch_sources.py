@@ -100,13 +100,14 @@ def link_items(data, base, match):
 HEARING_PREFIXES = (("JWM", "Ways and Means"), ("H", "House"), ("S", "Senate"), ("J", "Joint"))
 
 
-def hearing_items(data, now):
-    """(title, meeting materials URL, '') per held meeting in an OData CommitteeMeetings response. Cancelled and
-    upcoming meetings are left out, so they aren't marked seen before there's a recording. now: "YYYY-MM-DDTHH:MM"."""
+def hearing_items(data, today):
+    """(title, meeting materials URL, '') per meeting held before today in an OData CommitteeMeetings
+    response. Cancelled, upcoming and same-day meetings are left out, so they aren't marked seen before the recording
+    is posted. today: "YYYY-MM-DD", Salem date."""
     out = []
     for m in json.loads(data)["value"]:
         when = m["MeetingDate"][:16]  # Salem local time, no zone
-        if m["MeetingStatus"] != "Scheduled" or when > now:
+        if m["MeetingStatus"] != "Scheduled" or when[:10] >= today:
             continue
         code = m["CommitteeCode"]
         chamber = next((v for k, v in HEARING_PREFIXES if code.startswith(k)), "")
@@ -162,7 +163,7 @@ def main():
 
     seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
     new_keys, releases, hearings, failures = [], [], [], []
-    now = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%dT%H:%M")
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
     for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
         try:
@@ -170,13 +171,13 @@ def main():
             if feed["kind"] == "rss":
                 items = rss_items(data)
             elif feed["kind"] == "hearings":
-                items = hearing_items(data, now)
+                items = hearing_items(data, today)
             else:
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
             continue
-        if not items:
+        if not items and feed["kind"] != "hearings":  # no held meeting since the last run is normal
             failures.append(f"{feed['name']}: no items found (has the page layout changed?)")
         for title, url, desc in items:
             key = f"item:{url}"

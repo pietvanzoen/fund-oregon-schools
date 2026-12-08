@@ -39,7 +39,7 @@ class Helpers(unittest.TestCase):
         ]
 
     def test_hearing_items(self):
-        # held meetings only: the cancelled one and the one after `now` are left out
+        # meetings held before today only: the cancelled one and today's are left out
         data = b"""{"value": [
           {"SessionKey": "2027R1", "CommitteeCode": "HED", "MeetingDate": "2027-01-20T15:00:00",
            "MeetingStatus": "Scheduled", "Committee": {"CommitteeName": "Education"}},
@@ -47,7 +47,7 @@ class Helpers(unittest.TestCase):
            "MeetingStatus": "Scheduled", "Committee": {"CommitteeName": "Education"}},
           {"SessionKey": "2027R1", "CommitteeCode": "SED", "MeetingDate": "2027-01-19T08:00:00",
            "MeetingStatus": "Cancelled", "Committee": {"CommitteeName": "Education"}}]}"""
-        assert hearing_items(data, "2027-01-20T09:00") == [
+        assert hearing_items(data, "2027-01-20") == [
             (
                 "Ways and Means Education (JWMED) hearing, 2027-01-19 13:00",
                 "https://olis.oregonlegislature.gov/liz/2027R1/Committees/JWMED/2027-01-19-13-00/MeetingMaterials",
