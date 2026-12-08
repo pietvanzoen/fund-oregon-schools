@@ -45,6 +45,8 @@ jobs:
           msg = f"small.en: {info.duration / 60:.0f} min of audio in {dt / 60:.1f} min ({info.duration / dt:.2f}x real time), {len(lines)} lines"
           print(msg)
           open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+      - name: Print transcript (artifacts can't be downloaded from the review sandbox)
+        run: cat hearing.txt
       - uses: actions/upload-artifact@v4
         with:
           name: hearing-transcript

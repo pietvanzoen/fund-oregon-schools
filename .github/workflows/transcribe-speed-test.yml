@@ -51,6 +51,8 @@ jobs:
                  f"{len(lines)} lines, {os.cpu_count()} CPUs")
           print(msg)
           open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+      - name: Print transcript (artifacts can't be downloaded from the review sandbox)
+        run: cat out.txt
       - uses: actions/upload-artifact@v4
         with:
           name: transcript-${{ matrix.model }}
