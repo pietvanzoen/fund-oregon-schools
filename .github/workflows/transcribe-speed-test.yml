@@ -1,0 +1,57 @@
+name: transcribe-speed-test
+
+# Temporary test (not for main): times faster-whisper on the first hour of the archived May 21, 2026 State Board
+# recording with two models, and uploads the transcripts to compare with the mlx large-v3-turbo one.
+
+on:
+  push:
+    branches: [claude/transcribe-speed-test]
+    paths: [.github/workflows/transcribe-speed-test.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [small.en, large-v3-turbo]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sources/ode/state-board/video
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q faster-whisper==1.2.1 av==17.0.1
+      - name: Transcribe first hour
+        shell: python
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          import os, time
+          from faster_whisper import WhisperModel, decode_audio
+          path = "sources/ode/state-board/video/2026-05-21_regular-meeting.webm"
+          t0 = time.time()
+          model = WhisperModel(os.environ["MODEL"], device="cpu", compute_type="int8")
+          t1 = time.time()
+          audio = decode_audio(path)[: 3600 * 16000]
+          t2 = time.time()
+          lines = []
+          for s in model.transcribe(audio, language="en")[0]:
+              t = int(s.start)
+              lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
+          t3 = time.time()
+          open("out.txt", "w").write("\n".join(lines) + "\n")
+          msg = (f"{os.environ['MODEL']}: model load {t1 - t0:.0f}s, decode {t2 - t1:.0f}s, "
+                 f"transcribe 60 min of audio in {(t3 - t2) / 60:.1f} min ({3600 / (t3 - t2):.2f}x real time), "
+                 f"{len(lines)} lines, {os.cpu_count()} CPUs")
+          print(msg)
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transcript-${{ matrix.model }}
+          path: out.txt
