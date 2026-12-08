@@ -92,7 +92,7 @@ The **transcribe** Action runs on pushes to `main` and `claude/**` that add audi
 to it, `<file>.txt` (e.g. `x.mp4.txt`), one `H:MM:SS text` line per segment, and commits it. It never touches
 the media file or an existing transcript; delete the transcript and rerun to redo it. For files added before
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).
-It uses faster-whisper `small.en` on CPU, roughly an hour per 3-hour hearing (estimated). Transcripts are
+It uses faster-whisper `large-v3-turbo` on CPU, about 40 minutes per 3-hour hearing (measured at 4.9x real time). Transcripts are
 machine-made: verify every quote by listening at the timestamp before citing it.
 
 ## Checking a quote against a recording
