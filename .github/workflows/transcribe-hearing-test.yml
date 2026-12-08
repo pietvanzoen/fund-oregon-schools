@@ -1,0 +1,51 @@
+name: transcribe-hearing-test
+
+# Temporary test (not for main): downloads the Dec 1, 2026 House Education hearing MP3 from the player's download
+# link, reports its size and length, re-encodes it the way save_youtube.py does, and transcribes it with small.en.
+
+on:
+  push:
+    branches: [claude/transcribe-speed-test]
+    paths: [.github/workflows/transcribe-hearing-test.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  hearing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q faster-whisper==1.2.1 av==17.0.1
+      - name: Download and re-encode
+        run: |
+          curl -sSfL -o hearing.mp3 "https://m-download.invintus.com/4879615486/07f60311892bdd32443b02b7e2bc97177fcc8437_audio.mp3"
+          ffmpeg -v error -i hearing.mp3 -ac 1 -c:a libopus -b:a 32k hearing.webm
+          for f in hearing.mp3 hearing.webm; do
+            echo "$f: $(du -m $f | cut -f1) MB, $(ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 $f) (seconds,bps)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          sha256sum hearing.mp3 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Transcribe
+        shell: python
+        run: |
+          import os, time
+          from faster_whisper import WhisperModel
+          t0 = time.time()
+          model = WhisperModel("small.en", device="cpu", compute_type="int8")
+          segs, info = model.transcribe("hearing.webm", language="en")
+          lines = []
+          for s in segs:
+              t = int(s.start)
+              lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
+          dt = time.time() - t0
+          open("hearing.txt", "w").write("\n".join(lines) + "\n")
+          msg = f"small.en: {info.duration / 60:.0f} min of audio in {dt / 60:.1f} min ({info.duration / dt:.2f}x real time), {len(lines)} lines"
+          print(msg)
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hearing-transcript
+          path: hearing.txt
