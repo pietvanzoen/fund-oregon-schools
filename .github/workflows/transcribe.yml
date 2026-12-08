@@ -43,6 +43,7 @@ jobs:
           import hashlib, os, sys, urllib.request
           sys.path.insert(0, "tools")
           from common import MEDIA, SOURCES, manifest_by_path
+          from hearing_prompt import for_recording
           from faster_whisper import WhisperModel
 
           # large-v3-turbo int8 on the 4-CPU runner ran at about 4.9x real time on the May 21, 2026 State Board
@@ -64,10 +65,18 @@ jobs:
           print(f"{len(todo)} file(s) to transcribe")
           model = WhisperModel(MODEL, device="cpu", compute_type="int8") if todo else None
           for path in todo:
-              print("-", os.path.relpath(path, SOURCES), flush=True)
+              rel = os.path.relpath(path, SOURCES)
+              print("-", rel, flush=True)
+              try:
+                  hints = for_recording(rel)  # names of the committee and listed speakers, so they're spelled right
+              except Exception as e:  # the Legislature's API being down shouldn't stop the transcript
+                  print(f"  no spelling hints: {e}")
+                  hints = ""
               lines = [f"# Machine transcript (faster-whisper {MODEL}), not checked by a person. "
                        "Listen to the recording to verify any quote before citing it."]
-              for s in model.transcribe(path)[0]:
+              if hints:
+                  lines.append(f"# Spelling hints given to the model (tools/hearing_prompt.py): {hints}")
+              for s in model.transcribe(path, hotwords=hints or None)[0]:
                   t = int(s.start)
                   lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
               # written only when complete, so a cancelled run leaves no partial transcript to commit

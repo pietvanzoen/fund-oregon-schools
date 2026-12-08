@@ -52,7 +52,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 
 ## Things the fetcher can't do
 - **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that
-  link like any document, path `legislature/video/<date>_<committee>.mp3`, and cite
+  link like any document, path `legislature/video/<date>_<committee>.mp3`, with the Meeting Materials link in the
+  notes (the transcript's spelling hints come from it), and cite
   `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. The fetcher uploads recordings to the `media-<year>` release
   instead of committing them, and records the download URL as `stored_at` in the manifest; the transcript is
   committed next to the path (`adr/20261208-0730-recordings-in-releases.md`). Run by hand, `fetch_sources.py` needs
@@ -96,8 +97,11 @@ downloads it from `stored_at`). For each media file without one, it writes a mac
 to it, `<file>.txt` (e.g. `x.mp4.txt`), one `H:MM:SS text` line per segment, and commits it. It never touches
 the media file or an existing transcript; delete the transcript and rerun to redo it. For files added before
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).
-It uses faster-whisper `large-v3-turbo` on CPU, about 40 minutes per 3-hour hearing (measured at 4.9x real time). Transcripts are
-machine-made: verify every quote by listening at the timestamp before citing it.
+It uses faster-whisper `large-v3-turbo` on CPU: 4.9x real time on a test recording, but 2x on the 2-hour Dec. 1, 2026
+hearing (64 minutes), so allow about 1.5 hours per 3-hour hearing. For a hearing (a queue row whose notes give its
+Meeting Materials link), `tools/hearing_prompt.py` gives the model spelling hints: the committee's members, the
+speakers on the agenda, the documents' submitters and staff, from the Legislature's open data. The transcript's
+second line lists them. Transcripts are machine-made: verify every quote by listening at the timestamp before citing it.
 
 ## Checking a quote against a recording
 The transcript finds the moment; a person who listens confirms the quote. A session that can't listen asks the
