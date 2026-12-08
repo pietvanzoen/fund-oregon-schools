@@ -52,6 +52,11 @@ def main():
             pdf = os.path.join(d, f)
             if not f.lower().endswith(".pdf") or os.path.exists(pdf + ".ocr.txt"):
                 continue
+            with open(pdf, "rb") as fh:
+                if fh.read(4) != b"%PDF":
+                    # a bot check or error page archived under a .pdf name; OCR can't help, so flag it, don't fail
+                    print(f"::warning title=Not a PDF::{os.path.relpath(pdf, SOURCES)} isn't a PDF; skipped")
+                    continue
             try:
                 text = subprocess.run(
                     ["pdftotext", "-enc", "UTF-8", pdf, "-"], capture_output=True, text=True, check=True
