@@ -1,0 +1,10 @@
+name: hints-diag
+on: push
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import sys; sys.path.insert(0,'tools'); from hearing_prompt import for_recording; print(repr(for_recording('legislature/video/2026-12-01_house-education.mp3')))"
