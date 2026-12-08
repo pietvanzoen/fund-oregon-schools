@@ -32,7 +32,10 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    retell it to someone else in one plain sentence. Open the cited source for that sentence and compare. Flag any
    sentence whose retelling says something the source doesn't (more certain, more current, broader, or a
    different actor). Example: "the department would adjust the fund" retells as "the state is going to adjust it";
-   if the bill died, that fails.
+   if the bill died, that fails. Where the source is a law or rule that defines a term or sets a limit, compare
+   with the definition (a defined "rate" or "enrollment" may carry deductions or a prior year that the everyday word
+   drops) and check what the limit applies to ("a levy plus its grant can reach at most the limit" retells as a cap
+   on the levy; if only the grant is capped, that fails).
 2. **Weight.** Tense and mood match the record (dead bill "would have", proposal "would", law "does"). No hedge
    words where the record is plain, and no plain statement where the record is uncertain. No verdict words in our
    own sentences ("cut", "shortfall", "record", "historic", "underfunded", "windfall"); they're fine attributed,
@@ -81,6 +84,9 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
 
 Suggest a rewrite for each finding, using only facts already in the sentence or its cited source. If the clear
 version needs a fact that isn't there (a date, a baseline, a status), don't invent it: say "needs: <fact>" instead.
+Run check 1 on each rewrite you suggest, against the same cited page, before you report it: plainer words can drop
+a qualifier the source carries (a year, a deduction, a condition) or move a limit onto something else. If your
+rewrite fails, fix it.
 
 ## Report
 
