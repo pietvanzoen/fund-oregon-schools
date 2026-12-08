@@ -24,13 +24,14 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import MANIFEST, SOURCES, manifest_by_path, read_queue
+from common import MANIFEST, MEDIA, SOURCES, manifest_by_path, read_queue
 
 UA = "Mozilla/5.0 (compatible; fund-oregon-schools-archiver; +https://github.com/pietvanzoen/fund-oregon-schools)"
 VERSIONS_LOG = os.path.join(SOURCES, "_versions_log.csv")
@@ -159,6 +160,40 @@ def report_failures(failures):
             )
 
 
+def media_asset(rel, date):
+    """(release tag, asset name) for a recording: one release per year, the path with / as __ (asset names are flat)."""
+    return f"media-{date[:4]}", rel.replace("/", "__")
+
+
+def store_media(rel, path, date):
+    """Upload a recording to its year's release with the gh CLI and return its download URL. Recordings stay out of
+    git (GitHub's 100 MB file limit and repo size); the manifest's sha256 pins the copy
+    (adr/20261208-0730-recordings-in-releases.md)."""
+    tag, name = media_asset(rel, date)
+    repo = (
+        os.environ.get("GITHUB_REPOSITORY")
+        or subprocess.run(
+            ["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
+    if subprocess.run(["gh", "release", "view", tag, "-R", repo], capture_output=True, check=False).returncode:
+        notes = "Recordings archived by fetch-sources. sources/_manifest.jsonl gives each file's source URL and sha256."
+        subprocess.run(
+            ["gh", "release", "create", tag, "-R", repo, "--title", f"Archived recordings, {tag[6:]}"]
+            + ["--notes", notes, "--latest=false"],
+            capture_output=True,
+            check=True,
+        )
+    with tempfile.TemporaryDirectory() as d:
+        copy = os.path.join(d, name)
+        shutil.copyfile(path, copy)
+        subprocess.run(["gh", "release", "upload", tag, copy, "--clobber", "-R", repo], capture_output=True, check=True)
+    return f"https://github.com/{repo}/releases/download/{tag}/{name}"
+
+
 def log_version(path, prior, old_sha, new_sha, now):
     new = not os.path.exists(VERSIONS_LOG)
     with open(VERSIONS_LOG, "a", newline="", encoding="utf-8") as f:
@@ -185,7 +220,8 @@ def main():
             failures.append((rel, row.get("url", "").strip(), "bad path"))
             continue
         dest = os.path.join(SOURCES, rel)
-        if os.path.exists(dest) and not args.refresh:
+        # shortcut: a recording kept in a release isn't re-fetched by the weekly refresh (hearing audio doesn't change)
+        if known.get(rel, {}).get("stored_at") or (os.path.exists(dest) and not args.refresh):
             skipped += 1
             continue
         url = row["url"].strip()
@@ -217,6 +253,16 @@ def main():
         with open(dest, "wb") as f:
             f.write(data)
         extract_text(dest, ctype)
+        stored = {}
+        if rel.lower().endswith(MEDIA):
+            try:
+                stored = {"stored_at": store_media(rel, dest, row.get("date") or now)}
+            except (OSError, subprocess.CalledProcessError) as e:
+                err = f"upload to release failed: {getattr(e, 'stderr', '') or e}".strip()
+                print(f"  ! {err}", file=sys.stderr)
+                failures.append((rel, url, err))
+                os.remove(dest)  # so the next run retries instead of skipping a file that has no stored copy
+                continue
         rec = {
             "path": rel,
             "url": url,
@@ -228,6 +274,7 @@ def main():
             "title": row.get("title", ""),
             "date": row.get("date", ""),
             "kind": row.get("kind", ""),
+            **stored,
         }
         with open(MANIFEST, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")

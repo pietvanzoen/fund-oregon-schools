@@ -1,0 +1,43 @@
+name: hints-test
+# Temporary (branch claude/transcribe-speed-test, not for merge): name hints for the Dec 1 hearing, two ways.
+on: push
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [initial_prompt, hotwords_nocond]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q faster-whisper==1.2.1 av==17.0.1
+      - name: Transcribe
+        shell: python
+        run: |
+          import os, sys, time, urllib.request
+          sys.path.insert(0, "tools")
+          from hearing_prompt import for_recording
+          from faster_whisper import WhisperModel
+          rel = "legislature/video/2026-12-01_house-education.mp3"
+          urllib.request.urlretrieve("https://github.com/pietvanzoen/fund-oregon-schools/releases/download/media-2026/legislature__video__2026-12-01_house-education.mp3", "a.mp3")
+          hints = for_recording(rel)
+          mode = "${{ matrix.mode }}"
+          kw = {"initial_prompt": hints} if mode == "initial_prompt" else {"hotwords": hints, "condition_on_previous_text": False}
+          model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+          t0 = time.time()
+          lines = [f"# test {mode}: {hints}"]
+          for s in model.transcribe("a.mp3", **kw)[0]:
+              t = int(s.start)
+              lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
+          lines.insert(1, f"# took {int(time.time() - t0)} s")
+          os.makedirs("test", exist_ok=True)
+          open(f"test/2026-12-01_{mode}.txt", "w").write("\n".join(lines) + "\n")
+      - run: |
+          git config user.name "hints test"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test && git commit -q -m "test: ${{ matrix.mode }}"
+          for i in 1 2 3; do git pull -q --rebase origin claude/transcribe-speed-test && git push -q origin HEAD:claude/transcribe-speed-test && break; sleep 5; done
