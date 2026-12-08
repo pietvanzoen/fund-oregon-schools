@@ -43,7 +43,7 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
-  recording itself can't be fetched yet (see "Hearing video" below).
+  recording's download link has to be copied from the player by hand (see "Hearing video" below).
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
   the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
@@ -51,10 +51,13 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
 ## Things the fetcher can't do
-- **Hearing video.** Legislative video is on the Legislature's own player, not YouTube. Save the audio or video
-  by hand under `sources/legislature/video/<date>_<committee>.<mp4|m4a|mp3|wav|webm>` with a manifest line, and
-  cite `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. Keep files under GitHub's 100 MB limit (audio only,
-  if the video is bigger).
+- **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that
+  link like any document, path `legislature/video/<date>_<committee>.mp3`, and cite
+  `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. The fetcher uploads recordings to the `media-<year>` release
+  instead of committing them, and records the download URL as `stored_at` in the manifest; the transcript is
+  committed next to the path (`adr/20261208-0730-recordings-in-releases.md`). Run by hand, `fetch_sources.py` needs
+  the `gh` CLI signed in to upload. The player's link isn't on any Legislature page the fetcher can read, so
+  finding it is still a step for a person (watch digest, "New hearings").
   For a recording on YouTube (State Board meetings, press conferences), the maintainer runs
   `python3 tools/save_youtube.py URL PATH TITLE DATE` on their Mac (needs `brew install yt-dlp ffmpeg deno` and
   `pipx install mlx-whisper`). It saves the audio as 32 kbps mono Opus (`PATH` ends in `.webm`), appends the
@@ -87,8 +90,9 @@ quoting or copying a figure from below that line. To redo a file, delete its `.o
 A page with more text than that but a chart as a picture isn't OCR'd; look at the PDF page for those.
 
 ## Transcripts
-The **transcribe** Action runs on pushes to `main` and `claude/**` that add audio/video under `sources/`
-(including files fetch-sources commits). For each media file without one, it writes a machine transcript next
+The **transcribe** Action runs on pushes to `main` and `claude/**` that add audio/video under `sources/` or change
+the manifest (fetch-sources adds a manifest line for each recording it uploads to a release, and the Action
+downloads it from `stored_at`). For each media file without one, it writes a machine transcript next
 to it, `<file>.txt` (e.g. `x.mp4.txt`), one `H:MM:SS text` line per segment, and commits it. It never touches
 the media file or an existing transcript; delete the transcript and rerun to redo it. For files added before
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).

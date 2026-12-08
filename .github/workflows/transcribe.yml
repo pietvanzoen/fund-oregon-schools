@@ -2,6 +2,8 @@ name: transcribe
 
 # Writes a timestamped machine transcript next to each audio/video file in sources/ that has none yet
 # (<file>.txt, lines "H:MM:SS text", matching [VID:...@H:MM:SS] citations). Never touches the media file.
+# Recordings kept in a release (manifest `stored_at`, adr/20261208-0730-recordings-in-releases.md) are downloaded
+# first and checked against their manifest sha256; a fetch adds their manifest line, which triggers this.
 # Runs on GitHub's runners because cloud sandboxes can't reach huggingface.co for the model and are too slow.
 
 on:
@@ -10,7 +12,7 @@ on:
     # Same branches as fetch-sources, so media it fetches on an issue branch gets transcribed there too.
     # Its deploy-key push triggers this; a GITHUB_TOKEN push (no FETCH_DEPLOY_KEY) wouldn't: run it by hand then.
     branches: [main, "claude/**"]
-    paths: ["sources/**/*.mp4", "sources/**/*.m4a", "sources/**/*.mp3", "sources/**/*.wav", "sources/**/*.webm"]
+    paths: ["sources/_manifest.jsonl", "sources/**/*.mp4", "sources/**/*.m4a", "sources/**/*.mp3", "sources/**/*.wav", "sources/**/*.webm"]
 
 permissions:
   contents: write
@@ -38,9 +40,9 @@ jobs:
       - name: Transcribe
         shell: python
         run: |
-          import os, sys
+          import hashlib, os, sys, urllib.request
           sys.path.insert(0, "tools")
-          from common import MEDIA, SOURCES
+          from common import MEDIA, SOURCES, manifest_by_path
           from faster_whisper import WhisperModel
 
           # large-v3-turbo int8 on the 4-CPU runner ran at about 4.9x real time on the May 21, 2026 State Board
@@ -51,6 +53,14 @@ jobs:
               dirs[:] = [x for x in dirs if x != "_prior"]
               todo += [os.path.join(d, f) for f in sorted(files)
                        if f.lower().endswith(MEDIA) and not os.path.exists(os.path.join(d, f) + ".txt")]
+          for rel, rec in manifest_by_path().items():
+              path = os.path.join(SOURCES, rel)
+              if rec.get("stored_at") and not os.path.exists(path + ".txt") and path not in todo:
+                  os.makedirs(os.path.dirname(path), exist_ok=True)
+                  urllib.request.urlretrieve(rec["stored_at"], path)  # recordings are gitignored, so this stays local
+                  if hashlib.sha256(open(path, "rb").read()).hexdigest() != rec["sha256"]:
+                      sys.exit(f"{rel}: the release copy doesn't match the manifest sha256")
+                  todo.append(path)
           print(f"{len(todo)} file(s) to transcribe")
           model = WhisperModel(MODEL, device="cpu", compute_type="int8") if todo else None
           for path in todo:
