@@ -1,0 +1,232 @@
+# Machine transcript (faster-whisper large-v3-turbo), not checked by a person. Listen to the recording to verify any quote before citing it.
+# Spelling hints given to the model (tools/hearing_prompt.py): Joint Subcommittee on Education, Co-Chair Ricki Ruiz, Co-Chair Janeen Sollman, Senator Suzanne Weber, Representative Zach Hudson, Representative Susan McLain, Representative Boomer Wright, Representative Dwayne Yunker, Senator Lew Frederick, LPRO, ODE, State School Fund, Student Investment Account, Quality Education Model, Wendy Gibson, Vivian Stair
+0:00:00 Good morning, everybody. Welcome to the Education Subcommittee on Joint Ways and Means. It is Sunday, whatever time it is. Wednesday, January 14th at 1136 a.m. Welcome, everybody, to the committee. And super excited that we're here.
+0:00:26 We are going to go ahead and note that Representative Wright is excused for this meeting. Please keep him in your thoughts. We are joined by Representative McIntyre, who will be sitting here and listening and asking great questions. She's limited to only two questions today. I'm just kidding.
+0:00:48 But thank you Representative McIntyre for joining us
+0:00:56 Oh that is probably true, I thought we should go left
+0:01:00 So with that being said, I'm going to ask our lovely LFO to please review the agenda for the day
+0:01:06 Thank you, so today will be I think not the full amount of time
+0:01:11 We have three topics on the agenda
+0:01:13 First we'll be hearing from ODE regarding a budget request
+0:01:17 and then we have two federal grant application requests, one from Early Learning and Care and the other one from HECC.
+0:01:24 Awesome. Thank you, Wendy. Happy New Year to everybody. And with that being said, we are going to ask the agency to come up ODE, right?
+0:01:37 So that would be Tenille and Amber
+0:01:39 And as you already know the drill, introduce yourself for the record and we'll rock and roll
+0:01:45 And open the work session on the state school fund modernization and with that we will let ODE take over
+0:01:56 Yeah, good morning Co-Chairs Ruiz and Solomon
+0:01:59 For the record, my name is Tenille Wetherill and I am the Deputy Director of Operations for the Oregon Department of Education
+0:02:05 We're here today to present the Oregon Department of Education's request for funding to cover the cost of an independent quality management service, lovingly called IQMS, for the State School Fund Modernization Project currently underway.
+0:02:21 The total funding request is $468,750, which covers approximately 18 months of IQMS services through June 30, 2027.
+0:02:31 IQMS is critical to ensuring an independent and objective review of project documentation and overall project progress, including risk assessments submitted to DAS Enterprise Information System.
+0:02:56 to comply with state quality assurance requirements and to provide appropriate and responsible project oversight. Procurement of these services is required. Great. Is there anything else? Okay. All right. Well, questions? Questions, comments, colleagues? Representative McLean. Thank you very much, Mr. Co-Chair. I want to make sure I understand what the project is.
+0:03:26 and again, you said it was an 18 month study. Co-Chairs and Representative McClain, thank you for the question. So previously, we've come to you to ask for dollars to implement a new project for us on the state school fund modernization. What that and you previously provided positions and allocation of dollars in order for us to modernize our state school fund tool that we utilize. It's a technology tool.
+0:03:55 So as we move through the process of implementation, there's different stages of requirements and analysis of how we procure and implement the technological solution.
+0:04:09 So we're at the stage now that we need an independent quality management individual that assesses our work efforts along the way to ensure that the product itself meets all the deliverables and provides the type of resource that we ultimately need within the project to deliver to Oregonians
+0:04:28 So this independent procurement or this oversight entity will help us to maintain those services in that project
+0:04:40 Thank you, Mr. Co-Chair
+0:04:45 And so are we talking about the Appropriation Committee study or are we talking completely just about the number?
+0:04:53 Yes, thank you, Representative McClain. It's just the project in and of itself. It has nothing to do with the other piece. So this is a new piece of the ultimate process of implementing this technical project.
+0:05:05 And I honestly didn't see anything that told me the price.
+0:05:08 Oh, it is $468,750.
+0:05:12 Okay, that needs to be on the record, I think, as well. Thank you.
+0:05:15 All right. Representative Yunker.
+0:05:20 Thank you, Co-Chairs.
+0:05:21 Do you foresee coming back for more money in the next phase? And do you kind of know what that ballpark with that's going to be in the next one?
+0:05:31 Yeah, thank you. Thank you, Co-Chairs. Thank you. And Rep. Yunker, we when we came to you earlier, we shared that we were working really carefully to ask for money only when we needed it and the definite amount that we knew at that time.
+0:05:48 and so that's we will be coming back in the next session for the next portion of that those dollars so rather than say at the beginning hey this is this large amount of money that we're estimating instead we came to you and said here's what we need now and we'll come back with additional dollars in order in future sessions in order to maintain the project so that we're very succinct about what we're asking for.
+0:06:11 Paul? Yeah, thank you. Are you saying the session like in three weeks? Oh, sorry. Next year. Next biennia. Okay, thank you. That's all I have. Thank you. Wendy, you want to? Yeah. I can add a little bit of context. So in the agency's appropriation bill, which was, what was it? Senate Bill 5515. So we did include, or you guys did include, a $2.1 million package. That was directly for this project, the State School Fund Modernization Project. Because it's an in-house bill, the majority of the expense is personnel.
+0:06:39 So that package was around the 11 positions to build out the State School Fund project. At that time, the IQMS services hadn't been identified quite yet by DAS, so it wasn't included in that package.
+0:06:51 So I appreciate that. That helped a lot, and that gives me the connection that I was looking for.
+0:07:00 But, again, you know, with the kind of budget season we're in and with the large co-chairs saying no new products or projects or, you know, programs, this is one that we have given a thumbs up on before, so I appreciate that.
+0:07:16 But again, I think that I I'm going to go back and read what I thought I had already read
+0:07:21 But I'm going back and looking for some detail about how many more steps there are
+0:07:27 And what other costs have not been discussed with this committee yet
+0:07:30 Okay
+0:07:33 Any other questions, comments, colleagues?
+0:07:38 That being said, we'll ask DAS, Chief Financial Office, Ben, to provide its recommendation
+0:07:43 Thank you, Co-Chairs and members of the committee. For the record, my name is Ben DeYoung from the DAS Chief Financial Office, and we recommend that the committee consider the request during the 2026 legislative session.
+0:07:55 Thank you, and ask LFO to provide its recommendation.
+0:07:58 The Legislative Fiscal Office recommends that the Joint Interim Committee of Ways and Means recommend appropriating $468,750 of general fund to the Department of Education in the budget reconciliation bill during the 2026 legislative session for the independent quality management services for the state school fund modernization projects. Thank you very much, Wendy. Motion. Co-Chair, I move the request to the full committee with the LFO recommendation.
+0:08:26 Thank you, Co-Chair. It does say that there's a 25% markup. If you don't spend that, is that going back into the general fund?
+0:08:45 It's a contingency.
+0:08:47 A contingency, 25% additional. So it said $375,000, but then there's an initial 25% cost contingency, and the total estimated need is
+0:08:56 It's $468,750. And so I'm just curious if anything, if you don't use all the money, is it going back? And is there, like, itemized?
+0:09:08 Sorry. Co-chairs, members of the subcommittee, for the record, my name is Amber Forrester. I'm the chief financial officer for ODE. And yes, any unspent dollars would, in fact, go back. And we can definitely provide.
+0:09:22 The services are actually estimated by time frame, so the estimate was about $250,000 a year, and we're estimating roughly 18 months for those services, and so, of course, depending on procuring, you know, landing on the awardee and then the procurement process, we'll only be paying for that time up through June 30 of 2027.
+0:09:45 Thank you.
+0:09:46 Mm-hmm.
+0:09:46 Thank you.
+0:09:48 Any further discussion?
+0:09:49 Obviously we know we're on a tight budget so obviously communications and discussions are going to be ongoing and I wouldn't be surprised if we have conversations about what that looks like post-revenue forecast in February so we'll stay intact and make sure that we are all aware of what's the next steps. With that being said we're going to go ahead and move for a vote. Is there any objection to this recommendation? Seeing none.
+0:10:19 I will assign Senator Solman. Is that okay if you want to take it to the school committee? And I will close the work session. Thank you both very much. And then I will open a work session on systems alignment and we'll ask Wendy to introduce the item.
+0:10:41 So this request that you're about to hear is from the Department of Early Learning and Care. So the department is asking for retroactive approval
+0:10:49 This is a goal to apply for a federal grant application. This is through the U.S. Department of Health and Human Services Office of Administration on Children and Families. This particular grant is for $7.5 million to do some systems integration work. I will not explain too much, so I'll let Cooper tell you about that.
+0:11:06 This grant is actually the remaining funding that they were providing out as a grant kind of last minute in the year. So it did come out. It was announced, I believe, November 18th when we were all here in legislative days. And it was due December 1st. So the agency did not have a full 10 business days to send us the full notice, but they did contact LFO and we did send out notifications as soon as we could.
+0:11:33 Thank you, Wendy. Co-Chairs Ruiz, Sollman, members of the committee, for the record, my name is Cooper Brown. I am the Deputy Director of Operations for the Department of Early Learning and Care and happy to be here with you this morning. So as Wendy said, I'm here today to seek retroactive approval for a grant application. The grant in question is the Preschool Development Grant Birth Through Five PDG B-5 and it is administered through the
+0:12:03 Administration for Children and Families, Office of Early Childhood Development within the U.S. Department of Health and Human Services. As Wendy mentioned, the notice of this grant was released by ACF, the Administration for Children and Families, on November 18th, 2025, and applications were due on December 1st, which was about two weeks later, I think eight business days after it was open.
+0:12:27 So this provided very little time for DELC to prepare the grant application and frankly not enough time for us to meet our pre-submission legislative notification requirements and why I'm here today.
+0:12:36 In addition to explaining why we're seeking retroactive approval, I thought it'd be helpful to also briefly share a little bit about this federal grant and how DELC would use these funds.
+0:12:45 First thing I'd note is that these grants grant funds are not new to to DELC or at least to who we were before we became an agency because we did receive PDG funds back in the 2123 biennium when we were under the Department of Education.
+0:13:03 So the PDG birth through five grant in general is focused on systems integration.
+0:13:08 So currently states, as you all are well aware, currently states and early childhood education programs and families grapple with fragmented systems, policies, initiatives, funding streams that are administered in different ways and governed by different standards across the country.
+0:13:27 The PDG grant that the federal government administers is designed to help states reconcile this disjointed environment at this highest level by creating a more unified statewide early childhood education system that uses all available resources regardless of funding stream.
+0:13:44 The grant's intended to help states build their overall early childhood system with a governance model that ensures sustainability and durable change.
+0:13:51 In terms of the details for this round, states could apply for up to $15 million. A state match of 30% of the awarded amount is required for all recipients of the grant. The grant period is December 31st of 2025 through December 30th of, or I suppose 31st, I think I got my dates wrong, I think we have the same number of days every year, and 2026.
+0:14:17 So in other words, all grant activities have to be completed within the calendar year of 2026. This is a departure from how the grant was administered previously where they had multi-year time periods for us to conduct the activities. Now they've pivoted to annual.
+0:14:33 So DELC's application for these funds focused on building infrastructure that will enable us to more efficiently use our federal, state, local, and private resources and ensuring that those investments are really knitted together and layered together to maximize impact.
+0:14:50 We will use these funds to focus on improving how families and early educators navigate and benefit from early learning programs by focusing on strategic alignment across the agency and outside it.
+0:15:01 We'll also use these funds to align policies, infrastructure, and services, reduce duplication, and improve our data systems to support enrollment tracking, program integrity, accountability, and family choice
+0:15:14 We feel that as Oregon's lead agency for early learning, we're uniquely positioned to do this work with oversight of child care licensing, as you all know, preschool programming, and coordination with Head Start
+0:15:25 We are already working to bring greater understanding of the state's early learning landscape to the public
+0:15:31 and these funds are really going to help boost that work and help expedite it and give us added resource to do that work that we were already doing
+0:15:39 We're going to use these funds to strengthen our statewide vision, as I mentioned
+0:15:43 This will include activities such as updating the Raise Up Oregon plan, which is an intra-agency plan on how do we support the early childhood system in the state
+0:15:55 as you know among other activities. We will use it to help us reduce duplication of requirements, streamline operations, and improve coordination and accountability across programs. For instance we just launched recently a fiscal integrity project within our agency which is geared on taking our nascent and developing infrastructure that we've developed over the last couple years making sure that it works together so we have robust measures to make sure we're tracking spending of
+0:16:24 Grant Money, and making sure that all programs are to the degree possible, have uniform requirements, and that those are clear to grantees and to providers.
+0:16:37 So those types of activities are included in this work as well.
+0:16:40 And then the third big piece is we're going to make information easier to locate and navigate, simplifying enrollment pathways for families and supporting a mixed delivery system that reflects the multitude of needs that we know families have here in the state.
+0:16:54 A little bit of the details. We applied for about $7.5 million, as Wendy mentioned. We were notified in early January that our grant application was successful and that we have been awarded almost that full 7.5, a little bit about $120,000 less than that.
+0:17:13 And with this amount, that would equate to about a $2.2 million matching requirement. We intend to use Delk's existing general fund budget to cover this, largely through staff time on activities that are already aligned with this work, because again, this is really helping us do work that we already had planned and were in the midst of.
+0:17:34 Finally, there are no additional positions or FTE needed with this grant, and with that, I think I've covered the waterfront on what it's about, but I'm happy to answer questions if you have any, and that concludes my remarks
+0:17:47 I'm impressed by the level of detail. Thank you. Any questions, comments? Representative McLean?
+0:17:54 I just want to thank the department. I know how hard you had to work in that very short turnaround time and how long the process and application was.
+0:18:04 And I think that, you know, the work that we can do with that grant is going to be amazing. But thank you for everything you brought to us today.
+0:18:13 Thank you, Representative Ruiz, Representative McClain or Co-Chair Ruiz. I will say, just want to give a shout out. We do have an amazing team of folks that worked day and night for many weeks to get that done and Herculean effort, but they did. They did come through for it and to our benefit. So thank you very much.
+0:18:29 Thank you, Co-Chair. I had a question that within this request, is there additional staff that will be, and then will that become part of a, is it just during the grant process or part of a roll-up?
+0:18:45 So, Co-Chair Solman, a great question. So, the bulk of these funds will be used to actually go out and get contracted support to help augment our team. So, it's not adding positions.
+0:18:58 it's leveraging outside resources to come in and be subject matter experts to come alongside our team that's the kind of the core group that's already been doing this work to help expedite it and do it quicker and make sure that we get even more expertise depending on what activity we're talking about to help us do it better and quicker.
+0:19:16 So it's just not adding activities, or sorry, not adding staff, it's adding contracted support in general
+0:19:21 And we have about, I believe, over a dozen contracts associated with this grant that we'll be then leveraging
+0:19:29 Thank you, Co-Chair
+0:19:32 So just to reiterate, the existing staff will be utilized, but it would mostly be through contract support
+0:19:39 But the stuff that needs to happen within the agency will be existing staff already
+0:19:44 Yes, Co-Chair Solomon. Yes, I just want to make sure I'm answering your question. Yes, the existing staff will be the core and will be the ones driving the work and making sure it gets completed, but we'll be augmenting that with contracted support.
+0:19:57 Thank you. And then my next question is, you touched on this with the potential and what this grant could potentially do. So, again, programs rich, systems poor in Oregon.
+0:20:11 We have many different pathways for preschool. I don't need to name them all. Is part of this grant process really looking at different pathways that you have in various preschool programs and really taking an effort? I see heads nodding and such, but that's why I want to.
+0:20:30 Yes, and some of that is to Co-Chair Stillman, members of the committee. Yes, at a high level, it is. I think we've yet to define exactly how that's going to look in the PDG, through the PDG work, but in general, that is part of the work.
+0:20:44 Okay.
+0:20:44 And we can certainly provide more specifics on that as we develop it over the coming weeks and months, if that's helpful.
+0:20:50 Yeah, thank you, Co-Chair. Just thank you, how incredibly important that is, especially as we're looking in these budget constraint times.
+0:20:56 It's been very interesting as I'm going out and doing tours to different programs about some of the constraints and some of the barriers, some of the issues around students who may qualify for a Head Start, but they can get more hours through Preschool Promise, but then other students, it's very tricky in that aspect.
+0:21:16 and that separate curriculum has to be done in this one classroom because they are preschool promise kids and these it's it's so I'm I'm very intrigued to to learn that that is going to be part of this discussion.
+0:21:30 I think that that can add to a stronger system and not maybe so many programs.
+0:21:36 Yeah, thank you, Co-Chair. Representative McIntyre. Thank you, Rep. Reese. Question number one on this subject. I just want to kind of confirm off of what Co-Chair Solman was asking. So Delk is not increasing their capacity necessarily, but you're contracting out with third party. Is this, but then in the report that I'm reading, it looks like it's, you said you're not new to these funds. So is this an ongoing grant? Is this a new grant? Or are these one-time funds?
+0:22:06 Mr. Co-Chair Stallman, Co-Chair Ricki Ruiz, members of the committee, Representative McIntyre, great question. So these are one-time funds for this year. We have received PDG grant funds in the past, the agency, but that was back in the 21-23 biennium. Those funds were all expended and spent, and we haven't had any other PDG grant opportunities until this most recent one, which we applied for.
+0:22:32 Okay. Thank you. Yes, please. Okay. So then if there is not another grant and we contract out with more third-party vendors who are providing these programs and this grant, do you see where I'm going? That's my question. Okay, thank you. I got it. You got it. Okay.
+0:22:51 It clicks for me. Now, Representative McIntyre. Yes, so the activities have to be concluded by the end of 2026.
+0:22:58 Okay, so everybody knows.
+0:22:59 And everyone knows, and we know, and we're driving towards that deadline.
+0:23:02 Okay.
+0:23:03 And so everything that we're doing here has to be designed, implemented, and concluded by the end of the year.
+0:23:08 Thank you.
+0:23:09 Yes.
+0:23:09 Representative Boomer.
+0:23:10 So I'm just trying to, again, put on the record that what you just said is basically to make sure that we have information we don't have now
+0:23:19 and also that it is it's got a time limit. And then third, that it'll make the system as as Co-Chair, our Co-Chair indicated to us, Solomon, that this is going to improve a very sort of tricky system of choices that we have and how we're going to be able to help and serve more of our young ones in our community.
+0:23:45 I mean, so it's a set amount of work. Co-Chairs, Representative McClain, yes, that is correct. It is a set amount of work, and it's all focused on system integration, as has been described by the committee, and it has a finite timeline of the end of the year. Awesome. Great. Well, we're going to ask the Chief Financial Office, Ben DeYoung, to provide his recommendation. Co-Chairs, members of the committee, for the record, my name is Ben DeYoung from the DAS Chief Financial Office, and we recommend approval of the request.
+0:24:14 Thank you. We'll ask LFO for its recommendation.
+0:24:18 The Legislative Fiscal Office recommends that the Joint Interim Committee on Ways and Means approve the request.
+0:24:24 Thank you. And motion from the Chair?
+0:24:26 Co-Chair, I move the request to the full committee with the LFO recommendation.
+0:24:30 Co-Chair, someone moves the request to the full committee with the LFO recommendation. Is there any discussion? I feel like we just had it all, but we'll open it again.
+0:24:37 And I guess I want to also just share the sentiments of Rubber Plain towards Delk staff who dedicated time in doing this and being super productive.
+0:24:46 I think it's, as you can tell, I think most of us are very excited about the findings and how this will strengthen early childhood.
+0:24:53 And I think when we go and when we visit with folks and people who are trying to navigate the system, one of the things that we hear, I hear very frequently is, how can this be easier for us to do, right?
+0:25:05 So looking forward to seeing how this improves it, and hopefully we get an update on how this went later on. With that being said, I'm going to ask if there's any objections to this recommendation. Seeing none, so moved. And I will ask Senator Frederick, is that okay if you carry it to the full committee? We'll close the work session. Thank you very much. And we'll open a work session on improvement of post-secondary education. We went K-12, early
+0:25:35 Childhood and now Higher Ed. And we'll ask Kim as she settles to introduce what were the item. Co-chairs, the final item on your agenda is a request from the Higher Education Coordinating Commission to apply for a federal grant in the amount of $2.5 million to support capacity building for programs that prepare learners for in-demand occupation industry. It is a retroactive
+0:26:05 approval, and the reason for that is that the grant was announced November 12th, and the agency did contact us. The deadline was December 3rd, and they submitted a 10-day notification letter and did all the paperwork that they're supposed to, and submitted the application on December 3rd, and unfortunately, we've already heard back that the agency did not get the grant, but we still have to ask for permission because they did apply, and so
+0:26:35 Heck is here, along with CFO, to tell you a little bit about what could have happened.
+0:26:40 Go ahead.
+0:26:42 Good morning. For the record, Tom Reel, Director of Operations for the Higher Education Coordinating Commission. I will keep my comments quick because this is more of a procedural matter. We did apply for a competitive federal grant from the U.S. Department of Education to support short-term training programs that prepare learners for in-demand occupations.
+0:27:03 If awarded, the $2.5 million would be used to design and launch new Workforce Pell-eligible credentialing programs, provide technical assistance and training for program design, or enhance career and data systems to link learners to jobs and track work-based learning outcomes.
+0:27:21 It is expected that the sub-recipidients would have been community colleges or workforce partners. There was no match required. There would be no, heck, would not be requesting additional FTE or positions. Thank you.
+0:27:35 Yeah, thank you very much. We'll ask the Chief Financial Office, Stacey Chase, to provide its recommendation.
+0:27:42 Co-Chairs, members of the committee, good afternoon. My name is Stacey Chase. I'm with the Department of Administrative Services, Chief Financial Office, and our office recommends approval of the agency's requirements.
+0:27:51 Thank you very much, and we'll ask LFO for its recommendation. Co-Chair, LFO also recommend that you approve the request. Thank you very much, and we'll ask the motion from our co-chair. Mr. Co-Chair, I move the request to the full committee with the LFO recommendation. Co-Chair Salmon moves the request to the full committee with LFO recommendation. Is there any discussion? Senator McIntyre. Thank you, Co-Chair. I just am curious if there was any feedback as to why we weren't, didn't get it. Not yet.
+0:28:21 Yeah, we learned through a press release that we were not on the list of awards, but we have not heard officially from them.
+0:28:28 Oh, nice. Well, that's one way of communicating, I guess. Any other discussion? Seeing none, I will ask, is there any objection to the LFO recommendation?
+0:28:44 Seeing none, so moved. I can carry this.
+0:28:49 Yeah, you got this. It's going to be tough. But I'll carry this and then we'll close the work session. Thank you for being here. And with that being said, my goodness, we're cruising. Is there any announcements of subcommittee members? Co-Chair Solman. Co-Chair, I just will say that I just welcome Representative McIntyre to being here and being part of this conversation.
+0:29:18 Snaps, Snaps you, and, you know, have enjoyed working with you on the Joint Committee, and, you know, your perspective is amazing.
+0:29:29 There you go. Thank you, Co-Chair.
+0:29:30 I have a question, Chair.
+0:29:32 Sure. Go ahead.
+0:29:33 Are we going to be able to see what was presented or given to the full ways and means on our committees,
+0:29:45 What they recommend for cuts or whatever at some point here? Co-Chairs, Representative Yunker, we will be having those conversations during the session and right now we're waiting for the revenue forecast and then for the full co-chairs and the subcommittee co-chairs to discuss their recommendations. So on the committee we're not going to know what was recommended at all?
+0:30:15 Thank you, Co-Chair. I will say that this has been a very interesting process, so being able to take everybody's feedback on this as well, and it's our understanding that Co-Chairs are right now looking at what that process for communication will be. They have different scenarios. They have to have a ready plan because given a five-week session, and so they are working on what that communication plan will be and how that will come back.
+0:30:43 And so, but I know that Senate members know, and I'm sure that everyone is welcome to come and talk to us and say, hey, what is it that you put forward and all that? We welcome that. And again, it was feedback that was provided for potential reductions, and there were tiered responses that were given, like they're going to look at different responses.
+0:31:11 We're all those asking those questions, too. Rick says one more. I haven't heard a response yet, so that's why.
+0:31:16 I blocked you. That's why.
+0:31:19 I mean, I've already asked him the questions.
+0:31:23 Transparency. So he obviously doesn't want to talk.
+0:31:24 No, the transparency is that he blocked you.
+0:31:28 So, I mean, I am on the committee. I just wonder what the.
+0:31:33 Yes.
+0:31:34 Okay, thank you.
+0:31:35 And you put your, through your feedback, you gave your feedback?
+0:31:38 Well, we had some a lot of things and we're I don't know if we give it a direct answer. I think like a lot of people
+0:31:43 We like direct answers, though. It's super helpful when we're trying to put together these lists. It's these are this whole exercise has been extremely difficult
+0:31:55 for everyone involved. And in order to take that feedback from folks, it's important that that, you know, you like weigh in on this and share
+0:32:06 We have to, I think the reason why I'm asking is, you know, several of us, I wasn't involved, but we, and we have these districts and Southern Oregon districts, so they're asking questions, you know, like, and I'm like, well, I'm on the committee, but I'm in the kind of not knowing, you know what I'm saying?
+0:32:20 So I'd like to give them some feedback of where we stand. I know there's not a definite answer yet. I mean, I, I can be honest with them. I said, well, I've talked to McLean and Sollman. We want to keep FFA. I think we all were like, you know, I think we're all supportive of these things.
+0:32:36 But I mean, I just want to be a better representative and say, hey, where we're at, and we can have this conversation later, but you have my number, hopefully you can call me
+0:32:45 I don't think I do
+0:32:46 Yeah
+0:32:47 Well, I'll give it to you
+0:32:48 Yeah, yeah
+0:32:48 Okay, yeah
+0:32:49 And, um
+0:32:51 Co-Chair
+0:32:51 Yeah, yeah
+0:32:51 Because I want to be able to, I mean, this is the, I think hundreds of millions of dollar question, you know what I'm saying?
+0:32:58 Sure
+0:32:58 And schools, districts want to know
+0:33:02 Yeah
+0:33:02 Yep
+0:33:02 Just like any other, they want the unknown, you know what I'm saying?
+0:33:06 Thank you, Co-Chair. And 100%, like 197 school districts want to know where they're at. The important thing is on that transparency piece that I think is important, like taking the example of FFA, I think that some language goes out there and folks talk about how this program is up to be cut. It's the first on the list and look at that. And that's a little bit different than the actual facts.
+0:33:33 And so that's difficult when we're trying to walk through those kind of conversations with folks as they're reaching out. A lot of folks don't realize that on FFA particularly, and Wendy could confirm with us, but I believe there's six different funding streams for FFA, and looking at one potential reduction when they were looking at reduction lists doesn't, it may present as reduction, and I'm not suggesting this is
+0:34:03 For the record, I'm not suggesting this is on air. I'm giving the example that it may reduce the program in some ways because of one funding treatment, but it doesn't mean that's on the table and that's going to be dissolved.
+0:34:18 So it is difficult when we're trying to have very transparent conversations with folks to give people that nuance. It's hard when you're competing against the information that's being put out there that says, look what they're cutting, because that's not,
+0:34:33 That's not factual I mean honestly you didn't call me but I I've tried to calm them down like great I appreciate that I said well I could say for a lot of my committees I think this is one we we've really looked at it's like it's not an easy decision and all of us have things we like you know I'm saying I'm not and so I I'll be honest I've given those you know I was at that big that thing with all the Southern Oregon districts I'm like I know we no one wants to see this cut
+0:35:03 you know but they all want to know you know I'm saying what do we get prepared for what's the worst you know and I would just like to be transparent because all they read is the news yeah in the news is right I'm a recovering school school board member I understand what that means to districts and the decisions they're making and especially when you come in mid right that is a shake-up that is unnerving to folks and this whole process has been incredibly unnerving and and
+0:35:33 So really, truly, like we've had so many great conversations, and there's so many different moving parts of things, so.
+0:35:43 Thank you.
+0:35:43 Yeah, I think, you know, just to add, no decisions have been made, and I think the revenue forecast is something that we're waiting for, and we're also waiting for answers as well, right, as co-chairs, so that's also a reality.
+0:35:58 But also, you know, there's so many different scenarios about, you know, Education and Disability Fund and blah, blah, blah So I think it's ongoing conversations, but you and I can, we will talk
+0:36:11 Yeah, that's fine
+0:36:11 Mr. Co-Chair, thank you
+0:36:15 I want to thank both the Representative and the Senator for that dialogue, though, because I think that dialogue was really important
+0:36:22 It's really concerning right now because folks feel like it's, you know, a black box
+0:36:28 that they don't understand. And so I think it's important for us to continue to try that communication. I don't think there's anybody up here that is saying, somebody's keeping something from me. We all understand that there's short turnarounds, and we're in the second year of a biennia, and there are hard choices to make. But thank you for what you put out there.
+0:36:49 Yeah. Absolutely. Senator Frederick.
+0:36:51 But it is important, I think, to also say to our colleagues who are in the media covering this that there's nuance here, that we're not talking about one of the problems you run into is that there's a desire to simplify this, and it's not simple.
+0:37:10 So, if we can say that to any reporter or anything else to say, hey, this is, we are still in the process right now. There's lots of things that can be involved. Please take a look at the whole procedure, not jumping to conclusions immediately.
+0:37:31 All right. Ah, yeah, Senator Weber, of course.
+0:37:34 Thank you, Co-Chair. In the absence of information, people are making up some really great facts and figures that they're putting out there. And so when we don't share information, people can use their imaginations and come up with all sorts of dire circumstances that are not really happening.
+0:37:57 And so I think that we need to take that seriously and be able to communicate what is actually happening.
+0:38:07 Yeah. Thank you. Thank you, Senator Weber. We'll bring that feedback to the big co-chairs.
+0:38:12 Yeah. I like that.
+0:38:13 And ensure that we are sharing communications as clear as possible.
+0:38:18 And I think, you know, all of us are probably guilty of one, you know, making a post about a clickbait post and, you know, getting lots of likes and shares.
+0:38:26 But, you know, maybe not Co-Chair Solomon, but I've seen, you know, the FFA-based social media, and I've seen all the ones, and I've tried to reach out to folks who have shared those and talked to them directly, but, yeah, we'll take that feedback back, and hopefully we can share more information as it becomes available, but also I think that just the big elephant in the room is we're waiting for the revenue forecast, nothing's been decided, that's a fact,
+0:38:53 and we're waiting to see kind of what steps come after the revenue forecast and we're not happy to talk to any of you and the issues in front of us just with budget deficits right so we have that first step is that revenue forecast and then again with the co-chairs creating that they're creating a feedback loop as well they're hearing all of this from all of the different co-chairs and
+0:39:23 members that have access to them as well. And, you know, I feel this has probably been one of the most visible process as far as for feedback and different things that we've experienced. Probably, you know, can improvements be made? Yes.
+0:39:48 Yeah.
+0:39:49 Oh, sorry. Go ahead.
+0:39:50 Representative McIntyre.
+0:39:51 Representative McIntyre.
+0:39:52 I would just say, you know, I'd like to get ahead of the, if we could put out the message first instead of somebody else, you know, that's where I'm looking at it is like, because until this happens, the vacuum gets filled by other people. And you know what I'm saying is, and as a group, and if it's all of us is like, hey, this is what we came up with. No one's going to be happy here. I know not everybody's going to be happy. And even not even me, you know, I know.
+0:40:22 But I would just like, you know, it's like everything gets leaked out before we even get to put the thing out there
+0:40:28 And I think that's just like, well, how did you know before I did? You know what I'm saying? I'm on the committee, you know
+0:40:35 Yeah, for the record, Co-Chairs, we don't have information that says we know what the, you know, we don't know where the reductions are
+0:40:42 How does the public know before the people that actually make the decisions?
+0:40:45 Press release, yeah
+0:40:47 Press release, yeah
+0:40:49 You know, that's the worst is when you're like, well, didn't you know? I'm like, I didn't know
+0:40:53 Well, I think the message, just to wrap this up, I think the message could be, you know, I think some of you have already shared this, right? It's like nothing has been decided
+0:41:01 Yes
+0:41:02 We're waiting on more answers, and as soon as we get them, we will share them with the public, right?
+0:41:07 And so I'm also hearing it from my district on different issues as well, and that's the message we're sharing back, and obviously it doesn't ease tensions
+0:41:18 but it is honestly where we are right now, right? And so but we will take this feedback to the co-chairs because I know they've been hearing it as well and hopefully we're you know we're learning as we go as well and and the system can always improve. So any other discussion? Yeah. No, I'm good. All right. Well, we should limit. Yeah, I did. So. Well, that being said, we'll close this meeting. Y'all have a great lunch.
+0:41:48 Thank you
