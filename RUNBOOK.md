@@ -98,7 +98,8 @@ to it, `<file>.txt` (e.g. `x.mp4.txt`), one `H:MM:SS text` line per segment, and
 the media file or an existing transcript; delete the transcript and rerun to redo it. For files added before
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).
 It uses faster-whisper `large-v3-turbo` on CPU: 4.9x real time on a test recording, but 2x on the 2-hour Dec. 1, 2026
-hearing (64 minutes), so allow about 1.5 hours per 3-hour hearing. For a hearing (a queue row whose notes give its
+hearing (64 minutes), so allow about 1.5 hours per 3-hour hearing. A run stops starting new files after 3.5 hours (jobs end at 6)
+and starts another run for the rest. For a hearing (a queue row whose notes give its
 Meeting Materials link), `tools/hearing_prompt.py` gives the model spelling hints: the committee's members, the
 speakers on the agenda, the documents' submitters and staff, from the Legislature's open data. The transcript's
 second line lists them. Transcripts are machine-made: verify every quote by listening at the timestamp before citing it.

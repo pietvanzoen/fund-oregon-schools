@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the next run when one run can't finish every recording
 
 concurrency:
   group: transcribe-${{ github.ref }}
@@ -38,9 +39,10 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
       - name: Transcribe
+        id: transcribe
         shell: python
         run: |
-          import hashlib, os, sys, urllib.request
+          import hashlib, os, sys, time, urllib.request
           sys.path.insert(0, "tools")
           from common import MEDIA, SOURCES, manifest_by_path
           from hearing_prompt import for_recording
@@ -64,7 +66,14 @@ jobs:
                   todo.append(path)
           print(f"{len(todo)} file(s) to transcribe")
           model = WhisperModel(MODEL, device="cpu", compute_type="int8") if todo else None
+          start = time.time()
           for path in todo:
+              # a job stops at 6 hours; at ~2x real time a 4-hour hearing started at 3.5 hours still fits
+              if time.time() - start > 3.5 * 3600:
+                  print(f"stopping for time; the next run does the other {len(todo) - todo.index(path)}")
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write("more=true\n")
+                  break
               rel = os.path.relpath(path, SOURCES)
               print("-", rel, flush=True)
               try:
@@ -91,3 +100,8 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "sources: transcribe $(git diff --cached --name-only | wc -l | tr -d ' ') file(s)"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Start the next run for the recordings left
+        if: steps.transcribe.outputs.more == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run transcribe.yml --ref "${GITHUB_REF_NAME}"
