@@ -99,9 +99,12 @@ the media file or an existing transcript; delete the transcript and rerun to red
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).
 It uses faster-whisper `large-v3-turbo` on CPU: 4.9x real time on a test recording, but 2x on the 2-hour Dec. 1, 2026
 hearing (64 minutes), so allow about 1.5 hours per 3-hour hearing. A run stops starting new files after 3.5 hours (jobs end at 6)
-and starts another run for the rest. Names come out misspelled (McIntire as "McIntyre"); passing them to
-faster-whisper as `hotwords` (`tools/hearing_prompt.py` builds the list from the Legislature's open data) made it
-loop on "Thank you." and drop most of each hearing (Dec. 8, 2026 test), so transcripts are made without hints. Transcripts are machine-made: verify every quote by listening at the timestamp before citing it.
+and starts another run for the rest. For a hearing (a queue row whose notes give its
+Meeting Materials link), `tools/hearing_prompt.py` gives the model spelling hints: the committee's members, the
+speakers on the agenda, the documents' submitters and staff, from the Legislature's open data. The transcript's
+second line lists them. They go in as faster-whisper `hotwords` with `condition_on_previous_text` off: with it on,
+the model looped on "Thank you." and dropped most of each hearing (Dec. 8, 2026 test). Lines are then whole
+sentences, so timestamps are every 10 to 30 seconds. Transcripts are machine-made: verify every quote by listening at the timestamp before citing it.
 
 ## Checking a quote against a recording
 The transcript finds the moment; a person who listens confirms the quote. A session that can't listen asks the
