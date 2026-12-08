@@ -40,6 +40,10 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 
 - **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
+- **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
+  `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
+  Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
+  recording itself can't be fetched yet (see "Hearing video" below).
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
   the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the

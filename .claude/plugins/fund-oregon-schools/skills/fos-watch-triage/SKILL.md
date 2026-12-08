@@ -43,6 +43,9 @@ one action and a one-line reason:
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it
   (`grep -rn "<path>" analysis/`) and open or add to an issue: "Re-check <topic> after <document> was revised on
   <date>", with the changed lines quoted from the archived texts.
+- **New hearing** (from "New hearings"): → **Save** if its agenda bears on a decision or standing research: list it
+  in the digest comment for the maintainer as a recording to save by hand (RUNBOOK, "Hearing video"); the fetcher
+  can't download it. Otherwise → **Drop** ("agenda off topic").
 - **A document the release points at** (a report, a bill, a forecast) → queue that document too, by `fos-work-issue`
   step 3's rules.
 
@@ -64,7 +67,7 @@ to a matching one instead of opening a duplicate.
 
 ## 4. Record and close
 
-Comment on the digest issue: a table with one row per item (or group): item, action (queued / issue / dropped),
+Comment on the digest issue: a table with one row per item (or group): item, action (queued / issue / save / dropped),
 link or reason. Link the sources PR. Then close the digest issue (`-f state=closed -f state_reason=completed`).
 The next Action run opens a new one.
 

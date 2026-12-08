@@ -242,6 +242,20 @@ item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-so
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-takes-action-to-protect-student-mental-health-and-increase-student-outcomes
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-unveils-2027–2029-recommended-budget
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/student-feedback-shows-promise-for-governor-koteks-cell-phone-free-school-policy
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-06-15-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-09-08-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-06-16-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-09-09-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/HED/2026-02-16-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/HED/2026-02-23-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/HED/2026-02-25-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/HED/2026-03-02-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/JWMED/2026-02-12-13-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/JWMED/2026-02-24-13-45/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/JWMED/2026-02-26-13-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/SED/2026-02-17-09-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/SED/2026-02-24-08-00/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2026R1/Committees/SED/2026-02-26-08-00/MeetingMaterials
 item:https://www.oregonlegislature.gov/broadman/PressReleases/NewTaxCreditforOregonEmpoloyers.pdf
 item:https://www.oregonlegislature.gov/housedemocrats/Documents/After Advocacy from Rep. Javadi, FEMA Releases $14.6 Million for Columbia Memorial Hospital Expansion.pdf
 item:https://www.oregonlegislature.gov/housedemocrats/Documents/House Democrats Learn More About Corporate Price Tricks That Cost Oregonians More, Will Bring Legislation in 2027 Session.pdf
