@@ -1,0 +1,2419 @@
+# Machine transcript (faster-whisper large-v3-turbo), not checked by a person. Listen to the recording to verify any quote before citing it.
+0:00:00 Good morning, everyone.
+0:00:04 It is December 1st, 2026 at 8.30 a.m.
+0:00:08 We are calling to order the House Enderum Committee on Education.
+0:00:12 Welcome, everyone.
+0:00:14 We have two things that we are working on today.
+0:00:19 We have informational meetings on a bunch of interesting topics,
+0:00:21 but then also we have a work session to introduce two committee bills.
+0:00:27 We're actually going to move that later in the agenda.
+0:00:31 So we'll start with informational meetings.
+0:00:35 On our agenda today, we are hearing about Senate Bill 141, Division 22 and 24 reports.
+0:00:44 We are having a presentation from ELPRO on attendance.
+0:00:48 We are receiving an update from the ODE Attendance Advisory Committee.
+0:00:56 We are hearing a presentation on assessment opt-out rates conducted by ELPRO and Oregon State University.
+0:01:06 And then we'll also have a chance for members to discuss any, assuming education-related bills,
+0:01:15 but not exclusively, if they just wanted to take a moment and share with us what their plans for the 2027 session are.
+0:01:23 But without further ado, let's jump into opening an informational meeting on Senate Bill 141, Division 22 and 24 reports.
+0:01:35 Welcome to Dr. Rowland from Education Northwest.
+0:01:42 If anyone else is joining this presentation, please come on up.
+0:01:48 Welcome, everyone.
+0:02:02 I'll let you introduce yourselves in whatever order you have planned.
+0:02:05 We sent them to Lisa.
+0:02:13 Can you pull us other slides?
+0:02:27 They don't seem to be there.
+0:02:28 They were sent to Lisa yesterday.
+0:02:30 Okay.
+0:02:30 Okay.
+0:02:35 Hi, this is Courtney Rowland online from Education Northwest.
+0:02:51 I sent them to Lisa yesterday.
+0:02:53 I'm resending them now in case you're able to pull them up.
+0:02:57 While we're waiting on that, I'll go ahead and introduce myself.
+0:03:04 I'm Jacob Williams from Education Northwest in place of Courtney Rowland, who is virtually joining us.
+0:03:10 I'll be doing the presentation once we get started.
+0:03:12 Welcome.
+0:03:13 We can do the rest of introductions while we're getting the slides pulled up.
+0:03:36 For the record, good morning, chair, vice chairs, members of the committee.
+0:03:39 I am Dr. Charlene Williams, director at the Oregon Department of Education, and I'm joined by.
+0:03:47 Good morning, chair, Hudson, and members of the committee for the record.
+0:03:50 Lindsay Baker with the Oregon Department of Education.
+0:03:55 Welcome, everyone.
+0:03:56 Welcome, everyone.
+0:04:17 Thank you.
+0:04:21 Thank you.
+0:04:51 Thank you again, everybody, for having us here today.
+0:05:16 Jacob Williams, again, from Education Northwest, which is a nonprofit educational consulting
+0:05:20 evaluation firm based in Portland.
+0:05:23 We helped support the Oregon Department of Education, do a review of the Division 22 and
+0:05:28 Division 4 standards, 24 standards.
+0:05:31 We did this work through the Northwest Comprehensive Center, which is a federally funded center tasked
+0:05:36 with supporting state education agencies, build capacity.
+0:05:40 We can move on to the next slide.
+0:05:45 For context, I think everybody's aware, but just to make sure that it's clear that we
+0:05:48 were aware of the context, we did this work under the ask from Senate Bill 141, which requested
+0:05:54 a third party to review and make recommendations for the Division 22 and 24 standards, looking
+0:05:59 at the accountability and systems in the compliant process.
+0:06:04 Really the purpose was to create a more coherent statewide standard system focused on student
+0:06:08 success.
+0:06:10 Our approach to conduct this review was first to look at the standards themselves, conduct
+0:06:15 an analysis of the standards.
+0:06:17 We then engaged a large number of stakeholders, including legislators, families, district and
+0:06:22 ESD superintendents, educators and education focused organizations.
+0:06:27 In total, we conducted 26 interviews.
+0:06:29 Seven of those interviews were with legislators.
+0:06:32 We did 16 focus groups across the state.
+0:06:36 There also was a survey conducted of Oregon Department of Education staff who worked directly with
+0:06:42 the Division 22 standards.
+0:06:45 We also looked across the country at other comparable states and their standards that would
+0:06:50 be most similar to Division 22.
+0:06:54 Next slide, please.
+0:06:57 So here's what we found.
+0:06:59 We found that the Division 22 and 24 standards have expanded over time.
+0:07:04 Without a formalized process to determine what goes in and what comes out of the standards themselves.
+0:07:12 Really finding that they had not been systematically reviewed, revised or any of the standards called
+0:07:19 in terms of relevance at any time.
+0:07:22 We found as a result of this that the standards vary widely in purpose, importance and the connection
+0:07:27 to student outcomes.
+0:07:30 We additionally found that not all standards should be monitored in the same way.
+0:07:33 In our individual review of the standards, we found that approximately half of the Division
+0:07:37 22 standards really establish a statewide minimum that are tied directly to student outcomes.
+0:07:43 Other standards are more broad and reflect aspects of educational quality that might
+0:07:48 exist on a continuum.
+0:07:50 So they're much harder to measure in a legislative sort of policy way.
+0:07:54 And these would be better supported through evidence-based reflection and continuous improvement.
+0:08:00 So it's really moving, as we'll talk more about, of having the standards themselves focused
+0:08:03 on being strictly binary, sort of a yes, no, very easy, this is in place, this is not
+0:08:07 in place.
+0:08:09 Next slide, please.
+0:08:13 The accountability at system is really perceived across the state as being reactive rather than
+0:08:17 proactive.
+0:08:20 Stakeholders describe accountability as relying on district self-reporting and really complaint-driven
+0:08:25 oversight with limited protective monitoring or validation.
+0:08:29 Stakeholders themselves are often unaware of the existing accountability process for these
+0:08:33 standards, and educators and district staff express desire for really clear expectations,
+0:08:40 more support from the state level, and that that state support is really more consistent.
+0:08:47 Within Division 24, which is relevant to the educational service districts, we found that several
+0:08:53 of the standards no longer really reflect the role of the educational service districts as they
+0:08:57 exist today.
+0:08:58 Some of the provisions are outdated or obsolete, having been made obsolete by other legislative
+0:09:04 policy that's been put in place.
+0:09:07 And the stakeholders themselves within the ESDs really called for accountability of themselves,
+0:09:11 it focuses on district partnerships, the local service plan that each ESD has to develop,
+0:09:16 rather than procedural compliance.
+0:09:18 So, our recommendations that came from this review are as such.
+0:09:26 First, we have a foundational overarching recommendation, and that's really to establish a transparent governance
+0:09:31 process for these set of standards.
+0:09:34 And within that, what we mean is devise criteria that's evidence-based to evaluate the standards,
+0:09:40 meaning what goes in, what comes out, ensuring that each standard that exists aligns with Oregon's
+0:09:45 five student success priorities.
+0:09:47 And apply this process each year to review the standards, specifically in determining what goes in.
+0:09:55 If there's something that is brought to the committee in terms of possibility for Division 22, have a process,
+0:10:03 have a criteria that you review this with to determine, is this where it goes?
+0:10:06 Is Division 22 the best place for this?
+0:10:08 Or is there another place that it may exist, potentially within policy or governance, that would be better suited?
+0:10:17 And why this really matters, we feel, is that it creates a sustainable process for keeping the standards current,
+0:10:22 coherent, and evidence-based, and really focused on student success, moving forward.
+0:10:27 This is not to imply that some things may not be brought that are important, they're just not essential,
+0:10:31 which we'll talk about on the next slide.
+0:10:35 So, specific to Division 22, we think that as this review process is developed,
+0:10:41 the focus should really be on retaining only essential statewide minimum standards
+0:10:45 that are binary and directly connected to student outcomes.
+0:10:48 So, what we mean by that in this review is that, again,
+0:10:51 you can look at this, that a district has this or doesn't have it, very clearly.
+0:10:55 There's no gray area, nothing's on a continuum.
+0:10:57 It's in place or it's not.
+0:10:59 And secondary to that, it's connected to a student outcome,
+0:11:02 meaning if it wasn't there,
+0:11:04 then there would be an impact on student outcomes directly.
+0:11:07 Again, it doesn't mean that there aren't many important things that districts need to have in place
+0:11:11 that are in support of student outcomes,
+0:11:14 but if you remove them, there may not be a direct negative effect on the student outcomes themselves.
+0:11:20 We think that there are several standards that exist that could be relocated
+0:11:23 into a separate regulatory school quality framework.
+0:11:27 And what we mean by this is creating, again, thinking about the five areas of student success,
+0:11:34 creating some sort of a scale of what these areas of student success look like in terms of implementation.
+0:11:41 So, districts can monitor themselves on this area of what the implementation should actually look like
+0:11:46 versus I have this, I don't have this, right?
+0:11:48 It's what's the quality of how am I doing this?
+0:11:51 What's the culture of my school district?
+0:11:53 What's the quality of that so that I can monitor that with a focus on continuous improvement
+0:11:57 versus, again, just compliance?
+0:12:01 We think in this work, if this shift happens,
+0:12:04 then it would really help the Department of Education shift their role
+0:12:08 from being viewed as more compliant to being a support organization.
+0:12:12 And they can really be focused on continuous improvement
+0:12:14 of being able to pinpoint exactly more within districts where areas of support are needed,
+0:12:19 not just statewide, but also individual areas of those who maybe need some more intensive support
+0:12:22 because you'll have this data around school quality and school quality factors, again,
+0:12:27 versus just like yes, no, which the assurances are now.
+0:12:31 And the last piece we think in terms of Division 22 is to really improve the awareness,
+0:12:35 accessibility, and transparency of how stakeholders within the community can engage
+0:12:40 with the district and larger statewide organizations to bring about areas of concern.
+0:12:46 So currently the complaint process, right, but really make sure that everybody is aware of that
+0:12:52 and what does it look like?
+0:12:52 How do I bring a concern to someone and it be focused on and addressed within the system?
+0:12:59 Because we found that while people do know that it exists,
+0:13:02 it's not broadly known that it exists and how they can engage in that.
+0:13:06 Next slide, please.
+0:13:09 Division 24, we think the first piece is to do review and remove standards that are obsolete.
+0:13:14 And, again, really retain only ones that are essential for statewide success for students.
+0:13:22 Really work to position the local service plan as a central accountability instrument,
+0:13:26 connecting services, funding, and measurable outcomes.
+0:13:28 We heard over and over from ESDs that they have a level of accountability that many
+0:13:33 in the education world in Oregon do not have.
+0:13:38 They are truly held accountable by their stakeholders, by their clients each year
+0:13:42 through the local service plan, but that isn't necessarily how they're held accountable
+0:13:46 at the state level.
+0:13:47 And so really move that focus to that.
+0:13:50 Required districts, you know, who are their clients to evaluate the quality
+0:13:53 and effectiveness of the ESDs.
+0:13:56 Number four, we found to help the ESDs is move to a biannual local service plan cycle.
+0:14:02 Currently they're held to an annual cycle and that doesn't match with the budget cycle.
+0:14:05 So change that so it's biannual so that their local service plan matches the budget cycle.
+0:14:09 And then work to really clearly define how ODE and the ESDs work together
+0:14:13 to implement statewide initiatives and providing regional support.
+0:14:18 Next slide, please.
+0:14:21 So in sum, the recommendations taken as they are, we think,
+0:14:25 really help shift from the current self-reporting, compliant-driven, compliant-focused system
+0:14:29 to a system that really has, again, a minimum set of standards at the state level,
+0:14:33 like these have to be in place.
+0:14:35 If they're not in place, we know it's going to negatively impact student outcomes.
+0:14:40 Develop a school quality framework so that schools can help assess some of those variables
+0:14:45 that can fall on a continuum that will lead into more evidence-based monitoring
+0:14:49 and differentiated support and continuous improvement focus from the state level.
+0:14:55 Thank you.
+0:14:57 Thank you.
+0:14:59 Thank you, again, for this opportunity, Chair, Vice Chairs, members of the committee.
+0:15:10 Again, as I've stated before, I'm Dr. Charlene Williams,
+0:15:14 and I'm joined today by Lindsay Baker, our Interim Deputy Director.
+0:15:20 So we'll continue this conversation about Division 22 and 24 that Senate Bill 141 required.
+0:15:27 The full report comes to you December 15th.
+0:15:31 The short version is Oregon needs a smaller set of clear, enforceable minimums that every student can count on
+0:15:38 and a separate system, as our colleague just identified, for improving the quality of service provided.
+0:15:45 That's what the Independent Review found and what our recommendations are going to be built around.
+0:15:50 We'll close with the places where we need the legislature as a partner, because some of this cannot be fixed by rule alone.
+0:15:57 So Senate Bill 141, Section 29, asks four questions.
+0:16:04 Which standards matter most for students?
+0:16:07 Which contribute less and can be removed?
+0:16:10 How do we tell whether a district is truly meeting standards and how to handle complaints clearly and in a timely manner?
+0:16:20 So the Northwest Comp Center, as you just heard, did the review.
+0:16:23 ODE helped set the scope, and they've collected and analyzed the data.
+0:16:28 They actually looked at all 59 Division 22 rules and 29 Division 24 rules, 26 interviews, 16 focus groups across Oregon,
+0:16:40 and including at least seven legislators on the legislative intent for this particular study,
+0:16:48 surveying ODE staff that owned each of the rules and compared our work with at least 13 other states.
+0:16:55 So a pretty comprehensive review there.
+0:17:00 And just a reminder that these recommendations for Division 22 and 24 were also brought up by the Accountability Work Group
+0:17:08 that helped launch some of the initial discussion around Senate Bill 141,
+0:17:12 who also helped establish the five essential practices that help improve student outcomes.
+0:17:20 And we are continuing to draw those threads through this work to create coherence and a comprehensive framework for accountability.
+0:17:31 So one of the ESD superintendents who was actually on the work group identified Division 24 as needing some additional work
+0:17:41 because, you know, no one on the committee is shy about accountability and needing it because our children deserve it.
+0:17:48 And so as we look at the next slide here, this isn't a standalone project.
+0:17:58 There are lots of pieces that are in motion to really build out a comprehensive system that improves outcomes for our students.
+0:18:07 So it's one piece of the Senate Bill 141 puzzle that we're putting together,
+0:18:14 and they point us in the same direction of those five priorities for student success.
+0:18:20 In our strategic plan at the department, our North Star is that every student leaves our system ready to learn,
+0:18:26 ready to earn, and ready to thrive.
+0:18:28 So the targets, the performance growth targets that are set in place actually help us measure whether or not our students are on track for those things.
+0:18:38 The continuum of supports and regional support teams that we are developing help us provide support
+0:18:46 before ideally intervention is needed to that point of support and improvement as opposed to solely compliance.
+0:18:54 Having clear data on student progress and getting focused on what's happening on students in real time through our interim assessments.
+0:19:06 Working internally to streamline all of our reporting data and dashboards
+0:19:14 so that we have one comprehensive look through our 360 district summaries that are internal.
+0:19:20 Having a common chart of accounts across the state so that we can look at how expenditures are happening in our districts
+0:19:30 and whether or not they're being pointed toward those priorities and things that we know improve student outcomes.
+0:19:37 And this review confirms the shift that the department is making from just checking for compliance
+0:19:44 but to supporting the whole district.
+0:19:46 So, again, we know that accountability has two parts, right?
+0:19:52 The floor, the non-negotiable requirements around instructional time, graduation, education, licensure, safety,
+0:20:02 things that need to be enforced consistently.
+0:20:06 And then secondly, that piece of continuous improvement, which exists on a continuum
+0:20:12 and depends obviously on local context and what a particular district needs based on what we see in the data.
+0:20:22 So, today's rules right now, they treat everything the same.
+0:20:26 And this review has elevated an opportunity for us to get really precise on what's important and to focus our efforts.
+0:20:35 So, with that, I'll transfer this over to Lindsay Baker, who will give us some more detail about the process.
+0:20:43 Thank you, Dr. Williams, and good morning, members of the committee.
+0:20:47 Again, for the record, Lindsay Baker with the Oregon Department of Transportation.
+0:20:50 And I might just start out.
+0:20:51 Education.
+0:20:51 Oh, my God.
+0:20:52 I'm so sorry.
+0:20:53 I'm so sorry.
+0:20:54 It's been over one year now, and it's still muscle memory.
+0:20:57 My apologies.
+0:20:59 Let me start over.
+0:21:00 Good morning, members of the committee.
+0:21:02 For the record, Lindsay Baker with the Oregon Department of Education.
+0:21:05 I am honored to be here this morning, joined with my colleagues from education to talk about education.
+0:21:11 So, I'm going to just back up a little bit and, in so doing, really underline one of the pieces that Dr. Williams just mentioned,
+0:21:16 really looking at this slide and really emphasizing here that one of the major and key findings, I think,
+0:21:22 that we've seen from the review that Ed Northwest performed and also that we've heard incredibly consistently over the past year and a half
+0:21:28 and from the work that you all did in passage of Senate Bill 141 is how are we aligning the systems around K-12 education here in Oregon, right?
+0:21:38 I think you all hear a lot of it feels maybe bifurcated or disparate, and how are we connecting all of these pieces?
+0:21:44 And so, this graphic is a little bit intended to reflect some of the work that we have in motion presently,
+0:21:51 including some of the work that you all directed in Senate Bill 141.
+0:21:55 And so, I will look specifically here and direct your attention to the performance growth targets,
+0:21:59 how that is an incredibly critical component piece of this broader system of coherence and continuum support.
+0:22:06 The interim test, which you all directed as part of Senate Bill 141, also a critical component of how we build alignment and coherence across the system.
+0:22:15 You'll continue to see, I think, a version of this graphic going forward, but really wanting to, I think, underline and emphasize here
+0:22:21 that that is really what we're trying to build and recognize how do we have opportunity to continue to increase that alignment and coherence going forward.
+0:22:31 So, since the consultant report was finalized, as you heard Jacob and Dr. Williams describe,
+0:22:39 we have launched rulemaking as directed in Senate Bill 141.
+0:22:42 I'll note here with particular interest that the requirement in Senate Bill 141 said ODE start and conclude a rulemaking process by the end of this calendar year
+0:22:52 that was specific to the complaints and appeals process.
+0:22:55 So, that is underway right now, and we will share with you all again in that report coming to you on December the 15th,
+0:23:01 of kind of what all that included.
+0:23:03 The other sort of bigger body of work that we've led since the consultant report was finalized was an engagement with the field.
+0:23:10 So, this was families.
+0:23:11 It was community-based organizations.
+0:23:13 It was districts.
+0:23:14 It was ESDs.
+0:23:15 It was individual building leaders and educators to really prioritize the implementation of the recommendations
+0:23:21 and, I think, to some degree, validate, is this actually what we want to do going forward?
+0:23:26 The recommendations are simply that, recommendations to us and to you on what we could do.
+0:23:32 I think what we really wanted to evaluate was what needs to be prioritized, what comes first,
+0:23:38 what resources are needed to actually improve that.
+0:23:40 If anything, maybe it's not new.
+0:23:42 Maybe it's a shifting of existing resources.
+0:23:44 And how are we going to operationalize and really implement with fidelity?
+0:23:48 It's one thing to have a set of findings and recommendations.
+0:23:51 It's another to have a plan of action for how we're putting that into practice
+0:23:55 and ensuring that the work that we are already having underway is folded and integrated in a way that makes sense
+0:24:01 and is workable and implementable by districts and ESDs across the state.
+0:24:05 And, again, that legislative report will come to you all just here in a couple of weeks.
+0:24:11 So, I'm going to go to the next slide, which is going to summarize some of the themes that we heard from the engagements
+0:24:16 that we've done over the past few months.
+0:24:17 I want to emphasize here that this is, you know, my personal paraphrasing of what the thematic categories
+0:24:24 that we received back from the engagements was, and I'll talk through those in a little bit more detail.
+0:24:31 So, the themes from engagement, what we heard, and, again, we did listening sessions.
+0:24:35 We did some webinars.
+0:24:37 We put a survey, sort of like a, you know, Google Doc survey, out into the field.
+0:24:41 We had a few different, you know, conversations with folks, and that was sort of the broad process that we went through,
+0:24:49 also recognizing it was under a bit of a truncated timeline.
+0:24:53 So, what we heard was what you see here on the screen.
+0:24:55 So, really prioritizing student outcomes while recognizing that administrative and operational requirements still matter.
+0:25:01 Thinking back to what Dr. Williams mentioned a moment ago, which is we're kind of, within Division 22 and 24,
+0:25:07 we are putting equal weight on everything, right?
+0:25:10 If you've got 59 rules, all of them are treated the same way.
+0:25:14 We're saying that they are all prioritized.
+0:25:16 And I think what this theme that we heard was, there's value in having a lot of these more administrative and operational standards,
+0:25:23 but that value is maybe not the same as having high-quality instructional materials and high-quality curriculum in every single classroom, for example.
+0:25:31 So, I think that was a key theme that came up as well.
+0:25:33 The second note here, accountability is everywhere and, therefore, nowhere,
+0:25:37 is really a reflection of the disparate system and framework that we have in Oregon today.
+0:25:43 And, again, this is not a criticism, just a reflection of how we have built our accountability systems over time
+0:25:49 at the state and federal level, at the district and ESD level, at an individual school or district level,
+0:25:55 reflects a bit of lack of coherence.
+0:25:58 And, really, what we're trying to build is a framework that can serve as an umbrella
+0:26:02 that all the individual pieces are clearly tied into a singular sort of overarching accountability framework
+0:26:09 so that it's clear, again, how to evaluate and how to operationalize that.
+0:26:14 The third theme here was an emphasis on programmatic eligibility and compliance alone impede flexibility
+0:26:22 and accelerated progress.
+0:26:24 I do apologize that this is sounding as word salad, but, really, what we're focusing on here
+0:26:29 is a reflection of that whenever districts and, to some degree, ESDs demonstrate progress
+0:26:37 and demonstrate compliance on individual line items or funding streams, we could think about it that way,
+0:26:45 it really provides a level of rigidity or causes a level of rigidity that does not allow districts
+0:26:50 to operate at the more sort of what I'll call macro or global level.
+0:26:54 And so, when districts are in a space where they've got, I'm just going to make up a number,
+0:26:58 50 different revenue streams, 50 different funding streams,
+0:27:01 all that have individual measurements, individual outcomes at the accountability level,
+0:27:08 and there is not one at a larger, more umbrella level that creates a level of systemic incoherence as well.
+0:27:14 So, that's one of the things we heard really loudly and clear from the engagements.
+0:27:19 This next one here, restructuring, reorganizing, removing, and eliminating redundancy.
+0:27:24 I think this oftentimes comes to you all as well as reducing administrative burden.
+0:27:28 How are we ensuring that the work that districts and ESDs are doing across the state
+0:27:33 is the work that needs to be done and not over-emphasizing or maybe over-weighting
+0:27:39 the time spent filling out paperwork and sort of checking boxes?
+0:27:42 Again, to think back to the first bullet point,
+0:27:45 there is value in having administrative and operational requirements.
+0:27:48 It's important that we are ensuring that there's a level of uniformity and standardization
+0:27:53 to some degree of how districts and ESDs are operating,
+0:27:55 and we want to ensure that what we are prioritizing in terms of how we're evaluating a district
+0:28:02 and the work that they are doing to support students
+0:28:04 is really focused on that piece, on supporting student success.
+0:28:09 This next bullet point here, you heard a little bit about really anchoring
+0:28:12 into that kind of foundational recommendation that Ed Northwest provided,
+0:28:16 which was to develop a governance process that really evaluates the connection to outcomes,
+0:28:21 evidence of effectiveness or efficacy, implementation costs, administrative burden,
+0:28:26 measurability, and duplication.
+0:28:27 So what this really is looking at is how are we able to establish,
+0:28:31 I think about it like a tool or a screen or a set of criteria,
+0:28:35 to say what should go into Division 22 and 24, what should come out of it,
+0:28:39 and how do we have a regular and systemic way of reviewing or pruning, right,
+0:28:43 making sure that everything is in there still is worthy of staying in there
+0:28:47 and shouldn't be moved elsewhere or eliminated altogether.
+0:28:50 These last two pieces I think are really key,
+0:28:54 and again, I think of these as foundational as well,
+0:28:56 which is that districts vary in capacity.
+0:28:58 Having uniformity and standardization without flexibility can create work without value.
+0:29:03 I think what we understand, thinking about the 197 districts and 19 ESDs across the state,
+0:29:09 is they vary in geography, they vary in the number of students served,
+0:29:13 they vary in number of administrators and front office and central office staff,
+0:29:17 the number of educators, right, all of these various factors.
+0:29:20 And so while there is certainly value in ensuring, again, a level of uniformity,
+0:29:26 having some level of flexibility in how that is actually operationalized
+0:29:30 so that districts and district leaders and building leaders and educators
+0:29:33 can focus on what they need to focus on is a critical component here.
+0:29:37 So again, recognizing that how are we balancing those two,
+0:29:41 I don't want to say competing or conflicting, but where that tension exists
+0:29:45 between having the uniformity and making sure that it actually can work for everyone.
+0:29:49 And then finally, one key thing we heard with an exclamation point
+0:29:53 is to not reinvent the wheel.
+0:29:55 I think we hear a lot from districts, from ESDs, from partners across the state
+0:30:01 that Oregon has taken a lot of different runs at how are we making it work here in Oregon, right?
+0:30:07 And so recognizing we have an opportunity here before us,
+0:30:11 we've got a pretty comprehensive and exhaustive evaluation
+0:30:15 of what that standard system looks like in Oregon.
+0:30:18 How do we make it work for what our current context is?
+0:30:21 How do we ensure that we're not rinsing and repeating
+0:30:25 and trying something that hasn't worked?
+0:30:26 And we also recognize that we need to have some durability
+0:30:30 and we need to ensure that if we have an idea
+0:30:33 and we're going to try to make it work,
+0:30:34 how do we ensure that there's continuous improvement in that
+0:30:37 rather than sort of fits and starts, if that makes sense.
+0:30:41 So again, all of those were the themes that we heard from
+0:30:44 from the engagements that we did over the past few months.
+0:30:48 So in the next slide, I'm going to talk a little bit about kind of our work plan
+0:30:51 and recommendations.
+0:30:53 There's a couple slides here.
+0:30:54 So really, and again, these are all just more highlights and previews.
+0:30:58 They will have a lot more detail around them
+0:31:00 whenever you all receive that report coming to you on December the 15th
+0:31:05 in just a couple of weeks.
+0:31:06 So really looking at how we're creating a new division for Division 22.
+0:31:10 As you heard, hopefully consistently from Jacob and from Dr. Williams,
+0:31:14 we're looking at how do we establish non-negotiable binary minimum conditions
+0:31:17 and also including clear roles and responsibilities.
+0:31:20 And what that really reflects is the role of the state education agency,
+0:31:24 so the Oregon Department of Education, the ESDs,
+0:31:26 and the districts across the state.
+0:31:28 We recognize at ODE that in order to have a system that works for students,
+0:31:33 all of those parties have to be fully aligned on what are we doing,
+0:31:38 what is everyone's role, and how do we get there together.
+0:31:41 And I think that is a great opportunity that we have before us today.
+0:31:45 Making specific changes to Division 22, and importantly and foundationally,
+0:31:50 we're really looking here at a recommendation around building a standards review
+0:31:53 and a governance process and tool, as I mentioned earlier.
+0:31:56 I think we have heard from districts, from ESD partners,
+0:32:01 that that needs to be a group that is broad and diverse in perspective, right?
+0:32:06 Urban, rural, sort of practitioner, administrator, across the boards,
+0:32:11 that we can truly have a collaborative process to develop that tool
+0:32:16 and that kind of criteria.
+0:32:17 And that is one of the pieces that we're moving forward right now.
+0:32:21 Aligning requirements so that ODE can serve a support role,
+0:32:24 not a compliance role.
+0:32:24 You heard earlier that a lot of these findings and particularly the recommendations
+0:32:28 and the work that we are moving forward is to sort of shift and evolve
+0:32:32 from a role of programmatic compliance into one of holistic support.
+0:32:37 I believe last legislative days you heard from folks on our team around the continuum of support.
+0:32:43 How are we bringing in our performance growth targets
+0:32:45 and ensuring that districts and ESDs are getting really responsive, targeted, tailored support
+0:32:50 support for exactly what they need at that time?
+0:32:53 That's really the shift that we're undertaking presently.
+0:32:56 And this aligning requirements so that we can continue to serve in that role
+0:33:00 rather than a programmatic regulatory compliance role is a key piece here as well.
+0:33:06 And then modernizing Division 24, again, removing those obsolete provisions,
+0:33:10 utilizing the local service plan as a two-year accountability instrument with district review.
+0:33:14 So all of these are things that we are sort of currently moving and are underway.
+0:33:20 And then for legislative consideration, this is the part that you all might be most interested in.
+0:33:24 And again, all of these will be included in more detail in that report that comes to you on December the 15th.
+0:33:29 Revising some statutory requirements that drive Division 22 so that rule and statute change together,
+0:33:36 so that district burden is reduced and outcome-focused accountability is fully aligned.
+0:33:43 There's a recommendation that you all consider actually including this Division 22 governance process in statute.
+0:33:50 Again, this is the piece around how are we having a standard set of criteria for what goes in, what comes out,
+0:33:55 and that regular sort of pruning or review process of these Division 22 rules that mostly flow from statute.
+0:34:04 That two-year ESD local service plan, I think Jacob mentioned earlier that presently that's an annual plan.
+0:34:09 There is a specific piece of the Oregon revised statute that codify that as an annual plan.
+0:34:14 Our recommendation is moving that to a two-year plan.
+0:34:17 And then really directing funding streams towards shared outcomes.
+0:34:19 This is a little bit of that theme that we heard around inflexibility or rigidity at the sort of programmatic sort of funding stream level
+0:34:27 and how are we able to give some flexibility to districts so they can take all of those funds
+0:34:32 and really use them to accomplish broader goals within the district rather than evaluating and measuring outcomes based off that
+0:34:39 rather than specific line items within programs.
+0:34:43 So those are the recommendations that, again, will be before the legislature for next session.
+0:34:48 So with that, I'm happy to take a breath and answer any questions or open it up for any questions if you all have any.
+0:34:57 Thank you.
+0:34:58 Thank you so much.
+0:34:59 Members of the committee, are there questions?
+0:35:01 Representative Wright.
+0:35:03 Well, thank you, Chair.
+0:35:05 I was having a conversation not long ago with Nicole Peterson
+0:35:11 in talking about science of reading throughout the state,
+0:35:16 and she informed me that approximately 170 of our school districts, elementary schools,
+0:35:23 are already involved in this process and have initiated it.
+0:35:28 Also, the other 41 or so other districts are already working toward implementation.
+0:35:37 I think that's wonderful.
+0:35:38 As we talk about statutes, would you recommend that we have a statute that basically says
+0:35:53 that school districts will implement science of reading throughout the state
+0:35:59 as a qualifier for making sure that our student outcomes in reading in particular are met?
+0:36:08 Chair, vice chairs, and members of the committee, thank you for the question.
+0:36:16 And to that end, we actually do have, I believe, a legislative concept
+0:36:21 that is going to try to address and update some of the rules around literacy.
+0:36:30 And so I don't want to get ahead of that.
+0:36:32 We do have some more information coming around adjustments we want to do to continue to strengthen
+0:36:37 how we implement literacy across the state.
+0:36:41 And I would also add that we need to continue to lean into the authority and rules that we currently have.
+0:36:47 We right now have a standard expectation around curriculum that should be adopted
+0:36:53 that actually requires the science of reading as a part of the materials that they adopt.
+0:37:03 And we have the rules that are attached to how they spend those literacy dollars
+0:37:08 where most districts are accessing them.
+0:37:10 So if they are implementing the literacy program, they are doing those practices,
+0:37:16 and we are able to leverage the resource and our partnership to make sure those things are happening.
+0:37:23 And I believe when I was up here before, I shared with you that superintendents,
+0:37:28 when we first implemented the literacy grants, were acknowledging that this was one of the first times
+0:37:37 in their history, you know, they had been a superintendent for about 20 years,
+0:37:41 that they had seen all Oregon districts wanting to truly lean into similar practice
+0:37:47 and go all in on literacy.
+0:37:49 So we're looking forward to continued work in that direction.
+0:37:56 Follow up?
+0:37:57 Go ahead.
+0:37:58 Since this was my last meeting with this austere group of people who I highly respect,
+0:38:05 I just want to say I highly respect what you do as the leader of ODE
+0:38:11 and appreciate the availability of contacting your staff whenever I need information.
+0:38:19 I just want to say you're doing a good job.
+0:38:21 Thank you.
+0:38:22 Chair, members of the committee, thank you, Boomer Wright,
+0:38:25 and we really appreciate your leadership on literacy
+0:38:29 and all the work that you have done for Oregon Scholars.
+0:38:32 Thank you.
+0:38:33 Other questions?
+0:38:34 Representative McIntyre.
+0:38:36 Thank you, Chair.
+0:38:37 Thank you for this presentation.
+0:38:38 My question would be, is the report that's going to come out on December 15th going to be very prescriptive
+0:38:44 of the changes that need to happen,
+0:38:46 and are there things that you're going to specify in there that you're going to change
+0:38:50 that are not going to need legislative?
+0:38:52 I want to know, like, are you coming with a very clear solution?
+0:38:58 And a lot of our reports are very broad, and they tend to be like, well, we see this.
+0:39:07 I actually really appreciate this report.
+0:39:09 However, there were things in there that was like, we can't do this to the extent that you're asking us to do it,
+0:39:15 is kind of how I felt like it read.
+0:39:17 And so, unless I'm thinking of a different report, but I don't think I am.
+0:39:21 So I'm just, yeah, kind of clear.
+0:39:24 Kind of wondering.
+0:39:27 That was the wrong word, but you know what I'm saying.
+0:39:29 I know all about wrong words.
+0:39:31 Yeah.
+0:39:31 Chair Hudson and Vice Chair McIntyre, members of the committee, thanks for that question.
+0:39:34 So, twofold.
+0:39:37 One, there will be specific pieces in here.
+0:39:39 I mentioned earlier that the two-year local, two-year ESC local service plan,
+0:39:45 that's a really specific citation in ORS that says annual.
+0:39:48 The recommendation you will see in the report says ORS, number, number, number, number, number, number.
+0:39:53 Change that to biennial, right, as one example.
+0:39:55 There are other spaces, backing up one, where, to your point a second ago, Representative McIntyre,
+0:40:01 of, you know, this is what we are going to do as the agency.
+0:40:06 We will only be able to take it so far in absence of additional legislative action, certainly.
+0:40:10 So I think one of the pieces that we know to be the case today is that of the 59 rules
+0:40:16 that are currently articulated in Division 22 administrative rule,
+0:40:21 more than half of those flow from statute.
+0:40:25 And so I think there's this question on the table of, do we want to remove it from rule
+0:40:30 so that districts still have to meet that?
+0:40:32 That might be one of those administrative and operational requirements as a standard,
+0:40:37 but that the role of ODE in actually evaluating and trying to sort of figure out
+0:40:43 how that actually folds into a student measurement maybe is not the priority.
+0:40:48 Maybe it is.
+0:40:49 And so I think that that's a good example of the legislature might consider removing some of those,
+0:40:55 if that makes sense, and that will be reflected in the, you know, not as a recommendation,
+0:41:00 but as a consideration.
+0:41:01 So I think all this to say, there will be some very specific, concrete, prescriptive recommendations,
+0:41:08 very specific, concrete actions that we are taking with timelines associated with them,
+0:41:13 and also additional food for thought for you all as you are tossing all of these around
+0:41:18 during the 2027 session.
+0:41:19 I hope that answers.
+0:41:20 So I think good goals, right?
+0:41:30 I think we're all looking for alignment, clear expectations, and a clear focus on student success.
+0:41:36 The thing I keep hearing from districts, school districts, a lot is initiative burnout, right?
+0:41:44 It's like everything keeps changing.
+0:41:46 We have to do something new.
+0:41:47 We're expected to do things differently.
+0:41:51 So when we talk about a new governance system and how we're going to get to a new governance system,
+0:41:58 I want to understand how we're going to address that administrative burden
+0:42:06 and most specifically the positive impacts in the classroom.
+0:42:12 But, like, what's it going to look like for school districts as we develop this?
+0:42:16 Are they going to just be constantly along for a bumpy ride where everything's changing?
+0:42:20 Or are we going to create this, and then they'll have really clear implementation expectations
+0:42:26 at the end of the process?
+0:42:30 Chair, vice chairs, and members of the committee,
+0:42:33 Rep. Fragula, thank you for the question.
+0:42:36 So one of the items that you heard our colleague from Ed Northwest and myself mention
+0:42:42 is the five student success priorities.
+0:42:45 We have been using those five as our simple, clear, organizing framework around what's important.
+0:42:54 So as we have developed, for example, the unified grant application,
+0:42:59 we are now taking 25 different grants and says, you know, like, all of these have a thread about literacy,
+0:43:06 and these have a thread about this thing.
+0:43:07 And we're focusing them on the five essential priorities.
+0:43:11 In particular, the first one, which is high-quality learning experiences.
+0:43:17 What does it really mean to have high-quality learning experiences?
+0:43:21 How do we look at all of the grants, the requirements, the activities,
+0:43:24 and focus them on these key areas and practices that move that?
+0:43:30 So we've developed our strategic plan as an agency around being focused
+0:43:37 and making sure those things are our priorities.
+0:43:40 We are developing our grant system.
+0:43:42 We are now developing our continuum of supports around the five student success priorities.
+0:43:48 So as directions come in, as resources come in,
+0:43:53 how do they align with increasing student achievement in reading and math, for example?
+0:43:59 So we are, as a department, intentionally using those as anchors to help focus.
+0:44:05 And I was just on a call last Friday with over 100-plus superintendents just reminding them,
+0:44:11 we have this system of improvement that we are walking around together.
+0:44:17 The focus is students learn, earning, and thriving.
+0:44:19 And here we're focusing on these five priorities.
+0:44:23 And so that's how we're trying to help lessen the burden on our districts.
+0:44:30 Thank you.
+0:44:31 I think we have time for one more question.
+0:44:33 Representative Dobson, did you have a question?
+0:44:36 Yeah.
+0:44:37 Thank you, Chair.
+0:44:39 Okay, I had to, but I'll winnow it down here.
+0:44:42 Okay, so for, I think, in alignment with Vice Chair McIntyre's point,
+0:44:49 for the December 15th report, I think it would be really helpful if ODE could provide us with
+0:44:54 a rule-by-rule disposition table that identifies for us what you intend to retain,
+0:45:02 eliminate, consolidate, relocate, all of those things,
+0:45:05 alongside what statutory changes are going to be required.
+0:45:09 I think that will help us out a lot, who the responsible parties will be,
+0:45:15 what the enforcement mechanisms will be, and what the implementation deadlines would be as well.
+0:45:23 I think that would help us sort of make the most of a short timeline to try and get this stuff done.
+0:45:29 Thank you.
+0:45:29 Chair, Vice Chairs, Vice Chair Dobson, absolutely.
+0:45:34 So you'll get the report in two parts, I believe.
+0:45:38 You'll get an executive summary that really summarizes a lot of what we've shared here today,
+0:45:44 and then there's also a technical portion of the report that outlines line by line
+0:45:49 some of the things that you just mentioned.
+0:45:52 So Ed Northwest has pretty clearly articulated those rules that, you know,
+0:46:01 we should retain or reconsider and that kind of thing,
+0:46:04 and so we can continue to expand that table to make sure it covers some of the things that you require.
+0:46:10 But we did want to try to at least be explicit about each of those rules and what those recommendations were.
+0:46:19 Thank you to all the presenters so much.
+0:46:22 We look forward to following up on all of these items as the interim and then the session continue.
+0:46:29 That concludes the informational hearing on Senate Bill 141, Division 22 and 24 reports.
+0:46:39 We will now open an informational meeting on the LPro attendance report
+0:46:44 and invite Monica Cox and Beth Husted to come to the table.
+0:46:50 Thank you.
+0:47:20 If you would like to go ahead and start with introductions while we work on
+0:47:50 getting your slides, that'd be great.
+0:47:51 Okay.
+0:47:55 Thanks.
+0:47:56 Chair Hudson, Vice Chairs Dobson and McIntyre, members of the committee.
+0:48:00 For the record, I am Beth Husted, Research Analyst with Elpro.
+0:48:05 And I am Monica Cox, Senior Research Analyst with Elpro.
+0:48:18 Really nice to have you here.
+0:48:20 Thank you so much for that.
+0:48:50 Why don't you guys, if you feel comfortable, do you see your slides?
+0:49:12 If you guys see your slides, I think we have some slides pulled up here.
+0:49:16 Maybe if you do a slow start, you know, really let us know about your first slide.
+0:49:26 Okay.
+0:49:26 Thank you.
+0:49:27 So, again, for the record, I'm Beth Husted, Research Analyst with Elpro.
+0:49:32 I'm here with my colleague, Monica Cox, and we are presenting on Elpro's study, Understanding
+0:49:37 Oregon's Statewide Attendance Initiatives.
+0:49:40 So, to get started, House Bill 3199 directed Elpro to conduct this study, and it had two separate
+0:49:50 prongs.
+0:49:50 The first was looking at statewide attendance initiatives since 2017-2018, and specifically
+0:49:57 their goals and how they were meant to improve attendance, their intended versus actual implementation,
+0:50:03 and the effectiveness of these initiatives, particularly around the effect of funding and barriers to
+0:50:10 implementation.
+0:50:12 And then separately, we were asked to look at policies on attendance data collection, including
+0:50:16 how data collection helped or hindered the understanding of these initiatives and options
+0:50:21 for separating data collected for funding from data collected for attendance improvement.
+0:50:29 And so, in order to answer these questions from the bill, Elpro designed a study and analyzed
+0:50:34 data from many sources.
+0:50:36 So, first, we looked at district-level data from all 196 districts provided to us by ODE in
+0:50:45 order to analyze attendance rates from 2017-18 through 2024-25.
+0:50:52 And then separately, we designed and administered two separate surveys that were in the field.
+0:50:58 The first went to districts, and we asked each district to submit one coordinated response.
+0:51:04 And then separately, we had a survey offered to the public to get their perspectives on attendance
+0:51:10 as well.
+0:51:10 And we had 94 districts complete the district survey.
+0:51:15 So, that was a 48% response rate and 409 total responses to the public survey.
+0:51:22 And then after analyzing that survey data, we held follow-up interviews and focus groups
+0:51:28 with 74 participants across 24 sessions.
+0:51:32 And those did represent a variety of roles and regions across the state.
+0:51:37 And then finally, we reviewed 221 grant and program documents provided to us by ODE that dealt with
+0:51:45 attendance work.
+0:51:47 And so, shifting here just to look at the respondents to the district survey in terms of representation.
+0:51:53 So, you can see both by district size and locale, our highest response rate was in medium-sized districts,
+0:52:00 where 75% of those districts responded to us, and then lesser representation from large and then small
+0:52:08 and then very small at 18%.
+0:52:10 And then similarly with locale, we saw 66% of suburban districts respond, followed by urban,
+0:52:18 and then rural districts at 33%.
+0:52:20 So, overall, we did have the least representation from both very small and rural districts.
+0:52:28 But again, overall, 48% of districts answered the survey, and that does represent 63% of Oregon's public school
+0:52:35 students that are enrolled in those districts.
+0:52:40 And I will turn to Monica now for some of our study findings.
+0:52:43 Thank you, Beth.
+0:52:47 So, as Beth mentioned, the bill did direct our office to study the impact of statewide initiatives.
+0:52:55 And I just wanted to start off by sharing that it is difficult to do that retroactively.
+0:53:00 We're looking at statewide initiatives that started back in the 2017-18 school year.
+0:53:05 And when we looked at all of the data that was available to us, it was clear that there wasn't the type of information
+0:53:15 that was needed to be able to do a sort of impact evaluation.
+0:53:22 The other thing that affected the ability to study impact is the effects of the COVID pandemic.
+0:53:28 So, there was a break, and we'll see a little bit of data around that in a second, in the middle of our study period,
+0:53:37 where we just saw a complete shift in our regular attendance rates,
+0:53:43 and also how attendance programs were implemented.
+0:53:48 So, taken together, we could not study the impact.
+0:53:55 Instead, what we have done is to look at regular attender rates as they are related to specific initiatives.
+0:54:03 And then, as Beth mentioned, we use data from surveys, focus groups, and interviews
+0:54:07 to measure perceptions of impact and challenges.
+0:54:10 So, we examined statewide initiatives between 2017 and 2025.
+0:54:20 And as I just mentioned, that was a timeline that was interrupted by the pandemic.
+0:54:25 And this chart shows you how regular attender rates shifted after the pandemic.
+0:54:33 Our statewide regular attender rate was pretty steadily 80% right before.
+0:54:39 And then, it declined to 64%.
+0:54:42 But it has slowly been creeping back up towards pre-pandemic levels.
+0:54:50 And we've done a lot in that time period to support school districts, schools, and students,
+0:54:59 and families around attendance.
+0:55:01 So, this here is the Everyday Matters initiative was the first real big statewide effort to address chronic absenteeism.
+0:55:16 It came out of a legislatively directed chronic absenteeism plan that was funded and implemented in 2017.
+0:55:24 The plan was developed by the Oregon Department of Education and what was then the chief education office.
+0:55:32 That is the focus of our study, because it very clearly laid out, and I'll get into that in a second,
+0:55:42 what the state can do to address chronic absenteeism.
+0:55:46 But as you can see here, there are other statewide initiatives and associated programs that have addressed attendance,
+0:55:53 like the Student Success Act, and then the Student Success Plans and the Tribal Attendance Promising Practices,
+0:55:59 which we also do a bit of a review on in our report.
+0:56:03 So, the 2016 chronic absenteeism statewide plan was implemented largely as designed.
+0:56:14 It focused on statewide infrastructure or systems more than it did on direct attendance interventions at the school or district level.
+0:56:28 So, what it primarily directed was a communication strategy to build local awareness around the importance of attendance initiatives,
+0:56:37 a data strategy to develop state and local capacities to use data,
+0:56:43 a coaching strategy to support school districts with implementing attendance policies and practices,
+0:56:49 and a partnership strategy to foster cross-sector collaboration.
+0:56:52 And we found that, for the most part, the plan was implemented to some degree,
+0:56:58 but there were a few of those components that weren't.
+0:57:02 One was the system for publicly sharing school and district level attendance outcomes.
+0:57:08 So, there were two provisions in the plan that called for statewide data systems.
+0:57:15 One was just a system that was going to be built on a longitudinal data system
+0:57:20 that the public can access, that school districts can access,
+0:57:23 to see how our regular attendance rates changing in comparison to other schools and districts.
+0:57:31 The other one was a statewide early warning system that districts could use to identify students
+0:57:40 who are needing extra supports around attendance to be able to track and monitor
+0:57:46 the interventions that are being used to support those students.
+0:57:53 And that also was not implemented.
+0:57:59 And another component of the plan that wasn't fully implemented was a regional consortium model
+0:58:04 that formalized cross-sector partnerships in addressing regional attendance.
+0:58:08 So, the cross-sector partnership, as described in the plan,
+0:58:13 would have brought together, through that regional consortium model,
+0:58:17 agencies from the health sector, human services sector, community-based organizations,
+0:58:23 business partners, to the table in some sort of formalized structure
+0:58:28 to identify regional needs and figure out a way to support those needs.
+0:58:33 The legislature did allocate funding, the funding that was requested in the plan
+0:58:41 to cover the costs of implementation, as shown here.
+0:58:44 And over the years, it has been relatively stable,
+0:58:47 except that in 2019-2021, the initial allocation of $6.5 million
+0:58:55 was reduced to $3.3 million due to COVID-related budget cuts.
+0:58:59 And then we looked a little bit at the Student Success Act funds
+0:59:08 and how districts plan to use those to address attendance strategies.
+0:59:12 And we did find that most plan to use those funds on strategies related to data use,
+0:59:17 multi-tiered systems of support, social-emotional, behavioral,
+0:59:20 health support, and family engagement.
+0:59:23 But our study did not assess the extent to which that happened or the impact that it had.
+0:59:27 The Student Success Act also required school districts to set performance growth targets,
+0:59:34 including for combined focal group students,
+0:59:37 who are students who are traditionally underserved by education systems,
+0:59:44 and who often have lower outcomes than other students.
+0:59:49 This chart shows how the disparities have grown since the pandemic.
+0:59:53 So before the pandemic, the attendance rate for non-focal group students was 84%.
+1:00:00 For focal group students, it was 74%.
+1:00:02 So there was a 10-point gap.
+1:00:04 And after the pandemic, that gap, both attendance rates dropped for both groups,
+1:00:09 but the gap grew by six points.
+1:00:12 And even though both groups are slowly recovering, the gap is persisting.
+1:00:16 And so turning back to the district survey here, we asked in the district survey what district perceptions of chronic absenteeism were.
+1:00:29 And so specifically, we asked districts to identify what they believe to be the leading factors contributing to chronic absenteeism.
+1:00:36 And as you can see here, 50% of responding districts selected student disengagement,
+1:00:42 followed by 49% physical or mental health needs.
+1:00:46 So those were the two top factors selected by districts in the survey.
+1:00:50 And then moving to the leading barriers to addressing chronic absenteeism,
+1:00:54 we had 61% of responding districts select limited family engagement or trust,
+1:01:00 followed by insufficient staffing and limited or unstable funding.
+1:01:04 So those were the three most selected options by districts there.
+1:01:09 And then separately, we provided a list of strategies and asked districts to identify which they had implemented in their districts.
+1:01:16 And the most implemented strategies were school-based counseling.
+1:01:20 68% of responding districts indicated they had implemented that strategy,
+1:01:25 followed by attendance monitoring systems at 67%.
+1:01:28 And then the least implemented strategy was mentoring and relationship-based support.
+1:01:34 which 20% of responding districts indicated they had implemented.
+1:01:39 One note there as well was that in our follow-up interviews and focus groups,
+1:01:43 we did learn that mentoring and relationship-based support strategies
+1:01:47 were often what districts identified as one of the most effective strategies in their toolbox.
+1:01:53 So perhaps notable, the implementation rate there.
+1:01:59 So we did learn across the study that early warning systems are reported to be an important tool for addressing chronic absenteeism.
+1:02:06 So as Monica mentioned, the 2016 absenteeism plan did call for a statewide system, but that was not built.
+1:02:13 However, we did see funding from the Student Success Act go directly to districts in the form of grants to purchase their own early warning or early indicator systems.
+1:02:25 And we did hear in the district survey that many districts are, in fact, using those systems that they have selected locally and finding them useful.
+1:02:32 We did hear in interviews and focus groups, study participants explained that the early warning systems are only as reliable as the underlying data.
+1:02:41 So they did stress, for example, at the school level, they do need to be entering consistent data into these systems
+1:02:50 so that it's triggering interventions in a reliable and consistent fashion.
+1:02:54 We also learned across the study that cross-sector partnerships are reported to be helpful for addressing chronic absenteeism under certain conditions.
+1:03:04 So again, as Monica mentioned, the 2016 absenteeism plan did call for a cross-regional structure, but that was not implemented as planned.
+1:03:14 We did see in 2023 the beginning of the integrated community partnership grants administered by ODE.
+1:03:21 So there are partnerships happening.
+1:03:24 There are 16 organizations who received that grant funding, predominantly community-based organizations that are working with more than 50 districts across the state on attendance work.
+1:03:35 And we did see in the district survey that partnerships are common with districts most often partnering with ESDs, followed by community-based organizations.
+1:03:44 But we also did see that the perceived effectiveness of those partnerships was highly variable.
+1:03:51 And then study participants in interviews and focus groups did explain that partnerships are most effective when coordination is intentional.
+1:03:59 So whether that is a district-level staff member who is overseeing and coordinating partnerships and checking in on those partnerships,
+1:04:07 or whether it is a mindful approach to how those partners receive data from schools so they are up to speed on the intervention process in which students need assistance in that intervention process,
+1:04:24 those coordinated pieces were reported to be helpful.
+1:04:28 And then across the study, we did see participants raise two state policies that affect how they do attendance work.
+1:04:38 So the first is a change to legislation, and the second is an administrative rule.
+1:04:44 So as you know, Senate Bill 817 removed truancy citations from state law.
+1:04:49 So prior to 2021, at their discretion, superintendents could cite parents or guardians for a student's irregular attendance.
+1:04:57 So while attendance remains compulsory, that enforcement mechanism has been removed.
+1:05:03 And we did hear from predominantly district leaders that that has left a gap in their intervention process.
+1:05:09 So that last resort tool that they had at their disposal, of course, is no longer there.
+1:05:16 But that was not a universal view.
+1:05:19 However, we did have others across the study raise concerns about how those citations had been administered,
+1:05:25 particularly because they were discretionary and how they perhaps fell disproportionately on certain families.
+1:05:32 And then separately, we heard about the so-called 10-day drop rule across the study.
+1:05:37 And while the rule is meant to keep enrollment counts accurate for school funding purposes,
+1:05:44 participants did tell us that it often breaks trust with families when this drop occurs,
+1:05:50 when districts remove a student from the active role after 10 consecutive days of absence in accordance with this rule.
+1:05:57 They described that lost trust.
+1:05:59 And they also described a concern around that moment when the student is unenrolled,
+1:06:06 that then they go out of view from the intervention process at arguably a point where that needs to intensify.
+1:06:17 So to sum up here, this is what participants said they would change.
+1:06:22 So across both surveys and the interviews and focus groups,
+1:06:26 we closed by asking participants what they would most recommend to improve attendance over the next two to three years.
+1:06:33 And these are the responses on which there was consensus.
+1:06:38 I do want to emphasize that these are not ELPRO recommendations,
+1:06:41 nor do they necessarily map back to all of our findings,
+1:06:44 but they are simply what participants said when asked this question.
+1:06:49 So they recommended giving initiatives time to mature before replacing them,
+1:06:56 stabilizing funding for the people doing long-term attendance work,
+1:07:00 requiring or funding partner participation in attendance work,
+1:07:04 aligning definitions, codes, and data practices across the state,
+1:07:08 restoring an accountability backstop designed as a support-first model,
+1:07:13 considering how the child welfare system could support attendance work,
+1:07:18 increasing oversight of virtual schools,
+1:07:20 and finally evaluating the 10-day drop rule.
+1:07:24 And notably, these two ideas on the far right that are shaded in teal,
+1:07:28 that is because there are concurrent legislative efforts addressing those
+1:07:33 or looking into those ideas under Senate Bill 315.
+1:07:40 And so our full report is available on ELPRO's publications page,
+1:07:45 and the link is provided here.
+1:07:47 And we are happy to answer any questions.
+1:07:51 Thank you for your presentation.
+1:07:53 Committee members, we have about five minutes for questions,
+1:07:55 if anyone has any.
+1:08:00 Representative Wright.
+1:08:01 Thank you, Chair.
+1:08:03 In your total evaluation about the surveys,
+1:08:12 did you look at all across the country at systems that were working
+1:08:18 and have had acceptable increases in attendance?
+1:08:24 I know Rhode Island, for one, has a unique system.
+1:08:29 I'm wondering if you looked at other systems.
+1:08:33 I can address that.
+1:08:37 Not as an official or formal scope or part of the scope of the study,
+1:08:45 but in our conversations with national experts
+1:08:48 and in our own review of what is happening,
+1:08:50 one of the things that we did learn about is a family engagement program
+1:08:55 that was implemented in Connecticut that was evaluated
+1:09:01 and showed to be pretty successful in terms of the goals.
+1:09:06 And that was providing funding to school districts to support family engagement partners
+1:09:12 to work with families and students who need extra support around getting to school.
+1:09:19 That concludes the informational meeting on the L-PRO attendance report.
+1:09:32 Next on the agenda is the ODE Attendance Advisory Committee update.
+1:09:40 We will open that informational meeting and invite the presenters to join us.
+1:09:45 Good morning.
+1:10:03 Good morning, Chair Hudson, Vice Chairs McIntyre and Dobson.
+1:10:07 My name is Cassie Medina.
+1:10:09 I serve as the Assistant Superintendent in the Office of Education, Innovation,
+1:10:12 and Improvement at the Oregon Department of Education.
+1:10:17 Good morning, Chair Hudson, Vice Chairs and Committee.
+1:10:20 My name is Andrea Barnum,
+1:10:22 and I serve as the Director of Systems Capacity Improvement
+1:10:25 at the Oregon Department of Education.
+1:10:27 Good morning, Chair Hudson and Vice Chairs.
+1:10:29 My name is Adrienne Anderson,
+1:10:30 and I am the Senior Government Relations Counsel
+1:10:32 with the Oregon School Boards Association.
+1:10:35 Good morning, Chair, Vice Chair, and Councilmembers.
+1:10:38 I'm Heidi Seip, Superintendent of the Umatel School District.
+1:10:42 Good morning.
+1:10:44 We'll start off by just naming that Representative Wah Wen dedicated her career
+1:10:49 to ensuring Oregon students felt seen, supported, connected, and able to thrive.
+1:10:55 Before serving in the legislature, she worked directly with students and families
+1:10:59 as an attendance coach and community engagement specialist.
+1:11:03 She understood that attendance is about much more than being present in a classroom.
+1:11:07 It's about relationships, belonging, and making sure students have the support
+1:11:12 and opportunities they need to engage in their education.
+1:11:16 Her leadership helped elevate attendance as a shared responsibility
+1:11:20 and as an essential part of creating an equitable education system.
+1:11:24 This year, we were able to award the inaugural Wah Wen Attendance Impact Awards.
+1:11:32 These awards really are designed to honor her legacy
+1:11:35 by recognizing the remarkable work happening across Oregon
+1:11:38 to improve regular attendance.
+1:11:41 A couple of weeks ago, I had the privilege of visiting this year's recipients
+1:11:44 and celebrating alongside staff, students, families, and community members.
+1:11:50 We saw creativity, commitment, collaboration, and strategies
+1:11:54 that reflect what we know makes a difference.
+1:11:59 The recipient's work aligns with ODE's four foundational understandings
+1:12:03 for improving attendance, positive school climate, student success systems,
+1:12:08 student and family voice, and community partnership.
+1:12:11 It also reflects practices reinforced by research from the HEDCO Foundation
+1:12:16 on improving regular attendance, strengthening relationships,
+1:12:20 engaging families, addressing barriers, and fostering a sense of belonging.
+1:12:26 Together, these approaches remind us that improving attendance
+1:12:28 isn't about a single program or intervention.
+1:12:32 It's about creating the conditions where students feel connected,
+1:12:35 supported, and able to thrive.
+1:12:37 The recognition was not only an opportunity to celebrate the recipients,
+1:12:42 but to learn from their work and carry forward the commitment
+1:12:45 that Rep. Wynn championed, ensuring every student is seen, supported,
+1:12:50 present, and positioned to flourish.
+1:12:54 I want to highlight the award winners
+1:12:56 and name a couple of the strategies that these districts are utilizing.
+1:13:00 The most improved attendance recipients demonstrate that attendance improves
+1:13:05 when schools intentionally strengthen relationships,
+1:13:08 build systems of support, elevate student voice,
+1:13:11 and partner with families and communities.
+1:13:14 These are the same foundational understandings
+1:13:16 that the Oregon Department of Education promotes,
+1:13:19 and the same evidence-based approaches highlighted in HEDCO's research
+1:13:23 on reducing chronic absenteeism.
+1:13:25 In Huntington, attendance is an immediate priority.
+1:13:30 Staff review attendance daily and contact families
+1:13:32 within the first hour of an absence,
+1:13:35 helping identify and address barriers before they become patterns.
+1:13:40 In Elkton, partnerships with ESD re-engagement staff
+1:13:43 provided coordinated support for students and families,
+1:13:46 strengthening connections,
+1:13:47 and helping students stay engaged in school.
+1:13:49 In Phoenix Talent, student voice shapes decisions
+1:13:53 about school policies, priorities, and investments,
+1:13:56 fostering ownership, engagement, and a stronger sense of belonging.
+1:14:00 In Greater Albany Sunrise Elementary,
+1:14:03 staff use data, shared goals, and cycles of inquiry
+1:14:06 to identify attendance challenges early
+1:14:09 and provide targeted support to students who need it most.
+1:14:13 While each approach looks different,
+1:14:15 together they reflect a common strategy,
+1:14:18 creating those conditions for students
+1:14:20 to feel connected, supported, and present.
+1:14:25 The recipients in the self-nominated categories
+1:14:27 demonstrate there are many pathways
+1:14:29 to improving student engagement, belonging, and attendance.
+1:14:32 The Most Innovative Attendance Practice Award
+1:14:35 was awarded to Klamath Falls City School District,
+1:14:37 where investment in Capturing Kids Heart framework
+1:14:40 has strengthened school climate
+1:14:42 and relationships across schools.
+1:14:44 Their efforts have resulted in three elementary schools
+1:14:47 earning rising star status
+1:14:50 and one secondary school being recognized
+1:14:52 as a national showcase school.
+1:14:55 The Attendance Champion Award
+1:14:56 was awarded to Oregon City School District
+1:14:58 and Oregon City High School,
+1:15:00 where attendance improvement
+1:15:01 is driven by early intervention
+1:15:04 and family partnership.
+1:15:06 Engagement specialists proactively connect with families
+1:15:08 when attendance concerns emerge,
+1:15:11 helping to identify those barriers
+1:15:12 and provide support
+1:15:14 before students become chronically absent.
+1:15:17 The Student and Family Partnership Award
+1:15:19 was awarded to Jervis School District,
+1:15:21 where attendance is approached
+1:15:22 through partnership rather than compliance.
+1:15:25 Through home visits,
+1:15:26 multilingual communication,
+1:15:28 family engagement opportunities,
+1:15:29 counseling services,
+1:15:31 and community partnerships,
+1:15:33 families are engaged as active partners
+1:15:35 in supporting student success.
+1:15:36 The Equity Impact Award recipients
+1:15:41 demonstrate that attendance gains are possible
+1:15:43 when schools intentionally focus
+1:15:45 on who is being served well,
+1:15:47 who is not,
+1:15:48 and what actions are needed
+1:15:50 to ensure every student
+1:15:51 has the opportunity to succeed.
+1:15:53 Their work reflects a commitment
+1:15:55 to understanding student experiences,
+1:15:57 responding to barriers,
+1:15:59 and creating learning environments
+1:16:01 where every student feels valued
+1:16:03 and connected.
+1:16:03 In Salem-Kaiser,
+1:16:06 consistent gains
+1:16:06 across nearly all race
+1:16:08 and ethnicity groups
+1:16:10 have helped narrow attendance gaps.
+1:16:12 Of particular note
+1:16:13 is the sustained gains
+1:16:14 over four years
+1:16:15 for five of the six
+1:16:17 racial and ethnicity groups.
+1:16:20 In the grand,
+1:16:21 strong attendance outcomes
+1:16:22 for Native Hawaiian
+1:16:23 and Pacific Islander students
+1:16:24 and sustained growth
+1:16:26 across all focal student groups
+1:16:27 reflect a coordinated,
+1:16:29 district-wide approach.
+1:16:31 By combining positive reinforcement,
+1:16:33 data-informed decision-making,
+1:16:35 family engagement,
+1:16:36 and individualized student supports,
+1:16:39 the district has created systems
+1:16:40 that help more students
+1:16:41 stay connected to school.
+1:16:44 In Coquille,
+1:16:45 students have intentionally shifted from,
+1:16:47 or excuse me,
+1:16:48 staff have intentionally shifted
+1:16:49 from punitive responses
+1:16:50 to relationship-centered practices.
+1:16:53 From welcoming late-arriving students
+1:16:55 with a breakfast cart
+1:16:56 to fostering positive daily interactions
+1:16:59 throughout the school experience,
+1:17:00 the district has focused
+1:17:02 on creating a culture
+1:17:03 where students and families
+1:17:04 feel supported,
+1:17:06 respected,
+1:17:06 and eager to engage.
+1:17:09 Here are some photos
+1:17:11 from the events
+1:17:11 from around the state.
+1:17:13 What we've learned
+1:17:13 from each of our
+1:17:14 Impact Award winners
+1:17:15 is that improvement
+1:17:16 in attendance
+1:17:17 is achievable.
+1:17:19 Each school district
+1:17:19 prioritized different
+1:17:21 evidence-based strategies
+1:17:22 to improve attendance.
+1:17:24 And Oregon still
+1:17:25 has a lot of work to do.
+1:17:26 I'm going to turn over
+1:17:27 the presentation
+1:17:27 to the Attendance Advisory Committee
+1:17:29 who will share
+1:17:30 how their charge
+1:17:31 from House Bill 3199
+1:17:32 can elevate
+1:17:33 these best practices
+1:17:34 that these award winners champion.
+1:17:39 So House Bill 3199
+1:17:41 was passed
+1:17:42 in the 2025 legislative session
+1:17:44 and was sponsored
+1:17:44 by the late Representative
+1:17:45 Wa Nguyen.
+1:17:47 The bill outlined
+1:17:47 two key deliverables.
+1:17:49 We just heard
+1:17:50 from the Legislative Policy
+1:17:51 Research Office
+1:17:52 on the first deliverable,
+1:17:54 conducting an analysis
+1:17:55 of ODE's
+1:18:00 attendance initiatives
+1:18:00 for the past 10 years.
+1:18:02 Second,
+1:18:03 it established
+1:18:03 the Attendance Advisory Committee
+1:18:05 and we have two members
+1:18:06 of the committee
+1:18:06 with us here today
+1:18:07 with a charge
+1:18:09 to make policy recommendations
+1:18:10 to the State Board of Education
+1:18:12 to reduce chronic absenteeism
+1:18:14 with particular attention
+1:18:15 to students
+1:18:16 who experience
+1:18:17 persistent opportunity
+1:18:18 and outcome disparities.
+1:18:20 Importantly,
+1:18:20 the bill directed
+1:18:21 the committee
+1:18:22 to consider the report
+1:18:23 from the Legislative Policy
+1:18:24 Research Office
+1:18:25 to craft the committee's
+1:18:27 recommendations
+1:18:28 which are due
+1:18:29 February 15, 2027.
+1:18:31 The committee first met
+1:18:33 in December of 2025
+1:18:34 and has submitted
+1:18:35 a progress report
+1:18:36 to this legislative body
+1:18:38 outlining the work
+1:18:39 the committee has focused
+1:18:39 on during that year.
+1:18:41 The committee is composed
+1:18:42 of education stakeholders
+1:18:44 and education partners
+1:18:45 in recognition
+1:18:46 that improving
+1:18:47 regular attendance
+1:18:48 requires coordination
+1:18:49 from multiple systems
+1:18:50 including state agencies,
+1:18:52 schools and districts,
+1:18:53 community-based partners
+1:18:55 and families.
+1:19:00 The committee has met
+1:19:01 monthly since the first convening.
+1:19:04 In their meetings
+1:19:05 they have taken the time
+1:19:06 to ground
+1:19:06 in the current landscape
+1:19:07 of attendance
+1:19:08 including laws,
+1:19:09 policies and practices.
+1:19:11 They also provided
+1:19:12 input and feedback
+1:19:13 on a sibling bill
+1:19:14 on attendance,
+1:19:15 Senate Bill 315
+1:19:17 which directed ODE
+1:19:19 to propose
+1:19:20 common attendance codes
+1:19:21 and to review
+1:19:22 the 10-day
+1:19:22 inactive enrollment
+1:19:23 policy and process.
+1:19:25 That report was submitted
+1:19:27 to the legislature
+1:19:27 earlier this year.
+1:19:29 The committee also received
+1:19:31 regular updates
+1:19:32 from the Legislative Policy
+1:19:33 Research Office team
+1:19:34 as it conducted
+1:19:35 the study
+1:19:36 of attendance initiatives
+1:19:37 and the committee
+1:19:38 provided high-level feedback
+1:19:39 on the attendance study
+1:19:40 as it progressed.
+1:19:42 In early October,
+1:19:43 the leaders of that study
+1:19:45 presented their final report
+1:19:46 to the committee.
+1:19:47 The accomplishments
+1:19:49 that the committee
+1:19:50 has really noted
+1:19:51 include establishing
+1:19:52 a clear scope
+1:19:52 for their work,
+1:19:54 developing shared values
+1:19:55 for attendance
+1:19:55 and they've begun
+1:19:57 to identify
+1:19:57 the final recommendations
+1:19:59 to make to the state board
+1:20:00 in February.
+1:20:01 I'll turn it over
+1:20:02 to the committee.
+1:20:08 What's become clear
+1:20:09 over the last year
+1:20:11 in our committee meetings
+1:20:12 is that we want
+1:20:13 to make sure
+1:20:13 we're centering students
+1:20:15 and their success.
+1:20:17 Attendance is an indicator
+1:20:18 of overall systems health.
+1:20:19 We want to acknowledge
+1:20:20 that important data point
+1:20:22 but we also want
+1:20:23 to make sure
+1:20:23 that we're better
+1:20:24 understanding the root causes
+1:20:25 of absenteeism
+1:20:26 and helping our educational system
+1:20:28 better respond
+1:20:29 to student needs.
+1:20:30 We know that schools
+1:20:32 and districts
+1:20:32 have different approaches
+1:20:35 and that research
+1:20:36 from improving attendance
+1:20:37 is a key outcome
+1:20:39 from our state
+1:20:40 and that it's all dependent
+1:20:41 upon some factors.
+1:20:43 First of all,
+1:20:44 we need to have
+1:20:44 reliable, meaningful data.
+1:20:46 The knowledge and skills
+1:20:47 to use the data
+1:20:48 must be present
+1:20:49 at the school level.
+1:20:51 The school districts
+1:20:52 have data systems in place.
+1:20:54 You heard that earlier today.
+1:20:55 However,
+1:20:56 the data is only as strong
+1:20:58 as its use
+1:20:59 and we need to make sure
+1:21:00 that we have people
+1:21:01 that are able
+1:21:02 to make the data decisions
+1:21:03 to plan interventions
+1:21:05 and track outcomes
+1:21:06 because that's
+1:21:07 critically important.
+1:21:08 We also need
+1:21:09 to have consistent
+1:21:10 statewide practices
+1:21:11 and definitions
+1:21:12 to bring coherence
+1:21:14 and alignment
+1:21:15 across the state
+1:21:16 and to help us
+1:21:16 more quickly identify trends
+1:21:18 both regionally
+1:21:19 and across the state.
+1:21:21 We want to make sure
+1:21:23 that we acknowledge
+1:21:25 that we support
+1:21:26 the recommendations
+1:21:27 in Senate Bill 315
+1:21:28 to elevate moving toward
+1:21:30 those consistent definitions
+1:21:31 that you heard earlier
+1:21:32 as well.
+1:21:33 The report and the study
+1:21:35 are clear
+1:21:36 that student
+1:21:37 and family-centered
+1:21:38 approaches are needed
+1:21:39 to re-engage families
+1:21:40 in our schools
+1:21:41 and those are
+1:21:42 our most effective strategies.
+1:21:44 We also know
+1:21:45 that we need
+1:21:46 strong partnerships
+1:21:47 at all levels.
+1:21:48 ODE, ESD,
+1:21:50 community partners
+1:21:51 and other agencies
+1:21:52 such as ODHS
+1:21:54 and OHA
+1:21:55 are critical
+1:21:56 and have different roles
+1:21:57 to play
+1:21:58 in addressing
+1:21:59 the root cause
+1:21:59 of absenteeism.
+1:22:01 A lot of attention
+1:22:01 gets given to schools
+1:22:03 a lot of accountability
+1:22:04 measures are targeted
+1:22:05 only at schools
+1:22:06 however we need
+1:22:07 those same things
+1:22:08 for these various
+1:22:09 partners as well
+1:22:10 because schools
+1:22:11 cannot do this work alone.
+1:22:13 We know early support
+1:22:14 makes a pivotal difference
+1:22:16 in supporting students
+1:22:17 and families
+1:22:17 and helps build trust
+1:22:19 in schools as partners
+1:22:20 and not just as enforcers
+1:22:22 and we need
+1:22:23 accountability
+1:22:23 and follow through
+1:22:24 so that all levels
+1:22:26 in all systems
+1:22:28 are working together
+1:22:29 to ensure student success.
+1:22:30 The committee
+1:22:33 has taken
+1:22:34 all our conversations
+1:22:35 from the past year
+1:22:36 and focused
+1:22:36 our past two meetings
+1:22:38 on four areas
+1:22:39 for recommendation.
+1:22:40 We believe
+1:22:41 these four areas
+1:22:42 align with current research
+1:22:43 and best practices
+1:22:44 and what we've learned
+1:22:45 from the ELPRO report
+1:22:47 and connect
+1:22:47 to the committee's values.
+1:22:49 So the first one
+1:22:50 is attendance data
+1:22:51 and reporting.
+1:22:52 Beyond reporting
+1:22:53 data to ODE
+1:22:54 our committee
+1:22:54 has elevated
+1:22:55 the need
+1:22:56 for infrastructure
+1:22:57 and support
+1:23:00 review
+1:23:01 and use the data
+1:23:02 to support students
+1:23:02 day-to-day
+1:23:03 and week-to-week.
+1:23:04 Actionable attendance data
+1:23:06 at the school level
+1:23:07 is one of the strongest
+1:23:08 attendance practices
+1:23:09 recognized
+1:23:10 by national research.
+1:23:12 The second one
+1:23:12 differentiated
+1:23:13 attendance policy
+1:23:14 and support.
+1:23:16 It recognizes
+1:23:16 that the root causes
+1:23:17 of absenteeism
+1:23:19 vary based on grade level
+1:23:20 and context.
+1:23:22 The supports needed
+1:23:23 in the early grades
+1:23:24 from kindergarten
+1:23:25 to second grade
+1:23:25 differ from those needed
+1:23:26 at the high school level.
+1:23:28 The needs of students
+1:23:29 missing a few days
+1:23:30 of school
+1:23:30 varies from the needs
+1:23:31 of students
+1:23:32 with more severe
+1:23:33 absence patterns.
+1:23:35 The resources available
+1:23:36 in our most remote
+1:23:38 school districts
+1:23:38 differ from those
+1:23:39 closer to the
+1:23:40 population centers
+1:23:41 and we believe
+1:23:42 policy and actions
+1:23:43 need to reflect
+1:23:44 those differences.
+1:23:46 Oops.
+1:23:47 Student and family
+1:23:49 engagement
+1:23:49 was a clear theme
+1:23:50 in the ELPRO report
+1:23:51 and is an evidence-based
+1:23:53 practice lifted up
+1:23:54 by national experts
+1:23:55 like the Head Co-Foundation
+1:23:56 and Attendance Works
+1:23:57 and a key strategy
+1:23:59 we have seen
+1:23:59 make an impact
+1:24:00 here in Oregon.
+1:24:01 Several of the recent
+1:24:02 WIWEN Attendance Impact
+1:24:04 Award winners
+1:24:05 utilize family engagement
+1:24:06 as a core strategy.
+1:24:08 We have data
+1:24:08 that tells us
+1:24:09 families and students
+1:24:10 care about school
+1:24:11 and would be engaged
+1:24:12 and want to be engaged.
+1:24:14 How do we ensure
+1:24:14 our system is listening
+1:24:15 and responding
+1:24:16 to families
+1:24:17 in a way
+1:24:17 that supports them?
+1:24:19 And lastly,
+1:24:20 coordinated systems
+1:24:21 of support
+1:24:21 recognize that schools
+1:24:23 cannot do this work
+1:24:24 on their own.
+1:24:26 To truly make a difference,
+1:24:27 we need more
+1:24:28 wraparound services
+1:24:29 to support best practices.
+1:24:31 Social workers,
+1:24:32 access to health care,
+1:24:33 transportation support,
+1:24:34 mental health counseling,
+1:24:36 family resources,
+1:24:37 these supports
+1:24:38 have also been shown
+1:24:39 to have a difference
+1:24:40 for student attendance
+1:24:41 but are often more
+1:24:42 than one school
+1:24:43 should shoulder
+1:24:43 on their own
+1:24:44 as you heard
+1:24:45 from Superintendent Sipe.
+1:24:46 Policy should pave
+1:24:47 the way
+1:24:47 for easier coordination.
+1:24:55 The next few weeks
+1:24:57 are critical work time
+1:24:58 for the committee
+1:24:59 as they move
+1:25:00 toward their final
+1:25:01 recommendations
+1:25:01 and to meet
+1:25:02 the legislative deadline
+1:25:03 of February 15, 2027.
+1:25:05 You can see
+1:25:06 our next steps here
+1:25:07 that include
+1:25:08 finalizing recommendations,
+1:25:10 exploring opportunities
+1:25:11 for stronger collaboration
+1:25:12 between ODE
+1:25:13 and other state agencies,
+1:25:15 and distinguishing
+1:25:16 between the actions
+1:25:17 appropriate
+1:25:18 for each part
+1:25:19 of our education system.
+1:25:21 We thank the committee
+1:25:22 for their time
+1:25:23 and we'll be happy
+1:25:24 to take any questions.
+1:25:26 Thank you so much.
+1:25:27 Members of the committee?
+1:25:30 Representative Wright.
+1:25:32 Thank you, Chair.
+1:25:33 Well, thank you
+1:25:34 for your efforts.
+1:25:35 It is appreciated,
+1:25:37 I know.
+1:25:39 In your discovery sessions
+1:25:42 and communications
+1:25:43 with one another,
+1:25:45 particularly
+1:25:46 fourth grade
+1:25:47 and above,
+1:25:50 did you discover
+1:25:51 any data
+1:25:52 that indicates
+1:25:53 that some
+1:25:55 of the reasons
+1:25:56 why children
+1:25:57 are absent
+1:25:59 had to do
+1:26:00 with,
+1:26:01 let's just say,
+1:26:04 less skill forming
+1:26:06 in the area
+1:26:07 of literacy
+1:26:07 and math?
+1:26:10 It seems to me
+1:26:11 always that
+1:26:12 successful children
+1:26:14 come to school
+1:26:15 because they
+1:26:16 like school.
+1:26:17 So if you don't
+1:26:18 have the skills
+1:26:19 to be able
+1:26:20 to participate,
+1:26:21 particularly in reading,
+1:26:23 writing,
+1:26:24 and math,
+1:26:25 then students
+1:26:27 might tend
+1:26:28 not to want
+1:26:29 to come to school.
+1:26:31 Did you find
+1:26:31 any data
+1:26:32 about that?
+1:26:33 Chair Hudson,
+1:26:37 Vice Chairs,
+1:26:38 and Representative Wright,
+1:26:39 thank you
+1:26:39 for the question.
+1:26:40 What we know
+1:26:41 about the reasons
+1:26:42 why students
+1:26:43 are absent
+1:26:43 is that they
+1:26:44 are very individualized
+1:26:46 to each
+1:26:46 and every student.
+1:26:47 One thing
+1:26:48 that we did learn
+1:26:49 from the ELPRO report
+1:26:50 was around
+1:26:51 that topic
+1:26:52 of disengagement
+1:26:53 and why students
+1:26:54 might feel disengaged
+1:26:56 and for various reasons.
+1:26:58 Some of that
+1:26:59 in the report
+1:26:59 speaks to students
+1:27:01 maybe not feeling
+1:27:02 connected
+1:27:02 to the curriculum
+1:27:03 being offered.
+1:27:06 And how do we
+1:27:07 address that?
+1:27:08 How do we ensure
+1:27:08 that an engaging
+1:27:09 curriculum,
+1:27:10 which is one
+1:27:10 of the strongest
+1:27:12 evidence-based areas
+1:27:15 that the Headco
+1:27:16 Foundation
+1:27:16 names as key
+1:27:18 to improving
+1:27:19 absenteeism,
+1:27:20 a strong culturally
+1:27:21 responsive
+1:27:21 and engaging
+1:27:22 curriculum,
+1:27:23 how do you
+1:27:24 approach that?
+1:27:25 Huntington
+1:27:26 is a school district
+1:27:27 that did undertake
+1:27:28 a lot of
+1:27:28 instructional
+1:27:29 improvement work
+1:27:30 and they were named
+1:27:31 as one of the
+1:27:31 impact award winners
+1:27:32 as seeing an increase
+1:27:33 in attendance
+1:27:34 and we do believe
+1:27:35 that was part
+1:27:35 of that holistic
+1:27:36 report.
+1:27:37 But I would definitely
+1:27:38 invite Superintendent
+1:27:38 Seip to share
+1:27:40 any of her thoughts.
+1:27:42 I'm glad you brought
+1:27:42 this up.
+1:27:43 This is actually
+1:27:43 something that we've
+1:27:44 studied a number of
+1:27:45 times in our own
+1:27:46 district.
+1:27:46 It's a bit of a
+1:27:47 chicken and egg
+1:27:48 problem because
+1:27:49 in K-2 when parents
+1:27:51 are very firmly
+1:27:52 in charge of
+1:27:54 student attendance
+1:27:55 and have a really
+1:27:56 large role to play
+1:27:57 there,
+1:27:58 when kindergarten
+1:27:59 attendance primarily
+1:28:00 hasn't been
+1:28:01 emphasized,
+1:28:02 students aren't
+1:28:02 making those
+1:28:03 academic gains.
+1:28:04 And so then
+1:28:05 they don't have
+1:28:06 the literacy skills
+1:28:07 as they're
+1:28:07 progressing and
+1:28:09 so you're right
+1:28:10 as students get
+1:28:11 older,
+1:28:11 then we do see
+1:28:12 students that are
+1:28:13 struggling have a
+1:28:14 correlation to those
+1:28:15 attendance patterns.
+1:28:16 But how do we
+1:28:17 intervene early enough
+1:28:18 to try to prevent
+1:28:19 that and ensure
+1:28:20 student success is
+1:28:21 really the work
+1:28:22 that we're doing.
+1:28:23 One of the key
+1:28:24 things we've been
+1:28:24 doing is trying to
+1:28:25 make sure that
+1:28:26 kindergarten parents
+1:28:26 understand how
+1:28:27 important kindergarten
+1:28:28 is.
+1:28:29 It's easy for them
+1:28:30 to think that
+1:28:31 kindergarten just
+1:28:32 doesn't matter and
+1:28:33 one of the things
+1:28:34 that we're still
+1:28:35 combating post-pandemic
+1:28:37 is people came up
+1:28:39 with this idea that
+1:28:41 the systems that
+1:28:42 they were seeing
+1:28:43 during the pandemic
+1:28:43 and online learning
+1:28:45 was all that was
+1:28:45 happening in schools
+1:28:47 and instead what was
+1:28:48 happening was an
+1:28:49 emergency response to
+1:28:51 an emergency
+1:28:51 situation with
+1:28:52 systems that were
+1:28:53 launched sometimes
+1:28:54 24 hours of
+1:28:55 notice.
+1:28:56 that wasn't a
+1:28:57 strong online
+1:28:58 learning system
+1:28:59 that was launched.
+1:29:00 It was instead a
+1:29:01 survival mechanism.
+1:29:03 When people are
+1:29:04 thinking that that's
+1:29:05 all education is,
+1:29:07 it's really hard to
+1:29:08 get them to
+1:29:09 understand that it's
+1:29:10 much more than that
+1:29:10 and that's something
+1:29:11 that we'll be
+1:29:12 combating for
+1:29:12 generations to come.
+1:29:15 Thank you.
+1:29:15 Appreciate what you
+1:29:16 do.
+1:29:17 Further questions?
+1:29:20 Representative
+1:29:20 McIntyre.
+1:29:21 Thank you, Chair.
+1:29:22 I'm wondering, one
+1:29:26 of your slides says
+1:29:27 follow-through and
+1:29:28 accountability across
+1:29:29 systems and, you
+1:29:32 know, we did note
+1:29:33 that we removed all
+1:29:34 the truancy
+1:29:34 requirements.
+1:29:36 I know we're
+1:29:36 talking about family
+1:29:37 engagement as being
+1:29:38 one of the best ways.
+1:29:41 School districts are
+1:29:41 spending millions of
+1:29:43 dollars on getting
+1:29:44 their kids to come
+1:29:45 to school and I'm
+1:29:47 wondering in the
+1:29:50 report, are we going
+1:29:52 to address not being
+1:29:55 able to have some of
+1:29:55 these truancy
+1:29:56 accountability systems
+1:30:00 as far as what we're
+1:30:02 seeing in Malheur
+1:30:02 County and I know
+1:30:03 that their attendance
+1:30:04 rates have been
+1:30:05 skyrocketing.
+1:30:06 They have like the
+1:30:07 highest attendance
+1:30:07 rate in the state
+1:30:08 and they have real
+1:30:10 wraparound services
+1:30:11 as well as having the
+1:30:13 ability to implement
+1:30:14 some finding and we
+1:30:16 do know that there
+1:30:16 are kids who are
+1:30:17 chronically absent
+1:30:19 and they have a lot
+1:30:20 of real reasons for
+1:30:22 that but I would say
+1:30:23 the majority of our
+1:30:25 students that are
+1:30:25 currently not going
+1:30:27 to school could be
+1:30:29 going to school and if
+1:30:31 they had more
+1:30:33 motivation to get to
+1:30:35 school their parents
+1:30:36 would make sure that
+1:30:36 they did and so I'm
+1:30:38 just I'm a little bit
+1:30:38 curious if that
+1:30:39 conversation is
+1:30:40 happening and if
+1:30:41 we're going to be
+1:30:42 seeing information
+1:30:46 around that in the
+1:30:47 report.
+1:30:49 Chair Hudson, Vice
+1:30:51 Chair McIntyre, thank
+1:30:52 you for the question.
+1:30:54 When we talk about
+1:30:55 truancy I think there's
+1:30:56 a couple of things that
+1:30:57 are really important.
+1:30:58 Implementation of it is
+1:30:59 an important
+1:31:00 consideration.
+1:31:01 Success is really
+1:31:03 reliant on context,
+1:31:04 fit, feasibility.
+1:31:05 What works in one area
+1:31:06 may not work in another
+1:31:07 area.
+1:31:08 I think really the
+1:31:09 approach that we have
+1:31:10 is to support students
+1:31:11 and families who need
+1:31:13 the highest level of
+1:31:14 support in accessing
+1:31:15 those wraparound
+1:31:16 services that you named
+1:31:18 and really being able
+1:31:19 to identify how can we
+1:31:21 do that, how can we
+1:31:22 ensure that students
+1:31:23 and families have
+1:31:24 access to the supports
+1:31:26 they need whether it's
+1:31:27 supports that the school
+1:31:29 district can provide or
+1:31:30 if it's partnering with
+1:31:31 other organizations or
+1:31:33 other agencies to provide
+1:31:34 those supports and those
+1:31:35 services to be able to
+1:31:36 address the barrier that
+1:31:38 you know as Andrea named
+1:31:40 really is an
+1:31:41 individualized barrier and
+1:31:42 really identifying what is
+1:31:43 the barrier and how do we
+1:31:44 best address that and so
+1:31:45 really leaning into what
+1:31:47 are the ways that we can
+1:31:49 lean into the
+1:31:49 accountability from all
+1:31:51 partners within the
+1:31:52 education system including
+1:31:53 the students and the
+1:31:54 families to really identify
+1:31:55 what are the supports that
+1:31:56 are needed and how can we
+1:31:57 best help support them
+1:31:59 getting to school on a
+1:32:00 regular basis and really
+1:32:01 attending regularly.
+1:32:02 So I think we'll find
+1:32:03 and I'll let you all speak
+1:32:05 to that a little bit more
+1:32:06 but the recommendations
+1:32:07 will really be centered
+1:32:08 around those wraparound
+1:32:09 supports and how we best
+1:32:11 like the mechanisms that
+1:32:12 we have and the levers that
+1:32:13 we can pull to get those
+1:32:14 resources to students and
+1:32:16 families.
+1:32:17 May I add to that?
+1:32:19 I'm really thankful that
+1:32:20 you brought this up because
+1:32:21 this is something that
+1:32:22 comes up not only in the
+1:32:23 committee at a times but
+1:32:24 also in some of the work
+1:32:25 that I've been working on
+1:32:26 with Shelly Berman and he
+1:32:28 and I co-lead the COSA
+1:32:29 attendance project.
+1:32:31 One of the things that's
+1:32:33 crucial and we've studied
+1:32:34 the Malheur example at
+1:32:36 length is it's not just the
+1:32:38 fine.
+1:32:39 We have multiple places that
+1:32:40 have implemented the
+1:32:41 fine.
+1:32:41 My own county,
+1:32:42 Umatilla County is a
+1:32:43 prime example of this.
+1:32:44 We followed Malheur's
+1:32:46 lead and did create a
+1:32:49 mechanism for the fine to
+1:32:50 occur with all these other
+1:32:51 steps in place.
+1:32:52 The difference between
+1:32:53 what's happening in
+1:32:54 Umatilla County and
+1:32:55 Malheur County is the
+1:32:56 partnerships and the
+1:32:58 level of shared
+1:32:59 responsibility and unless
+1:33:01 all members of that
+1:33:03 system of support from
+1:33:05 the courts to law
+1:33:06 enforcement to housing
+1:33:08 partners, all of those
+1:33:10 systems, when they are all
+1:33:12 as united as they are on
+1:33:13 emphasizing their
+1:33:15 commitment to student
+1:33:16 attendance, it works and
+1:33:18 very few people are
+1:33:19 actually getting fined.
+1:33:20 In our county, very few
+1:33:22 people are getting fined as
+1:33:23 well but when we have some
+1:33:26 of those meetings, a lot
+1:33:26 of our partners don't come
+1:33:28 and that tells parents that
+1:33:30 they didn't actually matter
+1:33:31 and those things are really
+1:33:32 challenging and that's
+1:33:34 where one of the things that
+1:33:35 I highlighted was that
+1:33:36 shared accountability piece.
+1:33:38 Schools cannot be expected
+1:33:40 to continue to be the only
+1:33:42 people accountable for
+1:33:44 student attendance and I
+1:33:46 think the best thing that
+1:33:47 came out of the work that's
+1:33:48 happening in Malheur is what
+1:33:51 can actually happen if
+1:33:53 partners are willing to hold
+1:33:54 themselves accountable to
+1:33:55 their commitment to kids and
+1:33:57 they're doing that in an
+1:33:58 admirable way but we can't
+1:34:01 expect unfortunately that all
+1:34:03 partners are going to take on
+1:34:04 that level of responsibility
+1:34:05 on their own and that's
+1:34:07 where we need some stronger
+1:34:08 enforcement.
+1:34:09 It's not necessarily about
+1:34:10 the fine itself but about
+1:34:12 the systems of support to
+1:34:13 prevent the fine.
+1:34:16 Representative Rikki Smith.
+1:34:18 Thank you.
+1:34:19 So if I might dig a little
+1:34:20 deeper on this point, given
+1:34:23 what you've just shared relative
+1:34:26 to the impact of coordinated
+1:34:28 services and supports, what do
+1:34:31 you believe is the, I think
+1:34:34 you've given, let me ask two
+1:34:36 questions, what do you believe
+1:34:37 are the barriers in certain
+1:34:38 communities relative to that
+1:34:40 commitment and number two, is
+1:34:43 there, what can we as a body do
+1:34:46 to incentivize that this is
+1:34:51 state practice that regardless
+1:34:53 of community, we know that
+1:34:54 truancy is one of the effective
+1:34:57 tools, how do we support so that
+1:34:59 the entire system is at the
+1:35:00 table working with that child?
+1:35:03 I need to make sure I'm
+1:35:04 emphasizing at this moment I'm
+1:35:05 not speaking for the committee
+1:35:06 because I don't know how to
+1:35:07 answer that in any way that
+1:35:08 we've discussed as a committee.
+1:35:09 Is that okay?
+1:35:10 That's okay.
+1:35:13 So I think that's really
+1:35:14 important and it's something that
+1:35:16 we need to truly consider and we
+1:35:17 have to start by avoiding the
+1:35:20 bullet point of as far as people
+1:35:23 are willing to read that says
+1:35:24 Malheur has the fine and it's
+1:35:26 working.
+1:35:26 We have to be willing to talk
+1:35:29 about all of the pieces that are
+1:35:31 in play there that really are
+1:35:33 making them a model and learn from
+1:35:35 that and get somehow that whole
+1:35:38 story out so that others can feel
+1:35:41 the urgency and also see the
+1:35:43 possibility because right now many
+1:35:45 people are looking at this as this
+1:35:46 insurmountable problem or it's too
+1:35:48 big to fix when it's not but it
+1:35:52 does take that and I think the fear
+1:35:54 that I have as soon as they hear the
+1:35:55 word fine they think oh that's all
+1:35:56 we have to do and that's just not
+1:35:58 the case.
+1:35:58 So one would be telling the whole
+1:36:00 story.
+1:36:01 The other piece is I don't know of
+1:36:05 any actual accountability metrics
+1:36:08 that are utilized for other
+1:36:10 agencies that should have a role in
+1:36:11 this and I don't know how that
+1:36:15 could move forward but I can tell
+1:36:18 you that I have tons and tons of
+1:36:20 research as anecdotal research
+1:36:23 from our district where we have
+1:36:25 raised the flag on kids and other
+1:36:27 systems have told us I'm sorry that's
+1:36:28 not our job or stop calling and if
+1:36:32 DHS is telling me to stop calling
+1:36:34 because I'm worried about a kid who
+1:36:36 isn't coming to school and then that
+1:36:38 kid disappears from our system and
+1:36:40 they're never we never ever receive a
+1:36:42 records request on that kid then that
+1:36:45 system failed and we can't let that
+1:36:47 continue to happen and I have lots of
+1:36:50 examples of where it's happened and so
+1:36:52 we have to make sure that DHS, OHA, where
+1:36:56 do we have systems of support and
+1:36:58 accountability reports that are
+1:37:00 happening for those other agencies
+1:37:01 regarding student attendance.
+1:37:03 Thank you.
+1:37:06 Thank you all and thank you for your
+1:37:08 presentation today.
+1:37:10 That concludes the informational meeting
+1:37:12 on the ODE Attendance Advisory
+1:37:13 Committee update.
+1:37:16 We will now open an informational meeting
+1:37:18 on assessment opt-out rates and invite
+1:37:21 Derek Burry and Monica Cox to come on up.
+1:37:26 Just to preface this a bit committee members, this is an ongoing thing that we've been looking
+1:37:31 into as a committee, you might remember that during September legislative days we had a presentation
+1:37:37 on how other states handled opt-outs.
+1:37:41 During this time as you will hear ELPRO has been partnering on a investigation into the effect
+1:37:50 of Oregon's system of opt-outs onto student outcomes and that's what they're bringing forward
+1:37:59 to us today. So, I will let you take it away.
+1:38:02 Thank you, Chair Hudson, Vice Chair McIntyre, Vice Chair Dobson, and members of the committee.
+1:38:08 My name is Monica Cox and I am a Senior Research Analyst with the Legislative Policy and Research Office.
+1:38:15 I'm Derek Burry, Assistant Professor at Oregon State University School of Public Policy.
+1:38:19 And as Chair Hudson shared, we are sharing research findings today about student participation
+1:38:26 in Oregon Statewide Summative Assessments with a focus on English Language Arts, or ELA, and math.
+1:38:35 And for the record, these are annual assessments administered to students in grades 3 through 8
+1:38:40 and grade 11 to measure how well they are meeting state learning standards.
+1:38:46 So, just a little bit of background.
+1:38:51 In 2015, the legislature passed House Bill 2655, giving parents and students 18 and older
+1:38:58 the right to opt-out of these assessments for any reason.
+1:39:02 Before that, students could only be excused under certain conditions.
+1:39:06 The bill also required districts to inform parents of their right to opt-out.
+1:39:10 The policy was set to sunset in 2021, but the legislature made it permanent that year via Senate Bill 602.
+1:39:20 And the first assessments administered under the law were in 2015-16.
+1:39:27 A little more background.
+1:39:31 Given these opt-out rights, it's important to know whether and how participation rates affect assessment results,
+1:39:37 because they are used for public reporting and for school and district accountability.
+1:39:43 When participation rates are high, reported proficiency rates are more representative of all students.
+1:39:50 When participation is low, they may be less representative.
+1:39:53 And we have two different participation thresholds guiding our interpretation of results in this state.
+1:39:59 The first is the federal Every Student Succeeds Act law,
+1:40:05 which requires a 95% participation rate for students and each student group.
+1:40:11 And that matters for federal school accountability ratings.
+1:40:15 And the other is not a requirement, but a standard or guidance that ODE uses,
+1:40:23 which is that a minimum of 80% of participation rate is sufficient for making comparisons across schools and districts.
+1:40:32 And how participation factors into federal and state calculations for proficiency rates also differs.
+1:40:41 So Oregon's proficiency rates, or how we calculate proficiency rates for our public reporting,
+1:40:48 only counts students who participated in the assessment.
+1:40:52 For the federal accountability reporting, if fewer than 95% of students participated,
+1:40:59 the rate is calculated as if 95% of students participated.
+1:41:04 And the number of students making up that difference is counted as not proficient.
+1:41:09 So when participation is low, the federal proficiency rate is lower than the rate Oregon uses for public reporting.
+1:41:20 And our analysis is going to focus on Oregon's proficiency rates.
+1:41:26 So I just want to note that these findings are preliminary.
+1:41:29 Our numbers, we used ODE's published data sets, and they are currently going through final checks.
+1:41:36 And our findings are organized by four questions.
+1:41:42 What share of students participated in assessments?
+1:41:45 Number two, if all eligible students participated, what's the range of possible proficiency rates?
+1:41:51 Number three, how do participation rates differ across student groups?
+1:41:55 And then finally, what do these patterns mean for proficiency rates in Oregon?
+1:42:00 So how many eligible students took the test?
+1:42:05 What do our participation rates look like over time?
+1:42:07 This chart shows, and this is a focus on English language arts, but the math trends are similar,
+1:42:14 is that they have changed over time.
+1:42:17 And we are focusing on grades three, grade eight, and grade 11, just for simplicity in this visual.
+1:42:23 But the early grades, three to five, do tend to trend together, and the middle grades do tend to trend together.
+1:42:32 So I think that the grade three and grade eight are pretty representative.
+1:42:36 Before the pandemic, all grades were fairly steady.
+1:42:41 Grades three and eight were in the mid-90s, and grade 11 was in the high 80s.
+1:42:46 After the pandemic, as you can see, participation dropped across the board, but grade 11 dropped the most to 60%.
+1:42:54 But we're also seeing that it's recovering over the past, by more than 10 percentage points over the past five years.
+1:43:04 An important takeaway from this trend, I think, is that comparing current proficiency rates
+1:43:10 to proficiency rates before the pandemic is comparing two different shares of students
+1:43:20 because participation rates are so different, especially for high school students.
+1:43:30 So now we'll look at the range of possible proficiency rates if all eligible students had participated.
+1:43:35 First, if I can just take a few seconds to orient you on how to read this chart.
+1:43:42 We'll look at grade three.
+1:43:44 The dot is the reported statewide proficiency rate, and this is for English Language Arts.
+1:43:51 The bar around it is the range of proficiency if all students would have participated or would have taken the assessment.
+1:43:59 The left side of the bar assumes every student who didn't participate would have scored not proficient,
+1:44:09 and the right assumes that they would have scored proficient.
+1:44:14 So a shorter range means that the reported rate more closely represents all students,
+1:44:21 no matter how students who didn't participate would have scored.
+1:44:24 And a longer range means that the rate for all students could be very different from what's reported.
+1:44:31 So, again, taking grade three as an example, Oregon reported a 40.3% proficiency rate in 24-25 for English Language Arts,
+1:44:41 and about 6% of third graders did not take the assessment that year.
+1:44:47 If none of them would have been proficient, the statewide proficiency rate would have been 37%.
+1:44:53 If they were all proficient, then that rate would have been 45%.
+1:44:58 Either way, it's within a few points of the reported rate.
+1:45:03 Now, look at 11th grade.
+1:45:05 More than a quarter of 11th graders didn't take the assessment, so the range is a lot wider,
+1:45:10 and we are less certain about how representative that reported rate is for all 11th graders.
+1:45:16 And I won't go into too much detail, but this is also a similar chart showing results for math.
+1:45:29 And again, reported proficiency rates in grades 3 through 8 gives a more certain picture of all students,
+1:45:34 while grade 11 is less certain.
+1:45:36 Now, we'll look at how participation rates compare across student groups.
+1:45:46 Differences here matter for a couple of reasons.
+1:45:49 One, building on the last slides, lower participation means a group's reported proficiency rates is less representative of the student group,
+1:45:58 which makes it harder to know whether gaps between groups are real or changing.
+1:46:01 And two, is that lower participation can skew school, district, or statewide results in either direction.
+1:46:12 For example, if a group that scores higher on average participates less,
+1:46:18 then reported proficiency rates may be lower than they would have been if everyone participated.
+1:46:24 The data shows, as seen here, that students with disabilities participate less than other students in every grade.
+1:46:33 Students experiencing poverty generally participate the same as other students,
+1:46:39 except in the higher grades, their participation starts to drop a bit.
+1:46:45 And then for English learners, they participate at a higher rate in the early grades.
+1:46:49 Because the data that we have access to suppresses participation rates for the higher grades,
+1:46:55 so we aren't able to show that here.
+1:47:00 Not shown here, but in the data, and it will be in a report that we're issuing,
+1:47:07 is that white students also participate less than other students,
+1:47:11 but Latino, Hispanic, and Asian students tend to participate more.
+1:47:17 And what does this mean?
+1:47:18 It means broadly that the groups that test at lower rates include some that score higher on average
+1:47:25 and include some that score lower on average.
+1:47:28 So their effects on overall proficiency can be offsetting each other.
+1:47:35 But for students with disabilities, lower participation means that the group's reported proficiency rate
+1:47:40 may not represent all students with disabilities,
+1:47:44 because fewer than three-quarters of them actually take the test.
+1:47:49 And now I'm going to hand it off to Derek to discuss what this all means for organs proficiency rates.
+1:47:54 So Chair, Vice Chairs, members of the committee, good morning.
+1:47:58 It's been an honor to be asked to collaborate on this project with Monica and ELPRO
+1:48:02 and to present to you on such an important topic.
+1:48:05 So our fourth research question is testing what the relationship is between non-participation and proficiency
+1:48:13 to kind of get a sense of what would happen if we could observe the students who didn't participate if they did participate.
+1:48:20 So ideally, we would have data on the proficiency rates of the students who didn't participate.
+1:48:29 But because that's not true, we're left with the challenge of inferring what those proficiency rates would be
+1:48:35 for the non-participating students.
+1:48:36 So given the structure of the data that was available to us, this presents a challenge
+1:48:43 because assuming we have a situation where we might have selection into non-participating
+1:48:48 such that the students who didn't participate would have scored,
+1:48:52 there's a relationship between non-participation and proficiency.
+1:48:55 So the setting presents a challenge to think about how to test for what
+1:49:00 or infer what the proficiency rates would be for the students that didn't take the test.
+1:49:03 And the framework that we developed was thinking about selection on three different levels,
+1:49:08 three different possibilities, assuming that there is some type of selection into non-participation.
+1:49:13 So the first possibility is that there's no selection,
+1:49:16 which means that the students who didn't participate would score almost exactly like the students who did participate.
+1:49:22 There's no difference between the two groups.
+1:49:24 So in this case, the proficiency rates would just remain the same if all the students who participated took the test.
+1:49:30 The second possibility is that there's patterns within the schools.
+1:49:35 There's selection within the schools.
+1:49:37 So students, you could see a proficiency rate at a school,
+1:49:41 and non-participation rates change,
+1:49:46 but those who didn't participate would score very different from those who didn't participate.
+1:49:51 So that's kind of within school selection.
+1:49:54 There's also patterns.
+1:49:55 The third scenario is patterns between schools.
+1:49:57 So there's a relationship that's observable at the school level between non-participation and proficiency rates.
+1:50:04 So given the structure of the data that we use for this analysis,
+1:50:08 we could detect this between-school selection because it's at the school level,
+1:50:14 but we're unable to address this within-school selection,
+1:50:18 which I think Monica alluded to.
+1:50:20 So our analysis that we'll talk about next is going to assume that there's no within-school selection
+1:50:26 and just looking at the patterns between schools and see what we find.
+1:50:31 So all of our analyses show that when we look at between schools,
+1:50:35 there's really no difference between those that didn't participate
+1:50:40 and those who did participate in terms of proficiency rates.
+1:50:43 There's no between-school selection.
+1:50:44 We did also an analysis that tried to look at pre-pandemic participation rates
+1:50:51 or proficiency rates and post-pandemic participation rates
+1:50:56 to see if there's a relationship between those two characteristics.
+1:51:02 And there's no relationship between, again, pre-pandemic proficiency rates
+1:51:06 and post-pandemic participation.
+1:51:08 Given what Monica showed earlier,
+1:51:10 there was a big change in non-participation during the pandemic.
+1:51:14 So it very well could be the case that it's the schools that performed,
+1:51:17 for example, better pre-pandemic that saw lower rates of non-participation post-pandemic.
+1:51:21 But we don't find that to be true.
+1:51:24 So ultimately, what we've concluded is that we would do a much better job
+1:51:28 of predicting what non-participants would have scored
+1:51:32 if we had access to individual-level data, longitudinal data,
+1:51:36 which allowed us to take students' standardized test scores
+1:51:42 to predict what they would have gotten if they did take the exam.
+1:51:50 And we are currently developing an issue brief
+1:51:56 that will explain all of this in more detail
+1:51:59 and provide some additional information.
+1:52:01 So that will be published soon on ELPRO's publications webpage,
+1:52:04 and I'll be sure to work with your committee analyst
+1:52:10 to get a copy of that in your inboxes when it's available.
+1:52:16 All right. Thank you very much.
+1:52:18 A question I'd like to start out with is,
+1:52:21 so we've heard concern from districts
+1:52:24 that letting students opt out of the assessments
+1:52:32 affects the school's ability to demonstrate their collective proficiency,
+1:52:42 which is important when it comes to school accountability,
+1:52:47 which was instituted through Senate Bill 141.
+1:52:52 My interpretation of your findings is that there's not enough data
+1:52:59 to say whether or not this does indeed have an effect,
+1:53:04 but that is a very different thing than saying
+1:53:06 there was found to be no effect.
+1:53:08 Is that correct?
+1:53:12 Chair Hudson, vice chairs, that is correct.
+1:53:17 Based on the findings, I'll let Derek also provide any of his insight.
+1:53:22 But just because of the limitations with the data,
+1:53:26 it's hard to know.
+1:53:27 There is still uncertainty,
+1:53:29 but there is some evidence that potentially that could be happening.
+1:53:38 It's just not clear through the data we have access to.
+1:53:41 Yes, Chair Hudson, vice chairs.
+1:53:42 That claim from districts is a claim about within-school selection
+1:53:46 and the non-participation.
+1:53:48 So it's presuming that the students who didn't take the exam
+1:53:52 would have scored very high,
+1:53:53 such that the proficiency rates that are reported at the school
+1:53:56 or district level are kind of hiding the proficiency scores
+1:54:00 of the high-performing students.
+1:54:03 So given, as Monica mentioned,
+1:54:04 given the data we had access to,
+1:54:05 we're not able to say anything about within-school sorting.
+1:54:08 So given access to these longitudinal individual-level data,
+1:54:13 we could do a much better job of predicting
+1:54:14 or assessing that claim, whether it's true.
+1:54:17 Thank you.
+1:54:18 Members of the committee, Representative Dobson.
+1:54:21 Ms. Hudson, I apologize for my croaky voice.
+1:54:24 I may have screamed a little too loud to no avail
+1:54:27 at the Ducks game this weekend.
+1:54:29 Sorry, Derek.
+1:54:30 Also, go beefs.
+1:54:34 But my question actually is about this data that we're talking about.
+1:54:39 So it sounds to me like you're saying you did not yet have access
+1:54:44 to the longitudinal data that would inform what my first question was going to be,
+1:54:50 which is could we get complete longitudinal student-level analysis
+1:54:55 before the session starts?
+1:54:57 So what can we do to get you access to the data
+1:54:59 that you would need to answer that question?
+1:55:04 Chair Hudson, Vice Chair Dobson.
+1:55:09 Well, there's a couple of options.
+1:55:11 I think the first and foremost is that there would need to be
+1:55:14 a formal data sharing agreement with the Department of Education.
+1:55:18 They do own the data and serve as the governance structure
+1:55:27 around that data use.
+1:55:30 So we would have to explore what that would take.
+1:55:33 The other question is, is that something that the Legislative Policy
+1:55:37 and Research Office can do,
+1:55:38 or is that something that would have to be done through, say,
+1:55:41 at Oregon State University.
+1:55:44 Currently, L-Pro does not work with student-level,
+1:55:51 or even if it's de-identified data,
+1:55:53 simply because we don't currently have the systems in place to do that,
+1:55:58 which is one of the reasons why we seek collaborations
+1:56:02 with outside partners who could potentially enable us
+1:56:04 to work on projects that might require that.
+1:56:07 So then I'll let Derek speak to what that might require on their side.
+1:56:13 Yes, Vice Chair Dobson, I think if the committee would be interested
+1:56:19 in granting us access to these individual longitudinal data,
+1:56:24 I'm sure a data use agreement could be arranged
+1:56:26 between ODE and Oregon State, for example.
+1:56:30 Thank you.
+1:56:31 Thank you.
+1:56:32 Is there a further question, follow-up?
+1:56:34 On this side, Representative Fragula.
+1:56:35 Kind of following up on Chair Hudson's question about
+1:56:41 we can't be certain that the opt-out is actually affecting
+1:56:47 the rates that we have based on the data that you analyzed,
+1:56:52 it seems like in the earlier grades it was pretty clear
+1:56:57 with the shorter bands that there wasn't significant differences,
+1:57:01 but the 11th grade research was much different,
+1:57:07 and so I'm just curious if you could talk a little bit about that difference
+1:57:13 at the 11th grade.
+1:57:17 Chair Hudson, Vice Chair, Representative Fragula,
+1:57:20 thank you for the question.
+1:57:23 We did not explore the reasons why 11th graders tend to be opting out more.
+1:57:29 We do know that even before the opt-out law was passed
+1:57:37 that their participation rates were still a little bit lower
+1:57:41 than the earlier grades, and it's just dropped significantly since.
+1:57:49 But we haven't really explored and haven't really looked into the research,
+1:57:54 but that's something we can definitely do to understand why higher grades,
+1:57:59 11th grade students tend to not take the assessments.
+1:58:03 I think my question was more about do you think the data that you had
+1:58:08 about 11th grade was statistically significant
+1:58:12 compared to some of the other outcomes?
+1:58:16 We didn't, oh sorry, Chair Hudson, Vice Chair's Rep. Fragula,
+1:58:22 I'll let Derek ask, but I didn't run or we didn't run statistical tests on these.
+1:58:28 These are just purely descriptive, like those are ranges.
+1:58:32 If all students had participated, if we had 100% participation rate,
+1:58:38 it could fall somewhere between, I don't know, whatever that range was.
+1:58:41 This was a massive range, and because the proficiency rates are already so low
+1:58:46 for 11th graders in English language arts and in math,
+1:58:52 they have a lot of room to grow,
+1:58:55 but that's assuming that the students who would participate
+1:58:59 are going to be scoring proficient,
+1:59:01 and it's hard to know without being able to look at,
+1:59:05 you know, student-level data,
+1:59:09 how they might score.
+1:59:13 Yes, Chair, Vice Chair, Representative Fragula,
+1:59:15 I think these data are insufficient to test what you're asking.
+1:59:20 They provide individual cell-level data of counts,
+1:59:23 proficiency rates, not participation rates.
+1:59:25 We can't use these data to assess why people aren't taking the exam.
+1:59:31 All right.
+1:59:33 Oh, Representative McIntyre.
+1:59:35 Thank you, Chair.
+1:59:37 Are there other states that are doing what we're doing on your slide three?
+1:59:41 ODE standard is a minimum 80% participation rate
+1:59:44 based on the recommendations from its assessment
+1:59:46 and accountability technology technical advisory committee report in 2021.
+1:59:50 Are there other states that are doing an 80% participation rate
+1:59:54 as their guiding light versus the 95% participation rate
+1:59:59 as required by the federal government?
+2:00:02 Chair Hudson, Vice Chair McIntyre,
+2:00:05 that's not something we've looked into,
+2:00:07 and we are still trying to understand
+2:00:10 or trying to identify research or anything, really,
+2:00:15 that provides more insight,
+2:00:17 not just to the 80% guidance that ODE has
+2:00:23 through their technical advisory committee,
+2:00:25 but also where the 95% threshold for the federal accountability,
+2:00:32 you know, sort of came from.
+2:00:34 Like, why 95%, why not 100%, why not 90%,
+2:00:38 except that we know that higher participation means
+2:00:42 that you probably have a very representative picture
+2:00:45 of what's happening in your state.
+2:00:46 Thank you so much for being with us today.
+2:00:53 If there are no other questions,
+2:00:54 that concludes the informational meeting on assessment opt-out rates.
+2:00:58 We'll move next to a work session introducing measures,
+2:01:06 so I will open the work session introduction of measures
+2:01:09 and preface this by saying our plan, members of the committee,
+2:01:15 is we're introducing two placeholder bills as committee bills,
+2:01:22 and the intention behind this is to have these ready,
+2:01:26 particularly in case there are technical fixes
+2:01:30 that come up during the 2027 session
+2:01:33 when we need to have a kind of a technical fix omnibus.
+2:01:38 So there is no policy connected to these yet,
+2:01:43 and yet that option always remains.
+2:01:45 You may remember in the past, for instance,
+2:01:47 when we passed something in 2025 or 2026,
+2:01:50 and we included all the school districts but forgot the ESDs existed
+2:01:54 or that during the drafting we omitted a line that said
+2:02:00 with reference to this other statute
+2:02:05 and this other part of the ORSs,
+2:02:10 and so we need to put that back in.
+2:02:12 That is all the intention behind these LCs,
+2:02:16 but they will be introduced as committee measures,
+2:02:18 and the reason that we have two
+2:02:19 is if one has to go to Ways and Means
+2:02:22 and one has to go to the Senate,
+2:02:23 we have two different options available to us.
+2:02:28 With that, I will ask for a motion from a vice chair.
+2:02:32 Chair Hudson, I move to introduce the following
+2:02:34 LCs as committee bills,
+2:02:36 LC 1097, dated 9-17-2026,
+2:02:39 and LC 1098, dated 9-17-2026.
+2:02:42 All right, Representative Dobson has moved to introduce
+2:02:48 the following LCs as committee bills,
+2:02:50 LC 1097, dated September 17-2026,
+2:02:55 and LC 1098, dated the same date.
+2:03:02 Is there a discussion?
+2:03:03 Seeing none, we can vote by, okay.
+2:03:12 Are there any objections to the introduction of these LCs?
+2:03:18 Seeing none, the motion passes,
+2:03:21 and we will introduce these legislative concepts
+2:03:25 as committee bills for the 2027 session.
+2:03:28 That concludes our work session,
+2:03:34 but we do have time here at the end,
+2:03:37 and if members wish to,
+2:03:40 I would love to give each person a couple minutes
+2:03:43 to talk about their plans for the 2027 session.
+2:03:47 And of course, no obligation
+2:03:49 if that is not something that you have ready
+2:03:52 to share with us today.
+2:03:53 Shall we start on my left and move down?
+2:03:58 Representative Finger-McDonalds,
+2:03:59 is there anything you wanted to announce
+2:04:01 about plans for 2027?
+2:04:04 No.
+2:04:05 Representative Harvick?
+2:04:07 Ditto.
+2:04:08 Representative Dobson?
+2:04:10 Sure.
+2:04:11 Thank you, Chair Hudson.
+2:04:12 A few bills that I'll share today.
+2:04:16 One is for seizure-free schools,
+2:04:19 which is an education initiative
+2:04:21 that I'll be putting forward
+2:04:23 in collaboration with the Epilepsy Foundation.
+2:04:26 Another will be a bill to codify
+2:04:29 the governor's bell-to-bell,
+2:04:31 cell phone-free schools executive order
+2:04:34 in statute.
+2:04:37 And another one,
+2:04:40 we'll be looking at instructional time,
+2:04:42 as well as an educator prep program audit bill.
+2:04:47 And maybe, after today,
+2:04:49 something to standardize attendance systems
+2:04:51 across all districts in Oregon.
+2:04:53 I don't know.
+2:04:54 That's what I've got.
+2:04:55 Thank you.
+2:04:56 For my part,
+2:04:57 I and also representatives Dobson and McIntyre
+2:05:00 have been talking to COSA and OSBA
+2:05:03 about the effect of the way
+2:05:08 Oregon treats PERS liability
+2:05:14 district by district
+2:05:17 instead of addressing it statewide,
+2:05:19 whereas some other states
+2:05:21 handle their PERS liability
+2:05:24 in one fund
+2:05:26 and school operation budgets
+2:05:27 in another fund.
+2:05:28 I'm introducing two bills,
+2:05:32 either of which may end up
+2:05:34 being the right way to go forward,
+2:05:36 one of which is more of a study
+2:05:38 and an audit
+2:05:39 to give us a better picture
+2:05:42 of how this affects
+2:05:43 our school budgeting process,
+2:05:46 the other of which
+2:05:47 would actually separate the two
+2:05:48 into two distinct funds,
+2:05:51 the idea behind that being
+2:05:52 it gives us a better idea
+2:05:54 of what money is actually going where.
+2:05:57 Representative McIntyre.
+2:05:58 Thank you.
+2:05:59 Yes, I have a couple bills.
+2:06:01 I'll just maybe highlight three.
+2:06:03 One is an attendance initiative
+2:06:05 that does do all the wraparound supports
+2:06:08 and actually put some accountability
+2:06:10 and requirement
+2:06:11 on the different community partners
+2:06:14 that should be partnering
+2:06:15 with our students.
+2:06:17 It does also pull in the fine,
+2:06:20 but it's, again,
+2:06:22 that is the last resort,
+2:06:24 and it is always that we want
+2:06:25 to wrap around the family
+2:06:26 and support them where they are
+2:06:28 to get them to be at school.
+2:06:30 I also have a bill
+2:06:31 regarding the science of reading,
+2:06:33 and it would be requiring
+2:06:34 our teachers over a tiered period of time
+2:06:37 to have the endorsement
+2:06:38 of the science of reading
+2:06:39 to have their licensure.
+2:06:41 And then I also have another bill
+2:06:43 that, again,
+2:06:43 is massive wraparound support services,
+2:06:46 but it's around third grade retention
+2:06:48 if our students are not reading
+2:06:51 at grade level.
+2:06:51 It does have multiple safeguards
+2:06:54 for those students
+2:06:55 that have special circumstances.
+2:06:59 I'm spacing the words
+2:07:00 because I'm 45,
+2:07:03 and that's just what you do at 45.
+2:07:04 So three really good bills
+2:07:08 that I believe capture the Oregon way
+2:07:11 of wraparound support,
+2:07:13 but also implement some accountability
+2:07:16 and systems that are going to improve
+2:07:18 our academic scores
+2:07:20 and ultimately be good
+2:07:21 for our kids and our state.
+2:07:24 Thank you.
+2:07:25 Representative Ricky Smith.
+2:07:26 Yes, thank you.
+2:07:27 I have currently three bills,
+2:07:29 two of which in coordination with COSA,
+2:07:32 one dealing with high-cost disability reimbursement,
+2:07:35 and the second continuing the work
+2:07:38 towards trying to remove the funding cap
+2:07:41 on special education funding.
+2:07:43 The last bill has to do
+2:07:45 with the use of AI
+2:07:46 and prohibiting the use
+2:07:49 relative to using AI chatbots
+2:07:52 as instructors doing grading or discipline.
+2:07:56 This is modeled after a bill
+2:07:57 that recently passed
+2:07:58 in the California legislature.
+2:08:01 Thank you.
+2:08:02 I have several bills that I'm working on,
+2:08:05 but specifically,
+2:08:06 I have a bill for educational facilities,
+2:08:12 which basically says
+2:08:13 we have particularly rural school districts
+2:08:15 that have buildings
+2:08:16 that were built in the 30s.
+2:08:19 So I want to work toward
+2:08:23 having a fund
+2:08:25 that will provide matching funds
+2:08:28 to rural school districts
+2:08:31 and districts in general
+2:08:32 so they have the opportunity
+2:08:34 to upgrade the buildings as needed.
+2:08:36 On the second note,
+2:08:39 I just want to thank this community,
+2:08:41 excuse me,
+2:08:42 this committee
+2:08:42 for putting up with me
+2:08:44 for the last six years.
+2:08:46 I appreciate all of you,
+2:08:48 and I know you're going to do great things
+2:08:51 for the students in Oregon.
+2:08:54 We have a real responsibility here,
+2:08:56 and I know you'll do exceptionally well
+2:08:59 in providing that,
+2:09:00 and just know you'll be in my prayers daily.
+2:09:03 Thank you.
+2:09:03 All right.
+2:09:05 Thank you.
+2:09:06 Representative Fragula.
+2:09:07 Nothing to report at this time.
+2:09:08 Thank you, Chair.
+2:09:10 Thank you very much.
+2:09:12 That concludes our business for today.
+2:09:15 Thanks, everyone, for being here.
+2:09:16 Enjoy your legislative days.
+2:09:18 Thanks, guys.
+2:09:18 Thank you.
+2:09:18 Thanks, guys.
+2:09:20 Thanks, guys.
+2:09:20 You
