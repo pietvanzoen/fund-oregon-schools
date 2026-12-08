@@ -1,0 +1,9 @@
+id,year,split,item,stage,share_percent,source
+efr-2025-26-dues,2025-26,revenue by source,member district dues,received,62,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efr-2025-26-state,2025-26,revenue by source,state pupil transportation grant to the Compact,received,30,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efr-2025-26-interest,2025-26,revenue by source,interest earnings,received,8,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efr-2026-27-dues,2026-27,revenue by source,member district dues,budget,58,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efr-2026-27-state,2026-27,revenue by source,state pupil transportation grant to the Compact,budget,33,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efr-2026-27-interest,2026-27,revenue by source,interest earnings,budget,9,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efp-2026-27-levy,2026-27,payments by grant,Transportation Levy Equalization Grants,budget,74,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
+efp-2026-27-supplement,2026-27,payments by grant,Long Route Supplements,budget,26,[SRC:orgs/school-bus-compact/2026-09_board-rule-7.pdf p.6]
