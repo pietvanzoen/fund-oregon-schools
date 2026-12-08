@@ -98,6 +98,10 @@ RETRIES = max(1, int(os.environ.get("FOS_RETRIES", "3")))
 RETRY_DELAY = float(os.environ.get("FOS_RETRY_DELAY", "5"))
 REQUEST_DELAY = float(os.environ.get("FOS_REQUEST_DELAY", "1"))
 _last_request = {}
+# First bytes of each binary format we archive. A response that doesn't start with them is a bot check or error page
+# served with HTTP 200 (oregonpta.com's "One moment, please...", Census's "Request Rejected"): not saved, so a refresh
+# can't replace a document with it.
+MAGIC = {".pdf": b"%PDF", ".xlsx": b"PK", ".docx": b"PK", ".pptx": b"PK", ".xls": b"\xd0\xcf\x11\xe0"}
 
 
 def _retryable(e):
@@ -230,6 +234,12 @@ def main():
             data, final_url, ctype = download(url)
         except Exception as e:  # noqa: BLE001
             err = _describe(e) + (f" (after {RETRIES} attempts)" if _retryable(e) and RETRIES > 1 else "")
+            print(f"  ! failed: {err}", file=sys.stderr)
+            failures.append((rel, url, err))
+            continue
+        ext = os.path.splitext(rel)[1].lower()
+        if ext in MAGIC and not data.startswith(MAGIC[ext]):
+            err = f"got {ctype or 'no Content-Type'} ({len(data)} bytes), not a {ext} file: likely a bot check or error page"
             print(f"  ! failed: {err}", file=sys.stderr)
             failures.append((rel, url, err))
             continue

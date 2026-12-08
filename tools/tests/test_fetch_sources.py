@@ -76,6 +76,19 @@ class FetchSources(ArchiveTest):
         assert not os.path.exists(f"{self.root}/sources/_manifest.jsonl"), "no manifest line without a stored copy"
         assert not os.path.exists(f"{self.root}/sources/legislature/video/x.mp3"), "left for the next run to retry"
 
+    def test_error_page_does_not_replace_document(self):
+        # an HTML page served for a .pdf URL (a bot check) is a failure, and a refresh keeps the archived PDF
+        self.write("sources/_queue.csv", f"{self.url},gov/test_doc.pdf,Doc,,gov,\n", mode="a")
+        PAGE["body"] = b"%PDF-1.4 fake"
+        r = self.run_tool("fetch_sources.py", "--only", "gov/test_doc")
+        assert "fetched 1" in r.stdout, (r.stdout, r.stderr)
+        PAGE["body"] = b"<html><title>One moment, please...</title></html>"
+        r = self.run_tool("fetch_sources.py", "--refresh", "--only", "gov/test_doc")
+        assert r.returncode == 1 and "not a .pdf file" in r.stderr, (r.stdout, r.stderr)
+        with open(f"{self.root}/sources/gov/test_doc.pdf", "rb") as f:
+            assert f.read().startswith(b"%PDF")
+        assert not os.path.exists(f"{self.root}/sources/gov/_prior")
+
 
 if __name__ == "__main__":
     unittest.main()

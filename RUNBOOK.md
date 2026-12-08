@@ -29,7 +29,8 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
 and is logged in `sources/_versions_log.csv`. A document removed or moved upstream shows up as a failed download
-(the run turns red); the archived copy stays. Watch `gov/budget/grb_page.html` around Dec 1 for the 2027-29
+(the run turns red); the archived copy stays. So does a PDF, spreadsheet or Word file whose download isn't that format (a bot check or error page
+served as a normal response): it fails the same way and is never saved over the archived copy. Watch `gov/budget/grb_page.html` around Dec 1 for the 2027-29
 budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
