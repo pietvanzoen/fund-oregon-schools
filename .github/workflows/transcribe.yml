@@ -4,6 +4,8 @@ name: transcribe
 # (<file>.txt, lines "H:MM:SS text", matching [VID:...@H:MM:SS] citations). Never touches the media file.
 # Recordings kept in a release (manifest `stored_at`, adr/20261208-0730-recordings-in-releases.md) are downloaded
 # first and checked against their manifest sha256; a fetch adds their manifest line, which triggers this.
+# One job per recording, in parallel (a 3-hour hearing takes 1 to 1.5 hours on one runner, so a batch in one job
+# would pass the 6-hour limit); one job then commits all the transcripts.
 # Runs on GitHub's runners because cloud sandboxes can't reach huggingface.co for the model and are too slow.
 
 on:
@@ -16,21 +18,52 @@ on:
 
 permissions:
   contents: write
-  actions: write   # to start the next run when one run can't finish every recording
 
 concurrency:
   group: transcribe-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  transcribe:
+  list:
     runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.list.outputs.files }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
           # the branch as it is now, not the commit that queued this run: a run that waited would otherwise redo
-          # transcripts the run before it committed, and fail to push them
+          # transcripts the run before it committed
+          ref: ${{ github.ref }}
+      - id: list
+        shell: python
+        run: |
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          from common import MEDIA, SOURCES, manifest_by_path
+
+          todo = set()
+          for d, dirs, files in os.walk(SOURCES):
+              dirs[:] = [x for x in dirs if x != "_prior"]
+              todo |= {os.path.relpath(os.path.join(d, f), SOURCES) for f in files
+                       if f.lower().endswith(MEDIA) and not os.path.exists(os.path.join(d, f) + ".txt")}
+          todo |= {rel for rel, rec in manifest_by_path().items()
+                   if rec.get("stored_at") and not os.path.exists(os.path.join(SOURCES, rel) + ".txt")}
+          print(f"{len(todo)} file(s) to transcribe:", *sorted(todo), sep="\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"files={json.dumps(sorted(todo))}\n")
+
+  transcribe:
+    needs: list
+    if: needs.list.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10   # of the 20 jobs a free account runs at once, leaving room for the other workflows
+      matrix:
+        file: ${{ fromJSON(needs.list.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
           ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
@@ -42,70 +75,69 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
       - name: Transcribe
-        id: transcribe
         shell: python
+        env:
+          REL: ${{ matrix.file }}
         run: |
-          import hashlib, os, sys, time, urllib.request
+          import hashlib, os, sys, urllib.request
           sys.path.insert(0, "tools")
-          from common import MEDIA, SOURCES, manifest_by_path
+          from common import SOURCES, manifest_by_path
           from hearing_prompt import for_recording
           from faster_whisper import WhisperModel
 
-          # large-v3-turbo int8 on the 4-CPU runner ran at about 4.9x real time on the May 21, 2026 State Board
-          # recording (small.en: 5.7x), so a 3-hour hearing takes about 40 minutes; same model as save_youtube.py.
+          # large-v3-turbo int8 on a 4-CPU runner: 2 to 5x real time; same model as save_youtube.py.
           MODEL = "large-v3-turbo"
-          todo = []
-          for d, dirs, files in os.walk(SOURCES):
-              dirs[:] = [x for x in dirs if x != "_prior"]
-              todo += [os.path.join(d, f) for f in sorted(files)
-                       if f.lower().endswith(MEDIA) and not os.path.exists(os.path.join(d, f) + ".txt")]
-          for rel, rec in manifest_by_path().items():
-              path = os.path.join(SOURCES, rel)
-              if rec.get("stored_at") and not os.path.exists(path + ".txt") and path not in todo:
-                  os.makedirs(os.path.dirname(path), exist_ok=True)
-                  urllib.request.urlretrieve(rec["stored_at"], path)  # recordings are gitignored, so this stays local
-                  if hashlib.sha256(open(path, "rb").read()).hexdigest() != rec["sha256"]:
-                      sys.exit(f"{rel}: the release copy doesn't match the manifest sha256")
-                  todo.append(path)
-          print(f"{len(todo)} file(s) to transcribe")
-          model = WhisperModel(MODEL, device="cpu", compute_type="int8") if todo else None
-          start = time.time()
-          for path in todo:
-              # a job stops at 6 hours; at ~2x real time a 4-hour hearing started at 3.5 hours still fits
-              if time.time() - start > 3.5 * 3600:
-                  print(f"stopping for time; the next run does the other {len(todo) - todo.index(path)}")
-                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                      f.write("more=true\n")
-                  break
-              rel = os.path.relpath(path, SOURCES)
-              print("-", rel, flush=True)
-              try:
-                  hints = for_recording(rel)  # names of the committee and listed speakers, so they're spelled right
-              except Exception as e:  # the Legislature's API being down shouldn't stop the transcript
-                  print(f"  no spelling hints: {e}")
-                  hints = ""
-              lines = [f"# Machine transcript (faster-whisper {MODEL}), not checked by a person. "
-                       "Listen to the recording to verify any quote before citing it."]
-              # hints with the previous text carried forward made it loop on "Thank you." and drop most of a hearing
-              if hints:
-                  lines.append(f"# Spelling hints given to the model (tools/hearing_prompt.py): {hints}")
-              for s in model.transcribe(path, hotwords=hints or None, condition_on_previous_text=not hints)[0]:
-                  t = int(s.start)
-                  lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
-              # written only when complete, so a cancelled run leaves no partial transcript to commit
-              with open(path + ".txt", "w", encoding="utf-8") as f:
-                  f.write("\n".join(lines) + "\n")
-      - name: Commit
-        if: always()   # keep the transcripts that finished even if a later file failed
-        run: |
+          rel = os.environ["REL"]
+          path = os.path.join(SOURCES, rel)
+          if not os.path.exists(path):
+              rec = manifest_by_path()[rel]
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              urllib.request.urlretrieve(rec["stored_at"], path)  # recordings are gitignored, so this stays local
+              if hashlib.sha256(open(path, "rb").read()).hexdigest() != rec["sha256"]:
+                  sys.exit(f"{rel}: the release copy doesn't match the manifest sha256")
+          try:
+              hints = for_recording(rel)  # names of the committee and listed speakers, so they're spelled right
+          except Exception as e:  # the Legislature's API being down shouldn't stop the transcript
+              print(f"no spelling hints: {e}")
+              hints = ""
+          lines = [f"# Machine transcript (faster-whisper {MODEL}), not checked by a person. "
+                   "Listen to the recording to verify any quote before citing it."]
+          # hints with the previous text carried forward made it loop on "Thank you." and drop most of a hearing
+          if hints:
+              lines.append(f"# Spelling hints given to the model (tools/hearing_prompt.py): {hints}")
+          model = WhisperModel(MODEL, device="cpu", compute_type="int8")
+          for s in model.transcribe(path, hotwords=hints or None, condition_on_previous_text=not hints)[0]:
+              t = int(s.start)
+              lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
+          out = os.path.join("out", rel + ".txt")
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          with open(out, "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transcript-${{ strategy.job-index }}
+          path: out/
+          retention-days: 1
+
+  commit:
+    needs: [list, transcribe]
+    # keep the transcripts that finished even if another file failed
+    if: always() && needs.list.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          ref: ${{ github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transcript-*
+          merge-multiple: true
+          path: sources/
+      - run: |
           git config user.name "transcribe bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sources
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "sources: transcribe $(git diff --cached --name-only | wc -l | tr -d ' ') file(s)"
           git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
-      - name: Start the next run for the recordings left
-        if: steps.transcribe.outputs.more == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run transcribe.yml --ref "${GITHUB_REF_NAME}"
