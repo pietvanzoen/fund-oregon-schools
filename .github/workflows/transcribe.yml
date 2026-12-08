@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          # the branch as it is now, not the commit that queued this run: a run that waited would otherwise redo
+          # transcripts the run before it committed, and fail to push them
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
