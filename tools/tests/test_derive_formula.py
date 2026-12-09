@@ -36,6 +36,9 @@ base,d,y,i,4500,,,$,x
 funding-ratio,d,y,i,2.5,,,,x
 """
 STATEWIDE = """id,estimate,school_year,item,value,unit,source
+2025-11-17-district-formula-revenue,2025-11-17,y,i,50000000,$,x
+2025-11-17-admw,2025-11-17,y,i,30,ADMw,x
+2025-11-17-ycep-jdep-rate,2025-11-17,y,i,1000000,$,x
 2026-05-01-district-formula-revenue,2026-05-01,y,i,100000000,$,x
 2026-05-01-admw,2026-05-01,y,i,140,ADMw,x
 2026-05-01-ycep-jdep-rate,2026-05-01,y,i,1000000,$,x
@@ -44,6 +47,8 @@ STATEWIDE = """id,estimate,school_year,item,value,unit,source
 2026-11-16-ycep-jdep-rate,2026-11-16,y,i,2000000,$,x
 """
 PAGES = """estimate,school_year,district_id,district,extended_admw,formula_revenue,source
+2025-11-17,y,1,a,10,20000000,x
+2025-11-17,y,2,b,10.1,20000000,x
 2026-05-01,y,1,a,50,40000000,x
 2026-05-01,y,2,b,55,55000000,x
 2026-11-16,y,1,a,100,90000000,x
@@ -95,6 +100,12 @@ class DeriveFormula(ArchiveTest):
             "lfo_2025_27_share_county_school_fund": 0.3,  # 6 / 2000
             "lfo_2025_27_share_state_timber": 0.8,  # 15 / 2000 = 0.75%
             # p.1 of each estimate against its district pages
+            "pages_admw_2025_11_17": 20.1,  # 10 + 10.1
+            "gap_dollars_2025_11_17": 10.0,  # (50M - 40M) / 1M
+            "gap_admw_2025_11_17": 9.9,  # 30 - 20.1
+            "gap_admw_at_rate_2025_11_17": 10.0,  # 10M / 1M per ADMw
+            "gap_share_2026_11_16": 20.0,  # 40M / 200M
+            "gap_admw_nov_2026_vs_nov_2025": 5.0,  # 49.5 / 9.9
             "pages_admw_2026_05_01": 105.0,  # 50 + 55
             "gap_dollars_2026_05_01": 5.0,  # (100M - 95M) / 1M
             "gap_admw_2026_05_01": 35.0,  # 140 - 105

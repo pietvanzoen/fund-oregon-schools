@@ -286,6 +286,34 @@ def jj_admw(lst):
     return jj[(lst, "JDEP")] * JDEP_WEIGHT + jj[(lst, "YCEP")] * YCEP_WEIGHT
 
 
+gap_d_2026_27 = st["2026-11-16-district-formula-revenue"] - pages["2026-11-16"][1]
+out += [
+    (
+        "gap_share_2026_11_16",
+        round(100 * gap_d_2026_27 / st["2026-11-16-district-formula-revenue"], 1),
+        "%",
+        "derived",
+        "ODE's Nov. 16, 2026 estimate: the dollar gap as a share of p.1's formula revenue for school districts",
+        "gap in dollars / p.1 district formula revenue",
+        f"{ST}: 2026-11-16-*; {PG}: estimate 2026-11-16",
+        "",
+    ),
+    (
+        "gap_admw_nov_2026_vs_nov_2025",
+        round(gap_admw["2026-11-16"] / gap_admw["2025-11-17"], 1),
+        "times",
+        "derived",
+        "The ADMw gap in ODE's Nov. 16, 2026 estimate of 2026-27 as a multiple of the gap in its Nov. 17, 2025 estimate of 2025-26",
+        "gap_admw_2026_11_16 / gap_admw_2025_11_17",
+        "derived/formula: gap_admw_2026_11_16, gap_admw_2025_11_17",
+        "",
+    ),
+]
+
+JJ_NOTE = (
+    "weights as in ODE's Juvenile Justice Education Funding Report (1.5 and 2.0); ORS 327.026 also multiplies youth "
+    "corrections ADM by an additional per-student weight, left out here"
+)
 jj_rep = jj_admw("report-2025-26")
 jj_alloc = jj_admw("allocations-2026-27")
 rest_2026_27 = gap_admw["2026-11-16"] - jj_alloc
@@ -298,7 +326,7 @@ out += [
         "Youth corrections and juvenile detention education programs, July 2025-June 2026 ADM, weighted",
         "JDEP ADM x 1.5 + YCEP ADM x 2.0",
         f"{JJ}: report-2025-26",
-        "",
+        JJ_NOTE,
     ),
     (
         "jj_admw_alloc_2026_27",
@@ -308,7 +336,7 @@ out += [
         "Youth corrections and juvenile detention education programs, Jul-Feb ADM listed for the 2026-27 allocations, weighted",
         "JDEP ADM x 1.5 + YCEP ADM x 2.0",
         f"{JJ}: allocations-2026-27",
-        "",
+        JJ_NOTE + "; the summaries, dated May 26, 2026, list Jul-Feb ADM",
     ),
     (
         "gap_rest_admw_2025_26_spring",
