@@ -499,3 +499,20 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .steps-pair{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
+
+/* formula calculator (/tools/formula-calculator/) */
+.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
+.calc-field label{display:block;font-weight:600}
+.calc-field input{font:inherit;width:8em;min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
+.calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
+.calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
+.calc-actions{grid-column:1/-1;margin:0}
+.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0}
+.calc-summary dt{font-weight:600}
+.calc-summary dd{margin:0}
+.calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+#calc-rows td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#calc-rows td:nth-child(2){text-align:left}
+.calc-sort{font:inherit;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
+[aria-sort=ascending] .calc-sort::after{content:" ▲"}
+[aria-sort=descending] .calc-sort::after{content:" ▼"}

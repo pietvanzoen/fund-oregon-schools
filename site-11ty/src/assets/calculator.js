@@ -1,0 +1,56 @@
+// The formula calculator page (#358): reruns ssf-formula.js on every change to a weight and redraws the summary and table
+import { calculate, KEYS } from "./ssf-formula.js";
+
+const model = JSON.parse(document.getElementById("calc-data").textContent);
+const box = document.getElementById("calc-form");
+const input = (k) => document.getElementById(`w-${k}`);
+const body = document.getElementById("calc-rows");
+const heads = [...document.querySelectorAll(".calc-sort")];
+const usd = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
+const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+let sortKey = "name";
+let dir = 1;
+
+function update() {
+  // an empty or out-of-range box keeps current law's weight for that line
+  const next = Object.fromEntries(
+    KEYS.map((k) => {
+      const v = input(k).valueAsNumber;
+      return [k, Number.isFinite(v) && v >= 0 && v <= 3 ? v : model.weights[k]];
+    }),
+  );
+  const r = calculate(model, next);
+  document.getElementById("calc-ratio").textContent = r.ratio.toFixed(9);
+  document.getElementById("calc-hold").textContent = usd(r.holdHarmless);
+  const up = r.rows.filter((x) => x.change >= 1).length;
+  const down = r.rows.filter((x) => x.change <= -1).length;
+  document.getElementById("calc-moves").textContent =
+    up || down ? `${up} gain, ${down} lose, ${r.rows.length - up - down} about the same` : "None";
+  const rows = [...r.rows].sort((a, b) => {
+    const x = a[sortKey];
+    const y = b[sortKey];
+    return dir * (typeof x === "string" ? x.localeCompare(y) : x - y);
+  });
+  body.innerHTML = rows
+    .map(
+      (x) =>
+        `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td>${signed(x.change)}</td><td>${signed(x.perWeighted)}</td></tr>`,
+    )
+    .join("");
+}
+
+for (const b of heads)
+  b.addEventListener("click", () => {
+    const text = b.dataset.sort === "name" || b.dataset.sort === "county";
+    dir = sortKey === b.dataset.sort ? -dir : text ? 1 : -1; // numbers sort largest first on the first click
+    sortKey = b.dataset.sort;
+    for (const h of heads) h.parentElement.removeAttribute("aria-sort");
+    b.parentElement.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+    update();
+  });
+box.addEventListener("input", update);
+document.getElementById("calc-reset").addEventListener("click", () => {
+  for (const k of KEYS) input(k).value = model.weights[k];
+  update();
+});

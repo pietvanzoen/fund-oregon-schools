@@ -6,6 +6,7 @@ import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
 import markdownIt from "markdown-it";
+import { checkFormula } from "../_includes/formula-check.js";
 import { icon } from "../_includes/icons.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
@@ -1439,6 +1440,120 @@ for (const v of Object.values(visuals)) {
   pages.push(p);
 }
 
+// Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
+{
+  const DATA = "analysis/data/ssf_districts_2026-27.csv";
+  const STATE = "analysis/data/ssf_statewide_2026-27.csv";
+  const state = Object.fromEntries(csv(STATE).map((r) => [r.id, Number(r.value)]));
+  const n = (r, k) => Number(r[k]);
+  const counts = (r, y) => ({
+    sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
+    el: n(r, `el_${y}`),
+    poverty: n(r, `poverty_${y}`) + n(r, `foster_nd_${y}`), // ORS 327.013 weighs both at 0.25 together
+    pregnant_parenting: n(r, `pregnant_parenting_${y}`),
+  });
+  const model = {
+    pot: state.district_pot,
+    ratio: state.funding_ratio,
+    weights: {
+      sped: state.weight_sped,
+      el: state.weight_el,
+      poverty: state.weight_poverty,
+      pregnant_parenting: state.weight_pregnant_parenting,
+    },
+    districts: csv(DATA).map((r) => ({
+      id: r.id,
+      name: r.district,
+      county: r.county,
+      ext: n(r, "extended_admw"),
+      cur: n(r, "admw_2026_27"),
+      prior: n(r, "admw_2025_26"),
+      target: n(r, "target_per_admw"),
+      trans: n(r, "transportation_grant"),
+      local: n(r, "local_revenue"),
+      ssf: n(r, "ssf_grant"),
+      counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
+    })),
+  };
+  const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
+  const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+  const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
+  const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
+  const ORS = "[SRC:legislature/ors/ors327.html]";
+  const FIELDS = [
+    ["sped", "Special education", "each student in special education"],
+    ["el", "English learners", "each student in an English learner program"],
+    [
+      "poverty",
+      "Poverty",
+      "each student in poverty, in foster care or in a facility for neglected and delinquent children",
+    ],
+    ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
+  ];
+  const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
+  const form = FIELDS.map(
+    ([k, label, who]) =>
+      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}.</p></div>`,
+  ).join("");
+  const rows = base.rows
+    .map(
+      (r) =>
+        `<tr><th scope="row">${esc(r.name)}</th><td>${esc(r.county)}</td><td>${usd(r.ode)}</td><td>${usd(r.grant)}</td><td>$0</td><td>$0</td></tr>`,
+    )
+    .join("");
+  const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
+  p.body =
+    p.render(
+      `This calculator changes the extra weight the State School Fund formula gives some students and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+
+The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights change.`,
+      "tools/formula-calculator",
+    ) +
+    `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<h2>What changes</h2><dl id="calc-summary" class="calc-summary" aria-live="polite">` +
+    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that makes grants use up the money available. The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
+    `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">The extra state money needed so no district gets less than the department's estimate.</span></dd></div>` +
+    `<div><dt>Districts that gain or lose</dt><dd><span id="calc-moves">None</span><span class="calc-hint">A change of $1 or more.</span></dd></div></dl>` +
+    `<h2>District by district</h2><p class="calc-hint">Change per weighted student divides the change by the district's weighted enrollment in the department's estimate.</p>` +
+    `<table><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "Department's estimate")}</th><th scope="col">${sort("grant", "This calculation")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Change per weighted student")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table>` +
+    p.render(
+      `## How it works
+
+- **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
+- **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
+- **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. Money for the weighted students the department funds outside the district pages stays at the department's amount.
+- **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
+- **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
+- **Left out.** The 2.0 limit on a student's combined extra weight and the 11% limit on special education students ${ORS}: the counts stay as printed. The union high school (0.2) and elementary-only (minus 0.1) weights ${ORS}, which the department's breakout doesn't print as separate lines ${B}. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
+- **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}).
+`,
+      "tools/formula-calculator",
+    ) +
+    `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+  Object.assign(p, {
+    sourceFile: [DATA, STATE, "site-11ty/src/assets/ssf-formula.js"],
+    seo: "Oregon school funding formula calculator",
+    description:
+      "Change the State School Fund formula's student weights and see each Oregon school district's 2026-27 grant, at the same total.",
+    boxes: true,
+    wide: true,
+    crumbs: [
+      ["Home", "/"],
+      ["Tools", "/tools/"],
+    ],
+  });
+  pages.push(p);
+
+  const t = new Page("tools", "/tools/", "Tools");
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${esc(p.title)}</a><p>${esc(p.description)}</p></li></ul>`;
+  Object.assign(t, {
+    sourceFile: "site-11ty/src/_data/archive.js",
+    seo: "Tools for exploring Oregon school funding",
+    description: "Calculators built on the archive's data, each labelled as our own calculation.",
+  });
+  pages.push(t);
+}
+
 for (const f of guideFiles) {
   const e = entities[`guide:${f.slice(0, -3)}`];
   const p = new Page(`guide:${f.slice(0, -3)}`, e.url, e.title);
@@ -2151,12 +2266,14 @@ export default {
     seo: p.seo || "",
     wide: !!p.wide,
     script: p.script || "",
-    crumbs: p.id.startsWith("topic:")
-      ? [
-          ["Home", "/"],
-          ["Topics", "/topics/"],
-        ]
-      : [["Home", "/"]],
+    crumbs: p.crumbs
+      ? p.crumbs
+      : p.id.startsWith("topic:")
+        ? [
+            ["Home", "/"],
+            ["Topics", "/topics/"],
+          ]
+        : [["Home", "/"]],
     search: p.kind ? { kind: p.kind, line: p.line || "" } : null,
     cards: Object.fromEntries(
       Object.entries(p.cards).map(([k, c]) => [
