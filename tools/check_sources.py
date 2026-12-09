@@ -44,8 +44,15 @@ NEWS_HOSTS = {
     "eastoregonian.com",
 }
 OFFICIAL_SUFFIXES = (".oregon.gov", ".oregonlegislature.gov", ".state.or.us", ".k12.or.us", ".gov")
-# meetings.boardbook.org: BoardBook, where PPS publishes its board documents
-OFFICIAL_HOSTS = {"oregon.gov", "oregonlegislature.gov", "oregonencyclopedia.org", "meetings.boardbook.org"}
+# meetings.boardbook.org: BoardBook, where PPS publishes its board documents; m-download.invintus.com: the
+# Legislature's video host, whose player links each hearing's MP3
+OFFICIAL_HOSTS = {
+    "oregon.gov",
+    "oregonlegislature.gov",
+    "oregonencyclopedia.org",
+    "meetings.boardbook.org",
+    "m-download.invintus.com",
+}
 OLIS_RE = re.compile(r"^legislature/olis/\d{4}[RIS]\d/[^/]+$")
 
 
