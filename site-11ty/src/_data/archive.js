@@ -1493,9 +1493,10 @@ for (const v of Object.values(visuals)) {
   const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
   const form = FIELDS.map(
     ([k, label, who]) =>
-      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}.</p></div>`,
+      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}.</p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
   ).join("");
-  const rows = base.rows
+  const rows = [...base.rows]
+    .sort((a, b) => a.name.localeCompare(b.name))
     .map(
       (r) =>
         `<tr><th scope="row">${esc(r.name)}</th><td>${esc(r.county)}</td><td>${usd(r.ode)}</td><td>${usd(r.grant)}</td><td>$0</td><td>$0</td></tr>`,
@@ -1510,10 +1511,10 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     ) +
     `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
-    `<h2>What changes</h2><dl id="calc-summary" class="calc-summary" aria-live="polite">` +
-    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that makes grants use up the money available. The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
-    `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">The extra state money needed so no district gets less than the department's estimate.</span></dd></div>` +
-    `<div><dt>Districts that gain or lose</dt><dd><span id="calc-moves">None</span><span class="calc-hint">A change of $1 or more.</span></dd></div></dl>` +
+    `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
+    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that makes grants use up the money available. The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
+    `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold" aria-live="polite">$0</span><span class="calc-hint">The extra state money needed so no district gets less than the department's estimate.</span></dd></div>` +
+    `<div><dt>Districts that gain or lose</dt><dd><span id="calc-moves" aria-live="polite">None</span><span class="calc-hint">A change of $1 or more.</span></dd></div></dl>` +
     `<h2>District by district</h2><p class="calc-hint">Change per weighted student divides the change by the district's weighted enrollment in the department's estimate.</p>` +
     `<table><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "Department's estimate")}</th><th scope="col">${sort("grant", "This calculation")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Change per weighted student")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table>` +
     p.render(

@@ -13,11 +13,16 @@ let sortKey = "name";
 let dir = 1;
 
 function update() {
-  // an empty or out-of-range box keeps current law's weight for that line
+  // an empty or out-of-range box keeps current law's weight for that line, and says so
   const next = Object.fromEntries(
     KEYS.map((k) => {
       const v = input(k).valueAsNumber;
-      return [k, Number.isFinite(v) && v >= 0 && v <= 3 ? v : model.weights[k]];
+      const ok = Number.isFinite(v) && v >= 0 && v <= 3;
+      input(k).toggleAttribute("aria-invalid", !ok);
+      document.getElementById(`w-${k}-error`).textContent = ok
+        ? ""
+        : `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+      return [k, ok ? v : model.weights[k]];
     }),
   );
   const r = calculate(model, next);

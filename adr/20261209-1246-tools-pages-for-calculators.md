@@ -15,6 +15,9 @@ second tool; a fixed total plus one statewide hold-harmless line; no map yet (#3
 - Its inputs are `analysis/data/` files of values copied from archived sources. When the source is a long report,
   a stdlib `tools/parse_<name>.py` writes the file from the archived text, and its test fails if the committed file
   differs from a fresh parse or stops tying to the report's printed totals.
+  Such a file may add up figures one report prints in parts for the same row (the district calculator adds a
+  district's own ADMw block to the charter blocks ODE prints with it), and says so in the parser's docstring; any
+  other calculation stays in `analysis/derived/`. This stretches `analysis/data/`'s "values copied from sources" rule.
 - The calculation is one ES module in `site-11ty/src/assets/`, imported by the page's script and by the build. The
   build reruns it on the real data at the agency's own settings and fails unless every printed result comes back
   (to $1 for the formula), and on a small hand-worked case. That check sits in the build, like the link check,
