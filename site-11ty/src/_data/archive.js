@@ -105,6 +105,7 @@ for (const [p, r] of Object.entries(manifest))
   srcInfo[p] = {
     ...srcInfo[p],
     url: r.final_url || r.url,
+    copy: r.stored_at, // a recording kept in a release, not in the repo
     title: srcInfo[p]?.title || r.title,
     date: srcInfo[p]?.date || r.date,
   };
@@ -900,7 +901,7 @@ function citeCard(kind, body) {
       url,
       external: true,
       lines: [meta(s.url, [s.date && `Dated ${s.date}`, page && `cited at page ${page}`])],
-      also: { label: "Archived copy", url: `${BLOB}sources/${p}` },
+      also: { label: "Archived copy", url: s.copy || `${BLOB}sources/${p}` },
       icon: "doc",
       chip: `${shortTitle(s.title || path.basename(p))}${page ? `, p.${page}` : ""}`,
       cls: "src",
@@ -957,7 +958,7 @@ function citeCard(kind, body) {
     url: s.url ? s.url + at : null,
     external: true,
     lines: [meta(s.url, [s.date && `Dated ${s.date}`, ts && `cited at ${ts}`])],
-    also: file ? { label: "Archived copy", url: `${BLOB}sources/${file}` } : undefined,
+    also: file ? { label: "Archived copy", url: s.copy || `${BLOB}sources/${file}` } : undefined,
     icon: "video",
     chip: `${shortTitle(s.title || "Recording")}${ts ? `, ${ts}` : ""}`,
     cls: "vid",
@@ -1836,7 +1837,7 @@ ${mdTable(
         .map((p) => {
           const r = manifest[p];
           return li(
-            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong> · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${BLOB}sources/${esc(p)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
+            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong> · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
           );
         })
         .join("")}</ul>`,
