@@ -95,3 +95,4 @@ The concrete signal that should reopen this.
 | [2026-12-06](20261206-0527-watch-digest-triaged-by-an-unattended-weekly-session.md) | The watch digest is triaged by an unattended weekly session that never merges |
 | [2026-12-06](20261206-1344-copilot-review-on-topic-pages-too.md) | Copilot also reviews PRs that change topic pages or guides |
 | [2026-12-06](20261206-2223-line-chart-event-markers.md) | Line charts may mark up to three events on the x axis |
+| [2026-12-09](20261209-0709-nightly-run-for-the-enhancements-queue.md) | The second nightly run works the Enhancements queue, building only issues that leave no open choice |

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Print the next issue a run should work: the first free one in the Research queue (fos-work-issue step 1).
 
-    python3 tools/next_issue.py        # prints the number; prints nothing and exits 1 if nothing is free
+    python3 tools/next_issue.py                 # prints the number; prints nothing and exits 1 if nothing is free
+    python3 tools/next_issue.py --enhancements  # the same, from the Enhancements queue (fos-work-enhancement)
 
 Free: open, labelled `auto`, none of the labels in SKIP, no open PR that says "Closes #<n>", no
 `claude/issue-<n>-*` branch. An issue split before runs stopped splitting gives its first free sub-issue instead.
@@ -53,9 +54,10 @@ def gh(path):
 
 
 def main():
-    queue = gh("issues?state=open&labels=queue&per_page=100")
+    label = "enhancement-queue" if "--enhancements" in sys.argv[1:] else "queue"
+    queue = gh(f"issues?state=open&labels={label}&per_page=100")
     if not queue:
-        sys.exit("no open issue labelled `queue`")
+        sys.exit(f"no open issue labelled `{label}`")
     prs = [p.get("body") or "" for p in gh("pulls?state=open&per_page=100")]
     branches = [r["ref"].removeprefix("refs/heads/") for r in gh("git/matching-refs/heads/claude/issue-")]
 
