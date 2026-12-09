@@ -1,0 +1,347 @@
+New Mexico’s Family Income Index
+A Measure of Student Economic Status
+
+Sunny Liu, Principal Fiscal Analyst, LFC
+Presentation for Oregon State Legislature: House Interim Committee on Education
+September 8, 2026
+
+1
+
+Today’s Roadmap
+•History and Background
+•Implementation of the Index
+• How it Works: Index methodology and agency coordination
+• Barriers: Pilot program to funding formula
+
+•Lessons Learned and Reflections
+
+2
+
+History and Background
+•In 2019, a district court rules New Mexico’s
+education system to be inadequate
+(Martinez-Yazzie lawsuit)
+•The court flagged a deficiency in the school
+formula’s allocation for at-risk students,
+noting it only translated to 8.9% extra
+funding
+•The funding formula for at-risk students,
+known as the at-risk index, used districtlevel poverty, English learner rates, and
+student mobility rates in its calculation
+
+Original At-Risk Index
+Prior to 2025, New Mexico’s school formula for
+distributing additional funds to at-risk students used the
+federal Title I percentage as its poverty factor:
+
+Enrollment x 0.106 x (federal Title I percentage + English
+learner percentage + student mobility rate) x unit value
+
+•Charter schools used the at-risk index of
+the district in which they were located
+
+3
+
+History and Background
+•In 2019, plaintiffs recommend raising the
+at-risk index multiplier to 0.366 and
+changing the Title I component to the
+federal free or reduced-price school lunch
+(FRL) rate
+•Changes to FRL through nationwide
+expansion of the community eligibility
+provision (CEP) made FRL a less
+meaningful measure for New Mexico
+
+•Instead, the Legislature subsequently
+increased the at-risk multiplier over time
+before replacing Title I with the family
+income index in 2025
+
+Changes to the At-Risk Index
+The New Mexico Legislature changed its at-risk index
+formula in response to findings in the Martinez-Yazzie
+education sufficiency lawsuit:
+• 2018 (HB188): Raised multiplier from 0.106 to 0.130
+• 2019 (HB5/SB1): Raised multiplier from 0.130 to 0.250
+• 2020 (HB59): Raised multiplier from 0.250 to 0.300
+• 2023 (HB199): Raised multiplier from 0.300 to 0.330
+• 2025 (HB63): Replaced Title I with Family Income Index
+and removed student mobility component
+
+4
+
+History and Background
+•In 2021, in response to concerns about local
+district budgeting of new at-risk index funding,
+the state enacted SB17, the Family Income Index
+(FII) Act:
+• Defining “low income” based on federal poverty
+levels,
+• Requiring state agency sharing of tax return and
+benefit application data,
+• Requiring averaging and ranking of indices over
+three years,
+• Creating a grant program directing funds to the
+poorest schools,
+• Setting a floor of funding and restricting uses of
+the grant funds, and
+• Requiring reporting to the state on impact.
+
+•A 2024 report found the FII program had no
+impact on test score growth and was mostly
+spent on general operating needs
+
+Changes to the Family Income Index
+The New Mexico Legislature changed its family income
+index program over time as more information became
+available:
+• 2021 (SB17): Created the family income index (FII)
+program with a $30 million appropriation over 2 years
+• 2023 (SB3): Removed restrictions on uses of funding,
+appropriated $15 million for one year
+• 2024: Appropriated $10 million for one year with
+legislative study conducted on the FII program
+• 2025 (HB63): Ended FII program and incorporated
+index into the school funding formula
+
+5
+
+Implementation of the Index
+• Calculation of the family income index (FII) is a three-step
+identification and matching process
+• Once students are matched, the education department
+calculates the share of students in the following income
+levels for each school:
+Income Level Category
+
+Federal Poverty Level
+
+Above average income
+
+≥225% FPL
+
+Moderate income
+
+186% to 225% FPL
+
+Low income
+
+131% to 185% FPL
+
+Very low income
+
+76% to 130% FPL
+
+Extremely low income
+
+≤75% FPL
+
+Education
+Department
+
+• Submits student’s ID
+and address to
+Taxation
+Department
+
+Taxation
+Department
+
+(69% matched)
+
+• Matches each student with
+reported household state
+income tax return data (AGI,
+MGI, PII, dependent names)
+
+Health Care
+Authority
+
+(16% matched)
+
+• Unmatched students
+are screened against
+public benefits (SNAP
+and TANF) data
+
+U.S. Census
+Data
+(15% matched)
+
+• The 3-year average of the two lowest income categories
+are added together to determine the FII value for the school
+
+• Remaining
+students are
+categorized
+using U.S.
+Census data
+
+6
+
+Implementation of the Index
+•The FY22, schools ranked within the
+top 50 percent of FII values were
+eligible for a direct FII state grant
+•The number of grantees was capped
+at 10 percent of eligible schools per
+district and charter.
+
+School Name
+La Mesa ES
+(Albuquerque District)
+
+•Grants were proportional to the
+appropriation to the pilot but no less
+than $20 thousand
+
+Harrison MS
+(Albuquerque District)
+
+•Grantees receiving more than $40
+thousand had to use funding as
+follows:
+
+Las Montanas
+(Charter School)
+
+FY22
+
+FY23
+
+FY24
+
+FY25
+
+Grant:
+$323,726
+
+Grant:
+$267,761
+
+Grant:
+$161,078
+
+Grant:
+$207,428
+
+FII: 0.77
+
+FII: 0.74
+
+FII: 0.66
+
+FII: 0.54
+
+Grant:
+Not Eligible
+
+Grant:
+No Report
+
+Grant:
+$242,876
+
+Grant:
+No Report
+
+FII: 0.57
+
+FII: 0.64
+
+FII: 0.64
+
+FII: 0.52
+
+Grant:
+$102,831
+
+Grant:
+$87,695
+
+Grant:
+$100,533
+
+Grant:
+Not Eligible
+
+FII: 0.61
+
+FII: 0.59
+
+FII: 0.58
+
+FII: 0.57
+
+• ⅓ for structured literacy interventions,
+• ⅓ for math interventions, and
+• ⅓ on other interventions
+
+7
+
+Implementation of the Index
+•The FY26, the state ended the FII pilot
+program but integrated the indices into the
+school funding formula
+• The Legislative Education Study Committee
+organized a two-year task force to study the
+formula and recommend integration of FII
+
+•The formula uses the 3-year average FII for
+each school district and charter school
+multiplied by a factor of 0.400
+
+New At-Risk Index
+Beginning in 2025, New Mexico’s school formula for
+distributing additional funds to at-risk students used the
+family income index as its poverty factor:
+
+Enrollment x (0.400 x family income index + 0.33 x
+English learner percentage) x unit value
+
+•Charter schools calculated their individual
+FII values, which reduced funding for
+schools serving students with higher income
+households
+
+8
+
+Lessons Learned
+•The 2024 report noted many barriers to the FII program’s implementation, including a
+lack of local school leader awareness around the purpose of the grant, late processing of
+awards, and potential operational deficiencies at the school level.
+
+•FII values were highly volatile year-to-year, so piloting the calculation for several years
+before integration into the formula allowed schools to use a rolling average
+•While many schools stood to lose funding from integration of FII into the funding formula,
+almost all leaders acknowledged the merits of making the distribution weighted more
+heavily to schools with higher concentrations of poverty
+
+•The Legislature appropriated $7 million in FY26 to partially offset the losses incurred by
+schools due to the integration of FII; alternatively, the state also considered phasing in
+the new index over time rather than all at once
+
+9
+
+Reflections
+•What is the goal or objective for changing the way schools generate funding?
+•How different is the methodology from the current approach?
+•Are local school leaders aware and ready to adjust practice in response to changes?
+•How will you know when you have achieved success?
+
+10
+
+For More Information
+▪ http://www.nmlegis.gov/lcs/lfc/lfcdefault.aspx
+▪ Session Publications – Budgets
+▪ Performance Report Cards
+▪ Program Evaluations
+Sunny Liu, Principal Fiscal Analyst
+Sunny.liu@nmlegis.gov
+325 Don Gaspar – Suite 101
+Santa Fe, NM 87501
+505-986-4572
+11
+
+

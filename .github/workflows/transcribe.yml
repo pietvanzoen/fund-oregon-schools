@@ -2,6 +2,10 @@ name: transcribe
 
 # Writes a timestamped machine transcript next to each audio/video file in sources/ that has none yet
 # (<file>.txt, lines "H:MM:SS text", matching [VID:...@H:MM:SS] citations). Never touches the media file.
+# Recordings kept in a release (manifest `stored_at`, adr/20261208-0730-recordings-in-releases.md) are downloaded
+# first and checked against their manifest sha256; a fetch adds their manifest line, which triggers this.
+# One job per recording, in parallel (a 3-hour hearing takes 1 to 1.5 hours on one runner, so a batch in one job
+# would pass the 6-hour limit); one job then commits all the transcripts.
 # Runs on GitHub's runners because cloud sandboxes can't reach huggingface.co for the model and are too slow.
 
 on:
@@ -10,7 +14,7 @@ on:
     # Same branches as fetch-sources, so media it fetches on an issue branch gets transcribed there too.
     # Its deploy-key push triggers this; a GITHUB_TOKEN push (no FETCH_DEPLOY_KEY) wouldn't: run it by hand then.
     branches: [main, "claude/**"]
-    paths: ["sources/**/*.mp4", "sources/**/*.m4a", "sources/**/*.mp3", "sources/**/*.wav", "sources/**/*.webm"]
+    paths: ["sources/_manifest.jsonl", "sources/**/*.mp4", "sources/**/*.m4a", "sources/**/*.mp3", "sources/**/*.wav", "sources/**/*.webm"]
 
 permissions:
   contents: write
@@ -20,12 +24,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  transcribe:
+  list:
     runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.list.outputs.files }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          # the branch as it is now, not the commit that queued this run: a run that waited would otherwise redo
+          # transcripts the run before it committed
+          ref: ${{ github.ref }}
+      - id: list
+        shell: python
+        run: |
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          from common import MEDIA, SOURCES, manifest_by_path
+
+          todo = set()
+          for d, dirs, files in os.walk(SOURCES):
+              dirs[:] = [x for x in dirs if x != "_prior"]
+              todo |= {os.path.relpath(os.path.join(d, f), SOURCES) for f in files
+                       if f.lower().endswith(MEDIA) and not os.path.exists(os.path.join(d, f) + ".txt")}
+          todo |= {rel for rel, rec in manifest_by_path().items()
+                   if rec.get("stored_at") and not os.path.exists(os.path.join(SOURCES, rel) + ".txt")}
+          print(f"{len(todo)} file(s) to transcribe:", *sorted(todo), sep="\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"files={json.dumps(sorted(todo))}\n")
+
+  transcribe:
+    needs: list
+    if: needs.list.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10   # of the 20 jobs a free account runs at once, leaving room for the other workflows
+      matrix:
+        file: ${{ fromJSON(needs.list.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,39 +73,68 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-small.en
+          key: whisper-large-v3-turbo
       - name: Transcribe
         shell: python
+        env:
+          REL: ${{ matrix.file }}
         run: |
-          import os, sys
+          import hashlib, os, sys, urllib.request
           sys.path.insert(0, "tools")
-          from common import MEDIA, SOURCES
+          from common import SOURCES, manifest_by_path
+          from hearing_prompt import for_recording
           from faster_whisper import WhisperModel
 
-          # shortcut: small.en int8 on the 4-CPU runner, roughly 3-4x faster than real time (a 3-hour hearing in
-          # about an hour) with some misheard words and names; switch to medium.en if quotes keep needing fixes,
-          # at about 3x the run time (a 3-hour hearing then nears the 6-hour job limit).
-          MODEL = "small.en"
-          todo = []
-          for d, dirs, files in os.walk(SOURCES):
-              dirs[:] = [x for x in dirs if x != "_prior"]
-              todo += [os.path.join(d, f) for f in sorted(files)
-                       if f.lower().endswith(MEDIA) and not os.path.exists(os.path.join(d, f) + ".txt")]
-          print(f"{len(todo)} file(s) to transcribe")
-          model = WhisperModel(MODEL, device="cpu", compute_type="int8") if todo else None
-          for path in todo:
-              print("-", os.path.relpath(path, SOURCES), flush=True)
-              lines = [f"# Machine transcript (faster-whisper {MODEL}), not checked by a person. "
-                       "Listen to the recording to verify any quote before citing it."]
-              for s in model.transcribe(path)[0]:
-                  t = int(s.start)
-                  lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
-              # written only when complete, so a cancelled run leaves no partial transcript to commit
-              with open(path + ".txt", "w", encoding="utf-8") as f:
-                  f.write("\n".join(lines) + "\n")
-      - name: Commit
-        if: always()   # keep the transcripts that finished even if a later file failed
-        run: |
+          # large-v3-turbo int8 on a 4-CPU runner: 2 to 5x real time; same model as save_youtube.py.
+          MODEL = "large-v3-turbo"
+          rel = os.environ["REL"]
+          path = os.path.join(SOURCES, rel)
+          if not os.path.exists(path):
+              rec = manifest_by_path()[rel]
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              urllib.request.urlretrieve(rec["stored_at"], path)  # recordings are gitignored, so this stays local
+              if hashlib.sha256(open(path, "rb").read()).hexdigest() != rec["sha256"]:
+                  sys.exit(f"{rel}: the release copy doesn't match the manifest sha256")
+          try:
+              hints = for_recording(rel)  # names of the committee and listed speakers, so they're spelled right
+          except Exception as e:  # the Legislature's API being down shouldn't stop the transcript
+              print(f"no spelling hints: {e}")
+              hints = ""
+          lines = [f"# Machine transcript (faster-whisper {MODEL}), not checked by a person. "
+                   "Listen to the recording to verify any quote before citing it."]
+          # hints with the previous text carried forward made it loop on "Thank you." and drop most of a hearing
+          if hints:
+              lines.append(f"# Spelling hints given to the model (tools/hearing_prompt.py): {hints}")
+          model = WhisperModel(MODEL, device="cpu", compute_type="int8")
+          for s in model.transcribe(path, hotwords=hints or None, condition_on_previous_text=not hints)[0]:
+              t = int(s.start)
+              lines.append(f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02} {s.text.strip()}")
+          out = os.path.join("out", rel + ".txt")
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          with open(out, "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transcript-${{ strategy.job-index }}
+          path: out/
+          retention-days: 1
+
+  commit:
+    needs: [list, transcribe]
+    # keep the transcripts that finished even if another file failed
+    if: always() && needs.list.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+          ref: ${{ github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transcript-*
+          merge-multiple: true
+          path: sources/
+      - run: |
           git config user.name "transcribe bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sources

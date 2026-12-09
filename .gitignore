@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 /public/
+# recordings are kept in releases, not git (adr/20261208-0730-recordings-in-releases.md); files already tracked stay
+sources/**/*.mp3
+sources/**/*.mp4
+sources/**/*.m4a
+sources/**/*.wav
+sources/**/*.webm
