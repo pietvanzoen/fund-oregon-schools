@@ -45,6 +45,37 @@ class FetchSources(ArchiveTest):
         assert "::error title=Source not fetched::gov/retry_gone.html: HTTP 404" in r.stdout, r.stdout
         assert "`gov/retry_gone.html` | HTTP 404" in self.read("summary.md")
 
+    def test_recording_goes_to_a_release(self):
+        # a fake gh logs its arguments; the recording's manifest line gets the release URL, and a later run
+        # (refresh too) skips it without downloading, though the file isn't in sources/
+        bin_dir = f"{self.root}/bin"
+        gh = self.write("bin/gh", f'#!/bin/sh\necho "$@" >> {self.root}/gh.log\n[ "$2" = view ] && exit 1\nexit 0\n')
+        os.chmod(gh, 0o755)
+        self.write(
+            "sources/_queue.csv", f"{self.url}/a,legislature/video/2026-12-01_hed.mp3,HED,2026-12-01,leg,\n", mode="a"
+        )
+        env = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "GITHUB_REPOSITORY": "o/r"}
+        r = self.run_tool("fetch_sources.py", "--only", "legislature/video", **env)
+        assert r.returncode == 0, r.stderr
+        man = json.loads(self.read("sources/_manifest.jsonl").splitlines()[-1])
+        url = "https://github.com/o/r/releases/download/media-2026/legislature__video__2026-12-01_hed.mp3"
+        assert man["stored_at"] == url, man
+        log = self.read("gh.log")
+        assert "release create media-2026 -R o/r" in log and "release upload media-2026" in log, log
+        os.remove(f"{self.root}/sources/legislature/video/2026-12-01_hed.mp3")
+        r = self.run_tool("fetch_sources.py", "--refresh", "--only", "legislature/video", **env)
+        assert "fetched 0, unchanged/skipped 1" in r.stdout, r.stdout
+
+    def test_failed_upload_is_a_failure(self):
+        gh = self.write("bin/gh", "#!/bin/sh\nexit 1\n")
+        os.chmod(gh, 0o755)
+        self.write("sources/_queue.csv", f"{self.url}/a,legislature/video/x.mp3,X,2026-12-01,leg,\n", mode="a")
+        env = {"PATH": f"{self.root}/bin:{os.environ['PATH']}", "GITHUB_REPOSITORY": "o/r"}
+        r = self.run_tool("fetch_sources.py", "--only", "legislature/video", **env)
+        assert r.returncode == 1 and "upload to release failed" in r.stderr, (r.stdout, r.stderr)
+        assert not os.path.exists(f"{self.root}/sources/_manifest.jsonl"), "no manifest line without a stored copy"
+        assert not os.path.exists(f"{self.root}/sources/legislature/video/x.mp3"), "left for the next run to retry"
+
     def test_error_page_does_not_replace_document(self):
         # an HTML page served for a .pdf URL (a bot check) is a failure, and a refresh keeps the archived PDF
         self.write("sources/_queue.csv", f"{self.url},gov/test_doc.pdf,Doc,,gov,\n", mode="a")
