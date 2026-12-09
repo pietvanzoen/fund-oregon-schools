@@ -99,7 +99,7 @@ article>.box+h2{margin-top:16px}
 
 /* cards */
 .box{background:var(--white);border-radius:12px;padding:20px 24px 4px}
-.box>:is(table,dl,div,section,form,.calc-why):last-child{margin-bottom:18px} /* a card ending in something other than text gets the room a closing paragraph has; the box keeps only 4px */
+.box:not(.box-short)::after{content:"";display:block;margin-top:18px} /* collapses with the last child's bottom margin, so every card ends with at least 18px of room plus its padding, whatever it ends with */
 .box>h2:first-child{margin-top:0;display:flex;align-items:center;gap:10px}
 .box .h-icon{width:26px;height:26px;color:var(--blue)}
 .box-note{font-size:15px;color:var(--muted);margin:-8px 0 16px}
