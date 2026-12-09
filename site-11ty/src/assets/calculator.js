@@ -8,6 +8,8 @@ const body = document.getElementById("calc-rows");
 const heads = [...document.querySelectorAll(".calc-sort")];
 const usd = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
 const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
+// colour repeats the sign, never replaces it: blue for a gain, orange for a loss
+const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 let sortKey = "name";
 let dir = 1;
@@ -41,7 +43,7 @@ function update() {
   body.innerHTML = rows
     .map(
       (x) =>
-        `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td>${signed(x.change)}</td><td>${signed(x.perWeighted)}</td></tr>`,
+        `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`,
     )
     .join("");
 }

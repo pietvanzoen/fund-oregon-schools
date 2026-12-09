@@ -516,6 +516,8 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-sort{font:inherit;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
+#calc-rows .calc-up{background:#e8f1fa;color:var(--deep)}
+#calc-rows .calc-down{background:#fdebdc;color:#7a3300}
 .calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
 .calc-error:empty{display:none}
 .calc-field input[aria-invalid]{border-color:#a4262c}
