@@ -36,10 +36,10 @@ function update() {
   document.getElementById("calc-hold").textContent = usd(r.holdHarmless);
   const up = r.rows.filter((x) => x.change >= 1);
   const down = r.rows.filter((x) => x.change <= -1).length;
-  const n = (k) => (k ? `${k} district${k === 1 ? "" : "s"}` : "No districts");
+  const n = (k, more) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${more}`;
   document.getElementById("calc-gain").textContent = usd(up.reduce((t, x) => t + x.change, 0));
-  document.getElementById("calc-up").textContent = n(up.length);
-  document.getElementById("calc-down").textContent = n(down);
+  document.getElementById("calc-up").textContent = n(up.length, "more");
+  document.getElementById("calc-down").textContent = n(down, "less");
   const q = document.getElementById("calc-filter").value.trim().toLowerCase();
   const rows = r.rows
     .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
