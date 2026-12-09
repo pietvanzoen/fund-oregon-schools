@@ -34,10 +34,12 @@ function update() {
   document.getElementById("calc-ratio-2").textContent = r.ratio.toFixed(9);
   document.getElementById("calc-base").textContent = usd((model.pot - trans) / r.ratio);
   document.getElementById("calc-hold").textContent = usd(r.holdHarmless);
-  const up = r.rows.filter((x) => x.change >= 1).length;
+  const up = r.rows.filter((x) => x.change >= 1);
   const down = r.rows.filter((x) => x.change <= -1).length;
-  document.getElementById("calc-moves").textContent =
-    up || down ? `${up} gain, ${down} lose, ${r.rows.length - up - down} about the same` : "None";
+  const n = (k) => (k ? `${k} district${k === 1 ? "" : "s"}` : "No districts");
+  document.getElementById("calc-gain").textContent = usd(up.reduce((t, x) => t + x.change, 0));
+  document.getElementById("calc-up").textContent = n(up.length);
+  document.getElementById("calc-down").textContent = n(down);
   const q = document.getElementById("calc-filter").value.trim().toLowerCase();
   const rows = r.rows
     .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
