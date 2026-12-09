@@ -45,6 +45,11 @@ def pick(queue_body, get_issue, get_subs, pr_bodies, branches):
     return None
 
 
+def queue_label(args):
+    """The label of the queue issue to read: the Enhancements queue with --enhancements, else the Research queue."""
+    return "enhancement-queue" if "--enhancements" in args else "queue"
+
+
 def gh(path):
     out = subprocess.run(
         ["gh", "api", "--paginate", f"{REPO}/{path}"], check=True, text=True, capture_output=True
@@ -54,7 +59,7 @@ def gh(path):
 
 
 def main():
-    label = "enhancement-queue" if "--enhancements" in sys.argv[1:] else "queue"
+    label = queue_label(sys.argv[1:])
     queue = gh(f"issues?state=open&labels={label}&per_page=100")
     if not queue:
         sys.exit(f"no open issue labelled `{label}`")
