@@ -208,6 +208,171 @@ for k, name in SHARES.items():
         )
     )
 
+# p.1 of each State School Fund estimate against the sum of its district pages (#367): weighted students funded
+# outside the district pages, such as youth corrections and juvenile detention education programs
+ST = "data/ssf_estimate_statewide.csv"
+PG = "data/ssf_estimate_district_pages.csv"
+JJ = "data/juvenile_justice_education_adm.csv"
+JDEP_WEIGHT = 1.5  # [SRC:ode/grants/2026-08-31_juvenile-justice-education-funding-report.pdf p.10]
+YCEP_WEIGHT = 2.0  # [SRC:ode/grants/2026-08-31_juvenile-justice-education-funding-report.pdf p.10]
+
+
+def rows(name):
+    return list(csv.DictReader(open(os.path.join(ROOT, "analysis", name), newline="", encoding="utf-8")))
+
+
+st = {r["id"]: float(r["value"]) for r in rows(ST)}
+pages = {}
+for r in rows(PG):
+    t = pages.setdefault(r["estimate"], [0.0, 0.0])
+    t[0] += float(r["extended_admw"])
+    t[1] += float(r["formula_revenue"])
+jj = {}
+for r in rows(JJ):
+    jj[(r["list"], r["program"])] = jj.get((r["list"], r["program"]), 0.0) + float(r["adm"])
+
+gap_admw = {}
+for d, (admw, rev) in sorted(pages.items()):
+    k = d.replace("-", "_")
+    gap_d = st[f"{d}-district-formula-revenue"] - rev
+    gap_admw[d] = st[f"{d}-admw"] - admw
+    src = f"{PG}: estimate {d}"
+    p1 = f"{ST}: {d}-*"
+    out += [
+        (
+            f"pages_admw_{k}",
+            round(admw, 2),
+            "ADMw",
+            "derived",
+            f"Extended ADMw on the district pages of ODE's {d} State School Fund estimate, all districts",
+            "sum of the 197 district pages",
+            src,
+            "",
+        ),
+        (
+            f"gap_dollars_{k}",
+            round(gap_d / 1e6, 1),
+            "$M",
+            "derived",
+            f"ODE's {d} estimate: formula revenue for school districts on p.1 minus the district pages' formula revenue",
+            "p.1 district formula revenue - sum of district pages' total formula revenue",
+            f"{p1}; {src}",
+            "",
+        ),
+        (
+            f"gap_admw_{k}",
+            round(gap_admw[d], 1),
+            "ADMw",
+            "derived",
+            f"ODE's {d} estimate: estimated ADMw on p.1 minus the district pages' extended ADMw",
+            "p.1 estimated ADMw - sum of district pages' extended ADMw",
+            f"{p1}; {src}",
+            "",
+        ),
+        (
+            f"gap_admw_at_rate_{k}",
+            round(gap_d / st[f"{d}-ycep-jdep-rate"], 1),
+            "ADMw",
+            "derived",
+            f"ODE's {d} estimate: the dollar gap divided by p.1's YCEP/JDEP amount per ADMw",
+            "gap in dollars / YCEP/JDEP amount per ADMw",
+            f"{p1}; {src}",
+            "p.1 prints the per-ADMw amount rounded to the dollar",
+        ),
+    ]
+
+
+def jj_admw(lst):
+    return jj[(lst, "JDEP")] * JDEP_WEIGHT + jj[(lst, "YCEP")] * YCEP_WEIGHT
+
+
+gap_d_2026_27 = st["2026-11-16-district-formula-revenue"] - pages["2026-11-16"][1]
+out += [
+    (
+        "gap_share_2026_11_16",
+        round(100 * gap_d_2026_27 / st["2026-11-16-district-formula-revenue"], 1),
+        "%",
+        "derived",
+        "ODE's Nov. 16, 2026 estimate: the dollar gap as a share of p.1's formula revenue for school districts",
+        "gap in dollars / p.1 district formula revenue",
+        f"{ST}: 2026-11-16-*; {PG}: estimate 2026-11-16",
+        "",
+    ),
+    (
+        "gap_admw_nov_2026_vs_nov_2025",
+        round(gap_admw["2026-11-16"] / gap_admw["2025-11-17"], 1),
+        "times",
+        "derived",
+        "The ADMw gap in ODE's Nov. 16, 2026 estimate of 2026-27 as a multiple of the gap in its Nov. 17, 2025 estimate of 2025-26",
+        "gap_admw_2026_11_16 / gap_admw_2025_11_17",
+        "derived/formula: gap_admw_2026_11_16, gap_admw_2025_11_17",
+        "",
+    ),
+]
+
+JJ_NOTE = (
+    "weights as in ODE's Juvenile Justice Education Funding Report (1.5 and 2.0); ORS 327.026 also multiplies youth "
+    "corrections ADM by an additional per-student weight, left out here"
+)
+jj_rep = jj_admw("report-2025-26")
+jj_alloc = jj_admw("allocations-2026-27")
+rest_2026_27 = gap_admw["2026-11-16"] - jj_alloc
+out += [
+    (
+        "jj_admw_2025_26",
+        round(jj_rep, 1),
+        "ADMw",
+        "est",
+        "Youth corrections and juvenile detention education programs, July 2025-June 2026 ADM, weighted",
+        "JDEP ADM x 1.5 + YCEP ADM x 2.0",
+        f"{JJ}: report-2025-26",
+        JJ_NOTE,
+    ),
+    (
+        "jj_admw_alloc_2026_27",
+        round(jj_alloc, 1),
+        "ADMw",
+        "est",
+        "Youth corrections and juvenile detention education programs, Jul-Feb ADM listed for the 2026-27 allocations, weighted",
+        "JDEP ADM x 1.5 + YCEP ADM x 2.0",
+        f"{JJ}: allocations-2026-27",
+        JJ_NOTE + "; the summaries, dated May 26, 2026, list Jul-Feb ADM",
+    ),
+    (
+        "gap_rest_admw_2025_26_spring",
+        round(gap_admw["2026-05-01"] - jj_rep, 1),
+        "ADMw",
+        "est",
+        "ODE's May 1, 2026 estimate of 2025-26: p.1 ADMw not on the district pages, less the corrections programs' ADMw",
+        "gap_admw_2026_05_01 - jj_admw_2025_26",
+        "derived/formula: gap_admw_2026_05_01, jj_admw_2025_26",
+        (
+            "assumes ODE funds the corrections programs on the weighted ADM in the Juvenile Justice Education report; "
+            "the law funds them on extended ADMw (current or prior year, whichever is greater)"
+        ),
+    ),
+    (
+        "gap_rest_admw_2026_27",
+        round(rest_2026_27, 1),
+        "ADMw",
+        "est",
+        "ODE's Nov. 16, 2026 estimate of 2026-27: p.1 ADMw not on the district pages, less the corrections programs' ADMw",
+        "gap_admw_2026_11_16 - jj_admw_alloc_2026_27",
+        "derived/formula: gap_admw_2026_11_16, jj_admw_alloc_2026_27",
+        "assumes the corrections programs' 2026-27 weighted ADM is about the Jul-Feb ADM ODE lists for its 2026-27 allocations",
+    ),
+    (
+        "gap_rest_dollars_2026_27",
+        round(rest_2026_27 * st["2026-11-16-ycep-jdep-rate"] / 1e6, 1),
+        "$M",
+        "est",
+        "ODE's Nov. 16, 2026 estimate of 2026-27: dollars for the p.1 ADMw that neither the district pages nor the corrections programs account for",
+        "gap_rest_admw_2026_27 x YCEP/JDEP amount per ADMw",
+        f"derived/formula: gap_rest_admw_2026_27; {ST}: 2026-11-16-ycep-jdep-rate",
+        "as gap_rest_admw_2026_27; the per-ADMw amount is $4,500 times the funding ratio, before any teacher experience adjustment",
+    ),
+]
+
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])
