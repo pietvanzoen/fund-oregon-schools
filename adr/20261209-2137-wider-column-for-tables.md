@@ -1,6 +1,6 @@
 # The page column is 1320px wide, text lines stay at 46rem, and decision tables stack on phones
 
-Status: accepted (2026-12-09, PR #TBD)
+Status: accepted (2026-12-09, PR #394)
 
 ## Context
 Tables inside cards had 660px at every desktop width, because `.wrap` was capped at 1040px and the side column takes
