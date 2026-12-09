@@ -35,6 +35,27 @@ property-taxes,d,y,i,900.25,,,$,x
 base,d,y,i,4500,,,$,x
 funding-ratio,d,y,i,2.5,,,,x
 """
+STATEWIDE = """id,estimate,school_year,item,value,unit,source
+2026-05-01-district-formula-revenue,2026-05-01,y,i,100000000,$,x
+2026-05-01-admw,2026-05-01,y,i,140,ADMw,x
+2026-05-01-ycep-jdep-rate,2026-05-01,y,i,1000000,$,x
+2026-11-16-district-formula-revenue,2026-11-16,y,i,200000000,$,x
+2026-11-16-admw,2026-11-16,y,i,250,ADMw,x
+2026-11-16-ycep-jdep-rate,2026-11-16,y,i,2000000,$,x
+"""
+PAGES = """estimate,school_year,district_id,district,extended_admw,formula_revenue,source
+2026-05-01,y,1,a,50,40000000,x
+2026-05-01,y,2,b,55,55000000,x
+2026-11-16,y,1,a,100,90000000,x
+2026-11-16,y,2,b,100.5,70000000,x
+"""
+JJ = """list,program,site,adm,source
+report-2025-26,JDEP,a,4,x
+report-2025-26,JDEP,b,6,x
+report-2025-26,YCEP,c,5,x
+allocations-2026-27,JDEP,a,8,x
+allocations-2026-27,YCEP,c,6,x
+"""
 
 
 class DeriveFormula(ArchiveTest):
@@ -43,6 +64,9 @@ class DeriveFormula(ArchiveTest):
     def test_values(self):
         self.write("analysis/data/formula_revenue.csv", DATA)
         self.write("analysis/data/formula_example.csv", EXAMPLE)
+        self.write("analysis/data/ssf_estimate_statewide.csv", STATEWIDE)
+        self.write("analysis/data/ssf_estimate_district_pages.csv", PAGES)
+        self.write("analysis/data/juvenile_justice_education_adm.csv", JJ)
         got = {k: r["value"] for k, r in self.derive("formula").items()}
         assert got == {
             "ode_2025_27_state_bn": 1.05,  # (500 + 550) / 1000
@@ -70,6 +94,20 @@ class DeriveFormula(ArchiveTest):
             "lfo_2025_27_share_common_school_fund": 1.5,  # 30 / 2000
             "lfo_2025_27_share_county_school_fund": 0.3,  # 6 / 2000
             "lfo_2025_27_share_state_timber": 0.8,  # 15 / 2000 = 0.75%
+            # p.1 of each estimate against its district pages
+            "pages_admw_2026_05_01": 105.0,  # 50 + 55
+            "gap_dollars_2026_05_01": 5.0,  # (100M - 95M) / 1M
+            "gap_admw_2026_05_01": 35.0,  # 140 - 105
+            "gap_admw_at_rate_2026_05_01": 5.0,  # 5M / 1M per ADMw
+            "pages_admw_2026_11_16": 200.5,  # 100 + 100.5
+            "gap_dollars_2026_11_16": 40.0,  # (200M - 160M) / 1M
+            "gap_admw_2026_11_16": 49.5,  # 250 - 200.5
+            "gap_admw_at_rate_2026_11_16": 20.0,  # 40M / 2M per ADMw
+            "jj_admw_2025_26": 25.0,  # (4 + 6) x 1.5 + 5 x 2.0
+            "jj_admw_alloc_2026_27": 24.0,  # 8 x 1.5 + 6 x 2.0
+            "gap_rest_admw_2025_26_spring": 10.0,  # 35 - 25
+            "gap_rest_admw_2026_27": 25.5,  # 49.5 - 24
+            "gap_rest_dollars_2026_27": 51.0,  # 25.5 x 2M / 1M
         }, got
 
 
