@@ -99,6 +99,7 @@ article>.box+h2{margin-top:16px}
 
 /* cards */
 .box{background:var(--white);border-radius:12px;padding:20px 24px 4px}
+.box>:is(table,dl,div,section,form,.calc-why):last-child{margin-bottom:18px} /* a card ending in something other than text gets the room a closing paragraph has; the box keeps only 4px */
 .box>h2:first-child{margin-top:0;display:flex;align-items:center;gap:10px}
 .box .h-icon{width:26px;height:26px;color:var(--blue)}
 .box-note{font-size:15px;color:var(--muted);margin:-8px 0 16px}
@@ -505,15 +506,15 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-field input{font:inherit;width:8em;background:var(--white);color:var(--ink);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
 .calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
-.calc-actions{grid-column:1/-1;margin:0 0 20px}
-.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0 0 20px}
+.calc-actions{grid-column:1/-1;margin:0}
+.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0}
 .calc-summary dt{font-weight:600}
 .calc-summary dd{margin:0}
 .calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 #calc-rows td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #calc-rows td:nth-child(2){text-align:left}
 .calc-sort{font:inherit;font-size:16px;line-height:20px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
-.calc-table th{vertical-align:bottom}.calc-table th:nth-child(n+3),.calc-table th:nth-child(n+3) .calc-sort{text-align:right}
+.calc-table th,.calc-table td{padding-right:12px}.calc-table :is(th,td):last-child{padding-right:8px}.calc-table th{vertical-align:bottom}.calc-table th:nth-child(n+3),.calc-table th:nth-child(n+3) .calc-sort{text-align:right}
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
 #calc-rows .calc-up{background:#e8f1fa;color:var(--deep)}
