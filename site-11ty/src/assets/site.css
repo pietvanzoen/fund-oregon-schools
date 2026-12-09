@@ -73,7 +73,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .js .menu-about{display:block;border-top:1px solid var(--line);margin:8px 16px 0}
   .js .menu-about a{padding:0;font-weight:400}}
 
-
 /* page */
 .crumbs{font-size:16px;margin:16px 0 0}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
@@ -513,7 +512,8 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 #calc-rows td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #calc-rows td:nth-child(2){text-align:left}
-.calc-sort{font:inherit;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
+.calc-sort{font:inherit;font-size:16px;line-height:20px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
+.calc-table th{vertical-align:bottom}.calc-table th:nth-child(n+3),.calc-table th:nth-child(n+3) .calc-sort{text-align:right}
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
 #calc-rows .calc-up{background:#e8f1fa;color:var(--deep)}
