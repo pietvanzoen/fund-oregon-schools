@@ -1511,7 +1511,7 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     ) +
     `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
-    `<details class="read-more calc-why"><summary>Why only these weights?</summary>${p.render(
+    `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
       `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
 
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.

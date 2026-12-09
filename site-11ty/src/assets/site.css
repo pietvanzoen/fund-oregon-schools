@@ -521,4 +521,5 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
 .calc-error:empty{display:none}
 .calc-field input[aria-invalid]{border-color:#a4262c}
-.calc-why{margin:0 0 20px}
+.calc-why{font-size:16px;margin:0 0 20px;border-top:1px solid #e3e8ea}.calc-why summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500;color:var(--muted)} /* 44px target, the browser's arrow as on chart notes */
+.calc-why[open] summary{margin-bottom:4px}
