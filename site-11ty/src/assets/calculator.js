@@ -18,7 +18,8 @@ function update() {
     KEYS.map((k) => {
       const v = input(k).valueAsNumber;
       const ok = Number.isFinite(v) && v >= 0 && v <= 3;
-      input(k).toggleAttribute("aria-invalid", !ok);
+      if (ok) input(k).removeAttribute("aria-invalid");
+      else input(k).setAttribute("aria-invalid", "true");
       document.getElementById(`w-${k}-error`).textContent = ok
         ? ""
         : `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;

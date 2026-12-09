@@ -7,7 +7,7 @@ export const KEYS = ["sped", "el", "poverty", "pregnant_parenting"];
 // local revenue and printed grant (ssf). next: the weights to try.
 export function calculate({ pot, ratio, weights, districts }, next) {
   const trans = districts.reduce((s, d) => s + d.trans, 0);
-  // ODE's ratio also funds weighted students outside the district pages (#367): held at ODE's amount
+  // ODE's ratio also funds weighted students outside the district pages (#367): their count is held, not their dollars
   const outside = (pot - trans) / ratio - districts.reduce((s, d) => s + d.target * d.ext, 0);
   const exts = districts.map((d) => {
     const extra = (y) => KEYS.reduce((s, k) => s + d.counts[y][k] * (next[k] - weights[k]), 0);
