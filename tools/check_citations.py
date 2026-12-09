@@ -60,7 +60,9 @@ from common import (
     ROOT,
     SOURCES,
     TAG_RE,
+    archived,
     front_matter,
+    manifest_by_path,
     parse_src,
     read_jsonl,
     read_queue,
@@ -151,7 +153,8 @@ def main():
     qpaths = [r["path"].strip() for r in queue]
     for p in {p for p in qpaths if qpaths.count(p) > 1}:
         errors.append(f"sources/_queue.csv: duplicate path {p}")
-    pending = [p for p in qpaths if not os.path.exists(os.path.join(SOURCES, p))]
+    manifest = manifest_by_path()
+    pending = [p for p in qpaths if not archived(p, manifest)]
     if a.pending:
         print("\n".join(pending) or "nothing pending")
         return 0
@@ -196,8 +199,7 @@ def main():
     def check_tag(where, kind, body):
         if kind == "SRC":
             path, page = parse_src(body)
-            full = os.path.join(SOURCES, path)
-            if os.path.exists(full):
+            if archived(path, manifest):
                 tp = text_path(path)
                 if page and tp:
                     n = open(tp, encoding="utf-8", errors="replace").read().count("\f") + 1
@@ -218,8 +220,10 @@ def main():
         elif kind == "VID":
             path = body.partition("@")[0].strip()
             # the tag has no extension, so look for the file with any extension (hand-saved, not queued)
-            archived = glob.glob(glob.escape(os.path.join(SOURCES, path)) + ".*")
-            if not any(p.startswith(path) for p in qpaths) and not archived:
+            saved = glob.glob(glob.escape(os.path.join(SOURCES, path)) + ".*") or [
+                p for p in manifest if p.startswith(path + ".") and archived(p, manifest)
+            ]
+            if not any(p.startswith(path) for p in qpaths) and not saved:
                 errors.append(f"{where}: unknown video {path}")
 
     glossary_path = os.path.join(ANALYSIS, "glossary.csv")

@@ -40,6 +40,8 @@ jobs:
       - name: Fetch queued sources
         id: fetch
         continue-on-error: true   # still check and commit what did download; the last step fails the job
+        env:
+          GH_TOKEN: ${{ github.token }}   # recordings are uploaded to a release (tools/fetch_sources.py store_media)
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.refresh }}" = "true" ]; then
             python3 tools/fetch_sources.py --refresh

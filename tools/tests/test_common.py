@@ -1,7 +1,7 @@
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on the path)
-from common import front_matter
+from common import archived, front_matter
 
 
 class FrontMatter(unittest.TestCase):
@@ -34,6 +34,14 @@ class FrontMatter(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 front_matter(bad)
+
+
+class Archived(unittest.TestCase):
+    def test_release_copy_counts(self):
+        # not in sources/: archived only if the manifest says where it's stored
+        assert archived("legislature/video/none.mp3", {"legislature/video/none.mp3": {"stored_at": "https://x/a.mp3"}})
+        assert not archived("legislature/video/none.mp3", {"legislature/video/none.mp3": {"sha256": "1"}})
+        assert not archived("legislature/video/none.mp3", {})
 
 
 if __name__ == "__main__":

@@ -124,6 +124,19 @@ out.append(
     )
 )
 
+out.append(
+    (
+        "child_nutrition_fy2025_total_m",
+        round(rev["usda-fy2025-school-lunch-cash"] + rev["usda-fy2025-school-breakfast-cash"], 1),
+        "$M",
+        "derived",
+        "Federal cash payments to Oregon for the National School Lunch Program and School Breakfast Program, FY 2025 (USDA tables)",
+        "school lunch cash payments + school breakfast cash payments",
+        f"{DATA}: usda-fy2025-school-lunch-cash, usda-fy2025-school-breakfast-cash",
+        "USDA data as of Nov. 13, 2026, subject to revision",
+    )
+)
+
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])

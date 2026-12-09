@@ -2,7 +2,7 @@ import os
 import unittest
 
 from helpers import PAGE, ArchiveTest
-from watch_sources import keywords, link_items, rss_items, text_change
+from watch_sources import hearing_items, keywords, link_items, rss_items, text_change
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Statement on the Revenue Forecast</title><link>https://leg.x/a b.pdf</link>
@@ -36,6 +36,23 @@ class Helpers(unittest.TestCase):
         assert link_items(page, "https://gov.x/list", "/Posts/Post/") == [
             ("One & Two", "https://gov.x/Posts/Post/one", ""),
             ("Second school post", "https://gov.x/Posts/Post/two", ""),
+        ]
+
+    def test_hearing_items(self):
+        # meetings held before today only: the cancelled one and today's are left out
+        data = b"""{"value": [
+          {"SessionKey": "2027R1", "CommitteeCode": "HED", "MeetingDate": "2027-01-20T15:00:00",
+           "MeetingStatus": "Scheduled", "Committee": {"CommitteeName": "Education"}},
+          {"SessionKey": "2027R1", "CommitteeCode": "JWMED", "MeetingDate": "2027-01-19T13:00:00",
+           "MeetingStatus": "Scheduled", "Committee": {"CommitteeName": "Education"}},
+          {"SessionKey": "2027R1", "CommitteeCode": "SED", "MeetingDate": "2027-01-19T08:00:00",
+           "MeetingStatus": "Cancelled", "Committee": {"CommitteeName": "Education"}}]}"""
+        assert hearing_items(data, "2027-01-20") == [
+            (
+                "Ways and Means Education (JWMED) hearing, 2027-01-19 13:00",
+                "https://olis.oregonlegislature.gov/liz/2027R1/Committees/JWMED/2027-01-19-13-00/MeetingMaterials",
+                "",
+            )
         ]
 
     def test_text_change(self):
