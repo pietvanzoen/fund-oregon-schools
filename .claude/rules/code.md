@@ -28,7 +28,9 @@ Least new code that fully does the job; adapted from the ponytail rules
 - **Tests:** every `tools/<tool>.py` has a `tools/tests/test_<tool>.py` (`unittest`, plain `assert`s in test
   methods, shared setup in `tools/tests/helpers.py`); `test_every_tool_has_a_test.py` fails otherwise. Run them with
   `make test` (CI runs `make check`). A change with branches, loops, parsing or money figures
-  gets a test case; trivial changes don't. A bug fix gets a test that fails without the fix. Expected values are
+  gets a test case; trivial changes don't. Write that test first (red, green): run it and see it fail for the
+  expected reason (an assertion on the missing behaviour, not an import or syntax error), then write the code until it
+  passes, and say in the PR that you saw it fail. A bug fix gets a test that fails without the fix. Expected values are
   worked out by hand from a small fake fixture, never copied from the code's output (a copied value only confirms
   what the code does now). Tools that shell out to programs available only in GitHub Actions (`ocr_pdfs.py`,
   `save_youtube.py`) test their pure helpers; the main flow stays untested. Derive scripts (`tools/derive_*.py`)
