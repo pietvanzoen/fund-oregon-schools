@@ -520,6 +520,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 #calc-rows .calc-down{background:#fdebdc;color:#7a3300}
 .calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
 .calc-math .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
+.calc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.calc-filter label{font-weight:600}
+.calc-filter input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+.calc-filter input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
 .calc-error:empty{display:none}
 .calc-field input[aria-invalid]{border-color:#a4262c}

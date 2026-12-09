@@ -1522,9 +1522,11 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (see The math). The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
+    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (<a href="#the-math">see The math</a>). The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
     `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold" aria-live="polite">$0</span><span class="calc-hint">The total stays fixed, so any change, up or down, moves money from some districts to others. This is what the state would add to give every district that loses its estimate back; districts that gain keep the gain.</span></dd></div>` +
     `<div><dt>Districts that gain or lose</dt><dd><span id="calc-moves" aria-live="polite">None</span><span class="calc-hint">A change of $1 or more.</span></dd></div></dl>` +
+    `<h2>District by district</h2><p class="calc-hint">Change per weighted student divides the change by the district's weighted enrollment in the department's estimate.</p><p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
+    `<table><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "Department's estimate")}</th><th scope="col">${sort("grant", "This calculation")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Change per weighted student")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table>` +
     `<h2>The math</h2>` +
     p.render(
       `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
@@ -1540,8 +1542,6 @@ The results are our own illustrative calculation, not department figures. Studen
       `Then, for each district, the General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Raising a weight adds weighted students, so the divisor grows and the ratio falls for every district. [[visual:formula-worked-example]] works through one district, step by step.`,
       "tools/formula-calculator",
     ) +
-    `<h2>District by district</h2><p class="calc-hint">Change per weighted student divides the change by the district's weighted enrollment in the department's estimate.</p>` +
-    `<table><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "Department's estimate")}</th><th scope="col">${sort("grant", "This calculation")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Change per weighted student")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table>` +
     p.render(
       `## How it works
 

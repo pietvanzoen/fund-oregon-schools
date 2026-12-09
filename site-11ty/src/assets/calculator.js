@@ -38,17 +38,21 @@ function update() {
   const down = r.rows.filter((x) => x.change <= -1).length;
   document.getElementById("calc-moves").textContent =
     up || down ? `${up} gain, ${down} lose, ${r.rows.length - up - down} about the same` : "None";
-  const rows = [...r.rows].sort((a, b) => {
-    const x = a[sortKey];
-    const y = b[sortKey];
-    return dir * (typeof x === "string" ? x.localeCompare(y) : x - y);
-  });
+  const q = document.getElementById("calc-filter").value.trim().toLowerCase();
+  const rows = r.rows
+    .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
+    .sort((a, b) => {
+      const x = a[sortKey];
+      const y = b[sortKey];
+      return dir * (typeof x === "string" ? x.localeCompare(y) : x - y);
+    });
   body.innerHTML = rows
     .map(
       (x) =>
         `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`,
     )
     .join("");
+  document.getElementById("calc-shown").textContent = q ? `${rows.length} of ${r.rows.length} districts` : "";
 }
 
 for (const b of heads)
@@ -61,6 +65,7 @@ for (const b of heads)
     update();
   });
 box.addEventListener("input", update);
+document.getElementById("calc-filter").addEventListener("input", update);
 document.getElementById("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) input(k).value = model.weights[k];
   update();
