@@ -1,6 +1,6 @@
 ---
 name: fos-watch-triage
-description: Triage the open `watch-digest` issue in the fund-oregon-schools repo without the maintainer present — the new press releases and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
+description: Triage the open `watch-digest` issue in the fund-oregon-schools repo without the maintainer present — the new press releases, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
 ---
 
 # Triage the watch digest
@@ -46,6 +46,11 @@ one action and a one-line reason:
 - **New hearing** (from "New hearings"): → **Save** if its agenda bears on a decision or standing research: list it
   in the digest comment for the maintainer to queue: the MP3 link is only in the Legislature's player (RUNBOOK,
   "Hearing video"). Otherwise → **Drop** ("agenda off topic").
+- **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
+  formula, school district costs (PERS) or closures, or accountability for results: the PDF at
+  `https://olis.oregonlegislature.gov/liz/<session>/Downloads/MeasureDocument/<bill>/Introduced`, path
+  `legislature/bills/<session>_<bill>_introduced.pdf`, `from:` the overview page. Otherwise → **Drop** ("bill off
+  topic"); group the dropped bills in one line of bill numbers.
 - **A document the release points at** (a report, a bill, a forecast) → queue that document too, by `fos-work-issue`
   step 3's rules.
 

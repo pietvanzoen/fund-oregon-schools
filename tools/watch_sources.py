@@ -3,10 +3,11 @@
 
     python3 tools/watch_sources.py --out digest.md
 
-Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; or `hearings`: the
-Legislature's OData CommitteeMeetings query, one item per held meeting). A feed item is new if its URL isn't in
+Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href contains `match`; `hearings`: the
+Legislature's OData CommitteeMeetings query, one item per held meeting; or `measures`: its OData Measures query, one
+item per filed bill). A feed item is new if its URL isn't in
 watch/seen.txt or already queued; a press release goes in the digest only if its title or description matches a
-keyword, a hearing always does (the feed's query picks the committees).
+keyword (a bill: its catch line or relating-to clause), a hearing always does (the feed's query picks the committees).
 Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
 text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
 nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
@@ -43,6 +44,7 @@ KEYWORDS = (
     "forecast",
     "budget",
     "PERS",
+    "Public Employees Retirement System",
     "QEM",
     "kicker",
 )
@@ -118,6 +120,16 @@ def hearing_items(data, today):
     return out
 
 
+def measure_items(data):
+    """(catch line, OLIS overview URL, relating-to clause) per measure in an OData Measures response."""
+    out = []
+    for m in json.loads(data)["value"]:
+        bill = f"{m['MeasurePrefix']} {m['MeasureNumber']}"
+        url = f"https://olis.oregonlegislature.gov/liz/{m['SessionKey']}/Measures/Overview/{bill.replace(' ', '')}"
+        out.append((f"{bill}: {m['CatchLine'] or ''}".strip(), url, (m.get("RelatingTo") or "").strip()))
+    return out
+
+
 def text_change(old, new):
     """(lines added, lines removed) between two extracted texts, ignoring blank lines and spacing."""
     old, new = ([" ".join(x.split()) for x in t.splitlines() if x.strip()] for t in (old, new))
@@ -162,7 +174,7 @@ def main():
     args = ap.parse_args()
 
     seen = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
-    new_keys, releases, hearings, failures = [], [], [], []
+    new_keys, releases, bills, hearings, failures = [], [], [], [], []
     today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
     have = {urllib.parse.unquote(r["url"].strip()) for r in [*read_queue(), *manifest_by_path().values()]}
     for feed in csv.DictReader(open(FEEDS, newline="", encoding="utf-8")):
@@ -172,12 +184,14 @@ def main():
                 items = rss_items(data)
             elif feed["kind"] == "hearings":
                 items = hearing_items(data, today)
+            elif feed["kind"] == "measures":
+                items = measure_items(data)
             else:
                 items = link_items(data, final_url, feed["match"])
         except Exception as e:  # noqa: BLE001
             failures.append(f"{feed['name']}: {_describe(e)}")
             continue
-        if not items and feed["kind"] != "hearings":  # no held meeting since the last run is normal
+        if not items and feed["kind"] not in ("hearings", "measures"):  # no meeting held or bill filed yet is normal
             failures.append(f"{feed['name']}: no items found (has the page layout changed?)")
         for title, url, desc in items:
             key = f"item:{url}"
@@ -191,14 +205,17 @@ def main():
                 hearings.append(f"- [{title}]({link}): recording, agenda and Recording Log")
             elif hits := keywords(f"{title} {desc}"):
                 who = desc or feed["name"]
-                releases.append(f"- [{title or url}]({link}): {who}. Matched: {', '.join(hits)}")
+                line = f"- [{title or url}]({link}): {who.rstrip('.')}. Matched: {', '.join(hits)}"
+                (bills if feed["kind"] == "measures" else releases).append(line)
     docs, quiet = changed_docs(seen)
     new_keys += [k for k, _ in docs] + quiet
 
-    if releases or hearings or docs:
+    if releases or bills or hearings or docs:
         parts = []
         if releases:
             parts += [f"### New press releases ({len(releases)})", "", *releases, ""]
+        if bills:
+            parts += [f"### New bills ({len(bills)})", "", *bills, ""]
         if hearings:
             parts += [f"### New hearings ({len(hearings)})", "", *hearings, ""]
         if docs:
@@ -209,7 +226,7 @@ def main():
         with open(SEEN, "w", encoding="utf-8") as f:
             f.write("\n".join(sorted((seen | set(new_keys)) - {""})) + "\n")
     print(
-        f"new press releases {len(releases)}, hearings {len(hearings)}, changed documents {len(docs)}, feeds failed {len(failures)}"
+        f"new press releases {len(releases)}, bills {len(bills)}, hearings {len(hearings)}, changed documents {len(docs)}, feeds failed {len(failures)}"
     )
     for msg in failures:
         print(f"  ! {msg}", file=sys.stderr)
