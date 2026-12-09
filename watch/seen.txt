@@ -247,6 +247,7 @@ item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2025-11-17-08-
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-01-13-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-06-15-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-09-08-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-12-01-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/JWMED/2025-11-18-08-00/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/JWMED/2026-01-14-11-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2025-09-29-15-00/MeetingMaterials
@@ -254,6 +255,7 @@ item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2025-11-18-14-
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-01-14-14-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-06-16-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-09-09-08-30/MeetingMaterials
+item:https://olis.oregonlegislature.gov/liz/2025I1/Committees/SED/2026-12-02-08-30/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025R1/Committees/HED/2025-03-31-15-00/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025R1/Committees/HED/2025-04-02-15-00/MeetingMaterials
 item:https://olis.oregonlegislature.gov/liz/2025R1/Committees/HED/2025-04-02-17-30/MeetingMaterials
