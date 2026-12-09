@@ -35,7 +35,8 @@ budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
 The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
-items whose title matches a school-funding keyword and that aren't queued yet, adds archived documents whose text
+press releases and bills that match a school-funding keyword (in the title or description; a bill's catch line or
+"relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
 open). Items it has looked at are listed in `watch/seen.txt`, so each one appears once.
 
@@ -45,6 +46,11 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
   recording's download link has to be copied from the player by hand (see "Hearing video" below).
+- **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
+  catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
+  appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
+  a few hundred; the Action splits a long digest across comments. Change the `SessionKey` in the row for each new
+  session.
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
   the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the

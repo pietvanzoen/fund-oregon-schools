@@ -2,7 +2,7 @@ import os
 import unittest
 
 from helpers import PAGE, ArchiveTest
-from watch_sources import hearing_items, keywords, link_items, rss_items, text_change
+from watch_sources import hearing_items, keywords, link_items, measure_items, rss_items, text_change
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Statement on the Revenue Forecast</title><link>https://leg.x/a b.pdf</link>
@@ -11,6 +11,12 @@ RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Seen before: school budget</title><link>https://leg.x/seen.pdf</link><description>C</description></item>
 <item><title>Already queued: school funding</title><link>https://leg.x/queued%20doc.pdf</link><description>D</description></item>
 </channel></rss>"""
+
+MEASURES = b"""{"value": [
+  {"SessionKey": "2027R1", "MeasurePrefix": "SB", "MeasureNumber": 12,
+   "CatchLine": "Prohibits school districts from closing schools.", "RelatingTo": "Relating to school closures."},
+  {"SessionKey": "2027R1", "MeasurePrefix": "HB", "MeasureNumber": 3001,
+   "CatchLine": "Changes speed limits.", "RelatingTo": "Relating to highways."}]}"""
 
 
 class Helpers(unittest.TestCase):
@@ -21,6 +27,9 @@ class Helpers(unittest.TestCase):
             "pers",
             "education stability fund",
             "school",
+        ]
+        assert keywords("Relating to public employee retirement; the Public Employees Retirement System") == [
+            "public employee retirement"
         ]
 
     def test_rss_items(self):
@@ -54,6 +63,15 @@ class Helpers(unittest.TestCase):
                 "",
             )
         ]
+
+    def test_measure_items(self):
+        # one item per filed measure, linked to its OLIS overview page; the catch line is the title
+        assert measure_items(MEASURES)[0] == (
+            "SB 12: Prohibits school districts from closing schools.",
+            "https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/SB12",
+            "Relating to school closures.",
+        )
+        assert len(measure_items(MEASURES)) == 2
 
     def test_text_change(self):
         # blank lines and spacing don't count; one line swapped is +1/-1, one line dropped is +0/-1
@@ -107,6 +125,27 @@ class WatchSources(ArchiveTest):
         os.remove(out)
         r = self.run_tool("watch_sources.py", "--out", out)
         assert r.returncode == 0 and not os.path.exists(out), r.stdout
+
+    def test_new_bills(self):
+        # matching bills get their own section; no bills filed yet is not a failure
+        PAGE["body"] = MEASURES
+        self.write("watch/feeds.csv", f"name,kind,url,match\nBills,measures,{self.url},\n")
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest.md")
+        assert r.returncode == 0, r.stderr
+        digest = self.read("digest.md")
+        assert "### New bills (1)" in digest, digest
+        assert (
+            "- [SB 12: Prohibits school districts from closing schools.]"
+            "(https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/SB12): "
+            "Relating to school closures. Matched: school" in digest
+        ), digest
+        assert "HB 3001" not in digest and "New press releases" not in digest
+        assert "item:https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/HB3001" in self.read(
+            "watch/seen.txt"
+        )
+        PAGE["body"] = b'{"value": []}'
+        r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
+        assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
 
     def test_feed_failure(self):
         self.write("watch/feeds.csv", f"name,kind,url,match\nGone feed,rss,{self.url}/gone,\n")
