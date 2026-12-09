@@ -1511,6 +1511,15 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     ) +
     `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<details class="read-more calc-why"><summary>Why only these weights?</summary>${p.render(
+      `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
+
+- **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
+- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}.
+- **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
+- **The 11% special education limit and the 2.0 limit on a student's combined extra weight** ${ORS}: limits, not weights, and not modelled here.`,
+      "tools/formula-calculator",
+    )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
     `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that makes grants use up the money available. The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
     `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold" aria-live="polite">$0</span><span class="calc-hint">The extra state money needed so no district gets less than the department's estimate.</span></dd></div>` +
@@ -1525,7 +1534,7 @@ The results are our own illustrative calculation, not department figures. Studen
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside the district pages stay at the department's count and get the new ratio too.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
 - **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
-- **Left out.** The 2.0 limit on a student's combined extra weight and the 11% limit on special education students ${ORS}: the counts stay as printed. The union high school (0.2) and elementary-only (minus 0.1) weights ${ORS}, which the department's breakout doesn't print as separate lines ${B}. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
+- **Left out.** The weights and limits under \"Why only these weights?\" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
 - **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}).
 `,
       "tools/formula-calculator",
