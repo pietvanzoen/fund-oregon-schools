@@ -43,7 +43,9 @@ git checkout main && git pull -q && git checkout -b claude/issue-<n>-<short-slug
 ```
 
 Follow `code.md`'s "Before writing" list: read the affected code and list everywhere the change must reach. Least new
-code that fully does the job; tests as `code.md` says. Add an ADR (`adr/README.md`) when you weigh options and pick
+code that fully does the job; tests as `code.md` says, written first: for logic with branches, parsing or money
+figures, write the hand-worked test, run it and see it fail, then write the code (red, green). Site layout and
+trivial changes are exempt; CI's site build covers them. Add an ADR (`adr/README.md`) when you weigh options and pick
 one, and add its row to the table there.
 
 ## 4. Check
@@ -73,7 +75,7 @@ handle the Copilot review threads as it says. Label the PR `enhancement` and `ne
 tools always gets the maintainer's look before merge.
 
 PR body, in this order: **Summary** (what changes for readers or for the archive's workflow, in two or three plain
-sentences); **What changed** (files, briefly); **How it was checked** (commands run, pages looked at, screenshots);
+sentences); **What changed** (files, briefly); **How it was checked** (commands run, which tests you saw fail before the code, pages looked at, screenshots);
 **Reviewer findings** (fixed / not fixed, with why); **For the maintainer** (what to look at before merging);
 `Closes #<n>`; then `code.md`'s closing lines on what was skipped or left unchecked and any risk.
 
