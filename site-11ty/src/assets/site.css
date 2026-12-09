@@ -503,11 +503,11 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 /* formula calculator (/tools/formula-calculator/) */
 .calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
 .calc-field label{display:block;font-weight:600}
-.calc-field input{font:inherit;width:8em;min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
+.calc-field input{font:inherit;width:8em;background:var(--white);color:var(--ink);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
 .calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
-.calc-actions{grid-column:1/-1;margin:0}
-.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0}
+.calc-actions{grid-column:1/-1;margin:0 0 20px}
+.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0 0 20px}
 .calc-summary dt{font-weight:600}
 .calc-summary dd{margin:0}
 .calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
