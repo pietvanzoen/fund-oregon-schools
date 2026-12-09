@@ -35,7 +35,8 @@ budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
 The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
-items (press releases, bills) whose title matches a school-funding keyword and that aren't queued yet, adds archived documents whose text
+press releases and bills that match a school-funding keyword (in the title or description; a bill's catch line or
+"relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
 open). Items it has looked at are listed in `watch/seen.txt`, so each one appears once.
 

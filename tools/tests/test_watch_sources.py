@@ -28,7 +28,9 @@ class Helpers(unittest.TestCase):
             "education stability fund",
             "school",
         ]
-        assert keywords("Relating to the Public Employees Retirement System") == ["public employees retirement system"]
+        assert keywords("Relating to public employee retirement; the Public Employees Retirement System") == [
+            "public employee retirement"
+        ]
 
     def test_rss_items(self):
         items = rss_items(RSS)
@@ -138,10 +140,12 @@ class WatchSources(ArchiveTest):
             "Relating to school closures. Matched: school" in digest
         ), digest
         assert "HB 3001" not in digest and "New press releases" not in digest
+        assert "item:https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/HB3001" in self.read(
+            "watch/seen.txt"
+        )
         PAGE["body"] = b'{"value": []}'
-        self.write("watch/seen.txt", "")
         r = self.run_tool("watch_sources.py", "--out", f"{self.root}/digest2.md")
-        assert r.returncode == 0, r.stderr
+        assert r.returncode == 0 and not os.path.exists(f"{self.root}/digest2.md"), r.stderr
 
     def test_feed_failure(self):
         self.write("watch/feeds.csv", f"name,kind,url,match\nGone feed,rss,{self.url}/gone,\n")

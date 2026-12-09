@@ -44,7 +44,7 @@ KEYWORDS = (
     "forecast",
     "budget",
     "PERS",
-    "Public Employees Retirement System",
+    "public employee retirement",  # bills say "Relating to public employee retirement"
     "QEM",
     "kicker",
 )
@@ -121,7 +121,8 @@ def hearing_items(data, today):
 
 
 def measure_items(data):
-    """(catch line, OLIS overview URL, relating-to clause) per measure in an OData Measures response."""
+    """(catch line, OLIS overview URL, relating-to clause) per measure in an OData Measures response.
+    shortcut: one session per feeds.csv row; add a row for a special session (e.g. 2027S1)."""
     out = []
     for m in json.loads(data)["value"]:
         bill = f"{m['MeasurePrefix']} {m['MeasureNumber']}"

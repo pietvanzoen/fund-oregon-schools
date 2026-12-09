@@ -39,7 +39,10 @@ jobs:
         run: |
           printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
           # GitHub caps a comment at 65,536 characters; the first run on a session's filed bills can pass that
-          split -C 60000 -d digest.md digest-part-
+          split -C 59000 -d digest.md digest-part-
+          for part in digest-part-*; do
+            if [ "$part" != digest-part-00 ]; then sed -i '1i _(continued from the previous comment)_\n' "$part"; fi
+          done
           n=$(gh api "repos/${GITHUB_REPOSITORY}/issues?labels=watch-digest&state=open" --jq '.[0].number // empty')
           for part in digest-part-*; do
             if [ -n "$n" ]; then

@@ -15,6 +15,10 @@ school-funding keywords and aren't already queued, adds versions-log rows whose 
 them to one open `watch-digest` issue. Seen items are kept in `watch/seen.txt`, committed to the repo. Nothing is
 archived from the digest: triage turns items into queue rows, news records or issues by the usual rules (#332).
 
+Amended 2026-12-09: feeds can also be the Legislature's OData queries, for education committee hearings and for
+newly filed bills (`measures`, one session per row). A session's first bills run lists a few hundred, so the
+Action splits a digest across comments under GitHub's size limit.
+
 ## Options weighed
 - **Daily Action, digest issue, seen-list in the repo** (chosen): no model, stdlib only, reaches the sites, and the
   issue is a queue a person or a scheduled session can work through. Costs a small commit on main when something new
