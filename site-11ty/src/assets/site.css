@@ -2,7 +2,7 @@
 DIRECTION C, "Kitchen table" (site-11ty/design/README.md is the spec; the mockups win where it's silent).
 COLOUR  NHS-like blue masthead, grey ground, white cards; yellow only for our interpretation. Light only for now.
 TYPE    Lexend 400-700. 40 / 25 / 19 / 15, 14 for pills and labels; phones 30 / 22 / 17.
-LAYOUT  1040px column; article and a 260px side column from 900px; one column on phones.
+LAYOUT  1320px column, text lines capped at 46rem so tables get the width (#393); article and a 260px side column from 900px; one column on phones.
 */
 :root{color-scheme:light;
   --blue:#005eb8;--deep:#003087;--ink:#212b32;--muted:#4c6272;--ground:#f0f4f5;--white:#fff;
@@ -12,7 +12,7 @@ LAYOUT  1040px column; article and a 260px side column from 900px; one column on
 html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 19px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
 @media(max-width:640px){body{font-size:17px}}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 @media(max-width:640px){.wrap{padding:0 16px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .i{width:1em;height:1em;flex:none;vertical-align:-.15em}
@@ -89,6 +89,7 @@ p{margin:0 0 18px}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:8px}
 .muted{color:var(--muted)}
 code{font-size:.85em;overflow-wrap:anywhere}
 main.narrow article{max-width:46rem}
+main.grid article :is(p,ul,ol,dl,blockquote):not([class]){max-width:46rem}
 main.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 24px;align-items:start}
 main.grid h1{grid-column:1/-1}
 .side{display:flex;flex-direction:column;gap:24px}
@@ -155,6 +156,10 @@ a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
 th{font-weight:600}
+/* phones: decision and position tables stack, one block per row, each value after its column name (#393) */
+@media(max-width:640px){table.stack,.stack tbody,.stack tr,.stack td{display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}
+  .stack td[data-label]::before{content:attr(data-label) ": ";content:attr(data-label) ": "/"";font-weight:600}}
 
 /* person card */
 .person-card{font-size:16px;padding:14px 20px 4px}
@@ -384,6 +389,7 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .page-meta p{margin:0 0 10px}
 .foot{background:var(--white);border-top:4px solid var(--blue);padding:28px 0 24px;font-size:16px}
 .foot .cite{cursor:default;white-space:nowrap}.foot-small{color:var(--muted)}
+.foot p{max-width:46rem}
 .foot-links{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:0 28px;font-weight:500}
 .foot-links li{margin:0}
 .foot-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}

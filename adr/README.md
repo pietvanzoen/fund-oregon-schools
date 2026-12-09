@@ -97,3 +97,4 @@ The concrete signal that should reopen this.
 | [2026-12-06](20261206-2223-line-chart-event-markers.md) | Line charts may mark up to three events on the x axis |
 | [2026-12-09](20261209-0709-nightly-run-for-the-enhancements-queue.md) | The second nightly run works the Enhancements queue, building only issues that leave no open choice |
 | [2026-12-09](20261209-1246-tools-pages-for-calculators.md) | Calculators are tool pages at /tools/, with the formula in one module the build checks |
+| [2026-12-09](20261209-2137-wider-column-for-tables.md) | The page column is 1320px wide with text lines kept at 46rem; decision and position tables stack on phones |

@@ -21,13 +21,33 @@ const jsonl = (p) =>
     .split("\n")
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l));
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// "|" too: escaped text in a Markdown table cell (a chip's data-card id) would otherwise end the cell (#392)
+const esc = (s) => String(s ?? "").replace(/[&<>"'|]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Wide tables scroll inside their own region, which takes keyboard focus, never the page. Each region is named after
 // the heading above it, numbered on repeats, so a screen reader's landmark list can tell them apart.
+// A table after a STACK marker stacks its rows on phones: each cell gets its column name, and roles keep the table
+// semantics that display:block drops.
+const STACK = "<!-- stack -->";
+const stackTable = (t) => {
+  const names = [...t.matchAll(/<th>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  return t
+    .replace("<table>", '<table class="stack" role="table">')
+    .replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">')
+    .replace(/<tr>/g, '<tr role="row">')
+    .replace(/<th>/g, '<th role="columnheader">')
+    .replace(/<tr role="row">([\s\S]*?)<\/tr>/g, (row) => {
+      let i = 0;
+      return row.replace(/<td>/g, () => {
+        const name = names[i++];
+        return `<td role="cell"${name ? ` data-label="${name.replace(/"/g, "&quot;")}"` : ""}>`;
+      });
+    });
+};
 const scrollTables = (html, title) => {
   const seen = {};
   const text = (h) => h[2].replace(/<[^>]+>|\s*\{#[\w-]+\}/g, "").trim();
-  return html.replace(/<table>[\s\S]*?<\/table>/g, (t, at) => {
+  return html.replace(/(<!-- stack -->\s*)?<table>[\s\S]*?<\/table>/g, (all, stack, at) => {
+    const t = stack ? stackTable(all.slice(stack.length)) : all;
     const heads = [...html.slice(0, at).matchAll(/<h([2-6])[^>]*>([\s\S]*?)<\/h\1>/g)];
     const last = heads.pop();
     const h2 = last && last[1] !== "2" ? heads.filter((h) => h[1] === "2").pop() : null;
@@ -1293,14 +1313,14 @@ for (const person of people) {
   let gen = "";
   if (pos.length)
     gen +=
-      `\n\n## Positions on decisions\n\n` +
+      `\n\n## Positions on decisions\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Position", "Venue", "Source"],
         pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
       );
   if (opts.length)
     gen +=
-      `\n\n## Options proposed\n\n` +
+      `\n\n## Options proposed\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Option", "Source"],
         opts.map((r) => [decisionLink(r.decision), esc(r.proposed_on), esc(r.option), r.source]),
@@ -1630,8 +1650,9 @@ pages.push(topicsPage);
 // ------------------------------------------------------------- pages built from the decision files, data and lists
 
 // A Markdown table; cells may hold Markdown and citation tags
-const mdTable = (head, rows) =>
+const mdTable = (head, rows, stack = false) =>
   [
+    ...(stack ? [STACK, ""] : []),
     `| ${head.join(" | ")} |`,
     `|${"---|".repeat(head.length)}`,
     ...rows.map(
@@ -1706,6 +1727,7 @@ function questionRows(qs) {
             o.formality,
             o.source,
           ]),
+        true,
       ),
     );
     const ps = positions.filter((r) => r.decision === id).sort((a, b) => a.date.localeCompare(b.date));
@@ -1724,6 +1746,7 @@ function questionRows(qs) {
             r.venue,
             r.source,
           ]),
+          true,
         ),
       );
     const qs = questions.filter((q) => q.decision === id);
