@@ -92,38 +92,39 @@ The Department of Education's Nov. 16, 2026, estimate of 2026-27 counts $59.2 mi
 first page than its 197 district pages add up to [DER:formula/gap_dollars_2026_11_16], 0.7% of the first page's
 $8.12 billion for districts [DER:formula/gap_share_2026_11_16] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. By our reading, a small part of it pays for the
 Youth Corrections Education Program and the Juvenile Detention Education Program, and most of it is likely money state
-law lets the department set aside until the May 15 payment. No document the archive found shows that the department set
+law lets the department set aside until the May 15 payment. No document the archive found shows that the department sets
 money aside this way.
 
 The first page also counts about 5,088 more weighted students than the district pages' extended weighted enrollment,
-the higher of each district's count for 2026-27 or 2025-26 [DER:formula/gap_admw_2026_11_16] [SRC:legislature/ors/ors327.html]. At the first page's $11,638 per weighted
-student, which is $4,500 times the funding ratio before any teacher experience adjustment [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]
-[DER:formula/base_times_ratio_2026_27], the dollar gap comes to 5,087 weighted students, about
-the same [DER:formula/gap_admw_at_rate_2026_11_16]. By our reading, the department sets the funding ratio, the multiplier that
+the higher of each district's count for 2026-27 or 2025-26 [DER:formula/gap_admw_2026_11_16] [SRC:legislature/ors/ors327.html]. Divided by $11,638, the first page's amount per
+weighted student for the corrections programs, which is $4,500 times the funding ratio with no teacher experience
+adjustment [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]
+[DER:formula/base_times_ratio_2026_27], the $59.2 million gap equals 5,087 weighted
+students, about the same as the 5,088 [DER:formula/gap_admw_at_rate_2026_11_16]. By our reading, the department sets the funding ratio, the multiplier that
 scales the formula to the money available, on the first page's count, so the district pages together get less than the
 first page's amount for districts.
 
-The law funds the two corrections education programs from the State School Fund like districts, by their weighted
+The law gives the two corrections education programs a State School Fund grant on their weighted
 enrollment for the current or prior year, whichever is higher, times the statewide target of $4,500 per weighted student and the
-funding ratio [SRC:legislature/ors/ors327.html]. The first page lists no deduction for them [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. At the weights of 1.5 and 2.0 the department's report
-uses [SRC:ode/grants/2026-08-31_juvenile-justice-education-funding-report.pdf p.10], their enrollment comes to about
+funding ratio [SRC:legislature/ors/ors327.html]. The first page lists no deduction for them [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. At the weights the department's report uses, 1.5 for
+juvenile detention and 2.0 for youth corrections [SRC:ode/grants/2026-08-31_juvenile-justice-education-funding-report.pdf p.10], their enrollment comes to about
 540 weighted students for July 2025 to June 2026 [DER:formula/jj_admw_2025_26]. The July-to-February counts the
 department listed on May 26, 2026, for its 2026-27 allocations come to about 545 [DER:formula/jj_admw_alloc_2026_27].
-Both are our estimates. State law also multiplies youth corrections enrollment by an additional per-student weight
-[SRC:legislature/ors/ors327.html], which our estimates leave out. Both are close to the 600 weighted students not on the district pages in the department's May
+Both are our sums at the report's weights. State law also multiplies youth corrections enrollment by an additional per-student weight
+[SRC:legislature/ors/ors327.html], which these sums leave out. Both are close to the 600 weighted students not on the district pages in the department's May
 2026 estimate of 2025-26 [DER:formula/gap_admw_2026_05_01].
 
 ### A likely reason the gap shrinks during the year
 
-By our reading, most of the gap early in the year is money held back until districts' counts are in, though no
-document confirms it. State law lets the department set aside State School Fund money until the May 15 payment when the districts' estimated
-weighted enrollment adds up to less than the statewide projection [SRC:legislature/ors/ors327.html]. In May it pays each district on the higher of
+By our reading, the gap shrinks because most of it early in the year is money the department holds back until the May
+15 payment. No document the archive found shows that the department sets money aside this way. State law lets the department set aside State School Fund money until the May 15 payment when the districts' estimated
+weighted enrollment adds up to less than the statewide projection [SRC:legislature/ors/ors327.html]. In May the department pays each district on the higher of
 last year's count or the December count, adjusted, and recalculates the funding ratio if the money available for those adjustments is too much or too
 little [SRC:legislature/ors/ors327.html]. By our reading, the rest of the 2026-27 gap, about 4,543 weighted students or $52.9 million
-by our estimate, is that set-aside [DER:formula/gap_rest_admw_2026_27] [DER:formula/gap_rest_dollars_2026_27]. The
+by our estimate, is likely that set-aside [DER:formula/gap_rest_admw_2026_27] [DER:formula/gap_rest_dollars_2026_27]. The
 estimate assumes the corrections programs' 2026-27 weighted enrollment is about the department's allocation counts at
-weights of 1.5 and 2.0. The gap sits inside the first page's amount for districts, which comes after the $20 million
-reserve account and the other amounts the first page takes out before the formula [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
+weights of 1.5 and 2.0. The gap is separate from the $20 million "Reserve Account" and the other amounts the first page
+takes out before the formula: it sits inside the first page's $8.12 billion for districts [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].
 
 The pattern in the department's four estimates of 2025-26, made from June 2025 to May 2026, fits that reading. The gap
 shrank from 3,623 weighted students in June 2025 [DER:formula/gap_admw_2025_06_16] to 2,024 in September
@@ -134,8 +135,7 @@ the department calls the "2nd Period" count [SRC:ode/ssf/2025-26_ssf-estimates_2
 [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1].
 
 November's gap for 2026-27, 5,088 weighted students, is 2.6 times the 1,993 a year earlier
-[DER:formula/gap_admw_nov_2026_vs_nov_2025]. No document the archive found says why it is larger, or confirms that the
-department uses the set-aside this way.
+[DER:formula/gap_admw_nov_2026_vs_nov_2025]. No document the archive found says why it is larger.
 
 ## What the sources say
 
@@ -236,7 +236,7 @@ department uses the set-aside this way.
 - The department's May 1, 2026, estimate of 2025-26 gives, on its first page: district formula revenue $7,816,332,634, "Estimated ADMw" 668,444 and a "YCEP/JDEP amount per ADMw" of $11,154, with ADMr from the "2nd Period" [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1].
 - State law gives the Youth Corrections Education Program and the Juvenile Detention Education Program a State School
   Fund grant equal to their extended ADMw "multiplied by Funding Percentage and further multiplied by Statewide Target
-  per ADMw Grant". Juvenile detention ADMw is ADM times 1.5; youth corrections ADMw is ADM times 2.0 times an
+  per ADMw Grant", which it sets at $4,500. Juvenile detention ADMw is ADM times 1.5; youth corrections ADMw is ADM times 2.0 times an
   additional per-student weight; extended ADMw is the current or prior year's, whichever is greater. The amount is
   adjusted the following year to the programs' actual ADMw [SRC:legislature/ors/ors327.html].
 - State law says that if "the combined estimated level of ADMw" of all school districts "is less than the statewide
