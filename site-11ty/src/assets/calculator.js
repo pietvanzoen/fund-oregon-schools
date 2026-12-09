@@ -11,6 +11,7 @@ const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd
 // colour repeats the sign, never replaces it: blue for a gain, orange for a loss
 const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const trans = model.districts.reduce((s, d) => s + d.trans, 0);
 let sortKey = "name";
 let dir = 1;
 
@@ -30,6 +31,8 @@ function update() {
   );
   const r = calculate(model, next);
   document.getElementById("calc-ratio").textContent = r.ratio.toFixed(9);
+  document.getElementById("calc-ratio-2").textContent = r.ratio.toFixed(9);
+  document.getElementById("calc-base").textContent = usd((model.pot - trans) / r.ratio);
   document.getElementById("calc-hold").textContent = usd(r.holdHarmless);
   const up = r.rows.filter((x) => x.change >= 1).length;
   const down = r.rows.filter((x) => x.change <= -1).length;

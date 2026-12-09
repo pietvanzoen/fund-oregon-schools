@@ -1477,6 +1477,7 @@ for (const v of Object.values(visuals)) {
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+  const trans = model.districts.reduce((s, d) => s + d.trans, 0);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
   const ORS = "[SRC:legislature/ors/ors327.html]";
@@ -1521,9 +1522,24 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that makes grants use up the money available. The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
+    `<div><dt>Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (see The math). The department's: ${model.ratio.toFixed(9)}.</span></dd></div>` +
     `<div><dt>Cost to keep every district at its estimate</dt><dd><span id="calc-hold" aria-live="polite">$0</span><span class="calc-hint">The total stays fixed, so any change, up or down, moves money from some districts to others. This is what the state would add to give every district that loses its estimate back; districts that gain keep the gain.</span></dd></div>` +
     `<div><dt>Districts that gain or lose</dt><dd><span id="calc-moves" aria-live="polite">None</span><span class="calc-hint">A change of $1 or more.</span></dd></div></dl>` +
+    `<h2>The math</h2>` +
+    p.render(
+      `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
+      "tools/formula-calculator",
+    ) +
+    `<table><thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead><tbody class="calc-math">` +
+    `<tr><th scope="row">Money for district formula revenue, 2026-27 (state and local)</th><td>${usd(model.pot)}</td></tr>` +
+    `<tr><th scope="row">Less transportation grants</th><td>−${usd(trans)}</td></tr>` +
+    `<tr><th scope="row">Left for General Purpose Grants</th><td>${usd(model.pot - trans)}</td></tr>` +
+    `<tr><th scope="row">Divided by every weighted student at $4,500, adjusted for teacher experience (including students the department funds outside the district pages)</th><td id="calc-base">${usd((model.pot - trans) / base.ratio)}</td></tr>` +
+    `<tr class="calc-total"><th scope="row">Funding ratio</th><td id="calc-ratio-2">${base.ratio.toFixed(9)}</td></tr></tbody></table>` +
+    p.render(
+      `Then, for each district, the General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Raising a weight adds weighted students, so the divisor grows and the ratio falls for every district.`,
+      "tools/formula-calculator",
+    ) +
     `<h2>District by district</h2><p class="calc-hint">Change per weighted student divides the change by the district's weighted enrollment in the department's estimate.</p>` +
     `<table><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "Department's estimate")}</th><th scope="col">${sort("grant", "This calculation")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Change per weighted student")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table>` +
     p.render(
@@ -1534,7 +1550,7 @@ The results are our own illustrative calculation, not department figures. Studen
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside the district pages stay at the department's count and get the new ratio too.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
 - **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
-- **Left out.** The weights and limits under \"Why only these weights?\" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
+- **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
 - **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}).
 `,
       "tools/formula-calculator",
