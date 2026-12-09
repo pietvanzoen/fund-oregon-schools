@@ -51,12 +51,14 @@ export function checkFormula(model) {
   near(c.grant, 431989.92, 0.005, "C's hand-worked grant");
   near(run.holdHarmless, 68010.08, 0.005, "the hand-worked hold-harmless cost");
 
-  // Invariants on the real data, at a few changed weights: formula revenue still uses the whole pot, and the
-  // hold-harmless cost is never negative
+  // Invariants on the real data, at a few changed weights: formula revenue still uses the whole pot, the
+  // hold-harmless cost is never negative, and a district ODE gives $0 stays at $0
   for (const w of [{ el: 1 }, { poverty: 0.5 }, { sped: 0.5 }, { pregnant_parenting: 0, el: 0.75 }]) {
     const r = calculate(model, { ...model.weights, ...w });
     near(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${JSON.stringify(w)}`);
     if (r.holdHarmless < 0) throw new Error(`formula calculator: negative hold-harmless cost at ${JSON.stringify(w)}`);
+    for (const x of r.rows)
+      if (x.ode <= 0 && x.grant !== 0) throw new Error(`formula calculator: ${x.name} left $0 at ${JSON.stringify(w)}`);
   }
   return base;
 }

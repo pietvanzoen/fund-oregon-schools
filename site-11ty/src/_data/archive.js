@@ -1542,14 +1542,14 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain" aria-live="polite">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
-    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold" aria-live="polite">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>. If the state spent this much more, on top of the formula, no district would get less than the department's estimate.</span></dd></div>` +
-    `<div><dt>${icon("divide", "i calc-i")}Funding ratio</dt><dd><span id="calc-ratio" aria-live="polite">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (<a href="#the-math">see The math</a>). The department's: ${model.ratio.toFixed(9)}.</span></dd></div></dl>` +
-    `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. The increase and the reduction can differ a little, because students funded outside the district pages and districts with a $0 grant share the total but aren't in the table. Counts include changes of $1 or more.</p>` +
+    `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
+    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>. If the state spent this much more, on top of the formula, no district would get less than the department's estimate.</span></dd></div>` +
+    `<div><dt>${icon("divide", "i calc-i")}Funding ratio</dt><dd><span id="calc-ratio">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (<a href="#the-math">see The math</a>). The department's: ${model.ratio.toFixed(9)}.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. The increase and the reduction can differ a little: students funded outside the district pages share the total too, and a district the department gives a $0 grant stays at $0 whatever its formula amount does. Counts include changes of $1 or more.</p>` +
     `<h2>District by district</h2>` +
     p
       .render(
-        "2026-27 estimate is the department's Nov. 16, 2026 estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. Per ADMw divides the change by the district's ADMw, its weighted enrollment, in the 2026-27 estimate.",
+        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +

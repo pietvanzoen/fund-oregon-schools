@@ -20,8 +20,10 @@ export function calculate({ pot, ratio, weights, districts }, next) {
   const rows = districts.map((d, i) => {
     const gpg = d.target * exts[i] * newRatio;
     formulaRevenue += gpg + d.trans;
-    const grant = Math.max(0, gpg + d.trans - d.local);
-    const ode = Math.max(0, d.ssf);
+    // ODE prints a $0-grant district's local revenue capped at its formula revenue (#358 review), so its real local
+    // revenue is higher and covers any rise: it stays at $0
+    const grant = d.ssf > 0 ? Math.max(0, gpg + d.trans - d.local) : 0;
+    const ode = d.ssf;
     holdHarmless += Math.max(0, ode - grant);
     return {
       id: d.id,

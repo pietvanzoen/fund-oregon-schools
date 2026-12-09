@@ -100,7 +100,7 @@ article>.box+h2{margin-top:16px}
 
 /* cards */
 .box{background:var(--white);border-radius:12px;padding:20px 24px 4px}
-.box:not(.box-short)::after{content:"";display:block;margin-top:18px} /* collapses with the last child's bottom margin, so every card ends with at least 18px of room plus its padding, whatever it ends with */
+.box:not(.box-short,p)::after{content:"";display:block;margin-top:18px} /* collapses with the last child's bottom margin, so every card ends with at least 18px of room plus its padding, whatever it ends with */
 .box>h2:first-child{margin-top:0;display:flex;align-items:center;gap:10px}
 .box .h-icon{width:26px;height:26px;color:var(--blue)}
 .box-note{font-size:15px;color:var(--muted);margin:-8px 0 16px}
@@ -444,7 +444,7 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 article{overflow-wrap:break-word}
 .print-notes,.print-src{display:none}
 /* Print: page content only, in black on white; chart fills kept, citation chips as numbered notes (card.js), adr/20261205-0510-print-stylesheet.md */
-@media print{
+@media print{.box::after{display:none}
 @page{margin:15mm 14mm}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
 .skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search{display:none!important}
@@ -507,12 +507,14 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
 
 /* formula calculator (/tools/formula-calculator/) */
-.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
-.calc-field label{display:block;font-weight:600}
+.calc-field{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} /* a list, one weight a row: name and hint left, box right */
+.calc-field:first-child{padding-top:0}
+.calc-field label{grid-column:1;font-weight:600}.calc-field input{grid-column:2;grid-row:1/3}.calc-field .calc-hint{grid-column:1}.calc-field .calc-error{grid-column:1/-1}
+@media(max-width:640px){.calc-field{grid-template-columns:1fr}.calc-field input{grid-column:1;grid-row:auto}}
 .calc-field input{font:inherit;width:8em;background:var(--white);color:var(--ink);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
 .calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
-.calc-actions{grid-column:1/-1;margin:0 0 20px}
+.calc-actions{margin:16px 0 20px}
 .calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0 0 16px}
 .calc-summary dt{font-weight:600}.calc-summary dt .i{margin-right:6px;stroke-width:2.5}.calc-i{color:var(--muted)}.calc-i-up{color:var(--blue)}.calc-i-down{color:#b35900}
 .calc-summary dd{margin:0}

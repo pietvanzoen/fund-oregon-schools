@@ -15,17 +15,23 @@ const trans = model.districts.reduce((s, d) => s + d.trans, 0);
 let sortKey = "name";
 let dir = 1;
 
-function update() {
+let said;
+
+// shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
+function update(shout = false) {
   // an empty or out-of-range box keeps current law's weight for that line, and says so
   const next = Object.fromEntries(
     KEYS.map((k) => {
       const v = input(k).valueAsNumber;
       const ok = Number.isFinite(v) && v >= 0 && v <= 3;
-      if (ok) input(k).removeAttribute("aria-invalid");
-      else input(k).setAttribute("aria-invalid", "true");
-      document.getElementById(`w-${k}-error`).textContent = ok
-        ? ""
-        : `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+      if (ok) {
+        input(k).removeAttribute("aria-invalid");
+        document.getElementById(`w-${k}-error`).textContent = "";
+      } else if (shout) {
+        input(k).setAttribute("aria-invalid", "true");
+        document.getElementById(`w-${k}-error`).textContent =
+          `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+      }
       return [k, ok ? v : model.weights[k]];
     }),
   );
@@ -34,12 +40,19 @@ function update() {
   document.getElementById("calc-ratio-2").textContent = r.ratio.toFixed(9);
   document.getElementById("calc-base").textContent = usd((model.pot - trans) / r.ratio);
   document.getElementById("calc-hold").textContent = usd(r.holdHarmless);
-  const up = r.rows.filter((x) => x.change >= 1);
+  const gain = r.rows.reduce((t, x) => t + Math.max(0, x.change), 0);
+  const up = r.rows.filter((x) => x.change >= 1).length;
   const down = r.rows.filter((x) => x.change <= -1).length;
   const n = (k, more) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${more}`;
-  document.getElementById("calc-gain").textContent = usd(up.reduce((t, x) => t + x.change, 0));
-  document.getElementById("calc-up").textContent = n(up.length, "more");
+  document.getElementById("calc-gain").textContent = usd(gain);
+  document.getElementById("calc-up").textContent = n(up, "more");
   document.getElementById("calc-down").textContent = n(down, "less");
+  // one spoken summary, once typing pauses, in place of three bare live numbers
+  clearTimeout(said);
+  said = setTimeout(() => {
+    document.getElementById("calc-say").textContent =
+      `Increased funding ${usd(gain)}, ${n(up, "more")}. Reduced funding ${usd(r.holdHarmless)}, ${n(down, "less")}. Funding ratio ${r.ratio.toFixed(4)}.`;
+  }, 600);
   const q = document.getElementById("calc-filter").value.trim().toLowerCase();
   const rows = r.rows
     .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
@@ -66,9 +79,11 @@ for (const b of heads)
     b.parentElement.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
     update();
   });
-box.addEventListener("input", update);
-document.getElementById("calc-filter").addEventListener("input", update);
+box.addEventListener("input", () => update());
+box.addEventListener("change", () => update(true));
+document.getElementById("calc-filter").addEventListener("input", () => update());
 document.getElementById("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) input(k).value = model.weights[k];
-  update();
+  update(true);
 });
+update(true); // a browser can restore changed weights on back or reload
