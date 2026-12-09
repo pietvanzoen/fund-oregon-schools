@@ -10,7 +10,7 @@ options below on #393 on 2026-12-09, from a measured survey of every table at 12
 
 ## Decision
 `.wrap` is capped at 1320px. Prose in the article column (`p`, `ul`, `ol`, `dl`, `blockquote` without a class) stays at
-46rem, so lines read as before and tables, charts and tiles use the extra width. On phones (640px and narrower), the
+46rem, so lines read as before (footer text too); tables, charts and their captions and tiles use the extra width. On phones (640px and narrower), the
 generated decision and position tables (options and "Who stands where" on /decisions/, "Positions on decisions" and
 "Options proposed" on people pages) show one block per row, each value after its column name; other tables still scroll.
 
