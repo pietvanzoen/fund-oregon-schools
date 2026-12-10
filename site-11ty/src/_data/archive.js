@@ -2104,7 +2104,7 @@ ${mdTable(
   }
   const li = (t) => `<li>${t}</li>`;
   // Newest first within each publisher; a document with no date goes last
-  const date = (p) => manifest[p].date || srcInfo[p]?.date || "";
+  const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
   const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
   const when = (d) => (d.length === 10 ? apDate(d) : d.length === 7 ? apMonth(d) : d);
   const html = [

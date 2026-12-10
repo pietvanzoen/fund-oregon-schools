@@ -18,7 +18,12 @@
         if (!li.hidden) n++;
       }
       // a section with no matches goes, and so does one with no list (the Portland archive note)
-      for (const s of sections) s.hidden = q !== "" && !s.querySelector("li:not([hidden])");
+      for (const s of sections) {
+        s.hidden = q !== "" && !s.querySelector("li:not([hidden])");
+        // its "On this page" link goes with it
+        const link = document.querySelector(`.side-top a[href="#${s.getAttribute("aria-labelledby")}"]`);
+        if (link) link.parentElement.hidden = s.hidden;
+      }
       count.textContent = q ? `${n} of ${items.length} shown` : "";
     }, 250);
   });
