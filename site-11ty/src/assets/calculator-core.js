@@ -116,8 +116,8 @@ export const exampleHtml = (steps) =>
 export const view = (rows, mode) =>
   mode === "formula"
     ? rows.map((x) => {
-        const change = x.formula - x.odeFormula;
-        return { ...x, ode: x.odeFormula, grant: x.formula, change, perWeighted: change / x.ext };
+        const change = x.total - x.odeTotal;
+        return { ...x, ode: x.odeTotal, grant: x.total, change, perWeighted: change / x.ext };
       })
     : rows;
 

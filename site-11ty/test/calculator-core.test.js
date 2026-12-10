@@ -214,7 +214,7 @@ describe("balance", () => {
 });
 
 describe("view", () => {
-  const rows = [{ id: "1", ode: 0, grant: 300, change: 300, perWeighted: 30, ext: 10, odeFormula: 1000, formula: 1100 }];
+  const rows = [{ id: "1", ode: 0, grant: 300, change: 300, perWeighted: 30, ext: 10, odeTotal: 1000, total: 1100 }];
   it("leaves the state grant view alone", () => assert.equal(view(rows, "grant"), rows));
   it("shows formula revenue, state plus local, in the same columns", () => {
     const [x] = view(rows, "formula");

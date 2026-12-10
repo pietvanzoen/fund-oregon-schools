@@ -110,9 +110,10 @@ describe("a $0 district whose formula amount passes its local revenue before ODE
       run.zeroTaken + run.outsideTaken,
     );
   });
-  it("carries formula revenue, state plus local, before and after", () => {
-    near(run.rows[0].odeFormula, 10000);
-    near(run.rows[0].formula, 12000);
-    near(run.rows[1].formula, 8000);
+  it("carries the state grant plus local revenue before the cap, before and after", () => {
+    near(run.rows[0].odeTotal, 11000); // $0 + 11,000: its 10,000 formula amount would understate it
+    near(run.rows[0].total, 12000);
+    near(run.rows[1].odeTotal, 10000);
+    near(run.rows[1].total, 8000);
   });
 });

@@ -23,7 +23,8 @@ export function calculate({ pot, ratio, weights, districts }, next) {
     formulaRevenue += gpg + d.trans;
     // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
     // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
-    const grant = Math.max(0, gpg + d.trans - (d.local - (d.adj ?? 0)));
+    const local = d.local - (d.adj ?? 0);
+    const grant = Math.max(0, gpg + d.trans - local);
     const ode = d.ssf;
     holdHarmless += Math.max(0, ode - grant);
     return {
@@ -37,8 +38,9 @@ export function calculate({ pot, ratio, weights, districts }, next) {
       admw: exts[i],
       gpg,
       ext: d.ext,
-      odeFormula: d.target * d.ext * ratio + d.trans,
-      formula: gpg + d.trans,
+      // state grant plus local revenue before ODE's cap: what the district has in all, before and after
+      odeTotal: ode + local,
+      total: grant + local,
     };
   });
   // What the shares outside the table give up (negative: take more), so the districts' changes add up: their sum is
