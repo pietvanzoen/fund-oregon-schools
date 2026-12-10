@@ -15,13 +15,13 @@ export default function (cfg) {
   const CONTACT = "hello@oregonedtrail.org";
   const CONTACT_ENCODED = [...CONTACT].map((c) => `&#${c.charCodeAt(0)};`).join("");
   cfg.addTransform("encode-contact", function (html) {
-    if (!this.page.outputPath?.endsWith(".html")) return html;
+    if (!String(this.page.outputPath).endsWith(".html")) return html; // false for a page not written (cards outside CI)
     return html.replaceAll(CONTACT, CONTACT_ENCODED);
   });
 
   if (PREVIEW)
     cfg.addTransform("relative-links", function (html) {
-      if (!this.page.outputPath?.endsWith(".html")) return html;
+      if (!String(this.page.outputPath).endsWith(".html")) return html; // false for a page not written (cards outside CI)
       const depth = this.page.url
         .replace(/[^/]*$/, "")
         .split("/")
@@ -45,7 +45,11 @@ export default function (cfg) {
           return;
         }
         if (!p.endsWith(".html")) return;
-        for (const [, href] of fs.readFileSync(p, "utf8").matchAll(/href="([^"#]+)/g)) {
+        // og:image names the page's link-preview card by its full address; cards exist only in CI builds (og.11ty.js)
+        const html = fs.readFileSync(p, "utf8").replace(/(og:image" content=")https:\/\/oregonedtrail\.org/, "$1");
+        for (const [, href] of html.matchAll(
+          process.env.CI ? /(?:href|og:image" content)="([^"#]+)/g : /href="([^"#]+)/g,
+        )) {
           if (/^(https?:|mailto:|\/\/)/.test(href)) continue;
           const target = href.startsWith("/") ? path.join(out, href) : path.join(path.dirname(p), href);
           const file = /\.\w+$/.test(target) ? target : path.join(target, "index.html");

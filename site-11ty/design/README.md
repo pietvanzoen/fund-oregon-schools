@@ -67,6 +67,15 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
 - From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
   for a commissioned set; swap the paths in `icons.js` and keep the names.
 
+## Link-preview cards
+
+Every indexable page names a 1200x630 PNG in `og:image`, drawn at build time by `src/_includes/og-card.js`
+(`adr/20261210-2213-link-preview-cards-at-build-time.md`). Home: the mark, site name, tagline and the home description
+on Blue. Other pages: a Blue masthead bar (mark, name, tagline), the page's kind as a pill (Topic, Guide, Chart,
+Diagram, Term, Person, Tool), the title in Ink at 64, 54 or 46px by length (three lines at most), and the page's
+address in Muted at the foot, on Ground. No figures or stances on cards. The fonts in `src/_includes/fonts/` are Lexend v26 static TTFs from Google Fonts (`fonts.gstatic.com/s/lexend/v26/`, SIL Open Font License in `OFL.txt`). Cards are drawn only in CI; preview them locally with `CI=1 npx eleventy`. Check a change at 400px wide, about the size
+Slack and iMessage show them.
+
 ## Page structure
 
 Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header bar, white body, 21px text) from the
