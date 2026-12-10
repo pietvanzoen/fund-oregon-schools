@@ -155,7 +155,7 @@ const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
 const termCard = (g) => ({
   kind: g.kind === "acronym" ? "Abbreviation" : "Term",
-  icon: "abbr",
+  icon: "term",
   title: termTitle(g),
   url: `/glossary/${termSlug(g.term)}/`,
   lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -217,7 +217,7 @@ for (const f of guideFiles) {
   const summary = String(data.summary || "").trim();
   entities[`guide:${f.slice(0, -3)}`] = {
     kind: "Guide",
-    icon: "topic",
+    icon: "guide",
     title: (text.match(/^# (.+)$/m)?.[1] ?? f).trim(),
     url: `/guides/${f.slice(0, -3)}/`,
     lines: [summary],
@@ -235,7 +235,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
     g.kind === "acronym"
       ? {
           kind: "Abbreviation",
-          icon: "abbr",
+          icon: "term",
           title: g.full_name || g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip],
@@ -244,7 +244,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
         }
       : {
           kind: "Term",
-          icon: "abbr",
+          icon: "term",
           title: g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -268,7 +268,7 @@ const visuals = Object.fromEntries(
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
     kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
-    icon: "calc",
+    icon: v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart",
     title: v.title,
     url: `/visuals/${v.id}/`,
     lines: [v.description],
@@ -1141,7 +1141,7 @@ class Page {
         title: "",
         lines: [],
         items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
-        icon: same ? cards[0].icon : "doc",
+        icon: same ? cards[0].icon : "stack",
         cls: same ? cards[0].cls : "src",
         count: cards.length,
         label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
@@ -1288,6 +1288,17 @@ function numberTiles(text) {
 }
 
 // The topic file's sections as cards; ids stay the same, headings say what each one is
+// A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary)
+const PAGE_ICON = {
+  glossary: "term",
+  questions: "question",
+  decisions: "decision",
+  guides: "guide",
+  visuals: "chart",
+  who: "person",
+};
+const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+
 const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
@@ -1554,7 +1565,7 @@ The results are our own illustrative calculation, not department figures. Studen
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
     `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
     `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>.</span></dd></div>` +
-    `<div><dt>${icon("scales", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced.</span></dd></div>` +
+    `<div><dt>${icon("diff", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced.</span></dd></div>` +
     `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span id="calc-ratio-diff" class="calc-delta">Same as current law</span><span class="calc-hint">$4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
     `<div class="calc-notes"><div class="calc-where"><p><strong>Where the difference goes.</strong> Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, whose local taxes cover a change in their formula amount until it passes them. What they lose, other districts gain, and the other way round.</p><div id="calc-balance">${balanceHtml(bal.items)}</div></div>` +
     `<p><strong>Reduced funding</strong> is also a cost: if the state spent this much more, on top of the formula, no district would get less than the department's estimate.</p>` +
@@ -1736,13 +1747,15 @@ const answerLinks = (a) =>
     .split(/;\s*/)
     .map((x) => `\`${x}\``)
     .join(", ");
+// A closed-set label (option kind, status) as a text pill: the word is the cue, no icon or colour
+const pill = (t) => `<span class="pill">${esc(t[0].toUpperCase() + t.slice(1))}</span>`;
 const knownSoFar = (q) => (q.status === "open" && q.answer ? ` · what's known so far: ${answerLinks(q.answer)}` : "");
 
 function questionRows(qs) {
   const status = (q) =>
     q.status === "answered" && q.answer
-      ? `answered: ${answerLinks(q.answer)}`
-      : q.status + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
+      ? `${pill("answered")} ${answerLinks(q.answer)}`
+      : pill(q.status) + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
   return mdTable(
     ["Question", "Asked by", "Needed by", "Status"],
     qs.map((q) => [q.question, q.asked_by, q.needed_by || "no date", status(q)]),
@@ -1757,7 +1770,7 @@ function questionRows(qs) {
     const d = decisions[id];
     if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
     n++;
-    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${d.status} ${d.source}`];
+    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${pill(d.status)} ${d.source}`];
     if (d.outcome) out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
     out.push(
       "",
@@ -1768,7 +1781,7 @@ function questionRows(qs) {
         options
           .filter((o) => o.decision === id)
           .map((o) => [
-            o.kind,
+            pill(o.kind),
             o.option,
             o.proposed_by ? o.proposed_by.split(/;\s*/).map(actor).join(", ") : "—",
             o.proposed_on || "—",
@@ -2183,7 +2196,7 @@ for (const p of pages) {
       .sort((a, b) => a.title.localeCompare(b.title))
       .map(
         (b) =>
-          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(entities[b.id]?.icon || (b.id.startsWith("glossary:") ? "abbr" : "topic"))}<span>${esc(b.title)}</span></a></li>`,
+          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(b.id))}<span>${esc(b.title)}</span></a></li>`,
       )
       .join("")}</ul></section>`;
   if (p.terms.size) {
@@ -2205,7 +2218,7 @@ for (const p of pages) {
     p.card(
       b.id,
       entities[b.id] ||
-        (b.term && termCard(b.term)) || { kind: "Page", icon: "topic", title: b.title, url: b.url, lines: [] },
+        (b.term && termCard(b.term)) || { kind: "Page", icon: pageIcon(b.id), title: b.title, url: b.url, lines: [] },
     );
   if (p.boxes)
     // each section of a generated page is a white card; the text before the first one stays as the intro
@@ -2241,7 +2254,7 @@ function pageMeta(files) {
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TAGLINE = "Following the money behind Oregon's schools.";
-const START_ICONS = ["decide", "dollar", "scales", "target"]; // START.md's four entry points, in order
+const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 function buildHome() {
