@@ -1,55 +1,85 @@
 // The State School Fund formula's first stage at a fixed total (ORS 327.013, 327.011), for the formula calculator
 // (#358). The page imports it to recalculate, and the site build imports it to check it against ODE's printed grants.
+// Each step below is one line of the formula; the names follow "The math" on the calculator page.
 export const KEYS = ["sped", "el", "poverty", "pregnant_parenting"];
 
-// model: { pot, ratio, weights, districts }; each district carries ODE's printed extended ADMw (ext), both years'
-// ADMw (cur, prior), its students per weight (counts.cur, counts.prior), target per ADMw, transportation grant,
-// local revenue and printed grant (ssf). next: the weights to try.
-export function calculate({ pot, ratio, weights, districts }, next) {
-  const trans = districts.reduce((s, d) => s + d.trans, 0);
+const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
+
+// ADMw added to one year's count when the weights change:
+//   added ADMw = for each group, its students × (new weight − ODE's weight)
+function addedAdmw(students, odeWeights, newWeights) {
+  return sum(KEYS, (k) => students[k] * (newWeights[k] - odeWeights[k]));
+}
+
+// Extended ADMw = the larger of this year's ADMw and last year's.
+// It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
+// figure also holds charter school blocks the two years' ADMw leave out).
+function extendedAdmw(district, odeWeights, newWeights) {
+  const admwThisYear = district.cur + addedAdmw(district.counts.cur, odeWeights, newWeights);
+  const admwLastYear = district.prior + addedAdmw(district.counts.prior, odeWeights, newWeights);
+  return district.ext + Math.max(admwThisYear, admwLastYear) - Math.max(district.cur, district.prior);
+}
+
+// One district at the new funding ratio:
+//   General Purpose Grant = target per ADMw × extended ADMw × funding ratio
+//   grant = General Purpose Grant + transportation grant − local revenue, never less than $0
+function districtGrant(district, extAdmw, fundingRatio) {
+  const generalPurposeGrant = district.target * extAdmw * fundingRatio;
+  // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
+  // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
+  const localRevenue = district.local - (district.adj ?? 0);
+  const grant = Math.max(0, generalPurposeGrant + district.trans - localRevenue);
+  const odeGrant = district.ssf;
+  return {
+    id: district.id,
+    name: district.name,
+    county: district.county,
+    ode: odeGrant,
+    grant,
+    change: grant - odeGrant,
+    perWeighted: (grant - odeGrant) / district.ext,
+    admw: extAdmw,
+    gpg: generalPurposeGrant,
+    ext: district.ext,
+    // state grant plus local revenue before ODE's cap: what the district has in all, before and after
+    odeTotal: odeGrant + localRevenue,
+    total: grant + localRevenue,
+  };
+}
+
+// model: { pot, ratio, weights, districts }, with ODE's total, funding ratio and weights; each district carries ODE's
+// printed extended ADMw (ext), both years' ADMw (cur, prior), its students per weight (counts.cur, counts.prior),
+// target per ADMw, transportation grant (trans), local revenue, Revenue Adjustment (adj) and printed grant (ssf).
+// newWeights: the weights to try.
+export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights) {
+  // Money for General Purpose Grants = the formula's total − transportation grants
+  const transportation = sum(districts, (d) => d.trans);
+  const forGeneralPurpose = pot - transportation;
+
   // ODE's ratio also funds weighted students outside the district pages (#367): their count is held, not their dollars
-  const outside = (pot - trans) / ratio - districts.reduce((s, d) => s + d.target * d.ext, 0);
-  const exts = districts.map((d) => {
-    const extra = (y) => KEYS.reduce((s, k) => s + d.counts[y][k] * (next[k] - weights[k]), 0);
-    // Start from ODE's printed figure so ODE's own weights give it back exactly
-    return d.ext + Math.max(d.cur + extra("cur"), d.prior + extra("prior")) - Math.max(d.cur, d.prior);
-  });
-  const weighted = districts.reduce((s, d, i) => s + d.target * exts[i], 0) + outside;
-  const newRatio = (pot - trans) / weighted;
-  let holdHarmless = 0;
-  let formulaRevenue = 0;
-  const rows = districts.map((d, i) => {
-    const gpg = d.target * exts[i] * newRatio;
-    formulaRevenue += gpg + d.trans;
-    // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
-    // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
-    const local = d.local - (d.adj ?? 0);
-    const grant = Math.max(0, gpg + d.trans - local);
-    const ode = d.ssf;
-    holdHarmless += Math.max(0, ode - grant);
-    return {
-      id: d.id,
-      name: d.name,
-      county: d.county,
-      ode,
-      grant,
-      change: grant - ode,
-      perWeighted: (grant - ode) / d.ext,
-      admw: exts[i],
-      gpg,
-      ext: d.ext,
-      // state grant plus local revenue before ODE's cap: what the district has in all, before and after
-      odeTotal: ode + local,
-      total: grant + local,
-    };
-  });
+  //   outside = money for General Purpose Grants ÷ ODE's funding ratio − the districts' target per ADMw × extended ADMw
+  const outside = forGeneralPurpose / odeRatio - sum(districts, (d) => d.target * d.ext);
+
+  // Funding ratio = money for General Purpose Grants ÷ every weighted student at its target per ADMw
+  const extAdmw = districts.map((d) => extendedAdmw(d, odeWeights, newWeights));
+  const weighted = sum(districts, (d, i) => d.target * extAdmw[i]) + outside;
+  const fundingRatio = forGeneralPurpose / weighted;
+
+  const rows = districts.map((d, i) => districtGrant(d, extAdmw[i], fundingRatio));
+
+  // Formula revenue = General Purpose Grants + transportation grants
+  const formulaRevenue = sum(rows, (x, i) => x.gpg + districts[i].trans);
+  // Hold-harmless cost = what every district losing money loses
+  const holdHarmless = sum(rows, (x) => Math.max(0, x.ode - x.grant));
+
   // What the shares outside the table give up (negative: take more), so the districts' changes add up: their sum is
   // outsideTaken + zeroTaken, less any grant that stops at $0 and the baseline's rounding to ODE's printed grants
-  const outsideTaken = outside * (ratio - newRatio);
-  const zeroTaken = districts.reduce(
-    // $0 districts: the part of their formula change their local taxes cover, less any grant they now get
-    (t, d, i) => (d.ssf > 0 ? t : t + d.target * (d.ext * ratio - exts[i] * newRatio) + rows[i].grant),
-    0,
+  //   outside students: their count × (ODE's funding ratio − the new one)
+  const outsideTaken = outside * (odeRatio - fundingRatio);
+  //   $0-grant districts: the part of their formula change their local taxes cover, less any grant they now get
+  const zeroTaken = sum(districts, (d, i) =>
+    d.ssf > 0 ? 0 : d.target * (d.ext * odeRatio - rows[i].admw * fundingRatio) + rows[i].grant,
   );
-  return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, outsideTaken, zeroTaken, rows };
+
+  return { ratio: fundingRatio, weighted, outside, formulaRevenue, holdHarmless, outsideTaken, zeroTaken, rows };
 }
