@@ -525,6 +525,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-table th,.calc-table td{padding-right:12px}.calc-table :is(th,td):last-child{padding-right:8px}.calc-table th{vertical-align:bottom}.calc-table th:nth-child(n+3),.calc-table th:nth-child(n+3) .calc-sort{text-align:right}
 .calc-table :is(thead th:first-child,tbody th){position:sticky;left:0;z-index:1;background:var(--white);box-shadow:inset -1px 0 var(--line)} /* the district stays in view while the numbers scroll sideways on a phone */
 @media(max-width:640px){.calc-table tbody th{font-size:14px;line-height:1.3;min-width:6.5em;max-width:8em}}
+.calc-table :is(th,td):nth-child(2){padding-left:12px} /* clear of the pinned column's line */
 [aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
 [aria-sort=descending] .calc-sort::after{content:" ▼"/""}
 #calc-rows .calc-up{background:#e8f1fa;color:var(--deep)}
