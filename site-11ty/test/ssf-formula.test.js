@@ -2,7 +2,7 @@
 // (src/_includes/formula-check.js) still checks the real data against ODE's printed grants.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { calculate } from "../src/assets/ssf-formula.js";
+import { addedAdmw, calculate, districtGrant, extendedAdmw, sum } from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0 };
@@ -115,5 +115,57 @@ describe("a $0 district whose formula amount passes its local revenue before ODE
     near(run.rows[0].total, 12000);
     near(run.rows[1].odeTotal, 10000);
     near(run.rows[1].total, 8000);
+  });
+});
+
+describe("sum", () => {
+  it("adds each item's value", () => assert.equal(sum([2, 3, 4], (x) => x * 10), 90));
+  it("passes each item's position", () => assert.equal(sum(["a", "b", "c"], (_, i) => i), 3));
+  it("is 0 for no items", () => assert.equal(sum([], (x) => x), 0));
+});
+
+describe("addedAdmw", () => {
+  const students = { sped: 10, el: 20, poverty: 40, pregnant_parenting: 2 };
+  it("adds each group's students times its change in weight", () =>
+    // sped 10 x 0 + el 20 x 0.5 + poverty 40 x 0.25 + pregnant and parenting 2 x -1 = 18
+    near(addedAdmw(students, LAW, { sped: 1, el: 1, poverty: 0.5, pregnant_parenting: 0 }), 18));
+  it("is 0 at ODE's own weights", () => assert.equal(addedAdmw(students, LAW, LAW), 0));
+});
+
+describe("extendedAdmw", () => {
+  // ADMw 100 this year, 110 last year; ODE prints 112 (2 from a charter school block outside the two years' ADMw)
+  const district = (elThisYear, elLastYear) => d("X", 4500, 112, 100, 110, elThisYear, elLastYear, 0, 0, 0);
+  it("gives back ODE's printed figure at ODE's weights", () => assert.equal(extendedAdmw(district(40, 0), LAW, LAW), 112));
+  it("moves with this year when this year becomes the larger", () =>
+    // 40 learners at +0.5: this year 120 beats last year's 110, so 112 + 120 - 110 = 122
+    near(extendedAdmw(district(40, 0), LAW, { ...LAW, el: 1 }), 122));
+  it("stays with last year while last year is still the larger", () =>
+    // 10 learners at +0.5: this year 105, last year 110, so 112 + 110 - 110 = 112
+    near(extendedAdmw(district(10, 0), LAW, { ...LAW, el: 1 }), 112));
+  it("adds to last year's count when the change is in last year's students", () =>
+    // 20 learners last year at +0.5: last year 120, so 112 + 120 - 110 = 122
+    near(extendedAdmw(district(0, 20), LAW, { ...LAW, el: 1 }), 122));
+});
+
+describe("districtGrant", () => {
+  // target 5,000 x extended ADMw 10 x funding ratio 0.9 = General Purpose Grant 45,000; transportation grant 2,000
+  it("pays General Purpose Grant plus transportation less local revenue", () => {
+    const row = districtGrant(d("G", 5000, 8, 8, 8, 0, 0, 2000, 30000, 15000), 10, 0.9);
+    near(row.gpg, 45000);
+    near(row.grant, 17000); // 45,000 + 2,000 - 30,000
+    near(row.change, 2000); // against ODE's 15,000
+    near(row.perWeighted, 250); // 2,000 / ODE's extended ADMw 8
+    near(row.odeTotal, 45000); // 15,000 + 30,000
+    near(row.total, 47000); // 17,000 + 30,000
+    assert.equal(row.admw, 10);
+  });
+  it("never pays less than $0", () =>
+    // 45,000 + 2,000 - 50,000 = -3,000, so $0
+    assert.equal(districtGrant(d("H", 5000, 8, 8, 8, 0, 0, 2000, 50000, 0), 10, 0.9).grant, 0));
+  it("uses local revenue before ODE's cap", () => {
+    // printed local 40,000 with a Revenue Adjustment of -5,000: 45,000 before the cap; 45,000 + 2,000 - 45,000 = 2,000
+    const row = districtGrant(d("I", 5000, 8, 8, 8, 0, 0, 2000, 40000, 0, -5000), 10, 0.9);
+    near(row.grant, 2000);
+    near(row.odeTotal, 45000);
   });
 });
