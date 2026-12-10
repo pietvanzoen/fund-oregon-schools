@@ -125,6 +125,7 @@ span.analysis{background:var(--think);border-radius:6px;padding:2px 6px;box-deco
 button.cite{font-family:inherit;cursor:pointer}
 .cite-n{margin-left:3px;font-size:12px;font-weight:600}
 .cite-w,.cite-w .cite{white-space:nowrap}
+.pill{display:inline-block;font-size:14px;line-height:1.3;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--ink);white-space:nowrap} /* option kinds, status: text only */
 .cite-num{display:none} /* print-only note numbers (card.js) */
 #card [hidden]{display:none!important}
 .card-item{border-top:1px solid #dde3e8;padding-top:8px;margin-top:8px}.card-item p{margin:0}.card-item-title{font-weight:600}.card-item+.card-item{margin-top:8px}

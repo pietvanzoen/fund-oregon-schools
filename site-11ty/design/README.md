@@ -34,6 +34,11 @@ Pills by kind (background / border / text). Kinds differ by icon and word first;
 - News: `#f3ecfa` / `#d6c3ea` / `#4a2a7a`, newspaper icon
 - Our sum or estimate: `#fff4cc` / `#e8d48a` / `#4d3d00`, calculator icon
 - Recording: same as document, video icon
+- Other archive: same as document, box icon
+- Several sources of different kinds: same as document, stacked-pages icon, with the count
+
+Label pills (`.pill`): option kinds (baseline, benchmark, proposal) and status (Open, Answered, Decided, Not planned) are grey
+text pills, capitalised, with no icon and no colour: the word is the cue.
 
 Type: Lexend (Google Fonts), weights 400/500/600/700. Sizes: title 40 desktop / 30 phone, section heading 25,
 body 19 desktop / 17 phone, small 15, pills and labels 14. Line height 1.6 body, 1.15 titles.
@@ -44,8 +49,23 @@ blue `#e8f1fa` on the masthead blue, 15px desktop / 13px phone, on every page.
 Shape: cards radius 12, number tiles 10, pills full round, bottom sheet 16 with a drag handle. Card shadow
 `0 10px 30px rgba(33,43,50,.2)`. Touch targets at least 44px (48 for sheet buttons).
 
-Icons: inline stroke SVG (24 grid, stroke 2, `currentColor`), never emoji. The mark: a white rounded square with a
-dotted trail in blue ending in a gold dot (see the mockups' masthead, or `src/_includes/layout.js`).
+Icons: inline stroke SVG (24 grid, stroke 2, `currentColor`), never emoji, in `src/_includes/icons.js`. The mark: a
+white rounded square with a dotted trail in blue ending in a gold dot (see the mockups' masthead, or
+`src/_includes/layout.js`). Why these rules: `adr/20261210-1924-one-icon-per-meaning.md`.
+- **One icon per meaning, one meaning per icon**, always beside its word (citation chips name theirs with
+  `aria-label`, the card and the footer legend). Decorative, so `aria-hidden`.
+- **The set:** doc (a document), news (a news report), video (a recording), archive (another research archive),
+  stack (several sources of different kinds), calc (our calculation or estimate), think (our analysis), topic,
+  guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
+  timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
+  share and school; calendar (coming-up date); up, down, diff and divide (calculator only, always with a signed
+  number and its word); search, chevron and close (controls).
+- **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
+  and never red and green. Direction arrows are blue (more) and orange (less).
+- **Not icons:** navigation, units ($ and % are their own symbols), venues, stances and promise ratings stay text;
+  option kinds and status are label pills.
+- From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
+  for a commissioned set; swap the paths in `icons.js` and keep the names.
 
 ## Page structure
 
@@ -53,7 +73,7 @@ Topic page, top to bottom: breadcrumbs; title; **In short** card (blue header ba
 topic file's front matter `summary`; **Our analysis** card (the `## Analysis` section, yellow, with
 "Our interpretation, not a source"); **What the documents say** card; **Our calculations** (`## Derived figures`)
 as tiles when there are at most 4 rows with short values, otherwise a plain table in the card. Side column: "On this
-page", "Related pages" (backlinks, each with its kind's icon: person, topic, term) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
+page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
 above the article and the other two below it. A topic without a `summary` shows no In short card.
 

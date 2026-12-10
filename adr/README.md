@@ -99,3 +99,4 @@ The concrete signal that should reopen this.
 | [2026-12-09](20261209-1246-tools-pages-for-calculators.md) | Calculators are tool pages at /tools/, with the formula in one module the build checks |
 | [2026-12-09](20261209-2137-wider-column-for-tables.md) | The page column is 1320px wide with text lines kept at 46rem; decision and position tables stack on phones |
 | [2026-12-10](20261210-0004-node-tests-for-site-functional-cores.md) | A page script's functional core gets node:test cases in site-11ty/test/; the page script stays a thin shell |
+| [2026-12-10](20261210-1924-one-icon-per-meaning.md) | One icon per meaning, beside its word; none for stances, ratings or judgements; option kinds and status are text pills |
