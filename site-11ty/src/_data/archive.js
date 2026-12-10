@@ -1287,8 +1287,8 @@ function numberTiles(text) {
   });
 }
 
-// The topic file's sections as cards; ids stay the same, headings say what each one is
-// A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary)
+// A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary);
+// lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
 const PAGE_ICON = {
   glossary: "term",
   questions: "question",
@@ -1296,8 +1296,11 @@ const PAGE_ICON = {
   guides: "guide",
   visuals: "chart",
   who: "person",
+  tool: "calc",
 };
 const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+
+// The topic file's sections as cards; ids stay the same, headings say what each one is
 
 const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
@@ -2136,7 +2139,7 @@ listPage(
     srcFile: "about.md",
   });
   // The sample pills in the text get the same icons as real ones
-  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive" };
+  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive", vid: "video" };
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
 }
 
