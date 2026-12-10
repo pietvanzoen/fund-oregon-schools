@@ -4,7 +4,10 @@ Nov. 16, 2026 State School Fund estimate pages and ADMw breakout. The formula ca
 
 Counts and ADMw add the district's own block and the charter blocks ODE prints with it, because ODE's extended ADMw
 counts both (the larger of the two years' totals). A block-year whose printed ADMw is 0 adds nothing: ODE leaves it out
-(Crook County SD's charter lists 2025-26 students but prints 0 ADMw)."""
+(Crook County SD's charter lists 2025-26 students but prints 0 ADMw).
+
+Local revenue is the capped figure ODE prints; revenue_adjustment is the Revenue Adjustments line in it, which is
+non-zero only where ODE caps a $0-grant district's local revenue at its formula revenue (#395)."""
 
 import csv
 import os
@@ -35,7 +38,7 @@ COLUMNS = (
     ["id", "district", "county"]
     + [f"{c}_{y}" for c in CATEGORIES for y in YEARS]
     + ["admw_2026_27", "admw_2025_26", "extended_admw", "target_per_admw", "general_purpose_grant"]
-    + ["transportation_grant", "local_revenue", "ssf_grant", "source"]
+    + ["transportation_grant", "local_revenue", "revenue_adjustment", "ssf_grant", "source"]
 )
 BLOCK = re.compile(r": (?:District total extended ADMw for funding calculations|Charter ADMw for information only)")
 LINE = re.compile(r"(-?[\d,]+\.\d+) X ?(-?\d+\.\d+)")
@@ -91,6 +94,7 @@ def estimates(text):
                 rf"by the Extended ADMw ([\d.]+) and then by the funding ratio [\d.]+ = ({NUM})",
                 rf"to the Transportation Grant ({NUM}) =",
                 rf"Subtract the Local Revenue ({NUM}) from the Total Formula Revenue {NUM} = ({NUM})",
+                rf"Revenue Adjustments = ({NUM})",
             )
         ]
         if not all(m):
@@ -105,6 +109,7 @@ def estimates(text):
                 "general_purpose_grant": f"{num(m[1].group(2)):.2f}",
                 "transportation_grant": f"{num(m[2].group(1)):.2f}",
                 "local_revenue": f"{num(m[3].group(1)):.2f}",
+                "revenue_adjustment": f"{num(m[4].group(1)):.2f}",
                 "ssf_grant": f"{num(m[3].group(2)):.2f}",
             },
         )

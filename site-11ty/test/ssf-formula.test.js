@@ -7,7 +7,7 @@ import { calculate } from "../src/assets/ssf-formula.js";
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0 };
 const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1 };
-const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf) => ({
+const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf, adj = 0) => ({
   id,
   name: id,
   county: "",
@@ -18,6 +18,7 @@ const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf) => ({
   trans,
   local,
   ssf,
+  adj,
   counts: { cur: { ...zero, el: elCur }, prior: { ...zero, el: elPrior } },
 });
 
@@ -56,15 +57,15 @@ describe("three districts, English learner weight 0.5 to 1", () => {
 
 describe("a district the estimate gives $0", () => {
   // E's printed local revenue equals its formula revenue, 1,000 x 10 x ratio 1 = 10,000, as ODE prints it for a $0
-  // district. Its 10 learners at weight 1 lift ext 10 -> 15. F: no learners, local 4,000, grant 6,000.
+  // district, with a Revenue Adjustment of -5,000 for the rest: it has 15,000. Its 10 learners at weight 1 lift ext 10 -> 15. F: no learners, local 4,000, grant 6,000.
   // Weighted: 1,000x15 + 1,000x10 = 25,000; ratio 20,000 / 25,000 = 0.8. E's formula revenue rises to 12,000, which
-  // its real (uncapped) local revenue covers, so it stays at $0. F: 10,000 x 0.8 - 4,000 = 4,000, down 2,000.
+  // its 15,000 covers, so it stays at $0. F: 10,000 x 0.8 - 4,000 = 4,000, down 2,000.
   const run = calculate(
     {
       pot: 20000,
       ratio: 1,
       weights: LAW,
-      districts: [d("E", 1000, 10, 10, 10, 10, 10, 0, 10000, 0), d("F", 1000, 10, 10, 10, 0, 0, 0, 4000, 6000)],
+      districts: [d("E", 1000, 10, 10, 10, 10, 10, 0, 10000, 0, -5000), d("F", 1000, 10, 10, 10, 0, 0, 0, 4000, 6000)],
     },
     { ...LAW, el: 1 },
   );
@@ -87,5 +88,32 @@ describe("a district the estimate gives $0", () => {
     near(run.rows[0].gpg, 12000);
     near(run.rows[1].admw, 10);
     near(run.rows[1].gpg, 8000);
+  });
+});
+
+describe("a $0 district whose formula amount passes its local revenue before ODE's cap", () => {
+  // As above, but E's Revenue Adjustment is -1,000: it has 11,000, so at 12,000 it gets a 1,000 grant
+  const run = calculate(
+    {
+      pot: 20000,
+      ratio: 1,
+      weights: LAW,
+      districts: [d("E", 1000, 10, 10, 10, 10, 10, 0, 10000, 0, -1000), d("F", 1000, 10, 10, 10, 0, 0, 0, 4000, 6000)],
+    },
+    { ...LAW, el: 1 },
+  );
+  it("gets a grant for the difference", () => near(run.rows[0].grant, 1000));
+  it("counts only the rest of its change as covered by local taxes", () => {
+    near(run.zeroTaken, -1000);
+    near(
+      run.rows.reduce((t, x) => t + x.change, 0),
+      run.zeroTaken + run.outsideTaken,
+    );
+  });
+  it("carries the state grant plus local revenue before the cap, before and after", () => {
+    near(run.rows[0].odeTotal, 11000); // $0 + 11,000: its 10,000 formula amount would understate it
+    near(run.rows[0].total, 12000);
+    near(run.rows[1].odeTotal, 10000);
+    near(run.rows[1].total, 8000);
   });
 });

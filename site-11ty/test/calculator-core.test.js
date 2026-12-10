@@ -7,14 +7,18 @@ import {
   countText,
   exampleHtml,
   nextSort,
+  perStudentNote,
   readWeights,
   rowHtml,
   shown,
   signed,
   spoken,
+  studentsHtml,
   summarize,
   tone,
   usd,
+  view,
+  weightNote,
   workedExample,
 } from "../src/assets/calculator-core.js";
 
@@ -76,7 +80,7 @@ describe("text", () => {
   it("speaks one summary", () => {
     assert.equal(
       spoken({ gain: 1000, loss: 900, up: 2, down: 1, ratio: 2.586196751 }),
-      "Increased funding $1,000, 2 districts get more. Reduced funding $900, 1 district gets less. Funding ratio 2.5862.",
+      "Increased funding $1,000, 2 districts get more. Reduced funding $900, 1 district gets less. $11,638 per weighted student.",
     );
   });
 });
@@ -120,52 +124,87 @@ describe("nextSort", () => {
 });
 
 describe("rowHtml", () => {
-  const row = { name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
-  it("escapes names and tints both change cells", () => {
+  const row = { id: "7", name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
+  it("escapes names, links each to its worked example and tints both change cells", () => {
     assert.equal(
       rowHtml(row),
-      '<tr><th scope="row">A &#38; B SD</th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
+      '<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD</a></th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
     );
   });
   it("marks a district the estimate gives $0 with the footnote", () => {
     const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
-    assert.match(html, /^<tr><th scope="row">A &#38; B SD <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
+    assert.match(html, /^<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD<\/a> <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
   });
 });
 
 describe("workedExample", () => {
   const F = { ext: 10, target: 1000, trans: 500, local: 4000, ssf: 6000 };
-  const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900, ode: 6000, change: -1100 }, 0.8);
-  it("walks from the department's ADMw to the grant, one operation a row, then compares it with the estimate", () => {
+  const LAWROW = { admw: 10, gpg: 9500, grant: 6000 };
+  const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900, change: -1100 }, 0.8, LAWROW, 0.95);
+  it("walks from ADMw to the grant at current law and at your weights, one operation a row", () => {
     assert.deepEqual(
-      steps.map((x) => x.value),
-      ["10.0000", "+0.5000", "10.5000", "× $1,000.00", "× 0.800000000", "$8,400", "+ $500", "− $4,000", "$4,900", "$6,000", "−$1,100"],
+      steps.map((x) => [x.law, x.value]),
+      [
+        ["10.0000", "10.5000"],
+        ["× $1,000.00", "× $1,000.00"],
+        ["× 0.950000000", "× 0.800000000"],
+        ["$9,500", "$8,400"],
+        ["+ $500", "+ $500"],
+        ["− $4,000", "− $4,000"],
+        ["$6,000", "$4,900"],
+        ["", "−$1,100"],
+      ],
     );
   });
-  it("marks the subtotals and the grant", () => {
+  it("marks the subtotals, the grant and the change", () => {
     assert.deepEqual(
       steps.filter((x) => x.total).map((x) => x.value),
-      ["10.5000", "$8,400", "$4,900"],
+      ["10.5000", "$8,400", "$4,900", "−$1,100"],
     );
   });
-  it("names a fall in weighted students with a true minus", () => {
-    assert.equal(workedExample(F, { admw: 9.75, gpg: 0, grant: 0 }, 1)[1].value, "−0.2500");
-  });
   it("says when the grant would be below $0", () => {
-    const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
-    assert.match(low[8].note, /never less than \$0/);
+    const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0, change: -6000 }, 0.8, LAWROW, 0.95);
+    assert.match(low[6].note, /never less than \$0/);
   });
-  it("points a $0-grant district to the footnote", () => {
-    const zero = workedExample({ ...F, ssf: 0 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
-    assert.match(zero[8].note, /calc-zero/);
+  it("uses a capped district's local revenue before the department's cap, and says so", () => {
+    const zero = workedExample({ ...F, ssf: 0, adj: -500 }, { admw: 10, gpg: 8000, grant: 4000, change: 4000 }, 0.8, LAWROW, 0.95);
+    assert.equal(zero[5].value, "− $4,500");
+    assert.match(zero[5].label, /before the department's cap/);
+    assert.match(zero[5].note, /calc-zero/);
   });
-  it("has no note otherwise", () => assert.equal(steps[8].note, undefined));
-  it("renders a row per step, subtotals bold", () => {
+  it("has no note otherwise", () => assert.equal(steps[6].note, undefined));
+  it("renders a row per step with both columns, the change tinted", () => {
     const html = exampleHtml(steps);
-    assert.equal(html.match(/<tr/g).length, 11);
-    assert.ok(html.includes('<td class="calc-down">−$1,100</td>'));
-    assert.equal(html.match(/class="calc-total"/g).length, 3);
-    assert.ok(html.includes("<td>× 0.800000000</td>"));
+    assert.equal(html.match(/<tr/g).length, 8);
+    assert.ok(html.includes('<td></td><td class="calc-down">−$1,100</td>'));
+    assert.ok(html.includes("<td>× 0.950000000</td><td>× 0.800000000</td>"));
+  });
+});
+
+describe("perStudentNote", () => {
+  it("gives the change from current law, tinted", () => {
+    assert.deepEqual(perStudentNote(2.4735, 2.5862), { text: "−$507 from current law ($11,638)", tone: "calc-down" });
+    assert.equal(perStudentNote(2.6, 2.5862).tone, "calc-up");
+  });
+  it("says when it's current law", () => assert.equal(perStudentNote(2.5862, 2.5862).text, "Same as current law"));
+});
+
+describe("weightNote", () => {
+  it("gives the change in weight and the weighted students it adds statewide", () => {
+    assert.deepEqual(weightNote(1.45, 1, 66206), {
+      text: "+0.45 from current law, adds about 29,793 weighted students to the 2026-27 count",
+      tone: "calc-up",
+    });
+  });
+  it("says removes for a lower weight", () => {
+    assert.deepEqual(weightNote(0.25, 0.5, 1000), {
+      text: "−0.25 from current law, removes about 250 weighted students from the 2026-27 count",
+      tone: "calc-down",
+    });
+  });
+  it("says nothing at current law", () => assert.deepEqual(weightNote(1, 1, 66206), { text: "", tone: "" }));
+  it("keeps the precision the calculation uses", () => {
+    assert.equal(weightNote(1.004, 1, 1000).text, "+0.004 from current law, adds about 4 weighted students to the 2026-27 count");
   });
 });
 
@@ -206,5 +245,35 @@ describe("balance", () => {
     const html = balanceHtml(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items);
     assert.ok(html.startsWith("<ul"));
     assert.ok(html.includes("Students funded outside the district pages: −$4,000"));
+  });
+});
+
+describe("view", () => {
+  const rows = [{ id: "1", ode: 0, grant: 300, change: 300, perWeighted: 30, ext: 10, odeTotal: 1000, total: 1100 }];
+  it("leaves the state grant view alone", () => assert.equal(view(rows, "grant"), rows));
+  it("shows formula revenue, state plus local, in the same columns", () => {
+    const [x] = view(rows, "formula");
+    assert.deepEqual([x.ode, x.grant, x.change, x.perWeighted], [1000, 1100, 100, 10]);
+    assert.equal(rows[0].ode, 0);
+  });
+  it("drops the $0 footnote marker there, since the state grant isn't shown", () => {
+    assert.ok(!rowHtml({ name: "A", county: "", ...view(rows, "formula")[0] }).includes("calc-fn"));
+  });
+});
+
+describe("studentsHtml", () => {
+  const d = {
+    counts: {
+      cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1 },
+      prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0 },
+    },
+  };
+  const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1 });
+  it("lists each weight's students in both years with the weight in use", () => {
+    assert.equal(html.match(/<tr/g).length, 4);
+    assert.ok(html.includes("<th scope=\"row\">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>"));
+  });
+  it("shows a weight at the precision the calculation uses", () => {
+    assert.ok(studentsHtml(d, { sped: 1.004, el: 0.5, poverty: 0.25, pregnant_parenting: 1 }).includes("<td>1.004</td>"));
   });
 });
