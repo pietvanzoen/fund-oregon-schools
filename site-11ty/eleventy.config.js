@@ -45,7 +45,9 @@ export default function (cfg) {
           return;
         }
         if (!p.endsWith(".html")) return;
-        for (const [, href] of fs.readFileSync(p, "utf8").matchAll(/href="([^"#]+)/g)) {
+        // og:image names the page's link-preview card by its full address
+        const html = fs.readFileSync(p, "utf8").replace(/(og:image" content=")https:\/\/oregonedtrail\.org/, "$1");
+        for (const [, href] of html.matchAll(/(?:href|og:image" content)="([^"#]+)/g)) {
           if (/^(https?:|mailto:|\/\/)/.test(href)) continue;
           const target = href.startsWith("/") ? path.join(out, href) : path.join(path.dirname(p), href);
           const file = /\.\w+$/.test(target) ? target : path.join(target, "index.html");

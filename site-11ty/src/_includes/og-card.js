@@ -18,8 +18,10 @@ const font = (weight) => ({
 });
 const FONTS = [font(400), font(600), font(700)];
 
-// The masthead mark from layout.js, as an image Satori can place
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;
+export const TAGLINE = "Following the money behind Oregon's schools";
+
+// The site's one picture: a dotted trail on a white tile, ending in a gold marker (layout.js puts it in the masthead)
+export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;
 const MARK = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString("base64")}`;
 
 const h = (type, style, ...children) => ({ type, props: { style: { display: "flex", ...style }, children } });
@@ -44,11 +46,7 @@ function homeCard(description) {
       mark(96),
       h("div", { fontSize: 72, fontWeight: 700 }, "Oregon Ed Trail"),
     ),
-    h(
-      "div",
-      { fontSize: 44, fontWeight: 600, lineHeight: 1.25, marginTop: 56 },
-      "Following the money behind Oregon's schools",
-    ),
+    h("div", { fontSize: 44, fontWeight: 600, lineHeight: 1.25, marginTop: 56 }, TAGLINE),
     h("div", { fontSize: 28, lineHeight: 1.45, marginTop: 28, color: "#e8f1fa", maxWidth: 1000 }, description),
     h("div", { position: "absolute", left: 80, bottom: 44, fontSize: 24, color: "#e8f1fa" }, "oregonedtrail.org"),
   );
@@ -69,7 +67,7 @@ function pageCard({ url, title, kind }) {
         "div",
         { flexDirection: "column" },
         h("div", { fontSize: 40, fontWeight: 700 }, "Oregon Ed Trail"),
-        h("div", { fontSize: 24, color: "#e8f1fa", marginTop: 6 }, "Following the money behind Oregon's schools"),
+        h("div", { fontSize: 24, color: "#e8f1fa", marginTop: 6 }, TAGLINE),
       ),
     ),
     h(

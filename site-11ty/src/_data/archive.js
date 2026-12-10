@@ -2246,11 +2246,7 @@ for (const p of pages) {
       p.id.split(":")[0]
     ] || "";
   // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
-  p.cardKind = p.id.startsWith("tool:")
-    ? "Tool"
-    : p.id.startsWith("glossary:")
-      ? "Glossary"
-      : entities[p.id]?.kind || "";
+  p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
 }
 
 // "Last updated" and the files a page is built from, at its foot

@@ -1,10 +1,9 @@
 import { icon, SPRITE } from "./icons.js";
-import { CARD, cardPath } from "./og-card.js";
+import { CARD, cardPath, MARK_SVG, TAGLINE } from "./og-card.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// The site's one picture: a dotted trail on a white tile, ending in a gold marker
-const MARK = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;
+const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
 
 const SITE = "https://oregonedtrail.org";
 
@@ -51,7 +50,7 @@ ${description ? `<meta property="og:description" content="${esc(description)}">\
     ? `<meta property="og:image" content="${SITE}${cardPath(url)}">
 <meta property="og:image:width" content="${CARD.width}">
 <meta property="og:image:height" content="${CARD.height}">
-<meta property="og:image:alt" content="${esc(url === "/" ? "Oregon Ed Trail: following the money behind Oregon's schools" : `Oregon Ed Trail: ${seo || title}`)}">
+<meta property="og:image:alt" content="${esc(url === "/" ? `Oregon Ed Trail: ${TAGLINE}` : `Oregon Ed Trail: ${seo || title}`)}">
 <meta name="twitter:card" content="summary_large_image">`
     : '<meta name="twitter:card" content="summary">'
 }
@@ -69,7 +68,7 @@ ${SPRITE}
 <a class="skip" href="#content">Skip to main content</a>
 <header class="masthead">
   <div class="wrap masthead-row">
-    <a class="brand" href="/">${MARK}<span><span class="brand-name">Oregon Ed Trail</span><span class="brand-tag">Following the money behind Oregon's schools</span></span></a>
+    <a class="brand" href="/">${MARK}<span><span class="brand-name">Oregon Ed Trail</span><span class="brand-tag">${TAGLINE}</span></span></a>
     <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="menu">${icon("chevron")}Menu</button>
     <nav id="menu" class="topnav" aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/topics/">Topics</a></li><li><a href="/who-decides/">Who decides</a></li><li><a href="/decisions/">What's being decided</a></li><li class="menu-about"><a href="/about/">About this site</a></li></ul></nav>
     <span class="mast-divider" aria-hidden="true"></span>

@@ -10,7 +10,7 @@ so the image carries most of the message there. The maintainer picked per-page c
 
 ## Decision
 `src/og.11ty.js` writes one card per page to `/og/<path>.png` during the Eleventy build, from `src/_includes/og-card.js`:
-the masthead, the page's kind (Topic, Guide, Chart, Diagram, Glossary, Person, Tool; none for lists and one-off pages)
+the masthead, the page's kind (Topic, Guide, Chart, Diagram, Term, Person, Tool; none for lists and one-off pages)
 and its title. The home page gets the site name, tagline and description on the masthead blue. Satori lays the card
 out as SVG and resvg draws the PNG, with Lexend files kept in `src/_includes/fonts/` (SIL Open Font License).
 `layout.js` names the card in `og:image` on every indexable page. Cards show no figures: picking one number per page

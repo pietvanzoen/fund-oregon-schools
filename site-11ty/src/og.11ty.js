@@ -12,6 +12,7 @@ export const data = {
       ...pages.map((p) => ({ url: p.url, title: p.seo || p.title, kind: p.cardKind })),
     ],
   },
+  // shortcut: drawing ~180 cards adds about 10 s to every build, `eleventy --serve` rebuilds too; cache cards if that hurts
   permalink: (d) => cardPath(d.card.url),
   eleventyExcludeFromCollections: true,
 };
