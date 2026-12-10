@@ -1,6 +1,6 @@
 # Every page gets its own link-preview card, drawn at build time
 
-Status: accepted (2026-12-10, PR #TBD)
+Status: accepted (2026-12-10, PR #410)
 
 ## Context
 No page sent an `og:image`, so links shared in Slack, iMessage, WhatsApp, Bluesky or X unfurled as text only, and X
