@@ -70,6 +70,8 @@ export function workedExample(d, x, ratio) {
     { label: "Plus its transportation grant", value: `+ ${usd(d.trans)}` },
     { label: "Less its local revenue", value: `− ${usd(d.local)}` },
     last,
+    { label: "The department's 2026-27 estimate", value: usd(x.ode) },
+    { label: "Change", value: signed(x.change), tone: tone(x.change) },
   ];
 }
 
@@ -77,6 +79,6 @@ export const exampleHtml = (steps) =>
   steps
     .map(
       (x) =>
-        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td>${x.value}</td></tr>`,
+        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td${x.tone || ""}>${x.value}</td></tr>`,
     )
     .join("");

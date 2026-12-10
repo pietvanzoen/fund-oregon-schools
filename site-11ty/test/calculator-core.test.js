@@ -127,11 +127,11 @@ describe("rowHtml", () => {
 
 describe("workedExample", () => {
   const F = { ext: 10, target: 1000, trans: 500, local: 4000, ssf: 6000 };
-  const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900 }, 0.8);
-  it("walks from the department's ADMw to the grant, one operation a row", () => {
+  const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900, ode: 6000, change: -1100 }, 0.8);
+  it("walks from the department's ADMw to the grant, one operation a row, then compares it with the estimate", () => {
     assert.deepEqual(
       steps.map((x) => x.value),
-      ["10.0000", "+0.5000", "10.5000", "× $1,000.00", "× 0.800000000", "$8,400", "+ $500", "− $4,000", "$4,900"],
+      ["10.0000", "+0.5000", "10.5000", "× $1,000.00", "× 0.800000000", "$8,400", "+ $500", "− $4,000", "$4,900", "$6,000", "−$1,100"],
     );
   });
   it("marks the subtotals and the grant", () => {
@@ -145,16 +145,17 @@ describe("workedExample", () => {
   });
   it("says when the grant would be below $0", () => {
     const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
-    assert.match(low.at(-1).note, /never less than \$0/);
+    assert.match(low[8].note, /never less than \$0/);
   });
   it("points a $0-grant district to the footnote", () => {
     const zero = workedExample({ ...F, ssf: 0 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
-    assert.match(zero.at(-1).note, /calc-zero/);
+    assert.match(zero[8].note, /calc-zero/);
   });
-  it("has no note otherwise", () => assert.equal(steps.at(-1).note, undefined));
+  it("has no note otherwise", () => assert.equal(steps[8].note, undefined));
   it("renders a row per step, subtotals bold", () => {
     const html = exampleHtml(steps);
-    assert.equal(html.match(/<tr/g).length, 9);
+    assert.equal(html.match(/<tr/g).length, 11);
+    assert.ok(html.includes('<td class="calc-down">−$1,100</td>'));
     assert.equal(html.match(/class="calc-total"/g).length, 3);
     assert.ok(html.includes("<td>× 0.800000000</td>"));
   });
