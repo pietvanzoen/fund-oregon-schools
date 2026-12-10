@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write analysis/data/district_ids.csv: for each district on ODE's Nov. 16, 2026 State School Fund pages, its NCES
-district ID and its Census TIGER/Line 2025 boundary, so a map (#385) can join boundaries to ODE's district pages.
+district ID and its Census TIGER/Line 2026 boundary, so a map (#385) can join boundaries to ODE's district pages.
 
 ODE's district ID is the state's own ID that NCES prints as ST_LEAID ("OR-" and the ID padded with zeros). The
 Census GEOID is matched to the NCES LEAID as the same seven digits. Reads the archived zips as fetched."""
@@ -18,7 +18,7 @@ OUT = "analysis/data/district_ids.csv"
 CCD = "reference/nces/2024-25_ccd-nonfiscal-preliminary.zip"
 CCD_LEA = "ccd_lea_029_2425_w_0a_051425.csv"
 TIGER = {
-    t: f"reference/census/tiger/tl_2025_41_{s}.zip"
+    t: f"reference/census/tiger/tl_2026_41_{s}.zip"
     for t, s in (("unified", "unsd"), ("elementary", "elsd"), ("secondary", "scsd"))
 }
 COLUMNS = [

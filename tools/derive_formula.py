@@ -198,7 +198,7 @@ out += [
         sum(1 for r in ids if r["census_geoid"]),
         "districts",
         "derived",
-        "Of those, districts with a Census TIGER/Line 2025 boundary under the same number",
+        "Of those, districts with a Census TIGER/Line 2026 boundary under the same number",
         "count of rows with a Census GEOID",
         f"{IDS}: census_geoid",
         "",
