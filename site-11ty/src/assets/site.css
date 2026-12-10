@@ -515,14 +515,16 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
 .calc-actions{margin:16px 0 20px}
-.calc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin:0 0 16px}
+.calc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}.calc-summary>div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0} /* subgrid: the figures line up across cards when a title wraps */
+@media(max-width:1100px){.calc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.calc-summary{grid-template-columns:minmax(0,1fr)}}
+.calc-notes{font-size:15px;color:var(--muted);margin:0 0 16px}.calc-notes p{margin:0 0 8px;max-width:46rem}.calc-where{background:var(--ground);border-radius:8px;padding:12px 14px;margin-bottom:12px}.calc-where p{margin:0}
 .calc-summary dt{font-weight:600}.calc-summary dt .i{margin-right:6px;stroke-width:2.5}.calc-i{color:var(--muted)}.calc-i-up{color:var(--blue)}.calc-i-down{color:#b35900}
 .calc-summary dd{margin:0}
 .calc-delta{display:block;margin:0;font-size:15px;font-weight:600;color:var(--muted)}.calc-delta:empty{display:none}.calc-delta.calc-up{color:var(--blue)}.calc-delta.calc-down{color:#b35900}.calc-field input.calc-up{border-color:var(--blue)}.calc-field input.calc-down{border-color:#b35900}
 .calc-math .calc-up{color:var(--blue)}.calc-math .calc-down{color:#b35900}
 .calc-view{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 20px}.calc-view legend{font-weight:600;padding:0;margin-bottom:4px;float:left;width:100%}.calc-view label{display:flex;gap:6px;align-items:center}
 .calc-students{margin-bottom:16px}.calc-students thead th:not(:first-child){white-space:nowrap}
-.calc-balance{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--muted)}
+.calc-balance{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 32px}
 .calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 #calc-rows td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #calc-rows td:nth-child(2){text-align:left}
