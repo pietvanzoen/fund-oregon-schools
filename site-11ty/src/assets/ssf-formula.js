@@ -3,18 +3,18 @@
 // Each step below is one line of the formula; the names follow "The math" on the calculator page.
 export const KEYS = ["sped", "el", "poverty", "pregnant_parenting"];
 
-const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
+export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
 
 // ADMw added to one year's count when the weights change:
 //   added ADMw = for each group, its students × (new weight − ODE's weight)
-function addedAdmw(students, odeWeights, newWeights) {
+export function addedAdmw(students, odeWeights, newWeights) {
   return sum(KEYS, (k) => students[k] * (newWeights[k] - odeWeights[k]));
 }
 
 // Extended ADMw = the larger of this year's ADMw and last year's.
 // It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
 // figure also holds charter school blocks the two years' ADMw leave out).
-function extendedAdmw(district, odeWeights, newWeights) {
+export function extendedAdmw(district, odeWeights, newWeights) {
   const admwThisYear = district.cur + addedAdmw(district.counts.cur, odeWeights, newWeights);
   const admwLastYear = district.prior + addedAdmw(district.counts.prior, odeWeights, newWeights);
   return district.ext + Math.max(admwThisYear, admwLastYear) - Math.max(district.cur, district.prior);
@@ -23,7 +23,7 @@ function extendedAdmw(district, odeWeights, newWeights) {
 // One district at the new funding ratio:
 //   General Purpose Grant = target per ADMw × extended ADMw × funding ratio
 //   grant = General Purpose Grant + transportation grant − local revenue, never less than $0
-function districtGrant(district, extAdmw, fundingRatio) {
+export function districtGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
   // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
   // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
