@@ -1,6 +1,6 @@
 # One icon per meaning, beside its word, and none for judgements
 
-Status: accepted (2026-12-10, PR pending)
+Status: accepted (2026-12-10, PR #407)
 
 ## Context
 A review of the site's icons (Dec 9, 2026) found the calculator icon also marking charts and diagrams, the bookmark
