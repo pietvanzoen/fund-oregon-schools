@@ -8,7 +8,11 @@ import { parse } from "csv-parse/sync";
 import markdownIt from "markdown-it";
 import { checkFormula } from "../_includes/formula-check.js";
 import { icon } from "../_includes/icons.js";
-import { rowHtml } from "../assets/calculator-core.js";
+import {
+  exampleHtml,
+  rowHtml,
+  workedExample,
+} from "../assets/calculator-core.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const REPO = "https://github.com/pietvanzoen/fund-oregon-schools";
@@ -16,21 +20,29 @@ const BLOB = `${REPO}/blob/main/`;
 const md = markdownIt({ html: true });
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
-const csv = (p) => parse(read(p), { columns: true, skip_empty_lines: true, relax_column_count: true });
+const csv = (p) =>
+  parse(read(p), {
+    columns: true,
+    skip_empty_lines: true,
+    relax_column_count: true,
+  });
 const jsonl = (p) =>
   read(p)
     .split("\n")
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l));
 // "|" too: escaped text in a Markdown table cell (a chip's data-card id) would otherwise end the cell (#392)
-const esc = (s) => String(s ?? "").replace(/[&<>"'|]/g, (c) => `&#${c.charCodeAt(0)};`);
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"'|]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Wide tables scroll inside their own region, which takes keyboard focus, never the page. Each region is named after
 // the heading above it, numbered on repeats, so a screen reader's landmark list can tell them apart.
 // A table after a STACK marker stacks its rows on phones: each cell gets its column name, and roles keep the table
 // semantics that display:block drops.
 const STACK = "<!-- stack -->";
 const stackTable = (t) => {
-  const names = [...t.matchAll(/<th>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  const names = [...t.matchAll(/<th>([\s\S]*?)<\/th>/g)].map((m) =>
+    m[1].replace(/<[^>]+>/g, "").trim(),
+  );
   return t
     .replace("<table>", '<table class="stack" role="table">')
     .replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">')
@@ -47,16 +59,24 @@ const stackTable = (t) => {
 const scrollTables = (html, title) => {
   const seen = {};
   const text = (h) => h[2].replace(/<[^>]+>|\s*\{#[\w-]+\}/g, "").trim();
-  return html.replace(/(<!-- stack -->\s*)?<table>[\s\S]*?<\/table>/g, (all, stack, at) => {
-    const t = stack ? stackTable(all.slice(stack.length)) : all;
-    const heads = [...html.slice(0, at).matchAll(/<h([2-6])[^>]*>([\s\S]*?)<\/h\1>/g)];
-    const last = heads.pop();
-    const h2 = last && last[1] !== "2" ? heads.filter((h) => h[1] === "2").pop() : null;
-    let name = `Table: ${last ? [h2, last].filter(Boolean).map(text).join(": ") : esc(title)}`;
-    seen[name] = (seen[name] || 0) + 1;
-    if (seen[name] > 1) name += ` (${seen[name]})`;
-    return `<section class="scroll" tabindex="0" aria-label="${name.replace(/"/g, "&quot;")}">${t}</section>`;
-  });
+  return html.replace(
+    /(<!-- stack -->\s*)?<table>[\s\S]*?<\/table>/g,
+    (all, stack, at) => {
+      const t = stack ? stackTable(all.slice(stack.length)) : all;
+      const heads = [
+        ...html.slice(0, at).matchAll(/<h([2-6])[^>]*>([\s\S]*?)<\/h\1>/g),
+      ];
+      const last = heads.pop();
+      const h2 =
+        last && last[1] !== "2"
+          ? heads.filter((h) => h[1] === "2").pop()
+          : null;
+      let name = `Table: ${last ? [h2, last].filter(Boolean).map(text).join(": ") : esc(title)}`;
+      seen[name] = (seen[name] || 0) + 1;
+      if (seen[name] > 1) name += ` (${seen[name]})`;
+      return `<section class="scroll" tabindex="0" aria-label="${name.replace(/"/g, "&quot;")}">${t}</section>`;
+    },
+  );
 };
 const plain = (s) =>
   s
@@ -70,12 +90,28 @@ const plain = (s) =>
 // Date of the last commit touching these files, for "Last updated" (CI checks out full history)
 const gitDate = (files) => {
   try {
-    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: ROOT, encoding: "utf8" }).trim();
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+      cwd: ROOT,
+      encoding: "utf8",
+    }).trim();
   } catch {
     return "";
   }
 };
-const AP_MONTH = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+const AP_MONTH = [
+  "Jan.",
+  "Feb.",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "Aug.",
+  "Sept.",
+  "Oct.",
+  "Nov.",
+  "Dec.",
+];
 // AP style dates (STYLE.md); a month alone is spelled out ("August 2026")
 const MONTH = [
   "January",
@@ -111,18 +147,27 @@ const slug = (h) =>
     .trim()
     .toLowerCase()
     .replace(/[-\s]+/g, "-");
-const clip = (s, n = 220) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`);
+const clip = (s, n = 220) =>
+  s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`;
 
 // ------------------------------------------------------------- data
 
 const queue = csv("sources/_queue.csv");
-const manifest = Object.fromEntries(jsonl("sources/_manifest.jsonl").map((r) => [r.path, r]));
-const news = Object.fromEntries(jsonl("sources/news/index.jsonl").map((r) => [r.id, r]));
+const manifest = Object.fromEntries(
+  jsonl("sources/_manifest.jsonl").map((r) => [r.path, r]),
+);
+const news = Object.fromEntries(
+  jsonl("sources/news/index.jsonl").map((r) => [r.id, r]),
+);
 const derived = {};
-for (const f of fs.readdirSync(path.join(ROOT, "analysis/derived")).filter((f) => f.endsWith(".csv")))
-  for (const r of csv(`analysis/derived/${f}`)) derived[`${f.slice(0, -4)}/${r.id}`] = r;
+for (const f of fs
+  .readdirSync(path.join(ROOT, "analysis/derived"))
+  .filter((f) => f.endsWith(".csv")))
+  for (const r of csv(`analysis/derived/${f}`))
+    derived[`${f.slice(0, -4)}/${r.id}`] = r;
 const srcInfo = {};
-for (const r of queue) srcInfo[r.path.trim()] = { title: r.title, date: r.date, url: r.url };
+for (const r of queue)
+  srcInfo[r.path.trim()] = { title: r.title, date: r.date, url: r.url };
 for (const [p, r] of Object.entries(manifest))
   srcInfo[p] = {
     ...srcInfo[p],
@@ -133,7 +178,9 @@ for (const [p, r] of Object.entries(manifest))
   };
 
 const people = csv("analysis/people/people.csv");
-const decisions = Object.fromEntries(csv("analysis/decisions.csv").map((r) => [r.id, r]));
+const decisions = Object.fromEntries(
+  csv("analysis/decisions.csv").map((r) => [r.id, r]),
+);
 const positions = csv("analysis/positions.csv");
 const options = csv("analysis/options.csv");
 const glossaryAll = csv("analysis/glossary.csv");
@@ -142,7 +189,8 @@ const termSlug = (t) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term);
+const termTitle = (g) =>
+  g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term;
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
 const termCard = (g) => ({
   kind: g.kind === "acronym" ? "Abbreviation" : "Term",
@@ -153,11 +201,17 @@ const termCard = (g) => ({
 });
 // Every row, found in page text for "Terms on this page" and its term page's backlinks. An acronym matches in its
 // own case or as its full name (pages usually write "State School Fund"); words match in any case
-const wordRe = (w, flags) => new RegExp(`(^|[^\\w-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, flags);
+const wordRe = (w, flags) =>
+  new RegExp(
+    `(^|[^\\w-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`,
+    flags,
+  );
 const termRes = glossaryAll.map((g) => [
   g,
   g.kind === "acronym"
-    ? [wordRe(g.term, ""), g.full_name && wordRe(g.full_name, "i")].filter(Boolean)
+    ? [wordRe(g.term, ""), g.full_name && wordRe(g.full_name, "i")].filter(
+        Boolean,
+      )
     : [wordRe(g.term, "i")],
 ]);
 
@@ -166,13 +220,20 @@ const termRes = glossaryAll.map((g) => [
 const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
 const entities = {};
 for (const p of people) {
-  const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
+  const seat = [
+    p.party && p.district ? `${p.party}-District ${p.district}` : "",
+    p.area,
+  ]
+    .filter(Boolean)
+    .join(", ");
   entities[`person:${p.id}`] = {
     kind: "Person",
     icon: "person",
     title: `${TITLE[p.office] || ""} ${p.name}`.trim(),
     url: `/people/${p.id}/`,
-    lines: [seat || p.office, p.role_2027 && `2027: ${p.role_2027}`].filter(Boolean),
+    lines: [seat || p.office, p.role_2027 && `2027: ${p.role_2027}`].filter(
+      Boolean,
+    ),
     name: p.name,
     row: p,
   };
@@ -185,7 +246,13 @@ for (const f of topicFiles) {
   const { data, content: text } = matter(read(`analysis/topics/${f}`));
   const summary = String(data.summary || "").trim();
   const h1 = (text.match(/^# (.+)$/m)?.[1] ?? f).trim();
-  const lead = (text.split(/^## Analysis\s*$/m)[1] || text.split("\n\n")[1] || "").trim().split(/\n\s*\n/)[0];
+  const lead = (
+    text.split(/^## Analysis\s*$/m)[1] ||
+    text.split("\n\n")[1] ||
+    ""
+  )
+    .trim()
+    .split(/\n\s*\n/)[0];
   entities[`topic:${f.slice(0, -3)}`] = {
     kind: "Topic",
     icon: "topic",
@@ -246,8 +313,11 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
 // ------------------------------------------------------------- visuals: analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
 
 const dataRows = {}; // "data/<file>/<id>" -> row, for data files with an id column
-for (const f of fs.readdirSync(path.join(ROOT, "analysis/data")).filter((f) => f.endsWith(".csv")))
-  for (const r of csv(`analysis/data/${f}`)) if (r.id) dataRows[`data/${f.slice(0, -4)}/${r.id}`] = r;
+for (const f of fs
+  .readdirSync(path.join(ROOT, "analysis/data"))
+  .filter((f) => f.endsWith(".csv")))
+  for (const r of csv(`analysis/data/${f}`))
+    if (r.id) dataRows[`data/${f.slice(0, -4)}/${r.id}`] = r;
 const visuals = Object.fromEntries(
   fs
     .readdirSync(path.join(ROOT, "analysis/visuals"))
@@ -272,17 +342,28 @@ function rowOf(v, ref, column = v.column) {
   const r = der ? derived[ref.slice(8)] : dataRows[ref];
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
   return der
-    ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
+    ? {
+        value: r.value,
+        unit: r.unit,
+        kind: r.kind,
+        cite: `[DER:${ref.slice(8)}]`,
+      }
     : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit
 }
 // A bar's row: the row its `ref` points to, or, for a stacked bar with no `ref`, the sum of its parts' rows, used only to size the bar and never shown (adr/20261204-0600-stacked-bar-parts.md)
 function barRow(v, b) {
   if (b.ref) return rowOf(v, b.ref, b.column);
   const vals = b.parts.map((x) => rowOf(v, x.ref, x.column ?? b.column).value);
-  const dec = Math.max(...vals.map((x) => (String(x).split(".")[1] || "").length));
-  return { value: vals.reduce((a, x) => a + Number(x), 0).toFixed(dec), unit: v.unit };
+  const dec = Math.max(
+    ...vals.map((x) => (String(x).split(".")[1] || "").length),
+  );
+  return {
+    value: vals.reduce((a, x) => a + Number(x), 0).toFixed(dec),
+    unit: v.unit,
+  };
 }
-const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+const thousands = (s) =>
+  s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const money = (r) =>
   r.unit === "%"
     ? `${r.value}%`
@@ -292,7 +373,10 @@ const money = (r) =>
 // A row's value with thousands separators and the row's own decimals, for tables that name the unit once
 const plainNum = (value) => {
   const d = (String(value).split(".")[1] || "").length;
-  return Number(value).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return Number(value).toLocaleString("en-US", {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  });
 };
 const barMoney = (r, step = false) =>
   r.unit === "$" && Math.abs(Number(r.value)) >= 1e6
@@ -301,10 +385,14 @@ const barMoney = (r, step = false) =>
 // A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
 // spliced into a page as HTML, so Page.render's own link handling doesn't reach it
 const vizLinks = (s) =>
-  s.replace(/\[([^\]]+)\]\(([\w./-]+\.md)(#[\w-]+)?\)/g, (_, text, ref, hash = "") => {
-    if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
-    return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
-  });
+  s.replace(
+    /\[([^\]]+)\]\(([\w./-]+\.md)(#[\w-]+)?\)/g,
+    (_, text, ref, hash = "") => {
+      if (!FILE_ENTITY[ref])
+        throw new Error(`a visual links to ${ref}, which has no page`);
+      return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
+    },
+  );
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
 const fill = (v, text) =>
@@ -322,7 +410,11 @@ function figure(r, spec = "") {
   const [, mode, d] = m;
   const n = Number(r.value);
   const abs =
-    mode === "M" ? (Math.abs(n) / 1e6).toFixed(d || 2) : d ? Math.abs(n).toFixed(d) : String(r.value).replace(/^-/, "");
+    mode === "M"
+      ? (Math.abs(n) / 1e6).toFixed(d || 2)
+      : d
+        ? Math.abs(n).toFixed(d)
+        : String(r.value).replace(/^-/, "");
   const s = `${n < 0 ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
   if (mode === "M" || r.unit === "$M") return `${s} million`;
   if (mode === "#" || !r.unit || r.unit === "$") return s;
@@ -330,7 +422,9 @@ function figure(r, spec = "") {
 }
 const stepRefs = (text) => [...(text || "").matchAll(STEP_REF)];
 const fillStep = (v, text) =>
-  (text || "").replace(STEP_REF, (_, ref, column, spec) => figure(rowOf(v, ref, column || "value"), spec));
+  (text || "").replace(STEP_REF, (_, ref, column, spec) =>
+    figure(rowOf(v, ref, column || "value"), spec),
+  );
 // Every text in a step, and the rows its bar points to
 const stepTexts = (st) => [
   ...st.equation,
@@ -347,7 +441,9 @@ const visualTags = (v) => [
   ...new Set(
     [
       ...(v.bars || []).flatMap((b) =>
-        [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => rowOf(v, x.ref, x.column ?? b.column).cite),
+        [...(b.ref ? [b] : []), ...(b.parts || [])].map(
+          (x) => rowOf(v, x.ref, x.column ?? b.column).cite,
+        ),
       ),
       ...(v.bars || []).map((b) => b.note || ""),
       ...(v.series || []).flatMap((x) => [
@@ -356,7 +452,12 @@ const visualTags = (v) => [
           .map((r) => r.cite),
         x.gap || "",
       ]),
-      ...[v.total, ...(v.groups || []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share]))]
+      ...[
+        v.total,
+        ...(v.groups || []).flatMap((g) =>
+          [g, ...g.slices].flatMap((x) => [x.ref, x.share]),
+        ),
+      ]
         .filter(Boolean)
         .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
@@ -386,8 +487,11 @@ const visualTags = (v) => [
 
 // A flow's text version, generated from the same file so it can't disagree with the picture
 function visualText(v) {
-  const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
-  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
+  const li = (items) =>
+    `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  const notes = v.notes?.length
+    ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}`
+    : "";
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
     li(
@@ -398,7 +502,10 @@ function visualText(v) {
             g.boxes.map((b) => {
               const to = v.arrows
                 .filter((a) => a.from === b.id)
-                .map((a) => `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}`);
+                .map(
+                  (a) =>
+                    `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}`,
+                );
               return `${esc(b.label)}${b.open ? ` (not yet confirmed: ${esc(b.open)})` : ""}${to.length ? li(to) : ""}`;
             }),
           ),
@@ -416,7 +523,8 @@ function barsHtml(v, here) {
   const mag = 10 ** Math.floor(Math.log10(max / 9));
   const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
   const top = Math.ceil(max / step) * step;
-  const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
+  const sw = (style) =>
+    `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
     const r = barRow(v, b);
     const style = b.style || "budgeted";
@@ -456,8 +564,20 @@ function barsHtml(v, here) {
 // value, so it is both the key and the text version, and colour is never the only cue. Notes sit under it, collapsed
 // where the chart is embedded
 const PIE = [
-  ["var(--deep)", "var(--blue)", "var(--pie-blue-3)", "var(--pie-blue-4)", "var(--pie-blue-5)"],
-  ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)", "var(--pie-slate-5)"],
+  [
+    "var(--deep)",
+    "var(--blue)",
+    "var(--pie-blue-3)",
+    "var(--pie-blue-4)",
+    "var(--pie-blue-5)",
+  ],
+  [
+    "var(--muted)",
+    "var(--pie-slate-2)",
+    "var(--pie-slate-3)",
+    "var(--pie-slate-4)",
+    "var(--pie-slate-5)",
+  ],
 ];
 const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 function pieHtml(v, here) {
@@ -480,13 +600,24 @@ function pieHtml(v, here) {
         return `var(--white) ${x.from.toFixed(2)}deg ${(x.from + g).toFixed(2)}deg, ${x.col} 0 ${(x.to - g).toFixed(2)}deg, var(--white) 0 ${x.to.toFixed(2)}deg`;
       })
       .join(", ")})`;
-  const outer = ring(v.groups.flatMap((g, i) => g.slices.map((x, j) => ({ n: val(x.ref), col: PIE[i][j] }))));
-  const inner = ring(v.groups.map((g, i) => ({ n: val(g.ref), col: PIE_INNER[i], label: g.label })));
+  const outer = ring(
+    v.groups.flatMap((g, i) =>
+      g.slices.map((x, j) => ({ n: val(x.ref), col: PIE[i][j] })),
+    ),
+  );
+  const inner = ring(
+    v.groups.map((g, i) => ({
+      n: val(g.ref),
+      col: PIE_INNER[i],
+      label: g.label,
+    })),
+  );
   const tag = (x) => {
     const a = (((x.from + x.to) / 2) * Math.PI) / 180;
     return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${esc(x.label)}</span>`;
   };
-  const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
+  const sw = (col) =>
+    `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
   // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
   // it would print as 0.0%, so it shows as <0.1%
   const num = (ref) => plainNum(rowOf(v, ref).value);
@@ -509,7 +640,9 @@ function pieHtml(v, here) {
           `${g.slices.map((x, j) => row("viz-pie-slice", PIE[i][j], x.label, x)).join("")}</tbody>`,
       )
       .join("") +
-    (v.total ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>` : "") +
+    (v.total
+      ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>`
+      : "") +
     `</table>${shared ? `<p class="viz-pie-note">Shares of the total are our calculation.</p>` : ""}</div>`;
   const notes = v.notes?.length
     ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
@@ -531,7 +664,8 @@ function pieHtml(v, here) {
 // A null point is a gap: the line breaks. Hovering a dot shows its value where the chart is wide enough to aim at one.
 // Under the plot, one section is the text version (a table of every value) and the notes
 const LINE_H = 240; // the plot's height in px, at every width
-const lineRows = (v, s) => s.points.map((ref) => (ref ? rowOf(v, ref, s.column) : null));
+const lineRows = (v, s) =>
+  s.points.map((ref) => (ref ? rowOf(v, ref, s.column) : null));
 function lineHtml(v, here) {
   const n = v.x.length;
   const rows = v.series.map((s) => lineRows(v, s));
@@ -550,14 +684,17 @@ function lineHtml(v, here) {
   const xLabel = (x) => esc(x).replace(/(\d)-(\d)/g, "$1‑$2");
   const grid = Array.from(
     { length: Math.round(top / step) + 1 },
-    (_, k) => `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
+    (_, k) =>
+      `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
   ).join("");
   const paths = rows
     .map((rs, j) => {
       let pen = false;
       const d = rs
         .map((r, i) => {
-          const seg = r ? `${pen ? "L" : "M"}${(X(i) * 10).toFixed(1)} ${(Y(r) * 10).toFixed(1)}` : "";
+          const seg = r
+            ? `${pen ? "L" : "M"}${(X(i) * 10).toFixed(1)} ${(Y(r) * 10).toFixed(1)}`
+            : "";
           pen = Boolean(r);
           return seg;
         })
@@ -584,9 +721,17 @@ function lineHtml(v, here) {
     items.sort((a, b) => a.y - b.y);
     const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
     for (let i = 1; i < items.length; i++)
-      items[i].y = Math.max(items[i].y, items[i - 1].y + d(items[i - 1], items[i]));
+      items[i].y = Math.max(
+        items[i].y,
+        items[i - 1].y + d(items[i - 1], items[i]),
+      );
     for (let i = items.length - 1; i >= 0; i--)
-      items[i].y = Math.min(items[i].y, i === items.length - 1 ? LINE_H : items[i + 1].y - d(items[i], items[i + 1]));
+      items[i].y = Math.min(
+        items[i].y,
+        i === items.length - 1
+          ? LINE_H
+          : items[i + 1].y - d(items[i], items[i + 1]),
+      );
     return items;
   };
   const wrapped = (t) => {
@@ -601,7 +746,11 @@ function lineHtml(v, here) {
   const ends = rows.map((rs) => rs.findLastIndex(Boolean));
   const firsts = rows.map((rs) => rs.findIndex(Boolean));
   const endLabels = spread(
-    rows.map((rs, j) => ({ j, y: (Y(rs[ends[j]]) / 100) * LINE_H, h: (wrapped(v.series[j].label) + 1) * 16 })),
+    rows.map((rs, j) => ({
+      j,
+      y: (Y(rs[ends[j]]) / 100) * LINE_H,
+      h: (wrapped(v.series[j].label) + 1) * 16,
+    })),
   )
     .map(
       ({ j, y }) =>
@@ -616,7 +765,14 @@ function lineHtml(v, here) {
     17,
   )
     .filter(
-      ({ j, y }) => !rows.some((_, k) => k !== j && firsts[k] === firsts[j] && firstY(k) > y - 26 && firstY(k) < y - 2),
+      ({ j, y }) =>
+        !rows.some(
+          (_, k) =>
+            k !== j &&
+            firsts[k] === firsts[j] &&
+            firstY(k) > y - 26 &&
+            firstY(k) < y - 2,
+        ),
     )
     .map(
       ({ j, y }) =>
@@ -628,16 +784,25 @@ function lineHtml(v, here) {
   const xs = v.x
     .map((x, i) => {
       const cls =
-        i === 0 ? " viz-line-x-first" : i === n - 1 ? " viz-line-x-last" : i % every ? " viz-line-x-minor" : "";
+        i === 0
+          ? " viz-line-x-first"
+          : i === n - 1
+            ? " viz-line-x-last"
+            : i % every
+              ? " viz-line-x-minor"
+              : "";
       return `<span class="viz-line-x${cls}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
     })
     .join("");
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
   const named = rows.flat().find(Boolean).unit !== "$";
-  const unitWords = (u) => ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
+  const unitWords = (u) =>
+    ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
   const cell = (r) => (named ? plainNum(r.value) : money(r));
   const table =
-    (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
+    (named
+      ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>`
+      : "") +
     `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
     `${v.series.map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
@@ -649,7 +814,11 @@ function lineHtml(v, here) {
     `</tbody></table>`;
   // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
   // its own above the plot so labels never cover a line or each other; the text version lists each with its note
-  const marks = (v.markers || []).map((m, k) => ({ ...m, k, at: X(v.x.indexOf(m.x)) }));
+  const marks = (v.markers || []).map((m, k) => ({
+    ...m,
+    k,
+    at: X(v.x.indexOf(m.x)),
+  }));
   const MARK_H = 18;
   const markRow = marks.length
     ? `<div class="viz-line-evs" aria-hidden="true" style="height:${marks.length * MARK_H}px">${marks
@@ -659,13 +828,27 @@ function lineHtml(v, here) {
         )
         .join("")}</div>`
     : "";
-  const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
+  const markLines = marks
+    .map(
+      (m) =>
+        `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`,
+    )
+    .join("");
   const notes = [
-    ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(esc(fill(v, m.note)))}`),
-    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(esc(fill(v, s.gap)))}`),
+    ...marks.map(
+      (m) =>
+        `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(esc(fill(v, m.note)))}`,
+    ),
+    ...v.series
+      .filter((s) => s.gap)
+      .map((s) => `${esc(s.label)}: ${vizLinks(esc(fill(v, s.gap)))}`),
     ...(v.notes || []).map((t) => vizLinks(esc(fill(v, t)))),
   ];
-  const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
+  const list =
+    table +
+    (notes.length
+      ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>`
+      : "");
   return (
     `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
@@ -697,7 +880,9 @@ function flowSteps(v) {
           .map(
             (b) =>
               `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label"><strong>${esc(b.label)}</strong> ${b.cite || ""}</p>` +
-              (b.open ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>` : "") +
+              (b.open
+                ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>`
+                : "") +
               (goes(b) ? `<ul class="flow-to">${goes(b)}</ul>` : "") +
               `</li>`,
           )
@@ -723,7 +908,8 @@ function flowSvg(v) {
   const wrap = (t, w) =>
     t.split(" ").reduce((out, word) => {
       const next = out.length ? `${out.at(-1)} ${word}` : word;
-      if (out.length && next.length * FS * 0.56 <= w - 16) out[out.length - 1] = next;
+      if (out.length && next.length * FS * 0.56 <= w - 16)
+        out[out.length - 1] = next;
       else out.push(word);
       return out;
     }, []);
@@ -737,12 +923,22 @@ function flowSvg(v) {
       const x = M + col * (colW + GUT),
         w = g.span * colW + (g.span - 1) * GUT;
       col += g.span;
-      const bw = Math.min(200, (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length);
+      const bw = Math.min(
+        200,
+        (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length,
+      );
       const lines = g.boxes.map((b) => wrap(b.label, bw));
       const bh = 14 + LH * Math.max(...lines.map((l) => l.length));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
-        at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], open: !!b.open };
+        at[b.id] = {
+          x: bx,
+          y: y + TOP,
+          w: bw,
+          h: bh,
+          lines: lines[i],
+          open: !!b.open,
+        };
         bx += bw + GAP;
       });
       bandH = Math.max(bandH, TOP + bh + PAD);
@@ -760,7 +956,8 @@ function flowSvg(v) {
     ins[a.to] = [...(ins[a.to] || []), a];
   }
   for (const id in ins) ins[id].sort((p, q) => at[p.from].x - at[q.from].x);
-  const spread = (list, a, b0, len) => b0 + (len * (list.indexOf(a) + 1)) / (list.length + 1);
+  const spread = (list, a, b0, len) =>
+    b0 + (len * (list.indexOf(a) + 1)) / (list.length + 1);
   const paths = v.arrows.map((a) => {
     const s = at[a.from],
       t = at[a.to];
@@ -784,11 +981,17 @@ function flowSvg(v) {
     `<div class="flow-svg"><svg viewBox="0 0 ${W} ${n(H)}" role="img" aria-label="${esc(v.title)}. The text version follows." focusable="false">` +
     `<defs><marker id="${v.id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fs-head"/></marker></defs>` +
     groups
-      .map((g) => `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`)
+      .map(
+        (g) =>
+          `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`,
+      )
       .join("") +
     paths.join("") + // container names go over the arrows, on a halo, so an arrow passing through never hides one
     groups
-      .map((g) => `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${esc(g.name)}</text>`)
+      .map(
+        (g) =>
+          `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${esc(g.name)}</text>`,
+      )
       .join("") +
     Object.values(at)
       .map(
@@ -831,7 +1034,10 @@ function stepsHtml(v, here) {
     return (
       `<table class="steps-table${st.head ? " steps-cols" : ""}"><thead${st.head ? "" : ' class="vh"'}><tr>` +
       head
-        .map((h, i) => `<th scope="col">${i || !st.head ? esc(h) : `<span class="vh">${esc(h)}</span>`}</th>`)
+        .map(
+          (h, i) =>
+            `<th scope="col">${i || !st.head ? esc(h) : `<span class="vh">${esc(h)}</span>`}</th>`,
+        )
         .join("") +
       `</tr></thead><tbody>${st.rows.map(row).join("")}</tbody></table>`
     );
@@ -842,7 +1048,10 @@ function stepsHtml(v, here) {
       ...new Set(
         [
           st.cite,
-          ...[...(st.equation || []), ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
+          ...[
+            ...(st.equation || []),
+            ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])]),
+          ]
             .flatMap(stepRefs)
             .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
         ].flatMap(tagsIn),
@@ -851,7 +1060,10 @@ function stepsHtml(v, here) {
     return `<p class="steps-src">Sources: ${tags.join(" ")}</p>`;
   };
   const bar = (b) => {
-    const parts = b.parts.map((x) => ({ label: x.label, r: rowOf(v, x.ref, "value") }));
+    const parts = b.parts.map((x) => ({
+      label: x.label,
+      r: rowOf(v, x.ref, "value"),
+    }));
     const label = esc(fillStep(v, b.label));
     return (
       `<div class="steps-split"><div class="steps-bar" role="img" aria-label="${label}: ${parts.map((x) => `${esc(x.label)} ${esc(figure(x.r, "M2"))}`).join(", ")}">` +
@@ -892,8 +1104,11 @@ function visualHtml(id, here) {
     flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
     steps: (v) => stepsHtml(v, here),
   }[v.kind];
-  if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
-  const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
+  if (!body)
+    throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
+  const html = here
+    ? body(v)
+    : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
     (here && v.notes?.length && v.kind === "flow" // a chart's notes are in its own list
@@ -916,13 +1131,19 @@ function citeCard(kind, body) {
     const [, p, page] = body.match(/^(.*?)(?:\s+p\.(\d+)(?:-\d+)?)?$/);
     const s = srcInfo[p] || {};
     const base = s.url || `${BLOB}sources/${p}`;
-    const url = base + (page && p.toLowerCase().endsWith(".pdf") ? `#page=${page}` : "");
+    const url =
+      base + (page && p.toLowerCase().endsWith(".pdf") ? `#page=${page}` : "");
     return {
       kind: "Document",
       title: s.title || path.basename(p),
       url,
       external: true,
-      lines: [meta(s.url, [s.date && `Dated ${s.date}`, page && `cited at page ${page}`])],
+      lines: [
+        meta(s.url, [
+          s.date && `Dated ${s.date}`,
+          page && `cited at page ${page}`,
+        ]),
+      ],
       also: { label: "Archived copy", url: s.copy || `${BLOB}sources/${p}` },
       icon: "doc",
       chip: `${shortTitle(s.title || path.basename(p))}${page ? `, p.${page}` : ""}`,
@@ -950,7 +1171,10 @@ function citeCard(kind, body) {
       title: r.label || body,
       external: true,
       url: `${BLOB}analysis/derived/${body.split("/")[0]}.csv`,
-      lines: [r.method && `Method: ${r.method}`, r.assumptions && `Assumes: ${r.assumptions}`].filter(Boolean),
+      lines: [
+        r.method && `Method: ${r.method}`,
+        r.assumptions && `Assumes: ${r.assumptions}`,
+      ].filter(Boolean),
       icon: "calc",
       chip: est ? "estimate" : "sum",
       sr: "our&nbsp;", // a plain space would collapse and copy as "ourestimate"; read aloud, not shown: the chip stays short, the card says "Our estimate"
@@ -973,14 +1197,19 @@ function citeCard(kind, body) {
   const s = srcInfo[file] || {};
   const sec = ts ? ts.split(":").reduce((a, n) => a * 60 + Number(n), 0) : 0;
   // YouTube opens at the cited second; other players can't be linked to a time
-  const at = ts && /youtube\.com|youtu\.be/.test(s.url || "") ? `${s.url.includes("?") ? "&" : "?"}t=${sec}` : "";
+  const at =
+    ts && /youtube\.com|youtu\.be/.test(s.url || "")
+      ? `${s.url.includes("?") ? "&" : "?"}t=${sec}`
+      : "";
   return {
     kind: "Recording",
     title: s.title || path.basename(p),
     url: s.url ? s.url + at : null,
     external: true,
     lines: [meta(s.url, [s.date && `Dated ${s.date}`, ts && `cited at ${ts}`])],
-    also: file ? { label: "Archived copy", url: s.copy || `${BLOB}sources/${file}` } : undefined,
+    also: file
+      ? { label: "Archived copy", url: s.copy || `${BLOB}sources/${file}` }
+      : undefined,
     icon: "video",
     chip: `${shortTitle(s.title || "Recording")}${ts ? `, ${ts}` : ""}`,
     cls: "vid",
@@ -1041,7 +1270,14 @@ const PAGE_FILES = {
 
 class Page {
   constructor(id, url, title) {
-    Object.assign(this, { id, url, title, refs: new Set(), terms: new Set(), cards: {} });
+    Object.assign(this, {
+      id,
+      url,
+      title,
+      refs: new Set(),
+      terms: new Set(),
+      cards: {},
+    });
   }
 
   card(id, data) {
@@ -1054,7 +1290,10 @@ class Page {
     this.card(id, c);
     // Icon only: the name is read aloud and shown in the card, not printed in the text
     const name =
-      c.label || [`${c.sr ? "our " : ""}${c.chip}`, c.kind === "News report" && c.title].filter(Boolean).join(": ");
+      c.label ||
+      [`${c.sr ? "our " : ""}${c.chip}`, c.kind === "News report" && c.title]
+        .filter(Boolean)
+        .join(": ");
     const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}" aria-label="${esc(name)}"`;
     const inner = `${icon(c.icon)}${c.count ? `<span class="cite-n" aria-hidden="true">${c.count}</span>` : ""}`;
     return c.url
@@ -1068,20 +1307,31 @@ class Page {
       this.refs.add(`visual:${id}`);
       return visualHtml(id, this.id === `visual:${id}`);
     });
-    text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
-      const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));
-      const ent = FILE_ENTITY[key] || FILE_ENTITY[ref];
-      if (ent) return `[${entities[ent].title}](${entities[ent].url}${anchor})`;
-      const link = LINKS[key] || LINKS[ref];
-      return link ? `[${link[0]}](${link[1]}${anchor})` : m;
-    });
+    text = text.replace(
+      /`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g,
+      (m, ref, anchor = "") => {
+        const key = path.posix.normalize(
+          path.posix.join(path.posix.dirname(srcFile), ref),
+        );
+        const ent = FILE_ENTITY[key] || FILE_ENTITY[ref];
+        if (ent)
+          return `[${entities[ent].title}](${entities[ent].url}${anchor})`;
+        const link = LINKS[key] || LINKS[ref];
+        return link ? `[${link[0]}](${link[1]}${anchor})` : m;
+      },
+    );
     // Plain Markdown links to those files, e.g. [About this site](about.md) or [Who decides](people/people.csv)
-    text = text.replace(/\]\(([\w./-]+\.(?:md|csv))(#[\w-]+)?\)/g, (_, ref, anchor = "") => {
-      const ent = FILE_ENTITY[ref] || FILE_ENTITY[`topics/${ref}`];
-      const url = ent ? entities[ent].url : LINKS[ref]?.[1] || PAGE_FILES[ref];
-      if (!url) throw new Error(`${srcFile}: link to ${ref} has no page`);
-      return `](${url}${anchor})`;
-    });
+    text = text.replace(
+      /\]\(([\w./-]+\.(?:md|csv))(#[\w-]+)?\)/g,
+      (_, ref, anchor = "") => {
+        const ent = FILE_ENTITY[ref] || FILE_ENTITY[`topics/${ref}`];
+        const url = ent
+          ? entities[ent].url
+          : LINKS[ref]?.[1] || PAGE_FILES[ref];
+        if (!url) throw new Error(`${srcFile}: link to ${ref} has no page`);
+        return `](${url}${anchor})`;
+      },
+    );
     text = text.replace(/\[\[([\w:-]+)\]\]/g, (_, ref) => {
       const id = entities[ref] ? ref : `person:${ref}`;
       if (!entities[id]) throw new Error(`${srcFile}: unknown link [[${ref}]]`);
@@ -1104,9 +1354,18 @@ class Page {
       const entries = [];
       for (const [, kind, raw] of run.matchAll(TAG)) {
         const body = raw.trim();
-        const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
+        const [, p, page] =
+          kind === "SRC"
+            ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/)
+            : [undefined, body];
         const last = entries.at(-1);
-        if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
+        if (
+          kind === "SRC" &&
+          last?.kind === "SRC" &&
+          last.p === p &&
+          page &&
+          last.pages[0]
+        ) {
           if (!last.pages.includes(page)) last.pages.push(page);
         } else if (!entries.some((e) => e.kind === kind && e.body === body))
           entries.push({ kind, body, p, pages: [page] });
@@ -1118,20 +1377,37 @@ class Page {
         return Object.assign(c, {
           chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
           label: `${shortTitle(c.title)}, pages ${list}`,
-          lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
-          pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          lines: [
+            meta(srcInfo[p]?.url, [
+              srcInfo[p]?.date && `Dated ${srcInfo[p].date}`,
+              `cited at pages ${list}`,
+            ]),
+          ],
+          pages: pages.map((page) => ({
+            page,
+            url: citeCard("SRC", `${p} p.${page}`).url,
+          })),
         });
       });
       const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
       if (cards.length === 1) return this.chip(id, cards[0]);
       const same = cards.every((c) => c.cls === cards[0].cls);
       // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
-      for (const c of cards) if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
+      for (const c of cards)
+        if (c.cls === "der")
+          c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
       return this.chip(id, {
         kind: `${cards.length} sources`,
         title: "",
         lines: [],
-        items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
+        items: cards.map(({ kind, title, url, lines, pages, also }) => ({
+          kind,
+          title,
+          url,
+          lines,
+          pages,
+          also,
+        })),
         icon: same ? cards[0].icon : "doc",
         cls: same ? cards[0].cls : "src",
         count: cards.length,
@@ -1144,14 +1420,17 @@ class Page {
   linkMentions(html) {
     this.seen = this.seen || new Set([this.id]); // first mention per page, across every render call
     const seen = this.seen;
-    html = html.replace(/<a href="(\/[^"#]*)(#[^"]*)?"/g, (m, url, anchor = "") => {
-      const id = Object.keys(entities).find((k) => entities[k].url === url);
-      if (!id) return m;
-      seen.add(id);
-      this.refs.add(id);
-      this.card(id, entities[id]);
-      return `<a href="${url}${anchor}" data-card="${id}"`;
-    });
+    html = html.replace(
+      /<a href="(\/[^"#]*)(#[^"]*)?"/g,
+      (m, url, anchor = "") => {
+        const id = Object.keys(entities).find((k) => entities[k].url === url);
+        if (!id) return m;
+        seen.add(id);
+        this.refs.add(id);
+        this.card(id, entities[id]);
+        return `<a href="${url}${anchor}" data-card="${id}"`;
+      },
+    );
     // One pass per text run, longest name first: "QEM gap" wins over "QEM", and inserted markup is never rescanned
     const words = Object.entries(entities).flatMap(([id, e]) =>
       [
@@ -1184,16 +1463,27 @@ class Page {
         else if (/^<\/(a|code|h[1-6]|abbr|script|svg)>/.test(t)) skip--;
         const open = t.match(/^<([a-z][a-z0-9]*)[\s>]/);
         const close = t.match(/^<\/([a-z][a-z0-9]*)>/);
-        if (!hidden && open && !t.endsWith("/>") && /\saria-hidden="true"/.test(t))
+        if (
+          !hidden &&
+          open &&
+          !t.endsWith("/>") &&
+          /\saria-hidden="true"/.test(t)
+        )
           [hidden, hiddenDepth] = [open[1], 1];
-        else if (hidden && open?.[1] === hidden && !t.endsWith("/>")) hiddenDepth++;
-        else if (hidden && close?.[1] === hidden && --hiddenDepth === 0) hidden = null;
+        else if (hidden && open?.[1] === hidden && !t.endsWith("/>"))
+          hiddenDepth++;
+        else if (hidden && close?.[1] === hidden && --hiddenDepth === 0)
+          hidden = null;
         continue;
       }
       if (skip || hidden) continue;
       for (const [g, res] of termRes) {
         const id = `glossary:${termSlug(g.term)}`;
-        if (id !== this.id && !this.terms.has(g) && res.some((re) => re.test(parts[i]))) {
+        if (
+          id !== this.id &&
+          !this.terms.has(g) &&
+          res.some((re) => re.test(parts[i]))
+        ) {
           this.terms.add(g);
           this.refs.add(id);
         }
@@ -1217,7 +1507,8 @@ function markAnalysis(text) {
   const blocks = [];
   let cur = [];
   for (const line of text.split("\n")) {
-    const starts = /^(\s*)(- |\d+\. |\||#|>)/.test(line) && !line.startsWith("  ");
+    const starts =
+      /^(\s*)(- |\d+\. |\||#|>)/.test(line) && !line.startsWith("  ");
     if (!line.trim() || (starts && cur.length)) {
       if (cur.length) blocks.push(cur.join("\n"));
       cur = [];
@@ -1256,31 +1547,47 @@ const table = (head, rows) =>
 
 // Derived figures as number tiles when there are at most 4 rows with short values; otherwise the table stays
 function numberTiles(text) {
-  return text.replace(/(^## Derived figures\s*\n)([\s\S]*?)(?=^## |(?![\s\S]))/m, (all, h, sec) => {
-    const lines = sec.split("\n").filter((l) => l.startsWith("|"));
-    if (lines.length < 3) return all;
-    const cells = (l) =>
-      l
-        .replace(/^\||\|\s*$/g, "")
-        .split("|")
-        .map((c) => c.trim());
-    const head = cells(lines[0]).map((c) => c.toLowerCase());
-    const rows = lines.slice(2).map(cells);
-    const v = head.indexOf("value");
-    const tag = (r) => r.find((c) => c.includes("[DER:"));
-    if (v < 1 || rows.length > 4 || rows.some((r) => !r[v] || r[v].length > 16 || !tag(r))) return all;
-    const tiles = rows.map(
-      (r) =>
-        `<li class="tile"><span class="tile-value">${esc(r[v])}</span><span class="vh">: </span><span class="tile-label">${md.renderInline(r[0])}</span> ${tag(r)}</li>`,
-    );
-    const table = sec.slice(sec.indexOf(lines[0]), sec.indexOf(lines.at(-1)) + lines.at(-1).length);
-    return h + sec.replace(table, `<ul class="tiles">${tiles.join("")}</ul>`);
-  });
+  return text.replace(
+    /(^## Derived figures\s*\n)([\s\S]*?)(?=^## |(?![\s\S]))/m,
+    (all, h, sec) => {
+      const lines = sec.split("\n").filter((l) => l.startsWith("|"));
+      if (lines.length < 3) return all;
+      const cells = (l) =>
+        l
+          .replace(/^\||\|\s*$/g, "")
+          .split("|")
+          .map((c) => c.trim());
+      const head = cells(lines[0]).map((c) => c.toLowerCase());
+      const rows = lines.slice(2).map(cells);
+      const v = head.indexOf("value");
+      const tag = (r) => r.find((c) => c.includes("[DER:"));
+      if (
+        v < 1 ||
+        rows.length > 4 ||
+        rows.some((r) => !r[v] || r[v].length > 16 || !tag(r))
+      )
+        return all;
+      const tiles = rows.map(
+        (r) =>
+          `<li class="tile"><span class="tile-value">${esc(r[v])}</span><span class="vh">: </span><span class="tile-label">${md.renderInline(r[0])}</span> ${tag(r)}</li>`,
+      );
+      const table = sec.slice(
+        sec.indexOf(lines[0]),
+        sec.indexOf(lines.at(-1)) + lines.at(-1).length,
+      );
+      return h + sec.replace(table, `<ul class="tiles">${tiles.join("")}</ul>`);
+    },
+  );
 }
 
 // The topic file's sections as cards; ids stay the same, headings say what each one is
 const SECTIONS = {
-  analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
+  analysis: [
+    "box-analysis",
+    "think",
+    "Our analysis",
+    "Our interpretation, not a source",
+  ],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
 };
@@ -1293,7 +1600,12 @@ for (const f of topicFiles) {
   const p = new Page(`topic:${f.slice(0, -3)}`, e.url, e.title);
   p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
   p.body = p.render(numberTiles(e.text), `topics/${f}`);
-  Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
+  Object.assign(p, {
+    summary: e.summary,
+    line: e.summary,
+    seo: e.seo,
+    description: e.description,
+  });
   p.sourceFile = `analysis/topics/${f}`;
   pages.push(p);
 }
@@ -1305,26 +1617,42 @@ for (const person of people) {
   const file = `analysis/people/${person.id}.md`;
   const has = fs.existsSync(path.join(ROOT, file));
   // A profile's front matter holds its <title> and description; a person without one gets both from people.csv below
-  const { data: fm, content } = has ? matter(read(file)) : { data: {}, content: `# ${e.title}\n` };
+  const { data: fm, content } = has
+    ? matter(read(file))
+    : { data: {}, content: `# ${e.title}\n` };
   const text = content.replace(/^Official page: .*\n/m, "");
   const [h1, ...rest] = text.split("\n");
   const pos = positions.filter((r) => r.actor === person.id);
-  const opts = options.filter((r) => r.proposed_by.split(/[;,]\s*/).includes(person.id));
-  const decisionLink = (d) => `<a href="/decisions/#${d}">${esc(decisions[d]?.decision || d)}</a>`;
+  const opts = options.filter((r) =>
+    r.proposed_by.split(/[;,]\s*/).includes(person.id),
+  );
+  const decisionLink = (d) =>
+    `<a href="/decisions/#${d}">${esc(decisions[d]?.decision || d)}</a>`;
   let gen = "";
   if (pos.length)
     gen +=
       `\n\n## Positions on decisions\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Position", "Venue", "Source"],
-        pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
+        pos.map((r) => [
+          decisionLink(r.decision),
+          esc(r.date),
+          esc(r.stance),
+          r.venue,
+          r.source,
+        ]),
       );
   if (opts.length)
     gen +=
       `\n\n## Options proposed\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Option", "Source"],
-        opts.map((r) => [decisionLink(r.decision), esc(r.proposed_on), esc(r.option), r.source]),
+        opts.map((r) => [
+          decisionLink(r.decision),
+          esc(r.proposed_on),
+          esc(r.option),
+          r.source,
+        ]),
       );
   p.body = p.render(
     [h1, "", "<!--summary-->", ...rest].join("\n") +
@@ -1336,13 +1664,20 @@ for (const person of people) {
   );
   // People get a factual card from people.csv, never a prose summary
   const r = person;
-  const office = [r.office + (r.district ? `, District ${r.district}` : ""), PARTY[r.party] || r.party]
+  const office = [
+    r.office + (r.district ? `, District ${r.district}` : ""),
+    PARTY[r.party] || r.party,
+  ]
     .filter(Boolean)
     .join(" · ");
-  const cites = p.render(r.source, "people/people.csv").replace(/^<p>|<\/p>\n?$/g, "");
+  const cites = p
+    .render(r.source, "people/people.csv")
+    .replace(/^<p>|<\/p>\n?$/g, "");
   p.personCard =
     `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${esc(office)}</p>${r.area ? `<p>${esc(r.area)}</p>` : ""}` +
-    (r.role_2027 ? `<p><span class="year">2027</span><span class="vh">: </span> ${esc(r.role_2027)}</p>` : "") +
+    (r.role_2027
+      ? `<p><span class="year">2027</span><span class="vh">: </span> ${esc(r.role_2027)}</p>`
+      : "") +
     `<p class="pc-more">${[r.role_2025_26 && `2025-26: ${esc(r.role_2025_26)}`, r.official_page && `<a href="${esc(r.official_page)}">Official page</a>`].filter(Boolean).join(" · ")}</p>` +
     `<p class="pc-src">Sources: ${cites}</p></section>`;
   p.line = [office, r.area].filter(Boolean).join(" · ");
@@ -1378,7 +1713,15 @@ people with a role in a decision this archive tracks.`,
     ["Name", "Office", "Area", "Role 2025-26", "Role 2027"],
     people.map((r) => [
       `<a href="/people/${r.id}/" data-card="person:${r.id}">${esc(r.name)}</a>`,
-      esc([r.office, r.district && `District ${r.district}`, r.party && `(${r.party})`].filter(Boolean).join(" ")),
+      esc(
+        [
+          r.office,
+          r.district && `District ${r.district}`,
+          r.party && `(${r.party})`,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ),
       esc(r.area),
       esc(r.role_2025_26),
       esc(r.role_2027),
@@ -1400,11 +1743,15 @@ pages.push(who);
 const slugs = new Set();
 for (const g of glossaryAll) {
   const slug = termSlug(g.term);
-  if (slugs.has(slug)) throw new Error(`glossary.csv: two terms make the page /glossary/${slug}/`);
+  if (slugs.has(slug))
+    throw new Error(`glossary.csv: two terms make the page /glossary/${slug}/`);
   slugs.add(slug);
   const p = new Page(`glossary:${slug}`, `/glossary/${slug}/`, termTitle(g));
   p.term = g;
-  p.body = p.render(`# ${termTitle(g)}\n\n${g.definition} ${g.source}`, "glossary.csv");
+  p.body = p.render(
+    `# ${termTitle(g)}\n\n${g.definition} ${g.source}`,
+    "glossary.csv",
+  );
   p.line = g.tooltip || clip(plain(g.definition), 160);
   p.description = clip(plain(g.definition).replace(/\s+/g, " ").trim(), 160);
   p.sourceFile = "analysis/glossary.csv";
@@ -1437,12 +1784,18 @@ for (const v of Object.values(visuals)) {
     if (!docs.has(key)) docs.set(key, [citeCard(k, b).title, []]);
     docs.get(key)[1].push(t);
   }
-  const sources = [...docs.values()].map(([title, tags]) => `- ${title} ${tags.join(" ")}`);
+  const sources = [...docs.values()].map(
+    ([title, tags]) => `- ${title} ${tags.join(" ")}`,
+  );
   p.body = p.render(
     `# ${v.title}\n\n<!-- site: visual ${v.id} -->\n\n## Sources\n\n${sources.join("\n")}\n`,
     `visuals/${v.id}.json`,
   );
-  Object.assign(p, { description: v.description, sourceFile: `analysis/visuals/${v.id}.json`, boxes: true });
+  Object.assign(p, {
+    description: v.description,
+    sourceFile: `analysis/visuals/${v.id}.json`,
+    boxes: true,
+  });
   pages.push(p);
 }
 {
@@ -1456,7 +1809,8 @@ for (const v of Object.values(visuals)) {
   Object.assign(p, {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",
-    description: "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
+    description:
+      "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
   });
   pages.push(p);
 }
@@ -1465,7 +1819,9 @@ for (const v of Object.values(visuals)) {
 {
   const DATA = "analysis/data/ssf_districts_2026-27.csv";
   const STATE = "analysis/data/ssf_statewide_2026-27.csv";
-  const state = Object.fromEntries(csv(STATE).map((r) => [r.id, Number(r.value)]));
+  const state = Object.fromEntries(
+    csv(STATE).map((r) => [r.id, Number(r.value)]),
+  );
   const n = (r, k) => Number(r[k]);
   const counts = (r, y) => ({
     sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
@@ -1502,6 +1858,7 @@ for (const v of Object.values(visuals)) {
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
   const ORS = "[SRC:legislature/ors/ors327.html]";
+  const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
   const FIELDS = [
     ["sped", "Special education", "each student in special education"],
     ["el", "English learners", "each student in an English learner program"],
@@ -1510,9 +1867,17 @@ for (const v of Object.values(visuals)) {
       "Poverty",
       "each student in poverty, in foster care or in a facility for neglected and delinquent children",
     ],
-    ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
+    [
+      "pregnant_parenting",
+      "Pregnant and parenting",
+      "each student in a pregnant and parenting program",
+    ],
   ];
-  const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
+  const p = new Page(
+    "tool:formula-calculator",
+    "/tools/formula-calculator/",
+    "State School Fund formula calculator",
+  );
   const form = FIELDS.map(
     ([k, label, who]) =>
       `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}.</p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
@@ -1521,7 +1886,8 @@ for (const v of Object.values(visuals)) {
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(rowHtml)
     .join("");
-  const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
+  const sort = (key, label) =>
+    `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
       `This calculator changes the extra weight the State School Fund formula gives some students and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
@@ -1571,9 +1937,27 @@ The results are our own illustrative calculation, not department figures. Studen
     `<tr><th scope="row">Divided by every weighted student at $4,500, adjusted for teacher experience (including students the department funds outside the district pages)</th><td id="calc-base">${usd((model.pot - trans) / base.ratio)}</td></tr>` +
     `<tr class="calc-total"><th scope="row">Funding ratio</th><td id="calc-ratio-2">${base.ratio.toFixed(9)}</td></tr></tbody></table>` +
     p.render(
-      `Then, for each district, the General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Raising a weight adds weighted students, so the divisor grows and the ratio falls for every district. [[visual:formula-worked-example]] works through one district, step by step.`,
+      `Then, for each district, the General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Raising a weight adds weighted students, so the divisor grows and the ratio falls for every district. [[visual:formula-worked-example]] explains each step with one district's student counts.
+
+The table below works one district through at the weights above, and changes with them. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
       "tools/formula-calculator",
     ) +
+    `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[
+      ...model.districts,
+    ]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(
+        (d) =>
+          `<option value="${d.id}"${d.id === EXAMPLE ? " selected" : ""}>${d.name}</option>`,
+      )
+      .join("")}</select></p>` +
+    `<table><thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead><tbody id="calc-ex-rows" class="calc-math">${exampleHtml(
+      workedExample(
+        model.districts.find((d) => d.id === EXAMPLE),
+        base.rows.find((x) => x.id === EXAMPLE),
+        base.ratio,
+      ),
+    )}</tbody></table>` +
     p.render(
       `## How it works
 
@@ -1607,7 +1991,8 @@ The results are our own illustrative calculation, not department figures. Studen
   Object.assign(t, {
     sourceFile: "site-11ty/src/_data/archive.js",
     seo: "Tools for exploring Oregon school funding",
-    description: "Calculators built on the archive's data, each labelled as our own calculation.",
+    description:
+      "Calculators built on the archive's data, each labelled as our own calculation.",
   });
   pages.push(t);
 }
@@ -1618,8 +2003,17 @@ for (const f of guideFiles) {
   p.summaryHtml = e.summary && p.render(e.summary, `guides/${f}`);
   p.body = p.render(e.text, `guides/${f}`);
   // "Last updated" counts the topics its steps are built from
-  const files = [`analysis/guides/${f}`, ...e.topics.map((t) => `analysis/topics/${t}.md`)];
-  Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description, sourceFile: files });
+  const files = [
+    `analysis/guides/${f}`,
+    ...e.topics.map((t) => `analysis/topics/${t}.md`),
+  ];
+  Object.assign(p, {
+    summary: e.summary,
+    line: e.summary,
+    seo: e.seo,
+    description: e.description,
+    sourceFile: files,
+  });
   p.boxes = true;
   pages.push(p);
 }
@@ -1627,7 +2021,10 @@ for (const f of guideFiles) {
   const p = new Page("guides", "/guides/", "Guides");
   p.body = `<ul class="topic-list box">${guideFiles
     .map((f) => {
-      const id = p.card(`guide:${f.slice(0, -3)}`, entities[`guide:${f.slice(0, -3)}`]);
+      const id = p.card(
+        `guide:${f.slice(0, -3)}`,
+        entities[`guide:${f.slice(0, -3)}`],
+      );
       const e = entities[id];
       return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.description)}</p></li>`;
     })
@@ -1678,11 +2075,21 @@ const mdTable = (head, rows, stack = false) =>
     ),
   ].join("\n");
 // A people.csv id as a linked name; an organization's name as it is
-const actor = (a) => (entities[`person:${a}`] ? `[${entities[`person:${a}`].name}](/people/${a}/)` : a);
+const actor = (a) =>
+  entities[`person:${a}`]
+    ? `[${entities[`person:${a}`].name}](/people/${a}/)`
+    : a;
 const questions = csv("analysis/questions.csv");
 
 // One generated page: Markdown through the same rendering as topics, sections as cards
-function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
+function listPage(
+  id,
+  url,
+  title,
+  text,
+  files,
+  { seo, description, boxes = true, wide = false, srcFile } = {},
+) {
   const p = new Page(id, url, title);
   // the chart's citation tags stay raw here: render turns them into pills with the rest of the page
   p.body = p.render(text, srcFile || path.posix.relative("analysis", files[0]));
@@ -1698,16 +2105,26 @@ const answerLinks = (a) =>
     .split(/;\s*/)
     .map((x) => `\`${x}\``)
     .join(", ");
-const knownSoFar = (q) => (q.status === "open" && q.answer ? ` · what's known so far: ${answerLinks(q.answer)}` : "");
+const knownSoFar = (q) =>
+  q.status === "open" && q.answer
+    ? ` · what's known so far: ${answerLinks(q.answer)}`
+    : "";
 
 function questionRows(qs) {
   const status = (q) =>
     q.status === "answered" && q.answer
       ? `answered: ${answerLinks(q.answer)}`
-      : q.status + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
+      : q.status +
+        knownSoFar(q) +
+        (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
   return mdTable(
     ["Question", "Asked by", "Needed by", "Status"],
-    qs.map((q) => [q.question, q.asked_by, q.needed_by || "no date", status(q)]),
+    qs.map((q) => [
+      q.question,
+      q.asked_by,
+      q.needed_by || "no date",
+      status(q),
+    ]),
   );
 }
 
@@ -1715,57 +2132,78 @@ function questionRows(qs) {
 {
   const optText = Object.fromEntries(options.map((o) => [o.id, o.option]));
   let n = 0;
-  let text = read("analysis/decisions.md").replace(/<!-- site: decision ([\w-]+) -->\n/g, (_, id) => {
-    const d = decisions[id];
-    if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
-    n++;
-    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${d.status} ${d.source}`];
-    if (d.outcome) out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
-    out.push(
-      "",
-      "### Baseline and options",
-      "",
-      mdTable(
-        ["", "Option", "Proposed by", "When", "Amount", "Formality", "Source"],
-        options
-          .filter((o) => o.decision === id)
-          .map((o) => [
-            o.kind,
-            o.option,
-            o.proposed_by ? o.proposed_by.split(/;\s*/).map(actor).join(", ") : "—",
-            o.proposed_on || "—",
-            o.amount || "—",
-            o.formality,
-            o.source,
-          ]),
-        true,
-      ),
-    );
-    const ps = positions.filter((r) => r.decision === id).sort((a, b) => a.date.localeCompare(b.date));
-    if (ps.length)
+  let text = read("analysis/decisions.md").replace(
+    /<!-- site: decision ([\w-]+) -->\n/g,
+    (_, id) => {
+      const d = decisions[id];
+      if (!d)
+        throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
+      n++;
+      const out = [
+        `**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${d.status} ${d.source}`,
+      ];
+      if (d.outcome)
+        out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
       out.push(
         "",
-        "### Who stands where",
+        "### Baseline and options",
         "",
         mdTable(
-          ["Who", "When", "On", "Stance", "Venue", "Source"],
-          ps.map((r) => [
-            actor(r.actor),
-            r.date,
-            optText[r.option] || "the decision as a whole",
-            r.stance,
-            r.venue,
-            r.source,
-          ]),
+          [
+            "",
+            "Option",
+            "Proposed by",
+            "When",
+            "Amount",
+            "Formality",
+            "Source",
+          ],
+          options
+            .filter((o) => o.decision === id)
+            .map((o) => [
+              o.kind,
+              o.option,
+              o.proposed_by
+                ? o.proposed_by.split(/;\s*/).map(actor).join(", ")
+                : "—",
+              o.proposed_on || "—",
+              o.amount || "—",
+              o.formality,
+              o.source,
+            ]),
           true,
         ),
       );
-    const qs = questions.filter((q) => q.decision === id);
-    if (qs.length) out.push("", "### Questions", "", questionRows(qs));
-    return `${out.join("\n")}\n`;
-  });
+      const ps = positions
+        .filter((r) => r.decision === id)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      if (ps.length)
+        out.push(
+          "",
+          "### Who stands where",
+          "",
+          mdTable(
+            ["Who", "When", "On", "Stance", "Venue", "Source"],
+            ps.map((r) => [
+              actor(r.actor),
+              r.date,
+              optText[r.option] || "the decision as a whole",
+              r.stance,
+              r.venue,
+              r.source,
+            ]),
+            true,
+          ),
+        );
+      const qs = questions.filter((q) => q.decision === id);
+      if (qs.length) out.push("", "### Questions", "", questionRows(qs));
+      return `${out.join("\n")}\n`;
+    },
+  );
   if (n !== Object.keys(decisions).length)
-    throw new Error(`decisions.md has ${n} decision markers; decisions.csv has ${Object.keys(decisions).length} rows`);
+    throw new Error(
+      `decisions.md has ${n} decision markers; decisions.csv has ${Object.keys(decisions).length} rows`,
+    );
   const standing = questions.filter((q) => !q.decision);
   text = text.replace(
     "<!-- site: standing questions -->\n",
@@ -1795,11 +2233,15 @@ function questionRows(qs) {
 // Questions: answered first, then open by the date the answer is needed
 {
   const about = (q) =>
-    q.decision ? `[${decisions[q.decision].decision}](/decisions/#${q.decision})` : "standing research";
+    q.decision
+      ? `[${decisions[q.decision].decision}](/decisions/#${q.decision})`
+      : "standing research";
   const answered = questions.filter((q) => q.status === "answered");
   const open = questions
     .filter((q) => q.status === "open")
-    .sort((a, b) => (a.needed_by || "9999").localeCompare(b.needed_by || "9999"));
+    .sort((a, b) =>
+      (a.needed_by || "9999").localeCompare(b.needed_by || "9999"),
+    );
   listPage(
     "questions",
     "/questions/",
@@ -1811,7 +2253,9 @@ function questionRows(qs) {
       "## Answered",
       "",
       ...(answered.length
-        ? answered.map((q) => `- **${q.question}** ${about(q)} · ${answerLinks(q.answer)}`)
+        ? answered.map(
+            (q) => `- **${q.question}** ${about(q)} · ${answerLinks(q.answer)}`,
+          )
         : ["None yet."]),
       "",
       "## Open",
@@ -1846,7 +2290,9 @@ function questionRows(qs) {
 
 ${csv("analysis/data/reserves.csv")
   .map(
-    (r) => `### ${r.fund}: about $${r.amount_billion.replace(/^~/, "")} billion (as of ${r.as_of})
+    (
+      r,
+    ) => `### ${r.fund}: about $${r.amount_billion.replace(/^~/, "")} billion (as of ${r.as_of})
 
 **To use it:** ${r.conditions_to_use}. ${r.note} ${r.source}`,
   )
@@ -1874,7 +2320,13 @@ ${mdTable(
 
 ${mdTable(
   ["Budget", "Stage", "$ billion", "Note", "Source"],
-  ssf.map((r) => [r.biennium, nice(r.stage), r.amount_billion || "—", r.note, r.source]),
+  ssf.map((r) => [
+    r.biennium,
+    nice(r.stage),
+    r.amount_billion || "—",
+    r.note,
+    r.source,
+  ]),
 )}
 `;
   listPage(
@@ -1882,7 +2334,11 @@ ${mdTable(
     "/numbers/",
     "The numbers",
     text,
-    ["analysis/data/qem_gap.csv", "analysis/data/ssf_history.csv", "analysis/data/reserves.csv"],
+    [
+      "analysis/data/qem_gap.csv",
+      "analysis/data/ssf_history.csv",
+      "analysis/data/reserves.csv",
+    ],
     {
       seo: "Oregon school funding numbers, 2027-29",
       wide: true,
@@ -1900,8 +2356,12 @@ ${mdTable(
   const p = new Page("quotes", "/quotes/", "What they've said");
   const cards = quotes.map((q) => {
     const person = people.find((r) => r.name === q.person);
-    const more = person ? ` · <a href="/people/${person.id}/">More on ${esc(q.person.split(" ").at(-1))}</a>` : "";
-    const cite = p.render(q.cite, "people/quotes_all.jsonl").replace(/^<p>|<\/p>\n?$/g, "");
+    const more = person
+      ? ` · <a href="/people/${person.id}/">More on ${esc(q.person.split(" ").at(-1))}</a>`
+      : "";
+    const cite = p
+      .render(q.cite, "people/quotes_all.jsonl")
+      .replace(/^<p>|<\/p>\n?$/g, "");
     return (
       `<li class="box quote-card" data-person="${esc(q.person)}"><blockquote>“${esc(q.quote)}”</blockquote>` +
       `<p class="who"><strong>${esc(q.person)}</strong>, ${esc(q.role || "")} · ${esc(q.date)}</p><p class="context">${esc(q.context || "")} ${cite}${more}</p></li>`
@@ -1911,7 +2371,10 @@ ${mdTable(
     `<p>Exact words from the officials who set Oregon's school funding and its rules: the Governor, the legislators who write the school budget, and state education leaders. Each has its source. Pick a person to filter.</p>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter quotes by person" hidden><ul><li><button type="button" data-person="" aria-pressed="true">Everyone</button></li>` +
     who
-      .map((w) => `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`)
+      .map(
+        (w) =>
+          `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`,
+      )
       .join("") +
     `</ul></div>` +
     `<ul class="quotes">${cards.join("")}</ul>`;
@@ -1933,7 +2396,8 @@ ${mdTable(
 // Promises tracker
 {
   const p = new Page("promises", "/promises/", "Promises tracker");
-  const cell = (t) => p.render(t, "promises.csv").replace(/^<p>|<\/p>\n?$/g, "");
+  const cell = (t) =>
+    p.render(t, "promises.csv").replace(/^<p>|<\/p>\n?$/g, "");
   p.body =
     p.render(
       `Pledges and mandates on school outcomes and funding, and whether money came with them. Ratings follow outcomes
@@ -1963,7 +2427,8 @@ ${mdTable(
   const text = read("analysis/timeline.md");
   const rows = text.match(/^\| \d{4}-.*\|$/gm);
   const block = rows.join("\n");
-  if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
+  if (!text.includes(block))
+    throw new Error("timeline.md rows must form one contiguous table");
   const today = new Date().toISOString().slice(0, 10);
   const ahead = rows.filter((r) => r.slice(2, 12) >= today); // month-only dates ("2026-08") count as past once that month starts
   const past = rows.filter((r) => !ahead.includes(r)).reverse();
@@ -1974,14 +2439,22 @@ ${mdTable(
     );
   const head = "| Date | Event | Source |\n|---|---|---|\n";
   const out =
-    (ahead.length ? `## Coming up\n\n${head}${ahead.map(nice).join("\n")}\n\n` : "") +
-    `## What's happened\n\n${head}${past.map(nice).join("\n")}`;
-  listPage("timeline", "/timeline/", "Timeline", text.replace(head + block, out), ["analysis/timeline.md"], {
-    seo: "Oregon K-12 funding timeline",
-    wide: true,
-    description:
-      "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
-  });
+    (ahead.length
+      ? `## Coming up\n\n${head}${ahead.map(nice).join("\n")}\n\n`
+      : "") + `## What's happened\n\n${head}${past.map(nice).join("\n")}`;
+  listPage(
+    "timeline",
+    "/timeline/",
+    "Timeline",
+    text.replace(head + block, out),
+    ["analysis/timeline.md"],
+    {
+      seo: "Oregon K-12 funding timeline",
+      wide: true,
+      description:
+        "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
+    },
+  );
 }
 
 // Sources: every archived document by publisher, then the news records
@@ -2006,7 +2479,9 @@ ${mdTable(
   const html = [
     `<p>Every document the analysis cites. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
   ];
-  for (const top of Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) {
+  for (const top of Object.keys(groups).sort(
+    (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
+  )) {
     const name = SECTION_NAMES[top] || top;
     html.push(
       `<h2>${esc(name)}</h2><ul class="source-list">${groups[top]
@@ -2079,27 +2554,47 @@ listPage(
 // About this site: hand-written, the only page that may say "we" (STYLE.md)
 {
   const { data, content } = matter(read("website/about.md"));
-  const p = listPage("about", "/about/", data.title || "About this site", content, ["website/about.md"], {
-    boxes: false,
-    description: data.description,
-    srcFile: "about.md",
-  });
+  const p = listPage(
+    "about",
+    "/about/",
+    data.title || "About this site",
+    content,
+    ["website/about.md"],
+    {
+      boxes: false,
+      description: data.description,
+      srcFile: "about.md",
+    },
+  );
   // The sample pills in the text get the same icons as real ones
   const ICON = { src: "doc", news: "news", der: "calc", pps: "archive" };
-  p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
+  p.body = p.body.replace(
+    /<span class="cite cite-(\w+)">/g,
+    (m, k) => `${m}${icon(ICON[k] || "doc")}`,
+  );
 }
 
 // Backlinks: every page that links to or first-mentions an entity
 const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
 for (const p of pages) p.backlinks = [];
-for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
+for (const p of pages)
+  for (const id of p.refs)
+    if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
 // The home page is built last, from START.md, so its visuals are found here
-for (const [, id] of read("analysis/START.md").matchAll(/<!-- site: visual ([\w-]+) -->/g))
-  byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
+for (const [, id] of read("analysis/START.md").matchAll(
+  /<!-- site: visual ([\w-]+) -->/g,
+))
+  byId[`visual:${id}`]?.backlinks.push({
+    id: "home",
+    url: "/",
+    title: "Start here",
+  });
 
 for (const p of pages) {
   // The layout draws the title, so the Markdown H1 goes; the person card takes the placeholder
-  p.html = p.body.replace(/^\s*<h1>[\s\S]*?<\/h1>\s*/, "").replace(/(<p>)?<!--summary-->(<\/p>)?/, p.personCard || "");
+  p.html = p.body
+    .replace(/^\s*<h1>[\s\S]*?<\/h1>\s*/, "")
+    .replace(/(<p>)?<!--summary-->(<\/p>)?/, p.personCard || "");
   p.html = scrollTables(p.html, p.title);
   const slugs = new Set(["in-short"]);
   const heads = p.summary ? [["in-short", "In short"]] : [];
@@ -2108,9 +2603,11 @@ for (const p of pages) {
     const set = inner.match(/\s*\{#([\w-]+)\}\s*$/);
     if (set) inner = inner.slice(0, set.index);
     let id = set ? set[1] : slug(inner);
-    for (let k = 1; slugs.has(id); k++) id = `${set ? set[1] : slug(inner)}_${k}`;
+    for (let k = 1; slugs.has(id); k++)
+      id = `${set ? set[1] : slug(inner)}_${k}`;
     slugs.add(id);
-    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || inner.replace(/<[^>]+>/g, "")]);
+    if (n === "2")
+      heads.push([id, SECTIONS[id]?.[2] || inner.replace(/<[^>]+>/g, "")]);
     return `<h${n} id="${id}">${inner}</h${n}>`;
   });
   if (p.id.startsWith("topic:")) {
@@ -2122,15 +2619,18 @@ for (const p of pages) {
       .replace(/(^|[\s(])#(\d+)\b/g, `$1<a href="${REPO}/issues/$2">#$2</a>`);
     p.html = p.html.slice(i);
     // Each h2 and what follows it becomes one card
-    p.html = p.html.replace(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g, (_, id, inner, rest) => {
-      const [cls, ic, label, note] = SECTIONS[id] || ["box-plain", "", inner];
-      const sub =
-        note ||
-        (id === "derived-figures" && rest.includes("cite-der")
-          ? "Our own calculations. Each one links to its method."
-          : "");
-      return `<section class="box ${cls}" aria-labelledby="${id}"><h2 id="${id}">${ic ? icon(ic, "i h-icon") : ""}${label}</h2>${sub ? `<p class="box-note">${sub}</p>` : ""}${rest}</section>`;
-    });
+    p.html = p.html.replace(
+      /<h2 id="([^"]+)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 id=|$)/g,
+      (_, id, inner, rest) => {
+        const [cls, ic, label, note] = SECTIONS[id] || ["box-plain", "", inner];
+        const sub =
+          note ||
+          (id === "derived-figures" && rest.includes("cite-der")
+            ? "Our own calculations. Each one links to its method."
+            : "");
+        return `<section class="box ${cls}" aria-labelledby="${id}"><h2 id="${id}">${ic ? icon(ic, "i h-icon") : ""}${label}</h2>${sub ? `<p class="box-note">${sub}</p>` : ""}${rest}</section>`;
+      },
+    );
     if (p.summary)
       p.html =
         `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>` +
@@ -2151,7 +2651,9 @@ for (const p of pages) {
   if (p.terms.size) {
     // after Related pages; past 10, the rest behind "See N more"
     const li = [...p.terms]
-      .sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }))
+      .sort((a, b) =>
+        a.term.localeCompare(b.term, "en", { sensitivity: "base" }),
+      )
       .map((g) => {
         const id = p.card(`glossary:${termSlug(g.term)}`, termCard(g));
         return `<li><a href="/glossary/${termSlug(g.term)}/" data-card="${id}">${esc(termTitle(g))}</a></li>`;
@@ -2167,13 +2669,20 @@ for (const p of pages) {
     p.card(
       b.id,
       entities[b.id] ||
-        (b.term && termCard(b.term)) || { kind: "Page", icon: "topic", title: b.title, url: b.url, lines: [] },
+        (b.term && termCard(b.term)) || {
+          kind: "Page",
+          icon: "topic",
+          title: b.title,
+          url: b.url,
+          lines: [],
+        },
     );
   if (p.boxes)
     // each section of a generated page is a white card; the text before the first one stays as the intro
     p.html = p.html.replace(
       /<h2 id="([^"]+)">[\s\S]*?(?=<h2 id=|$)/g,
-      (sec, id) => `<section class="box" aria-labelledby="${id}">${sec}</section>`,
+      (sec, id) =>
+        `<section class="box" aria-labelledby="${id}">${sec}</section>`,
     );
   if (walk && p.summary)
     p.html = `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>${p.html}`;
@@ -2188,9 +2697,12 @@ for (const p of pages) {
           ? ["Guides", "/guides/"]
           : null;
   p.kind =
-    { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
-      p.id.split(":")[0]
-    ] || "";
+    {
+      topic: "Topic",
+      guide: "Guide",
+      person: "Person",
+      glossary: p.id.includes(":") ? "Term" : "",
+    }[p.id.split(":")[0]] || "";
 }
 
 // "Last updated" and the files a page is built from, at its foot
@@ -2201,7 +2713,18 @@ function pageMeta(files) {
 
 // ------------------------------------------------------------- home page, from analysis/START.md
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+];
 const TAGLINE = "Following the money behind Oregon's schools.";
 const START_ICONS = ["decide", "dollar", "scales", "target"]; // START.md's four entry points, in order
 
@@ -2214,11 +2737,13 @@ function buildHome() {
       .trim()
       .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
   const text = read("analysis/START.md");
-  const section = (h) => (text.split(new RegExp(`^## ${h}\\s*$`, "m"))[1] || "").split(/^## /m)[0];
+  const section = (h) =>
+    (text.split(new RegExp(`^## ${h}\\s*$`, "m"))[1] || "").split(/^## /m)[0];
   const items = (block, marker) =>
     block.split("\n").reduce((out, l) => {
       if (marker.test(l)) out.push(l.replace(marker, ""));
-      else if (/^\s+\S/.test(l) && out.length) out[out.length - 1] += ` ${l.trim()}`;
+      else if (/^\s+\S/.test(l) && out.length)
+        out[out.length - 1] += ` ${l.trim()}`;
       return out;
     }, []);
   const [, title] = text.match(/^# (.+)$/m);
@@ -2235,7 +2760,12 @@ function buildHome() {
   const runBy = intro.findIndex((t) => t.startsWith("Run by "));
   const hero =
     `<section class="hero"><div class="wrap"><h1>${esc(p.title)}</h1>` +
-    intro.map((t, i) => `<p class="${i === runBy ? "run-by" : "lead"}">${inline(t)}</p>`).join("") +
+    intro
+      .map(
+        (t, i) =>
+          `<p class="${i === runBy ? "run-by" : "lead"}">${inline(t)}</p>`,
+      )
+      .join("") +
     `<form class="search" role="search" action="/search/" method="get"><label class="vh" for="q">Search topics, people and terms</label>` +
     `<input id="q" name="q" type="search" placeholder="Search topics, people and terms" autocomplete="off">` +
     `<button type="submit" class="search-go">${icon("search")}<span class="vh">Search</span></button></form></div></section>`;
@@ -2259,7 +2789,9 @@ function buildHome() {
     .slice(1, 5)
     .map((b) => b.split("\n\n")[0].replace(/\n\s+/g, " ").trim())
     .map((b, i) => {
-      const [, name, desc, ref] = b.match(/^\S+\s+\*\*(.+?):\*\*\s*(.+?)\s*→\s*`([^`]+)`/);
+      const [, name, desc, ref] = b.match(
+        /^\S+\s+\*\*(.+?):\*\*\s*(.+?)\s*→\s*`([^`]+)`/,
+      );
       const ent = FILE_ENTITY[ref] && entities[FILE_ENTITY[ref]];
       const url = ent ? ent.url : LINKS[ref][1];
       if (ent) p.card(FILE_ENTITY[ref], ent);
@@ -2271,13 +2803,20 @@ function buildHome() {
     .map((r, i) => [r, i])
     .filter(([r]) => r.kind !== "site")
     .sort((a, b) =>
-      (b[0].date + String(b[1]).padStart(5, "0")).localeCompare(a[0].date + String(a[1]).padStart(5, "0")),
+      (b[0].date + String(b[1]).padStart(5, "0")).localeCompare(
+        a[0].date + String(a[1]).padStart(5, "0"),
+      ),
     )
     .slice(0, 3)
-    .map(([r]) => `<li class="box update"><p class="up-date">${apDate(r.date)}</p><p>${inline(r.text)}</p></li>`);
+    .map(
+      ([r]) =>
+        `<li class="box update"><p class="up-date">${apDate(r.date)}</p><p>${inline(r.text)}</p></li>`,
+    );
 
   // Read first: the first four, then the rest behind "All eight"
-  const reads = items(section("Read first"), /^\d+\. /).map((t) => `<li>${inline(t)}</li>`);
+  const reads = items(section("Read first"), /^\d+\. /).map(
+    (t) => `<li>${inline(t)}</li>`,
+  );
   const n = reads.length;
   const readFirst =
     `<ol class="box read-first">${reads.slice(0, 4).join("")}</ol>` +

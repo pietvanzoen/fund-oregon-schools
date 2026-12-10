@@ -34,6 +34,8 @@ export function calculate({ pot, ratio, weights, districts }, next) {
       grant,
       change: grant - ode,
       perWeighted: (grant - ode) / d.ext,
+      admw: exts[i],
+      gpg,
     };
   });
   return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, rows };

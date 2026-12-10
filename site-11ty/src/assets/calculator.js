@@ -1,6 +1,17 @@
 // The formula calculator page's imperative shell (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. All logic worth testing lives in those two modules.
-import { countText, nextSort, readWeights, rowHtml, shown, spoken, summarize, usd } from "./calculator-core.js";
+import {
+  countText,
+  exampleHtml,
+  nextSort,
+  readWeights,
+  rowHtml,
+  shown,
+  spoken,
+  summarize,
+  usd,
+  workedExample,
+} from "./calculator-core.js";
 import { calculate, KEYS } from "./ssf-formula.js";
 
 const model = JSON.parse(document.getElementById("calc-data").textContent);
@@ -39,22 +50,36 @@ function update(shout = false) {
   said = setTimeout(() => {
     $("calc-say").textContent = spoken(s);
   }, 600);
+  const id = $("calc-ex").value;
+  $("calc-ex-rows").innerHTML = exampleHtml(
+    workedExample(
+      model.districts.find((d) => d.id === id),
+      r.rows.find((x) => x.id === id),
+      r.ratio,
+    ),
+  );
   const query = $("calc-filter").value;
   const rows = shown(r.rows, { query, ...sort });
   $("calc-rows").innerHTML = rows.map(rowHtml).join("");
-  $("calc-shown").textContent = query.trim() ? `${rows.length} of ${r.rows.length} districts` : "";
+  $("calc-shown").textContent = query.trim()
+    ? `${rows.length} of ${r.rows.length} districts`
+    : "";
 }
 
 for (const b of heads)
   b.addEventListener("click", () => {
     sort = nextSort(sort, b.dataset.sort);
     for (const h of heads) h.parentElement.removeAttribute("aria-sort");
-    b.parentElement.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending");
+    b.parentElement.setAttribute(
+      "aria-sort",
+      sort.dir > 0 ? "ascending" : "descending",
+    );
     update();
   });
 $("calc-form").addEventListener("input", () => update());
 $("calc-form").addEventListener("change", () => update(true));
 $("calc-filter").addEventListener("input", () => update());
+$("calc-ex").addEventListener("change", () => update());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   update(true);

@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { calculate } from "../src/assets/ssf-formula.js";
 
-const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
+const near = (a, b, tol = 0.005) =>
+  assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0 };
 const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1 };
 const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf) => ({
@@ -40,13 +41,15 @@ describe("three districts, English learner weight 0.5 to 1", () => {
     },
     { ...LAW, el: 1 },
   );
-  it("spreads the fixed total with a lower ratio", () => near(run.ratio, 740 / 397, 1e-12));
+  it("spreads the fixed total with a lower ratio", () =>
+    near(run.ratio, 740 / 397, 1e-12));
   it("pays each district its new grant", () => {
     near(run.rows[0].grant, 0);
     near(run.rows[1].grant, 1595340.05);
     near(run.rows[2].grant, 431989.92);
   });
-  it("prices holding every district harmless", () => near(run.holdHarmless, 68010.08));
+  it("prices holding every district harmless", () =>
+    near(run.holdHarmless, 68010.08));
 });
 
 describe("a district the estimate gives $0", () => {
@@ -59,11 +62,15 @@ describe("a district the estimate gives $0", () => {
       pot: 20000,
       ratio: 1,
       weights: LAW,
-      districts: [d("E", 1000, 10, 10, 10, 10, 10, 0, 10000, 0), d("F", 1000, 10, 10, 10, 0, 0, 0, 4000, 6000)],
+      districts: [
+        d("E", 1000, 10, 10, 10, 10, 10, 0, 10000, 0),
+        d("F", 1000, 10, 10, 10, 0, 0, 0, 4000, 6000),
+      ],
     },
     { ...LAW, el: 1 },
   );
-  it("stays at $0 when its formula amount rises", () => assert.equal(run.rows[0].grant, 0));
+  it("stays at $0 when its formula amount rises", () =>
+    assert.equal(run.rows[0].grant, 0));
   it("still counts its students in the ratio", () => {
     near(run.weighted, 25000);
     near(run.ratio, 0.8, 1e-12);
@@ -71,5 +78,11 @@ describe("a district the estimate gives $0", () => {
   it("leaves the other district to lose its share", () => {
     near(run.rows[1].grant, 4000);
     near(run.holdHarmless, 2000);
+  });
+  it("carries each district's weighted students and General Purpose Grant, for the worked example", () => {
+    near(run.rows[0].admw, 15);
+    near(run.rows[0].gpg, 12000);
+    near(run.rows[1].admw, 10);
+    near(run.rows[1].gpg, 8000);
   });
 });
