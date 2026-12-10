@@ -77,8 +77,10 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   //   outside students: their count × (ODE's funding ratio − the new one)
   const outsideTaken = outside * (odeRatio - fundingRatio);
   //   $0-grant districts: the part of their formula change their local taxes cover, less any grant they now get
-  const zeroTaken = sum(districts, (d, i) =>
-    d.ssf > 0 ? 0 : d.target * (d.ext * odeRatio - rows[i].admw * fundingRatio) + rows[i].grant,
+  const zeroTaken = districts.reduce(
+    (total, d, i) =>
+      d.ssf > 0 ? total : total + d.target * (d.ext * odeRatio - rows[i].admw * fundingRatio) + rows[i].grant,
+    0,
   );
 
   return { ratio: fundingRatio, weighted, outside, formulaRevenue, holdHarmless, outsideTaken, zeroTaken, rows };
