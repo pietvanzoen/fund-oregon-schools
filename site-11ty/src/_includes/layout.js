@@ -1,4 +1,5 @@
 import { icon, SPRITE } from "./icons.js";
+import { CARD, cardPath } from "./og-card.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -45,7 +46,15 @@ export function layout({
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}${url ? `<link rel="canonical" href="${SITE}${url}">\n<meta property="og:url" content="${SITE}${url}">\n` : ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Oregon Ed Trail">
 <meta property="og:title" content="${esc(seo || title)}">
-${description ? `<meta property="og:description" content="${esc(description)}">\n` : ""}<meta name="twitter:card" content="summary">
+${description ? `<meta property="og:description" content="${esc(description)}">\n` : ""}${
+  url && !noindex
+    ? `<meta property="og:image" content="${SITE}${cardPath(url)}">
+<meta property="og:image:width" content="${CARD.width}">
+<meta property="og:image:height" content="${CARD.height}">
+<meta property="og:image:alt" content="${esc(url === "/" ? "Oregon Ed Trail: following the money behind Oregon's schools" : `Oregon Ed Trail: ${seo || title}`)}">
+<meta name="twitter:card" content="summary_large_image">`
+    : '<meta name="twitter:card" content="summary">'
+}
 ${url === "/" ? `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Oregon Ed Trail","alternateName":"OregonEdTrail.org","url":"${SITE}/"}</script>\n` : ""}<!-- Umami Cloud page analytics: cookieless, no personal data -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="da03c53e-e3dd-49c6-9802-664629302cd2"></script>
 <link rel="icon" href="/assets/favicon.svg">
