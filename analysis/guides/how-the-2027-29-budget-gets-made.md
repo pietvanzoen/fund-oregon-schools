@@ -53,8 +53,9 @@ The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html]
 
 ## 4. Ways and Means writes the school budget bill {#ways-and-means}
 
-In 2025 the State School Fund bill, Senate Bill 5516, went to the Education Subcommittee of the Joint Committee on Ways
-and Means, the Legislature's budget committee, then to the full committee, then to the Senate and House floors
+In 2025 the State School Fund bill, Senate Bill 5516, went first to the Education Subcommittee of the Joint Committee
+on Ways and Means, the Legislature's budget committee. It then went to the full committee and to the Senate and House
+floors
 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]
 [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2]. The 2027 deadlines weren't set as of September 2026.
 Based on 2025, an explainer by the Oregon Public Defense Commission expects fiscal decisions in April and May and
@@ -62,9 +63,10 @@ final votes in June [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p
 
 The Legislature doesn't have to adopt the Governor's figure. For 2025-27 it did. Kotek recommended $11.36 billion for
 the State School Fund, and the Legislature adopted $11.36 billion
-[SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. Bills
-that change the formula itself can also go to policy committees. In 2024 the House Committee on Education sent one, a
-bill to remove the special education cap, on to the Revenue committee
+[SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1].
+
+Bills that change the formula itself can also go to policy committees. In 2024 the House Committee on Education sent
+one, a bill to remove the special education cap, on to the Revenue committee
 [SRC:legislature/olis/2024R1/81468_hb4079-staff-measure-summary.pdf p.1]. [How the State School Fund is shared among
 districts](topics/formula.md#who-handles-formula-bills) names the committees.
 
@@ -73,7 +75,7 @@ districts](topics/formula.md#who-handles-formula-bills) names the committees.
 A budget bill passes with a majority of all members elected to each chamber; a bill raising revenue needs three-fifths
 [SRC:legislature/constitution/oregon-constitution.html]. Spending the principal of the Education Stability Fund, the
 state's school reserve, also needs three-fifths of each chamber, plus one of the economic conditions the constitution
-lists or the Governor's declaration of an emergency [SRC:legislature/constitution/oregon-constitution.html]; [The
+lists or the Governor's declaration of an emergency [SRC:legislature/constitution/oregon-constitution.html]. [The
 Education Stability Fund: Oregon's school reserve](topics/reserves.md#what-a-draw-needs) covers the conditions.
 
 The Governor can sign a bill or veto it, and two-thirds of the members present in each chamber can override a veto
