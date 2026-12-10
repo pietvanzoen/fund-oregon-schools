@@ -2415,7 +2415,7 @@ export default {
     title: home.title,
     hero: home.hero,
     description:
-      "Primary documents and cited analysis on Oregon K-12 school funding: how much the state spends, how it's shared and what it buys, for the 2027-29 budget.",
+      "How Oregon pays for K-12 schools, step by step: where the money comes from, how much the state sets, how it's shared and what it buys, with the documents.",
     html: home.html,
     meta: home.meta,
     cards: Object.fromEntries(
