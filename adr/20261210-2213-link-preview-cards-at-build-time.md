@@ -13,7 +13,7 @@ so the image carries most of the message there. The maintainer picked per-page c
 the masthead, the page's kind (Topic, Guide, Chart, Diagram, Term, Person, Tool; none for lists and one-off pages)
 and its title. The home page gets the site name, tagline and description on the masthead blue. Satori lays the card
 out as SVG and resvg draws the PNG, with Lexend files kept in `src/_includes/fonts/` (SIL Open Font License).
-`layout.js` names the card in `og:image` on every indexable page. Cards show no figures: picking one number per page
+`layout.js` names the card in `og:image` on every indexable page. Cards are drawn only when `CI` is set (GitHub Actions, which builds what deploys), so local builds stay fast; `CI=1 npx eleventy` draws them locally. Cards show no figures: picking one number per page
 is an editorial choice that would need its own review.
 
 ## Options weighed
@@ -21,7 +21,7 @@ is an editorial choice that would need its own review.
 - **One image per page kind**: about 8 PNGs, no dependencies; still no title in the image.
 - **Per page with Satori and resvg** (chosen): two pinned npm packages in `site-11ty/` (CI's site build already
   installs npm packages), no browser; Satori draws a CSS subset, so the card uses flexbox only. Adds about 10 seconds
-  to a build of 180 cards.
+  to a CI build of 180 cards.
 - **Per page with Playwright screenshots**: real site CSS, but a browser download in CI and a second build step.
 - **A hosted image service**: no build cost, but an outside service and account.
 
