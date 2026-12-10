@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  balance,
+  balanceHtml,
   countText,
   exampleHtml,
   nextSort,
@@ -43,6 +45,12 @@ describe("summarize", () => {
     assert.equal(s.down, 1);
   });
   it("carries the ratio", () => assert.equal(s.ratio, 2.5));
+  it("carries where the difference between the totals went, and what's left over", () => {
+    const b = summarize({ rows, holdHarmless: 50.4, ratio: 2.5, outsideTaken: 40, zeroTaken: 10 });
+    assert.equal(b.outside, 40);
+    assert.equal(b.zero, 10);
+    assert.ok(Math.abs(b.other - 0.6) < 1e-9);
+  });
 });
 
 describe("text", () => {
@@ -158,5 +166,45 @@ describe("workedExample", () => {
     assert.ok(html.includes('<td class="calc-down">−$1,100</td>'));
     assert.equal(html.match(/class="calc-total"/g).length, 3);
     assert.ok(html.includes("<td>× 0.800000000</td>"));
+  });
+});
+
+describe("balance", () => {
+  const sum = (b) => b.items.reduce((t, x) => t + x.value, 0);
+  it("gives the difference and what each group outside the table gave up, from its side", () => {
+    const b = balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 });
+    assert.equal(b.value, 5000);
+    assert.deepEqual(
+      b.items.map((x) => [x.label, x.value]),
+      [
+        ["Students funded outside the district pages", -4000],
+        ["Districts with a $0 grant, whose local taxes cover the change", -1000],
+      ],
+    );
+  });
+  it("shows the groups gaining when the districts lose", () => {
+    const b = balance({ gain: 100, loss: 130, outside: -25, zero: -5 });
+    assert.equal(b.value, -30);
+    assert.deepEqual(
+      b.items.map((x) => x.value),
+      [25, 5],
+    );
+  });
+  it("adds a rounding line only when the shown dollars need one, so they always balance", () => {
+    for (const x of [
+      { gain: 54.55, loss: 36.36, outside: 18.18, zero: 0.01 },
+      { gain: 1000.5, loss: 2000.49, outside: -700.5, zero: -299.5 },
+      { gain: 106784526.92, loss: 103686067.92, outside: 2524370.58, zero: 574088.36 },
+    ]) {
+      const b = balance(x);
+      assert.equal(-sum(b), b.value);
+    }
+    assert.equal(balance({ gain: 54.55, loss: 36.36, outside: 18.18, zero: 0 }).items.at(-1).label, "Rounding");
+    assert.equal(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items.length, 2);
+  });
+  it("renders the list with signed dollars", () => {
+    const html = balanceHtml(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items);
+    assert.ok(html.startsWith("<ul"));
+    assert.ok(html.includes("Students funded outside the district pages: −$4,000"));
   });
 });

@@ -17,15 +17,40 @@ export function readWeights(values, law) {
 }
 
 // result: calculate()'s output; the counts take changes of $1 or more, the dollar totals every change
-export function summarize({ rows, holdHarmless, ratio }) {
+// outside, zero: what students outside the district pages and $0-grant districts gave up; other: the rest of the gap
+export function summarize({ rows, holdHarmless, ratio, outsideTaken = 0, zeroTaken = 0 }) {
+  const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
   return {
-    gain: rows.reduce((t, x) => t + Math.max(0, x.change), 0),
+    gain,
     loss: holdHarmless,
     up: rows.filter((x) => x.change >= 1).length,
     down: rows.filter((x) => x.change <= -1).length,
     ratio,
+    outside: outsideTaken,
+    zero: zeroTaken,
+    other: gain - holdHarmless - outsideTaken - zeroTaken,
   };
 }
+
+// the dollars usd() shows, with the sign kept
+const shownUsd = (v) => Math.sign(v) * Math.round(Math.abs(v));
+
+// Where the gap between the two totals goes: each group outside the table gains or loses what the districts don't,
+// in the dollars the page shows, so the lines always add up to the difference (a Rounding line takes up the rest,
+// with any grant that stops at $0)
+export function balance({ gain, loss, outside, zero }) {
+  const value = shownUsd(gain) - shownUsd(loss);
+  const items = [
+    { label: "Students funded outside the district pages", value: -shownUsd(outside) },
+    { label: "Districts with a $0 grant, whose local taxes cover the change", value: -shownUsd(zero) },
+  ];
+  const left = -value - items.reduce((t, x) => t + x.value, 0);
+  if (left !== 0) items.push({ label: "Rounding", value: left });
+  return { value, items };
+}
+
+export const balanceHtml = (items) =>
+  `<ul class="calc-balance">${items.map((x) => `<li>${esc(x.label)}: ${signed(x.value)}</li>`).join("")}</ul>`;
 
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 
