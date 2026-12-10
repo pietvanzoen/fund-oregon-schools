@@ -14,7 +14,8 @@ export function calculate({ pot, ratio, weights, districts }, next) {
     // Start from ODE's printed figure so ODE's own weights give it back exactly
     return d.ext + Math.max(d.cur + extra("cur"), d.prior + extra("prior")) - Math.max(d.cur, d.prior);
   });
-  const newRatio = (pot - trans) / (districts.reduce((s, d, i) => s + d.target * exts[i], 0) + outside);
+  const weighted = districts.reduce((s, d, i) => s + d.target * exts[i], 0) + outside;
+  const newRatio = (pot - trans) / weighted;
   let holdHarmless = 0;
   let formulaRevenue = 0;
   const rows = districts.map((d, i) => {
@@ -35,5 +36,5 @@ export function calculate({ pot, ratio, weights, districts }, next) {
       perWeighted: (grant - ode) / d.ext,
     };
   });
-  return { ratio: newRatio, outside, formulaRevenue, holdHarmless, rows };
+  return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, rows };
 }

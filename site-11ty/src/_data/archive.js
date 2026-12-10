@@ -8,6 +8,7 @@ import { parse } from "csv-parse/sync";
 import markdownIt from "markdown-it";
 import { checkFormula } from "../_includes/formula-check.js";
 import { icon } from "../_includes/icons.js";
+import { rowHtml } from "../assets/calculator-core.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const REPO = "https://github.com/pietvanzoen/fund-oregon-schools";
@@ -1497,8 +1498,6 @@ for (const v of Object.values(visuals)) {
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
-  // footnote marker on the districts the estimate gives a $0 grant; calculator.js writes the same marker
-  const ZERO = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
   const trans = model.districts.reduce((s, d) => s + d.trans, 0);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
@@ -1520,10 +1519,7 @@ for (const v of Object.values(visuals)) {
   ).join("");
   const rows = [...base.rows]
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map(
-      (r) =>
-        `<tr><th scope="row">${esc(r.name)}${r.ode <= 0 ? ZERO : ""}</th><td>${esc(r.county)}</td><td>${usd(r.ode)}</td><td>${usd(r.grant)}</td><td>$0</td><td>$0</td></tr>`,
-    )
+    .map(rowHtml)
     .join("");
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
