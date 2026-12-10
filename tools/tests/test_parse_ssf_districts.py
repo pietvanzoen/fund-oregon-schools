@@ -42,10 +42,11 @@ BREAKOUT = (
 )
 
 
-def estimate(county, name, did, exp, target, ext, gpg, trans, tfr, local, ssf):
+def estimate(county, name, did, exp, target, ext, gpg, trans, tfr, local, ssf, adj="$0.00"):
     return (
         "STATE SCHOOL FUND GRANT\n2026-2027\nBased on $11,359,400,000 Budget with a 49/51 split as of 11/16/2026\n\n"
         f"{county} County, {name} - {did}\n2026-2027 Local Revenue\n\n2026-2027 Transportation Grant\n\n"
+        f"Revenue Adjustments = {adj} Non-Reimburseable = N/A\n\n"
         f"2026-2027 General Purpose Grant\nMultiply the Teacher Experience Adjustment of {exp} by $25 then add $4500\n"
         f"to the result = {target}\nThen multiply {target} by the Extended ADMw {ext} and then by the funding ratio\n"
         f"2.586196751366 = {gpg}\n\n2026-2027 Total Formula Revenue\nAdd the General Purpose Grant {gpg} to the\n"
@@ -80,8 +81,9 @@ ESTIMATES = (
         "$843,000.00",
         "$0.00",
         "$843,000.00",
-        "$900,000.00",
+        "$843,000.00",
         "$0.00",
+        "($57,000.00)",  # ODE caps a $0 district's local revenue at its formula revenue with a negative adjustment
     )
 )
 
@@ -111,6 +113,7 @@ class ParseSsfDistricts(unittest.TestCase):
         assert one["general_purpose_grant"] == "13735000.00" and one["transportation_grant"] == "1000000.00"
         assert one["local_revenue"] == "4000000.00" and one["ssf_grant"] == "10735000.00"
         assert two["target_per_admw"] == "4450.00" and two["ssf_grant"] == "0.00"
+        assert one["revenue_adjustment"] == "0.00" and two["revenue_adjustment"] == "-57000.00"
 
     def test_source_names_each_districts_pages(self):
         one, two = self.rows["1001"], self.rows["1002"]
@@ -163,6 +166,16 @@ class RealData(unittest.TestCase):
             assert abs(gpg - f["general_purpose_grant"]) < 0.01, r["district"]
             grant = f["general_purpose_grant"] + f["transportation_grant"] - f["local_revenue"]
             assert abs(max(grant, 0) - f["ssf_grant"]) < 0.011, r["district"]
+
+    def test_revenue_adjustments_only_cap_zero_grant_districts(self):
+        # Our reading (#395): ODE's only non-zero Revenue Adjustments bring a $0 district's local revenue down to its
+        # formula revenue, so local revenue before the adjustment is what the district actually has
+        capped = [r for r in self.csv if float(r["revenue_adjustment"])]
+        assert len(capped) == 5
+        for r in capped:
+            f = {k: float(r[k]) for k in ("general_purpose_grant", "transportation_grant", "local_revenue")}
+            assert float(r["revenue_adjustment"]) < 0 and float(r["ssf_grant"]) == 0, r["district"]
+            assert abs(f["general_purpose_grant"] + f["transportation_grant"] - f["local_revenue"]) < 0.011
 
 
 if __name__ == "__main__":

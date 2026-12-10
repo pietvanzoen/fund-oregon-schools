@@ -21,9 +21,9 @@ export function calculate({ pot, ratio, weights, districts }, next) {
   const rows = districts.map((d, i) => {
     const gpg = d.target * exts[i] * newRatio;
     formulaRevenue += gpg + d.trans;
-    // ODE prints a $0-grant district's local revenue capped at its formula revenue (#358 review), so its real local
-    // revenue is higher and covers any rise: it stays at $0
-    const grant = d.ssf > 0 ? Math.max(0, gpg + d.trans - d.local) : 0;
+    // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
+    // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
+    const grant = Math.max(0, gpg + d.trans - (d.local - (d.adj ?? 0)));
     const ode = d.ssf;
     holdHarmless += Math.max(0, ode - grant);
     return {
@@ -36,13 +36,17 @@ export function calculate({ pot, ratio, weights, districts }, next) {
       perWeighted: (grant - ode) / d.ext,
       admw: exts[i],
       gpg,
+      ext: d.ext,
+      odeFormula: d.target * d.ext * ratio + d.trans,
+      formula: gpg + d.trans,
     };
   });
   // What the shares outside the table give up (negative: take more), so the districts' changes add up: their sum is
   // outsideTaken + zeroTaken, less any grant that stops at $0 and the baseline's rounding to ODE's printed grants
   const outsideTaken = outside * (ratio - newRatio);
   const zeroTaken = districts.reduce(
-    (t, d, i) => (d.ssf > 0 ? t : t + d.target * (d.ext * ratio - exts[i] * newRatio)),
+    // $0 districts: the part of their formula change their local taxes cover, less any grant they now get
+    (t, d, i) => (d.ssf > 0 ? t : t + d.target * (d.ext * ratio - exts[i] * newRatio) + rows[i].grant),
     0,
   );
   return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, outsideTaken, zeroTaken, rows };

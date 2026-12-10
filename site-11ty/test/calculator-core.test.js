@@ -12,9 +12,11 @@ import {
   shown,
   signed,
   spoken,
+  studentsHtml,
   summarize,
   tone,
   usd,
+  view,
   workedExample,
 } from "../src/assets/calculator-core.js";
 
@@ -76,7 +78,7 @@ describe("text", () => {
   it("speaks one summary", () => {
     assert.equal(
       spoken({ gain: 1000, loss: 900, up: 2, down: 1, ratio: 2.586196751 }),
-      "Increased funding $1,000, 2 districts get more. Reduced funding $900, 1 district gets less. Funding ratio 2.5862.",
+      "Increased funding $1,000, 2 districts get more. Reduced funding $900, 1 district gets less. $11,638 per weighted student.",
     );
   });
 });
@@ -120,16 +122,16 @@ describe("nextSort", () => {
 });
 
 describe("rowHtml", () => {
-  const row = { name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
-  it("escapes names and tints both change cells", () => {
+  const row = { id: "7", name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
+  it("escapes names, links each to its worked example and tints both change cells", () => {
     assert.equal(
       rowHtml(row),
-      '<tr><th scope="row">A &#38; B SD</th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
+      '<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD</a></th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
     );
   });
   it("marks a district the estimate gives $0 with the footnote", () => {
     const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
-    assert.match(html, /^<tr><th scope="row">A &#38; B SD <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
+    assert.match(html, /^<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD<\/a> <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
   });
 });
 
@@ -155,9 +157,11 @@ describe("workedExample", () => {
     const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
     assert.match(low[8].note, /never less than \$0/);
   });
-  it("points a $0-grant district to the footnote", () => {
-    const zero = workedExample({ ...F, ssf: 0 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
-    assert.match(zero[8].note, /calc-zero/);
+  it("uses a capped district's local revenue before the department's cap, and says so", () => {
+    const zero = workedExample({ ...F, ssf: 0, adj: -500 }, { admw: 10, gpg: 8000, grant: 4000 }, 0.8);
+    assert.equal(zero[7].value, "− $4,500");
+    assert.match(zero[7].label, /before the department's cap/);
+    assert.match(zero[7].note, /calc-zero/);
   });
   it("has no note otherwise", () => assert.equal(steps[8].note, undefined));
   it("renders a row per step, subtotals bold", () => {
@@ -206,5 +210,32 @@ describe("balance", () => {
     const html = balanceHtml(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items);
     assert.ok(html.startsWith("<ul"));
     assert.ok(html.includes("Students funded outside the district pages: −$4,000"));
+  });
+});
+
+describe("view", () => {
+  const rows = [{ id: "1", ode: 0, grant: 300, change: 300, perWeighted: 30, ext: 10, odeFormula: 1000, formula: 1100 }];
+  it("leaves the state grant view alone", () => assert.equal(view(rows, "grant"), rows));
+  it("shows formula revenue, state plus local, in the same columns", () => {
+    const [x] = view(rows, "formula");
+    assert.deepEqual([x.ode, x.grant, x.change, x.perWeighted], [1000, 1100, 100, 10]);
+    assert.equal(rows[0].ode, 0);
+  });
+  it("drops the $0 footnote marker there, since the state grant isn't shown", () => {
+    assert.ok(!rowHtml({ name: "A", county: "", ...view(rows, "formula")[0] }).includes("calc-fn"));
+  });
+});
+
+describe("studentsHtml", () => {
+  const d = {
+    counts: {
+      cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1 },
+      prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0 },
+    },
+  };
+  const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1 });
+  it("lists each weight's students in both years with the weight in use", () => {
+    assert.equal(html.match(/<tr/g).length, 4);
+    assert.ok(html.includes("<th scope=\"row\">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>"));
   });
 });

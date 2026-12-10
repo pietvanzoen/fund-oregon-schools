@@ -11,8 +11,10 @@ import {
   shown,
   signed,
   spoken,
+  studentsHtml,
   summarize,
   usd,
+  view,
   workedExample,
 } from "./calculator-core.js";
 import { calculate, KEYS } from "./ssf-formula.js";
@@ -41,7 +43,8 @@ function update(shout = false) {
   }
   const r = calculate(model, weights);
   const s = summarize(r);
-  $("calc-ratio").textContent = r.ratio.toFixed(9);
+  $("calc-ratio").textContent = usd(r.ratio * 4500);
+  $("calc-ratio-n").textContent = r.ratio.toFixed(9);
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
   $("calc-hold").textContent = usd(s.loss);
@@ -57,6 +60,10 @@ function update(shout = false) {
     $("calc-say").textContent = spoken(s);
   }, 600);
   const id = $("calc-ex").value;
+  $("calc-ex-students").innerHTML = studentsHtml(
+    model.districts.find((d) => d.id === id),
+    weights,
+  );
   $("calc-ex-rows").innerHTML = exampleHtml(
     workedExample(
       model.districts.find((d) => d.id === id),
@@ -65,7 +72,8 @@ function update(shout = false) {
     ),
   );
   const query = $("calc-filter").value;
-  const rows = shown(r.rows, { query, ...sort });
+  const mode = document.querySelector('input[name="calc-view"]:checked').value;
+  const rows = shown(view(r.rows, mode), { query, ...sort });
   $("calc-rows").innerHTML = rows.map(rowHtml).join("");
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${r.rows.length} districts` : "";
 }
@@ -81,6 +89,14 @@ $("calc-form").addEventListener("input", () => update());
 $("calc-form").addEventListener("change", () => update(true));
 $("calc-filter").addEventListener("input", () => update());
 $("calc-ex").addEventListener("change", () => update());
+$("calc-view").addEventListener("change", () => update());
+// a district's name in the table opens its worked example (the link's #one-district-step-by-step scrolls there)
+$("calc-rows").addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-ex]");
+  if (!a) return;
+  $("calc-ex").value = a.dataset.ex;
+  update();
+});
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   update(true);

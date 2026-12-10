@@ -55,7 +55,7 @@ export const balanceHtml = (items) =>
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 
 export const spoken = (s) =>
-  `Increased funding ${usd(s.gain)}, ${countText(s.up, "more")}. Reduced funding ${usd(s.loss)}, ${countText(s.down, "less")}. Funding ratio ${s.ratio.toFixed(4)}.`;
+  `Increased funding ${usd(s.gain)}, ${countText(s.up, "more")}. Reduced funding ${usd(s.loss)}, ${countText(s.down, "less")}. ${usd(s.ratio * 4500)} per weighted student.`;
 
 // the table's rows after the filter and sort
 export function shown(rows, { query, key, dir }) {
@@ -72,7 +72,7 @@ export function nextSort({ key, dir }, clicked) {
 }
 
 export const rowHtml = (x) =>
-  `<tr><th scope="row">${esc(x.name)}${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
+  `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -80,11 +80,14 @@ const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, m
 // "The math"'s live worked example: one district (d, from the page's model) and its calculate() row (x) at ratio
 export function workedExample(d, x, ratio) {
   const added = x.admw - d.ext;
+  const local = d.local - (d.adj ?? 0);
   const last = { label: "State School Fund grant", value: usd(x.grant), total: true };
-  if (d.ssf <= 0)
-    last.note =
-      'The department\'s estimate gives this district $0, so it stays at $0 (<a href="#calc-zero">see the note under the table</a>).';
-  else if (x.gpg + d.trans - d.local < 0) last.note = "The grant is never less than $0.";
+  if (x.gpg + d.trans - local < 0) last.note = "The grant is never less than $0.";
+  const less = { label: "Less its local revenue", value: `− ${usd(local)}` };
+  if (d.adj < 0) {
+    less.label = "Less its local revenue, before the department's cap";
+    less.note = '<a href="#calc-zero">See the note under the table</a>.';
+  }
   return [
     { label: "Extended ADMw in the department's estimate", value: n4(d.ext) },
     { label: "Added by your weights, in the year the formula uses", value: `${added < 0 ? "−" : "+"}${n4(added)}` },
@@ -93,7 +96,7 @@ export function workedExample(d, x, ratio) {
     { label: "Times the funding ratio", value: `× ${ratio.toFixed(9)}` },
     { label: "General Purpose Grant", value: usd(x.gpg), total: true },
     { label: "Plus its transportation grant", value: `+ ${usd(d.trans)}` },
-    { label: "Less its local revenue", value: `− ${usd(d.local)}` },
+    less,
     last,
     { label: "The department's 2026-27 estimate", value: usd(x.ode) },
     { label: "Change", value: signed(x.change), tone: tone(x.change) },
@@ -105,5 +108,31 @@ export const exampleHtml = (steps) =>
     .map(
       (x) =>
         `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td${x.tone || ""}>${x.value}</td></tr>`,
+    )
+    .join("");
+
+// The table's columns in either view: the state grant, or formula revenue (state grant plus local revenue), which is
+// what the formula evens out
+export const view = (rows, mode) =>
+  mode === "formula"
+    ? rows.map((x) => {
+        const change = x.formula - x.odeFormula;
+        return { ...x, ode: x.odeFormula, grant: x.formula, change, perWeighted: change / x.ext };
+      })
+    : rows;
+
+export const LABELS = {
+  sped: "Special education",
+  el: "English learners",
+  poverty: "Poverty",
+  pregnant_parenting: "Pregnant and parenting",
+};
+
+// One district's students with extra weight, both years, and the weights in use
+export const studentsHtml = (d, weights) =>
+  Object.entries(LABELS)
+    .map(
+      ([k, label]) =>
+        `<tr><th scope="row">${label}</th><td>${d.counts.cur[k].toFixed(2)}</td><td>${d.counts.prior[k].toFixed(2)}</td><td>${weights[k].toFixed(2)}</td></tr>`,
     )
     .join("");

@@ -14,6 +14,7 @@ import {
   exampleHtml,
   rowHtml,
   signed,
+  studentsHtml,
   summarize,
   workedExample,
 } from "../assets/calculator-core.js";
@@ -1500,6 +1501,7 @@ for (const v of Object.values(visuals)) {
       target: n(r, "target_per_admw"),
       trans: n(r, "transportation_grant"),
       local: n(r, "local_revenue"),
+      adj: n(r, "revenue_adjustment"),
       ssf: n(r, "ssf_grant"),
       counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
     })),
@@ -1525,7 +1527,7 @@ for (const v of Object.values(visuals)) {
   const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
   const form = FIELDS.map(
     ([k, label, who]) =>
-      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}.</p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
+      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
   ).join("");
   const rows = [...base.rows]
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -1553,20 +1555,21 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
     `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>. If the state spent this much more, on top of the formula, no district would get less than the department's estimate.</span></dd></div>` +
     `<div><dt>${icon("scales", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced. Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, which stay at $0 while their formula amount changes. What they lose, other districts gain, and the other way round.</span><div id="calc-balance">${balanceHtml(bal.items)}</div></dd></div>` +
-    `<div><dt>${icon("divide", "i calc-i")}Funding ratio</dt><dd><span id="calc-ratio">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (<a href="#the-math">see The math</a>). The department's: ${model.ratio.toFixed(9)}.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span class="calc-hint">The formula's $4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>, which spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
     `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p>` +
     `<h2>District by district</h2>` +
     p
       .render(
-        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
+        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. A district with more local revenue, mostly property taxes, gets less from the state for the same students, so switch to state plus local to compare what districts have in all. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +
+    `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
     `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
     p
       .render(
-        `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints that local revenue equal to the formula amount, so the page can't tell how much more they have, or how far the weights would have to rise before they'd get a grant. They stay at $0 here.`,
+        `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints their local revenue equal to the formula amount, with a negative Revenue Adjustment for the rest; only these districts have one ${E}. By our reading, that adjustment is the amount above the formula, so the calculation adds it back: one of these districts gets a grant here only once its formula amount passes its full local revenue.`,
         "tools/formula-calculator",
       )
       .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
@@ -1586,13 +1589,17 @@ The results are our own illustrative calculation, not department figures. Studen
 
 ### One district, step by step
 
-The table below works one district through at the weights above, and changes with them. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
+The tables below show one district's students with extra weight, then work it through at the weights above, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
       "tools/formula-calculator",
     ) +
     `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[...model.districts]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((d) => `<option value="${d.id}"${d.id === EXAMPLE ? " selected" : ""}>${d.name}</option>`)
       .join("")}</select></p>` +
+    `<table class="calc-students"><thead><tr><th scope="col">Students</th><th scope="col">2026-27</th><th scope="col">2025-26</th><th scope="col">Weight</th></tr></thead><tbody id="calc-ex-students">${studentsHtml(
+      model.districts.find((d) => d.id === EXAMPLE),
+      model.weights,
+    )}</tbody></table>` +
     `<table><thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead><tbody id="calc-ex-rows" class="calc-math">${exampleHtml(
       workedExample(
         model.districts.find((d) => d.id === EXAMPLE),
