@@ -192,17 +192,20 @@ describe("perStudentNote", () => {
 describe("weightNote", () => {
   it("gives the change in weight and the weighted students it adds statewide", () => {
     assert.deepEqual(weightNote(1.45, 1, 66206), {
-      text: "+0.45 from current law, adds about 29,793 weighted students statewide",
+      text: "+0.45 from current law, adds about 29,793 weighted students to the 2026-27 count",
       tone: "calc-up",
     });
   });
   it("says removes for a lower weight", () => {
     assert.deepEqual(weightNote(0.25, 0.5, 1000), {
-      text: "−0.25 from current law, removes about 250 weighted students statewide",
+      text: "−0.25 from current law, removes about 250 weighted students from the 2026-27 count",
       tone: "calc-down",
     });
   });
   it("says nothing at current law", () => assert.deepEqual(weightNote(1, 1, 66206), { text: "", tone: "" }));
+  it("keeps the precision the calculation uses", () => {
+    assert.equal(weightNote(1.004, 1, 1000).text, "+0.004 from current law, adds about 4 weighted students to the 2026-27 count");
+  });
 });
 
 describe("balance", () => {
@@ -269,5 +272,8 @@ describe("studentsHtml", () => {
   it("lists each weight's students in both years with the weight in use", () => {
     assert.equal(html.match(/<tr/g).length, 4);
     assert.ok(html.includes("<th scope=\"row\">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>"));
+  });
+  it("shows a weight at the precision the calculation uses", () => {
+    assert.ok(studentsHtml(d, { sped: 1.004, el: 0.5, poverty: 0.25, pregnant_parenting: 1 }).includes("<td>1.004</td>"));
   });
 });

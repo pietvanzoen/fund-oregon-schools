@@ -113,6 +113,9 @@ export const exampleHtml = (steps) =>
     )
     .join("");
 
+// a weight to 2 decimals, or to the precision typed when that's finer (the calculation uses it all)
+const weightText = (v) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? v.toFixed(2) : String(+v.toFixed(6)));
+
 const toneClass = (v) => (v > 0 ? "calc-up" : v < 0 ? "calc-down" : "");
 
 // The per-weighted-student dollars against current law's
@@ -124,12 +127,12 @@ export function perStudentNote(ratio, lawRatio) {
 
 // A weight against current law's, and the weighted students the change adds statewide (students: the 2026-27 count)
 export function weightNote(weight, law, students) {
-  const delta = Math.round((weight - law) * 100) / 100;
-  if (delta === 0) return { text: "", tone: "" };
+  const delta = weight - law;
+  if (Math.abs(delta) < 1e-9) return { text: "", tone: "" };
   const sign = delta > 0 ? "+" : "−";
   const added = Math.round(Math.abs(delta) * students).toLocaleString("en-US");
   return {
-    text: `${sign}${Math.abs(delta).toFixed(2)} from current law, ${delta > 0 ? "adds" : "removes"} about ${added} weighted students statewide`,
+    text: `${sign}${weightText(Math.abs(delta))} from current law, ${delta > 0 ? "adds" : "removes"} about ${added} weighted students ${delta > 0 ? "to" : "from"} the 2026-27 count`,
     tone: toneClass(delta),
   };
 }
@@ -156,6 +159,6 @@ export const studentsHtml = (d, weights) =>
   Object.entries(LABELS)
     .map(
       ([k, label]) =>
-        `<tr><th scope="row">${label}</th><td>${d.counts.cur[k].toFixed(2)}</td><td>${d.counts.prior[k].toFixed(2)}</td><td>${weights[k].toFixed(2)}</td></tr>`,
+        `<tr><th scope="row">${label}</th><td>${d.counts.cur[k].toFixed(2)}</td><td>${d.counts.prior[k].toFixed(2)}</td><td>${weightText(weights[k])}</td></tr>`,
     )
     .join("");
