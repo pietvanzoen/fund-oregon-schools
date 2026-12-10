@@ -8,7 +8,7 @@ import { parse } from "csv-parse/sync";
 import markdownIt from "markdown-it";
 import { checkFormula } from "../_includes/formula-check.js";
 import { icon } from "../_includes/icons.js";
-import { exampleHtml, rowHtml, workedExample } from "../assets/calculator-core.js";
+import { balanceText, exampleHtml, rowHtml, summarize, workedExample } from "../assets/calculator-core.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const REPO = "https://github.com/pietvanzoen/fund-oregon-schools";
@@ -1544,7 +1544,7 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
     `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>. If the state spent this much more, on top of the formula, no district would get less than the department's estimate.</span></dd></div>` +
     `<div><dt>${icon("divide", "i calc-i")}Funding ratio</dt><dd><span id="calc-ratio">${base.ratio.toFixed(9)}</span><span class="calc-hint">The multiplier that spreads the money over every weighted student (<a href="#the-math">see The math</a>). The department's: ${model.ratio.toFixed(9)}.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
-    `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. The increase and the reduction can differ a little: students funded outside the district pages share the total too, and a district the department gives a $0 grant stays at $0 whatever its formula amount does. Counts include changes of $1 or more.</p>` +
+    `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. The increase and the reduction differ because two other groups share that total and aren't in the table: students funded outside the district pages, and districts the department gives a $0 grant, whose local taxes cover any change in their formula amount. Counts include changes of $1 or more.</p><p id="calc-balance" class="calc-hint">${balanceText(summarize(base))}</p>` +
     `<h2>District by district</h2>` +
     p
       .render(

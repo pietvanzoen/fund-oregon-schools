@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  balanceText,
   countText,
   exampleHtml,
   nextSort,
@@ -43,6 +44,12 @@ describe("summarize", () => {
     assert.equal(s.down, 1);
   });
   it("carries the ratio", () => assert.equal(s.ratio, 2.5));
+  it("carries where the difference between the totals went, and what's left over", () => {
+    const b = summarize({ rows, holdHarmless: 50.4, ratio: 2.5, outsideTaken: 40, zeroTaken: 10 });
+    assert.equal(b.outside, 40);
+    assert.equal(b.zero, 10);
+    assert.ok(Math.abs(b.other - 0.6) < 1e-9);
+  });
 });
 
 describe("text", () => {
@@ -158,5 +165,26 @@ describe("workedExample", () => {
     assert.ok(html.includes('<td class="calc-down">−$1,100</td>'));
     assert.equal(html.match(/class="calc-total"/g).length, 3);
     assert.ok(html.includes("<td>× 0.800000000</td>"));
+  });
+});
+
+describe("balanceText", () => {
+  it("adds the reduction and what the others gave up to the increase", () => {
+    assert.equal(
+      balanceText({ gain: 54.55, loss: 36.36, outside: 18.18, zero: 0, other: 0.01 }),
+      "Increased $55 = reduced $36 + $18 from students outside the district pages + $0 from $0-grant districts.",
+    );
+  });
+  it("says when the others gain instead", () => {
+    assert.equal(
+      balanceText({ gain: 100, loss: 130, outside: -25, zero: -5, other: 0 }),
+      "Increased $100 = reduced $130 − $25 to students outside the district pages − $5 to $0-grant districts.",
+    );
+  });
+  it("names a leftover of $1 or more", () => {
+    assert.match(balanceText({ gain: 10, loss: 5, outside: 2, zero: 0, other: 3 }), /\+ \$3 from rounding and grants that stop at \$0\.$/);
+  });
+  it("says nothing moves when nothing does", () => {
+    assert.equal(balanceText({ gain: 0.36, loss: 0.3, outside: 0, zero: 0, other: 0.06 }), "Nothing moves at these weights.");
   });
 });

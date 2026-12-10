@@ -47,6 +47,11 @@ describe("three districts, English learner weight 0.5 to 1", () => {
     near(run.rows[2].grant, 431989.92);
   });
   it("prices holding every district harmless", () => near(run.holdHarmless, 68010.08));
+  it("says what the $0 district's formula amount gives up, so the changes add to $0", () => {
+    // no outside students here (3,700,000 / 2 = 1,850,000 = the districts' target x ext); A's formula amount falls
+    near(run.outsideTaken, 0);
+    near(run.zeroTaken, run.rows.reduce((t, x) => t + x.change, 0));
+  });
 });
 
 describe("a district the estimate gives $0", () => {
@@ -71,6 +76,11 @@ describe("a district the estimate gives $0", () => {
   it("leaves the other district to lose its share", () => {
     near(run.rows[1].grant, 4000);
     near(run.holdHarmless, 2000);
+  });
+  it("says what the $0 district's formula amount gives up, which its local revenue covers", () => {
+    // E: 10,000 at ratio 1, then 1,000 x 15 x 0.8 = 12,000: it gives up -2,000 (it takes more); outside: none
+    near(run.zeroTaken, -2000);
+    near(run.outsideTaken, 0);
   });
   it("carries each district's weighted students and General Purpose Grant, for the worked example", () => {
     near(run.rows[0].admw, 15);

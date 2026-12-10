@@ -17,14 +17,28 @@ export function readWeights(values, law) {
 }
 
 // result: calculate()'s output; the counts take changes of $1 or more, the dollar totals every change
-export function summarize({ rows, holdHarmless, ratio }) {
+// outside, zero: what students outside the district pages and $0-grant districts gave up; other: the rest of the gap
+export function summarize({ rows, holdHarmless, ratio, outsideTaken = 0, zeroTaken = 0 }) {
+  const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
   return {
-    gain: rows.reduce((t, x) => t + Math.max(0, x.change), 0),
+    gain,
     loss: holdHarmless,
     up: rows.filter((x) => x.change >= 1).length,
     down: rows.filter((x) => x.change <= -1).length,
     ratio,
+    outside: outsideTaken,
+    zero: zeroTaken,
+    other: gain - holdHarmless - outsideTaken - zeroTaken,
   };
+}
+
+const term = (v, who) => `${v >= 0 ? "+" : "−"} ${usd(v)} ${v >= 0 ? "from" : "to"} ${who}`;
+
+// Why the two totals differ, as a sum that balances
+export function balanceText({ gain, loss, outside, zero, other }) {
+  if (gain < 1 && loss < 1) return "Nothing moves at these weights.";
+  const rest = Math.abs(other) >= 1 ? ` ${term(other, "rounding and grants that stop at $0")}` : "";
+  return `Increased ${usd(gain)} = reduced ${usd(loss)} ${term(outside, "students outside the district pages")} ${term(zero, "$0-grant districts")}${rest}.`;
 }
 
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;

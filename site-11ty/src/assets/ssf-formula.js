@@ -38,5 +38,12 @@ export function calculate({ pot, ratio, weights, districts }, next) {
       gpg,
     };
   });
-  return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, rows };
+  // What the shares outside the table give up (negative: take more), so the districts' changes add up: their sum is
+  // outsideTaken + zeroTaken, less any grant that stops at $0 and the baseline's rounding to ODE's printed grants
+  const outsideTaken = outside * (ratio - newRatio);
+  const zeroTaken = districts.reduce(
+    (t, d, i) => (d.ssf > 0 ? t : t + d.target * (d.ext * ratio - exts[i] * newRatio)),
+    0,
+  );
+  return { ratio: newRatio, weighted, outside, formulaRevenue, holdHarmless, outsideTaken, zeroTaken, rows };
 }

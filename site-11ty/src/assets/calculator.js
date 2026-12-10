@@ -1,6 +1,7 @@
 // The formula calculator page's imperative shell (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. All logic worth testing lives in those two modules.
 import {
+  balanceText,
   countText,
   exampleHtml,
   nextSort,
@@ -45,6 +46,7 @@ function update(shout = false) {
   $("calc-gain").textContent = usd(s.gain);
   $("calc-up").textContent = countText(s.up, "more");
   $("calc-down").textContent = countText(s.down, "less");
+  $("calc-balance").textContent = balanceText(s);
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
