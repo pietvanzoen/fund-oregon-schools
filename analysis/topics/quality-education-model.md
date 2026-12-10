@@ -7,6 +7,7 @@ description: >
 summary: >
   The Quality Education Model is a state commission's estimate of the money schools need to meet the state's quality
   goals. For 2027-29 that is about $16.2 billion of state money, some of it outside the State School Fund.
+group: How much
 ---
 # The Quality Education Model: the state's estimate of what schools need
 

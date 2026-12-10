@@ -8,6 +8,7 @@ summary: >
   The Quality Education Model prices full funding based on a list of staff and programs, such as smaller elementary
   classes and counselors. The commission judges this list would get 90% of students graduating on time; the model
   doesn't calculate that.
+group: How much
 ---
 # What full funding is meant to buy: the Quality Education Model's practices and outcomes
 

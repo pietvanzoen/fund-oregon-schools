@@ -32,8 +32,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 4. Keep separate what sources state (documents and what people said), what we calculated, and our own inference.
    - Topic files (`analysis/topics/*.md`) start with front matter: a `summary`, shown on the site as "In short":
      two or three plain sentences, about 35 words, at most 25 a sentence (`STYLE.md`, "In short"); a `description` for search results and link previews
-     (one plain sentence, at most 160 characters); and a `title` when the H1 is over 55 characters (the browser tab
-     and search results; at most 55). `tools/check_citations.py` enforces all three, both lengths and a summary's sentence count and length. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
+     (one plain sentence, at most 160 characters); a `title` when the H1 is over 55 characters (the browser tab
+     and search results; at most 55); and a `group`, the question it sits under on the site's topic list: `How much`,
+     `How it's shared` or `What it buys` (the site build fails on any other; `adr/20261210-2250-list-pages-grouped-and-jump-links.md`). `tools/check_citations.py` enforces all three, both lengths and a summary's sentence count and length. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
      a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
      a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose pages their steps
      are built from (below). Write each text as `key: >` with indented
@@ -139,7 +140,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
-- `analysis/topics/<topic>.md` — topic files: `summary`, `description` (and `title` if the H1 is long) in front matter, then the three sections; each is published on the website automatically
+- `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long) in front matter, then the three sections; each is published on the website automatically
 - `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition

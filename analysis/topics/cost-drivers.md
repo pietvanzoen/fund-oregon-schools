@@ -7,6 +7,7 @@ description: >
 summary: >
   A school district's largest cost is staff pay and benefits, which include pensions and health care. A district's
   pension rate rises when its prepaid pension account, a lump sum paid in earlier years, runs out.
+group: How much
 ---
 # Where school cost increases go: pensions, health care and staff
 

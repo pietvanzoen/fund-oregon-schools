@@ -6,6 +6,7 @@ summary: >
   The Education Stability Fund, one of Oregon's two general reserves, is projected at about $1.3 billion for
   mid-2027. Lawmakers can spend its savings only with a three-fifths vote, plus either an economic condition in the
   constitution or a governor's emergency.
+group: How much
 ---
 # The Education Stability Fund: Oregon's school reserve
 

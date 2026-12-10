@@ -382,6 +382,13 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .no-results{max-width:760px;padding:16px 20px 2px}
 .search-docs{margin:28px 0 0;font-size:16px;max-width:760px}
 .glossary-list{list-style:none;padding:12px 22px 4px}
+.letter .glossary-list{padding:0}.to-top{font-size:15px}
+/* the glossary's A-Z bar: a letter with no terms is greyed, not a link */
+.az ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 24px}.az li{margin:0}
+.az a,.az span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:6px;font-weight:600}
+.az a{background:var(--white);border:1px solid #aeb7bd;text-decoration:none}.az a:hover{border-color:var(--ink)}
+.az span{color:#6f7d87;border:1px dashed var(--line);font-weight:400}
+.list-lede{color:var(--muted);margin:-4px 0 12px}
 .glossary-list li{margin:0 0 12px}.glossary-list p{font-size:15px;color:var(--muted);margin:2px 0 0}
 @media(max-width:640px){.result{padding:14px 16px 2px}.result h2{font-size:19px}}
 
@@ -542,9 +549,10 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
 .calc-math .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
 .calc-fn{text-decoration:none;font-weight:700;padding:0 4px}.calc-note{margin-top:12px}
-.calc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}.calc-filter label{font-weight:600}
-.calc-filter input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
-.calc-filter input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
+.calc-filter,.list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}:is(.calc-filter,.list-filter) label{font-weight:600}
+.list-filter[hidden],.source-list li[hidden],section.box[hidden]{display:none}.list-filter-n{color:var(--muted);font-size:15px}
+:is(.calc-filter,.list-filter) input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+:is(.calc-filter,.list-filter) input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
 .calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
 .calc-error:empty{display:none}
 .calc-field input[aria-invalid]{border-color:#a4262c}

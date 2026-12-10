@@ -128,7 +128,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/ok.md",
-            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\ngroup: How much\n---\n# OK topic\n\nIntro.\n\n"
             "## Analysis\n\nAbout 22,100 students, about 4% (our sum [DER:t/n] [DER:t/share]).\n\n"
             "## What the sources say\n\n- The fund is $13 billion\n  [SRC:gov/test_page.html].\n\n"
             "| Bill | Fund |\n|---|---|\n| State | $13 billion [SRC:gov/test_page.html] |\n\n"

@@ -253,7 +253,10 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description"}, errors, warnings)
+                    # `group` places the topic on the /topics/ list; the site build checks its value
+                    check_front_matter(
+                        rel, meta, body, {"summary", "description"}, errors, warnings, {"title", "group"}
+                    )
                     check_sections(rel, body_lines, news_text, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
@@ -780,15 +783,15 @@ def check_summary_length(rel, summary, errors):
         )
 
 
-def check_front_matter(rel, meta, body, required, errors, warnings):
+def check_front_matter(rel, meta, body, required, errors, warnings, optional=frozenset({"title"})):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
     for k in sorted(required - meta.keys()):
         errors.append(f"{rel}: no `{k}` in front matter (.claude/rules/analysis.md rule 4)")
-    for k in sorted(meta.keys() - required - {"title"}):
+    for k in sorted(meta.keys() - required - optional):
         errors.append(
-            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | {'title'}))}"
+            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | optional))}"
         )
     for k in sorted(meta.keys() & {"summary", "description", "title"}):
         if not isinstance(meta[k], str):

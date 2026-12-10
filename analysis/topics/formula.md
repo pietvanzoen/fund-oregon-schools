@@ -8,6 +8,7 @@ summary: >
   Oregon divides the State School Fund, the main state money for schools, among districts by a formula in state law.
   The formula counts each district's students, weighting some more, such as English learners, and subtracts local
   revenue, mainly property taxes.
+group: How it's shared
 ---
 # The funding formula: how the State School Fund is shared
 
