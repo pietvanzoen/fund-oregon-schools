@@ -6,6 +6,7 @@ import {
   countText,
   exampleHtml,
   nextSort,
+  perStudentNote,
   readWeights,
   rowHtml,
   shown,
@@ -15,6 +16,7 @@ import {
   summarize,
   usd,
   view,
+  weightNote,
   workedExample,
 } from "./calculator-core.js";
 import { calculate, KEYS } from "./ssf-formula.js";
@@ -24,6 +26,13 @@ const $ = (id) => document.getElementById(id);
 const heads = [...document.querySelectorAll(".calc-sort")];
 let sort = { key: "name", dir: 1 };
 let said;
+// current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
+const law = calculate(model, model.weights);
+const students = Object.fromEntries(KEYS.map((k) => [k, model.districts.reduce((t, d) => t + d.counts.cur[k], 0)]));
+const setTone = (el, tone) => {
+  el.classList.remove("calc-up", "calc-down");
+  if (tone) el.classList.add(tone);
+};
 
 // shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
 function update(shout = false) {
@@ -45,6 +54,15 @@ function update(shout = false) {
   const s = summarize(r);
   $("calc-ratio").textContent = usd(r.ratio * 4500);
   $("calc-ratio-n").textContent = r.ratio.toFixed(9);
+  const per = perStudentNote(r.ratio, law.ratio);
+  $("calc-ratio-diff").textContent = per.text;
+  setTone($("calc-ratio-diff"), per.tone);
+  for (const k of KEYS) {
+    const w = weightNote(weights[k], model.weights[k], students[k]);
+    $(`w-${k}-diff`).textContent = w.text;
+    setTone($(`w-${k}-diff`), w.tone);
+    setTone($(`w-${k}`), w.tone);
+  }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
   $("calc-hold").textContent = usd(s.loss);
@@ -69,6 +87,8 @@ function update(shout = false) {
       model.districts.find((d) => d.id === id),
       r.rows.find((x) => x.id === id),
       r.ratio,
+      law.rows.find((x) => x.id === id),
+      law.ratio,
     ),
   );
   const query = $("calc-filter").value;
