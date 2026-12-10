@@ -36,8 +36,11 @@ Least new code that fully does the job; adapted from the ponytail rules
   `save_youtube.py`) test their pure helpers; the main flow stays untested. Derive scripts (`tools/derive_*.py`)
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
-  stays the regression check. Site code (`site-11ty/`) gets no tests: CI's site build (`cd site-11ty && npm ci &&
-  npx eleventy`) covers it, failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
+  stays the regression check. Site code (`site-11ty/`) gets no tests, except a page script's functional core: logic with no DOM access
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) gets `node:test` cases in `site-11ty/test/` (no
+  dependencies; `make test` runs them), and its page script stays a thin shell that reads and writes the page
+  (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
+  npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS (`site-11ty/biome.json`), actionlint checks the workflows, and html-validate checks the built pages' markup and
@@ -54,7 +57,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
 - Tools: `tools/search.py`, `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py` (`--measures` for the
-  review measures), `tools/check_sources.py`, `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/derive_<topic>.py`,
+  review measures), `tools/check_sources.py`, `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages), `tools/derive_<topic>.py`,
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`

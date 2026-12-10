@@ -1,0 +1,26 @@
+// The calculator's build check (#358): the formula module must reproduce ODE's printed grants. Hand-worked cases
+// are in site-11ty/test/ssf-formula.test.js.
+// It runs in archive.js, so a failure fails the site build.
+import { calculate } from "../assets/ssf-formula.js";
+
+const near = (a, b, tol, what) => {
+  if (!(Math.abs(a - b) <= tol)) throw new Error(`formula calculator: ${what} is ${a}, expected ${b} (±${tol})`);
+};
+
+export function checkFormula(model) {
+  // ODE's own weights must give back every district's printed grant, and ODE's ratio
+  const base = calculate(model, model.weights);
+  near(base.ratio, model.ratio, 1e-12, "the funding ratio at ODE's weights");
+  for (const r of base.rows) near(r.grant, r.ode, 1, `${r.name}'s grant at ODE's weights`);
+
+  // Invariants on the real data, at a few changed weights: formula revenue still uses the whole pot, the
+  // hold-harmless cost is never negative, and a district ODE gives $0 stays at $0
+  for (const w of [{ el: 1 }, { poverty: 0.5 }, { sped: 0.5 }, { pregnant_parenting: 0, el: 0.75 }]) {
+    const r = calculate(model, { ...model.weights, ...w });
+    near(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${JSON.stringify(w)}`);
+    if (r.holdHarmless < 0) throw new Error(`formula calculator: negative hold-harmless cost at ${JSON.stringify(w)}`);
+    for (const x of r.rows)
+      if (x.ode <= 0 && x.grant !== 0) throw new Error(`formula calculator: ${x.name} left $0 at ${JSON.stringify(w)}`);
+  }
+  return base;
+}

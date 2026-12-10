@@ -1,0 +1,8 @@
+id,value,label,source
+district_pot,8122305821,"Formula revenue for distribution to school districts, 2026-27",[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]
+funding_ratio,2.586196751366,School district funding ratio as printed on each district's page,[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]
+transportation_total,377868633.80,"Transportation grants, all districts",[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]
+weight_sped,1.0,"Extra weight per special education student (capped at 11% of ADM without ODE approval)",[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]
+weight_el,0.5,Extra weight per student in an English learner program,[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]
+weight_poverty,0.25,"Extra weight per student in poverty, in foster care or in a neglected and delinquent facility",[SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]
+weight_pregnant_parenting,1.0,Extra weight per student in a pregnant and parenting program,[SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]

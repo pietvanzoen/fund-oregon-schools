@@ -1,0 +1,82 @@
+// The formula calculator page's imperative shell (#358): reads the page, runs ssf-formula.js and calculator-core.js,
+// and writes the results back. All logic worth testing lives in those two modules.
+import {
+  countText,
+  exampleHtml,
+  nextSort,
+  readWeights,
+  rowHtml,
+  shown,
+  spoken,
+  summarize,
+  usd,
+  workedExample,
+} from "./calculator-core.js";
+import { calculate, KEYS } from "./ssf-formula.js";
+
+const model = JSON.parse(document.getElementById("calc-data").textContent);
+const $ = (id) => document.getElementById(id);
+const heads = [...document.querySelectorAll(".calc-sort")];
+let sort = { key: "name", dir: 1 };
+let said;
+
+// shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
+function update(shout = false) {
+  const { weights, invalid } = readWeights(
+    Object.fromEntries(KEYS.map((k) => [k, $(`w-${k}`).valueAsNumber])),
+    model.weights,
+  );
+  for (const k of KEYS) {
+    if (!invalid.includes(k)) {
+      $(`w-${k}`).removeAttribute("aria-invalid");
+      $(`w-${k}-error`).textContent = "";
+    } else if (shout) {
+      $(`w-${k}`).setAttribute("aria-invalid", "true");
+      $(`w-${k}-error`).textContent =
+        `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+    }
+  }
+  const r = calculate(model, weights);
+  const s = summarize(r);
+  $("calc-ratio").textContent = r.ratio.toFixed(9);
+  $("calc-ratio-2").textContent = r.ratio.toFixed(9);
+  $("calc-base").textContent = usd(r.weighted);
+  $("calc-hold").textContent = usd(s.loss);
+  $("calc-gain").textContent = usd(s.gain);
+  $("calc-up").textContent = countText(s.up, "more");
+  $("calc-down").textContent = countText(s.down, "less");
+  // one spoken summary, once typing pauses, in place of three bare live numbers
+  clearTimeout(said);
+  said = setTimeout(() => {
+    $("calc-say").textContent = spoken(s);
+  }, 600);
+  const id = $("calc-ex").value;
+  $("calc-ex-rows").innerHTML = exampleHtml(
+    workedExample(
+      model.districts.find((d) => d.id === id),
+      r.rows.find((x) => x.id === id),
+      r.ratio,
+    ),
+  );
+  const query = $("calc-filter").value;
+  const rows = shown(r.rows, { query, ...sort });
+  $("calc-rows").innerHTML = rows.map(rowHtml).join("");
+  $("calc-shown").textContent = query.trim() ? `${rows.length} of ${r.rows.length} districts` : "";
+}
+
+for (const b of heads)
+  b.addEventListener("click", () => {
+    sort = nextSort(sort, b.dataset.sort);
+    for (const h of heads) h.parentElement.removeAttribute("aria-sort");
+    b.parentElement.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending");
+    update();
+  });
+$("calc-form").addEventListener("input", () => update());
+$("calc-form").addEventListener("change", () => update(true));
+$("calc-filter").addEventListener("input", () => update());
+$("calc-ex").addEventListener("change", () => update());
+$("calc-reset").addEventListener("click", () => {
+  for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
+  update(true);
+});
+update(true); // a browser can restore changed weights on back or reload

@@ -86,6 +86,9 @@ follows each step, from the district's weighted students to its State School Fun
 
 <!-- site: visual formula-worked-example -->
 
+The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
+at the same total, as our own illustrative calculation.
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
