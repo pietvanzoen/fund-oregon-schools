@@ -1,0 +1,4808 @@
+OLDC
+Educator
+Supply &
+Demand
+Study
+Presenters
+Jesse Helligso, Ph.D., M.A.
+OLDC Senior Research &
+Data Analyst
+
+Initial Findings for the Legislative Taskforce on
+Statewide Educator Salaries
+12/15/2023
+
+Ben Tate,
+OLDC Director
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+OREGON LONGITUDINAL
+DATA COLLABORATIVE
+
+Initial Findings for the Legislative Taskforce on
+Statewide Educator Salaries
+
+12/15/2023
+
+™!
+
+OLDC
+Educator
+Supply &
+Demand
+Study
+
+Presenters
+Jesse Helligso, Ph.D., M.A.
+
+OLDC Senior Research &
+Data Analyst
+
+Ben Tate,
+OLDC Director
+Agenda
+
+OLDC Educator Supply & Demand Study
+
+1
+
+Brief overview of the OLDC
+
+2
+
+Presentation Scope and review
+of the full Educator Supply &
+Demand Study
+
+3
+
+Important findings from the
+Oregon Teacher Supply &
+Demand Study
+
+4
+2
+
+National Trends in Teacher
+Salaries
+
+5
+6
+
+7
+
+Oregon Statewide Longitudinal
+Trends for Teacher Salaries
+
+Oregon Regional Trends:
+Average Teacher Salaries
+Average Teacher Salaries, 7
+Years Teaching Experience.
+Average New Teacher Salaries
+National Trends in Teacher
+Supply and Demand
+
+PROGRAM OVERVIEW
+Data partner agencies
+share data with the OLDC
+
+The goal of the OLDC is to provide actionable datasupported policy recommendations that impact student
+learning, training, and workforce opportunities
+
+OLDC applies matching logic
+across data partner records
+
+OLDC produces files, reports,
+and publishes research*
+Published research on Oregon’s
+healthcare education shortage
+
+https://www.oregon.gov/highered/research/Pages/OLDC.aspx
+
+Purpose of Presentation
+• This document describes OLDC’s initial review of teacher salary data from “Oregon’s
+Educator Supply and Demand Study” (projected publication in spring of 2024) for
+presentation to the “Joint Task Force on Statewide Educator Salary Schedules” December
+2023 meeting.
+• This study will follow a similar approach to our study on the Healthcare Education
+Shortage in Oregon: https://www.oregon.gov/highered/research/Documents/SLDS/STUDYPostsecondaryHealthcareEducationShortageInOregonFinal.pdf
+• In today's presentation, we will provide a review of the national graduate data we looked at
+
+for our study and some initial findings. We will not cover other aspects of the study today.
+4
+
+Full OLDC Educator Supply & Demand Study
+Expected publication in the spring of 2024.
+Working hypotheses:
+• There is a shortage in the supply of graduates from Oregon educator preparation
+programs.
+• Lack of qualified applicants into our educator preparation programs.
+• Initial discussion with EPP directors suggests that unpaid student teaching is a serious
+barrier to recruitment of new teaching students.
+• Starting pay for new teachers is too low/ not competitive compared to neighboring
+states.
+• Likely regional pay differences within Oregon causing differences in employment within
+the state.
+5
+
+Presentation Data Sources and Methods
+
+6
+
+1. The Statewide Longitudinal Data System (SLDS) data from the 2010-11
+school year through the 2022-23 school year was used to compare across
+counties in Oregon and examine salaries longitudinally.
+2. The Integrated Postsecondary Education Data System (IPEDS)2020 data
+was used to compare graduate counts nationally. The 2019-2020 school
+year was selected to avoid pandemic related data issues.
+3. The U.S. Bureau of Labor Statistics (BLS) 2022 employment and salary
+data was used to compare teacher employment and salaries nationally.
+4. The U.S. Census Bureau data was used to adjust data per capita for
+national comparisons.
+5. The U.S. Bureau of Economic Analysis (BEA) 2021 Regional Price Parity
+(RPP) is used to regionally cost of living adjust salaries for each state.
+6. The U.S. Department of Housing and Urban Development (HUD) 2023 Fair
+Market Rents (FMRs) were used to regionally cost of living adjust data
+within Oregon.
+
+Important Notes for this Presentation on
+Oregon Data
+The SLDS contains data shared directly from ODE to the OLDC, and this presentation
+primarily relies on data collected from them. However, the estimates in this
+presentation will differ from many of ODE’s reports because we are filtering our data
+differently.
+This presentation defines “teacher” as a “traditional classroom teacher.”
+
+• Non-traditional schools like charter schools, alternative schools, virtual schools,
+Department of Corrections schools, and LTCT are filtered from the data.
+• Education level of teachers is filtered to Bachelor’s through Master’s only.
+• Only teachers that were employed > 0.75 FTE and worked at least two quarters are
+counted.
+• Salary data is standardized to 1 FTE, full school year contracts, and PERS adjusted.
+• Special Education teachers are not included in this presentation, but the full study will
+include a similar analysis for them.
+• Teacher and student support positions are not included in this presentation but will also be
+included in the full study.
+• Employment data from the OED is used to verify salary data in counties with low teacher
+counts.
+
+7
+
+❖ This is a preliminary analysis, subject to revision as data is validated. A couple of
+anomalies in the data have already been found and are being investigated and
+validated.
+
+Important Initial Findings on Teacher
+Supply and Demand
+
+8
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Nationally,
+Oregon average
+teacher salaries
+and new teacher
+salaries are
+competitive.
+
+New Oregon
+teacher salaries
+are not
+competitive
+with regional
+states.
+
+New teachers in
+a third of
+Oregon counties
+could not
+qualify to rent a
+below average
+2-bedroom
+apartment
+based on their
+salaries.
+
+Oregon’s
+Educator
+Preparation
+Programs
+(EPPs) are not
+producing as
+many graduates
+per capita as
+national
+benchmarks.
+
+Oregon has a
+shortage of
+teachers across
+all levels of K-12
+compared to
+national
+benchmarks,
+and regional
+states.
+
+National Trends in
+Teacher Salaries
+Data sources
+Bureau of Labor Statistics (2022)
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+National Trends in
+Teacher Salaries
+
+Data sources
+Bureau of Labor Statistics (2022)
+
+OREGON
+LONGI
+Overview of Teacher Salary National Trends
+
+2
+
+On average Oregon’s teacher salaries appear competitive
+nationally based on BLS data.
+However, Oregon’s starting teacher salary does not appear to
+be competitive with neighboring states.
+❖OLDC and ODE estimates show lower average salaries for Oregon than these national
+estimates which include teachers with additional duties for all states.
+
+10
+
+National Trends in Teacher Salaries
+
+11
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ABORA
+
+°4
+
+Average Teacher Salary (Not Adjusted by Cost of Living) by State
+
+a)
+00
+a
+fo)
+o
+'
+
+$92,748
+$91,153
+
+$85,253
+
+$84,10
+
+0
+
+$82,310
+
+$80,9
+
+18
+
+$76,578
+
+$76
+
+,365
+
+$75,175
+$71,318
+$71,180
+$70,675
+$70,553
+$69,058
+$67,410
+
+$66,133
+$65,073
+$64,968
+$64,548
+$64,518
+$63,803
+$63,480
+$61,590
+$61,523
+$61,355
+$60,883
+$60,490
+$60,163
+$60,150
+$59,748
+$59,240
+$59,150
+$58,258
+$56,893
+$56,455
+$56,448
+$56,208
+$56,180
+$56,143
+$54,655
+$54,390
+
+$53,693
+$53,390
+$53,323
+$51,833
+$51,533
+
+$51,47
+
+5
+
+$50,633
+
+$50,083
+$48,550
+$47,378
+
+California
+New York
+Washington
+Massachusetts
+Connecticut
+Oregon
+
+DC
+
+New Jersey
+Rhode Island
+Virginia
+
+Alaska
+Pennsylvania
+Maryland
+Illinois
+
+Ohio
+
+Georgia
+Minnesota
+Michigan
+Nevada
+
+New Hampshire
+New Mexico
+Delaware
+Wyoming
+Hawaii
+Utah
+Vermont
+Florida
+Colorado
+Texas
+Wisconsin
+Nebraska
+Maine
+
+lowa
+
+Missouri
+North Dakota
+Kentucky
+Montana
+Kansas
+Indiana
+
+South Carolina
+Idaho
+Arizona
+Tennessee
+Alabama
+Oklahoma
+Louisiana
+Arkansas
+
+West Virginia
+North Carolina
+South Dakota
+Mississippi
+
+$100,000
+
+$90,000
+
+$80,000
+
+$70,000
+
+$60,000- ~~~ >> ttt ttt ttt ster esse ee mm ae
+
+$50,000
+$40,000
+
+Auejes ueayy
+
+$30,000
+
+$20,000
+
+$10,000
+
+$o
+
+State
+
+11
+
+Data Source: BLS 2022
+
+Filtered by Teachers Only, Type of Teacher variable
+National Trends in Teacher Salaries
+
+12
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ABORA
+
+Average Teacher Salary (Cost of Living Adjusted) Excluding CTE and SPED by State
+
+N
+a)
+S
+a)
+4
+
+$83,120
+$81,844
+$79,479
+$78,979
+$78,796
+$77,841
+$73,788
+$73,012
+$72,397
+$70,620
+$69,743
+$69,183
+$68,874
+$68,836
+$68,729
+$67,840
+$67,802
+$66,448
+$66,359
+$65,986
+$65,967
+$64,831
+$64,225
+$63,817
+$63,473
+$63,452
+$62,218
+$62,122
+$61,280
+$61,163
+$61,057
+$60,948
+$60,470
+$60,455
+$60,425
+$60,353
+$60,060
+$59,220
+$59,178
+$59,054
+$58,438
+$57,581
+$57,044
+$56,729
+$56,331
+$55,286
+$54,191
+$54,169
+$54,149
+$53,169
+
+$52,668
+
+California
+
+New York
+
+Connecticut
+
+Washington
+
+Oregon N
+Massachusetts q
+Rhode Island “
+Ohio a
+Pennsylvania 3
+Virginia &
+Georgia £8
+New Mexico A
+
+Alaska
+
+Michigan
+
+Illinois
+
+New Jersey
+
+District of Columbia
+Nevada
+
+Wyoming
+Maryland
+Minnesota
+Delaware
+
+Utah
+
+Wisconsin
+
+lowa
+
+Nebraska
+
+Kentucky
+
+New Hampshire
+Vermont
+
+Missouri
+Maine
+North Dakota
+Kansas
+Montana
+Texas
+
+Indiana
+Florida
+
+South Carolina
+Idaho
+Alabama
+Colorado
+Tennessee
+Arkansas
+West Virginia
+Oklahoma
+Louisiana
+Arizona
+
+North Carolina
+Hawaii
+Mississippi
+South Dakota
+
+State
+
+Filtered by |_GROUP, Teachers Only, Type of Teacher variable
+
+$80,000
+
+$70,000
+
+$60,000
+$50,000
+$40,000
+$30,000
+$20,000
+
+(paisnfpy Suinr jo yso>) Auejes ues
+
+$10,000
+
+$o
+
+12
+National Trends in Teacher Salaries
+
+13
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+°4
+
+Average Unadjusted Salary for Bottom 10% of High School Teachers by State
+
+$61,760
+$60,660
+
+$60,150
+
+$48,510
+$48,470
+
+$47,600
+
+$49,940
+$49,820
+$49,260
+$49,230
+$48,980
+$48,570
+$48,550
+
+$48,410
+$48,290
+$48,250
+$48,100
+
+$47,580
+$47,560
+$47,310
+$47,230
+$47,000
+$46,940
+$46,810
+$46,790
+$46,630
+$46,550
+$46,530
+$46,440
+$46,400
+$45,920
+$45,880
+$45,760
+$45,360
+$44,420
+$42,020
+$41,410
+$40,650
+$40,030
+$39,930
+$39,800
+$39,670
+$39,640
+$39,100
+$39,040
+$38,680
+$38,620
+$38,420
+$37,890
+$37,590
+
+$28,650
+
+$65,000
+
+$60,000
+
+oO oO oO jo) oO
+oO oO oO oO oO
+a a a’
+w oO w jo) w
+wn w zt t+ ~
+Vv Vv Vr Vr Vv
+(Auejes sayrea, MAN) paysnfpeun %OT
+
+: $30,000
+$25,000
+Fd $20,000
+
+j
+
+40}
+
+$15,000
+$10,000
+
+Washington
+California
+New Jersey
+Wyoming
+Massachusetts
+Alaska
+Maryland
+Pennsylvania
+New York
+
+DC
+
+Nevada
+Connecticut
+Delaware
+Texas
+
+Utah
+
+Oregon
+Florida
+Rhode Island
+Nebraska
+New Hampshire
+Virginia
+Hawaii
+
+New Mexico
+Wisconsin
+Alabama
+Vermont
+Illinois
+
+North Dakota
+Louisiana
+Minnesota
+Ohio
+
+Kansas
+Georgia
+Tennessee
+Colorado
+Idaho
+Michigan
+Kentucky
+Indiana
+Arizona
+
+lowa
+Oklahoma
+Maine
+Arkansas
+South Carolina
+North Carolina
+South Dakota
+Mississippi
+Missouri
+West Virginia
+Montana
+
+Data Source: BLS 2022
+
+State
+
+Filtered by Teachers Only, Type of Teacher variable
+
+13
+National Trends in Teacher Salaries
+
+14
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Average Salary for Bottom 10% of High School Teachers, RPP Adjusted (New Teacher Salary) by State
+
+N
+ite)
+xt
+w
+a
+Y}
+
+$56,606 Washington
+$53,107 WS wyoming
+$52,161 California
+$51,803 New Jersey
+$51,371 DC
+$50,363 North Dakota
+$50,213 New Mexico
+$50,069 Nevada
+$49,342 Wisconsin
+$49,300 Nebraska
+$48,915 Oregon
+$48,603 Pennsylvania
+$48,564 Georgia
+$48,418 Texas
+$48,413 Connecticut
+$48,218 Kansas
+$47,564 Louisiana
+$46,650 Alabama
+$46,448 Delaware
+$46,170 Rhode Island
+$46,138 Minnesota
+$46,105 Massachusetts
+$46,018 Virginia
+$45,762 Florida
+$45,383 IIlinois
+$45,262 Alaska
+$45,243 Tennessee
+$44,997 New York
+$44,951 Ohio
+$44,643 Kentucky
+$44,393 Maryland
+$43,656 Michigan
+$43,452 West Virginia
+$43,295 New Hampshire
+$43,246 Vermont
+$43,180 Utah
+$42,790 Arkansas
+$42,511 Mississippi
+$42,355 WH indiana
+$42,346 WH Oklahoma
+$42,072 lowa
+$41,866 WH South Dakota
+$41,751 South Carolina
+$40,971 Missouri
+$40,749 WE North Carolina
+$40,685 Idaho
+$40,531 Maine
+
+$39,752 Colorado
+
+$39,259 Arizona
+
+$39,021 Hawaii
+$37,312 Montana
+
+$60,000
+$55,000
+
+=
+
+5 $50,000
+$45,000 b= == = 9 nen nn nn en nnn nnn enn nnn nen nn nnn nnn nee
+$40,000
+$35,000
+$30,000
+$25,000
+$20,000
+$15,000
+$10,000
+
+$5,000
+so
+
+:
+:
+
+Data Source: BLS 2022
+
+State
+
+Filtered by Teachers Only, Type of Teacher variable
+
+14
+Oregon Statewide Longitudinal
+Trends for Teacher Salaries
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2010-11 to 2022-23)
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Oregon Statewide Longitudinal
+Trends for Teacher Salaries
+
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2010-11 to 2022-23)
+
+OREGON
+LONGI
+Overview of Oregon Statewide Longitudinal
+Teacher Salaries
+Inflation adjusting teacher salaries shows that:
+1. Average Master’s level teacher salaries have remained relatively
+consistent.
+2. Average Bachelor’s level teacher salaries have been on a decline for
+the last decade. This could be due to retirements, as more experience
+increases salaries. This possibility will be examined in the full study.
+3. The post-pandemic inflation of the last two years has decreased
+salaries across all education levels.
+4. Starting teacher salaries have been relatively consistent when
+adjusted for inflation for all education levels.
+
+16
+
+❖The U.S. Bureau of Labor Statistics (BLS) Consumer Price Index (CPI) was used to inflation
+adjust salaries set at 2020 dollars.
+❖Note that this section provides average teacher salary data of teachers employed at the
+time: this data is not adjusted for the experience level of those teachers. The data is for 1
+FTE, full school year contract, and PERS adjusted.
+
+Oregon Longitudinal Trends in Teacher Salaries
+
+17
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Mean Salary adjusted for 1 FTE, full contract, and PERS
+
+$80,000
+
+$75,000
+
+$70,000
+
+$65,000
+
+$60,000
+
+$55,000
+
+$50,000
+
+$45,000
+
+17
+
+ele
+oe
+aim
+o
+
+Average Full-time, Full School Year Teacher Salary (Adjusted for PERS) by Year and Education Level
+
+$78,117
+
+Level of Education
+
+— Baccalaureate Degree $74,288
+
+— Baccalaureate Plus Additional Hours (Not a Master's) $71,946 $72,236
+
+1
+— Master's Degree $70,023 $70,416
+$69,092
+967,875 $67,416
+$65,401 $65,913
+562,054) _|°63,893 $64,259
+$61,630 $62,018 $63,351
+$60,830
+$59,428} [$59,674] $60,651
+po —== =] a
+$56,957 $57,532 958,262
+
+$49,559
+
+$50,135 $50,543}|$50,521
+$48,759 $49,422|___{$49,370
+
+2010-11 2011-12 2012-13 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23
+
+School Year
+
+Filtered by FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90, PositionFlags variable Data Source: SLDS 2 02 3
+Oregon Longitudinal Trends in Teacher Salaries
+
+18
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Mean Full Salary Adjusted for Inflation (2020 Dollars)
+
+$75,000
+
+$70,000
+
+$65,000
+
+$60,000
+
+$55,000
+
+$50,000
+
+$45,000
+
+18
+
+J
+aim
+o
+2
+J
+
+Average Full-Time, Full School Year Teacher Salary Adjusted for Inflation (2020 Dollars) by School Year and Level of Education
+
+$70,574
+$69,452
+
+$60,630
+
+$60,621
+
+$70,192
+
+I 569,389
+
+$59,825
+
+Level of Education
+
+— Baccalaureate Degree
+49,541
+— Baccalaureate Plus Additional Hours (Not a Master's) [549,544]
+— Master's Degree
+2010-11 2011-12 2012-13 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23
+School Year
+
+Filtered by PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90 variable
+
+Data Source: SLDS 2023
+Oregon Longitudinal Trends in Teacher Salaries
+
+19
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Mean Salary adjusted for 1 FTE, full contract, and PERS
+
+$57,500
+$55,000
+$52,500
+$50,000
+$47,500
+$45,000
+$42,500
+$40,000
+$37,500
+$35,000
+$32,500
+
+$30,000
+
+19
+
+Average Full-time, Full School Year New Teacher Salary by Year and Education Level
+
+2:
+am
+Co
+
+Level of Education
+
+— Baccalaureate Degree
+— Baccalaureate Plus Additional Hours (Not a Master's)
+— Master's Degree
+
+$54,211
+
+$52,022
+$50,618
+
+|$45,477|__| $45,444]
+
+$44,046
+
+$42,263 $42,685
+
+[$40,480 | | $40,496|_{$40,427
+
+$39,207
+
+[$44,900}
+
+$37,582 $37,343
+$35,965 $36,273
+
+2010-11 2011-12 2012-13 = 2013-14 2014-15
+
+Filtered by NewTeacherFlag, BadNewFlagDummy, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90 variable
+
+2015-16
+
+2016-17. 2017-18 2018-19 2019-20 2020-21
+
+School Year
+
+2021-22
+
+Data Source: SLDS 2023
+
+2022-23
+Oregon Longitudinal Trends in Teacher Salaries
+
+20
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Mean Full Salary Adjusted for Inflation (2020 Dollars)
+
+>
+@ e
+
+<im
+ie
+2
+J
+2
+
+Average Full-time, Full School Year New Teacher Salary Adjusted for Inflation (2020 Dollars) by School Year and Level of Education
+
+[$50,336
+
+$50,599 $50,618
+——,
+
+$50,000
+
+$47,500
+
+$45,000
+
+$42,500
+
+$40,000
+
+$37,500
+
+$49,852 $49,797 A
+
+$49,294
+
+| $48,879 $49,083
+$48,485
+
+Level of Education
+
+— Baccalaureate Degree
+— Baccalaureate Plus Additional Hours (Not a Master's)
+— Master's Degree
+
+$35,000
+
+20
+
+2010-11
+
+2011-12 = 2012-13 2013-14 =2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23
+
+School Year
+
+Filtered by PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90, NewTeacherFlag, BadNewFlagDummy variable Data Source: SLDS 2 02 3
+Oregon Regional Data,
+Average Teacher Salaries
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+OLDC
+
+OREGON
+LONGITUDINAL DATA
+COLLABORATIVE
+
+Oregon Regional Data,
+Average Teacher Salaries
+
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+Average Teacher Salary by County (2022-23)
+❖ The following data shows the average teacher salary by county adjusted for 1 FTE,
+full school year contract, and PERS.
+
+❖ This data is for all teachers with a Bachelor’s, Bachelor’s plus some graduate
+credits (not a Master’s) and/or Master’s.
+❖ This data is not adjusted for differences in experience level between counties.
+❖ Data is adjusted for regional cost of living: Housing and Urban Development (HUD)
+Fair Market Rents 2 Bedroom (FMR2). FMR2 represents the cost to rent a 40th
+percentile (just below average) 2-bedroom apartment.
+
+22
+
+Oregon Regional Trends in Teacher Salaries
+
+23
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ILDC
+
+OREGON
+LONGITUDINAL DATA
+
+COLLABORATIVE
+
+-
+rf
+Ce
+
+Oregon Regional Trends in Teacher Salaries
+
+ray
+c
+s
+f°]
+U
+r-)
+2)
+<=
+o
+i)
+>
+2
+&
+is]
+2)
+-
+.7]
+co
+3
+o
+ov
+e
+80
+co
+G
+=
+<x
+ro
+o
+ou
+>
+r-)
+i°)
+<=
+o
+72)
+nm
+XY
+N
+N
+o
+N
+
+$82,103
+
+$81,036
+
+$80,352
+
+$79,264
+
+$76,208
+
+$74,963
+
+$73,422
+
+$72,732
+
+$72,647
+
+$71,876
+
+$71,874
+
+$71,756
+
+$71,350
+
+$71,281
+
+$69,399
+
+$68,916
+
+$68,663
+
+$67,650
+
+$67,626
+
+$67,276
+
+$66,137
+
+$65,023
+
+$64,832
+
+$64,308
+
+$64,072
+
+$62,633
+
+$61,651
+
+$61,260
+
+$61,110
+
+$61,084
+
+$59,991
+
+$59,964
+
+$59,283
+
+$58,902
+
+$56,145
+
+$54,983
+
+Sud pue ‘y9e43U0d IN} ‘FL 4 T 40} paysnfpe Asejes ueay
+
+Washington County
+Multnomah County
+Hood River County
+Clackamas County
+Deschutes County
+Josephine County
+Benton County
+
+Yamhill County
+
+Data Source: SLDS 2023
+
+Jackson County
+Klamath County
+Marion County
+Polk County
+Wasco County
+Morrow County
+Columbia County
+Lane County
+Lincoln County
+Wallowa County
+
+Umatilla County
+
+School County
+
+Filtered by YearEnd, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90 variable
+
+Jefferson County
+Crook County
+Linn County
+Clatsop County
+Malheur County
+Coos County
+Curry County
+Douglas County
+Baker County
+Union County
+Wheeler County
+Grant County
+Tillamook County
+Gilliam County
+Lake County
+Sherman County
+
+Harney County
+
+Oregon Regional Trends in Teacher Salaries
+
+24
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+15.88% 84.12% Morrow County
+
+15.88% 84.12% Klamath County
+
+ILDC
+
+OREGON
+
+LONGITUDINAL DATA
+COLLABORATIVE
+
+(
+au
+
+16.16% 83.84% Wallowa County
+
+16.48% 83.52% Wheeler County
+
+16.66% 83.34% Malheur County
+
+17.14% 82.86% Umatilla County
+
+17.49% 82.51% Baker County
+
+17.60% 82.40% Lake County
+
+Data Source: SLDS 2023, HUD 2023
+
+18.03% 81.97% Harney County
+
+18.21% 81.79% Jefferson County
+
+18.24% 81.76% Grant County
+
+18.68% 81.32% Josephine County
+
+18.92% 81.08% Coos County
+
+19.65% 80.35% Crook County
+
+19.68% 80.32% Union County
+
+20.33% 79.67% Lincoln County
+
+20.79% 79.21% Marion County
+
+20.82% 79.18% Polk County
+
+20.99% 79.01% Sherman County
+
+School County
+
+21.26% 78.74% Jackson County
+
+21.80% 78.20% Gilliam County
+
+21.80% 78.20% Clatsop County
+
+21.91% 78.09% Tillamook County
+
+22.63% 77.37% Curry County
+
+23.31% 76.69% Linn County
+
+23.37% 76.63% Benton County
+
+23.49% 76.51% Lane County
+
+Filtered by YearEnd, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90 variable
+
+23.49% 76.51% Deschutes County
+
+24.12% 75.88% Douglas County
+
+24.50% 75.50% Wasco County
+
+25.63% 74.37% Hood River County
+
+26.88% 73.12% Washington County
+
+27.23% 72.77% Multnomah County
+
+27.84% 72.16% Clackamas County
+
+30.34% 69.66% Yamhill County
+
+31.80% 68.20% Columbia County
+
+Oregon Regional Trends in Teacher Salaries
+
+=
+°
+°)
+rs
+mo]
+C7)
+a
+N
+w
+~~
+c
+ov
+«
+~
+vo
+=x
+-
+is]
+=
+=
+As]
+ioe
+Q
+2
+<
+—
+oo
+£
+>
+|
+—
+°
+~
+“
+fo)
+U
+©
+c
+2
+[-7:)
+7)
+~
+-
+o
+—
+>
+a
+&
+As]
+72)
+—
+°
+-_
+c
+rT)
++.)
+-
+7)
+a
+Cc
+s
+f°]
+U
+°
+f°)
+£
+u
+72)
+>
+2
+<7)
+-
+vo
+-_
+uv
+i]
+=
+<£
+0
+Ss
+°)
+pa
+&
+-_
+“
+=
+2
+rT)
+£
+.=)
+is]
+@
+>
++a
+&
+As]
+72)
+-
+rT)
+£
+=)
+©
+ov
+e
+r)
+0
+bi]
+-
+co)
+=
+x
+isa)
+N
+o
+N
+
+[HUD FMR2 Annual 2 Bedroom Rental Cost
+
+Mi Full Salary After FMR2 Rent
+
+24
+
+Aaeyes $0 JuaII0g
+
+Oregon Regional Trends in Teacher Salaries
+
+25
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+UREGO
+GS
+
+2022-23 School Year, Average Teacher Salary by School County Adjusted for Regional Cost of Living (HUD Fair Market Rents 2 Bedroom)
+
+$11,316
+$11,412
+$10,932
+$10,068
+$10,716
+$11,592
+$10,716
+$10,368
+$9,912
+$12,252
+$10,944
+$14,004
+$12,120
+$12,996
+$12,024
+$13,956
+$14,940
+$14,940
+$11,784
+$15,444
+$12,924
+$14,136
+$13,140
+$14,172
+$15,156
+$17,160
+$16,188
+$17,904
+$14,868
+$17,484
+
+$20,592
+
+$22,068
+
+$22,068
+$22,068
+$22,068
+
+$22,068
+
+$59,770
+$61,023
+$56,740
+$51,016
+$53,457
+$56,453
+$50,487
+$49,069
+$45,269
+$55,500
+$50,453
+$61,134
+$52,326
+$53,307
+$49,086
+$54,769
+$56,764
+$56,729
+$44,361
+$57,147
+$46,359
+$51,324
+$46,886
+$48,701
+$49,862
+$56,400
+$52,640
+$58,360
+$46,977
+$54,543
+$59,975
+$59,966
+$58,731
+$57,104
+$50,577
+
+$47,292
+
+Morrow County
+Klamath County
+Wallowa County
+Wheeler County
+Malheur County
+
+Umatilla County
+
+Baker County
+Lake County
+Harney County
+Jefferson County
+Grant County
+Josephine County
+Coos County
+
+Crook County
+
+Union County
+
+Data Source: SLDS 2023, HUD 2023
+
+FMR2 National Average: $17,832
+
+Lincoln County
+Marion County
+Polk County
+Sherman County
+Jackson County
+Gilliam County
+Clatsop County
+Tillamook County
+Curry County
+
+Linn County
+Benton County
+Lane County
+Deschutes County
+Douglas County
+Wasco County
+Hood River County
+Washington County
+Multnomah County
+Clackamas County
+Yamhill County
+
+Columbia County
+
+$80,000
+
+$70,000
+$60,000
+$50,000
+$40,000
+
+Aaejes ueayy
+
+$30,000
+$20,000
+
+$10,000
+
+$o
+
+School County
+
+Filtered by YearEnd, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75 variable
+
+MM HUD FMR2 Annual 2 Bedroom Rental Cost
+
+MB Full Salary after FMR2 Rent
+
+25
+Oregon Regional Data,
+Average Salaries with 7 Years
+Teaching Experience
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+OLDC
+
+OREGON
+LONGITUDINAL DATA
+COLLABORATIVE
+
+Oregon Regional Data,
+
+Average Salaries with 7 Years
+Teaching Experience
+
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+Average Teacher Salary with 7 Years Experience
+by County (2022-23)
+❖ Teachers with 7 years of experience were selected for analysis to standardize
+teacher experience level across counties.
+
+❖ The following data shows the average teacher salary by county adjusted for 1 FTE,
+full school year contract, and PERS.
+❖ This data is for all teachers with a Bachelor’s, Bachelor’s plus some graduate
+credits (not a Master’s) and/or Master’s.
+❖ Data is adjusted for regional cost of living: Housing and Urban Development (HUD)
+Fair Market Rents 2 Bedroom (FMR2). FMR2 represents the cost to rent a 40th
+percentile (just below average) 2-bedroom apartment.
+
+27
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+28
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ABORA
+
+$75,095 Multnomah County
+
+$70,254 Morrow County
+
+$70,031 Washington County
+
+$69,614 Klamath County
+
+$69,599 Hood River County
+
+$69,147 Clackamas County
+
+$68,706 Curry County
+
+$67,660
+$67,354
+
+Josephine County
+
+Marion County
+
+$67,219 Wasco County
+
+$67,072 Jackson County
+$66,310
+
+$65,677
+
+Deschutes County
+
+Lincoln County
+
+$64,899 Lane County
+
+$64,724 Jefferson County
+$64,225
+
+$63,953
+
+Yamhill County
+
+Benton County
+
+$63,792 Umatilla County
+
+$63,715
+
+Columbia County
+
+Data Source: SLDS 2023
+
+2022-23 School Year, Average Teacher Salary, 7 Years Experience by District County
+
+$63,077
+$62,989
+
+$63,643
+
+$62,693
+
+$60,909
+
+$60,711
+$60,170
+
+$59,670
+
+$59,584
+
+$59,073
+$57,681
+
+$57,394
+
+$56,629
+$55,866
+
+$51,319
+
+$50,933
+
+$80,000
+
+$70,000
+
+$60,000
+
+$50,000
+
+$40,000
+
+$30,000
+
+$20,000
+$10,000
+
+SYad pue ‘39e4}U0D IN ‘AL4 T 40} 40} paysnfpe Asejes ues
+
+Polk County
+Coos County
+
+Crook County
+
+Clatsop County
+
+Linn County
+
+Grant County
+
+Malheur County
+
+Union County
+
+Wheeler County
+
+Douglas County
+
+Lake County
+
+Tillamook County
+
+Wallowa County
+
+Baker County
+
+Harney County
+
+Sherman County
+
+$o
+
+District County
+
+28
+
+Filtered by YearEnd, TotalYearsTeaching, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75 variable
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+29
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ILDC
+
+OREGON
+LONGITUDINAL DATA
+
+COLLABORATIVE
+
+(
+au
+
+lence
+
+7 Years Experi
+
+Oregon Regional Trends in Teacher Salaries
+
+-_
+E
+.°)]
+o
+-
+
+me]
+wu
+
+a
+
+N
+w
+
+~
+c
+wu
+
+[a
+
+~
+au
+
+x
+=
+co
+
+=
+
+=
+©
+
+a
+
+Q
+
+2
+
+<=
+
+—
+oo
+
+£
+
+2
+
+a
+
+—
+co)
+
+~
+
+a)
+°
+U
+c)
+c
+2
+iT)
+wv
+[4
+-
+ie)
+—
+>
+-
+&
+As]
+Wn
+—
+°
+~
+c
+ov
+Vv
+-
+wu
+a
+o
+‘c
+~~
+2
+a
+>
+2
+a
+‘=
+c
+wu
+=
+
+i)
+
+a
+
+x
+lu
+vw
+
+-
+
+©
+
+ey
+>
+s
+&
+©
+Ww
+
+-
+
+a
+
+=
+
+[=]
+
+o
+
+ou
+
+-
+
+i)
+
+Qo
+
+©
+
+-
+
+wo
+
+>
+ §
+
+ro
+©
+
+a
+
+>
+re)
+.°)
+<=
+
+=]
+Wn
+mm
+in)
+N
+N
+o
+N
+
+83.89%
+
+Morrow County
+
+83.61%
+
+Klamath County
+
+83.10%
+
+Wheeler County
+
+82.19%
+
+Malheur County
+
+82.03%
+
+Lake County
+
+81.97%
+
+Grant County
+
+81.83%
+
+Umatilla County
+
+81.07%
+
+Jefferson County
+
+80.82%
+
+Baker County
+
+80.79%
+
+Coos County
+
+80.70%
+
+Wallowa County
+
+80.69%
+
+Harney County
+
+79.85%
+
+Union County
+
+79.37%
+
+Crook County
+
+79.37%
+
+Curry County
+
+79.30%
+
+78.75%
+
+77.82%
+
+77.45%
+
+77.11%
+
+76.97%
+
+76.86%
+
+76.53%
+
+75.12%
+
+75.06%
+
+74.83%
+
+73.99%
+
+73.17%
+
+73.00%
+
+70.68%
+
+70.41%
+
+68.49%
+
+68.22%
+
+65.64%
+
+65.36%
+
+U9I19d
+
+Josephine County
+Lincoln County
+Marion County
+Clatsop County
+Tillamook County
+Jackson County
+Sherman County
+Polk County
+
+Linn County
+
+Lane County
+Douglas County
+Wasco County
+Benton County
+Deschutes County
+Multnomah County
+Hood River County
+Washington County
+Clackamas County
+Yamhill County
+
+Columbia County
+
+District County
+
+HUD FMR2 Annual 2 Bedroom
+
+Rental Cost
+MB Full Salary After FMR2 Rent
+
+29
+
+Data Source: SLDS 2023, HUD 2023
+
+Filtered by YearEnd, TotalYearsTeaching, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75 variable
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+30
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ILDC
+
+OREGON
+LONGITUDINAL DATA
+
+COLLABORATIVE
+
+(
+au
+
+lence
+
+7 Years Experi
+
+Oregon Regional Trends in Teacher Salaries
+
+_
+=
+°
+°
+-
+
+Tc
+wv
+
+[2]
+
+N
+w
+
+~
+c
+wu
+~
+~
+ou
+=<
+-
+o
+=
+=
+co
+ice
+Q
+=)
+<=
+
+—
+Qo
+
+£
+
+2
+
+=
+
+—
+°
+
+~
+w
+°
+
+UO
+
+)
+c
+
+S
+i-Ts)
+wv
+
+~
+-
+o
+=
+cS
+wo
+~
+w
+s
+—
+tT
+og
+c
+s
+°
+U
+ro)
+io)
+<=
+[*)
+WY
+>
+
+2
+o
+=)
+c
+7)
+
+=
+it)
+a.
+
+x
+lu
+w
+a
+©
+wu
+~
+~s
+>
+-
+
+&
+
+As]
+WY
+—
+a
+<=
+[=]
+©
+wv
+e
+ov
+oo
+©
+-
+a
+>
+o §
+=
+s
+>
+re)
+io)
+<=
+[=]
+WY
+mn
+i>
+N
+N
+o
+N
+
+$11,316
+
+$58,938
+
+$11,412
+
+$58,202
+
+$10,068
+
+$49,516
+
+$10,716
+
+$49,454
+
+$10,368
+
+$47,313
+
+$10,944
+
+$49,767
+
+$11,592
+
+$52,200
+
+$12,252
+
+$52,472
+
+$10,716
+
+$45,150
+
+$12,120
+
+$50,957
+
+$10,932
+
+$45,697
+
+$41,407
+
+$12,024
+
+$47,646
+
+$12,996
+
+$49,993
+
+$14,172
+
+$54,534
+
+$14,004
+
+$53,656
+
+$13,956
+
+$51,721
+
+$14,940
+
+$52,379
+
+$48,557
+
+$13,140
+
+$44,254
+
+$15,444
+
+$51,628
+
+$11,784
+
+$39,149
+
+$14,940
+
+$50,114
+
+$15,156
+
+$46,721
+
+$16,188
+
+$48,711
+
+$14,868
+
+$44,205
+
+$17,484
+
+$49,735
+
+$17,160
+
+$46,793
+
+$17,904
+
+$48,406
+
+$22,068
+
+$52,734
+
+$20,592
+
+$49,007
+
+$22,068
+
+$47,873
+
+$22,068
+
+$47,586
+
+$22,068
+
+$42,157
+
+$22,068
+
+$41,647
+
+Asejes uea;
+
+Morrow County
+Klamath County
+Wheeler County
+Malheur County
+Lake County
+
+Grant County
+Umatilla County
+Jefferson County
+Baker County
+Coos County
+Wallowa County
+Harney County
+Union County
+Crook County
+Curry County
+Josephine County
+Lincoln County
+Marion County
+Clatsop County
+Tillamook County
+Jackson County
+Sherman County
+Polk County
+
+Linn County
+
+Lane County
+Douglas County
+Wasco County
+Benton County
+Deschutes County
+Multnomah County
+Hood River County
+Washington County
+Clackamas County
+Yamhill County
+
+Columbia County
+
+FMR2 National Average: $17,832
+
+Data Source: SLDS 2023, HUD 2023
+
+School County
+
+Filtered by YearEnd, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75, TotalYearsTeaching variable
+
+[HUD FMR2 Annual 2 Bedroom Rental Cost
+
+Mi Full Salary after FMR2 Rent
+
+30
+
+Oregon Regional Data,
+Average Salaries for New
+Teachers
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+OLDC
+
+OREGON
+LONGITUDINAL DATA
+COLLABORATIVE
+
+Oregon Regional Data,
+
+Average Salaries for New
+Teachers
+
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+Overview of Oregon Regional New
+Teacher Salaries
+New teachers in a third of Oregon counties could not qualify to rent a below
+average 2-bedroom apartment based on their salaries.
+• New teacher salaries vary across the state from roughly $42,000 to $57,000 a year.
+• Counties also have differing distributions of new teacher levels of education. Bachelor’s
+level new teachers are paid less than Master’s level new teachers which likely accounts for
+some of this variation in average new teacher salary.
+
+• Suburban counties appear to be the least competitive for salaries adjusted for regional cost
+of living.
+• Contract data was collected from the Oregon School Board Association for 94 of the school
+districts. Contracts are lower than actual salaries for new teachers in most counties.
+
+32
+
+Oregon Regional Trends in New Teacher Counts
+• Some counties have too few new
+teachers hired to draw accurate
+estimates without validation of the data
+through other sources. Salary data is
+being validated utilizing the SLDS wage
+data from OED.
+• Wallowa County hired no new teachers
+in 2022-23.
+
+33
+Data Source: SLDS 2023
+
+Oregon Regional Trends in New Teacher Counts
+
+* Some counties have too few new teachers
+hired to draw accurate estimates without
+validation of the data through other
+sources. Salary data is being validated
+utilizing the SLDS wage data from OED.
+
+34
+Data Source: SLDS 2023
+
+Oregon Regional Trends in New Teacher Salaries
+
+35
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+1
+
+“LO
+
+2023 Average New Teacher Salary (Bachelor's through Master's) by District County
+
+$57,258
+$54,812
+
+$50,201
+
+Hood River County
+Clackamas County
+Multnomah County
+Lincoln County
+Jackson County
+Washington County
+Malheur County
+Morrow County
+Klamath County
+Yamhill County
+Wasco County
+
+Marion County
+
+$50,151
+
+$49,246
+$49,215
+$48,887
+
+Polk County
+Columbia County
+Tillamook County
+
+Benton County
+
+$48,875
+
+Josephine County
+
+$48,497
+$48,479
+$48,313
+$47,905
+
+Umatilla County
+Coos County
+Jefferson County
+
+Linn County
+
+$47,652
+$47,472
+
+$47,456
+
+$47,400
+$46,897
+$46,785
+$46,634
+$45,747
+$44,077
+$43,913
+$43,656
+$42,866
+$42,275
+$41,813
+
+Clatsop County
+Union County
+Douglas County
+Curry County
+Lane County
+Crook County
+Deschutes County
+Lake County
+Sherman County
+Baker County
+
+Grant County
+
+Wheeler County
+Gilliam County
+
+Harney County
+
+$60,000
+
+$55,000
+
+$50,000
+
+$45,000
+
+$40,000
+
+$35,000
+$30,000
+$25,000
+$20,000
+
+Aaejes ueay
+
+$15,000
+
+$10,000
+
+$5,000
+
+$o
+
+District County
+
+35
+
+Data Source: SLDS 2023
+
+Filtered by YearEnd, NewTeacherFlag, BadNewFlagDummy, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75 variable
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+Umatilla
+
+Hood
+Tillamook
+Washington Multnomah River
+Gilliam
+
+Clackamas
+Polk
+
+Morrow
+Union
+
+Sherman
+
+Yamhill
+
+Wallowa
+
+Wasco
+
+Ave rage N ew Te ac h e r S al ar y
+
+Marion
+Wheeler
+
+Lincoln
+
+Baker
+
+Jefferson
+
+Linn
+
+$41,500 to $44,999
+
+Grant
+
+Benton
+Crook
+Lane
+
+$45,000 to $47,499
+
+Deschutes
+
+$47,500 to $49,999
+Coos
+
+Douglas
+
+Lake
+
+Klamath
+Curry
+
+36
+
+Josephine
+
+Jackson
+
+Harney
+
+Malheur
+
+$50,000 to $52,499
+$52,500 to $57,500
+Source: SLDS 2022-23
+* (Wallowa County 2021-22 School Year)
+
+Oregon Regional Trends in New Teacher Salaries
+
+37
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ILDC
+
+OREGON
+LONGITUDINAL DATA
+
+COLLABORATIVE
+
+(
+au
+
+Oregon Regional Trends in New Teacher Salaries
+
+_—
+=
+co)
+°)
+-
+
+mo]
+wv
+
+ca
+
+N
+w
+
+~
+sf
+wv
+~
+~
+a
+=<
+-
+o
+=
+aA
+o
+ice
+
+Q
+
+2
+
+=
+oo
+
+£
+
+2
+
+=
+
+—
+°
+
+~
+uw
+°o
+
+U
+©
+c
+
+2
+Qo
+ou
+
+«
+-
+°o
+
+—
+
+&
+As]
+
+va)
+
+—
+°
+
+~
+
+c
+ie)
+=)
+i
+wu
+a
+c
+s
+°
+U
+f°)
+f°)
+<=
+[s)
+WY
+>
+2
+_—
+uv“
+-
+ou
+~
+w
+o
+=
+<=
+[-Ts)
+s
+co)
+-
+<=
+~
+“
+-
+2
+vu
+<=
+[s)
+is]
+co
+—
+>
+-
+&
+As]
+WY
+-
+7)
+<=
+[s)
+©
+a
+e
+S
+wv
+2
+wo
+oo
+©
+
+-
+
+i)
+
+>
+ §
+m
+N
+o
+N
+
+20.5%
+
+21.9%
+
+22.3%
+
+22.7%
+
+23.5%
+
+23.7%
+
+23.9%
+
+24.4%
+
+25.0%
+
+25.1%
+
+25.2%
+
+25.3%
+
+26.5%
+
+26.5%
+
+26.7%
+
+27.8%
+
+28.7%
+
+29.3%
+
+29.6%
+
+29.6%
+
+29.7%
+
+29.8%
+
+30.6%
+
+31.3%
+
+31.8%
+
+34.4%
+
+34.8%
+
+35.1%
+
+36.0%
+
+38.3%
+
+40.2%
+
+40.7%
+
+41.9%
+
+43.7%
+
+44.6%
+
+Aaeyes JO JUDII9d
+
+Malheur County
+Morrow County
+Klamath County
+Lake County
+Wheeler County *
+Harney County *
+Umatilla County
+Baker County
+Coos County
+Grant County *
+Jefferson County
+Union County
+Lincoln County
+Tillamook County
+Sherman County *
+Crook County
+Josephine County
+Jackson County
+Marion County
+Polk County
+Clatsop County
+Curry County
+Gilliam County *
+Douglas County
+Linn County
+
+Lane County
+Wasco County
+Benton County
+Hood River County
+Deschutes County
+Multnomah County
+Clackamas County
+Washington County
+Yamhill County
+
+Columbia County
+
+[HUD FMR2 Annual 2 Bedroom Rental Cost
+
+i Full Salary After FMR2 Rent
+
+ess than 5 new teachers
+
+School County
+
+Data Source: SLDS 2023, HUD 2023
+
+Filtered by YearEnd, NewTeacherFlag, BadNewFlagDummy, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, LvIStfEdCd, School Type filter, Contract90 variable
+
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+
+Tillamook
+Washington Multnomah
+
+Clackamas
+
+Gilliam Morrow
+
+Wallowa
+
+Perc ent o f I n co me Req u ired
+to Re nt a 2 B e d ro o m
+A p art m e nt ( F M R 2)
+
+Union
+
+Sherman
+
+Yamhill
+
+Polk
+
+Umatilla
+
+Hood
+River
+
+Wasco
+
+Marion
+Wheeler
+Linn
+
+Lincoln
+
+Baker
+
+Jefferson
+
+20% to 24.9%
+
+Grant
+
+Benton
+
+Crook
+Lane
+
+25% to 27.9%
+
+Deschutes
+
+28% to 31.9%
+Coos
+
+Douglas
+
+Lake
+
+Klamath
+
+Curry
+
+Jackson
+
+Harney
+
+Malheur
+
+34% to 39.9%
+40% to 45%
+
+Josephine
+
+38
+
+Source: SLDS 2022-23, HUD 2023
+* (Wallowa County 2021-22 School Year)
+
+Oregon Regional Trends in New Teacher Salaries
+
+39
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+ILDC
+OREGON
+LONGITUDINAL DATA
+COLLABORATIVE
+
+(
+au
+
+Oregon Regional Trends in New Teacher Salaries
+
+_
+=
+°
+.°)
+-
+
+mo]
+ov
+
+ca
+
+N
+w
+
+~
+Sc
+wv
+~
+~
+co)
+
+x
+-
+is]
+
+=
+=
+o
+[oe
+Q
+=)
+<=
+
+—
+00
+
+£
+
+2
+
+_
+—
+°
+~
+2)
+f°]
+
+UO
+
+)
+c
+
+2
+i-Ys)
+wv
+
+[a
+-
+o
+
+—
+
+mo]
+ov
+
+~
+w
+s
+—
+me}
+ §
+c
+s
+°
+U
+re)
+f°)
+<=
+[s)
+WY
+>
+
+2
+~
+-
+
+x
+As]
+
+WY
+-
+vu
+
+<=
+[s)
+©
+wu
+
+e
+s
+ov
+
+2
+7]
+00
+©
+-
+ov
+>
+
+ ¢
+=
+©
+wv
+>
+re)
+°)
+<=
+[s)
+
+72)
+
+faa]
+ty
+
+N
+
+N
+
+o
+
+N
+
+$10,716
+
+$41,470
+
+$11,316
+
+$40,195
+
+$11,412
+
+$40,039
+
+$10,368
+
+$35,379
+
+$10,068
+
+$32,798
+
+$9,912
+
+$31,901
+
+$11,592
+
+$36,905
+
+$10,716
+
+$33,197
+
+$12,120
+
+$36,359
+
+$10,944
+
+$32,712
+
+$12,252
+
+$36,061
+
+$12,024
+
+$35,448
+
+$13,956
+
+$38,795
+
+$13,140
+
+$36,075
+
+$11,784
+
+$32,293
+
+$12,996
+
+$33,789
+
+$14,004
+
+$34,871
+
+$15,444
+
+$37,043
+
+$14,940
+
+$35,231
+
+$14,940
+
+$35,420
+
+$14,136
+
+$33,516
+
+$14,172
+
+$33,228
+
+$12,924
+
+$29,351
+
+$14,868
+
+$32,588
+
+$15,156
+
+$32,763
+
+$16,188
+
+$30,709
+
+$17,484
+
+$32,730
+
+$17,160
+
+$31,727
+
+$20,592
+
+$36,666
+
+$17,904
+
+$28,730
+
+$22,068
+
+$32,596
+
+$22,068
+
+$32,311
+
+$22,068
+
+$30,204
+
+$22,068
+
+$28,430
+
+$22,068
+
+$27,178
+
+Malheur County
+Morrow County
+Klamath County
+Lake County
+Wheeler County
+Harney County
+Umatilla County
+Baker County
+Coos County
+Grant County
+Jefferson County
+Union County
+Lincoln County
+Tillamook County
+Sherman County
+Crook County
+Josephine County
+Jackson County
+Marion County
+Polk County
+Clatsop County
+Curry County
+Gilliam County
+Douglas County
+Linn County
+
+Lane County
+Wasco County
+Benton County
+Hood River County
+Deschutes County
+Multnomah County
+Clackamas County
+Washington County
+Yamhill County
+
+Columbia County
+
+FMR2 National Average: $17,832
+
+School County
+
+[HUD FMR2 Annual 2 Bedroom Rental Cost
+
+Mi Full Salary after FMR2 Rent
+
+Data Source: SLDS 2023, HUD 2023
+
+Filtered by YearEnd, NewTeacherFlag, BadNewFlagDummy, PositionFlags, Quarters Employed, LvIStfEdCd, School Type filter, FTE > 0.75 variable
+
+39
+
+Asejes uea;
+
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+Umatilla
+
+Tillamook
+Washington Multnomah
+
+Hood
+River
+
+Clackamas
+
+Sherman
+
+Yamhill
+
+Polk
+
+Gilliam
+
+Wallowa
+
+Morrow
+Union
+
+Wasco
+
+Marion
+Wheeler
+
+Baker
+
+Jefferson
+
+Linn
+
+Lincoln
+
+Re m ai n ing S al ar y A f te r 2
+B e d ro o m A p art m e nt Re ntal
+(F MR2)
+$27,000 to $29,999
+
+Grant
+
+Benton
+
+Crook
+Lane
+
+$30,000 to $32,499
+
+Deschutes
+
+$32,500 to $34,999
+Coos
+
+Douglas
+
+Klamath
+
+Curry
+Josephine
+
+40
+
+Lake
+
+Jackson
+
+Harney
+
+Malheur
+
+$35,000 to $37,499
+$37,500 to $41,500
+Data Source: SLDS 2022-23, HUD 2023
+* (Wallowa County 2021-22 School Year)
+
+OLDC Estimates of Starting Teacher Salary
+
+( B a c h elo r ’s, N o Grad u ate Cred it s, 0 Years Teac h in g E xp erien ce)
+
+41
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+1
+~oO0
+
+Simple Bar Mean of Salary adjusted for 1 FTE, full contract, and PERS by District County
+
+$59,216
+$52,693
+$52,446
+$52,023
+$51,239
+$51,083
+$49,724
+$49,297
+$49,238
+$49,217
+$48,866
+$48,840
+$48,544
+$47,859
+$47,836
+$47,734
+$46,999
+$46,460
+$45,222
+$45,030
+$44,721
+$44,720
+$44,514
+$44,510
+$44,327
+$43,893
+$43,656
+$43,506
+$42,866
+
+$42,673
+
+$42,436
+$42,275
+$42,205
+$41,813
+$40,798
+
+Hood River County
+Malheur County
+Clackamas County
+Lincoln County
+Morrow County
+
+Polk County
+
+Yamhill County
+Clatsop County
+Multnomah County
+Marion County
+Klamath County
+Wasco County
+Josephine County
+Jackson County
+Curry County
+Coos County
+Crook County
+Umatilla County
+Jefferson County
+Linn County
+Union County
+Douglas County
+Tillamook County
+Lake County
+Benton County
+Grant County
+Sherman County
+Wheeler County
+Columbia County
+Lane County
+Gilliam County
+Deschutes County
+Harney County
+Baker County
+
+$30,000
+$20,000
+$10,000
+
+$60,000
+$50,000
+$40,000
+
+Suad pue ‘39e4}U09 IN} ‘FL 4 T 40} paysnfpe Asejes ueayy
+
+$0
+
+Washington County
+
+District County
+
+41
+
+Data Source: SLDS 2023
+
+Filtered by YearEnd, NewTeacherFlag, BadNewFlagDummy, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, LvIStfEdCd, School Type filter, Contract90 variable
+Oregon School Board Association Data on Teacher Contracts
+( B a c h e l o r ’s , N o G ra d u ate C re d i t s , S te p 1 )
+
+42
+Data Source: OSBA 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+$47,798 Morrow County
+
+$47,795 Hood River County
+$47,698 Clackamas County ae
+ee So
+$46,915 Klamath County >
+eS | faa)
+$45,881 Multnomah County 5
+od 3
+$45,275 Tillamook County =
+dt =
+$45,150 Josephine County a
+S| a
+$44,028 Wasco County a
+$43,965 Jefferson County
+$43,637 Washington County
+$42,999 Umatilla County
+$42,874 Clatsop County
+ra SS
+5 $42,550 Benton County
+8 ———— E
+$42,102 Curry County Es
+2 $42,011 Marion County =
+5 ———— :
+A $41,771 Yamhill County £
+> ess zs
+2 $41,398 Coos County 5 :
+7) | 8 H
+y $41,317 Polk County Ei
+a a
+dl i
+“ $41,175 Deschutes County é
+CS | 4
+2 $41,043 Sherman County H
+[s) oe 5
+is'] =
+oo $40,972 Lake County z
+¢ —_—_—_—_ F
+= $40,914 Jackson County 2
+¢ $40,567 Douglas County =
+wu <<
+2 $40,202 Lane County
+$39,893 Linn County
+$39,706 Union County
+$39,593 Wheeler County
+$39,094 Gilliam County
+$37,811 Malheur County
+$37,805 Wallowa County
+$37,398 Grant County
+$37,211 Baker County
+$37,176 Columbia County
+° O° O° O° O° ro)
+3 3 3 3 3 ”
+=) r=) rs) r=) rs) ~
+Ww + ~m N ci
+Vv) VV} Vv vV/) Vv =
+
+Aaejes ueayy
+Difference between Average Salary and Contract Salary
+
+43
+Data Source: OSBA 2023, SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Difference between Average Salary for 1 FTE, Full Contract Year, PERS Adusted Salary and Stated Contract Salary for Bachelor's Level New Teachers
+
+OT a ¢, hal
++» Epil! 2)
+ms Ge
+u
+
+$15,000
+
+$12,500
+$10,000
+$7,500
+$5,000
+$2,500
+so
+
+aduUaJajJIG 39e1}U0D 0} Auejes Ueay
+
+$-2,500
+
+$-5,000
+
+Malheur County
+Hood River County
+Polk County
+Yamhill County
+Jackson County
+Marion County
+Clatsop County
+Grant County
+Washington County
+Curry County
+Coos County
+Columbia County
+Union County
+Linn County
+Clackamas County
+Wasco County
+Douglas County
+Baker County
+Morrow County
+Lake County
+Multnomah County
+Wheeler County
+Gilliam County
+Josephine County
+Sherman County
+Lane County
+Umatilla County
+Klamath County
+Benton County
+Jefferson County
+Deschutes County
+
+Tillamook County
+
+43
+
+Data Source: OSBA 2023, SLDS 2023
+
+County
+National Trends in Teacher
+Supply & Demand
+Data sources
+Employment National Trends (BLS 2022)
+Graduation National Trends (IPEDS 2020)
+*2019-2020 school year was chosen to avoid pandemic data issues
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+OLDC
+
+OREGON
+LONGITUDINAL DATA
+COLLABORATIVE
+
+National Trends in Teacher
+Supply & Demand
+
+Data sources
+Employment National Trends (BLS 2022)
+
+Graduation National Trends (IPEDS 2020)
+*2019-2020 school year was chosen to avoid pandemic data issues
+Overview of National Trends in Teacher Supply
+and Demand
+4
+
+Oregon’s Educator Preparation Programs are not meeting
+national benchmarks for the number of teaching degrees
+per capita.
+Oregon has a shortage of teachers across all levels of K-12
+compared to national benchmarks and BLS data.
+
+45
+
+National Trends in Teaching Degrees
+Oregon Produces 78% of the National
+Median for Teaching Degrees per Capita.
+
+46
+
+Indicates a regional state
+Data Source: IPEDS 2020
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+1
+
+Total Teaching Graduates Per 100,000 Population by State by Award Level
+
+Oregon Produces 78% of the National
+Median for Teaching Degrees per Capita.
+
+-- -67.8
+
+Arizona
+North Dakota
+
+175
+
+150
+
+w
+N
+a
+
+oO
+oO
+a
+
+w
+~
+
+Nebraska £
+Kansas 17)
+Indiana g
+South Dakota A
+38.0 Minnesota Ne
+41.5 Arkansas °
+43.1 Kentucky g
+“| Massachusetts S
+44.2 Missouri ec
+S)D.C. «
+42.0 Delaware
+38.9 Mississippi
+60.5 lowa
+=~) | New York
+38.6 Vermont
+=<y\ | New Hampshire
+45.6 38.9 Alabama
+62.0 A=) Virginia
+West Virginia
+33.4 45.6 Wisconsin
+Ee Pennsylvania
+ETS tN Idaho «x
+ESE Maine °
+40.8 Illinois 8
+29.1 38.4 Rhode Island ”
+29.0 38.2 Montana
+| 18.9 47.5 Utah
+a 28.0 36.7 Ohio
+; 47.4 5) Connecticut
+: 45.5 ‘W.) Maryland
+; 36.9 25> New Mexico
+: 32.2 <=) | Oklahoma
+; 35.6 2) | Georgia
+25.8 =s¥y/ South Carolina
+: 33.8 “> \Tennessee
+; 35.5 ‘ve Oregon
+; TEMES Louisiana
+| FEES Wyoming
+; ETE North Carolina
+' Te Hawaii “
+' SET) California ex oe
+' TEC Michigan S
+' EY WIS) Colorado _ o
+' LT) Washington «x g
+' ESE EEN) New Jersey
+' PL MNEEEY Nevada ox 8
+' EPS! Texas 2 a
+' TP ETEY Florida 3
+' PEC) Alaska ©
+\ =
+ou
+'
+oO w oO
+Ya) N ae
+
+uonejndog 000‘00T 42d Sazenpes5
+
+Data Source: IPEDS 2020
+
+Filtered by 4 Digit CIP Code variable
+National Trends in Teacher Employment
+Oregon employs 82.4% of the national
+median for elementary teachers.
+Additional teacher needed to match
+the national median = 3,813
+
+Indicates a regional state
+
+47
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Total Pre-k and Elementary Teacher Employment per 100 Population Under 18 by Occupation
+
+---2.50.
+
+Vermont
+
+North Dakota
+Maine
+
+New York
+New Jersey
+Massachusetts
+Connecticut
+lowa
+
+Illinois
+Rhode Island
+Delaware
+Wyoming
+Maryland
+Montana
+Kansas
+
+South Dakota
+West Virginia
+
+x
+oo
+©
+
+Oregon employs 82.4% of the national
+
+median for elementary teachers.
+Additional teacher needed to match
+
+Colorado
+Virginia
+
+South Carolina
+Minnesota
+Wisconsin
+Louisiana
+Texas
+Kentucky
+
+3,813
+
+Georgia
+Pennsylvania
+Tennessee
+Nebraska
+Ohio
+Mississippi
+
+the national median
+
+North Carolina
+Arkansas
+California «x
+Missouri
+Alaska
+Indiana
+Alabama
+Oklahoma
+Florida
+Oregon
+Idaho «&
+Michigan
+Arizona
+New Mexico
+Utah
+Nevada «x
+Hawaii
+
+ar) co olUmODllUlUCDWCUCO
+ot i a, oc 4 S&S 4 8
+~m ~m —N N i a oO oO
+
+8T 4apuN uoNejndog OOT Jad JUaWAO;dWw je}0)
+
+New Hampshire
+
+Washington «x
+
+State
+
+Occupation
+
+A Indicates a regional state
+
+WM Special Education Teachers, Kindergarten and Elementary School
+
+Elementary School Teachers, Except Special Education
+
+MSpecial Education Teachers, Preschool
+
+Preschool Teachers, Except Special Education
+
+47
+
+Data Source: BLS 2022
+
+Kindergarten Teachers, Except Special Education
+National Trends in Teacher Employment
+Oregon employs 78.4% of the national
+median for middle school teachers.
+Additional teacher needed to match
+the national median = 1,906
+
+Indicates a regional state
+
+48
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Total Middle School Teacher Employment per 100 Population Under 18 by Occupation
+
+---1.02.
+
+New Jersey
+Vermont
+
+New Hampshire
+Maine
+
+Rhode Island
+Georgia
+
+Ohio
+Connecticut
+Missouri
+Colorado
+
+West Virginia
+Montana
+Massachusetts
+Virginia
+
+lowa
+New York
+Wisconsin
+Pennsylvania
+
+Mississippi
+South Dakota
+Wyoming
+Nebraska
+Texas
+
+North Carolina
+Alabama
+Maryland
+New Mexico
+Kansas
+Arkansas
+Kentucky
+North Dakota
+Illinois
+
+South Carolina
+
+1,906
+
+median for middle school teachers.
+the national median
+
+Oregon employs 78.4% of the national
+Additional teacher needed to match
+
+Minnesota
+Tennessee
+Florida
+
+Indiana
+
+Oregon
+Delaware
+Oklahoma
+Washington «&
+Louisiana
+Nevada «x
+Utah
+
+Michigan
+Hawaii
+Arizona
+Alaska
+California «x
+Idaho «x
+
+x =>
+
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+'
+1
+S
+oO
+
+w oO wn wy oO w fo)
+S wn N > Ss wn N o
+a a | d oO oO oO oO
+
+8T 42puN UORe|Ndogd COT Jed yuawAO|dwy [e301
+
+A Indicates a regional state
+
+Occupation
+
+Career/Technical Education Teachers, Middle School
+
+Mi Special Education Teachers, Middle School
+
+Data Source: BLS 2022
+
+®@ Middle School Teachers, Except Special and Career/Technical Education
+
+48
+National Trends in Teacher Employment
+Oregon employs 75.3% of the national
+median for high school teachers.
+Additional teacher needed to match
+the national median = 3,900
+
+49
+Indicates a regional state
+
+Data Source: BLS 2022
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Total High School Teacher Employment per 100 Population Under 18 by Occupation
+
+Oregon employs 75.3% of the national
+
+ro
+-O
+nN
+oe
+cbs
+Oo OD
+BPA
+Bu |
+— oO
+ow EG
+ees
+aE
+=
+<a o€
+ob S
+<se 0.30
+u 0 OoO
+fis |
+ses |
+= So 0.25
+Sos |Z
+oY
+Es |
+< I
+
+1.06
+1.34
+
+1.22
+
+1.11
+0.88
+1.05
+1.08
+0.99
+1.00
+
+0.78
+
+Vermont
+Hawaii
+Rhode Island
+Delaware
+
+Ohio
+Massachusetts
+Connecticut
+Maine
+Pennsylvania
+Oklahoma
+
+New Hampshire
+Missouri
+
+New York
+Arkansas
+
+North Dakota
+Mississippi
+Montana
+
+New Jersey
+Illinois
+Virginia
+Nebraska
+Minnesota
+Kansas
+
+South Dakota
+Wyoming
+Texas
+Alaska
+
+South Carolina
+North Carolina
+lowa
+
+Idaho «x
+Colorado
+Louisiana
+Florida
+Tennessee
+New Mexico
+Wisconsin
+Maryland
+Kentucky
+Indiana
+
+West Virginia
+Alabama
+
+Arizona
+
+Oregon
+Washington «x
+Utah
+California «x
+Georgia
+Michigan
+Nevada «x
+
+°
+°
++
+
+o fo fos 82 89 8 9
+yn ec fF Se *f# Se
+~m ~m N N i i oO
+
+8T 4apuN uoNejndog OOT Jad JUaWAO;dWw je}0)
+
+0.00
+
+State
+
+Occupation
+
+M)Secondary School Teachers, Except Special and Career/Technical Education
+
+WM Special Education Teachers, Secondary School
+
+Adult Basic Education, Adult Secondary Education, and English as a Second L
+Career/Technical Education Teachers, Secondary School
+
+49
+
+Data Source: BLS 2022
+
+A Indicates a regional state
+Important Initial Findings on Teacher
+Supply and Demand
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Nationally,
+Oregon average
+teacher salaries
+and new teacher
+salaries are
+competitive.
+
+New Oregon
+teacher salaries
+are not
+competitive
+with regional
+states.
+
+New teachers in
+a third of
+Oregon counties
+could not
+qualify to rent a
+below average
+2-bedroom
+apartment
+based on their
+salaries.
+
+Oregon’s
+Educator
+Preparation
+Programs
+(EPPs) are not
+producing as
+many graduates
+per capita as
+national
+benchmarks.
+
+Oregon has a
+shortage of
+teachers across
+all levels of K-12
+compared to
+national
+benchmarks,
+and regional
+states.
+
+50
+
+Next Steps in the Full Study
+( Pro j e c te d Pu b licat io n: S p rin g 2 0 2 4)
+
+• Analysis of Special Education teacher salaries and employment trends.
+• Analysis of educator demand for every region of Oregon.
+
+• Connecting with Washington’s Office of the Superintendent of Public Instruction to
+track how many of Oregon’s graduates end up working in Washington.
+• Surveying Educator Preparation Programs on barriers to expansion of programs,
+and limits to student recruitment.
+• Analysis of teacher retention rates for every region of Oregon.
+• Tracking Oregon Educators that end employment with ODE that enter into different
+employment in Oregon.
+51
+
+Questions?
+
+Ben Tate
+OLDC Director
+Ben.Tate@hecc.Oregon.gov
+
+oregon.gov/highered/research/Pages/OLDC.aspx
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Ben Tate
+
+: OLDC Director
+Qu e St O N S ? Ben.Tate@hecc.Oregon.gov
+
+oregon.gov/highered/research/Pages/OLDC.aspx
+Appendix:
+Distribution of Years of Experience of Teachers by County
+
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+wu
+
+Simple Boxplot of Median Total Years Teaching by School County, 2022-23 School Year
+
+49.0
+
+49.0
+
+47.0
+
+46.0
+
+45.0
+
+45.0
+
+oO
+
+45.0
+
+45.0
+
+44.0
+°
+
+44.0
+
+44.0
+
+44.0
+
+43.00
+042.0
+
+42.00 2.0
+
+40.0 40.0
+
+41.0
+Oo 40.0
+
+39.0
+
+°
+
+39.0
+
+°
+
+38.0 38.0
+
+38.0
+
+°
+
+37.0°37.0
+
+36.0
+
+35.0
+
+36.0
+36.0
+
+36.0
+34.0
+
+7a
+a
+
+S
+<¢
+a
+
+=e County
+
+eee Wsshineton County
+
+= Wallowa County
+
+River County
+
+bed
+se clackamas County
+e
+faa]
+7 ne
+S|
+N
+= |
+S
+a
+Tp _|
+El
+x
+S
+S|
+o
+foal
+S|
+o
+foal
+
+s |
+ne
+Pt
+
+S|
+
+[—
+
+cc
+
+S|
+
+[—
+
+Co
+
+Gilliam County
+
+Benton County
+
+Yamhill County
+
+Josephine County
+
+Multnomah County
+
+Malheur County
+
+Columbia County
+
+P|
+fT
+St |
+S|
+
+nn
+
+Jackson County
+
+Polk County
+
+Union County
+Wheeler County
+Marion County
+Douglas County
+Lane County
+Linn County
+
+Wasco County
+
+Coos County
+
+Klamath County
+
+Grant County
+
+Jefferson County
+
+Baker County
+
+Umatilla County
+Curry County
+Crook County
+Clatsop County
+Harney County
+Lincoln County
+Tillamook County
+Sherman County
+
+Lake County
+
+a ee
+
+Morrow County
+
+55
+
+50
+
+45
+
+uw j=) wn io)
+mM ~m N N
+
+Sulysea] Sila, je}OL
+
+15
+
+School County
+
+Filtered by YearEnd, PositionFlags, FTE Full-Time Flag (FTE 0.75 and Higher), Quarters Employed, School Type filter, Contract90 variable
+
+Data Source: SLDS 2023
+A p p en d ix:
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+by Education Level
+
+Data Source: SLDS 2023
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Mean Salary adjusted of 1 FTE, full contract, and
+
+PERS
+
+Append
+
+$80,000
+$70,000
+
+$60,000
+
+$50,000
+$40,000
+$30,000
+$20,000
+
+$10,000
+
+$0
+
+2022-23 School Year, Average Teacher Salary, 7 Years Experience by District County and Education Level
+
+Level of Education
+
+Mi Baccalaureate Degree
+{Baccalaureate Plus Additional Hours (Not a Master's)
+
+{i Master's Degree
+
+District County
+
+Filtered by YearEnd, TotalYearsTeaching, PositionFlags, Quarters Employed, School Type filter, FTE > 0.75 variable
+
+Data Source: SLDS 2023
+
+x
+
+aim
+
+NA
+
+BORA
+
+

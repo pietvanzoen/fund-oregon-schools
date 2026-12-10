@@ -44,7 +44,8 @@ read the issue before going further; if neither works, stop and say so.
   `Waits for: <document>, expected <date>` line to the body, add `blocked`, remove `auto` and `in progress`, and
   take the next free item (if you were given the number, stop). Only the maintainer removes `blocked`, once it's archived.
 - Stop and say why (on the issue, as a short comment) if it turns out to need the maintainer's judgement, needs hearing video or a
-  page behind a login for most of its checklist, or asks for a code change rather than research. Add
+  page behind a login for most of its checklist, or asks for a code change rather than research (that is
+  `fos-work-enhancement`'s job, from the Enhancements queue). Add
   `needs-human`, remove `in progress`
   (`gh api -X DELETE "repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels/in%20progress"`) and pick nothing
   else in that run.

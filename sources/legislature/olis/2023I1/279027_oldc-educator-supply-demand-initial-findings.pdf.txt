@@ -1,0 +1,849 @@
+OLDC
+Educator
+Supply &
+Demand
+Study
+Presenters
+Jesse Helligso, Ph.D., M.A.
+OLDC Senior Research &
+Data Analyst
+
+Initial Findings for the Legislative Taskforce on
+Statewide Educator Salaries
+12/15/2023
+
+Ben Tate,
+OLDC Director
+
+Agenda
+
+OLDC Educator Supply & Demand Study
+
+1
+
+Brief overview of the OLDC
+
+2
+
+Presentation Scope and review
+of the full Educator Supply &
+Demand Study
+
+3
+
+Important findings from the
+Oregon Teacher Supply &
+Demand Study
+
+4
+2
+
+National Trends in Teacher
+Salaries
+
+5
+6
+
+7
+
+Oregon Statewide Longitudinal
+Trends for Teacher Salaries
+
+Oregon Regional Trends:
+Average Teacher Salaries
+Average Teacher Salaries, 7
+Years Teaching Experience.
+Average New Teacher Salaries
+National Trends in Teacher
+Supply and Demand
+
+PROGRAM OVERVIEW
+Data partner agencies
+share data with the OLDC
+
+The goal of the OLDC is to provide actionable datasupported policy recommendations that impact student
+learning, training, and workforce opportunities
+
+OLDC applies matching logic
+across data partner records
+
+OLDC produces files, reports,
+and publishes research*
+Published research on Oregon’s
+healthcare education shortage
+
+https://www.oregon.gov/highered/research/Pages/OLDC.aspx
+
+Purpose of Presentation
+• This document describes OLDC’s initial review of teacher salary data from “Oregon’s
+Educator Supply and Demand Study” (projected publication in spring of 2024) for
+presentation to the “Joint Task Force on Statewide Educator Salary Schedules” December
+2023 meeting.
+• This study will follow a similar approach to our study on the Healthcare Education
+Shortage in Oregon: https://www.oregon.gov/highered/research/Documents/SLDS/STUDYPostsecondaryHealthcareEducationShortageInOregonFinal.pdf
+• In today's presentation, we will provide a review of the national graduate data we looked at
+
+for our study and some initial findings. We will not cover other aspects of the study today.
+4
+
+Full OLDC Educator Supply & Demand Study
+Expected publication in the spring of 2024.
+Working hypotheses:
+• There is a shortage in the supply of graduates from Oregon educator preparation
+programs.
+• Lack of qualified applicants into our educator preparation programs.
+• Initial discussion with EPP directors suggests that unpaid student teaching is a serious
+barrier to recruitment of new teaching students.
+• Starting pay for new teachers is too low/ not competitive compared to neighboring
+states.
+• Likely regional pay differences within Oregon causing differences in employment within
+the state.
+5
+
+Presentation Data Sources and Methods
+
+6
+
+1. The Statewide Longitudinal Data System (SLDS) data from the 2010-11
+school year through the 2022-23 school year was used to compare across
+counties in Oregon and examine salaries longitudinally.
+2. The Integrated Postsecondary Education Data System (IPEDS)2020 data
+was used to compare graduate counts nationally. The 2019-2020 school
+year was selected to avoid pandemic related data issues.
+3. The U.S. Bureau of Labor Statistics (BLS) 2022 employment and salary
+data was used to compare teacher employment and salaries nationally.
+4. The U.S. Census Bureau data was used to adjust data per capita for
+national comparisons.
+5. The U.S. Bureau of Economic Analysis (BEA) 2021 Regional Price Parity
+(RPP) is used to regionally cost of living adjust salaries for each state.
+6. The U.S. Department of Housing and Urban Development (HUD) 2023 Fair
+Market Rents (FMRs) were used to regionally cost of living adjust data
+within Oregon.
+
+Important Notes for this Presentation on
+Oregon Data
+The SLDS contains data shared directly from ODE to the OLDC, and this presentation
+primarily relies on data collected from them. However, the estimates in this
+presentation will differ from many of ODE’s reports because we are filtering our data
+differently.
+This presentation defines “teacher” as a “traditional classroom teacher.”
+
+• Non-traditional schools like charter schools, alternative schools, virtual schools,
+Department of Corrections schools, and LTCT are filtered from the data.
+• Education level of teachers is filtered to Bachelor’s through Master’s only.
+• Only teachers that were employed > 0.75 FTE and worked at least two quarters are
+counted.
+• Salary data is standardized to 1 FTE, full school year contracts, and PERS adjusted.
+• Special Education teachers are not included in this presentation, but the full study will
+include a similar analysis for them.
+• Teacher and student support positions are not included in this presentation but will also be
+included in the full study.
+• Employment data from the OED is used to verify salary data in counties with low teacher
+counts.
+
+7
+
+❖ This is a preliminary analysis, subject to revision as data is validated. A couple of
+anomalies in the data have already been found and are being investigated and
+validated.
+
+Important Initial Findings on Teacher
+Supply and Demand
+
+8
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Nationally,
+Oregon average
+teacher salaries
+and new teacher
+salaries are
+competitive.
+
+New Oregon
+teacher salaries
+are not
+competitive
+with regional
+states.
+
+New teachers in
+a third of
+Oregon counties
+could not
+qualify to rent a
+below average
+2-bedroom
+apartment
+based on their
+salaries.
+
+Oregon’s
+Educator
+Preparation
+Programs
+(EPPs) are not
+producing as
+many graduates
+per capita as
+national
+benchmarks.
+
+Oregon has a
+shortage of
+teachers across
+all levels of K-12
+compared to
+national
+benchmarks,
+and regional
+states.
+
+National Trends in
+Teacher Salaries
+Data sources
+Bureau of Labor Statistics (2022)
+
+Overview of Teacher Salary National Trends
+
+2
+
+On average Oregon’s teacher salaries appear competitive
+nationally based on BLS data.
+However, Oregon’s starting teacher salary does not appear to
+be competitive with neighboring states.
+❖OLDC and ODE estimates show lower average salaries for Oregon than these national
+estimates which include teachers with additional duties for all states.
+
+10
+
+National Trends in Teacher Salaries
+
+11
+Data Source: BLS 2022
+
+National Trends in Teacher Salaries
+
+12
+Data Source: BLS 2022
+
+National Trends in Teacher Salaries
+
+13
+Data Source: BLS 2022
+
+National Trends in Teacher Salaries
+
+14
+Data Source: BLS 2022
+
+Oregon Statewide Longitudinal
+Trends for Teacher Salaries
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2010-11 to 2022-23)
+
+Overview of Oregon Statewide Longitudinal
+Teacher Salaries
+Inflation adjusting teacher salaries shows that:
+1. Average Master’s level teacher salaries have remained relatively
+consistent.
+2. Average Bachelor’s level teacher salaries have been on a decline for
+the last decade. This could be due to retirements, as more experience
+increases salaries. This possibility will be examined in the full study.
+3. The post-pandemic inflation of the last two years has decreased
+salaries across all education levels.
+4. Starting teacher salaries have been relatively consistent when
+adjusted for inflation for all education levels.
+
+16
+
+❖The U.S. Bureau of Labor Statistics (BLS) Consumer Price Index (CPI) was used to inflation
+adjust salaries set at 2020 dollars.
+❖Note that this section provides average teacher salary data of teachers employed at the
+time: this data is not adjusted for the experience level of those teachers. The data is for 1
+FTE, full school year contract, and PERS adjusted.
+
+Oregon Longitudinal Trends in Teacher Salaries
+
+17
+Data Source: SLDS 2023
+
+Oregon Longitudinal Trends in Teacher Salaries
+
+18
+Data Source: SLDS 2023
+
+Oregon Longitudinal Trends in Teacher Salaries
+
+19
+Data Source: SLDS 2023
+
+Oregon Longitudinal Trends in Teacher Salaries
+
+20
+Data Source: SLDS 2023
+
+Oregon Regional Data,
+Average Teacher Salaries
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+Average Teacher Salary by County (2022-23)
+❖ The following data shows the average teacher salary by county adjusted for 1 FTE,
+full school year contract, and PERS.
+
+❖ This data is for all teachers with a Bachelor’s, Bachelor’s plus some graduate
+credits (not a Master’s) and/or Master’s.
+❖ This data is not adjusted for differences in experience level between counties.
+❖ Data is adjusted for regional cost of living: Housing and Urban Development (HUD)
+Fair Market Rents 2 Bedroom (FMR2). FMR2 represents the cost to rent a 40th
+percentile (just below average) 2-bedroom apartment.
+
+22
+
+Oregon Regional Trends in Teacher Salaries
+
+23
+Data Source: SLDS 2023
+
+Oregon Regional Trends in Teacher Salaries
+
+24
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Trends in Teacher Salaries
+
+25
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Data,
+Average Salaries with 7 Years
+Teaching Experience
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+Average Teacher Salary with 7 Years Experience
+by County (2022-23)
+❖ Teachers with 7 years of experience were selected for analysis to standardize
+teacher experience level across counties.
+
+❖ The following data shows the average teacher salary by county adjusted for 1 FTE,
+full school year contract, and PERS.
+❖ This data is for all teachers with a Bachelor’s, Bachelor’s plus some graduate
+credits (not a Master’s) and/or Master’s.
+❖ Data is adjusted for regional cost of living: Housing and Urban Development (HUD)
+Fair Market Rents 2 Bedroom (FMR2). FMR2 represents the cost to rent a 40th
+percentile (just below average) 2-bedroom apartment.
+
+27
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+28
+Data Source: SLDS 2023
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+29
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+
+30
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Data,
+Average Salaries for New
+Teachers
+Data sources
+Oregon Statewide Longitudinal Data System (SLDS)
+(2022-23)
+
+Overview of Oregon Regional New
+Teacher Salaries
+New teachers in a third of Oregon counties could not qualify to rent a below
+average 2-bedroom apartment based on their salaries.
+• New teacher salaries vary across the state from roughly $42,000 to $57,000 a year.
+• Counties also have differing distributions of new teacher levels of education. Bachelor’s
+level new teachers are paid less than Master’s level new teachers which likely accounts for
+some of this variation in average new teacher salary.
+
+• Suburban counties appear to be the least competitive for salaries adjusted for regional cost
+of living.
+• Contract data was collected from the Oregon School Board Association for 94 of the school
+districts. Contracts are lower than actual salaries for new teachers in most counties.
+
+32
+
+Oregon Regional Trends in New Teacher Counts
+• Some counties have too few new
+teachers hired to draw accurate
+estimates without validation of the data
+through other sources. Salary data is
+being validated utilizing the SLDS wage
+data from OED.
+• Wallowa County hired no new teachers
+in 2022-23.
+
+33
+Data Source: SLDS 2023
+
+Oregon Regional Trends in New Teacher Counts
+
+* Some counties have too few new teachers
+hired to draw accurate estimates without
+validation of the data through other
+sources. Salary data is being validated
+utilizing the SLDS wage data from OED.
+
+34
+Data Source: SLDS 2023
+
+Oregon Regional Trends in New Teacher Salaries
+
+35
+Data Source: SLDS 2023
+
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+Umatilla
+
+Hood
+Tillamook
+Washington Multnomah River
+Gilliam
+
+Clackamas
+Polk
+
+Morrow
+Union
+
+Sherman
+
+Yamhill
+
+Wallowa
+
+Wasco
+
+Ave rage N ew Te ac h e r S al ar y
+
+Marion
+Wheeler
+
+Lincoln
+
+Baker
+
+Jefferson
+
+Linn
+
+$41,500 to $44,999
+
+Grant
+
+Benton
+Crook
+Lane
+
+$45,000 to $47,499
+
+Deschutes
+
+$47,500 to $49,999
+Coos
+
+Douglas
+
+Lake
+
+Klamath
+Curry
+
+36
+
+Josephine
+
+Jackson
+
+Harney
+
+Malheur
+
+$50,000 to $52,499
+$52,500 to $57,500
+Source: SLDS 2022-23
+* (Wallowa County 2021-22 School Year)
+
+Oregon Regional Trends in New Teacher Salaries
+
+37
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+
+Tillamook
+Washington Multnomah
+
+Clackamas
+
+Gilliam Morrow
+
+Wallowa
+
+Perc ent o f I n co me Req u ired
+to Re nt a 2 B e d ro o m
+A p art m e nt ( F M R 2)
+
+Union
+
+Sherman
+
+Yamhill
+
+Polk
+
+Umatilla
+
+Hood
+River
+
+Wasco
+
+Marion
+Wheeler
+Linn
+
+Lincoln
+
+Baker
+
+Jefferson
+
+20% to 24.9%
+
+Grant
+
+Benton
+
+Crook
+Lane
+
+25% to 27.9%
+
+Deschutes
+
+28% to 31.9%
+Coos
+
+Douglas
+
+Lake
+
+Klamath
+
+Curry
+
+Jackson
+
+Harney
+
+Malheur
+
+34% to 39.9%
+40% to 45%
+
+Josephine
+
+38
+
+Source: SLDS 2022-23, HUD 2023
+* (Wallowa County 2021-22 School Year)
+
+Oregon Regional Trends in New Teacher Salaries
+
+39
+
+FMR2 National Average: $17,832
+Data Source: SLDS 2023, HUD 2023
+
+Oregon Regional Trends in New Teacher Salaries
+Clatsop
+
+Columbia
+Umatilla
+
+Tillamook
+Washington Multnomah
+
+Hood
+River
+
+Clackamas
+
+Sherman
+
+Yamhill
+
+Polk
+
+Gilliam
+
+Wallowa
+
+Morrow
+Union
+
+Wasco
+
+Marion
+Wheeler
+
+Baker
+
+Jefferson
+
+Linn
+
+Lincoln
+
+Re m ai n ing S al ar y A f te r 2
+B e d ro o m A p art m e nt Re ntal
+(F MR2)
+$27,000 to $29,999
+
+Grant
+
+Benton
+
+Crook
+Lane
+
+$30,000 to $32,499
+
+Deschutes
+
+$32,500 to $34,999
+Coos
+
+Douglas
+
+Klamath
+
+Curry
+Josephine
+
+40
+
+Lake
+
+Jackson
+
+Harney
+
+Malheur
+
+$35,000 to $37,499
+$37,500 to $41,500
+Data Source: SLDS 2022-23, HUD 2023
+* (Wallowa County 2021-22 School Year)
+
+OLDC Estimates of Starting Teacher Salary
+
+( B a c h elo r ’s, N o Grad u ate Cred it s, 0 Years Teac h in g E xp erien ce)
+
+41
+Data Source: SLDS 2023
+
+Oregon School Board Association Data on Teacher Contracts
+( B a c h e l o r ’s , N o G ra d u ate C re d i t s , S te p 1 )
+
+42
+Data Source: OSBA 2023
+
+Difference between Average Salary and Contract Salary
+
+43
+Data Source: OSBA 2023, SLDS 2023
+
+National Trends in Teacher
+Supply & Demand
+Data sources
+Employment National Trends (BLS 2022)
+Graduation National Trends (IPEDS 2020)
+*2019-2020 school year was chosen to avoid pandemic data issues
+
+Overview of National Trends in Teacher Supply
+and Demand
+4
+
+Oregon’s Educator Preparation Programs are not meeting
+national benchmarks for the number of teaching degrees
+per capita.
+Oregon has a shortage of teachers across all levels of K-12
+compared to national benchmarks and BLS data.
+
+45
+
+National Trends in Teaching Degrees
+Oregon Produces 78% of the National
+Median for Teaching Degrees per Capita.
+
+46
+
+Indicates a regional state
+Data Source: IPEDS 2020
+
+National Trends in Teacher Employment
+Oregon employs 82.4% of the national
+median for elementary teachers.
+Additional teacher needed to match
+the national median = 3,813
+
+Indicates a regional state
+
+47
+Data Source: BLS 2022
+
+National Trends in Teacher Employment
+Oregon employs 78.4% of the national
+median for middle school teachers.
+Additional teacher needed to match
+the national median = 1,906
+
+Indicates a regional state
+
+48
+Data Source: BLS 2022
+
+National Trends in Teacher Employment
+Oregon employs 75.3% of the national
+median for high school teachers.
+Additional teacher needed to match
+the national median = 3,900
+
+49
+Indicates a regional state
+
+Data Source: BLS 2022
+
+Important Initial Findings on Teacher
+Supply and Demand
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Nationally,
+Oregon average
+teacher salaries
+and new teacher
+salaries are
+competitive.
+
+New Oregon
+teacher salaries
+are not
+competitive
+with regional
+states.
+
+New teachers in
+a third of
+Oregon counties
+could not
+qualify to rent a
+below average
+2-bedroom
+apartment
+based on their
+salaries.
+
+Oregon’s
+Educator
+Preparation
+Programs
+(EPPs) are not
+producing as
+many graduates
+per capita as
+national
+benchmarks.
+
+Oregon has a
+shortage of
+teachers across
+all levels of K-12
+compared to
+national
+benchmarks,
+and regional
+states.
+
+50
+
+Next Steps in the Full Study
+( Pro j e c te d Pu b licat io n: S p rin g 2 0 2 4)
+
+• Analysis of Special Education teacher salaries and employment trends.
+• Analysis of educator demand for every region of Oregon.
+
+• Connecting with Washington’s Office of the Superintendent of Public Instruction to
+track how many of Oregon’s graduates end up working in Washington.
+• Surveying Educator Preparation Programs on barriers to expansion of programs,
+and limits to student recruitment.
+• Analysis of teacher retention rates for every region of Oregon.
+• Tracking Oregon Educators that end employment with ODE that enter into different
+employment in Oregon.
+51
+
+Questions?
+
+Ben Tate
+OLDC Director
+Ben.Tate@hecc.Oregon.gov
+
+oregon.gov/highered/research/Pages/OLDC.aspx
+
+Appendix:
+Distribution of Years of Experience of Teachers by County
+
+Data Source: SLDS 2023
+
+A p p en d ix:
+
+Oregon Regional Trends in Teacher Salaries: 7 Years Experience
+by Education Level
+
+Data Source: SLDS 2023
+
+

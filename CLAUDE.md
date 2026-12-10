@@ -25,6 +25,9 @@ archive's emails and records requests.
   `.claude/plugins/fund-oregon-schools/skills/fos-watch-triage/SKILL.md`. It runs weekly as a scheduled session and never merges.
 - **Working a research issue end to end:** follow `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/SKILL.md` (queue → fetch on the
   issue branch → analysis → three independent reviewers → PR; the maintainer merges).
+- **Working an enhancement issue** (site, tools, workflows, process; the Enhancements queue): follow
+  `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → one
+  independent code reviewer → PR; the maintainer merges).
 - **What to research and how it's organized:** `RESEARCH.md`: decisions, their baselines and options, dated
   positions and questions; the checks an issue passes before it's labelled `next`; staying neutral; how to write
   so the analysis gets used.

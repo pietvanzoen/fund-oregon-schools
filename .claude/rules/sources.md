@@ -45,4 +45,4 @@ Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rul
 - `sources/_manifest.jsonl` — what was fetched (path, url, final_url, fetched_at, sha256, bytes, content_type)
 - `sources/news/index.jsonl` — news records
 - `sources/**/<file>.pdf.ocr.txt` — the PDF's text plus OCR of its picture-only pages, by `tools/ocr_pdfs.py` in fetch-sources
-- `sources/**/<media file>.txt` — machine transcript of an .mp4/.m4a/.mp3/.wav/.webm, by the `transcribe` Action (or `tools/save_youtube.py` for YouTube recordings, run on the maintainer's Mac)
+- `sources/**/<media file>.txt` — machine transcript of an .mp4/.m4a/.mp3/.wav/.webm, by the `transcribe` Action (or `tools/save_youtube.py` for YouTube recordings, run on the maintainer's Mac). The recording itself is kept in a `media-<year>` release, not in git; its manifest line's `stored_at` is the download URL (`adr/20261208-0730-recordings-in-releases.md`)

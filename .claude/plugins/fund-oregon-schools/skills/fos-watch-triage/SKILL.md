@@ -1,12 +1,12 @@
 ---
 name: fos-watch-triage
-description: Triage the open `watch-digest` issue in the fund-oregon-schools repo without the maintainer present — the new press releases and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
+description: Triage the open `watch-digest` issue in the fund-oregon-schools repo without the maintainer present — the new press releases, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
 ---
 
 # Triage the watch digest
 
-The `watch-sources` Action (RUNBOOK, "Watched feeds") posts new press releases and archived documents whose text
-changed to one open issue labelled `watch-digest`. This skill works through that issue in one unattended run. It
+The `watch-sources` Action (RUNBOOK, "Watched feeds") posts new press releases, bills, hearings and archived documents
+whose text changed to one open issue labelled `watch-digest`. This skill works through that issue in one unattended run. It
 follows `fos-lead` steps 0-3 and 5 for vetting and drafting, with the differences below, because nobody is there
 to answer a question.
 
@@ -43,6 +43,16 @@ one action and a one-line reason:
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it
   (`grep -rn "<path>" analysis/`) and open or add to an issue: "Re-check <topic> after <document> was revised on
   <date>", with the changed lines quoted from the archived texts.
+- **New hearing** (from "New hearings"): → **Save** if its agenda bears on a decision or standing research: list it
+  in the digest comment for the maintainer to queue: the MP3 link is only in the Legislature's player (RUNBOOK,
+  "Hearing video"). Otherwise → **Drop** ("agenda off topic").
+- **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
+  formula, school district costs (PERS) or closures, or accountability for results: the PDF at
+  `https://olis.oregonlegislature.gov/liz/<session>/Downloads/MeasureDocument/<bill>/Introduced`, path
+  `legislature/bills/<session>_<bill>_introduced.pdf` (`<bill>` without the space: `SB12`), `from:` the overview
+  page. Otherwise → **Drop** ("bill off topic"). The first run of a session lists a few hundred bills, many off topic
+  (higher education, honorary resolutions): sort them by catch line in bulk, and drop them in one line of bill
+  numbers. A long digest is split across comments; a part that starts "continued" belongs to the heading above it.
 - **A document the release points at** (a report, a bill, a forecast) → queue that document too, by `fos-work-issue`
   step 3's rules.
 
@@ -64,7 +74,7 @@ to a matching one instead of opening a duplicate.
 
 ## 4. Record and close
 
-Comment on the digest issue: a table with one row per item (or group): item, action (queued / issue / dropped),
+Comment on the digest issue: a table with one row per item (or group): item, action (queued / issue / save / dropped),
 link or reason. Link the sources PR. Then close the digest issue (`-f state=closed -f state_reason=completed`).
 The next Action run opens a new one.
 

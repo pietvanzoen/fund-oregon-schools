@@ -54,7 +54,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      (one plain script per topic, no shared library). Columns: `id, value, unit, kind, label, method, inputs,
      assumptions`; `kind` is `derived` (plain arithmetic) or `est` (rests on assumptions, listed). A constant the
      script copies from a source carries its citation in a comment. `analysis/data/*.csv` holds only values
-     copied from sources.
+     copied from sources, or sums of figures one source prints in parts for the same row, written by a tested
+     `tools/parse_<name>.py` that names the sum in its docstring.
    - Charts and diagrams are visuals, `analysis/visuals/<id>.json`, embedded with `<!-- site: visual <id> -->`.
      A visual holds no numbers of its own: a bar points to a row (`data/<file>/<id>`, by the data file's `id`
      column, or `derived/<topic>/<id>`; a bar reads the visual's `column` unless it names its own `column`), and a value we calculate gets a derive row first. Every note, diagram box
@@ -132,7 +133,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   `analysis/decisions.md` — where each decision stands, with short cited answers
 - `analysis/people/people.csv` — everyone with a role in a decision (`id` used across the decision files)
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
-- `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only
+- `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
 - `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at

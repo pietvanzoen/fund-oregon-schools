@@ -18,6 +18,8 @@ ode-2025-26-idea-611-gross,2025-26,611,x,10.25,,x
 ode-2025-26-idea-619-gross,2025-26,619,x,0.5,,x
 ode-2025-26-idea-611-net,2025-26,611 net,x,8.0,,x
 ode-2025-26-idea-619-net,2025-26,619 net,x,0.3,,x
+usda-fy2025-school-lunch-cash,FY 2025,lunch,x,4.12,,x
+usda-fy2025-school-breakfast-cash,FY 2025,breakfast,x,1.04,,x
 """
 
 TITLE_I = """id,district,allocation_revised_feb_2026,source
@@ -56,6 +58,7 @@ class DeriveSchoolRevenue(ArchiveTest):
             "title_ia_2025_26_total_m": 3.5,  # (1,000,000 + 2,500,000 + 0) / 1e6
             "idea_2025_26_total_m": 10.8,  # 10.25 + 0.5 = 10.75, rounded
             "idea_2025_26_net_districts_m": 8.3,  # 8.0 + 0.3
+            "child_nutrition_fy2025_total_m": 5.2,  # 4.12 + 1.04 = 5.16, rounded
         }, got
 
 

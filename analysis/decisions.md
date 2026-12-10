@@ -381,6 +381,8 @@ document from the Governor with the $12.57 billion figure.
   Nov. 6 remarks (below), the archive has no formula proposal from her.
 - Analysis: as of Nov. 22, 2026, a web search found no 2027 committee assignment memos, so who will hear formula
   bills in 2027 isn't settled.
+- The [formula calculator](/tools/formula-calculator/) shows how other weights would move each district's 2026-27
+  grant at the same total, as our own illustrative calculation.
 - The formula's weights and caps are set in chapter 327 of the Oregon Revised Statutes [SRC:legislature/ors/ors327.html]. See
   `topics/formula.md`.
 - Kotek, Nov. 6, 2026, as quoted by KATU: "Maybe enrollment is the wrong marker. That was established almost 30 years

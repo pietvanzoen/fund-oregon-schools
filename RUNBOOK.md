@@ -29,17 +29,28 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
 and is logged in `sources/_versions_log.csv`. A document removed or moved upstream shows up as a failed download
-(the run turns red); the archived copy stays. Watch `gov/budget/grb_page.html` around Dec 1 for the 2027-29
+(the run turns red); the archived copy stays. So does a PDF, spreadsheet or Word file whose download isn't that format (a bot check or error page
+served as a normal response): it fails the same way and is never saved over the archived copy. Watch `gov/budget/grb_page.html` around Dec 1 for the 2027-29
 budget link, then queue the budget PDFs themselves.
 
 ## Watched feeds
 The `watch-sources` Action runs daily (`tools/watch_sources.py`). It reads the feeds in `watch/feeds.csv`, keeps new
-items whose title matches a school-funding keyword and that aren't queued yet, adds archived documents whose text
+press releases and bills that match a school-funding keyword (in the title or description; a bill's catch line or
+"relating to" clause) and that aren't queued yet, adds archived documents whose text
 changed in the weekly refresh, and posts them to the open issue labelled `watch-digest` (it opens one if none is
 open). Items it has looked at are listed in `watch/seen.txt`, so each one appears once.
 
 - **Add a feed:** a row in `watch/feeds.csv`: `kind` is `rss` for an RSS feed, or `links` for a page whose post links
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
+- **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
+  `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
+  Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
+  recording's download link has to be copied from the player by hand (see "Hearing video" below).
+- **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
+  catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
+  appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
+  a few hundred; the Action splits a long digest across comments. Change the `SessionKey` in the row for each new
+  session.
 - **Triage:** a scheduled session works the digest weekly by the `fos-watch-triage` skill and leaves a sources PR for
   the maintainer to merge; by hand, the same rules apply. The digest is a list of leads, not sources. For each item: queue the document (Add a document, above),
   add a news record, draft an issue, or drop it with one line saying why. Then comment what was done and close the
@@ -47,10 +58,14 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
 ## Things the fetcher can't do
-- **Hearing video.** Legislative video is on the Legislature's own player, not YouTube. Save the audio or video
-  by hand under `sources/legislature/video/<date>_<committee>.<mp4|m4a|mp3|wav|webm>` with a manifest line, and
-  cite `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. Keep files under GitHub's 100 MB limit (audio only,
-  if the video is bigger).
+- **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that
+  link like any document, path `legislature/video/<date>_<committee>.mp3`, with the Meeting Materials link in the
+  notes (the transcript's spelling hints come from it), and cite
+  `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. The fetcher uploads recordings to the `media-<year>` release
+  instead of committing them, and records the download URL as `stored_at` in the manifest; the transcript is
+  committed next to the path (`adr/20261208-0730-recordings-in-releases.md`). Run by hand, `fetch_sources.py` needs
+  the `gh` CLI signed in to upload. The player's link isn't on any Legislature page the fetcher can read, so
+  finding it is still a step for a person (watch digest, "New hearings").
   For a recording on YouTube (State Board meetings, press conferences), the maintainer runs
   `python3 tools/save_youtube.py URL PATH TITLE DATE` on their Mac (needs `brew install yt-dlp ffmpeg deno` and
   `pipx install mlx-whisper`). It saves the audio as 32 kbps mono Opus (`PATH` ends in `.webm`), appends the
@@ -83,13 +98,20 @@ quoting or copying a figure from below that line. To redo a file, delete its `.o
 A page with more text than that but a chart as a picture isn't OCR'd; look at the PDF page for those.
 
 ## Transcripts
-The **transcribe** Action runs on pushes to `main` and `claude/**` that add audio/video under `sources/`
-(including files fetch-sources commits). For each media file without one, it writes a machine transcript next
+The **transcribe** Action runs on pushes to `main` and `claude/**` that add audio/video under `sources/` or change
+the manifest (fetch-sources adds a manifest line for each recording it uploads to a release, and the Action
+downloads it from `stored_at`). For each media file without one, it writes a machine transcript next
 to it, `<file>.txt` (e.g. `x.mp4.txt`), one `H:MM:SS text` line per segment, and commits it. It never touches
 the media file or an existing transcript; delete the transcript and rerun to redo it. For files added before
 the Action existed, or a push it missed: Actions → transcribe → Run workflow (on the branch that has the files).
-It uses faster-whisper `small.en` on CPU, roughly an hour per 3-hour hearing (estimated). Transcripts are
-machine-made: verify every quote by listening at the timestamp before citing it.
+It uses faster-whisper `large-v3-turbo` on CPU: 4.9x real time on a test recording, but 2x on the 2-hour Dec. 1, 2026
+hearing (64 minutes), so allow about 1.5 hours per 3-hour hearing. Each recording gets its own job, up to 10 at
+once (a job ends at 6 hours), and one job commits all the transcripts. For a hearing (a queue row whose notes give its
+Meeting Materials link), `tools/hearing_prompt.py` gives the model spelling hints: the committee's members, the
+speakers on the agenda, the documents' submitters and staff, from the Legislature's open data. The transcript's
+second line lists them. They go in as faster-whisper `hotwords` with `condition_on_previous_text` off: with it on,
+the model looped on "Thank you." and dropped most of each hearing (Dec. 8, 2026 test). Lines are then whole
+sentences, so timestamps are every 10 to 30 seconds. Transcripts are machine-made: verify every quote by listening at the timestamp before citing it.
 
 ## Checking a quote against a recording
 The transcript finds the moment; a person who listens confirms the quote. A session that can't listen asks the

@@ -50,6 +50,11 @@ def manifest_by_path():
     return m
 
 
+def archived(rel, manifest):
+    """True if a source is archived: in sources/, or a recording kept in a release (manifest `stored_at`)."""
+    return os.path.exists(os.path.join(SOURCES, rel)) or bool(manifest.get(rel, {}).get("stored_at"))
+
+
 def parse_src(body):
     """'gov/x.pdf p.3' -> ('gov/x.pdf', 3). Page optional."""
     body = body.strip()
