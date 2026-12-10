@@ -444,7 +444,7 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 article{overflow-wrap:break-word}
 .print-notes,.print-src{display:none}
 /* Print: page content only, in black on white; chart fills kept, citation chips as numbered notes (card.js), adr/20261205-0510-print-stylesheet.md */
-@media print{.box::after{display:none}
+@media print{.box:not(.box-short,p)::after{display:none}
 @page{margin:15mm 14mm}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
 .skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search{display:none!important}
