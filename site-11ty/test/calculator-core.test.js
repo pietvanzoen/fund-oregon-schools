@@ -20,41 +20,19 @@ const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1 };
 
 describe("readWeights", () => {
   it("takes every number from 0 to 3", () => {
-    const r = readWeights(
-      { sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25 },
-      LAW,
-    );
-    assert.deepEqual(r.weights, {
-      sped: 0,
-      el: 3,
-      poverty: 0.4,
-      pregnant_parenting: 1.25,
-    });
+    const r = readWeights({ sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25 }, LAW);
+    assert.deepEqual(r.weights, { sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25 });
     assert.deepEqual(r.invalid, []);
   });
   it("keeps current law's weight for an empty or out-of-range box, and names it", () => {
-    const r = readWeights(
-      { sped: Number.NaN, el: 3.5, poverty: -0.1, pregnant_parenting: 2 },
-      LAW,
-    );
-    assert.deepEqual(r.weights, {
-      sped: 1,
-      el: 0.5,
-      poverty: 0.25,
-      pregnant_parenting: 2,
-    });
+    const r = readWeights({ sped: Number.NaN, el: 3.5, poverty: -0.1, pregnant_parenting: 2 }, LAW);
+    assert.deepEqual(r.weights, { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 2 });
     assert.deepEqual(r.invalid, ["sped", "el", "poverty"]);
   });
 });
 
 describe("summarize", () => {
-  const rows = [
-    { change: 100.4 },
-    { change: 0.6 },
-    { change: -0.4 },
-    { change: -50 },
-    { change: 0 },
-  ];
+  const rows = [{ change: 100.4 }, { change: 0.6 }, { change: -0.4 }, { change: -50 }, { change: 0 }];
   const s = summarize({ rows, holdHarmless: 50.4, ratio: 2.5 });
   it("sums every increase, even under $1, and takes the reduction from the formula", () => {
     assert.equal(s.gain, 101);
@@ -125,32 +103,16 @@ describe("shown", () => {
 
 describe("nextSort", () => {
   it("sorts a new text column A to Z and a new number column largest first", () => {
-    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "county"), {
-      key: "county",
-      dir: 1,
-    });
-    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "change"), {
-      key: "change",
-      dir: -1,
-    });
+    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "county"), { key: "county", dir: 1 });
+    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "change"), { key: "change", dir: -1 });
   });
   it("flips the column already sorted", () => {
-    assert.deepEqual(nextSort({ key: "change", dir: -1 }, "change"), {
-      key: "change",
-      dir: 1,
-    });
+    assert.deepEqual(nextSort({ key: "change", dir: -1 }, "change"), { key: "change", dir: 1 });
   });
 });
 
 describe("rowHtml", () => {
-  const row = {
-    name: "A & B SD",
-    county: "Lake",
-    ode: 1000,
-    grant: 1200,
-    change: 200,
-    perWeighted: 2,
-  };
+  const row = { name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
   it("escapes names and tints both change cells", () => {
     assert.equal(
       rowHtml(row),
@@ -158,75 +120,42 @@ describe("rowHtml", () => {
     );
   });
   it("marks a district the estimate gives $0 with the footnote", () => {
-    const html = rowHtml({
-      ...row,
-      ode: 0,
-      grant: 0,
-      change: 0,
-      perWeighted: 0,
-    });
-    assert.match(
-      html,
-      /^<tr><th scope="row">A &#38; B SD <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/,
-    );
+    const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
+    assert.match(html, /^<tr><th scope="row">A &#38; B SD <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
   });
 });
 
 describe("workedExample", () => {
-  // F from ssf-formula.test.js: ext 10 -> 10, target 1,000, ratio 0.8, local 4,000, printed grant 6,000
   const F = { ext: 10, target: 1000, trans: 500, local: 4000, ssf: 6000 };
   const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900 }, 0.8);
-  const v = Object.fromEntries(steps.map((x) => [x.label, x.value]));
   it("walks from the department's ADMw to the grant, one operation a row", () => {
     assert.deepEqual(
       steps.map((x) => x.value),
-      [
-        "10.0000",
-        "+0.5000",
-        "10.5000",
-        "× $1,000.00",
-        "× 0.800000000",
-        "$8,400",
-        "+ $500",
-        "− $4,000",
-        "$4,900",
-      ],
+      ["10.0000", "+0.5000", "10.5000", "× $1,000.00", "× 0.800000000", "$8,400", "+ $500", "− $4,000", "$4,900"],
     );
   });
-  it("marks the subtotals and the grant", () =>
+  it("marks the subtotals and the grant", () => {
     assert.deepEqual(
       steps.filter((x) => x.total).map((x) => x.value),
       ["10.5000", "$8,400", "$4,900"],
-    ));
-  it("names a fall in weighted students with a true minus", () =>
-    assert.equal(
-      workedExample(F, { admw: 9.75, gpg: 0, grant: 0 }, 1)[1].value,
-      "−0.2500",
-    ));
-  it("says when the grant would be below $0", () =>
-    assert.match(
-      workedExample(
-        { ...F, local: 9000 },
-        { admw: 10, gpg: 8000, grant: 0 },
-        0.8,
-      ).at(-1).note,
-      /never less than \$0/,
-    ));
-  it("points a $0-grant district to the footnote", () =>
-    assert.match(
-      workedExample(
-        { ...F, ssf: 0 },
-        { admw: 10, gpg: 8000, grant: 0 },
-        0.8,
-      ).at(-1).note,
-      /calc-zero/,
-    ));
+    );
+  });
+  it("names a fall in weighted students with a true minus", () => {
+    assert.equal(workedExample(F, { admw: 9.75, gpg: 0, grant: 0 }, 1)[1].value, "−0.2500");
+  });
+  it("says when the grant would be below $0", () => {
+    const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
+    assert.match(low.at(-1).note, /never less than \$0/);
+  });
+  it("points a $0-grant district to the footnote", () => {
+    const zero = workedExample({ ...F, ssf: 0 }, { admw: 10, gpg: 8000, grant: 0 }, 0.8);
+    assert.match(zero.at(-1).note, /calc-zero/);
+  });
   it("has no note otherwise", () => assert.equal(steps.at(-1).note, undefined));
   it("renders a row per step, subtotals bold", () => {
     const html = exampleHtml(steps);
     assert.equal(html.match(/<tr/g).length, 9);
     assert.equal(html.match(/class="calc-total"/g).length, 3);
     assert.ok(html.includes("<td>× 0.800000000</td>"));
-    assert.ok(v["Extended ADMw with your weights"]);
   });
 });

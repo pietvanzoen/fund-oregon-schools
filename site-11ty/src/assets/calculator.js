@@ -61,19 +61,14 @@ function update(shout = false) {
   const query = $("calc-filter").value;
   const rows = shown(r.rows, { query, ...sort });
   $("calc-rows").innerHTML = rows.map(rowHtml).join("");
-  $("calc-shown").textContent = query.trim()
-    ? `${rows.length} of ${r.rows.length} districts`
-    : "";
+  $("calc-shown").textContent = query.trim() ? `${rows.length} of ${r.rows.length} districts` : "";
 }
 
 for (const b of heads)
   b.addEventListener("click", () => {
     sort = nextSort(sort, b.dataset.sort);
     for (const h of heads) h.parentElement.removeAttribute("aria-sort");
-    b.parentElement.setAttribute(
-      "aria-sort",
-      sort.dir > 0 ? "ascending" : "descending",
-    );
+    b.parentElement.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending");
     update();
   });
 $("calc-form").addEventListener("input", () => update());
