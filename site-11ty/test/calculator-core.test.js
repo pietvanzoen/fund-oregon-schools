@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  balanceText,
+  balance,
+  balanceHtml,
   countText,
   exampleHtml,
   nextSort,
@@ -168,23 +169,42 @@ describe("workedExample", () => {
   });
 });
 
-describe("balanceText", () => {
-  it("adds the reduction and what the others gave up to the increase", () => {
-    assert.equal(
-      balanceText({ gain: 54.55, loss: 36.36, outside: 18.18, zero: 0, other: 0.01 }),
-      "Increased $55 = reduced $36 + $18 from students outside the district pages + $0 from $0-grant districts.",
+describe("balance", () => {
+  const sum = (b) => b.items.reduce((t, x) => t + x.value, 0);
+  it("gives the difference and what each group outside the table gave up, from its side", () => {
+    const b = balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 });
+    assert.equal(b.value, 5000);
+    assert.deepEqual(
+      b.items.map((x) => [x.label, x.value]),
+      [
+        ["Students funded outside the district pages", -4000],
+        ["Districts with a $0 grant, whose local taxes cover the change", -1000],
+      ],
     );
   });
-  it("says when the others gain instead", () => {
-    assert.equal(
-      balanceText({ gain: 100, loss: 130, outside: -25, zero: -5, other: 0 }),
-      "Increased $100 = reduced $130 − $25 to students outside the district pages − $5 to $0-grant districts.",
+  it("shows the groups gaining when the districts lose", () => {
+    const b = balance({ gain: 100, loss: 130, outside: -25, zero: -5 });
+    assert.equal(b.value, -30);
+    assert.deepEqual(
+      b.items.map((x) => x.value),
+      [25, 5],
     );
   });
-  it("names a leftover of $1 or more", () => {
-    assert.match(balanceText({ gain: 10, loss: 5, outside: 2, zero: 0, other: 3 }), /\+ \$3 from rounding and grants that stop at \$0\.$/);
+  it("adds a rounding line only when the shown dollars need one, so they always balance", () => {
+    for (const x of [
+      { gain: 54.55, loss: 36.36, outside: 18.18, zero: 0.01 },
+      { gain: 1000.5, loss: 2000.49, outside: -700.5, zero: -299.5 },
+      { gain: 106784526.92, loss: 103686067.92, outside: 2524370.58, zero: 574088.36 },
+    ]) {
+      const b = balance(x);
+      assert.equal(-sum(b), b.value);
+    }
+    assert.equal(balance({ gain: 54.55, loss: 36.36, outside: 18.18, zero: 0 }).items.at(-1).label, "Rounding");
+    assert.equal(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items.length, 2);
   });
-  it("says nothing moves when nothing does", () => {
-    assert.equal(balanceText({ gain: 0.36, loss: 0.3, outside: 0, zero: 0, other: 0.06 }), "Nothing moves at these weights.");
+  it("renders the list with signed dollars", () => {
+    const html = balanceHtml(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items);
+    assert.ok(html.startsWith("<ul"));
+    assert.ok(html.includes("Students funded outside the district pages: −$4,000"));
   });
 });

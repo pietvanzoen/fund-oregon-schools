@@ -32,14 +32,25 @@ export function summarize({ rows, holdHarmless, ratio, outsideTaken = 0, zeroTak
   };
 }
 
-const term = (v, who) => `${v >= 0 ? "+" : "−"} ${usd(v)} ${v >= 0 ? "from" : "to"} ${who}`;
+// the dollars usd() shows, with the sign kept
+const shownUsd = (v) => Math.sign(v) * Math.round(Math.abs(v));
 
-// Why the two totals differ, as a sum that balances
-export function balanceText({ gain, loss, outside, zero, other }) {
-  if (gain < 1 && loss < 1) return "Nothing moves at these weights.";
-  const rest = Math.abs(other) >= 1 ? ` ${term(other, "rounding and grants that stop at $0")}` : "";
-  return `Increased ${usd(gain)} = reduced ${usd(loss)} ${term(outside, "students outside the district pages")} ${term(zero, "$0-grant districts")}${rest}.`;
+// Where the gap between the two totals goes: each group outside the table gains or loses what the districts don't,
+// in the dollars the page shows, so the lines always add up to the difference (a Rounding line takes up the rest,
+// with any grant that stops at $0)
+export function balance({ gain, loss, outside, zero }) {
+  const value = shownUsd(gain) - shownUsd(loss);
+  const items = [
+    { label: "Students funded outside the district pages", value: -shownUsd(outside) },
+    { label: "Districts with a $0 grant, whose local taxes cover the change", value: -shownUsd(zero) },
+  ];
+  const left = -value - items.reduce((t, x) => t + x.value, 0);
+  if (left !== 0) items.push({ label: "Rounding", value: left });
+  return { value, items };
 }
+
+export const balanceHtml = (items) =>
+  `<ul class="calc-balance">${items.map((x) => `<li>${esc(x.label)}: ${signed(x.value)}</li>`).join("")}</ul>`;
 
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 
