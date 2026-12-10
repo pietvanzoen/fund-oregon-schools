@@ -1497,6 +1497,8 @@ for (const v of Object.values(visuals)) {
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+  // footnote marker on the districts the estimate gives a $0 grant; calculator.js writes the same marker
+  const ZERO = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
   const trans = model.districts.reduce((s, d) => s + d.trans, 0);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
@@ -1520,7 +1522,7 @@ for (const v of Object.values(visuals)) {
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(
       (r) =>
-        `<tr><th scope="row">${esc(r.name)}</th><td>${esc(r.county)}</td><td>${usd(r.ode)}</td><td>${usd(r.grant)}</td><td>$0</td><td>$0</td></tr>`,
+        `<tr><th scope="row">${esc(r.name)}${r.ode <= 0 ? ZERO : ""}</th><td>${esc(r.county)}</td><td>${usd(r.ode)}</td><td>${usd(r.grant)}</td><td>$0</td><td>$0</td></tr>`,
     )
     .join("");
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
@@ -1555,6 +1557,12 @@ The results are our own illustrative calculation, not department figures. Studen
       .replace("<p>", '<p class="calc-hint">') +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
     `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
+    p
+      .render(
+        `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints that local revenue equal to the formula amount, so the page can't tell how much more they have, or how far the weights would have to rise before they'd get a grant. They stay at $0 here.`,
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
     `<h2>The math</h2>` +
     p.render(
       `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,

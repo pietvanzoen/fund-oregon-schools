@@ -11,6 +11,7 @@ const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd
 // colour repeats the sign, never replaces it: blue for a gain, orange for a loss
 const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const ZERO = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>'; // same marker as the build
 const trans = model.districts.reduce((s, d) => s + d.trans, 0);
 let sortKey = "name";
 let dir = 1;
@@ -64,7 +65,7 @@ function update(shout = false) {
   body.innerHTML = rows
     .map(
       (x) =>
-        `<tr><th scope="row">${esc(x.name)}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`,
+        `<tr><th scope="row">${esc(x.name)}${x.ode <= 0 ? ZERO : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`,
     )
     .join("");
   document.getElementById("calc-shown").textContent = q ? `${rows.length} of ${r.rows.length} districts` : "";
