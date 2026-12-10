@@ -23,9 +23,13 @@ def dbf(fields, records):
     return head + desc + b"\r" + body + b"\x1a"
 
 
-FIELDS = [("GEOID", 7), ("NAME", 30), ("LOGRADE", 2), ("HIGRADE", 2)]
-UNSD = dbf(FIELDS, [{"GEOID": "4100100", "NAME": "One School District 1", "LOGRADE": "KG", "HIGRADE": "12"}])
-ELSD = dbf(FIELDS, [{"GEOID": "4100200", "NAME": "Two School District 2", "LOGRADE": "KG", "HIGRADE": "08"}])
+FIELDS = [("GEOID", 7), ("NAME", 30), ("LOGRADE", 2), ("HIGRADE", 2), ("ALAND", 14)]
+UNSD = dbf(
+    FIELDS, [{"GEOID": "4100100", "NAME": "One School District 1", "LOGRADE": "KG", "HIGRADE": "12", "ALAND": "1000"}]
+)
+ELSD = dbf(
+    FIELDS, [{"GEOID": "4100200", "NAME": "Two School District 2", "LOGRADE": "KG", "HIGRADE": "08", "ALAND": "250"}]
+)
 SCSD = dbf(FIELDS, [])
 CCD = (
     "ST,LEA_NAME,ST_LEAID,LEAID\n"
@@ -48,7 +52,9 @@ class ParseDistrictIds(unittest.TestCase):
         self.rows = {r["id"]: r for r in p.rows(DISTRICTS, CCD, TIGER)}
 
     def test_reads_a_dbf(self):
-        assert p.dbf(ELSD) == [{"GEOID": "4100200", "NAME": "Two School District 2", "LOGRADE": "KG", "HIGRADE": "08"}]
+        assert p.dbf(ELSD) == [
+            {"GEOID": "4100200", "NAME": "Two School District 2", "LOGRADE": "KG", "HIGRADE": "08", "ALAND": "250"}
+        ]
 
     def test_ode_id_matches_the_state_id_nces_prints(self):
         assert list(self.rows) == ["1001", "1002", "1003"]  # the ESD and the other state's row are left out
@@ -64,6 +70,7 @@ class ParseDistrictIds(unittest.TestCase):
             "Two School District 2",
         )
         assert three["census_geoid"] == three["tiger_layer"] == three["tiger_name"] == ""
+        assert one["tiger_land_m2"] == "1000" and two["tiger_land_m2"] == "250" and three["tiger_land_m2"] == ""
 
     def test_source_cites_the_ode_page_and_the_files_used(self):
         one, three = self.rows["1001"], self.rows["1003"]

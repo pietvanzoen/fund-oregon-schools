@@ -30,6 +30,7 @@ COLUMNS = [
     "tiger_layer",
     "tiger_name",
     "tiger_grades",
+    "tiger_land_m2",
     "source",
 ]
 
@@ -74,6 +75,7 @@ def rows(districts, ccd_text, tiger):
                 "tiger_layer": layer,
                 "tiger_name": shape["NAME"] if shape else "",
                 "tiger_grades": f"{shape['LOGRADE']}-{shape['HIGRADE']}" if shape else "",
+                "tiger_land_m2": shape["ALAND"] if shape else "",
                 "source": " ".join(cites),
             }
         )
