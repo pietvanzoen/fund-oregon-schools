@@ -18,5 +18,5 @@ export const data = {
 };
 
 export function render({ card }) {
-  return renderCard(card);
+  return process.env.CI ? renderCard(card) : ""; // Eleventy renders a page even with permalink false
 }
