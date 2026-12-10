@@ -92,27 +92,32 @@ at the same total, as our own illustrative calculation.
 ### Matching each district to a map
 
 Of the 197 districts on the Department of Education's 2026-27 estimate pages, 196 can be placed on a Census Bureau
-map, by our match [DER:formula/district_ids_nces] [DER:formula/district_ids_census]. The match goes through
-the National Center for Education Statistics (NCES) 2024-25 district directory (preliminary, data as of May 14, 2025),
+map, by our match [DER:formula/district_ids_nces] [DER:formula/district_ids_census]. The match goes through the
+National Center for Education Statistics (NCES) 2024-25 district directory (preliminary, data as of May 14, 2025),
 which lists each district under the department's own district number and a seven-digit NCES number
 [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.143]. The Census Bureau's boundaries, those in operation on Jan. 1, 2026, carry a seven-digit number
-too [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. Neither file says the two numbers are the same. In our match they are the same for 196 districts, and the
-names on each matched row are those of the same district, apart from spelling and suffix differences.
+too [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. Neither file says the two numbers are the same. In our match they are the same for 196 districts. By our
+check, the names on each matched row are those of the same district, though some are worded differently: the Census
+file names Lake County SD 7 "Lakeview School District 7" and Gresham-Barlow SD 10J "Gresham-Barlow School District 1J".
 
 The exception is Malheur County SD 51, which the department counts as one student with a $0 grant
-[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126]. The Census unified district file has a McDermitt School District 51 under a
-different number [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. By our reading it is most likely the same district, but no archived source ties the two.
+[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126]. The Census unified district file has a McDermitt School District 51 under a number
+other than Malheur County SD 51's NCES number [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. By our reading it is most likely the same district, but no
+archived source ties the two.
 
 The Census elementary and secondary district files, not the unified file, hold 10 of the districts
 [DER:formula/district_ids_not_unified]. Eight are Harney County elementary districts for kindergarten through grade 8,
-and one is Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. In the Census files the union high
-district's land area equals the eight elementary districts' land areas added up, so by our check it covers the same
-ground [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip]. The 10th, Juntura SD 12 in Malheur County, is in the elementary file but for kindergarten through
-grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. The department gives each of the 10 its own estimate page [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. State law adds 0.2 for each
-student in a union high school district and subtracts 0.1 for each student in an elementary district that runs
-kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. The department's breakout of weighted students
-prints no line for either weight on any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf]. How the department applies them is still to
-research.
+and one is Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. The 10th, Juntura SD 12 in Malheur County,
+is in the elementary file but for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. The department gives each of the 10 its
+own estimate page [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. By our comparison of the Census land areas, the union high district most likely covers
+the same ground as the eight Harney County elementary districts, so a map of grants would draw it over them.
+
+### Union high and elementary district weights
+
+State law adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1
+for each student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html].
+The department's breakout of weighted students prints no line for either weight on any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
+Whether and how the department applies them is still to research.
 
 ## What the sources say
 
@@ -209,6 +214,7 @@ research.
   administrative school districts. Each district's `GEOID` is the state code followed by its local education agency code
   [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
 - The unified file lists McDermitt School District 51 under `GEOID` 4107880, for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
+  The NCES directory lists Malheur County SD 51 under NCES number 4100042 [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip].
 - The 2026 Census files list Harney County Union High School District 1J as a secondary district for grades 9-12, and
   Diamond, Double O, Drewsey, Frenchglen, Harney County SD 4, Pine Creek, South Harney and Suntex as elementary districts
   for kindergarten through grade 8, each with its land area [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:reference/census/tiger/tl_2026_41_elsd.zip]. All nine are in Harney County, by the
@@ -219,9 +225,9 @@ research.
   [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.81] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.75]. The lines on its pages carry weights of 1.00, 0.50, 0.25 and -0.25, and none for a
   union high or elementary district [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 - The formula adds 0.2 for each student in a union high school district, or in an area of a unified district that
-  educates only grades 9 through 12 there. It subtracts 0.1 for each student in an elementary district that runs
-  kindergarten through grade 6 or 8, or in an area of a unified district that educates only kindergarten through
-  grade 8 there [SRC:legislature/ors/ors327.html].
+  is "only responsible for educating students in grades 9 through 12". It subtracts 0.1 for each student in an
+  elementary district that runs kindergarten through grade 6 or 8, or in an area of a unified district that is "only
+  responsible for educating students in kindergarten through grade 8" [SRC:legislature/ors/ors327.html].
 - The Department of Education's Nov. 16, 2026, estimate for Malheur County SD 51 counts 1.00 student in average daily
   membership [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] and gives a State School Fund grant of $0 [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126].
 
@@ -283,8 +289,8 @@ research.
 | Share of 2025-27 formula revenue: Common School Fund (our share) | 0.9% | [DER:formula/lfo_2025_27_share_common_school_fund] |
 | Share of 2025-27 formula revenue: County School Fund (our share) | 0.2% | [DER:formula/lfo_2025_27_share_county_school_fund] |
 | Share of 2025-27 formula revenue: state timber (our share) | 0.3% | [DER:formula/lfo_2025_27_share_state_timber] |
-| Districts on the 2026-27 estimate pages found in the NCES 2024-25 preliminary district directory by the department's district number (our count) | 197 | [DER:formula/district_ids_nces] |
-| Of those, districts with a Census 2026 boundary under the same number (our count) | 196 | [DER:formula/district_ids_census] |
+| Districts on the 2026-27 estimate pages found in the NCES 2024-25 preliminary district directory by the Department of Education's district number (our count) | 197 | [DER:formula/district_ids_nces] |
+| Of those, districts with a Census 2026 boundary under the same seven digits as their NCES number (our count) | 196 | [DER:formula/district_ids_census] |
 | Of those, districts in the Census elementary or secondary district files (our count) | 10 | [DER:formula/district_ids_not_unified] |
 
 Online charter figures are in `topics/virtual-charters.md`.
