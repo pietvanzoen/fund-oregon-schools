@@ -96,7 +96,9 @@ map, by our match [DER:formula/district_ids_nces] [DER:formula/district_ids_cens
 National Center for Education Statistics (NCES) 2024-25 district directory (preliminary, data as of May 14, 2025),
 which lists each district under the department's own district number and a seven-digit NCES number
 [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.143]. The Census Bureau's boundaries, those in operation on Jan. 1, 2026, carry a seven-digit number
-too [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. Neither file says the NCES number and the Census number are the same. In our match they are the same for 196 districts. By our
+too [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
+
+Neither file says the NCES number and the Census number are the same. In our match they are the same for 196 districts. By our
 check, the names on each matched row are those of the same district, though some are worded or numbered differently.
 The Census file names Lake County SD 7 "Lakeview School District 7", and its name for Gresham-Barlow SD 10J,
 "Gresham-Barlow School District 1J", carries a different number [SRC:reference/census/tiger/tl_2026_41_unsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.92] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.146].
@@ -109,8 +111,9 @@ archived source ties the two.
 The Census elementary and secondary district files, not the unified file, hold 10 of the districts
 [DER:formula/district_ids_not_unified]. Eight are Harney County elementary districts for kindergarten through grade 8,
 and one is Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. The 10th, Juntura SD 12 in Malheur County,
-is in the elementary file but for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. The department gives each of the 10 its
-own estimate page [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. In the Census files the union high district's land area equals the eight Harney County elementary districts' land
+is in the elementary file but for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123].
+
+The department gives each of the 10 its own estimate page [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. In the Census files the union high district's land area equals the eight Harney County elementary districts' land
 areas added up [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip]. By our reading it most likely covers the same ground, so a map of grants would draw it over
 them.
 
