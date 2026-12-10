@@ -88,6 +88,8 @@ QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
+# A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_data/archive.js)
+TOPIC_GROUPS = ("How much", "How it's shared", "What it buys")
 SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")  # no longer used: guides write their own step text
 TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topics/<slug>.md#anchor) in a guide
 # A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
@@ -253,10 +255,9 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    # `group` places the topic on the /topics/ list; the site build checks its value
-                    check_front_matter(
-                        rel, meta, body, {"summary", "description"}, errors, warnings, {"title", "group"}
-                    )
+                    check_front_matter(rel, meta, body, {"summary", "description", "group"}, errors, warnings)
+                    if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
+                        errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)
@@ -783,15 +784,15 @@ def check_summary_length(rel, summary, errors):
         )
 
 
-def check_front_matter(rel, meta, body, required, errors, warnings, optional=frozenset({"title"})):
+def check_front_matter(rel, meta, body, required, errors, warnings):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
     for k in sorted(required - meta.keys()):
         errors.append(f"{rel}: no `{k}` in front matter (.claude/rules/analysis.md rule 4)")
-    for k in sorted(meta.keys() - required - optional):
+    for k in sorted(meta.keys() - required - {"title"}):
         errors.append(
-            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | optional))}"
+            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | {'title'}))}"
         )
     for k in sorted(meta.keys() & {"summary", "description", "title"}):
         if not isinstance(meta[k], str):

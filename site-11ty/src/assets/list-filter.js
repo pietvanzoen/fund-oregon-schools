@@ -4,7 +4,7 @@
   if (!box) return;
   const input = box.querySelector("input");
   const count = box.querySelector(".list-filter-n");
-  const sections = [...document.querySelectorAll("main section.box")].filter((s) => s.querySelector("li"));
+  const sections = [...document.querySelectorAll("main section.box")];
   const items = sections.flatMap((s) => [...s.querySelectorAll("li")]);
   box.hidden = false;
   let timer;
@@ -17,7 +17,8 @@
         li.hidden = q !== "" && !li.textContent.toLowerCase().includes(q);
         if (!li.hidden) n++;
       }
-      for (const s of sections) s.hidden = !s.querySelector("li:not([hidden])");
+      // a section with no matches goes, and so does one with no list (the Portland archive note)
+      for (const s of sections) s.hidden = q !== "" && !s.querySelector("li:not([hidden])");
       count.textContent = q ? `${n} of ${items.length} shown` : "";
     }, 250);
   });

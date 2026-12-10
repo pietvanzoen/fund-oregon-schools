@@ -1467,8 +1467,8 @@ const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
     `<nav class="az" aria-label="Glossary by letter"><ul>${letters
       .map((l) =>
         byLetter[l]
-          ? `<li><a href="#${id(l)}"${l === "#" ? ' aria-label="Numbers"' : ""}>${l}</a></li>`
-          : `<li><span aria-hidden="true">${l}</span></li>`,
+          ? `<li><a href="#${id(l)}">${l === "#" ? '#<span class="vh"> Numbers</span>' : l}</a></li>`
+          : `<li aria-hidden="true"><span>${l}</span></li>`,
       )
       .join("")}</ul></nav>` +
     letters
@@ -1516,13 +1516,12 @@ for (const v of Object.values(visuals)) {
 // The list is filled once backlinks are known: each visual under the first page that shows it (see below)
 const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
 {
-  const p = visualsPage;
-  Object.assign(p, {
+  Object.assign(visualsPage, {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",
     description: "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
   });
-  pages.push(p);
+  pages.push(visualsPage);
 }
 
 // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -2133,7 +2132,7 @@ ${mdTable(
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .map((r) =>
         li(
-          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${esc(r.date || "")}<br>${esc(r.summary || "")}`,
+          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${when(r.date || "")}<br>${esc(r.summary || "")}`,
         ),
       )
       .join("")}</ul>`,
@@ -2212,7 +2211,7 @@ for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byI
 for (const [, id] of read("analysis/START.md").matchAll(/<!-- site: visual ([\w-]+) -->/g))
   byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
 
-// Charts and diagrams, grouped under the page that shows each: topics in list order, then guides, then other pages
+// Charts and diagrams, grouped under the first page that shows or links to each: topics in list order, then guides, then other pages
 {
   const rank = (b) => {
     const i = topicOrder.indexOf(b.id);

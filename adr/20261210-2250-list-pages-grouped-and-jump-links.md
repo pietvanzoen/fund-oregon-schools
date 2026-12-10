@@ -10,15 +10,15 @@ Dec. 10, 2026, from a proposal with mockups.
 
 ## Decision
 - Topics are grouped under the home page's three questions (How much, How it's shared, What it buys) by a `group`
-  key in each topic's front matter; the site build fails on a missing or unknown group. Within a group, topics
+  key in each topic's front matter; `check_citations.py` and the site build fail on a missing or unknown group. Within a group, topics
   sort by title without a leading "The".
 - The glossary is grouped by first letter, with an A-Z bar at the top; letters with no terms are greyed, not links.
 - Long list pages (decisions, sources, questions, timeline, updates) get the "On this page" box topics already have;
   What's new gets month headings.
 - Sources lists dated documents newest first within each publisher and has a text filter: the box ships hidden and a
   small script shows it, so the page works without JavaScript; the match count is announced, not the list.
-- Charts and diagrams are grouped under the first page that shows each: topics in list order, then guides, then
-  other pages.
+- Charts and diagrams are grouped under the first page that shows or links to each (its backlinks): topics in list
+  order, then guides, then other pages.
 
 ## Options weighed
 - **Topics A-Z with a filter**: no upkeep, but 13 long titles, six starting "The", still read oddly, and a filter
