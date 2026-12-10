@@ -6,7 +6,18 @@ import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
 import markdownIt from "markdown-it";
+import { checkFormula } from "../_includes/formula-check.js";
 import { icon } from "../_includes/icons.js";
+import {
+  balance,
+  balanceHtml,
+  exampleHtml,
+  rowHtml,
+  signed,
+  studentsHtml,
+  summarize,
+  workedExample,
+} from "../assets/calculator-core.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const REPO = "https://github.com/pietvanzoen/fund-oregon-schools";
@@ -20,13 +31,33 @@ const jsonl = (p) =>
     .split("\n")
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l));
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// "|" too: escaped text in a Markdown table cell (a chip's data-card id) would otherwise end the cell (#392)
+const esc = (s) => String(s ?? "").replace(/[&<>"'|]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Wide tables scroll inside their own region, which takes keyboard focus, never the page. Each region is named after
 // the heading above it, numbered on repeats, so a screen reader's landmark list can tell them apart.
+// A table after a STACK marker stacks its rows on phones: each cell gets its column name, and roles keep the table
+// semantics that display:block drops.
+const STACK = "<!-- stack -->";
+const stackTable = (t) => {
+  const names = [...t.matchAll(/<th>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  return t
+    .replace("<table>", '<table class="stack" role="table">')
+    .replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">')
+    .replace(/<tr>/g, '<tr role="row">')
+    .replace(/<th>/g, '<th role="columnheader">')
+    .replace(/<tr role="row">([\s\S]*?)<\/tr>/g, (row) => {
+      let i = 0;
+      return row.replace(/<td>/g, () => {
+        const name = names[i++];
+        return `<td role="cell"${name ? ` data-label="${name.replace(/"/g, "&quot;")}"` : ""}>`;
+      });
+    });
+};
 const scrollTables = (html, title) => {
   const seen = {};
   const text = (h) => h[2].replace(/<[^>]+>|\s*\{#[\w-]+\}/g, "").trim();
-  return html.replace(/<table>[\s\S]*?<\/table>/g, (t, at) => {
+  return html.replace(/(<!-- stack -->\s*)?<table>[\s\S]*?<\/table>/g, (all, stack, at) => {
+    const t = stack ? stackTable(all.slice(stack.length)) : all;
     const heads = [...html.slice(0, at).matchAll(/<h([2-6])[^>]*>([\s\S]*?)<\/h\1>/g)];
     const last = heads.pop();
     const h2 = last && last[1] !== "2" ? heads.filter((h) => h[1] === "2").pop() : null;
@@ -124,7 +155,7 @@ const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
 const termCard = (g) => ({
   kind: g.kind === "acronym" ? "Abbreviation" : "Term",
-  icon: "abbr",
+  icon: "term",
   title: termTitle(g),
   url: `/glossary/${termSlug(g.term)}/`,
   lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -186,7 +217,7 @@ for (const f of guideFiles) {
   const summary = String(data.summary || "").trim();
   entities[`guide:${f.slice(0, -3)}`] = {
     kind: "Guide",
-    icon: "topic",
+    icon: "guide",
     title: (text.match(/^# (.+)$/m)?.[1] ?? f).trim(),
     url: `/guides/${f.slice(0, -3)}/`,
     lines: [summary],
@@ -204,7 +235,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
     g.kind === "acronym"
       ? {
           kind: "Abbreviation",
-          icon: "abbr",
+          icon: "term",
           title: g.full_name || g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip],
@@ -213,7 +244,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
         }
       : {
           kind: "Term",
-          icon: "abbr",
+          icon: "term",
           title: g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -237,7 +268,7 @@ const visuals = Object.fromEntries(
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
     kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
-    icon: "calc",
+    icon: v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart",
     title: v.title,
     url: `/visuals/${v.id}/`,
     lines: [v.description],
@@ -1110,7 +1141,7 @@ class Page {
         title: "",
         lines: [],
         items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
-        icon: same ? cards[0].icon : "doc",
+        icon: same ? cards[0].icon : "stack",
         cls: same ? cards[0].cls : "src",
         count: cards.length,
         label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
@@ -1256,7 +1287,21 @@ function numberTiles(text) {
   });
 }
 
+// A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary);
+// lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
+const PAGE_ICON = {
+  glossary: "term",
+  questions: "question",
+  decisions: "decision",
+  guides: "guide",
+  visuals: "chart",
+  who: "person",
+  tool: "calc",
+};
+const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+
 // The topic file's sections as cards; ids stay the same, headings say what each one is
+
 const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
@@ -1292,14 +1337,14 @@ for (const person of people) {
   let gen = "";
   if (pos.length)
     gen +=
-      `\n\n## Positions on decisions\n\n` +
+      `\n\n## Positions on decisions\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Position", "Venue", "Source"],
         pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
       );
   if (opts.length)
     gen +=
-      `\n\n## Options proposed\n\n` +
+      `\n\n## Options proposed\n\n${STACK}\n` +
       table(
         ["Decision", "Date", "Option", "Source"],
         opts.map((r) => [decisionLink(r.decision), esc(r.proposed_on), esc(r.option), r.source]),
@@ -1439,6 +1484,186 @@ for (const v of Object.values(visuals)) {
   pages.push(p);
 }
 
+// Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
+{
+  const DATA = "analysis/data/ssf_districts_2026-27.csv";
+  const STATE = "analysis/data/ssf_statewide_2026-27.csv";
+  const state = Object.fromEntries(csv(STATE).map((r) => [r.id, Number(r.value)]));
+  const n = (r, k) => Number(r[k]);
+  const counts = (r, y) => ({
+    sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
+    el: n(r, `el_${y}`),
+    poverty: n(r, `poverty_${y}`) + n(r, `foster_nd_${y}`), // ORS 327.013 weighs both at 0.25 together
+    pregnant_parenting: n(r, `pregnant_parenting_${y}`),
+  });
+  const model = {
+    pot: state.district_pot,
+    ratio: state.funding_ratio,
+    weights: {
+      sped: state.weight_sped,
+      el: state.weight_el,
+      poverty: state.weight_poverty,
+      pregnant_parenting: state.weight_pregnant_parenting,
+    },
+    districts: csv(DATA).map((r) => ({
+      id: r.id,
+      name: r.district,
+      county: r.county,
+      ext: n(r, "extended_admw"),
+      cur: n(r, "admw_2026_27"),
+      prior: n(r, "admw_2025_26"),
+      target: n(r, "target_per_admw"),
+      trans: n(r, "transportation_grant"),
+      local: n(r, "local_revenue"),
+      adj: n(r, "revenue_adjustment"),
+      ssf: n(r, "ssf_grant"),
+      counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
+    })),
+  };
+  const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
+  const bal = balance(summarize(base));
+  const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+  const trans = model.districts.reduce((s, d) => s + d.trans, 0);
+  const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
+  const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
+  const ORS = "[SRC:legislature/ors/ors327.html]";
+  const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
+  const FIELDS = [
+    ["sped", "Special education", "each student in special education"],
+    ["el", "English learners", "each student in an English learner program"],
+    [
+      "poverty",
+      "Poverty",
+      "each student in poverty, in foster care or in a facility for neglected and delinquent children",
+    ],
+    ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
+  ];
+  const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
+  const form = FIELDS.map(
+    ([k, label, who]) =>
+      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
+  ).join("");
+  const rows = [...base.rows]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(rowHtml)
+    .join("");
+  const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
+  p.body =
+    p.render(
+      `This calculator changes the extra weight the State School Fund formula gives some students and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+
+The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights change.`,
+      "tools/formula-calculator",
+    ) +
+    `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
+    `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
+      `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
+
+- **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
+- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}.
+- **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
+- **The 11% special education limit and the 2.0 limit on a student's combined extra weight** ${ORS}: limits, not weights, and not modelled here.`,
+      "tools/formula-calculator",
+    )}</details>` +
+    `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
+    `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
+    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>.</span></dd></div>` +
+    `<div><dt>${icon("diff", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced.</span></dd></div>` +
+    `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span id="calc-ratio-diff" class="calc-delta">Same as current law</span><span class="calc-hint">$4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<div class="calc-notes"><div class="calc-where"><p><strong>Where the difference goes.</strong> Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, whose local taxes cover a change in their formula amount until it passes them. What they lose, other districts gain, and the other way round.</p><div id="calc-balance">${balanceHtml(bal.items)}</div></div>` +
+    `<p><strong>Reduced funding</strong> is also a cost: if the state spent this much more, on top of the formula, no district would get less than the department's estimate.</p>` +
+    `<p><strong>Per weighted student</strong> spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</p>` +
+    `<p>Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p></div>` +
+    `<h2>District by district</h2>` +
+    p
+      .render(
+        "2026-27 estimate is the department's Nov. 16, 2026, estimate of each district's grant for the 2026-27 school year. Your weights is the grant with the weights above. A district with more local revenue, mostly property taxes, gets less from the state for the same students, so switch to state plus local to compare what districts have in all. Per ADMw divides the change by the district's ADMw, its weighted enrollment, as the 2026-27 estimate counts it: the larger of this year's and last year's.",
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p class="calc-hint">') +
+    `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
+    `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
+    `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
+    p
+      .render(
+        `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints their local revenue equal to the formula amount, with a negative Revenue Adjustment for the rest; only these districts have one ${E}. By our reading, that adjustment is the amount above the formula, so the calculation adds it back: one of these districts gets a grant here only once its formula amount passes its full local revenue.`,
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
+    `<h2>The math</h2>` +
+    p.render(
+      `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
+      "tools/formula-calculator",
+    ) +
+    `<table><thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead><tbody class="calc-math">` +
+    `<tr><th scope="row">Money for district formula revenue, 2026-27 (state and local)</th><td>${usd(model.pot)}</td></tr>` +
+    `<tr><th scope="row">Less transportation grants</th><td>−${usd(trans)}</td></tr>` +
+    `<tr><th scope="row">Left for General Purpose Grants</th><td>${usd(model.pot - trans)}</td></tr>` +
+    `<tr><th scope="row">Divided by every weighted student at $4,500, adjusted for teacher experience (including students the department funds outside the district pages)</th><td id="calc-base">${usd((model.pot - trans) / base.ratio)}</td></tr>` +
+    `<tr class="calc-total"><th scope="row">Funding ratio</th><td id="calc-ratio-2">${base.ratio.toFixed(9)}</td></tr></tbody></table>` +
+    p.render(
+      `Then, for each district, the General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. Raising a weight adds weighted students, so the divisor grows and the ratio falls for every district. [[visual:formula-worked-example]] explains each step with one district's student counts.
+
+### One district, step by step
+
+The tables below show one district's students with extra weight, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
+      "tools/formula-calculator",
+    ) +
+    `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[...model.districts]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((d) => `<option value="${d.id}"${d.id === EXAMPLE ? " selected" : ""}>${d.name}</option>`)
+      .join("")}</select></p>` +
+    `<table class="calc-students"><thead><tr><th scope="col">Students</th><th scope="col">2026-27</th><th scope="col">2025-26</th><th scope="col">Weight</th></tr></thead><tbody id="calc-ex-students">${studentsHtml(
+      model.districts.find((d) => d.id === EXAMPLE),
+      model.weights,
+    )}</tbody></table>` +
+    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex"><thead><tr><th scope="col">Step</th><th scope="col">Current law</th><th scope="col">Your weights</th></tr></thead><tbody id="calc-ex-rows" class="calc-math">${exampleHtml(
+      workedExample(
+        model.districts.find((d) => d.id === EXAMPLE),
+        base.rows.find((x) => x.id === EXAMPLE),
+        base.ratio,
+        base.rows.find((x) => x.id === EXAMPLE),
+        base.ratio,
+      ),
+    )}</tbody></table></section>` +
+    p.render(
+      `## How it works
+
+- **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
+- **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
+- **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside the district pages stay at the department's count and get the new ratio too.
+- **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
+- **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
+- **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
+- **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}).
+`,
+      "tools/formula-calculator",
+    ) +
+    `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+  Object.assign(p, {
+    sourceFile: [DATA, STATE, "site-11ty/src/assets/ssf-formula.js"],
+    seo: "Oregon school funding formula calculator",
+    description:
+      "Change the State School Fund formula's student weights and see each Oregon school district's 2026-27 grant, at the same total.",
+    boxes: true,
+    wide: true,
+    crumbs: [
+      ["Home", "/"],
+      ["Tools", "/tools/"],
+    ],
+  });
+  pages.push(p);
+
+  const t = new Page("tools", "/tools/", "Tools");
+  t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${esc(p.title)}</a><p>${esc(p.description)}</p></li></ul>`;
+  Object.assign(t, {
+    sourceFile: "site-11ty/src/_data/archive.js",
+    seo: "Tools for exploring Oregon school funding",
+    description: "Calculators built on the archive's data, each labelled as our own calculation.",
+  });
+  pages.push(t);
+}
+
 for (const f of guideFiles) {
   const e = entities[`guide:${f.slice(0, -3)}`];
   const p = new Page(`guide:${f.slice(0, -3)}`, e.url, e.title);
@@ -1488,8 +1713,9 @@ pages.push(topicsPage);
 // ------------------------------------------------------------- pages built from the decision files, data and lists
 
 // A Markdown table; cells may hold Markdown and citation tags
-const mdTable = (head, rows) =>
+const mdTable = (head, rows, stack = false) =>
   [
+    ...(stack ? [STACK, ""] : []),
     `| ${head.join(" | ")} |`,
     `|${"---|".repeat(head.length)}`,
     ...rows.map(
@@ -1524,13 +1750,15 @@ const answerLinks = (a) =>
     .split(/;\s*/)
     .map((x) => `\`${x}\``)
     .join(", ");
+// A closed-set label (option kind, status) as a text pill: the word is the cue, no icon or colour
+const pill = (t) => `<span class="pill">${esc(t[0].toUpperCase() + t.slice(1))}</span>`;
 const knownSoFar = (q) => (q.status === "open" && q.answer ? ` · what's known so far: ${answerLinks(q.answer)}` : "");
 
 function questionRows(qs) {
   const status = (q) =>
     q.status === "answered" && q.answer
-      ? `answered: ${answerLinks(q.answer)}`
-      : q.status + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
+      ? `${pill("answered")} ${answerLinks(q.answer)}`
+      : pill(q.status) + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
   return mdTable(
     ["Question", "Asked by", "Needed by", "Status"],
     qs.map((q) => [q.question, q.asked_by, q.needed_by || "no date", status(q)]),
@@ -1545,7 +1773,7 @@ function questionRows(qs) {
     const d = decisions[id];
     if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
     n++;
-    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${d.status} ${d.source}`];
+    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${pill(d.status)} ${d.source}`];
     if (d.outcome) out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
     out.push(
       "",
@@ -1556,7 +1784,7 @@ function questionRows(qs) {
         options
           .filter((o) => o.decision === id)
           .map((o) => [
-            o.kind,
+            pill(o.kind),
             o.option,
             o.proposed_by ? o.proposed_by.split(/;\s*/).map(actor).join(", ") : "—",
             o.proposed_on || "—",
@@ -1564,6 +1792,7 @@ function questionRows(qs) {
             o.formality,
             o.source,
           ]),
+        true,
       ),
     );
     const ps = positions.filter((r) => r.decision === id).sort((a, b) => a.date.localeCompare(b.date));
@@ -1582,6 +1811,7 @@ function questionRows(qs) {
             r.venue,
             r.source,
           ]),
+          true,
         ),
       );
     const qs = questions.filter((q) => q.decision === id);
@@ -1909,7 +2139,7 @@ listPage(
     srcFile: "about.md",
   });
   // The sample pills in the text get the same icons as real ones
-  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive" };
+  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive", vid: "video" };
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
 }
 
@@ -1969,7 +2199,7 @@ for (const p of pages) {
       .sort((a, b) => a.title.localeCompare(b.title))
       .map(
         (b) =>
-          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(entities[b.id]?.icon || (b.id.startsWith("glossary:") ? "abbr" : "topic"))}<span>${esc(b.title)}</span></a></li>`,
+          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(b.id))}<span>${esc(b.title)}</span></a></li>`,
       )
       .join("")}</ul></section>`;
   if (p.terms.size) {
@@ -1991,7 +2221,7 @@ for (const p of pages) {
     p.card(
       b.id,
       entities[b.id] ||
-        (b.term && termCard(b.term)) || { kind: "Page", icon: "topic", title: b.title, url: b.url, lines: [] },
+        (b.term && termCard(b.term)) || { kind: "Page", icon: pageIcon(b.id), title: b.title, url: b.url, lines: [] },
     );
   if (p.boxes)
     // each section of a generated page is a white card; the text before the first one stays as the intro
@@ -2015,6 +2245,8 @@ for (const p of pages) {
     { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
       p.id.split(":")[0]
     ] || "";
+  // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
+  p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
 }
 
 // "Last updated" and the files a page is built from, at its foot
@@ -2027,7 +2259,7 @@ function pageMeta(files) {
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TAGLINE = "Following the money behind Oregon's schools.";
-const START_ICONS = ["decide", "dollar", "scales", "target"]; // START.md's four entry points, in order
+const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 function buildHome() {
@@ -2151,13 +2383,16 @@ export default {
     seo: p.seo || "",
     wide: !!p.wide,
     script: p.script || "",
-    crumbs: p.id.startsWith("topic:")
-      ? [
-          ["Home", "/"],
-          ["Topics", "/topics/"],
-        ]
-      : [["Home", "/"]],
+    crumbs: p.crumbs
+      ? p.crumbs
+      : p.id.startsWith("topic:")
+        ? [
+            ["Home", "/"],
+            ["Topics", "/topics/"],
+          ]
+        : [["Home", "/"]],
     search: p.kind ? { kind: p.kind, line: p.line || "" } : null,
+    cardKind: p.cardKind,
     cards: Object.fromEntries(
       Object.entries(p.cards).map(([k, c]) => [
         k,

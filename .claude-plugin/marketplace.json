@@ -7,8 +7,8 @@
     {
       "name": "fund-oregon-schools",
       "source": "./.claude/plugins/fund-oregon-schools",
-      "version": "0.5.1",
-      "description": "Research skills for the Fund Oregon Schools archive (pietvanzoen/fund-oregon-schools): answer cited questions about Oregon K-12 school funding, triage leads and the weekly watch digest into vetted sources and issues, and work research issues end to end with independent reviewers."
+      "version": "0.6.1",
+      "description": "Research skills for the Fund Oregon Schools archive (pietvanzoen/fund-oregon-schools): answer cited questions about Oregon K-12 school funding, triage leads and the weekly watch digest into vetted sources and issues, work research issues end to end with independent reviewers, and work enhancement issues (site, tools, process) end to end."
     }
   ]
 }

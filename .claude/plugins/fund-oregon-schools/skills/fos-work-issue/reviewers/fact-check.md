@@ -44,7 +44,10 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
    or sets a formula, check our words against the definition, not the term's everyday sense (a defined "tax rate"
    may be taxes after reductions divided by value, not the rate voters approved), and check which year each input
    is from. Where it sets a limit, check what the limit applies to: a cap on a grant is not a cap on the tax it adds
-   to. Quotes nearby that match word for word don't clear the paraphrase.
+   to. Retell the sentence in one plain line, as a reader would, and check the retelling too: "the fee and the
+   subsidy together come to at most $50" is true while a subsidy is paid, but it retells as "the fee is capped at
+   $50", and if the source caps only the subsidy, that is an error. Quotes nearby that match word for word don't
+   clear the paraphrase.
 4. **Uncited claims**: any factual sentence with no citation. The one exception is front matter (`.claude/rules/analysis.md` rule 2:
    a topic's or guide's `summary`, `description` and `title`, a person profile's `description` and `title`): it carries no
    citations, but **each sentence in it must be backed by a cited line further down the same page**. For each

@@ -1,7 +1,7 @@
 name: watch-sources
 
-# Finds new school-funding press releases and education committee hearings on the feeds in watch/feeds.csv and
-# archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
+# Finds new school-funding press releases and bills, and education committee hearings, on the feeds in
+# watch/feeds.csv and archived documents whose text changed in the weekly refresh (tools/watch_sources.py), adds them to the open
 # `watch-digest` issue (or opens one), and commits watch/seen.txt. Triage of the digest happens in a separate
 # session (RUNBOOK, "Watched feeds"). Runs on GitHub's runners because cloud sandboxes usually can't reach
 # oregon.gov or oregonlegislature.gov.
@@ -38,13 +38,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
+          # GitHub caps a comment at 65,536 characters; the first run on a session's filed bills can pass that
+          split -C 59000 -d digest.md digest-part-
+          for part in digest-part-*; do
+            if [ "$part" != digest-part-00 ]; then sed -i '1i _(continued from the previous comment)_\n' "$part"; fi
+          done
           n=$(gh api "repos/${GITHUB_REPOSITORY}/issues?labels=watch-digest&state=open" --jq '.[0].number // empty')
-          if [ -n "$n" ]; then
-            gh api "repos/${GITHUB_REPOSITORY}/issues/${n}/comments" -F body=@digest.md --jq .html_url
-          else
-            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(date -u +%F)" \
-              -F body=@digest.md -f "labels[]=watch-digest" --jq .html_url
-          fi
+          for part in digest-part-*; do
+            if [ -n "$n" ]; then
+              gh api "repos/${GITHUB_REPOSITORY}/issues/${n}/comments" -F "body=@${part}" --jq .html_url
+            else
+              n=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Watch digest from $(date -u +%F)" \
+                -F "body=@${part}" -f "labels[]=watch-digest" --jq .number)
+            fi
+          done
       - name: Commit the seen-list
         run: |
           git config user.name "watch-sources bot"

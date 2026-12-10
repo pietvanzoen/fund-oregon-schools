@@ -1,7 +1,7 @@
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on the path)
-from next_issue import pick
+from next_issue import pick, queue_label
 
 
 class Pick(unittest.TestCase):
@@ -22,6 +22,12 @@ class Pick(unittest.TestCase):
         assert pick(q, get, lambda n: subs.get(n, []), ["Fixes x.\n\nCloses #3"], ["claude/issue-4-x"]) == 8
         assert pick(q, get, lambda n: [], ["closes #30"], []) == 3  # #30 doesn't close #3
         assert pick("no list", get, lambda n: [], [], []) is None
+
+
+class QueueLabel(unittest.TestCase):
+    def test_queue_label(self):
+        assert queue_label([]) == "queue"
+        assert queue_label(["--enhancements"]) == "enhancement-queue"
 
 
 if __name__ == "__main__":

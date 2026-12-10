@@ -15,8 +15,9 @@ citations: ## Citations, data files, topic layout and derived-figure tags
 sources: ## The queue and the archived files
 	$(PYTHON) tools/check_sources.py
 
-test: ## The tool tests in tools/tests/
+test: ## The tool tests in tools/tests/ and the site's JS tests in site-11ty/test/
 	$(PYTHON) -m unittest discover -s tools/tests
+	cd site-11ty && node --test test/*.test.js
 
 derive: ## Rerun every derive script; commit what changes in analysis/derived/
 	@for f in tools/derive_*.py; do echo "$(PYTHON) $$f"; $(PYTHON) "$$f" || exit 1; done

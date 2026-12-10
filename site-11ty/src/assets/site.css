@@ -2,7 +2,7 @@
 DIRECTION C, "Kitchen table" (site-11ty/design/README.md is the spec; the mockups win where it's silent).
 COLOUR  NHS-like blue masthead, grey ground, white cards; yellow only for our interpretation. Light only for now.
 TYPE    Lexend 400-700. 40 / 25 / 19 / 15, 14 for pills and labels; phones 30 / 22 / 17.
-LAYOUT  1040px column; article and a 260px side column from 900px; one column on phones.
+LAYOUT  1320px column, text lines capped at 46rem so tables get the width (#393); article and a 260px side column from 900px; one column on phones.
 */
 :root{color-scheme:light;
   --blue:#005eb8;--deep:#003087;--ink:#212b32;--muted:#4c6272;--ground:#f0f4f5;--white:#fff;
@@ -12,7 +12,7 @@ LAYOUT  1040px column; article and a 260px side column from 900px; one column on
 html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 19px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
 @media(max-width:640px){body{font-size:17px}}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 @media(max-width:640px){.wrap{padding:0 16px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .i{width:1em;height:1em;flex:none;vertical-align:-.15em}
@@ -73,7 +73,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .js .menu-about{display:block;border-top:1px solid var(--line);margin:8px 16px 0}
   .js .menu-about a{padding:0;font-weight:400}}
 
-
 /* page */
 .crumbs{font-size:16px;margin:16px 0 0}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
@@ -90,6 +89,7 @@ p{margin:0 0 18px}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:8px}
 .muted{color:var(--muted)}
 code{font-size:.85em;overflow-wrap:anywhere}
 main.narrow article{max-width:46rem}
+main.grid article :is(p,ul,ol,dl,blockquote):not([class]){max-width:46rem}
 main.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 24px;align-items:start}
 main.grid h1{grid-column:1/-1}
 .side{display:flex;flex-direction:column;gap:24px}
@@ -100,6 +100,7 @@ article>.box+h2{margin-top:16px}
 
 /* cards */
 .box{background:var(--white);border-radius:12px;padding:20px 24px 4px}
+.box:not(.box-short,p)::after{content:"";display:block;margin-top:18px} /* collapses with the last child's bottom margin, so every card ends with at least 18px of room plus its padding, whatever it ends with */
 .box>h2:first-child{margin-top:0;display:flex;align-items:center;gap:10px}
 .box .h-icon{width:26px;height:26px;color:var(--blue)}
 .box-note{font-size:15px;color:var(--muted);margin:-8px 0 16px}
@@ -124,6 +125,7 @@ span.analysis{background:var(--think);border-radius:6px;padding:2px 6px;box-deco
 button.cite{font-family:inherit;cursor:pointer}
 .cite-n{margin-left:3px;font-size:12px;font-weight:600}
 .cite-w,.cite-w .cite{white-space:nowrap}
+.pill{display:inline-block;font-size:14px;line-height:1.3;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--ink);white-space:nowrap} /* option kinds, status: text only */
 .cite-num{display:none} /* print-only note numbers (card.js) */
 #card [hidden]{display:none!important}
 .card-item{border-top:1px solid #dde3e8;padding-top:8px;margin-top:8px}.card-item p{margin:0}.card-item-title{font-weight:600}.card-item+.card-item{margin-top:8px}
@@ -155,6 +157,10 @@ a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
 th{font-weight:600}
+/* phones: decision and position tables stack, one block per row, each value after its column name (#393) */
+@media(max-width:640px){table.stack,.stack tbody,.stack tr,.stack td{display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}
+  .stack td[data-label]::before{content:attr(data-label) ": ";content:attr(data-label) ": "/"";font-weight:600}}
 
 /* person card */
 .person-card{font-size:16px;padding:14px 20px 4px}
@@ -384,6 +390,7 @@ mark{background:var(--think);color:inherit;padding:0 2px;border-radius:3px}
 .page-meta p{margin:0 0 10px}
 .foot{background:var(--white);border-top:4px solid var(--blue);padding:28px 0 24px;font-size:16px}
 .foot .cite{cursor:default;white-space:nowrap}.foot-small{color:var(--muted)}
+.foot p{max-width:46rem}
 .foot-links{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:0 28px;font-weight:500}
 .foot-links li{margin:0}
 .foot-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
@@ -438,7 +445,7 @@ details.info summary{cursor:pointer;color:var(--blue);text-decoration:underline;
 article{overflow-wrap:break-word}
 .print-notes,.print-src{display:none}
 /* Print: page content only, in black on white; chart fills kept, citation chips as numbered notes (card.js), adr/20261205-0510-print-stylesheet.md */
-@media print{
+@media print{.box:not(.box-short,p)::after{display:none}
 @page{margin:15mm 14mm}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
 .skip,.topnav,.menu-button,.mast-divider,.search-toggle,.search-panel,.crumbs,.side,.card,.foot nav,.foot nav+p,form.search{display:none!important}
@@ -499,3 +506,47 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .steps-pair{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
+
+/* formula calculator (/tools/formula-calculator/) */
+.calc-field{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} /* a list, one weight a row: name and hint left, box right */
+.calc-field:first-child{padding-top:0}
+.calc-field label{grid-column:1;font-weight:600}.calc-field input{grid-column:2;grid-row:1/3}.calc-field .calc-hint{grid-column:1}.calc-field .calc-error{grid-column:1/-1}
+@media(max-width:640px){.calc-field{grid-template-columns:1fr}.calc-field input{grid-column:1;grid-row:auto}}
+.calc-field input{font:inherit;width:8em;background:var(--white);color:var(--ink);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;margin:4px 0}
+.calc-field input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
+.calc-hint{display:block;font-size:15px;color:var(--muted);margin:0}
+.calc-actions{margin:16px 0 20px}
+.calc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}.calc-summary>div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0} /* subgrid: the figures line up across cards when a title wraps */
+@media(max-width:1100px){.calc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.calc-summary{grid-template-columns:minmax(0,1fr)}}
+.calc-notes{font-size:15px;color:var(--muted);margin:0 0 16px}.calc-notes p{margin:0 0 8px;max-width:46rem}.calc-where{background:var(--ground);border-radius:8px;padding:12px 14px;margin-bottom:12px}.calc-where p{margin:0}
+.calc-summary dt{font-weight:600}.calc-summary dt .i{margin-right:6px;stroke-width:2.5}.calc-i{color:var(--muted)}.calc-i-up{color:var(--blue)}.calc-i-down{color:#b35900}
+.calc-summary dd{margin:0}
+.calc-delta{display:block;margin:0;font-size:15px;font-weight:600;color:var(--muted)}.calc-delta:empty{display:none}.calc-delta.calc-up{color:var(--blue)}.calc-delta.calc-down{color:#b35900}.calc-field input.calc-up{border-color:var(--blue)}.calc-field input.calc-down{border-color:#b35900}
+.calc-math .calc-up{color:var(--blue)}.calc-math .calc-down{color:#b35900}
+.calc-view{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 20px}.calc-view legend{font-weight:600;padding:0;margin-bottom:4px;float:left;width:100%}.calc-view label{display:flex;gap:6px;align-items:center}
+.calc-students{margin-bottom:16px}.calc-students thead th:not(:first-child){white-space:nowrap}
+.calc-balance{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 32px}
+.calc-summary dd>span:first-child{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+#calc-rows td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#calc-rows td:nth-child(2){text-align:left}
+.calc-sort{font:inherit;font-size:16px;line-height:20px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--blue);cursor:pointer;text-align:left}
+.calc-table th,.calc-table td{padding-right:12px}.calc-table :is(th,td):last-child{padding-right:8px}.calc-table th{vertical-align:bottom}.calc-table th:nth-child(n+3),.calc-table th:nth-child(n+3) .calc-sort{text-align:right}
+:is(.calc-table,.calc-ex) :is(thead th:first-child,tbody th){position:sticky;left:0;z-index:1;background:var(--white);box-shadow:inset -1px 0 var(--line)} /* the district stays in view while the numbers scroll sideways on a phone */
+@media(max-width:640px){:is(.calc-table,.calc-ex) tbody th{font-size:14px;line-height:1.3;min-width:6.5em;max-width:8em}}
+@media(max-width:640px){.calc-ex tbody th{max-width:9.5em}}
+.calc-table :is(th,td):nth-child(2){padding-left:12px} /* clear of the pinned column's line */
+[aria-sort=ascending] .calc-sort::after{content:" ▲"/""}
+[aria-sort=descending] .calc-sort::after{content:" ▼"/""}
+#calc-rows .calc-up{background:#e8f1fa;color:var(--deep)}
+#calc-rows .calc-down{background:#fdebdc;color:#7a3300}
+.calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
+.calc-math .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
+.calc-fn{text-decoration:none;font-weight:700;padding:0 4px}.calc-note{margin-top:12px}
+.calc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}.calc-filter label{font-weight:600}
+.calc-filter input{font:inherit;width:min(18em,100%);min-height:44px;padding:4px 8px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+.calc-filter input:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--focus)}
+.calc-error{margin:0;font-size:15px;font-weight:600;color:#a4262c}
+.calc-error:empty{display:none}
+.calc-field input[aria-invalid]{border-color:#a4262c}
+.calc-why{font-size:16px;margin:0 0 20px;border-top:1px solid #e3e8ea}.calc-why summary{cursor:pointer;padding:10px 0;line-height:24px;font-weight:500;color:var(--muted)} /* 44px target, the browser's arrow as on chart notes */
+.calc-why[open] summary{margin-bottom:4px}

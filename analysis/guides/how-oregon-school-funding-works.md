@@ -92,6 +92,9 @@ Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estim
 
 <!-- site: visual formula-worked-example -->
 
+The [formula calculator](/tools/formula-calculator/) reruns this estimate for every district with other weights, at
+the same total, as our own illustrative calculation.
+
 Because local revenue is subtracted [SRC:legislature/ors/ors327.html], step 4 turns to what a district can raise
 locally and keep.
 
