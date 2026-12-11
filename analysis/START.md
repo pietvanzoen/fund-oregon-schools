@@ -1,9 +1,9 @@
-# Oregon K-12 funding: the research archive
+# Oregon school funding, explained
 
 *Following the money behind Oregon's schools.*
 
-This archive follows Oregon's public school money step by step: where it comes from, how much the state sets, how
-it's shared and what it's meant to buy. Every fact links to the document behind it, with a focus on the 2027-29 budget.
+Oregon Ed Trail explains in plain words how Oregon pays for its public schools and who decides. Every fact links to
+the document it comes from, and [tools](/tools/) help you explore what could change.
 
 New to Oregon school funding? Start with `guides/how-oregon-school-funding-works.md`.
 
