@@ -1708,7 +1708,8 @@ The tables below show one district's students with extra weight, then work it th
   Object.assign(t, {
     sourceFile: "site-11ty/src/_data/archive.js",
     seo: "Tools for exploring Oregon school funding",
-    description: "Calculators built on the archive's data, each labelled as our own calculation.",
+    description:
+      "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
   });
   pages.push(t);
 }
@@ -2518,7 +2519,7 @@ export default {
     title: home.title,
     hero: home.hero,
     description:
-      "Primary documents and cited analysis on Oregon K-12 school funding: how much the state spends, how it's shared and what it buys, for the 2027-29 budget.",
+      "Oregon school funding in plain words: where the money comes from, how it's shared, who decides and how to check each fact.",
     html: home.html,
     meta: home.meta,
     cards: Object.fromEntries(
