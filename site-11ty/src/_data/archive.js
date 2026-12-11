@@ -1659,7 +1659,8 @@ The tables below show one district's students with extra weight, then work it th
   Object.assign(t, {
     sourceFile: "site-11ty/src/_data/archive.js",
     seo: "Tools for exploring Oregon school funding",
-    description: "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
+    description:
+      "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
   });
   pages.push(t);
 }
