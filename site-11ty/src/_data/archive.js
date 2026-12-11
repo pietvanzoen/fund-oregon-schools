@@ -1460,6 +1460,15 @@ const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
     [...glossaryAll].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" })),
     (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
   );
+  // The line under a term (#414): its tooltip without the "ADM: average daily membership," the title already shows,
+  // else the start of its definition
+  const re = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const listLine = (g) => {
+    const lead = new RegExp(`^(${re(g.term)}:\\s*)?(${re(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i");
+    const cut = (x) => (termTitle(g) !== g.term ? x.replace(lead, "") : x);
+    const t = cut(g.tooltip) || cut(clip(plain(g.definition), 160));
+    return t[0].toUpperCase() + t.slice(1);
+  };
   const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
   const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
   glossaryPage.body =
@@ -1480,7 +1489,7 @@ const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
           ]
             .map(
               (g) =>
-                `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a>${g.tooltip ? `<p>${esc(g.tooltip)}</p>` : ""}</li>`,
+                `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a><p>${esc(listLine(g))}</p></li>`,
             )
             .join("")}</ul><p class="to-top"><a href="#content">Back to top</a></p></section>`,
       )
