@@ -50,26 +50,30 @@ The 2027 session begins Jan. 19, 2027 [SRC:legislature/ors/ors171.html]
 [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4]. It may run at most 160 calendar days, to June 27,
 2027, unless two-thirds of the members of each chamber extend it
 [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].
-The budget is written by the Joint Committee on Ways and Means, which has a Senate and a House co-chair and seven
-subcommittees [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]
-[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6]. In 2025 the school budget went through it in four stages.
+The budget is written by the Joint Committee on Ways and Means. In 2025 it had a Senate and a House co-chair and
+seven subcommittees [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1]
+[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6]. That year the school budget moved through it like this.
 
 - **A framework.** On March 19, 2025, the co-chairs released a budget framework built on the March forecast
   [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1] [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7].
-  It fully funded the Governor's request of $11.4 billion for the State School Fund, assuming new oversight and
-  accountability measures passed [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1].
+  It fully funded the Governor's request of $11.4 billion for the State School Fund, assuming oversight and
+  accountability measures were adopted [SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1].
 - **Hearings.** The Education Subcommittee heard testimony on the State School Fund bill, Senate Bill 5516, on
-  March 27 [SRC:legislature/olis/2025R1/recordinglog_jwmed_2025-03-27.pdf p.1]. The full committee held community
-  hearings in six cities from March 22 to April 25 [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6].
-- **A work session.** On May 28 the subcommittee held a work session, the meeting where a committee votes on
-  amendments and on sending a bill on. Legislative Fiscal Office staff recommended an amount, members put it into the
-  bill by amendment, and they sent the bill to the full committee with a "do pass" recommendation
+  March 27 [SRC:legislature/olis/2025R1/recordinglog_jwmed_2025-03-27.pdf p.1]. The full committee also held
+  community hearings on the whole budget in six cities from March 22 to April 25
+  [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6].
+- **A work session.** On May 28 the subcommittee took up the bill again. Legislative Fiscal Office staff recommended
+  an amount and set out motions to write it into the bill by amendment and send the bill to the full committee
   [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3]
-  [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.4]. The full committee then sent it to the Senate
-  and House floors [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2].
-- **Rebalancing.** The General Fund and Lottery amounts are typically rebalanced at the end, in end-of-session bills,
-  to reflect the May forecast [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3]. In 2025 the whole
-  budget plan was rebalanced in the session's last few weeks [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7].
+  [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.4]. The bill advanced from the subcommittee that
+  day [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1]. The Senate passed it June 5 and the House June 16
+  [SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.2].
+- **Rebalancing.** The staff memo says General Fund and Lottery amounts are typically rebalanced at the end, to
+  reflect both the May forecast and other uses of Lottery Funds, with any needed changes made in end-of-session bills
+  [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3]. In 2025 the whole budget plan was rebalanced
+  in the session's last few weeks [SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.7]. The State School Fund's
+  General Fund and Lottery amounts in the final bill are the ones staff recommended in May
+  [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3] [SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.1].
 
 The 2027 deadlines weren't set as of September 2026. Based on 2025, an explainer by the Oregon Public Defense
 Commission expects fiscal decisions in April and May and final votes in June
