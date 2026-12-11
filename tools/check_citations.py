@@ -88,6 +88,8 @@ QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
+# A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_data/archive.js)
+TOPIC_GROUPS = ("How much", "How it's shared", "What it buys")
 SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")  # no longer used: guides write their own step text
 TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topics/<slug>.md#anchor) in a guide
 # A figure in a guide step: a dollar amount ($11.36 billion, $4,500) or a percentage (0.38%, 12%).
@@ -253,7 +255,9 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description"}, errors, warnings)
+                    check_front_matter(rel, meta, body, {"summary", "description", "group"}, errors, warnings)
+                    if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
+                        errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
                 elif os.path.dirname(full) == os.path.join(ANALYSIS, "people"):
                     check_front_matter(rel, meta, body, {"description"}, errors, warnings)

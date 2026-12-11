@@ -101,3 +101,4 @@ The concrete signal that should reopen this.
 | [2026-12-10](20261210-0004-node-tests-for-site-functional-cores.md) | A page script's functional core gets node:test cases in site-11ty/test/; the page script stays a thin shell |
 | [2026-12-10](20261210-1924-one-icon-per-meaning.md) | One icon per meaning, beside its word; none for stances, ratings or judgements; option kinds and status are text pills |
 | [2026-12-10](20261210-2213-link-preview-cards-at-build-time.md) | Every page gets its own link-preview card (kind and title), drawn at build time with Satori and resvg |
+| [2026-12-10](20261210-2250-list-pages-grouped-and-jump-links.md) | Topics are grouped by the home page's three questions, the glossary by letter, and long list pages get jump links; sources get a text filter |

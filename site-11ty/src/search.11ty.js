@@ -27,7 +27,7 @@ export function render() {
 <div id="search-none" class="box no-results" hidden>
 <p>Nothing on this site matches that. Check the spelling, try a shorter word, or browse the <a href="/topics/">topic list</a> and <a href="/who-decides/">Who decides</a>.</p>
 </div>
-<p class="search-docs">Looking for an original document? Search finds pages on this site. The documents themselves are listed under each topic's <strong>What the documents say</strong>.</p>`;
+<p class="search-docs">Looking for an original document? Search finds pages on this site. Every archived document is listed on <a href="/sources/">Sources</a>, and each topic lists its own under <strong>What the documents say</strong>.</p>`;
   return layout({
     url: "/search/",
     title: "Search",

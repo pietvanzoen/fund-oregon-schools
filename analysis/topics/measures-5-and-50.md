@@ -7,6 +7,7 @@ description: >
 summary: >
   Measures 5 (1990) and 50 (1997) capped property taxes, so schools' operating money comes mainly from the state. A
   district can add a local option levy, an extra property tax, but levy money above a cap lowers its state grant.
+group: How it's shared
 ---
 # Measures 5 and 50: why school funding is a state decision
 

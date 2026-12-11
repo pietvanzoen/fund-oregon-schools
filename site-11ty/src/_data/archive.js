@@ -205,8 +205,28 @@ for (const f of topicFiles) {
     text,
     seo: data.title?.trim(),
     description: data.description?.trim(),
+    group: String(data.group || "").trim(),
   };
 }
+// Topics are grouped by the home page's three questions, from each topic's `group` front matter
+const TOPIC_GROUPS = {
+  "How much": "The State School Fund against the state's own estimates of need.",
+  "How it's shared": "The funding formula, its weights and caps.",
+  "What it buys": "Results, outcome targets and accountability.",
+};
+for (const f of topicFiles)
+  if (!(entities[`topic:${f.slice(0, -3)}`].group in TOPIC_GROUPS))
+    throw new Error(
+      `topics/${f}: front matter needs \`group:\` set to one of: ${Object.keys(TOPIC_GROUPS).join("; ")}`,
+    );
+// Topic ids in the order the topic list shows them: by group, then by title without a leading "The"
+const bare = (id) => entities[id].title.replace(/^The /, "");
+const topicOrder = Object.keys(TOPIC_GROUPS).flatMap((g) =>
+  topicFiles
+    .map((f) => `topic:${f.slice(0, -3)}`)
+    .filter((id) => entities[id].group === g)
+    .sort((a, b) => bare(a).localeCompare(bare(b))),
+);
 // Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)
 const guideFiles = fs
   .readdirSync(path.join(ROOT, "analysis/guides"))
@@ -1434,13 +1454,38 @@ for (const g of glossaryAll) {
   pages.push(p);
 }
 const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
-glossaryPage.body = `<ul class="box glossary-list">${[...glossaryAll]
-  .sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }))
-  .map(
-    (g) =>
-      `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a>${g.tooltip ? `<p>${esc(g.tooltip)}</p>` : ""}</li>`,
-  )
-  .join("")}</ul>`;
+{
+  // One box per first letter (digits under #), with an A-Z bar; a letter with no terms shows greyed, not linked
+  const byLetter = Object.groupBy(
+    [...glossaryAll].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" })),
+    (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
+  );
+  const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
+  glossaryPage.body =
+    `<p>${glossaryAll.length} terms and abbreviations. Pick a letter to jump to it.</p>` +
+    `<nav class="az" aria-label="Glossary by letter"><ul>${letters
+      .map((l) =>
+        byLetter[l]
+          ? `<li><a href="#${id(l)}">${l === "#" ? '#<span class="vh"> Numbers</span>' : l}</a></li>`
+          : `<li aria-hidden="true"><span>${l}</span></li>`,
+      )
+      .join("")}</ul></nav>` +
+    letters
+      .filter((l) => byLetter[l])
+      .map(
+        (l) =>
+          `<section class="box letter" aria-labelledby="${id(l)}"><h2 id="${id(l)}">${l === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : l}</h2><ul class="glossary-list">${byLetter[
+            l
+          ]
+            .map(
+              (g) =>
+                `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a>${g.tooltip ? `<p>${esc(g.tooltip)}</p>` : ""}</li>`,
+            )
+            .join("")}</ul><p class="to-top"><a href="#content">Back to top</a></p></section>`,
+      )
+      .join("");
+}
 glossaryPage.sourceFile = "analysis/glossary.csv";
 Object.assign(glossaryPage, {
   seo: "Glossary of Oregon school funding terms",
@@ -1468,20 +1513,15 @@ for (const v of Object.values(visuals)) {
   Object.assign(p, { description: v.description, sourceFile: `analysis/visuals/${v.id}.json`, boxes: true });
   pages.push(p);
 }
+// The list is filled once backlinks are known: each visual under the first page that shows it (see below)
+const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
 {
-  const p = new Page("visuals", "/visuals/", "Charts and diagrams");
-  p.body = `<ul class="topic-list box">${Object.values(visuals)
-    .map((v) => {
-      p.card(`visual:${v.id}`, entities[`visual:${v.id}`]);
-      return `<li><a class="list-link" href="/visuals/${v.id}/" data-card="visual:${v.id}">${esc(v.title)}</a><p>${esc(v.description)}</p></li>`;
-    })
-    .join("")}</ul>`;
-  Object.assign(p, {
+  Object.assign(visualsPage, {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",
     description: "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
   });
-  pages.push(p);
+  pages.push(visualsPage);
 }
 
 // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -1695,13 +1735,19 @@ for (const f of guideFiles) {
 
 // Topics: the list the old placeholder home page held, now its own page
 const topicsPage = new Page("topics", "/topics/", "Topics");
-topicsPage.body = `<ul class="topic-list box">${topicFiles
-  .map((f) => {
-    const e = entities[`topic:${f.slice(0, -3)}`];
-    topicsPage.card(`topic:${f.slice(0, -3)}`, e);
-    return `<li><a class="list-link" href="${e.url}" data-card="topic:${f.slice(0, -3)}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p></li>`;
-  })
-  .join("")}</ul>`;
+topicsPage.body = Object.entries(TOPIC_GROUPS)
+  .map(
+    ([group, lede]) =>
+      `<h2>${esc(group)}</h2><p class="list-lede">${esc(lede)}</p><ul class="topic-list box">${topicOrder
+        .filter((id) => entities[id].group === group)
+        .map((id) => {
+          const e = entities[id];
+          topicsPage.card(id, e);
+          return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p></li>`;
+        })
+        .join("")}</ul>`,
+  )
+  .join("");
 topicsPage.sourceFile = "analysis/topics";
 Object.assign(topicsPage, {
   seo: "Oregon K-12 funding topics",
@@ -2057,17 +2103,23 @@ ${mdTable(
     groups[g].push(p);
   }
   const li = (t) => `<li>${t}</li>`;
+  // Newest first within each publisher; a document with no date goes last
+  const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
+  const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
+  const when = (d) => (d.length === 10 ? apDate(d) : d.length === 7 ? apMonth(d) : d);
   const html = [
-    `<p>Every document the analysis cites. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
+    `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
+    `<p class="list-filter" hidden><label for="list-filter">Filter documents and news</label><input id="list-filter" type="search" autocomplete="off" aria-describedby="list-filter-n"><span id="list-filter-n" class="list-filter-n" aria-live="polite"></span></p>`,
   ];
   for (const top of Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) {
     const name = SECTION_NAMES[top] || top;
     html.push(
       `<h2>${esc(name)}</h2><ul class="source-list">${groups[top]
+        .sort(newest)
         .map((p) => {
           const r = manifest[p];
           return li(
-            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong> · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
+            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${when(date(p))}` : ""} · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
           );
         })
         .join("")}</ul>`,
@@ -2080,7 +2132,7 @@ ${mdTable(
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .map((r) =>
         li(
-          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${esc(r.date || "")}<br>${esc(r.summary || "")}`,
+          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${when(r.date || "")}<br>${esc(r.summary || "")}`,
         ),
       )
       .join("")}</ul>`,
@@ -2094,6 +2146,7 @@ ${mdTable(
     sourceFile: ["sources/_manifest.jsonl", "sources/news/index.jsonl"],
     boxes: true,
     seo: "Primary sources",
+    script: "list-filter",
     description:
       "Every document in the Oregon K-12 funding archive: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
   });
@@ -2112,10 +2165,14 @@ listPage(
   "/updates/",
   "What's new",
   "New research, data and corrections in this archive, newest first. Each entry says what changed for readers, links to it and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
-    updatesSorted
-      .filter((r) => r.kind !== "site")
-      .map(updateItem)
-      .join("\n") +
+    Object.entries(
+      Object.groupBy(
+        updatesSorted.filter((r) => r.kind !== "site"),
+        (r) => apMonth(r.date),
+      ),
+    )
+      .map(([month, rows]) => `## ${month}\n\n${rows.map(updateItem).join("\n")}`)
+      .join("\n\n") +
     "\n\n## Site changes\n\n" +
     updatesSorted
       .filter((r) => r.kind === "site")
@@ -2143,6 +2200,9 @@ listPage(
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
 }
 
+// List pages long enough to need the "On this page" box that topics and guides have
+const LIST_TOC = new Set(["decisions", "sources", "questions", "timeline", "updates"]);
+
 // Backlinks: every page that links to or first-mentions an entity
 const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
 for (const p of pages) p.backlinks = [];
@@ -2150,6 +2210,35 @@ for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byI
 // The home page is built last, from START.md, so its visuals are found here
 for (const [, id] of read("analysis/START.md").matchAll(/<!-- site: visual ([\w-]+) -->/g))
   byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
+
+// Charts and diagrams, grouped under the first page that shows or links to each: topics in list order, then guides, then other pages
+{
+  const rank = (b) => {
+    const i = topicOrder.indexOf(b.id);
+    return i >= 0 ? i : b.id.startsWith("guide:") ? 100 : 200;
+  };
+  const groups = new Map();
+  for (const v of Object.values(visuals)) {
+    const home = byId[`visual:${v.id}`].backlinks
+      .filter((b) => b.id !== "visuals")
+      .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))[0];
+    const key = home ? home.url : "";
+    if (!groups.has(key)) groups.set(key, { home, rank: home ? rank(home) : 300, items: [] });
+    visualsPage.card(`visual:${v.id}`, entities[`visual:${v.id}`]);
+    groups
+      .get(key)
+      .items.push(
+        `<li><a class="list-link" href="/visuals/${v.id}/" data-card="visual:${v.id}">${esc(v.title)}</a><p>${esc(v.description)}</p></li>`,
+      );
+  }
+  visualsPage.body = [...groups.values()]
+    .sort((a, b) => a.rank - b.rank || (a.home?.title || "").localeCompare(b.home?.title || ""))
+    .map(
+      (g) =>
+        `<h2>${g.home ? `On <a href="${g.home.url}">${esc(g.home.title)}</a>` : "Not on a page yet"}</h2><ul class="topic-list box">${g.items.join("")}</ul>`,
+    )
+    .join("");
+}
 
 for (const p of pages) {
   // The layout draws the title, so the Markdown H1 goes; the person card takes the placeholder
@@ -2164,7 +2253,12 @@ for (const p of pages) {
     let id = set ? set[1] : slug(inner);
     for (let k = 1; slugs.has(id); k++) id = `${set ? set[1] : slug(inner)}_${k}`;
     slugs.add(id);
-    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || inner.replace(/<[^>]+>/g, "")]);
+    // the box escapes its labels, so a heading's text is unescaped here ("Governor's", not "Governor&#39;s")
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c))
+      .replace(/&(amp|quot|lt|gt);/g, (_, e) => ({ amp: "&", quot: '"', lt: "<", gt: ">" })[e]);
+    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || text]);
     return `<h${n} id="${id}">${inner}</h${n}>`;
   });
   if (p.id.startsWith("topic:")) {
@@ -2192,7 +2286,7 @@ for (const p of pages) {
   }
   p.aside = "";
   const walk = p.id.startsWith("guide:");
-  if ((p.id.startsWith("topic:") || walk) && heads.length > 1)
+  if ((p.id.startsWith("topic:") || walk || LIST_TOC.has(p.id)) && heads.length > 1)
     p.aside += `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul></nav>`;
   if (p.backlinks.length)
     p.aside += `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2><ul class="side-list">${p.backlinks

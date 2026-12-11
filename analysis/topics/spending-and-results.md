@@ -7,6 +7,7 @@ description: >
 summary: >
   Oregon's day-to-day school spending per student rose about 80% from 2013, a low year, to 2023, before inflation.
   Most of the rise was pay and benefits. After inflation, by our estimate, the rise is about half as large.
+group: What it buys
 ---
 # Spending rose, results fell? Checking the spending and staffing figures
 
