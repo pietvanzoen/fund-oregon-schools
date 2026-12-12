@@ -1644,6 +1644,19 @@ The results are our own illustrative calculation, not department figures. Studen
     `<p><strong>Reduced funding</strong> is also a cost: if the state spent this much more, on top of the formula, no district would get less than the department's estimate.</p>` +
     `<p><strong>Per weighted student</strong> spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</p>` +
     `<p>Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p></div>` +
+    `<h2>Who gains and loses</h2>` +
+    p.render(
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student (with an even number of districts, the average of the middle two). Counts include changes of $1 or more.`,
+      "tools/formula-calculator",
+    ) +
+    groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
+    groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
+    p
+      .render(
+        `A district's locale comes from the locales of its schools, weighted by enrollment, not from its land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p class="calc-hint">') +
     `<h2>District by district</h2>` +
     p
       .render(
@@ -1660,19 +1673,6 @@ The results are our own illustrative calculation, not department figures. Studen
         "tools/formula-calculator",
       )
       .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
-    `<h2>Who gains and loses</h2>` +
-    p.render(
-      `The table's changes, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student (with an even number of districts, the average of the middle two). Counts include changes of $1 or more.`,
-      "tools/formula-calculator",
-    ) +
-    groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
-    groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
-    p
-      .render(
-        `A district's locale comes from the locales of its schools, weighted by enrollment, not from its land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
-        "tools/formula-calculator",
-      )
-      .replace("<p>", '<p class="calc-hint">') +
     `<h2>The math</h2>` +
     p.render(
       `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
