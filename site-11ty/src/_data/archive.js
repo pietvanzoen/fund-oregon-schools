@@ -665,6 +665,15 @@ function lineHtml(v, here) {
         `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(barMoney(rows[j][ends[j]]))}</span></span></span>`,
     )
     .join("");
+  // on a phone the names go in a key under the plot instead, so the plot gets the full width; each
+  // last value names its year, since it no longer sits at its line's end
+  const legend = rows
+    .map(
+      (rs, j) =>
+        `<span class="viz-line-item"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
+        `<span><b>${esc(v.series[j].label)}</b> <span class="viz-line-v">${esc(barMoney(rs[ends[j]]))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
+    )
+    .join("");
   // a first value sits about 6-22px above its point; it's left out where it would cover another line's first point
   const firstY = (j) => (Y(rows[j][firsts[j]]) / 100) * LINE_H;
   const startLabels = spread(
@@ -679,12 +688,23 @@ function lineHtml(v, here) {
         `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(firsts[j]).toFixed(2)}%">${esc(barMoney(rows[j][firsts[j]]))}</span>`,
     )
     .join("");
-  // x labels: all when there's room; first, last and up to two between at article width; first and last on a phone
-  const every = Math.ceil((n - 1) / 3);
+  // x labels: at most about 11 at any width (every stride-th, none crowding
+  // the first or last, which sit flush with the plot's edges); first, last and up to two
+  // between at article width; first and last on a phone. Every point keeps its tick
+  const stride = Math.ceil((n - 1) / 12);
+  const every = stride * Math.ceil((n - 1) / 3 / stride);
   const xs = v.x
     .map((x, i) => {
       const cls =
-        i === 0 ? " viz-line-x-first" : i === n - 1 ? " viz-line-x-last" : i % every ? " viz-line-x-minor" : "";
+        i === 0
+          ? " viz-line-x-first"
+          : i === n - 1
+            ? " viz-line-x-last"
+            : i % stride || i < stride * 1.5 || n - 1 - i < stride * 1.5
+              ? " viz-line-x-tick"
+              : i % every
+                ? " viz-line-x-minor"
+                : "";
       return `<span class="viz-line-x${cls}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
     })
     .join("");
@@ -727,7 +747,7 @@ function lineHtml(v, here) {
     `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
-    `<div class="viz-line-xs" aria-hidden="true">${xs}</div></div>` +
+    `<div class="viz-line-xs" aria-hidden="true">${xs}</div><div class="viz-line-legend" aria-hidden="true">${legend}</div></div>` +
     (here
       ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
       : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
