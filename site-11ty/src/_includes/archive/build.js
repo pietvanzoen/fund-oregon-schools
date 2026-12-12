@@ -1,7 +1,7 @@
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
 import { people, profiles, topicFiles } from "./data.js";
-import { entities } from "./entities.js";
+import { ctx, entities } from "./entities.js";
 import { finish } from "./finish.js";
 import { glossaryPages } from "./pages/glossary.js";
 import { guidePages } from "./pages/guides.js";
@@ -27,7 +27,7 @@ export const BUILDERS = [
 export function build() {
   const pages = [];
   for (const b of BUILDERS) b(pages);
-  finish(pages);
+  finish(ctx, pages);
 
   const home = buildHome();
 

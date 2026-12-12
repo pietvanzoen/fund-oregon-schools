@@ -3,8 +3,7 @@
 import { esc, scrollTables } from "../../assets/html.js";
 import { icon } from "../icons.js";
 import { REPO } from "../site.js";
-import { start, visuals } from "./data.js";
-import { ctx, entities, termCard, termTitle, topicOrder } from "./entities.js";
+import { termCard, termTitle } from "./entities.js";
 import { slug, termSlug } from "./format.js";
 import { pageIcon, pageMeta } from "./page.js";
 
@@ -19,7 +18,8 @@ const SECTIONS = {
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
 };
 
-export function finish(pages) {
+export function finish(ctx, pages) {
+  const { entities, start, topicOrder, visuals } = ctx;
   // Backlinks: every page that links to or first-mentions an entity
   const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
   for (const p of pages) p.backlinks = [];
