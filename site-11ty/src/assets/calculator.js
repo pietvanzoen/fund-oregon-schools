@@ -5,12 +5,19 @@ import {
   balanceHtml,
   countText,
   exampleHtml,
+  groupHtml,
+  groups,
+  LOCALE_NAMES,
+  localeOf,
   nextSort,
   perStudentNote,
+  range,
   readWeights,
   rowHtml,
+  SIZE_NAMES,
   shown,
   signed,
+  sizeOf,
   spoken,
   studentsHtml,
   summarize,
@@ -29,6 +36,8 @@ let said;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = calculate(model, model.weights);
 const students = Object.fromEntries(KEYS.map((k) => [k, model.districts.reduce((t, d) => t + d.counts.cur[k], 0)]));
+const bySize = model.districts.map((d) => sizeOf(d.admr));
+const byLocale = model.districts.map((d) => localeOf(d.locale));
 const setTone = (el, tone) => {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
@@ -47,7 +56,7 @@ function update(shout = false) {
     } else if (shout) {
       $(`w-${k}`).setAttribute("aria-invalid", "true");
       $(`w-${k}-error`).textContent =
-        `Enter a number from 0 to 3. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+        `Enter a number from ${range(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
     }
   }
   const r = calculate(model, weights);
@@ -77,6 +86,8 @@ function update(shout = false) {
   said = setTimeout(() => {
     $("calc-say").textContent = spoken(s);
   }, 600);
+  $("calc-by-size").innerHTML = groupHtml(groups(r.rows, bySize, SIZE_NAMES));
+  $("calc-by-locale").innerHTML = groupHtml(groups(r.rows, byLocale, LOCALE_NAMES));
   const id = $("calc-ex").value;
   $("calc-ex-students").innerHTML = studentsHtml(
     model.districts.find((d) => d.id === id),

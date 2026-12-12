@@ -9,9 +9,13 @@ export const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−
 export const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// values: each box's number (NaN when empty); a box outside 0 to 3 keeps current law's weight and is named
+// each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
+export const range = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
+
+// values: each box's number (NaN when empty); a box outside its range keeps current law's weight and is named
 export function readWeights(values, law) {
-  const invalid = Object.keys(law).filter((k) => !(Number.isFinite(values[k]) && values[k] >= 0 && values[k] <= 3));
+  const ok = (k) => Number.isFinite(values[k]) && values[k] >= range(k)[0] && values[k] <= range(k)[1];
+  const invalid = Object.keys(law).filter((k) => !ok(k));
   const weights = Object.fromEntries(Object.keys(law).map((k) => [k, invalid.includes(k) ? law[k] : values[k]]));
   return { weights, invalid };
 }
@@ -155,6 +159,7 @@ export const LABELS = {
   el: "English learners",
   poverty: "Poverty",
   pregnant_parenting: "Pregnant and parenting",
+  small: "Small school corrections, in ADMw",
 };
 
 // One district's students with extra weight, both years, and the weights in use
@@ -163,5 +168,50 @@ export const studentsHtml = (d, weights) =>
     .map(
       ([k, label]) =>
         `<tr><th scope="row">${label}</th><td>${d.counts.cur[k].toFixed(2)}</td><td>${d.counts.prior[k].toFixed(2)}</td><td>${weightText(weights[k])}</td></tr>`,
+    )
+    .join("");
+
+// "Who gains and loses": districts by size (ADMr, 2026-27) and by NCES locale type
+const SIZES = [
+  [250, "Under 250"],
+  [1000, "250 to 999"],
+  [5000, "1,000 to 4,999"],
+  [20000, "5,000 to 19,999"],
+  [Infinity, "20,000 or more"],
+];
+export const SIZE_NAMES = SIZES.map(([, name]) => name);
+export const sizeOf = (admr) => SIZES.find(([max]) => admr < max)[1];
+export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
+// NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
+export const localeOf = (code) => LOCALE_NAMES[Math.floor(code / 10) - 1];
+
+const median = (list) => {
+  const s = [...list].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+// rows: calculate()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
+export function groups(rows, groupOf, names) {
+  return names
+    .map((name) => {
+      const g = rows.filter((_, i) => groupOf[i] === name);
+      return {
+        name,
+        n: g.length,
+        up: g.filter((x) => x.change >= 1).length,
+        down: g.filter((x) => x.change <= -1).length,
+        total: g.reduce((t, x) => t + x.change, 0),
+        median: g.length ? median(g.map((x) => x.perWeighted)) : 0,
+      };
+    })
+    .filter((x) => x.n);
+}
+
+export const groupHtml = (list) =>
+  list
+    .map(
+      (x) =>
+        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td${tone(x.total)}>${signed(x.total)}</td><td${tone(x.median)}>${signed(x.median)}</td></tr>`,
     )
     .join("");
