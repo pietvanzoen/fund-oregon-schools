@@ -267,9 +267,11 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-legend{display:none}
 @media(max-width:640px){.viz-line-wrap{padding-right:0}.viz-line-ends{display:none}.viz-line-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}.viz-line-item{display:flex;gap:6px;align-items:flex-start}.viz-line-item b{font-weight:600}} /* phone: names in a key under the plot, so the plot gets the full width */
 .viz-line-evs{position:relative;font-size:13px;line-height:18px;color:var(--ink)}
-.viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;border-left:1px dashed var(--muted);white-space:nowrap;line-height:18px}
-.viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;border-left:0;border-right:1px dashed var(--muted)}
-.viz-line-evline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted)}
+/* marker lines are a 1px dashed gradient, not a dashed border: iOS Safari dropped a dashed border's dashes on the phone plot */
+.viz-line-wrap{--dash:repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 6px)}
+.viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;background:var(--dash) left/1px 100% no-repeat;white-space:nowrap;line-height:18px}
+.viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;background-position:right}
+.viz-line-evline{position:absolute;top:0;bottom:0;width:1px;background:var(--dash)}
 .viz-line-xs{position:relative;height:26px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .viz-line-x{position:absolute;top:0;padding-top:7px;transform:translateX(-50%);white-space:nowrap}
 .viz-line-x::before{content:"";position:absolute;top:0;left:50%;height:4px;border-left:1px solid var(--muted)}
