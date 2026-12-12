@@ -155,7 +155,7 @@ const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
 const termCard = (g) => ({
   kind: g.kind === "acronym" ? "Abbreviation" : "Term",
-  icon: "abbr",
+  icon: "term",
   title: termTitle(g),
   url: `/glossary/${termSlug(g.term)}/`,
   lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -205,8 +205,28 @@ for (const f of topicFiles) {
     text,
     seo: data.title?.trim(),
     description: data.description?.trim(),
+    group: String(data.group || "").trim(),
   };
 }
+// Topics are grouped by the home page's three questions, from each topic's `group` front matter
+const TOPIC_GROUPS = {
+  "How much": "The State School Fund against the state's own estimates of need.",
+  "How it's shared": "The funding formula, its weights and caps.",
+  "What it buys": "Results, outcome targets and accountability.",
+};
+for (const f of topicFiles)
+  if (!(entities[`topic:${f.slice(0, -3)}`].group in TOPIC_GROUPS))
+    throw new Error(
+      `topics/${f}: front matter needs \`group:\` set to one of: ${Object.keys(TOPIC_GROUPS).join("; ")}`,
+    );
+// Topic ids in the order the topic list shows them: by group, then by title without a leading "The"
+const bare = (id) => entities[id].title.replace(/^The /, "");
+const topicOrder = Object.keys(TOPIC_GROUPS).flatMap((g) =>
+  topicFiles
+    .map((f) => `topic:${f.slice(0, -3)}`)
+    .filter((id) => entities[id].group === g)
+    .sort((a, b) => bare(a).localeCompare(bare(b))),
+);
 // Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)
 const guideFiles = fs
   .readdirSync(path.join(ROOT, "analysis/guides"))
@@ -217,7 +237,7 @@ for (const f of guideFiles) {
   const summary = String(data.summary || "").trim();
   entities[`guide:${f.slice(0, -3)}`] = {
     kind: "Guide",
-    icon: "topic",
+    icon: "guide",
     title: (text.match(/^# (.+)$/m)?.[1] ?? f).trim(),
     url: `/guides/${f.slice(0, -3)}/`,
     lines: [summary],
@@ -235,7 +255,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
     g.kind === "acronym"
       ? {
           kind: "Abbreviation",
-          icon: "abbr",
+          icon: "term",
           title: g.full_name || g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip],
@@ -244,7 +264,7 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
         }
       : {
           kind: "Term",
-          icon: "abbr",
+          icon: "term",
           title: g.term,
           url: `/glossary/${termSlug(g.term)}/`,
           lines: [g.tooltip || clip(plain(g.definition), 160)],
@@ -268,7 +288,7 @@ const visuals = Object.fromEntries(
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
     kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
-    icon: "calc",
+    icon: v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart",
     title: v.title,
     url: `/visuals/${v.id}/`,
     lines: [v.description],
@@ -1141,7 +1161,7 @@ class Page {
         title: "",
         lines: [],
         items: cards.map(({ kind, title, url, lines, pages, also }) => ({ kind, title, url, lines, pages, also })),
-        icon: same ? cards[0].icon : "doc",
+        icon: same ? cards[0].icon : "stack",
         cls: same ? cards[0].cls : "src",
         count: cards.length,
         label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
@@ -1287,7 +1307,21 @@ function numberTiles(text) {
   });
 }
 
+// A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary);
+// lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
+const PAGE_ICON = {
+  glossary: "term",
+  questions: "question",
+  decisions: "decision",
+  guides: "guide",
+  visuals: "chart",
+  who: "person",
+  tool: "calc",
+};
+const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+
 // The topic file's sections as cards; ids stay the same, headings say what each one is
+
 const SECTIONS = {
   analysis: ["box-analysis", "think", "Our analysis", "Our interpretation, not a source"],
   "what-the-sources-say": ["box-docs", "doc", "What the documents say"],
@@ -1420,13 +1454,47 @@ for (const g of glossaryAll) {
   pages.push(p);
 }
 const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
-glossaryPage.body = `<ul class="box glossary-list">${[...glossaryAll]
-  .sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }))
-  .map(
-    (g) =>
-      `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a>${g.tooltip ? `<p>${esc(g.tooltip)}</p>` : ""}</li>`,
-  )
-  .join("")}</ul>`;
+{
+  // One box per first letter (digits under #), with an A-Z bar; a letter with no terms shows greyed, not linked
+  const byLetter = Object.groupBy(
+    [...glossaryAll].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" })),
+    (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
+  );
+  // The line under a term (#414): its tooltip without the "ADM: average daily membership," the title already shows,
+  // else the start of its definition
+  const re = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const listLine = (g) => {
+    const lead = new RegExp(`^(${re(g.term)}:\\s*)?(${re(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i");
+    const cut = (x) => (termTitle(g) !== g.term ? x.replace(lead, "") : x);
+    const t = cut(g.tooltip) || cut(clip(plain(g.definition), 160));
+    return t[0].toUpperCase() + t.slice(1);
+  };
+  const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
+  glossaryPage.body =
+    `<p>${glossaryAll.length} terms and abbreviations. Pick a letter to jump to it.</p>` +
+    `<nav class="az" aria-label="Glossary by letter"><ul>${letters
+      .map((l) =>
+        byLetter[l]
+          ? `<li><a href="#${id(l)}">${l === "#" ? '#<span class="vh"> Numbers</span>' : l}</a></li>`
+          : `<li aria-hidden="true"><span>${l}</span></li>`,
+      )
+      .join("")}</ul></nav>` +
+    letters
+      .filter((l) => byLetter[l])
+      .map(
+        (l) =>
+          `<section class="box letter" aria-labelledby="${id(l)}"><h2 id="${id(l)}">${l === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : l}</h2><ul class="glossary-list">${byLetter[
+            l
+          ]
+            .map(
+              (g) =>
+                `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a><p>${esc(listLine(g))}</p></li>`,
+            )
+            .join("")}</ul><p class="to-top"><a href="#content">Back to top</a></p></section>`,
+      )
+      .join("");
+}
 glossaryPage.sourceFile = "analysis/glossary.csv";
 Object.assign(glossaryPage, {
   seo: "Glossary of Oregon school funding terms",
@@ -1454,20 +1522,15 @@ for (const v of Object.values(visuals)) {
   Object.assign(p, { description: v.description, sourceFile: `analysis/visuals/${v.id}.json`, boxes: true });
   pages.push(p);
 }
+// The list is filled once backlinks are known: each visual under the first page that shows it (see below)
+const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
 {
-  const p = new Page("visuals", "/visuals/", "Charts and diagrams");
-  p.body = `<ul class="topic-list box">${Object.values(visuals)
-    .map((v) => {
-      p.card(`visual:${v.id}`, entities[`visual:${v.id}`]);
-      return `<li><a class="list-link" href="/visuals/${v.id}/" data-card="visual:${v.id}">${esc(v.title)}</a><p>${esc(v.description)}</p></li>`;
-    })
-    .join("")}</ul>`;
-  Object.assign(p, {
+  Object.assign(visualsPage, {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",
     description: "Every chart and diagram on this site, each with a text version and the documents it's drawn from.",
   });
-  pages.push(p);
+  pages.push(visualsPage);
 }
 
 // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -1553,10 +1616,13 @@ The results are our own illustrative calculation, not department figures. Studen
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
     `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
-    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>. If the state spent this much more, on top of the formula, no district would get less than the department's estimate.</span></dd></div>` +
-    `<div><dt>${icon("scales", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced. Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, whose local taxes cover a change in their formula amount until it passes them. What they lose, other districts gain, and the other way round.</span><div id="calc-balance">${balanceHtml(bal.items)}</div></dd></div>` +
-    `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span id="calc-ratio-diff" class="calc-delta">Same as current law</span><span class="calc-hint">The formula's $4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>, which spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
-    `<p class="calc-hint">Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p>` +
+    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>.</span></dd></div>` +
+    `<div><dt>${icon("diff", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced.</span></dd></div>` +
+    `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span id="calc-ratio-diff" class="calc-delta">Same as current law</span><span class="calc-hint">$4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<div class="calc-notes"><div class="calc-where"><p><strong>Where the difference goes.</strong> Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, whose local taxes cover a change in their formula amount until it passes them. What they lose, other districts gain, and the other way round.</p><div id="calc-balance">${balanceHtml(bal.items)}</div></div>` +
+    `<p><strong>Reduced funding</strong> is also a cost: if the state spent this much more, on top of the formula, no district would get less than the department's estimate.</p>` +
+    `<p><strong>Per weighted student</strong> spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</p>` +
+    `<p>Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p></div>` +
     `<h2>District by district</h2>` +
     p
       .render(
@@ -1642,7 +1708,8 @@ The tables below show one district's students with extra weight, then work it th
   Object.assign(t, {
     sourceFile: "site-11ty/src/_data/archive.js",
     seo: "Tools for exploring Oregon school funding",
-    description: "Calculators built on the archive's data, each labelled as our own calculation.",
+    description:
+      "Interactive tools for exploring how Oregon school funding could change, each labelled as our own work.",
   });
   pages.push(t);
 }
@@ -1678,13 +1745,19 @@ for (const f of guideFiles) {
 
 // Topics: the list the old placeholder home page held, now its own page
 const topicsPage = new Page("topics", "/topics/", "Topics");
-topicsPage.body = `<ul class="topic-list box">${topicFiles
-  .map((f) => {
-    const e = entities[`topic:${f.slice(0, -3)}`];
-    topicsPage.card(`topic:${f.slice(0, -3)}`, e);
-    return `<li><a class="list-link" href="${e.url}" data-card="topic:${f.slice(0, -3)}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p></li>`;
-  })
-  .join("")}</ul>`;
+topicsPage.body = Object.entries(TOPIC_GROUPS)
+  .map(
+    ([group, lede]) =>
+      `<h2>${esc(group)}</h2><p class="list-lede">${esc(lede)}</p><ul class="topic-list box">${topicOrder
+        .filter((id) => entities[id].group === group)
+        .map((id) => {
+          const e = entities[id];
+          topicsPage.card(id, e);
+          return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p></li>`;
+        })
+        .join("")}</ul>`,
+  )
+  .join("");
 topicsPage.sourceFile = "analysis/topics";
 Object.assign(topicsPage, {
   seo: "Oregon K-12 funding topics",
@@ -1733,13 +1806,15 @@ const answerLinks = (a) =>
     .split(/;\s*/)
     .map((x) => `\`${x}\``)
     .join(", ");
+// A closed-set label (option kind, status) as a text pill: the word is the cue, no icon or colour
+const pill = (t) => `<span class="pill">${esc(t[0].toUpperCase() + t.slice(1))}</span>`;
 const knownSoFar = (q) => (q.status === "open" && q.answer ? ` · what's known so far: ${answerLinks(q.answer)}` : "");
 
 function questionRows(qs) {
   const status = (q) =>
     q.status === "answered" && q.answer
-      ? `answered: ${answerLinks(q.answer)}`
-      : q.status + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
+      ? `${pill("answered")} ${answerLinks(q.answer)}`
+      : pill(q.status) + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
   return mdTable(
     ["Question", "Asked by", "Needed by", "Status"],
     qs.map((q) => [q.question, q.asked_by, q.needed_by || "no date", status(q)]),
@@ -1754,7 +1829,7 @@ function questionRows(qs) {
     const d = decisions[id];
     if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
     n++;
-    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${d.status} ${d.source}`];
+    const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${pill(d.status)} ${d.source}`];
     if (d.outcome) out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
     out.push(
       "",
@@ -1765,7 +1840,7 @@ function questionRows(qs) {
         options
           .filter((o) => o.decision === id)
           .map((o) => [
-            o.kind,
+            pill(o.kind),
             o.option,
             o.proposed_by ? o.proposed_by.split(/;\s*/).map(actor).join(", ") : "—",
             o.proposed_on || "—",
@@ -2038,17 +2113,23 @@ ${mdTable(
     groups[g].push(p);
   }
   const li = (t) => `<li>${t}</li>`;
+  // Newest first within each publisher; a document with no date goes last
+  const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
+  const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
+  const when = (d) => (d.length === 10 ? apDate(d) : d.length === 7 ? apMonth(d) : d);
   const html = [
-    `<p>Every document the analysis cites. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
+    `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
+    `<p class="list-filter" hidden><label for="list-filter">Filter documents and news</label><input id="list-filter" type="search" autocomplete="off" aria-describedby="list-filter-n"><span id="list-filter-n" class="list-filter-n" aria-live="polite"></span></p>`,
   ];
   for (const top of Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) {
     const name = SECTION_NAMES[top] || top;
     html.push(
       `<h2>${esc(name)}</h2><ul class="source-list">${groups[top]
+        .sort(newest)
         .map((p) => {
           const r = manifest[p];
           return li(
-            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong> · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
+            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${when(date(p))}` : ""} · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
           );
         })
         .join("")}</ul>`,
@@ -2061,7 +2142,7 @@ ${mdTable(
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .map((r) =>
         li(
-          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${esc(r.date || "")}<br>${esc(r.summary || "")}`,
+          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${when(r.date || "")}<br>${esc(r.summary || "")}`,
         ),
       )
       .join("")}</ul>`,
@@ -2075,6 +2156,7 @@ ${mdTable(
     sourceFile: ["sources/_manifest.jsonl", "sources/news/index.jsonl"],
     boxes: true,
     seo: "Primary sources",
+    script: "list-filter",
     description:
       "Every document in the Oregon K-12 funding archive: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
   });
@@ -2093,10 +2175,14 @@ listPage(
   "/updates/",
   "What's new",
   "New research, data and corrections in this archive, newest first. Each entry says what changed for readers, links to it and to the change on GitHub. Changes to how the site looks and works are listed at the end.\n\n" +
-    updatesSorted
-      .filter((r) => r.kind !== "site")
-      .map(updateItem)
-      .join("\n") +
+    Object.entries(
+      Object.groupBy(
+        updatesSorted.filter((r) => r.kind !== "site"),
+        (r) => apMonth(r.date),
+      ),
+    )
+      .map(([month, rows]) => `## ${month}\n\n${rows.map(updateItem).join("\n")}`)
+      .join("\n\n") +
     "\n\n## Site changes\n\n" +
     updatesSorted
       .filter((r) => r.kind === "site")
@@ -2120,9 +2206,12 @@ listPage(
     srcFile: "about.md",
   });
   // The sample pills in the text get the same icons as real ones
-  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive" };
+  const ICON = { src: "doc", news: "news", der: "calc", pps: "archive", vid: "video" };
   p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
 }
+
+// List pages long enough to need the "On this page" box that topics and guides have
+const LIST_TOC = new Set(["decisions", "sources", "questions", "timeline", "updates"]);
 
 // Backlinks: every page that links to or first-mentions an entity
 const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
@@ -2131,6 +2220,35 @@ for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byI
 // The home page is built last, from START.md, so its visuals are found here
 for (const [, id] of read("analysis/START.md").matchAll(/<!-- site: visual ([\w-]+) -->/g))
   byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
+
+// Charts and diagrams, grouped under the first page that shows or links to each: topics in list order, then guides, then other pages
+{
+  const rank = (b) => {
+    const i = topicOrder.indexOf(b.id);
+    return i >= 0 ? i : b.id.startsWith("guide:") ? 100 : 200;
+  };
+  const groups = new Map();
+  for (const v of Object.values(visuals)) {
+    const home = byId[`visual:${v.id}`].backlinks
+      .filter((b) => b.id !== "visuals")
+      .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))[0];
+    const key = home ? home.url : "";
+    if (!groups.has(key)) groups.set(key, { home, rank: home ? rank(home) : 300, items: [] });
+    visualsPage.card(`visual:${v.id}`, entities[`visual:${v.id}`]);
+    groups
+      .get(key)
+      .items.push(
+        `<li><a class="list-link" href="/visuals/${v.id}/" data-card="visual:${v.id}">${esc(v.title)}</a><p>${esc(v.description)}</p></li>`,
+      );
+  }
+  visualsPage.body = [...groups.values()]
+    .sort((a, b) => a.rank - b.rank || (a.home?.title || "").localeCompare(b.home?.title || ""))
+    .map(
+      (g) =>
+        `<h2>${g.home ? `On <a href="${g.home.url}">${esc(g.home.title)}</a>` : "Not on a page yet"}</h2><ul class="topic-list box">${g.items.join("")}</ul>`,
+    )
+    .join("");
+}
 
 for (const p of pages) {
   // The layout draws the title, so the Markdown H1 goes; the person card takes the placeholder
@@ -2145,7 +2263,12 @@ for (const p of pages) {
     let id = set ? set[1] : slug(inner);
     for (let k = 1; slugs.has(id); k++) id = `${set ? set[1] : slug(inner)}_${k}`;
     slugs.add(id);
-    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || inner.replace(/<[^>]+>/g, "")]);
+    // the box escapes its labels, so a heading's text is unescaped here ("Governor's", not "Governor&#39;s")
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c))
+      .replace(/&(amp|quot|lt|gt);/g, (_, e) => ({ amp: "&", quot: '"', lt: "<", gt: ">" })[e]);
+    if (n === "2") heads.push([id, SECTIONS[id]?.[2] || text]);
     return `<h${n} id="${id}">${inner}</h${n}>`;
   });
   if (p.id.startsWith("topic:")) {
@@ -2173,14 +2296,14 @@ for (const p of pages) {
   }
   p.aside = "";
   const walk = p.id.startsWith("guide:");
-  if ((p.id.startsWith("topic:") || walk) && heads.length > 1)
+  if ((p.id.startsWith("topic:") || walk || LIST_TOC.has(p.id)) && heads.length > 1)
     p.aside += `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul></nav>`;
   if (p.backlinks.length)
     p.aside += `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2><ul class="side-list">${p.backlinks
       .sort((a, b) => a.title.localeCompare(b.title))
       .map(
         (b) =>
-          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(entities[b.id]?.icon || (b.id.startsWith("glossary:") ? "abbr" : "topic"))}<span>${esc(b.title)}</span></a></li>`,
+          `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(b.id))}<span>${esc(b.title)}</span></a></li>`,
       )
       .join("")}</ul></section>`;
   if (p.terms.size) {
@@ -2202,7 +2325,7 @@ for (const p of pages) {
     p.card(
       b.id,
       entities[b.id] ||
-        (b.term && termCard(b.term)) || { kind: "Page", icon: "topic", title: b.title, url: b.url, lines: [] },
+        (b.term && termCard(b.term)) || { kind: "Page", icon: pageIcon(b.id), title: b.title, url: b.url, lines: [] },
     );
   if (p.boxes)
     // each section of a generated page is a white card; the text before the first one stays as the intro
@@ -2226,6 +2349,8 @@ for (const p of pages) {
     { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
       p.id.split(":")[0]
     ] || "";
+  // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
+  p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
 }
 
 // "Last updated" and the files a page is built from, at its foot
@@ -2238,7 +2363,7 @@ function pageMeta(files) {
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TAGLINE = "Following the money behind Oregon's schools.";
-const START_ICONS = ["decide", "dollar", "scales", "target"]; // START.md's four entry points, in order
+const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 function buildHome() {
@@ -2371,6 +2496,7 @@ export default {
           ]
         : [["Home", "/"]],
     search: p.kind ? { kind: p.kind, line: p.line || "" } : null,
+    cardKind: p.cardKind,
     cards: Object.fromEntries(
       Object.entries(p.cards).map(([k, c]) => [
         k,
@@ -2393,7 +2519,7 @@ export default {
     title: home.title,
     hero: home.hero,
     description:
-      "Primary documents and cited analysis on Oregon K-12 school funding: how much the state spends, how it's shared and what it buys, for the 2027-29 budget.",
+      "Oregon school funding in plain words: where the money comes from, how it's shared, who decides and how to check each fact.",
     html: home.html,
     meta: home.meta,
     cards: Object.fromEntries(

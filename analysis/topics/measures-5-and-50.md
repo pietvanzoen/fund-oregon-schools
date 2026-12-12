@@ -7,6 +7,7 @@ description: >
 summary: >
   Measures 5 (1990) and 50 (1997) capped property taxes, so schools' operating money comes mainly from the state. A
   district can add a local option levy, an extra property tax, but levy money above a cap lowers its state grant.
+group: How it's shared
 ---
 # Measures 5 and 50: why school funding is a state decision
 
@@ -151,8 +152,7 @@ For 2025-27 the department's estimates deduct $2,402,835 for 2025-26 [SRC:ode/ss
 a line that cites ORS 327.339, the account's law [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1]. Together that is $4,402,835, our sum
 [DER:measures_5_and_50/loeg_ssf_deductions_2025_27]. By our reading, that is the $4 million Senate Bill 5516 transfers
 [SRC:legislature/laws/2025orlaw0422.pdf p.1] plus $402,835 that House Bill 5204 (2026) added for 2025-26
-only, according to the Oregon School Boards Association and the Coalition of Oregon School Administrators
-[SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.13] [SRC:orgs/osba-cosa/2026-04-08_legislative-report.pdf p.14].
+only, according to the bill's budget report [SRC:legislature/olis/2026R1/316090_hb5204-budget-report.pdf p.33].
 
 No archived 2027-29 budget document shows whether the Governor's Recommended Budget from Gov. Tina Kotek changes the
 grant; none mentions it [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf]
@@ -332,7 +332,11 @@ general elections) for some elections; and how the kicker has affected school fu
   is transferred from the State School Fund to the Local Option Equalization Grants Account created in ORS 327.339"
   [SRC:legislature/laws/2021orlaw0289.pdf p.1]. The bill's budget report says the amount "is set at $4,000,000, which is the amount estimated by the Oregon
   Department of Education to be sufficient to make payments based on the levies currently in place" [SRC:legislature/olis/2021R1/61116_sb5514-budget-report.pdf p.3].
-- **2026 change (as the school boards and administrators describe it).** The Oregon School Boards Association and the
+- **2026 change.** The budget report for House Bill 5204 (2026) says: "the Local Option Equalization grants set-aside is
+  increased by $402,835 on a one-time basis to fully cover the estimated first year of grant payments. The agency will
+  need to develop a plan to manage all future grant payments in accordance with ORS 327.339(5). To offset the SSF
+  increase, the transfer to the Oregon Virtual School District Fund is decreased in an equal amount"
+  [SRC:legislature/olis/2026R1/316090_hb5204-budget-report.pdf p.33]. The Oregon School Boards Association and the
   Coalition of Oregon School Administrators' 2026 legislative report says that under House Bill 5204 (chapter 129)
   "The Local Option Equalization Grants carve-out was increased by $402,835 on a one-time basis to fully cover
   payments for the 2025-26 school year," paid for by an equal decrease in the transfer to the Oregon Virtual School

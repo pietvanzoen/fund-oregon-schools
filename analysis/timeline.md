@@ -5,6 +5,7 @@
 | 2024-12-02 | Gov. Tina Kotek releases her 2025-27 recommended budget ("Building on Progress"), with $11.36 billion for the State School Fund | [SRC:gov/press/2024-12-02_releases-2025-27-budget.html] [NEWS:NEWS-20241203-osba-1] |
 | 2025-01 | American Institutes for Research submits its evaluation of the Quality Education Model and its cost-of-adequacy study to the Legislative Policy and Research Office | [SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.1] [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.1] |
 | 2025-05-28 | The Ways and Means Education Subcommittee advances $11.4 billion for the 2025-27 State School Fund (Senate Bill 5516) | [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1] |
+| 2025-06-16 | The House passes SB 5516, the 2025-27 State School Fund budget bill (the Senate passed it June 5); it took effect July 1, 2025 | [SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.2] [SRC:legislature/bills/2025R1_SB5516_overview.html] |
 | 2025-06-16 | The House passes Senate Bill 141, the Education Accountability Act (the Senate passed it June 5) | [SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.26] |
 | 2025-11-19 | The Joint Committee on Public Education Appropriation's sufficiency report: 2025-27 funding "effectively closes the funding gap" | [SRC:legislature/olis/2025I1/310695_jpea.pdf p.4] |
 | 2026-02-10 | The Senate Committee on Education meets on Senate Bill 1555, the joint committee's bill to replace the Quality Education Commission and model (it met on the bill again Feb. 12; the bill did not pass) | [SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1] [SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1] [SRC:ode/qec/minutes/2026-10-21.pdf p.78] |
@@ -34,6 +35,7 @@
 | 2026-12-01 to 12-03 | Legislative committee days (scheduled) | [SRC:legislature/calendar/2026_interim-calendar.pdf] |
 | 2027-01-19 | 2027 session begins (Tuesday after Martin Luther King Jr. Day) | [SRC:legislature/ors/ors171.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
 | 2027-02-24 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |
+| 2027-03-01 | The Oregon Department of Education's estimate of each district's 2027-28 State School Fund amount is due (the first Monday in March) | [SRC:legislature/ors/ors327.html] |
 | 2027-05-12 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |
-| 2027-06-27 | Day 160: latest the session can run | [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
+| 2027-06-27 | Day 160: the latest the 2027 session can run unless two-thirds of each chamber extend it | [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf] |
 | 2027-07-01 | 2027-29 budget period begins | [SRC:legislature/ors/ors291.html] |

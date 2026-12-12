@@ -6,6 +6,7 @@ summary: >
   Oregon's school operating money comes from state, local and federal sources; in 2024-25 the state paid about 59%.
   Most of the State School Fund comes from the General Fund, a state budget account that rests mostly on personal
   income taxes.
+group: How much
 ---
 # Where Oregon's school money comes from
 

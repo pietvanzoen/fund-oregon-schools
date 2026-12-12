@@ -1,9 +1,9 @@
 import { icon, SPRITE } from "./icons.js";
+import { CARD, cardPath, MARK_SVG, TAGLINE } from "./og-card.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// The site's one picture: a dotted trail on a white tile, ending in a gold marker
-const MARK = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;
+const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
 
 const SITE = "https://oregonedtrail.org";
 
@@ -45,7 +45,15 @@ export function layout({
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}${url ? `<link rel="canonical" href="${SITE}${url}">\n<meta property="og:url" content="${SITE}${url}">\n` : ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Oregon Ed Trail">
 <meta property="og:title" content="${esc(seo || title)}">
-${description ? `<meta property="og:description" content="${esc(description)}">\n` : ""}<meta name="twitter:card" content="summary">
+${description ? `<meta property="og:description" content="${esc(description)}">\n` : ""}${
+  url && !noindex
+    ? `<meta property="og:image" content="${SITE}${cardPath(url)}">
+<meta property="og:image:width" content="${CARD.width}">
+<meta property="og:image:height" content="${CARD.height}">
+<meta property="og:image:alt" content="${esc(url === "/" ? `Oregon Ed Trail: ${TAGLINE}` : `Oregon Ed Trail: ${seo || title}`)}">
+<meta name="twitter:card" content="summary_large_image">`
+    : '<meta name="twitter:card" content="summary">'
+}
 ${url === "/" ? `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Oregon Ed Trail","alternateName":"OregonEdTrail.org","url":"${SITE}/"}</script>\n` : ""}<!-- Umami Cloud page analytics: cookieless, no personal data -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="da03c53e-e3dd-49c6-9802-664629302cd2"></script>
 <link rel="icon" href="/assets/favicon.svg">
@@ -60,7 +68,7 @@ ${SPRITE}
 <a class="skip" href="#content">Skip to main content</a>
 <header class="masthead">
   <div class="wrap masthead-row">
-    <a class="brand" href="/">${MARK}<span><span class="brand-name">Oregon Ed Trail</span><span class="brand-tag">Following the money behind Oregon's schools</span></span></a>
+    <a class="brand" href="/">${MARK}<span><span class="brand-name">Oregon Ed Trail</span><span class="brand-tag">${TAGLINE}</span></span></a>
     <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="menu">${icon("chevron")}Menu</button>
     <nav id="menu" class="topnav" aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/topics/">Topics</a></li><li><a href="/who-decides/">Who decides</a></li><li><a href="/decisions/">What's being decided</a></li><li class="menu-about"><a href="/about/">About this site</a></li></ul></nav>
     <span class="mast-divider" aria-hidden="true"></span>
@@ -88,8 +96,8 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
 </div>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="About the site"><ul class="foot-links"><li><a href="/about/">About this site</a></li><li><a href="/updates/">What's new</a></li><li><a href="/questions/#open">Research in progress</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/visuals/">Charts and diagrams</a></li><li><a href="/tools/formula-calculator/">Formula calculator</a></li><li><a href="mailto:hello@oregonedtrail.org">Contact: hello@oregonedtrail.org</a></li><li><a href="https://github.com/pietvanzoen/fund-oregon-schools">Research archive on GitHub</a></li></ul></nav>
-    <p>Every fact links to where it comes from. Tap or hover a source mark to see it: <span class="cite cite-src">${icon("doc")}</span> a document, <span class="cite cite-news">${icon("news")}</span> a news report, <span class="cite cite-der">${icon("calc")}</span> our own calculation or estimate. A number, as in <span class="cite cite-src">${icon("doc")}<span class="cite-n">2</span></span>, means several sources, each listed when you open it. Our interpretation is kept apart from what the documents say, in yellow boxes headed or starting <span class="analysis"><strong>Our analysis</strong></span>.</p>
+    <nav aria-label="About the site"><ul class="foot-links"><li><a href="/about/">About this site</a></li><li><a href="/updates/">What's new</a></li><li><a href="/questions/#open">Research in progress</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/sources/">Sources</a></li><li><a href="/visuals/">Charts and diagrams</a></li><li><a href="/tools/formula-calculator/">Formula calculator</a></li><li><a href="mailto:hello@oregonedtrail.org">Contact: hello@oregonedtrail.org</a></li><li><a href="https://github.com/pietvanzoen/fund-oregon-schools">Research archive on GitHub</a></li></ul></nav>
+    <p>Every fact links to where it comes from. Tap or hover a source mark to see it: <span class="cite cite-src">${icon("doc")}</span> a document, <span class="cite cite-news">${icon("news")}</span> a news report, <span class="cite cite-vid">${icon("video")}</span> a recording, <span class="cite cite-pps">${icon("archive")}</span> another research archive, <span class="cite cite-der">${icon("calc")}</span> our own calculation or estimate. A number, as in <span class="cite cite-src">${icon("doc")}<span class="cite-n">2</span></span> or <span class="cite cite-src">${icon("stack")}<span class="cite-n">3</span></span> (sources of different kinds), means several sources, each listed when you open it. Our interpretation is kept apart from what the documents say, in yellow boxes headed or starting <span class="analysis"><strong>Our analysis</strong></span>.</p>
     <p class="foot-small">Run by Oregon public school parents. Analysis licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>

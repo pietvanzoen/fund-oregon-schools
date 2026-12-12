@@ -5,6 +5,7 @@ description: >
 summary: >
   The State Board of Education has set statewide targets for student results, such as eighth-grade math. Under the
   Education Accountability Act, districts showing no progress get more state help and oversight.
+group: What it buys
 ---
 # Results and accountability: what the money buys
 

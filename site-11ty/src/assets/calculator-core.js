@@ -19,6 +19,7 @@ export function readWeights(values, law) {
 // result: calculate()'s output; the counts take changes of $1 or more, the dollar totals every change
 // outside, zero: what students outside the district pages and $0-grant districts gave up; other: the rest of the gap
 export function summarize({ rows, holdHarmless, ratio, outsideTaken = 0, zeroTaken = 0 }) {
+  // increased funding = what every district gaining money gains
   const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
   return {
     gain,
@@ -39,14 +40,16 @@ const shownUsd = (v) => Math.sign(v) * Math.round(Math.abs(v));
 // in the dollars the page shows, so the lines always add up to the difference (a Rounding line takes up the rest,
 // with any grant that stops at $0)
 export function balance({ gain, loss, outside, zero }) {
-  const value = shownUsd(gain) - shownUsd(loss);
+  // difference = increased funding − reduced funding
+  const difference = shownUsd(gain) - shownUsd(loss);
   const items = [
     { label: "Students funded outside the district pages", value: -shownUsd(outside) },
     { label: "Districts with a $0 grant, whose local taxes cover the change", value: -shownUsd(zero) },
   ];
-  const left = -value - items.reduce((t, x) => t + x.value, 0);
-  if (left !== 0) items.push({ label: "Rounding", value: left });
-  return { value, items };
+  // the lines add up to −difference; rounding = what's left
+  const rounding = -difference - items.reduce((t, x) => t + x.value, 0);
+  if (rounding !== 0) items.push({ label: "Rounding", value: rounding });
+  return { value: difference, items };
 }
 
 export const balanceHtml = (items) =>

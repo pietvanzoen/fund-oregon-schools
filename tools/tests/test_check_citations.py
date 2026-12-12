@@ -128,7 +128,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/ok.md",
-            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\n---\n# OK topic\n\nIntro.\n\n"
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: About 4% of students.\ngroup: How much\n---\n# OK topic\n\nIntro.\n\n"
             "## Analysis\n\nAbout 22,100 students, about 4% (our sum [DER:t/n] [DER:t/share]).\n\n"
             "## What the sources say\n\n- The fund is $13 billion\n  [SRC:gov/test_page.html].\n\n"
             "| Bill | Fund |\n|---|---|\n| State | $13 billion [SRC:gov/test_page.html] |\n\n"
@@ -146,10 +146,10 @@ class CheckCitations(ArchiveTest):
             "Enrolled about 22,200 students (our sum [DER:t/n]). About $257M of it [DER:t/est].\n"
             "Unknown [DER:t/nope] and [DER:zz/n].\n",
         )
-        # front matter shifts the body down 6 lines; reported line numbers stay the file's
+        # front matter shifts the body down 7 lines; reported line numbers stay the file's
         self.write(
             "analysis/topics/bad.md",
-            "---\nsummary: >\n  Short [SRC:gov/test_page.html]. Two.\ndescription: Bad.\ntags: Bad\n---\n"
+            "---\nsummary: >\n  Short [SRC:gov/test_page.html]. Two.\ndescription: Bad.\ntags: Bad\ngroup: Cost\n---\n"
             "# Bad, with a page title far too long to show whole in search results\n\n## Analysis\n\n"
             "No citation needed here.\n\n## What the sources say\n\n- No citation here.\n"
             "- Analysis: inference [SRC:gov/test_page.html].\n- It is $14 billion [SRC:gov/test_page.html].\n\n"
@@ -163,18 +163,19 @@ class CheckCitations(ArchiveTest):
         self.write("analysis/derived/v.csv", "id,value\nx,1\n")
         r = self.run_tool("check_citations.py")
         out = r.stdout
-        assert r.returncode == 1 and out.count("ERROR") == 15, out
+        assert r.returncode == 1 and out.count("ERROR") == 17, out
         assert "notes.md:1: [DER:t/n] is 22110 students; no number" in out, out  # 22,200 is not 22110 rounded
         assert 'notes.md:1: [DER:t/est] needs "our sum" or "our estimate"' in out, out
         assert "unknown derived figure t/nope" in out and "unknown derived figure zz/n" in out, out
         assert "order.md: no `summary` in front matter" in out and "front matter key tags isn't used" in out
         assert "order.md: no `description` in front matter" in out and "bad.md: page title is 67 characters" in out, out
         assert "bad.md: the summary carries no citations" in out, out
-        assert 'bad.md:15: line under "What the sources say" has no source citation' in out, out
-        assert 'bad.md:16: "Analysis:" under' in out and "order.md: needs exactly these sections" in out, out
+        assert "order.md: no `group` in front matter" in out and "bad.md: group Cost isn't one of" in out, out
+        assert 'bad.md:16: line under "What the sources say" has no source citation' in out, out
+        assert 'bad.md:17: "Analysis:" under' in out and "order.md: needs exactly these sections" in out, out
         assert "u.csv:2: kind must be derived or est" in out and "u.csv:2: value 'abc' is not a number" in out, out
         assert "v.csv: columns must be" in out, out
-        assert "warn  analysis/topics/bad.md:17: 14 is not in the text" in out, out
+        assert "warn  analysis/topics/bad.md:18: 14 is not in the text" in out, out
 
     def test_video_citation(self):
         self.write("sources/legislature/video/h.mp4", "x")
@@ -270,7 +271,7 @@ class CheckCitations(ArchiveTest):
     def test_guides(self):
         # a guide's topics list is its steps' order; each topic is linked in the body, first links in that order;
         # a marker is an error; a step figure missing from its topic warns; other files keep no front matter
-        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ngroup: What it buys\n---\n# {}\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F costs $5 million [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic.format("A"))
         self.write("analysis/topics/b.md", topic.format("B"))
         head = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ntopics:\n  - a\n  - b\n---\n# G\n\n"
@@ -325,7 +326,7 @@ class CheckCitations(ArchiveTest):
 
     def test_guide_changed_topic_warning(self):
         # --pr: a PR that changes a listed topic and not its guide warns, naming the step; warnings don't fail the run
-        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\n---\n# A\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        topic = "---\nsummary: >\n  S. T.\ndescription: >\n  D.\ngroup: What it buys\n---\n# A\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         self.write("analysis/topics/a.md", topic)
         self.write(
             "analysis/guides/g.md",
@@ -354,7 +355,7 @@ class CheckCitations(ArchiveTest):
 
     def test_summary_length_errors(self):
         # STYLE.md "In short": two or three sentences, at most 25 words each, 40 in all; abbreviations don't split
-        topic = "---\nsummary: >\n  {}\ndescription: >\n  D.\n---\n# T\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
+        topic = "---\nsummary: >\n  {}\ndescription: >\n  D.\ngroup: What it buys\n---\n# T\n\n## Analysis\n\nA.\n\n## What the sources say\n\n- F [SRC:gov/test_page.html]\n\n## Derived figures\n\nNone.\n"
         good = (
             "The Education Stability Fund is one of Oregon's two savings accounts, with about $1.3 billion. "
             "Lawmakers can spend its balance only with a three-fifths vote plus an economic trigger, a downturn "
@@ -389,7 +390,7 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/topics/t.md",
-            "---\nsummary: >\n  T. U.\ndescription: T.\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
+            "---\nsummary: >\n  T. U.\ndescription: T.\ngroup: How much\n---\n# T\n\n## Analysis\n\n### Whether grants fill the $1.2 billion\n\n"
             "Below.\n\n## What the sources say\n\n- Said [SRC:gov/test_page.html].\n\n## Derived figures\n\nNone.\n",
         )
         ok = {
