@@ -113,3 +113,8 @@ export const condSeats = (ctx, v, b) => {
   return { total, needed, chamber: ctx.dataRows[b.seats.total].chamber };
 };
 export const condSeatLine = (s) => `${s.needed} of ${s.total} members, if every seat is filled`;
+// A visual's notes: a heading on its own page, a disclosure when embedded in another page
+export const notesBlock = (here, title, html) =>
+  here
+    ? `<h3 class="viz-notes-title">${title}</h3>${html}`
+    : `<details class="viz-fns"><summary>${title}</summary>${html}</details>`;

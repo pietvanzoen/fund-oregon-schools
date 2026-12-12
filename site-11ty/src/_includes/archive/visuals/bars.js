@@ -2,7 +2,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { barMoney, money } from "../format.js";
-import { barRow, fill, rowOf, vizLinks } from "./rows.js";
+import { barRow, fill, notesBlock, rowOf, vizLinks } from "./rows.js";
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
 // figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
@@ -42,8 +42,6 @@ export function barsHtml(ctx, v, here) {
     `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<table class="viz-bars" style="--step:${(step / top).toFixed(4)}"><caption class="vh">${esc(v.title)}</caption><thead class="vh"><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>` +
     `<tbody>${v.bars.map(row).join("")}</tbody></table>` +
-    (here
-      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
-      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
+    notesBlock(here, "Notes and text version", list)
   ); // the rows' sources are listed on the chart's own page, under Sources
 }

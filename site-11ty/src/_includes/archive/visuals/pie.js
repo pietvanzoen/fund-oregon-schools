@@ -2,7 +2,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { plainNum } from "../format.js";
-import { fill, rowOf, vizLinks } from "./rows.js";
+import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
 
 // A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
 // local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
@@ -71,9 +71,6 @@ export function pieHtml(ctx, v, here) {
     (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
     `<div class="viz-pie-wrap"><div class="viz-pie-disc" aria-hidden="true" style="background:${gradient(outer)}">` +
     `<div class="viz-pie-in" style="background:${gradient(inner)}"></div>${inner.map(tag).join("")}</div>${key}</div>` +
-    (notes &&
-      (here
-        ? `<h3 class="viz-notes-title">Notes</h3>${notes}`
-        : `<details class="viz-fns"><summary>Notes</summary>${notes}</details>`))
+    (notes && notesBlock(here, "Notes", notes))
   );
 }

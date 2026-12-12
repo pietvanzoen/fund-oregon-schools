@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
-import { visualText } from "../src/_includes/archive/visuals/rows.js";
+import { notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
 const row = (id, value) => ({ id, value, unit: "$M", source: `[SRC:t.pdf p.${id}]` });
 const fixture = (...vs) => ({
@@ -67,4 +67,16 @@ it("says whether a conditions group needs all or any of its boxes", () => {
     visualText(fixture(v), v),
     "<ul><li>All of these:<ul><li>A</li></ul></li><li>At least one of these:<ul><li>B</li><li>C</li></ul></li><li>Result: R</li></ul>",
   );
+});
+
+describe("notesBlock", () => {
+  it("is a heading on the visual's own page", () => {
+    assert.equal(notesBlock(true, "Notes", "<ul></ul>"), '<h3 class="viz-notes-title">Notes</h3><ul></ul>');
+  });
+  it("is a disclosure when embedded", () => {
+    assert.equal(
+      notesBlock(false, "Text version", "<p>x</p>"),
+      '<details class="viz-fns"><summary>Text version</summary><p>x</p></details>',
+    );
+  });
 });

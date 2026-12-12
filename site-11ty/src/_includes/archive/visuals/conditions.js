@@ -2,7 +2,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
-import { condSeatLine, condSeatRows, condSeats, visualText } from "./rows.js";
+import { condSeatLine, condSeatRows, condSeats, notesBlock, visualText } from "./rows.js";
 
 // A rule's conditions (adr/20261212-0739-conditions-visuals.md): groups of cards, each group "All of these" or "At least one of
 // these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:"), add a cited note and draw a seat grid
@@ -54,8 +54,6 @@ export function conditionsHtml(ctx, v, here) {
     (v.result
       ? `<p class="cond-arrow"><span aria-hidden="true">\u2193</span><span class="vh">Then</span></p><div class="cond-result${v.result.open ? " open" : ""}"><p class="cond-label">${v.result.icon ? icon(v.result.icon, "i cond-i") : ""}${esc(v.result.label)}${cite(v.result)}</p>${v.result.open ? `<p class="flow-open">Not yet confirmed: ${esc(v.result.open)}</p>` : ""}</div>`
       : "") +
-    (here
-      ? `<h3 class="viz-notes-title">Text version</h3>${text}`
-      : `<details class="viz-fns"><summary>Text version</summary>${text}</details>`)
+    notesBlock(here, "Text version", text)
   );
 }
