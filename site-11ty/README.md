@@ -14,6 +14,12 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js`), then Pagefind indexes
   topic, person and glossary pages for search.
+- Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
+  math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
+  `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants.
+  What the page shows (input checks, totals, filter, sort, rows) is `src/assets/calculator-core.js`; `calculator.js`
+  only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
+  `adr/20261210-0004-node-tests-for-site-functional-cores.md`).
 - Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
 - `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
 - The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.

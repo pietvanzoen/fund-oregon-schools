@@ -92,6 +92,9 @@ Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estim
 
 <!-- site: visual formula-worked-example -->
 
+The [formula calculator](/tools/formula-calculator/) reruns this estimate for every district with other weights, at
+the same total, as our own illustrative calculation.
+
 Because local revenue is subtracted [SRC:legislature/ors/ors327.html], step 4 turns to what a district can raise
 locally and keep.
 
@@ -148,6 +151,8 @@ The Legislature will decide the 2027-29 budget in the 2027 session, starting fro
 released it on Dec. 1, 2026 [SRC:gov/press/2026-12-01_unveils-2027-29-budget.html]. For the 2025-27 budget, the
 Education Subcommittee of the Legislature's Joint Committee on Ways and Means took up the State School Fund budget
 bill, Senate Bill 5516, in 2025 [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+[How the 2027-29 school budget gets made](guides/how-the-2027-29-budget-gets-made.md) follows each step, from the
+revenue forecasts to district budgets, with the dates.
 
 ## Where to go next {#where-to-go-next}
 

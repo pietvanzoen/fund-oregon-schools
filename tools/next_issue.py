@@ -3,6 +3,7 @@
 
     python3 tools/next_issue.py                 # prints the number; prints nothing and exits 1 if nothing is free
     python3 tools/next_issue.py --enhancements  # the same, from the Enhancements queue (fos-work-enhancement)
+    python3 tools/next_issue.py --visuals       # the same, from the Visuals queue (fos-work-enhancement)
 
 Free: open, labelled `auto`, none of the labels in SKIP, no open PR that says "Closes #<n>", no
 `claude/issue-<n>-*` branch. An issue split before runs stopped splitting gives its first free sub-issue instead.
@@ -46,7 +47,9 @@ def pick(queue_body, get_issue, get_subs, pr_bodies, branches):
 
 
 def queue_label(args):
-    """The label of the queue issue to read: the Enhancements queue with --enhancements, else the Research queue."""
+    """The label of the queue issue to read: the Enhancements or Visuals queue with their flag, else the Research queue."""
+    if "--visuals" in args:
+        return "visuals-queue"
     return "enhancement-queue" if "--enhancements" in args else "queue"
 
 

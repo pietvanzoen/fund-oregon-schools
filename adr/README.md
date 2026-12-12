@@ -96,4 +96,10 @@ The concrete signal that should reopen this.
 | [2026-12-06](20261206-1344-copilot-review-on-topic-pages-too.md) | Copilot also reviews PRs that change topic pages or guides |
 | [2026-12-06](20261206-2223-line-chart-event-markers.md) | Line charts may mark up to three events on the x axis |
 | [2026-12-09](20261209-0709-nightly-run-for-the-enhancements-queue.md) | The second nightly run works the Enhancements queue, building only issues that leave no open choice |
+| [2026-12-09](20261209-1246-tools-pages-for-calculators.md) | Calculators are tool pages at /tools/, with the formula in one module the build checks |
 | [2026-12-09](20261209-2137-wider-column-for-tables.md) | The page column is 1320px wide with text lines kept at 46rem; decision and position tables stack on phones |
+| [2026-12-10](20261210-0004-node-tests-for-site-functional-cores.md) | A page script's functional core gets node:test cases in site-11ty/test/; the page script stays a thin shell |
+| [2026-12-10](20261210-1924-one-icon-per-meaning.md) | One icon per meaning, beside its word; none for stances, ratings or judgements; option kinds and status are text pills |
+| [2026-12-10](20261210-2213-link-preview-cards-at-build-time.md) | Every page gets its own link-preview card (kind and title), drawn at build time with Satori and resvg |
+| [2026-12-10](20261210-2250-list-pages-grouped-and-jump-links.md) | Topics are grouped by the home page's three questions, the glossary by letter, and long list pages get jump links; sources get a text filter |
+| [2026-12-12](20261212-0730-nightly-run-for-the-visuals-queue.md) | A third nightly run works the Visuals queue and skips while one of its PRs is open |
