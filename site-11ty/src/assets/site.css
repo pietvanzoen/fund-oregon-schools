@@ -514,6 +514,30 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 @media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
 
+/* Conditions (adr/20261212-0739-conditions-visuals.md): groups of cards joined by words; seats are plain spans in a
+   10-column grid, the same size in every chamber. Solid borders: dashed means `open` only. Slate seats, never a party colour */
+.viz-conditions{container-type:inline-size;--tint:#e8f1fa;--seat:16px}
+.cond-group{border:1px solid var(--muted);border-radius:12px;padding:12px}
+.cond-head{margin:0 0 10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cond-cards{display:flex;flex-direction:column;gap:8px}
+.cond-card{flex:1 1 0;background:var(--tint);border:2px solid var(--blue);border-radius:10px;padding:10px 12px}
+.cond-card.open,.cond-result.open{border-style:dashed;border-color:var(--muted)}
+.cond-label{margin:0;font-size:14px;font-weight:500;color:var(--deep);line-height:1.5}
+.cond-n{margin:6px 0;font-size:14px;color:var(--ink)}
+.cond-seats{display:grid;grid-template-columns:repeat(10,var(--seat));gap:2px;width:max-content;max-width:100%}
+.cond-seat{display:inline-block;width:var(--seat);height:var(--seat);box-sizing:border-box;border:2px solid var(--muted);border-radius:50%}
+.cond-seat.on{background:var(--muted)}
+.cond-key{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)}
+.cond-key .cond-seat{width:12px;height:12px;vertical-align:-1px;margin-right:4px}
+.cond-one{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.cond-items{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.cond-items li{margin:4px 0}
+.cond-join{margin:0;text-align:center;font-weight:600;color:var(--muted);align-self:center}
+.cond-and{margin:6px 0}
+.cond-arrow{margin:6px 0;text-align:center;font-size:22px;line-height:1;color:var(--muted)}
+.cond-result{max-width:240px;margin:0 auto;background:var(--ground);border:1px solid var(--muted);border-radius:10px;padding:10px 12px;text-align:center}
+.cond-result .cond-label{color:var(--ink)}
+@container (min-width:560px){.cond-cards{flex-direction:row;align-items:flex-start}}
+
 /* formula calculator (/tools/formula-calculator/) */
 .calc-field{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} /* a list, one weight a row: name and hint left, box right */
 .calc-field:first-child{padding-top:0}
