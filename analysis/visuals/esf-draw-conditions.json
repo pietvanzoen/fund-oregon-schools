@@ -1,0 +1,69 @@
+{
+  "id": "esf-draw-conditions",
+  "kind": "conditions",
+  "title": "Spending the Education Stability Fund's principal needs an economic trigger or an emergency declaration, and a three-fifths vote in each chamber",
+  "description": "What the Oregon Constitution requires before the Legislature may spend the Education Stability Fund's principal on public education.",
+  "groups": [
+    {
+      "mode": "any",
+      "boxes": [
+        {
+          "label": "The Legislature finds an economic trigger",
+          "icon": "trigger",
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
+          "items": [
+            {
+              "label": "The forecast for the next budget period's General Fund is at least three percent below this period's General Fund budget",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            },
+            {
+              "label": "Payroll jobs fell for two quarters in a row within the last year",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            },
+            {
+              "label": "The forecast for this budget period's General Fund revenue is at least two percent below the forecast the budget was built on",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            }
+          ]
+        },
+        {
+          "label": "The Governor declares an emergency",
+          "icon": "signed",
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
+          "note": {
+            "label": "No past draw has used this",
+            "cite": "[SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.6] [SRC:legislature/bills/2009R1_SB5554_enrolled.pdf p.1] [SRC:legislature/bills/2010S1_SB5565_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_HB5055_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_SB5553_enrolled.pdf p.1] [SRC:legislature/bills/2020S2_HB4303_enrolled.pdf p.1]"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "all",
+      "boxes": [
+        {
+          "label": "Three-fifths of the members serving in the House approve",
+          "icon": "capitol",
+          "seats": {
+            "total": "data/legislature/house-members",
+            "needed": "derived/reserves/house_three_fifths"
+          },
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+        },
+        {
+          "label": "Three-fifths of the members serving in the Senate approve",
+          "icon": "capitol",
+          "seats": {
+            "total": "data/legislature/senate-members",
+            "needed": "derived/reserves/senate_three_fifths"
+          },
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "label": "The Legislature may by law spend any part of the fund's principal on public education",
+    "icon": "dollar",
+    "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+  }
+}

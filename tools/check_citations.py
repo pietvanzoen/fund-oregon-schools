@@ -33,6 +33,9 @@ rows with numbers; a link in a note goes to a heading in a topics/ or people/ fi
 arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
 A steps visual (a worked example) has steps with a title, an equation, rows and a citation; its equation, row labels and
 cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
+A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
+with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
+with needed at most total, an optional `note` (label and cite), an `icon` from icons.js, a total that is a data row with a chamber, and no notes.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -87,6 +90,7 @@ DECISION_STATUS = {"open", "decided", "implemented"}
 QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
+ICONS = os.path.join(ROOT, "site-11ty", "src", "_includes", "icons.js")  # the site's icon names
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 # A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_data/archive.js)
 TOPIC_GROUPS = ("How much", "How it's shared", "What it buys")
@@ -461,6 +465,13 @@ def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
         )
 
 
+def icon_names():
+    """The names in the site's icon sprite (adr/20261210-1924-one-icon-per-meaning.md)."""
+    if not os.path.exists(ICONS):
+        return set()
+    return set(re.findall(r"^  ([a-z-]+):", open(ICONS, encoding="utf-8").read(), re.MULTILINE))
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -624,6 +635,56 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for t in figures:  # a typed figure can drift from its row; "from step 2" names a step
                 if re.search(r"\d", re.sub(r"\bstep \d+\b", "", VISUAL_REF.sub("", t))):
                     errors.append(f"{rel}: step {n}: {t!r} types a number; fill it from a row with {{data/...}}")
+    elif v.get("kind") == "conditions":  # adr/20261212-0739-conditions-visuals.md
+        groups = v.get("groups") or []
+        if not groups:
+            errors.append(f"{rel}: a conditions visual needs groups")
+        if v.get("notes"):
+            errors.append(f"{rel}: a conditions visual has no notes; put them in the page text")
+        parts = [("result", v["result"])] if v.get("result") else []
+        if v.get("result", {}).get("icon") not in (None, *icon_names()):
+            errors.append(f"{rel}: result: icon {v['result']['icon']!r} isn't in site-11ty/src/_includes/icons.js")
+        for n, g in enumerate(groups, 1):
+            boxes = g.get("boxes") or []
+            if g.get("mode") not in ("all", "any"):
+                errors.append(f"{rel}: group {n}: mode must be all or any")
+            if not boxes or (g.get("mode") == "any" and len(boxes) < 2):
+                errors.append(f"{rel}: group {n}: an any group needs at least 2 boxes (an all group, 1)")
+            for b in boxes:
+                parts.append(("box", b))
+                if b.get("icon") is not None and b["icon"] not in icon_names():
+                    errors.append(
+                        f"{rel}: box {b.get('label')!r}: icon {b['icon']!r} isn't in site-11ty/src/_includes/icons.js"
+                    )
+                items = b.get("items")
+                if items is not None and len(items) < 2:
+                    errors.append(f"{rel}: box {b.get('label')!r}: items need at least 2 entries")
+                parts += [("item", i) for i in items or []]
+                if b.get("note") is not None:
+                    parts.append(("note", b["note"]))
+                seats = b.get("seats")
+                if seats is not None:
+                    if not data_rows.get(seats.get("total", ""), {}).get("chamber"):  # the grid's label names it
+                        errors.append(f"{rel}: box {b.get('label')!r}: seats total must be a data/ row with a chamber")
+                    total, needed = (value(seats.get(k, ""), f"seats {k}", "members") for k in ("total", "needed"))
+                    if None not in (total, needed):
+                        if total != total.to_integral_value() or needed != needed.to_integral_value():
+                            errors.append(f"{rel}: box {b.get('label')!r}: seats must be whole numbers")
+                        elif needed < 0 or total <= 0:
+                            errors.append(f"{rel}: box {b.get('label')!r}: seats can't be negative or a total of zero")
+                        elif needed > total:
+                            errors.append(
+                                f"{rel}: box {b.get('label')!r}: seats needed ({needed}) is more than total ({total})"
+                            )
+        for what, x in parts:
+            if not x.get("label"):
+                errors.append(f"{rel}: a {what} has no label")
+            elif re.search(r"\d", x["label"]):  # a typed figure can drift from its row; seats are filled from rows
+                errors.append(f"{rel}: {what} {x['label']!r}: a label types a number; spell it out")
+            if what in ("item", "note") and set(x) - {"label", "cite", "open"}:
+                errors.append(f"{rel}: {what} {x.get('label')!r}: {what}s hold only a label and a cite or open")
+            if not x.get("open"):  # `open`: a rule no archived source confirms, drawn dashed
+                cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
         if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
@@ -675,7 +736,7 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             if gone in v:
                 errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow or steps")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps or conditions")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
