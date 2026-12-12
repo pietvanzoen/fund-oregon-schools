@@ -9,6 +9,7 @@ on:
       - tools/eval_search.py
       - tools/common.py
       - tools/tests/search_eval/**
+      - .github/workflows/search-eval.yml
 permissions:
   contents: read
 jobs:

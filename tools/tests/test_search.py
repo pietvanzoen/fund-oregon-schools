@@ -56,8 +56,16 @@ class Search(ArchiveTest):
         # pages with every word come first; pages with some of them fill the rest
         self.write("sources/gov/some.html.txt", "zebra zebra zebra zebra zebra")
         self.write("sources/gov/all.html.txt", "a long page about a zebra and, much later, one quagga")
-        cites = [h["cite"] for h in json.loads(self.run_tool("search.py", "zebra quagga", "--json").stdout)]
-        assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], cites
+        for q in ("zebra quagga", "What's the zebra's quagga?"):  # an 's isn't a word the page must have
+            cites = [h["cite"] for h in json.loads(self.run_tool("search.py", q, "--json").stdout)]
+            assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], (q, cites)
+
+    def test_rows_sharing_a_cite(self):
+        # two quotes from one press release are two hits, not one
+        quotes = [{"person": "Kotek", "cite": "[SRC:gov/p.html]", "quote": f"zebra {w}"} for w in ("one", "two")]
+        self.write("analysis/people/quotes_all.jsonl", "".join(json.dumps(q) + "\n" for q in quotes))
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "quote", "--json").stdout)
+        assert len(hits) == 2, hits
 
     def test_raw(self):
         self.write("sources/gov/all.html.txt", "zebra and quagga")

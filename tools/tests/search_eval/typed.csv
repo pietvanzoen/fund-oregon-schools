@@ -35,7 +35,6 @@ t033,Individuals with Disabilities Education Act,[SRC:gov/budget/2027-29_gb_educ
 t034,"$12,032,376,427",[SRC:gov/budget/2027-29_gb_education.pdf p.4],figure
 t035,2.73,[SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.13],figure
 t036,2026-04,[SRC:gov/press/2026-04-16_eo-26-06-instructional-time.html],figure
-t037,"$105,296,628",[SRC:ode/grants/2025-26_idea-final-allocations.xlsx],figure
 t038,High School Success,[SRC:ode/qec/2026_white-papers/every-day-matters-high-school-success.pdf p.4];[SRC:gov/budget/2027-29_gb_education.pdf p.7];[SRC:ode/grants/2025-27_hss-allocations_2025-09-16.pdf p.1],name
 t039,ADM,[SRC:legislature/ors/ors327.html],term
 t040,"$767,701",[SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1];[SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1],figure
@@ -48,7 +47,6 @@ t046,"average daily membership, resident",[SRC:ode/qec/2026_qem_report.pdf p.114
 t047,"$7,877,335,941",[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1],figure
 t048,8.60,[SRC:fiscal/pers/2024_2025-27-employer-rates-all-employers.pdf p.8],figure
 t049,"$18,899.6",[SRC:gov/budget/2027-29_gb_education.pdf p.5],figure
-t050,2027-05,[SRC:fiscal/oea/2027_forecast-calendar.pdf],figure
 t051,$2.42,[SRC:ode/qec/2026_qem_report.pdf p.117],figure
 t052,11.1,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24],figure
 t053,$2.2,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.29],figure
@@ -69,14 +67,12 @@ t067,PEBB,[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.3
 t068,$3.65,[SRC:ode/qec/2026_qem_report.pdf p.117],figure
 t069,FTE,[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.6],term
 t070,"$1,378,102,193",[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.29],figure
-t071,$47.6,[SRC:gov/budget/2027-29_gb_education.pdf];[SRC:gov/budget/2027-29_gb_revenue.pdf],figure
 t072,2026-11,[SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1],figure
 t073,27.32,[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.48],figure
 t074,2027-03,[SRC:legislature/ors/ors327.html],figure
 t075,Status Quo Core K-12 State Funding,[SRC:ode/qec/2026_qem_report.pdf p.100];[SRC:ode/qec/2026_qem_report.pdf p.101];[SRC:ode/qec/2026_qem_report.pdf p.103];[SRC:ode/qec/2026_qem_report.pdf p.117],name
 t076,funding ratio,[SRC:legislature/ors/ors327.html];[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1],term
 t077,$12.57,[SRC:districts/pps/board/2026-11-17_14673756_2027-legislative-agenda.pdf p.1],figure
-t078,employee benefits,[SRC:reference/census/2023_elsec23_sumtables.xlsx],term
 t079,Governor's budget,[SRC:legislature/ors/ors291.html],name
 t080,"$9,624",[SRC:reference/census/2012_public-education-finances-2010.pdf p.26],figure
 t081,$16.21,[SRC:ode/qec/2026_qem_report.pdf p.117],figure
@@ -107,7 +103,6 @@ t105,"$6,061,084,185",[SRC:ode/qec/2026_qem_report.pdf p.102];[SRC:ode/qec/2026_
 t106,"$14,613",[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25],figure
 t107,"$10,200.0",[SRC:ode/qec/2026_qem_report.pdf p.14],figure
 t108,2021-22,[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16],figure
-t109,2026-08,[SRC:ode/qec/2026_qem_report.pdf],figure
 t110,close-of-session forecast,[SRC:fiscal/oea/2025-09_forecast.pdf p.55];[SRC:fiscal/oea/2025-09_forecast.pdf p.6];[SRC:fiscal/oea/2025-09_forecast.pdf p.27],term
 t111,Oregon Department of Revenue,[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4],name
 t112,2019-21,[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.3];[SRC:legislature/olis/2021R1/241974_sb226-staff-measure-summary.pdf p.1],figure
@@ -134,7 +129,6 @@ t132,"26,749.77",[SRC:ode/accountability/2014_statewide-report-card_2013-14.pdf 
 t133,average daily membership,[SRC:legislature/ors/ors327.html],name
 t134,Local Option Equalization Grant,[SRC:legislature/ors/ors327.html];[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1],term
 t135,Legislative Fiscal Office,[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.2];[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1],name
-t136,9.8,[SRC:reference/census/2023_elsec23_sumtables.xlsx],figure
 t137,"average daily membership, weighted",[SRC:legislature/ors/ors327.html];[SRC:ode/qec/2026_qem_report.pdf p.114],name
 t138,0.5,[SRC:legislature/ors/ors327.html],figure
 t139,$45.0,[SRC:gov/budget/2027-29_gb_gf-lf-chart.pdf p.1],figure
@@ -184,7 +178,6 @@ t182,Other Funds,[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.18];[SR
 t183,multi-tiered systems of support,[SRC:ode/qec/2026_qem_report.pdf p.81],term
 t184,$6.06,[SRC:ode/qec/2026_qem_report.pdf p.103],figure
 t185,$12.61,[SRC:gov/budget/2027-29_gb_education.pdf p.2],figure
-t186,support services,[SRC:reference/census/2023_elsec23_sumtables.xlsx],term
 t187,progress markers,[SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4];[SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.5],term
 t188,gross General Fund revenue,[SRC:fiscal/oea/2026-12_forecast.pdf p.29];[SRC:fiscal/oea/2026-12_forecast.pdf p.33],term
 t189,S&P,[SRC:districts/santiam-canyon/audit_santiam-canyon-sd-129j.pdf p.1],term
@@ -243,7 +236,6 @@ t241,2.0,[SRC:ode/qec/2026_qem_report.pdf p.116],figure
 t242,Charter Schools Rate,[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.32];[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.118];[SRC:ode/correspondence/2026-11-24_ode-ssf-coordinator-reply_charter-schools-rate.txt],term
 t243,Quality Education Model,[SRC:legislature/olis/2025R1/307264_ode-qem-overview.pdf p.4];[SRC:ode/qec/minutes/2026-10-21.pdf p.10];[SRC:ode/qec/2026_qem_report.pdf p.100];[SRC:legislature/olis/2025I1/310695_jpea.pdf p.5];[SRC:legislature/olis/2025I1/311607_jpea-legislative-concepts.pdf p.1];[SRC:ode/qec/minutes/2026-10-21.pdf p.78],name
 t244,2014-15,[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17],figure
-t245,NCES,[SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip];[SRC:reference/census/tiger/tl_2026_41_unsd.zip],term
 t246,2027-29,[SRC:ode/qec/2026_qem_report.pdf p.100],figure
 t247,ESF,[SRC:fiscal/oea/2026-09_forecast.pdf p.38];[SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1];[SRC:legislature/constitution/oregon-constitution.html];[SRC:legislature/ors/ors348.html];[SRC:fiscal/oea/2026-12_forecast.pdf p.73];[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2];[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3],term
 t248,ODE,[SRC:ode/qec/2024_qem_executive_summary.pdf p.8];[SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.2],term
@@ -251,13 +243,10 @@ t249,13.95,[SRC:fiscal/pers/2026-09-25_2027-29-rate-adoption.pdf p.8],figure
 t250,legislative concept,[SRC:legislature/olis/2025I1/311607_jpea-legislative-concepts.pdf p.1];[SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1],name
 t251,"1,974.4",[SRC:fiscal/oea/2026-09_forecast.pdf p.47],figure
 t252,"$97,197,652",[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3],figure
-t253,2027-02,[SRC:fiscal/oea/2027_forecast-calendar.pdf],figure
-t254,"$17,161.20",[SRC:reference/census/2023_elsec23_sumtables.xlsx],figure
 t255,professional judgment model,[SRC:ode/qec/2026_qem_report.pdf p.92];[SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.28];[SRC:legislature/lpro/2025-01_air_qem-evaluation.pdf p.33],term
 t256,"$18,829",[SRC:ode/qec/2026_qem_report.pdf p.100],figure
 t257,0.8,[SRC:fiscal/oea/2026-06_forecast.pdf p.48];[SRC:fiscal/oea/2026-09_forecast.pdf p.47],figure
 t258,State School Fund,[SRC:legislature/olis/2023I1/284817_kotek-ssf-proposal.pdf p.1];[SRC:gov/press/2024_ssf-csl-proposal.html];[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1],name
-t259,current spending,[SRC:reference/census/2023_elsec23_sumtables.xlsx],term
 t260,Oregon Revised Statutes,[SRC:legislature/ors/ors327.html],name
 t261,"$32,090,872",[SRC:districts/santiam-canyon/2025_oregon-charter-academy-financial-report.pdf p.20],figure
 t262,66.5,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1],figure
@@ -280,7 +269,6 @@ t278,Legislative Policy and Research Office,[SRC:legislature/lpro/2025_education
 t279,"$1,271.4",[SRC:fiscal/oea/2026-09_forecast.pdf p.68],figure
 t280,"$3,781,463",[SRC:ode/ssf/2023-24_local-option-equalization-grant-notification.pdf p.1];[SRC:ode/ssf/2024-25_local-option-equalization-grant-awards_paid-2025-06.pdf p.1],figure
 t281,"$2,000,000",[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1],figure
-t282,2026-12,[SRC:legislature/calendar/2026_interim-calendar.pdf],figure
 t283,ADMw,[SRC:legislature/ors/ors327.html];[SRC:ode/qec/2026_qem_report.pdf p.114],term
 t284,2025-29,[SRC:ode/sia/2025-09_progress-markers-annual-reporting-2023-24.pdf p.4];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.3],figure
 t285,$627.9,[SRC:fiscal/oea/2025-09_forecast.pdf p.27],figure
@@ -293,14 +281,12 @@ t291,H.R. 1,[SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.6];[SRC:
 t292,$839.6,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22],figure
 t293,Full QEM adequacy target,[SRC:ode/qec/2026_qem_report.pdf p.101];[SRC:ode/qec/2026_qem_report.pdf p.117],name
 t294,2027-07,[SRC:legislature/ors/ors291.html],figure
-t295,Topologically Integrated Geographic Encoding and Referencing,[SRC:reference/census/tiger/tl_2026_41_unsd.zip],name
 t296,$7.2,[SRC:fiscal/lfo/2026_budget-highlights-update-2025-27.pdf p.15];[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8],figure
 t297,2023-24,[SRC:legislature/laws/2023orlaw0586.pdf p.5],figure
 t298,$411.1,[SRC:gov/budget/2027-29_gb_revenue.pdf p.1],figure
 t299,"$12,606.0",[SRC:gov/budget/2027-29_gb_education.pdf p.2],figure
 t300,75.7,[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17];[SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23];[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.24],figure
 t301,2003-05,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23],figure
-t302,TIGER,[SRC:reference/census/tiger/tl_2026_41_unsd.zip],term
 t303,28.6,[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7];[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62],figure
 t304,$40.0,[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8],figure
 t305,2009-10,[SRC:orgs/common-sense-institute/2025-04-08_spending-more-achieving-less.pdf p.12],figure
@@ -325,7 +311,6 @@ t323,310.150,[SRC:legislature/ors/ors327.html],figure
 t324,"30,000",[SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1],figure
 t325,Longitudinal Performance Growth Targets,[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27],name
 t326,Tier One/Tier Two,[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.6];[SRC:fiscal/lfo/2018_pers-side-accounts.pdf p.7],term
-t327,Governor's Recommended Budget,[SRC:legislature/ors/ors291.html],name
 t328,98.1,[SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13];[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16];[SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22];[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23],figure
 t329,"35,131.9",[SRC:fiscal/oea/2025-09_forecast.pdf p.27],figure
 t330,current service level,[SRC:gov/press/2024_ssf-csl-proposal.html];[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6];[SRC:ode/qec/2026_qem_report.pdf p.100];[SRC:ode/qec/2026_qem_report.pdf p.103],name
@@ -359,7 +344,6 @@ t357,$163.5,[SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf
 t358,"35,965.5",[SRC:fiscal/oea/2026-12_forecast.pdf p.29],figure
 t359,SEIA,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.16],term
 t360,$2.05,[SRC:gov/budget/2027-29_gb_revenue.pdf p.2],figure
-t361,General Purpose Grant,[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2],name
 t362,1990-91,[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.2],figure
 t363,extended weighted average daily membership,[SRC:ode/qec/2026_qem_report.pdf p.114];[SRC:legislature/ors/ors338.html],name
 t364,2000-01,[SRC:ode/accountability/2002_statewide-report-card_2001-02.pdf p.41],figure
@@ -395,7 +379,6 @@ t393,$0.8,[SRC:fiscal/lfo/2005-10_budget-highlights-2005-07.pdf p.55];[SRC:fisca
 t394,biennium,[SRC:legislature/olis/2025R1/307264_ode-qem-overview.pdf p.5];[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6],term
 t395,"581,730",[SRC:ode/accountability/2019_statewide-report-card_2018-19.pdf p.8],figure
 t396,SIA,[SRC:ode/charter/2027-29_sia-virtual-charter-list.pdf p.1];[SRC:legislature/ors/ors327.html],term
-t397,National Center for Education Statistics,[SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip];[SRC:reference/census/tiger/tl_2026_41_unsd.zip],name
 t398,$312.5,[SRC:gov/budget/2027-29_gb_revenue.pdf p.9],figure
 t399,emergency clause,[SRC:legislature/constitution/oregon-constitution.html];[SRC:legislature/ors/ors171.html];[SRC:legislature/bills/2025R1_SB5516_overview.html],term
 t400,2018-19,[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.17],figure
@@ -418,7 +401,6 @@ t416,UAL,[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.23];[SRC:fiscal/
 t417,338.005,[SRC:legislature/ors/ors338.html],figure
 t418,34.4,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62],figure
 t419,$5.4,[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.23],figure
-t420,proposal,[SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt],term
 t421,Individual Account Program,[SRC:fiscal/pers/employer-rate-summary_page.html],name
 t422,Senate Bill,[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.1],name
 t423,2019-12,[SRC:fiscal/sos/2019-12_alternative-and-online-education-follow-up.pdf p.7],figure

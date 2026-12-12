@@ -16,8 +16,9 @@ pages that have some of them. `--raw` keeps FTS5 syntax. Each run appends query,
 `.cache/search_log.jsonl`, and research PRs report it. `tools/eval_search.py` scores search on three frozen query
 sets in `tools/tests/search_eval/` (57 questions agents wrote from a page without searching, 281 cited claims
 rewritten as questions, 464 figures and glossary terms as typed); a hit on any gold page or a page with the same text
-counts. CI runs `--check` on PRs that touch search or the eval and fails on a drop of more than 2 standard errors
-from `baseline.json`.
+counts. CI runs `--check` on PRs that touch search or the eval and fails when the paraphrase or typed set drops more
+than 2 standard errors below `baseline.json`; the 57 questions are too few to gate, so it lists the ones lost. An agent
+A/B (search arm vs grep arm, `tools/tests/search_eval/AB.md`) is run by hand for bigger changes.
 
 ## Options weighed
 - **Another engine** (tantivy, Meilisearch, Pyserini, qmd, embeddings): tantivy scored the same recall given the same
@@ -29,7 +30,8 @@ from `baseline.json`.
   (within noise); left out until a set shows one.
 - **Evaluating on citations as they stand in `analysis/`**: free, but scores move with every research PR and the
   claims share wording with their sources. Frozen, reworded sets instead (chosen).
-- **Gate in the main check job**: runs on every PR, but queries don't change there. Only search PRs (chosen).
+- **Gate in the main check job**: runs on every PR, but research PRs don't change search. Only search PRs (chosen);
+  scores drift a little as the archive grows (BM25 counts every row), so a search PR rewrites the baseline.
 
 ## Revisit when
 The archive grows about 10x (index build past 10 s), the question set shows a ceiling that only paraphrase matching

@@ -176,9 +176,10 @@ STOPWORDS = re.compile(
 
 def terms(query):
     """The query as FTS5 terms, each quoted so nothing typed is syntax: a run of letters and digits is a word, and a
-    chunk like 2027-29, $97,197,652 or Kotek's is a phrase of its parts, the way the index splits it."""
+    chunk like 2027-29 or $97,197,652 is a phrase of its parts, the way the index splits it. A trailing 's or 't is
+    dropped, so Kotek's also finds Kotek."""
     chunks = [re.findall(r"\w+", c) for c in query.split()]
-    chunks = [c for c in chunks if c]
+    chunks = [c[:-1] if len(c) > 1 and c[-1].lower() in ("s", "t") else c for c in chunks if c]  # Kotek's, don't
     kept = [c for c in chunks if len(c) > 1 or not STOPWORDS.fullmatch(c[0])] or chunks
     return list(dict.fromkeys('"' + " ".join(c) + '"' for c in kept))
 
@@ -201,10 +202,11 @@ def find(con, query, kinds=None, person=None, n=15, raw=False):
     ts = terms(query)
     if not ts:
         return []
-    hits = {}
+    hits = {}  # by rowid: quotes and transcript lines can share a cite
+    sql = sql.replace("SELECT ", "SELECT rowid, ", 1)
     for match in (" AND ".join(ts), " OR ".join(ts)):
         for row in con.execute(sql, [match, *params, n]):
-            hits.setdefault((row[0], row[1]), row)
+            hits.setdefault(row[0], row[1:])
         if len(hits) >= n:
             break
     return list(hits.values())[:n]
