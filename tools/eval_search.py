@@ -61,7 +61,7 @@ def score(con, queries, twins):
             p5 += rank < 5
             rr += 1 / (rank + 1)
             found.append(qid)
-        d15 += any(doc(c) in gold_docs for c in cites)
+        d15 += any(doc(c) in gold_docs or twins.get(c) in gold_keys for c in cites)
     n = len(queries)
     return {"n": n, "p5": p5 / n, "p15": len(found) / n, "mrr": rr / n, "d15": d15 / n}, found, unreachable
 
@@ -69,10 +69,13 @@ def score(con, queries, twins):
 def run():
     con = search.connect()
     twins = {cite: text_key(body) for cite, body in con.execute("SELECT cite, body FROM docs WHERE kind = 'src'")}
-    return {
-        name: score(con, load(f"{name}.csv", field), twins)
-        for name, field in (("questions", "question"), ("paraphrase", "query"), ("typed", "query"))
-    }
+    res = {}
+    for name, field in (("questions", "question"), ("paraphrase", "query"), ("typed", "query")):
+        queries = load(f"{name}.csv", field)
+        r, found, unreachable = score(con, queries, twins)
+        r["sha1"] = hashlib.sha1(json.dumps(queries).encode()).hexdigest()  # --check refuses an edited set
+        res[name] = (r, found, unreachable)
+    return res
 
 
 def se(p, n):
@@ -91,7 +94,7 @@ def main():
         if unreachable:
             print(f"  {unreachable} {name} queries have no gold page in the index")
     if a.write_baseline:
-        base = {name: {m: round(v, 4) for m, v in r.items()} for name, (r, _, _) in res.items()}
+        base = {name: {m: v if m == "sha1" else round(v, 4) for m, v in r.items()} for name, (r, _, _) in res.items()}
         base["questions"]["found"] = res["questions"][1]
         with open(BASELINE, "w", encoding="utf-8") as f:
             json.dump(base, f, indent=1)
@@ -100,9 +103,9 @@ def main():
         with open(BASELINE, encoding="utf-8") as f:
             base = json.load(f)
         problems = [
-            f"{name}: {r['n']} queries, baseline has {base[name]['n']}: rewrite the baseline"
+            f"{name}: changed since the baseline ({r['n']} queries, baseline has {base[name]['n']}): rewrite it"
             for name, (r, _, _) in res.items()
-            if r["n"] != base[name]["n"]
+            if r["sha1"] != base[name].get("sha1")
         ]
         problems += [
             f"{name} {m}: {base[name][m]:.1%} -> {r[m]:.1%}"

@@ -60,6 +60,13 @@ class Search(ArchiveTest):
             cites = [h["cite"] for h in json.loads(self.run_tool("search.py", q, "--json").stdout)]
             assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], (q, cites)
 
+    def test_initials(self):
+        # only an apostrophe's s or t is dropped: U.S. stays the phrase "U S", not the letter U
+        self.write("sources/gov/us.html.txt", "U.S. Census Bureau estimates")
+        self.write("sources/gov/sched.html.txt", "Schedule U allocation")
+        cites = [h["cite"] for h in json.loads(self.run_tool("search.py", "U.S.", "--json").stdout)]
+        assert cites == ["[SRC:gov/us.html]"], cites
+
     def test_rows_sharing_a_cite(self):
         # two quotes from one press release are two hits, not one
         quotes = [{"person": "Kotek", "cite": "[SRC:gov/p.html]", "quote": f"zebra {w}"} for w in ("one", "two")]

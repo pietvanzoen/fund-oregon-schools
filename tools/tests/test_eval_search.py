@@ -26,7 +26,14 @@ class EvalSearch(ArchiveTest):
         # q2's gold page isn't archived: it can't score, and the table says so
         assert "1 questions queries have no gold page in the index" in r.stdout, r.stdout
         base = json.loads(self.read(SETS + "baseline.json"))
-        assert base["questions"] == {"n": 2, "p5": 0.5, "p15": 0.5, "mrr": 0.5, "d15": 0.5, "found": ["h0"]}, base
+        assert base["questions"].pop("sha1") and base["questions"] == {
+            "n": 2,
+            "p5": 0.5,
+            "p15": 0.5,
+            "mrr": 0.5,
+            "d15": 0.5,
+            "found": ["h0"],
+        }, base
         assert base["paraphrase"]["p15"] == 0.5, base
         assert base["typed"]["p15"] == 1.0, base  # "$13" is typed text, not FTS5 syntax
 
@@ -48,7 +55,10 @@ class EvalSearch(ArchiveTest):
         self.write(
             SETS + "typed.csv", "id,query,gold\nt1,$13,[SRC:gov/test_page.html]\nt2,x,[SRC:gov/test_page.html]\n"
         )
-        assert "typed: 2 queries, baseline has 1" in self.run_tool("eval_search.py", "--check").stderr
+        assert "typed: changed since the baseline" in self.run_tool("eval_search.py", "--check").stderr
+        # so is one whose rows were edited in place
+        self.write(SETS + "typed.csv", "id,query,gold\nt1,$14,[SRC:gov/test_page.html]\n")
+        assert "typed: changed since the baseline" in self.run_tool("eval_search.py", "--check").stderr
 
 
 if __name__ == "__main__":
