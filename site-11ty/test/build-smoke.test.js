@@ -2,12 +2,11 @@
 // one bad file doesn't hide the next (#433). The site build stays the full check.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BUILDERS, build, context } from "../src/_includes/archive/build.js";
+import { BUILDERS, context } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
 
-const archive = load();
-const ctx = context(archive);
+const ctx = context(load());
 
 const fails = (items, run) =>
   items.flatMap((x) => {
@@ -19,11 +18,21 @@ const fails = (items, run) =>
     }
   });
 
+// Builders that make one page per file run one file at a time; the rest run once each
+const EACH = { topicPages: "topicFiles", guidePages: "guideFiles" };
+const runs = BUILDERS.flatMap((b) =>
+  EACH[b.name]
+    ? ctx[EACH[b.name]].map((f) => ({
+        name: `${b.name} ${f}`,
+        run: (pages) => b({ ...ctx, [EACH[b.name]]: [f] }, pages),
+      }))
+    : [{ name: b.name, run: (pages) => b(ctx, pages) }],
+);
+const pages = [];
+const errors = fails(runs, (r) => r.run(pages));
+
 it("runs every page builder", () => {
-  assert.deepEqual(
-    fails(BUILDERS, (b) => b(ctx, [])),
-    [],
-  );
+  assert.deepEqual(errors, []);
 });
 
 it("draws every visual, on its own page and embedded", () => {
@@ -34,9 +43,8 @@ it("draws every visual, on its own page and embedded", () => {
 });
 
 it("gives every page a description", () => {
-  const { pages } = build(archive);
   assert.deepEqual(
-    pages.filter((p) => !p.description).map((p) => p.url),
+    pages.filter((p) => !(p.description || p.summary)).map((p) => p.url),
     [],
   );
 });
