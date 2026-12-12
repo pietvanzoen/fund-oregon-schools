@@ -661,12 +661,23 @@ function lineHtml(v, here) {
         `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(firsts[j]).toFixed(2)}%">${esc(barMoney(rows[j][firsts[j]]))}</span>`,
     )
     .join("");
-  // x labels: all when there's room; first, last and up to two between at article width; first and last on a phone
-  const every = Math.ceil((n - 1) / 3);
+  // x labels: at most about 11 at any width (every stride-th, none crowding
+  // the first or last, which sit flush with the plot's edges); first, last and up to two
+  // between at article width; first and last on a phone. Every point keeps its tick
+  const stride = Math.ceil((n - 1) / 12);
+  const every = stride * Math.ceil((n - 1) / 3 / stride);
   const xs = v.x
     .map((x, i) => {
       const cls =
-        i === 0 ? " viz-line-x-first" : i === n - 1 ? " viz-line-x-last" : i % every ? " viz-line-x-minor" : "";
+        i === 0
+          ? " viz-line-x-first"
+          : i === n - 1
+            ? " viz-line-x-last"
+            : i % stride || i < stride * 1.5 || n - 1 - i < stride * 1.5
+              ? " viz-line-x-tick"
+              : i % every
+                ? " viz-line-x-minor"
+                : "";
       return `<span class="viz-line-x${cls}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
     })
     .join("");

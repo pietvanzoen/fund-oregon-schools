@@ -275,6 +275,7 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-x::before{content:"";position:absolute;top:0;left:50%;height:4px;border-left:1px solid var(--muted)}
 .viz-line-x-first{transform:none}.viz-line-x-first::before{left:0}
 .viz-line-x-last{transform:translateX(-100%)}.viz-line-x-last::before{left:auto;right:0}
+.viz-line-x-tick{color:transparent} /* long series: a tick, no label */
 @container (max-width:640px){.viz-line-x-minor{color:transparent}}
 @container (max-width:300px){.viz-line-x:not(.viz-line-x-first,.viz-line-x-last){color:transparent}}
 /* a dot's value on hover, only where the plot (the container's content box) is wide enough to aim at one dot; the table has every value */
