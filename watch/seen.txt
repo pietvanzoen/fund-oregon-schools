@@ -233,6 +233,7 @@ changed:reference/oregon-encyclopedia_measure-5.html@2026-12-08T03:39:16+00:00
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-rob-frank-as-harney-county-judge
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-convenes-2026-tribal-state-government-to-government-summit
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-in-honor-of-fire-chief-george-martin
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-to-half-staff-in-honor-of-charlie-kirk
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-to-half-staff-in-remembrance-of-rosalynn-carter-76395
