@@ -1,6 +1,6 @@
 # A third nightly run works the Visuals queue
 
-Status: accepted (2026-12-12, PR #N)
+Status: accepted (2026-12-12, PR #423)
 
 ## Context
 Visuals (charts and diagrams) had their own build order in #289, which went stale with no run reading it. The
