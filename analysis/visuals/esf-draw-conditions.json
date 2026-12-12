@@ -1,0 +1,54 @@
+{
+  "id": "esf-draw-conditions",
+  "kind": "conditions",
+  "title": "Spending the Education Stability Fund's principal needs a three-fifths vote in each chamber and an economic trigger or an emergency declaration",
+  "description": "What the Oregon Constitution requires before the Legislature may spend the Education Stability Fund's principal on public education.",
+  "groups": [
+    {
+      "mode": "all",
+      "boxes": [
+        {
+          "label": "Three-fifths of the members serving in the House approve",
+          "seats": { "total": "data/legislature/house-members", "needed": "derived/reserves/house_three_fifths" },
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+        },
+        {
+          "label": "Three-fifths of the members serving in the Senate approve",
+          "seats": { "total": "data/legislature/senate-members", "needed": "derived/reserves/senate_three_fifths" },
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+        }
+      ]
+    },
+    {
+      "mode": "any",
+      "boxes": [
+        {
+          "label": "The Legislature finds an economic trigger",
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
+          "items": [
+            {
+              "label": "The last quarterly forecast for a budget period shows money available to the General Fund for the next budget period at least three percent below the current period's General Fund appropriations",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            },
+            {
+              "label": "Seasonally adjusted nonfarm payroll employment fell for two or more consecutive quarters in the last twelve months",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            },
+            {
+              "label": "A quarterly forecast projects General Fund revenue in the current budget period at least two percent below what the forecast behind the legislatively adopted budget projected",
+              "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+            }
+          ]
+        },
+        {
+          "label": "The Governor declares an emergency",
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "label": "The Legislature may by law spend part of the fund's principal on public education",
+    "cite": "[SRC:legislature/constitution/oregon-constitution.html]"
+  }
+}

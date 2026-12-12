@@ -15,10 +15,14 @@ group: How much
 ### What a draw needs
 
 A draw on the Education Stability Fund's principal needs a three-fifths vote in each chamber and either one of the
-economic conditions set in the Oregon Constitution (a trigger) or an emergency declared by the governor. The
-constitution sets that rule for the principal only and treats the fund's investment earnings separately: they are kept
-in the fund or spent on public education as state law provides
-[SRC:legislature/constitution/oregon-constitution.html]. State law pays all of the fund's declared earnings out, 75% to
+economic conditions set in the Oregon Constitution (a trigger) or an emergency declared by the governor
+[SRC:legislature/constitution/oregon-constitution.html]. The constitution sets that rule for the principal only and
+treats the fund's investment earnings separately: they are kept in the fund or spent on public education as state law
+provides [SRC:legislature/constitution/oregon-constitution.html].
+
+<!-- site: visual esf-draw-conditions -->
+
+State law pays all of the fund's declared earnings out, 75% to
 the Oregon Education Fund, for public education and payments on education lottery bonds, and 25% to the Oregon
 Opportunity Grant, financial aid for college students; any part of the Education Fund's share that the director of the
 Department of Administrative Services finds is more than needed goes to the grant as well
@@ -427,3 +431,5 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 | September 2025 forecast: decline in 2025-27 net available resources from the close-of-session forecast | 2.24% | [DER:reserves/esf_2pct_resources_2025-09] |
 | December 2026 forecast: 2027-29 net General Fund revenue compared with 2025-27 General Fund appropriations (our estimate; leaves out the beginning balance) | 13.5% | [DER:reserves/esf_3pct_2026-12] |
 | How far 2027-29 net General Fund revenue would have to fall from the December 2026 forecast to meet the 3% test (our estimate; appropriations unchanged) | 14.6% | [DER:reserves/esf_3pct_drop_needed_2026-12] |
+| Three-fifths of the House's seats, rounded up (our sum; seats, not members serving) | 36 seats | [DER:reserves/house_three_fifths] |
+| Three-fifths of the Senate's seats, rounded up (our sum; seats, not members serving) | 18 seats | [DER:reserves/senate_three_fifths] |
