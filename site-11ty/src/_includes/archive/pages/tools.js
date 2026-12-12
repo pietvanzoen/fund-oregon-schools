@@ -21,11 +21,10 @@ import { esc } from "../../../assets/html.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
-import { tables } from "../data.js";
-import { ctx } from "../entities.js";
 import { Page } from "../page.js";
 
-export function toolPages(pages) {
+export function toolPages(ctx, pages) {
+  const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
   const DATA = "analysis/data/ssf_districts_2026-27.csv";
   const STATE = "analysis/data/ssf_statewide_2026-27.csv";

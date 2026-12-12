@@ -1,11 +1,11 @@
 // The topic pages and the /topics/ list.
 
 import { esc } from "../../../assets/html.js";
-import { topicFiles } from "../data.js";
-import { ctx, entities, TOPIC_GROUPS, topicOrder } from "../entities.js";
+import { TOPIC_GROUPS } from "../entities.js";
 import { numberTiles, Page } from "../page.js";
 
-export function topicPages(pages) {
+export function topicPages(ctx, pages) {
+  const { topicFiles, entities } = ctx;
   for (const f of topicFiles) {
     const e = entities[`topic:${f.slice(0, -3)}`];
     const p = new Page(ctx, `topic:${f.slice(0, -3)}`, e.url, e.title);
@@ -17,7 +17,8 @@ export function topicPages(pages) {
   }
 }
 
-export function topicsListPage(pages) {
+export function topicsListPage(ctx, pages) {
+  const { entities, topicOrder } = ctx;
   // Topics: the list the old placeholder home page held, now its own page
   const topicsPage = new Page(ctx, "topics", "/topics/", "Topics");
   topicsPage.body = Object.entries(TOPIC_GROUPS)

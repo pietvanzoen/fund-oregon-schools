@@ -1,12 +1,11 @@
 // The visual pages and the shell of the /visuals/ list (finish.js fills its body).
 
 import { citeCard } from "../cite.js";
-import { visuals } from "../data.js";
-import { ctx } from "../entities.js";
 import { Page } from "../page.js";
 import { visualTags } from "../visuals/index.js";
 
-export function visualPages(pages) {
+export function visualPages(ctx, pages) {
+  const { visuals } = ctx;
   // Visuals: one page each, with the visual, its text version, its sources and (in the side column) the pages that use it
   for (const v of Object.values(visuals)) {
     const p = new Page(ctx, `visual:${v.id}`, `/visuals/${v.id}/`, v.title);

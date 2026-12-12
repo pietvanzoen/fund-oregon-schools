@@ -2,8 +2,7 @@
 
 import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
-import { start, timeline, today, updates } from "../data.js";
-import { ctx, entities, FILE_ENTITY, LINKS } from "../entities.js";
+import { LINKS } from "../entities.js";
 import { apDate, plain } from "../format.js";
 import { Page, pageMeta } from "../page.js";
 
@@ -12,7 +11,8 @@ const TAGLINE = "Following the money behind Oregon's schools.";
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
-export function buildHome() {
+export function buildHome(ctx) {
+  const { start, timeline, today, updates, entities, FILE_ENTITY } = ctx;
   const p = new Page(ctx, "home", "/", "");
   const inline = (t) =>
     p

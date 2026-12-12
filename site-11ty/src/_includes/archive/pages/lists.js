@@ -4,29 +4,29 @@ import path from "node:path";
 import { esc, STACK } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { BLOB, REPO } from "../../site.js";
-import {
-  about,
-  decisions,
-  decisionsText,
-  manifest,
-  news,
-  options,
-  people,
-  positions,
-  promises,
-  questions,
-  quotes,
-  srcInfo,
-  tables,
-  timeline,
-  today,
-  updates,
-} from "../data.js";
-import { ctx, entities } from "../entities.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
 
-export function listPages(pages) {
+export function listPages(ctx, pages) {
+  const {
+    about,
+    decisions,
+    decisionsText,
+    manifest,
+    news,
+    options,
+    people,
+    positions,
+    promises,
+    questions,
+    quotes,
+    srcInfo,
+    tables,
+    timeline,
+    today,
+    updates,
+    entities,
+  } = ctx;
   // A Markdown table; cells may hold Markdown and citation tags
   const mdTable = (head, rows, stack = false) =>
     [

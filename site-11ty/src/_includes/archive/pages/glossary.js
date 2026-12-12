@@ -1,12 +1,12 @@
 // The glossary: a page for each term and the list of them.
 
 import { esc } from "../../../assets/html.js";
-import { glossaryAll } from "../data.js";
-import { ctx, termTitle } from "../entities.js";
+import { termTitle } from "../entities.js";
 import { clip, plain, termSlug } from "../format.js";
 import { Page } from "../page.js";
 
-export function glossaryPages(pages) {
+export function glossaryPages(ctx, pages) {
+  const { glossaryAll } = ctx;
   // Glossary: one page per row of glossary.csv (search returns terms), and a list of them all
   const slugs = new Set();
   for (const g of glossaryAll) {

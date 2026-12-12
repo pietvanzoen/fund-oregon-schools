@@ -1,14 +1,13 @@
 // The person pages and the Who decides page.
 
 import { esc, STACK } from "../../../assets/html.js";
-import { decisions, options, people, positions, profiles } from "../data.js";
-import { ctx, entities } from "../entities.js";
 import { clip } from "../format.js";
 import { Page, table } from "../page.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
-export function peoplePages(pages) {
+export function peoplePages(ctx, pages) {
+  const { decisions, options, people, positions, profiles, entities } = ctx;
   for (const person of people) {
     const id = `person:${person.id}`;
     const e = entities[id];

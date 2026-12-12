@@ -18,7 +18,7 @@ const fails = (items, run) =>
 
 it("runs every page builder", () => {
   assert.deepEqual(
-    fails(BUILDERS, (b) => b([])),
+    fails(BUILDERS, (b) => b(ctx, [])),
     [],
   );
 });

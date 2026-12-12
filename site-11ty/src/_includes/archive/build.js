@@ -26,10 +26,10 @@ export const BUILDERS = [
 
 export function build() {
   const pages = [];
-  for (const b of BUILDERS) b(pages);
+  for (const b of BUILDERS) b(ctx, pages);
   finish(ctx, pages);
 
-  const home = buildHome();
+  const home = buildHome(ctx);
 
   const nav = {
     topics: topicFiles.map((f) => entities[`topic:${f.slice(0, -3)}`]),

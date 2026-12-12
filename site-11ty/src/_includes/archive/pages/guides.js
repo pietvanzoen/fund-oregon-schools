@@ -1,11 +1,10 @@
 // The guide pages and the /guides/ list.
 
 import { esc } from "../../../assets/html.js";
-import { guideFiles } from "../data.js";
-import { ctx, entities } from "../entities.js";
 import { Page } from "../page.js";
 
-export function guidePages(pages) {
+export function guidePages(ctx, pages) {
+  const { guideFiles, entities } = ctx;
   for (const f of guideFiles) {
     const e = entities[`guide:${f.slice(0, -3)}`];
     const p = new Page(ctx, `guide:${f.slice(0, -3)}`, e.url, e.title);
