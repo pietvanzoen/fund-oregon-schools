@@ -264,6 +264,8 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-key{flex:none;width:16px;height:0;margin-top:.6em;border-top:3px solid}
 .viz-line-key.viz-line-s1{border-color:var(--l1)}.viz-line-key.viz-line-s2{border-color:var(--l2)}
 .viz-line-key.viz-line-s3{border-top-style:dashed;border-color:var(--l3)}.viz-line-key.viz-line-s4{border-top-style:dotted;border-color:var(--l4)}
+.viz-line-legend{display:none}
+@media(max-width:640px){.viz-line-wrap{padding-right:0}.viz-line-ends{display:none}.viz-line-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}.viz-line-item{display:flex;gap:6px;align-items:flex-start}.viz-line-item b{font-weight:600}} /* phone: names in a key under the plot, so the plot gets the full width */
 .viz-line-evs{position:relative;font-size:13px;line-height:18px;color:var(--ink)}
 .viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;border-left:1px dashed var(--muted);white-space:nowrap;line-height:18px}
 .viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;border-left:0;border-right:1px dashed var(--muted)}
