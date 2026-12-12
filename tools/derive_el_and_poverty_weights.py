@@ -199,7 +199,9 @@ for s in EL_SHARES:
         f"Extra per-pupil formula amount from the English learner weight, district with {k}% English learners",
         "0.5 x share",
         "ORS 327.013 weight (0.5)",
-        "compared with a district like it with no English learners",
+        "compared with a district like it with no English learners and no other weights, at the same funding ratio; "
+        "with other weights the formula's addition is a smaller share of the district's amount, while AIR's "
+        "multiplies",
     )
     add(
         f"el_air_uplift_{k}",
@@ -224,9 +226,11 @@ def ext_admw(r, extra):
     return f(r, "extended_admw") + max(cur, prior) - max(f(r, "admw_2026_27"), f(r, "admw_2025_26"))
 
 
+for_gpg_base = state["district_pot"] - total("transportation_grant")
+
+
 def run(extra):
-    trans = total("transportation_grant")
-    for_gpg = state["district_pot"] - trans
+    for_gpg = for_gpg_base
     outside = for_gpg / ratio - sum(f(r, "target_per_admw") * f(r, "extended_admw") for r in rows)  # #367
     ext = [ext_admw(r, extra) for r in rows]
     new_ratio = for_gpg / (sum(f(r, "target_per_admw") * e for r, e in zip(rows, ext)) + outside)
@@ -289,6 +293,35 @@ add(
     "sum of the losses",
     IN_SIM,
     NOTE_SIM,
+)
+outside = for_gpg_base / ratio - sum(f(r, "target_per_admw") * f(r, "extended_admw") for r in rows)
+add(
+    "sb401_outside_m",
+    round(outside * (ratio - new_ratio) / 1e6, 1),
+    "$M",
+    "est",
+    "Formula money released by students ODE funds outside the district pages under SB 401, 2026-27",
+    "outside weighted amount x (old ratio - new ratio)",
+    IN_SIM,
+    NOTE_SIM + "; outside amount as in issue #367",
+)
+add(
+    "sb401_floor_m",
+    round(
+        (
+            sum(f(r, "target_per_admw") * (e1 * new_ratio - e0 * ratio) for r, e0, e1 in zip(rows, base_ext, new_ext))
+            - sum(n - b for n, b in zip(new, base))
+        )
+        / 1e6,
+        1,
+    ),
+    "$M",
+    "est",
+    "Net rise in formula amounts under SB 401 that districts with a $0 grant don't receive, because local revenue "
+    "already covers them, 2026-27",
+    "sum of formula changes - sum of grant changes",
+    IN_SIM,
+    NOTE_SIM + "; gains = losses + sb401_outside_m - this figure",
 )
 add(
     "sb401_per_weighted_student",

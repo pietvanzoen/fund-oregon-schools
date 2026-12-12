@@ -57,14 +57,16 @@ is ours. The 2026 Quality Education Model report describes the 0.5 English learn
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.43].
 
 By our comparison, AIR's English learner figure and the formula's are close where English learners are few, and
-AIR's is higher where they are many. In a district where 10% of students are English learners, the formula adds 5.0% per student
+AIR's is higher where they are many. In a district where 10% of students are English learners and no other weights
+apply, the formula adds 5.0% per student
 [DER:el_and_poverty_weights/el_formula_uplift_10] and AIR's model 5.3% [DER:el_and_poverty_weights/el_air_uplift_10]; at 25%, 12.5%
 [DER:el_and_poverty_weights/el_formula_uplift_25] and 13.9% [DER:el_and_poverty_weights/el_air_uplift_25]; at 45%, 22.5% [DER:el_and_poverty_weights/el_formula_uplift_45]
 and 26.4% [DER:el_and_poverty_weights/el_air_uplift_45]. AIR's 5.3% for 10% is its own worked example
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.35]. AIR's figures are what its model says reaching its
 target would cost, and AIR counts English learners from the department's enrollment records
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.6]; by our reading, that count may not match the program
-enrollment the formula counts.
+enrollment the formula counts. In a district with other weights, the formula's English learner addition is a smaller
+share of its total, while AIR's weights multiply, so the gap would be wider.
 
 For poverty, no figure-for-figure comparison is possible: AIR measures need with an index that mixes Census poverty,
 neighborhood income and regional wages [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.13], while the
@@ -130,9 +132,11 @@ Senate Bill 444, which also doubled the foster care and neglected and delinquent
 Our estimate runs SB 401 through the department's 2026-27 estimate with the same total, student counts and local
 revenue:
 
-- About $27.0 million would come from districts that lose [DER:el_and_poverty_weights/sb401_loss_m]. The rest of the $28.0 million
-  would come from lower amounts for weighted students the department funds outside its district-by-district estimates and from districts
-  whose local taxes already cover their formula amount.
+- About $27.0 million would come from districts that lose [DER:el_and_poverty_weights/sb401_loss_m]. By our estimate, the rest of the $28.0 million
+  would come from lower amounts for weighted students the department funds outside its district-by-district
+  estimates, about $1.3 million [DER:el_and_poverty_weights/sb401_outside_m], less about $0.2 million
+  [DER:el_and_poverty_weights/sb401_floor_m] that would raise the formula amounts of districts whose local taxes
+  already cover them, so their grants stay at $0.
 - As a rough guide, districts where more than about 11.0% of resident students are counted in poverty would gain
   [DER:el_and_poverty_weights/sb401_break_even_share]; a district's other weights and adjustments move its break-even. Each student
   counted in poverty would bring about $5,694 more [DER:el_and_poverty_weights/sb401_poverty_extra_per_student], while the amount per
@@ -308,6 +312,8 @@ School Administrators warned that past bills stalled without new money to soften
 | English learners 45%: formula / AIR (est.) | 22.5% / 26.4% | [DER:el_and_poverty_weights/el_formula_uplift_45] [DER:el_and_poverty_weights/el_air_uplift_45] |
 | SB 401: districts gaining / losing (est.) | 90 / 103 | [DER:el_and_poverty_weights/sb401_districts_up] [DER:el_and_poverty_weights/sb401_districts_down] |
 | SB 401: total gains / losses (est.) | $28.0 million / $27.0 million | [DER:el_and_poverty_weights/sb401_gain_m] [DER:el_and_poverty_weights/sb401_loss_m] |
+| SB 401: money released by students funded outside the district pages (est.) | $1.3 million | [DER:el_and_poverty_weights/sb401_outside_m] |
+| SB 401: formula rise in $0-grant districts, not paid out (est.) | $0.2 million | [DER:el_and_poverty_weights/sb401_floor_m] |
 | SB 401: per weighted student (est.) | $11,388 | [DER:el_and_poverty_weights/sb401_per_weighted_student] |
 | SB 401: extra per student counted in poverty (est.) | $5,694 | [DER:el_and_poverty_weights/sb401_poverty_extra_per_student] |
 | SB 401: added state money to keep the amount per weighted student, at most (est.) | $170 million | [DER:el_and_poverty_weights/sb401_added_cost_m] |

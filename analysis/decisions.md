@@ -390,9 +390,10 @@ document from the Governor with the $12.57 billion figure.
 - By our estimate, doubling the poverty weight, as SB 401 proposed, would move about $28.0 million
   [DER:el_and_poverty_weights/sb401_gain_m] to 90 districts [DER:el_and_poverty_weights/sb401_districts_up] at the same 2026-27 formula total. By our estimate, another
   103 districts [DER:el_and_poverty_weights/sb401_districts_down] would lose about $27.0 million in all
-  [DER:el_and_poverty_weights/sb401_loss_m]. The rest of the $28.0 million would come from lower amounts for students the Oregon Department of Education funds
-  outside its district-by-district estimates and from districts whose local taxes already cover their formula
-  amount. See `topics/el-and-poverty-weights.md`.
+  [DER:el_and_poverty_weights/sb401_loss_m]. By our estimate, the rest of the $28.0 million would come from lower amounts for students the Oregon Department of
+  Education funds outside its district-by-district estimates, about $1.3 million
+  [DER:el_and_poverty_weights/sb401_outside_m], less about $0.2 million [DER:el_and_poverty_weights/sb401_floor_m]
+  that would raise the formula amounts of districts whose local taxes already cover them. See `topics/el-and-poverty-weights.md`.
 - In July 2026, Rep. Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland)
   [SRC:legislature/members/hudson.html], who chaired the House Education Committee in 2026
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], said he would work toward
