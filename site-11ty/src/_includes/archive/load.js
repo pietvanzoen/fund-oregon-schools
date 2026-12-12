@@ -25,15 +25,21 @@ const each = (dir, ext, parse) => Object.fromEntries(list(dir, ext).map((f) => [
 
 // Every path git log names, with the position of the newest commit that touches it and that commit's date, from one
 // git call (CI checks out full history). --no-renames lists both sides of a move, as a path-limited git log matches.
+// shortcut: merge commits list no files, so on a branch with merges (a PR's merge ref) a date can differ from
+// `git log -1 -- <file>`; main's history is linear, so the deployed site matches. Revisit if main gets merge commits.
 function gitLog() {
   const seen = new Map();
   let out = "";
   try {
-    out = execFileSync("git", ["log", "--no-renames", "--name-only", "--format=%x01%cs"], {
-      cwd: ROOT,
-      encoding: "utf8",
-      maxBuffer: 1 << 30,
-    });
+    out = execFileSync(
+      "git",
+      ["-c", "core.quotePath=false", "log", "--no-renames", "--name-only", "--format=%x01%cs"],
+      {
+        cwd: ROOT,
+        encoding: "utf8",
+        maxBuffer: 1 << 30,
+      },
+    );
   } catch {
     return seen;
   }
