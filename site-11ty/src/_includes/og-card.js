@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
+import { TAGLINE } from "./site.js";
 
 export const CARD = { width: 1200, height: 630 };
 
@@ -17,8 +18,6 @@ const font = (weight) => ({
   data: fs.readFileSync(new URL(`./fonts/lexend-${weight}.ttf`, import.meta.url)),
 });
 const FONTS = [font(400), font(600), font(700)];
-
-export const TAGLINE = "Following the money behind Oregon's schools";
 
 // The site's one picture: a dotted trail on a white tile, ending in a gold marker (layout.js puts it in the masthead)
 export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;

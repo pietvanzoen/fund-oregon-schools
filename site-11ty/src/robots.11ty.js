@@ -1,2 +1,4 @@
+import { SITE } from "./_includes/site.js";
+
 export const data = { permalink: "/robots.txt" };
-export const render = () => "User-agent: *\nAllow: /\n\nSitemap: https://oregonedtrail.org/sitemap.xml\n";
+export const render = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;

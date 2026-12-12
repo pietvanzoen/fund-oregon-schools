@@ -1,10 +1,9 @@
 import { esc } from "../assets/html.js";
 import { icon, SPRITE } from "./icons.js";
-import { CARD, cardPath, MARK_SVG, TAGLINE } from "./og-card.js";
+import { CARD, cardPath, MARK_SVG } from "./og-card.js";
+import { SITE, TAGLINE } from "./site.js";
 
 const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
-
-const SITE = "https://oregonedtrail.org";
 
 // seo: the <title> and link-preview title when it differs from the H1; the home page's is the site name.
 // The home page also names the site for Google's site-name display (WebSite structured data)
