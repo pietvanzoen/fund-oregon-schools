@@ -5,8 +5,9 @@ import { describe, it } from "node:test";
 import { addedAdmw, calculate, districtGrant, extendedAdmw, sum } from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
-const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0 };
-const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1 };
+const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0 };
+// small: the small school corrections' scale, 1 at current law
+const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
 const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf, adj = 0) => ({
   id,
   name: id,
@@ -125,10 +126,15 @@ describe("sum", () => {
 });
 
 describe("addedAdmw", () => {
-  const students = { sped: 10, el: 20, poverty: 40, pregnant_parenting: 2 };
+  const students = { sped: 10, el: 20, poverty: 40, pregnant_parenting: 2, small: 12 };
   it("adds each group's students times its change in weight", () =>
     // sped 10 x 0 + el 20 x 0.5 + poverty 40 x 0.25 + pregnant and parenting 2 x -1 = 18
-    near(addedAdmw(students, LAW, { sped: 1, el: 1, poverty: 0.5, pregnant_parenting: 0 }), 18));
+    near(addedAdmw(students, LAW, { sped: 1, el: 1, poverty: 0.5, pregnant_parenting: 0, small: 1 }), 18));
+  it("scales the small school corrections' ADMw", () => {
+    // 12 ADMw of corrections: x2 adds 12, x0.5 takes off 6
+    near(addedAdmw(students, LAW, { ...LAW, small: 2 }), 12);
+    near(addedAdmw(students, LAW, { ...LAW, small: 0.5 }), -6);
+  });
   it("is 0 at ODE's own weights", () => assert.equal(addedAdmw(students, LAW, LAW), 0));
 });
 

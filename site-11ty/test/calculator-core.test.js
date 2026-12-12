@@ -6,12 +6,16 @@ import {
   balanceHtml,
   countText,
   exampleHtml,
+  groupHtml,
+  groups,
+  localeOf,
   nextSort,
   perStudentNote,
   readWeights,
   rowHtml,
   shown,
   signed,
+  sizeOf,
   spoken,
   studentsHtml,
   summarize,
@@ -22,18 +26,77 @@ import {
   workedExample,
 } from "../src/assets/calculator-core.js";
 
-const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1 };
+const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
 
 describe("readWeights", () => {
-  it("takes every number from 0 to 3", () => {
-    const r = readWeights({ sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25 }, LAW);
-    assert.deepEqual(r.weights, { sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25 });
+  it("takes every number from 0 to 3, and 0.5 to 2 for the small school corrections", () => {
+    const r = readWeights({ sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25, small: 2 }, LAW);
+    assert.deepEqual(r.weights, { sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25, small: 2 });
     assert.deepEqual(r.invalid, []);
+    assert.deepEqual(readWeights({ ...LAW, small: 0.5 }, LAW).invalid, []);
   });
   it("keeps current law's weight for an empty or out-of-range box, and names it", () => {
-    const r = readWeights({ sped: Number.NaN, el: 3.5, poverty: -0.1, pregnant_parenting: 2 }, LAW);
-    assert.deepEqual(r.weights, { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 2 });
-    assert.deepEqual(r.invalid, ["sped", "el", "poverty"]);
+    const r = readWeights({ sped: Number.NaN, el: 3.5, poverty: -0.1, pregnant_parenting: 2, small: 2.5 }, LAW);
+    assert.deepEqual(r.weights, { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 2, small: 1 });
+    assert.deepEqual(r.invalid, ["sped", "el", "poverty", "small"]);
+    assert.deepEqual(readWeights({ ...LAW, small: 0.4 }, LAW).invalid, ["small"]);
+  });
+});
+
+describe("sizeOf and localeOf", () => {
+  it("puts a district in its ADMr band", () => {
+    assert.equal(sizeOf(249.99), "Under 250");
+    assert.equal(sizeOf(250), "250 to 999");
+    assert.equal(sizeOf(999.9), "250 to 999");
+    assert.equal(sizeOf(1000), "1,000 to 4,999");
+    assert.equal(sizeOf(19999), "5,000 to 19,999");
+    assert.equal(sizeOf(20000), "20,000 or more");
+  });
+  it("names the NCES locale's basic type", () => {
+    assert.deepEqual([11, 13, 21, 23, 31, 33, 41, 43].map(localeOf), [
+      "City",
+      "City",
+      "Suburb",
+      "Suburb",
+      "Town",
+      "Town",
+      "Rural",
+      "Rural",
+    ]);
+  });
+});
+
+describe("groups", () => {
+  const rows = [
+    { change: 100, perWeighted: 10 },
+    { change: -50, perWeighted: -5 },
+    { change: 0.4, perWeighted: 0.1 },
+    { change: -20, perWeighted: -1 },
+    { change: 30, perWeighted: 3 },
+  ];
+  const g = groups(rows, ["A", "A", "B", "A", "B"], ["A", "B", "C"]);
+  it("keeps the order given and drops a group with no districts", () =>
+    assert.deepEqual(
+      g.map((x) => x.name),
+      ["A", "B"],
+    ));
+  it("counts, totals and takes the median change per ADMw of each group", () => {
+    // A: +100, -50, -20 -> 1 gains, 2 lose, total +30; per ADMw 10, -5, -1 -> median -1
+    assert.deepEqual(g[0], { name: "A", n: 3, up: 1, down: 2, total: 30, median: -1 });
+    // B: +0.40 doesn't count as a gain ($1 or more); median of 0.1 and 3 is 1.55
+    assert.equal(g[1].up, 1);
+    assert.equal(g[1].down, 0);
+    assert.ok(Math.abs(g[1].total - 30.4) < 1e-9);
+    assert.ok(Math.abs(g[1].median - 1.55) < 1e-9);
+  });
+  it("renders a row per group, with the sign and colour on each change", () => {
+    const html = groupHtml(g);
+    assert.equal(html.match(/<tr/g).length, 2);
+    assert.ok(
+      html.startsWith(
+        '<tr><th scope="row">A</th><td>3</td><td>1</td><td>2</td><td class="calc-up">+$30</td><td class="calc-down">−$1</td></tr>',
+      ),
+    );
   });
 });
 
@@ -264,16 +327,18 @@ describe("view", () => {
 describe("studentsHtml", () => {
   const d = {
     counts: {
-      cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1 },
-      prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0 },
+      cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1, small: 7.25 },
+      prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0, small: 7.25 },
     },
   };
-  const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1 });
+  const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
   it("lists each weight's students in both years with the weight in use", () => {
-    assert.equal(html.match(/<tr/g).length, 4);
+    assert.equal(html.match(/<tr/g).length, 5);
     assert.ok(html.includes("<th scope=\"row\">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>"));
   });
   it("shows a weight at the precision the calculation uses", () => {
-    assert.ok(studentsHtml(d, { sped: 1.004, el: 0.5, poverty: 0.25, pregnant_parenting: 1 }).includes("<td>1.004</td>"));
+    assert.ok(studentsHtml(d, { ...LAW, sped: 1.004 }).includes("<td>1.004</td>"));
   });
+  it("adds the small school corrections' ADMw with their scale", () =>
+    assert.ok(html.includes("<td>7.25</td><td>7.25</td><td>2.00</td></tr>")));
 });

@@ -1,7 +1,9 @@
 // The State School Fund formula's first stage at a fixed total (ORS 327.013, 327.011), for the formula calculator
 // (#358). The page imports it to recalculate, and the site build imports it to check it against ODE's printed grants.
 // Each step below is one line of the formula; the names follow "The math" on the calculator page.
-export const KEYS = ["sped", "el", "poverty", "pregnant_parenting"];
+// small: the scale on the remote small elementary and small high school corrections, fixed ADMw amounts (ORS 327.077)
+// that ODE prints per district; its "students" are those ADMw and its weight at current law is 1
+export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 
 export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
 
