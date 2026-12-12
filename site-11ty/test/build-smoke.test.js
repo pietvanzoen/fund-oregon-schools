@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { BUILDERS, build } from "../src/_includes/archive/build.js";
-import { visuals } from "../src/_includes/archive/data.js";
+import { ctx } from "../src/_includes/archive/entities.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
 
 const fails = (items, run) =>
@@ -25,7 +25,7 @@ it("runs every page builder", () => {
 
 it("draws every visual, on its own page and embedded", () => {
   assert.deepEqual(
-    fails(Object.keys(visuals), (id) => visualHtml(id, true) + visualHtml(id, false)),
+    fails(Object.keys(ctx.visuals), (id) => visualHtml(ctx, id, true) + visualHtml(ctx, id, false)),
     [],
   );
 });

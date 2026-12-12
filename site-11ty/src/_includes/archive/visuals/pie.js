@@ -13,8 +13,8 @@ export const PIE = [
   ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)", "var(--pie-slate-5)"],
 ];
 export const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
-export function pieHtml(v, here) {
-  const val = (ref) => Number(rowOf(v, ref).value);
+export function pieHtml(ctx, v, here) {
+  const val = (ref) => Number(rowOf(ctx, v, ref).value);
   // each ring is scaled to its own sum, so a rounding gap between the slices and their group doesn't open a hole
   const ring = (items) => {
     const sum = items.reduce((a, x) => a + x.n, 0);
@@ -42,10 +42,10 @@ export function pieHtml(v, here) {
   const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
   // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
   // it would print as 0.0%, so it shows as <0.1%
-  const num = (ref) => plainNum(rowOf(v, ref).value);
+  const num = (ref) => plainNum(rowOf(ctx, v, ref).value);
   const pct = (x) => {
     if (!x.share) return "";
-    const n = Number(rowOf(v, x.share).value);
+    const n = Number(rowOf(ctx, v, x.share).value);
     return n ? `${n}%` : "&lt;0.1%";
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
@@ -65,7 +65,7 @@ export function pieHtml(v, here) {
     (v.total ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>` : "") +
     `</table>${shared ? `<p class="viz-pie-note">Shares of the total are our calculation.</p>` : ""}</div>`;
   const notes = v.notes?.length
-    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(esc(fill(v, n)))}</li>`).join("")}</ul>`
+    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(ctx, esc(fill(ctx, v, n)))}</li>`).join("")}</ul>`
     : "";
   return (
     (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +

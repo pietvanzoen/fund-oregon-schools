@@ -2,6 +2,7 @@
 
 import { citeCard } from "../cite.js";
 import { visuals } from "../data.js";
+import { ctx } from "../entities.js";
 import { Page } from "../page.js";
 import { visualTags } from "../visuals/index.js";
 
@@ -11,7 +12,7 @@ export function visualPages(pages) {
     const p = new Page(`visual:${v.id}`, `/visuals/${v.id}/`, v.title);
     // One line per document, with a chip for each page cited
     const docs = new Map();
-    for (const t of visualTags(v)) {
+    for (const t of visualTags(ctx, v)) {
       const [, k, b] = t.match(/^\[(\w+):(.+)\]$/);
       const key = k === "SRC" ? `SRC:${b.split(/\s+p\./)[0]}` : `${k}:${b}`;
       if (!docs.has(key)) docs.set(key, [citeCard(k, b).title, []]);

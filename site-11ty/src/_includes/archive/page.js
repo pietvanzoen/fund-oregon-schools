@@ -7,7 +7,7 @@ import { icon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
 import { citeCard, meta, shortTitle } from "./cite.js";
 import { gitDate, srcInfo } from "./data.js";
-import { entities, FILE_ENTITY, LINKS, PAGE_FILES, termRes } from "./entities.js";
+import { ctx, entities, FILE_ENTITY, LINKS, PAGE_FILES, termRes } from "./entities.js";
 import { apDate, termSlug } from "./format.js";
 import { visualHtml } from "./visuals/index.js";
 
@@ -42,7 +42,7 @@ export class Page {
   render(text, srcFile) {
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
-      return visualHtml(id, this.id === `visual:${id}`);
+      return visualHtml(ctx, id, this.id === `visual:${id}`);
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
       const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));

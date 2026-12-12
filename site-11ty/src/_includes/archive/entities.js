@@ -1,7 +1,9 @@
 // The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
 
+import * as data from "./data.js";
 import { glossaryAll, guideFiles, guides, people, topicFiles, topics, visuals } from "./data.js";
 import { clip, plain, termSlug } from "./format.js";
+import { DIAGRAMS } from "./visuals/rows.js";
 
 export const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term);
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
@@ -119,7 +121,6 @@ for (const g of glossaryAll.filter((g) => g.kind !== "label"))
           ci: true,
         };
 
-export const DIAGRAMS = new Set(["flow", "steps", "conditions"]); // the rest are charts
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
     kind: DIAGRAMS.has(v.kind) ? "Diagram" : "Chart",
@@ -165,3 +166,7 @@ export const PAGE_FILES = {
   "who-decides.md": "/who-decides/",
   "glossary.md": "/glossary/",
 };
+
+// shortcut: the archive and its registry as one object for the modules that take it, built from the singletons until
+// build() makes it (#433, PR 4)
+export const ctx = { ...data, entities, FILE_ENTITY, topicOrder, termRes };
