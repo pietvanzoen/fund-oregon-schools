@@ -67,6 +67,11 @@ describe("citation chips", () => {
       ["Sum: Total", "Estimate: Guess", "Alpha"],
     );
   });
+  it("shows the stack icon only when a run's kinds differ", () => {
+    const icons = (t) => Object.values(render(t)[0].cards).map((c) => c.icon);
+    assert.deepEqual(icons("Spent. [DER:d/a] [SRC:a.pdf p.2]"), ["stack"]);
+    assert.deepEqual(icons("Spent. [DER:d/a] [DER:d/b]"), ["calc"]);
+  });
   it("wraps punctuation right after a chip with it", () => {
     const [, html] = render("Spent [SRC:a.pdf p.2], then more.");
     assert.match(html, /<span class="cite-w"><a class="cite[^>]*><svg[\s\S]*<\/a>,<\/span> then more/);

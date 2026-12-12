@@ -196,7 +196,10 @@ describe("rowHtml", () => {
   });
   it("marks a district the estimate gives $0 with the footnote", () => {
     const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
-    assert.match(html, /^<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD<\/a> <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/);
+    assert.match(
+      html,
+      /^<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD<\/a> <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/,
+    );
   });
 });
 
@@ -226,11 +229,23 @@ describe("workedExample", () => {
     );
   });
   it("says when the grant would be below $0", () => {
-    const low = workedExample({ ...F, local: 9000 }, { admw: 10, gpg: 8000, grant: 0, change: -6000 }, 0.8, LAWROW, 0.95);
+    const low = workedExample(
+      { ...F, local: 9000 },
+      { admw: 10, gpg: 8000, grant: 0, change: -6000 },
+      0.8,
+      LAWROW,
+      0.95,
+    );
     assert.match(low[6].note, /never less than \$0/);
   });
   it("uses a capped district's local revenue before the department's cap, and says so", () => {
-    const zero = workedExample({ ...F, ssf: 0, adj: -500 }, { admw: 10, gpg: 8000, grant: 4000, change: 4000 }, 0.8, LAWROW, 0.95);
+    const zero = workedExample(
+      { ...F, ssf: 0, adj: -500 },
+      { admw: 10, gpg: 8000, grant: 4000, change: 4000 },
+      0.8,
+      LAWROW,
+      0.95,
+    );
     assert.equal(zero[5].value, "− $4,500");
     assert.match(zero[5].label, /before the department's cap/);
     assert.match(zero[5].note, /calc-zero/);
@@ -267,7 +282,10 @@ describe("weightNote", () => {
   });
   it("says nothing at current law", () => assert.deepEqual(weightNote(1, 1, 66206), { text: "", tone: "" }));
   it("keeps the precision the calculation uses", () => {
-    assert.equal(weightNote(1.004, 1, 1000).text, "+0.004 from current law, adds about 4 weighted students to the 2026-27 count");
+    assert.equal(
+      weightNote(1.004, 1, 1000).text,
+      "+0.004 from current law, adds about 4 weighted students to the 2026-27 count",
+    );
   });
 });
 
@@ -334,7 +352,7 @@ describe("studentsHtml", () => {
   const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
   it("lists each weight's students in both years with the weight in use", () => {
     assert.equal(html.match(/<tr/g).length, 5);
-    assert.ok(html.includes("<th scope=\"row\">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>"));
+    assert.ok(html.includes('<th scope="row">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>'));
   });
   it("shows a weight at the precision the calculation uses", () => {
     assert.ok(studentsHtml(d, { ...LAW, sped: 1.004 }).includes("<td>1.004</td>"));

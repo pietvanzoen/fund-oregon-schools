@@ -24,9 +24,14 @@ export const BUILDERS = [
   listPages,
 ];
 
-export function build(archive) {
+// The indexed archive and its registry: what every module takes
+export function context(archive) {
   const ctx = index(archive);
-  Object.assign(ctx, registry(ctx));
+  return Object.assign(ctx, registry(ctx));
+}
+
+export function build(archive) {
+  const ctx = context(archive);
   const { entities, people, profiles, topicFiles } = ctx;
   const pages = [];
   for (const b of BUILDERS) b(ctx, pages);

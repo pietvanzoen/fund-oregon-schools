@@ -9,7 +9,8 @@ describe("esc", () => {
   it("turns null into nothing", () => assert.equal(esc(null), ""));
 });
 
-const T = "<table><thead><tr><th>Name</th><th>Amount <em>($)</em></th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody></table>";
+const T =
+  "<table><thead><tr><th>Name</th><th>Amount <em>($)</em></th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody></table>";
 
 it("gives each cell of a stacked table its column name", () =>
   assert.equal(

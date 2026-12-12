@@ -10,7 +10,7 @@ import { LINKS, PAGE_FILES } from "./entities.js";
 import { apDate, termSlug } from "./format.js";
 import { visualHtml } from "./visuals/index.js";
 
-export const md = markdownIt({ html: true });
+const md = markdownIt({ html: true });
 
 // ------------------------------------------------------------- page rendering
 

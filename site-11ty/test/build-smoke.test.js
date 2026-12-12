@@ -2,15 +2,12 @@
 // one bad file doesn't hide the next (#433). The site build stays the full check.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BUILDERS, build } from "../src/_includes/archive/build.js";
-import { index } from "../src/_includes/archive/data.js";
-import { registry } from "../src/_includes/archive/entities.js";
+import { BUILDERS, build, context } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
 
 const archive = load();
-const ctx = index(archive);
-Object.assign(ctx, registry(ctx));
+const ctx = context(archive);
 
 const fails = (items, run) =>
   items.flatMap((x) => {

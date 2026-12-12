@@ -16,11 +16,7 @@ const bars = (...b) => ({ id: "b", kind: "bars", title: "Bars", column: "value",
 
 describe("bars", () => {
   it("lists every bar's value in the text version", () => {
-    const v = bars(
-      { label: "A", ref: "data/t/1" },
-      { label: "B", ref: "data/t/2" },
-      { label: "C", ref: "data/t/3" },
-    );
+    const v = bars({ label: "A", ref: "data/t/1" }, { label: "B", ref: "data/t/2" }, { label: "C", ref: "data/t/3" });
     const list = visualHtml(fixture(v), "b", true).split('<ul class="viz-fn">')[1];
     for (const t of ["A: $10 million.", "B: $20 million.", "C: $30 million."]) assert.ok(list.includes(t), t);
   });

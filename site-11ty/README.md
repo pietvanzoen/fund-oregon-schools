@@ -6,7 +6,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
     cd site-11ty && npm ci && npx eleventy --serve      # http://localhost:8080
     PREVIEW=1 npx eleventy                              # relative links, for hosting from any folder
 
-- `src/_data/archive.js` is the only data file; it calls `build()` in `src/_includes/archive/build.js`, which turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
+- `src/_data/archive.js` is the only data file; it runs `build(load())` from `src/_includes/archive/`, which turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
   marker), backticked file references as links, first-mention links to people and dotted links from glossary terms to their pages, backlinks,
   generated person pages (a stub for everyone in `people.csv` without a profile), the decision tables from the
   decision CSVs, and the list pages (numbers, quotes, promises, timeline, sources, What's new, questions, glossary).

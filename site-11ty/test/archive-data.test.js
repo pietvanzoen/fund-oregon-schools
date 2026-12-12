@@ -58,7 +58,7 @@ describe("registry", () => {
     topics: {
       "a.md": topic("How much", "The Aardvark"),
       "b.md": topic("How much", "Middle"),
-      "c.md": topic("How it's shared", "Zebra"),
+      "c.md": topic("How it's shared", "Alpha"), // first by title, but its group comes second
     },
     guides: { "g.md": { data: {}, content: "# Guide\n" } },
     glossaryAll: [
