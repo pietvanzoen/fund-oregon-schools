@@ -66,7 +66,8 @@ and 26.4% [DER:el_and_poverty_weights/el_air_uplift_45]. AIR's 5.3% for 10% is i
 target would cost, and AIR counts English learners from the department's enrollment records
 [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.6]; by our reading, that count may not match the program
 enrollment the formula counts. In a district with other weights, the formula's English learner addition is a smaller
-share of its total, while AIR's weights multiply, so the gap would be wider.
+share of its total, while AIR's weights multiply [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.36], so by our
+reading the gap would be wider.
 
 For poverty, no figure-for-figure comparison is possible: AIR measures need with an index that mixes Census poverty,
 neighborhood income and regional wages [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.13], while the
@@ -136,7 +137,8 @@ revenue:
   would come from lower amounts for weighted students the department funds outside its district-by-district
   estimates, about $1.3 million [DER:el_and_poverty_weights/sb401_outside_m], less about $0.2 million
   [DER:el_and_poverty_weights/sb401_floor_m] that would raise the formula amounts of districts whose local taxes
-  already cover them, so their grants stay at $0.
+  already cover them, mostly in districts whose grants stay at $0. The parts are rounded; they add up before
+  rounding.
 - As a rough guide, districts where more than about 11.0% of resident students are counted in poverty would gain
   [DER:el_and_poverty_weights/sb401_break_even_share]; a district's other weights and adjustments move its break-even. Each student
   counted in poverty would bring about $5,694 more [DER:el_and_poverty_weights/sb401_poverty_extra_per_student], while the amount per
