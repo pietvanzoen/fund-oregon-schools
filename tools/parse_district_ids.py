@@ -3,7 +3,14 @@
 district ID and its Census TIGER/Line 2026 boundary, so a map (#385) can join boundaries to ODE's district pages.
 
 ODE's district ID is the state's own ID that NCES prints as ST_LEAID ("OR-" and the ID padded with zeros). The
-Census GEOID is matched to the NCES LEAID as the same seven digits. Reads the archived zips as fetched."""
+Census GEOID is matched to the NCES LEAID as the same seven digits. Reads the archived zips as fetched.
+
+What the match found (2026-27 pages, CCD 2024-25 preliminary, TIGER 2026): all 197 districts are in NCES by ODE's
+ID, and 196 have a Census boundary under their LEAID. The exception is Malheur County SD 51 (ODE 2112, LEAID 4100042);
+the Census unified file has "McDermitt School District 51" under GEOID 4107880, which no archived source ties to it
+(#408). Ten districts are in the Census elementary or secondary files, not the unified one: the eight Harney County
+K-8 districts, Harney County Union High SD 1J and Juntura SD 12 (KG-12 in the elementary file). Some Census names
+differ from ODE's (Lakeview School District 7 for Lake County SD 7, Gresham-Barlow School District 1J for 10J)."""
 
 import csv
 import io

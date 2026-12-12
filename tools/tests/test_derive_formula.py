@@ -67,9 +67,6 @@ class DeriveFormula(ArchiveTest):
             "molalla_2026_27_experience_dollars": -62.5,  # -2.5 x 25
             "molalla_2026_27_other_local": 100.25,  # 1000.50 - 900.25
             "base_times_ratio_2026_27": 11250.0,  # 4500 x 2.5
-            "district_ids_nces": 6,  # every row has an NCES ID
-            "district_ids_census": 5,  # district 4 has no Census GEOID
-            "district_ids_not_unified": 4,  # three elementary, one secondary
             "secondary_minus_k8_elementary_land_m2": -50,  # 1000 - (600 + 450); the K-12 elementary row is left out
             # shares of the 2000.0 total
             "lfo_2025_27_share_state": 55.0,  # 1100 / 2000

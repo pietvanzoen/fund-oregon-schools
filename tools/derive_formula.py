@@ -184,36 +184,6 @@ IDS = "data/district_ids.csv"
 ids = list(csv.DictReader(open(os.path.join(ROOT, "analysis", IDS), newline="", encoding="utf-8")))
 out += [
     (
-        "district_ids_nces",
-        sum(1 for r in ids if r["nces_leaid"]),
-        "districts",
-        "derived",
-        "Districts on the Department of Education's 2026-27 estimate pages found in the NCES 2024-25 preliminary district directory by the Department of Education's district number",
-        "count of rows with an NCES ID",
-        f"{IDS}: nces_leaid",
-        "",
-    ),
-    (
-        "district_ids_census",
-        sum(1 for r in ids if r["census_geoid"]),
-        "districts",
-        "derived",
-        "Of those, districts with a Census TIGER/Line 2026 boundary under the same seven digits as their NCES number",
-        "count of rows with a Census GEOID",
-        f"{IDS}: census_geoid",
-        "",
-    ),
-    (
-        "district_ids_not_unified",
-        sum(1 for r in ids if r["tiger_layer"] in ("elementary", "secondary")),
-        "districts",
-        "derived",
-        "Of those, districts mapped in the Census elementary or secondary school district files, not the unified file",
-        "count of rows whose layer is elementary or secondary",
-        f"{IDS}: tiger_layer",
-        "",
-    ),
-    (
         "secondary_minus_k8_elementary_land_m2",
         sum(int(r["tiger_land_m2"]) for r in ids if r["tiger_layer"] == "secondary")
         - sum(

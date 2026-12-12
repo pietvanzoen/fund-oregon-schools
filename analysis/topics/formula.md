@@ -90,41 +90,28 @@ follows each step, from the district's weighted students to its State School Fun
 The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
 at the same total, as our own illustrative calculation.
 
-### Matching each district to a map
+### Districts that split kindergarten through grade 12
 
-Of the 197 districts on the Department of Education's 2026-27 estimate pages, 196 can be placed on a Census Bureau
-map, by our match [DER:formula/district_ids_nces] [DER:formula/district_ids_census]. The match goes through the
-National Center for Education Statistics (NCES) 2024-25 district directory (preliminary, data as of May 14, 2025),
-which lists each district under the department's own district number and a seven-digit NCES number
-[SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.143]. The Census Bureau's boundaries, those in operation on Jan. 1, 2026, carry a seven-digit number
-too [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
+Nine Harney County districts split kindergarten through grade 12 between them. Eight elementary districts teach
+kindergarten through grade 8, and Harney County Union High SD 1J teaches grades 9-12
+[SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. In the
+Census Bureau's 2026 boundary files, the union high district's land area minus the eight elementary districts' land
+areas added up comes to 0 square meters, by our sum [DER:formula/secondary_minus_k8_elementary_land_m2]. By our
+reading it covers the same ground as the eight. These are the kinds of districts the formula's union high and
+elementary district weights name (below).
 
-Neither file says the NCES number and the Census number are the same. In our match they are the same for 196 districts. By our
-check, the names on each matched row are those of the same district, though some are worded or numbered differently.
-The Census file names Lake County SD 7 "Lakeview School District 7", and its name for Gresham-Barlow SD 10J,
-"Gresham-Barlow School District 1J", carries a different number [SRC:reference/census/tiger/tl_2026_41_unsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.92] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.146].
-
-The exception is Malheur County SD 51, which the department counts as one student with a $0 grant
-[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126]. The Census unified district file has a McDermitt School District 51 under a number
-other than Malheur County SD 51's NCES number [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. By our reading it is most likely the same district, but no
-archived source ties the two.
-
-The Census elementary and secondary district files, not the unified file, hold 10 of the districts
-[DER:formula/district_ids_not_unified]. Eight are Harney County elementary districts for kindergarten through grade 8,
-and one is Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. The 10th, Juntura SD 12 in Malheur County,
-is in the elementary file but for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123].
-
-The department gives each of the 10 its own estimate page [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123]. In the Census files the union high district's land area minus the eight Harney County elementary districts' land
-areas added up comes to 0 square meters, by our sum [DER:formula/secondary_minus_k8_elementary_land_m2]. By our reading it most likely covers the same ground, so a map of grants would draw it over
-them.
+One district can't yet be placed on a Census map. Malheur County SD 51, which the Department of Education counts as
+one student with a $0 grant, has no Census boundary under its federal district number
+[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126]
+[SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip]. The Census file has a McDermitt School District 51 under
+another number [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. By our reading it is most likely the same district,
+but no archived source ties the two.
 
 ### Union high and elementary district weights
 
 The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
 adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1 for each
-student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. By
-our reading, Harney County Union High SD 1J and the eight Harney County elementary districts are the kinds of
-districts these weights name. The department's breakout of weighted students prints no line for either weight on
+student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. The department's breakout of weighted students prints no line for either weight on
 any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 
 ## What the sources say
@@ -300,9 +287,6 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 | Share of 2025-27 formula revenue: Common School Fund (our share) | 0.9% | [DER:formula/lfo_2025_27_share_common_school_fund] |
 | Share of 2025-27 formula revenue: County School Fund (our share) | 0.2% | [DER:formula/lfo_2025_27_share_county_school_fund] |
 | Share of 2025-27 formula revenue: state timber (our share) | 0.3% | [DER:formula/lfo_2025_27_share_state_timber] |
-| Districts on the 2026-27 estimate pages found in the NCES 2024-25 preliminary district directory by the Department of Education's district number (our count) | 197 | [DER:formula/district_ids_nces] |
-| Of those, districts with a Census 2026 boundary under the same seven digits as their NCES number (our count) | 196 | [DER:formula/district_ids_census] |
-| Of those, districts in the Census elementary or secondary district files (our count) | 10 | [DER:formula/district_ids_not_unified] |
 | Land area of the union high district minus the eight K-8 elementary districts' land areas (our sum) | 0 square meters | [DER:formula/secondary_minus_k8_elementary_land_m2] |
 
 Online charter figures are in `topics/virtual-charters.md`.
