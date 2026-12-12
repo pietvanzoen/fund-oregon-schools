@@ -654,6 +654,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     if None not in (total, needed):
                         if total != total.to_integral_value() or needed != needed.to_integral_value():
                             errors.append(f"{rel}: box {b.get('label')!r}: seats must be whole numbers")
+                        elif needed < 0 or total <= 0:
+                            errors.append(f"{rel}: box {b.get('label')!r}: seats can't be negative or a total of zero")
                         elif needed > total:
                             errors.append(
                                 f"{rel}: box {b.get('label')!r}: seats needed ({needed}) is more than total ({total})"

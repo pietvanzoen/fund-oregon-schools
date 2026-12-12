@@ -275,7 +275,7 @@ class CheckCitations(ArchiveTest):
             "analysis/derived/z.csv",
             "id,value,unit,kind,label,method,inputs,assumptions\n"
             "need,36,seats,derived,N,ceil,data/leg.csv,\nfrac,3.5,seats,derived,F,x,data/leg.csv,\n"
-            "big,61,seats,derived,B,x,data/leg.csv,\n",
+            "big,61,seats,derived,B,x,data/leg.csv,\nneg,-1,seats,derived,M,x,data/leg.csv,\n",
         )
         cite = "[SRC:gov/test_page.html]"
         ok = {
@@ -319,6 +319,7 @@ class CheckCitations(ArchiveTest):
             "bad-digit": [group("all", box(label="Three percent (3%)"))],
             "bad-seats": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/big"}))],
             "bad-whole": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/frac"}))],
+            "bad-neg": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/neg"}))],
             "bad-ref": [group("all", box(seats={"total": "data/leg/nope", "needed": "derived/z/need"}))],
             "bad-total": [group("all", box(seats={"total": "derived/z/need", "needed": "derived/z/need"}))],
         }
@@ -337,6 +338,7 @@ class CheckCitations(ArchiveTest):
             "bad-digit.json: box 'Three percent (3%)': a label types a number",
             "bad-seats.json: box 'X': seats needed (61) is more than total (60)",
             "bad-whole.json: box 'X': seats must be whole numbers",
+            "bad-neg.json: box 'X': seats can't be negative or a total of zero",
             "bad-ref.json: seats total 'data/leg/nope' doesn't point to a row with a number",
             "bad-total.json: box 'X': seats total must be a data/ row with a chamber",
             "bad-notes.json: a conditions visual has no notes",
