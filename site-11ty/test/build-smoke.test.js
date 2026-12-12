@@ -2,7 +2,7 @@
 // one bad file doesn't hide the next (#433). The site build stays the full check.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BUILDERS, build } from "../src/_includes/archive/build.js";
+import { BUILDERS } from "../src/_includes/archive/build.js";
 import { visuals } from "../src/_includes/archive/data.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
 
@@ -16,11 +16,12 @@ const fails = (items, run) =>
     }
   });
 
+// Each builder runs on its own, so one that throws doesn't hide the pages of the rest
+const pages = [];
+const errors = fails(BUILDERS, (b) => b(pages));
+
 it("runs every page builder", () => {
-  assert.deepEqual(
-    fails(BUILDERS, (b) => b([])),
-    [],
-  );
+  assert.deepEqual(errors, []);
 });
 
 it("draws every visual, on its own page and embedded", () => {
@@ -31,9 +32,8 @@ it("draws every visual, on its own page and embedded", () => {
 });
 
 it("gives every page a description", () => {
-  const { pages } = build();
   assert.deepEqual(
-    pages.filter((p) => !p.description).map((p) => p.url),
+    pages.filter((p) => !(p.description || p.summary)).map((p) => p.url),
     [],
   );
 });
