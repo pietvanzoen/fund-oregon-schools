@@ -1,7 +1,6 @@
+import { esc } from "../assets/html.js";
 import { icon, SPRITE } from "./icons.js";
 import { CARD, cardPath, MARK_SVG, TAGLINE } from "./og-card.js";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
 
@@ -112,7 +111,7 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
 <script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
 <script src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
-${search === "page" ? '<script src="/assets/search.js"></script>' : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
+${search === "page" ? '<script type="module" src="/assets/search.js"></script>' : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
 </body>
 </html>`;
 }
