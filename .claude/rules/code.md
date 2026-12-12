@@ -12,7 +12,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 
 - **Before writing:** read the affected code and list everywhere the change must reach: callers, tests, the
   workflows, the site build (`site-11ty/`, mainly `src/_data/archive.js`), the skills (each `SKILL.md` and fos-work-issue's `steps/`), the reviewer prompts, CLAUDE.md and
-  `.claude/rules/`, the nightly scheduled task's prompt (it calls `tools/next_issue.py`; tell the maintainer), README, RUNBOOK,
+  `.claude/rules/`, the nightly scheduled tasks' prompts (they call `tools/next_issue.py`; tell the maintainer), README, RUNBOOK,
   the entity diagram in `RESEARCH.md` ("The model": a new file type or relationship), and any record in `adr/`
   that the change touches or reverses.
 - **Pick the first option that fully works, in this order:** skip it (say so in one line); reuse what's in

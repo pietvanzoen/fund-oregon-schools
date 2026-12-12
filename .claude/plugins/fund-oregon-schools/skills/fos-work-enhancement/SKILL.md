@@ -1,6 +1,6 @@
 ---
 name: fos-work-enhancement
-description: Work an enhancement issue in the fund-oregon-schools repo end to end (site, tools, workflows, style or process changes from the Enhancements queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", or by the scheduled run that works the Enhancements queue.
+description: Work an enhancement issue in the fund-oregon-schools repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
 ---
 
 # Work an enhancement issue
@@ -17,7 +17,8 @@ skill, they win.
 - If you were given a number, use it. Otherwise run `python3 tools/next_issue.py --enhancements`: it goes down the
   **Enhancements queue** (the open issue labelled `enhancement-queue`) with the same "free" test as the Research
   queue (open, `auto`, none of `needs-human`, `needs-judgement`, `manual`, `in progress`, `blocked`, no open PR or
-  `claude/issue-<n>-*` branch). If it prints nothing, stop and say so in one line. Never fall back to issues that
+  `claude/issue-<n>-*` branch). A visuals run uses `--visuals` instead: the same test on the **Visuals queue** (the
+  open issue labelled `visuals-queue`). If it prints nothing, stop and say so in one line. Never fall back to issues that
   aren't in the queue, and never edit the queue.
 - Add `in progress` before starting, as in `fos-work-issue` step 1.
 
@@ -73,6 +74,12 @@ don't fix, note why. If the fixes were more than small, run a fresh reviewer onc
 Bring in `main`, push and open the PR as in `fos-work-issue` `steps/pr.md` (merge, never rebase; REST `gh api`), and
 handle the Copilot review threads as it says. Label the PR `enhancement` and `needs-human`: a change to the site or
 tools always gets the maintainer's look before merge.
+
+A new or changed visual: label the PR `visuals` and `needs-human` instead of `enhancement`, and follow the
+visuals rules in `.claude/rules/analysis.md` (a trend over time is a line chart; figures only through `{data/...}` or `{derived/...}`
+refs). A worked example uses a real district and figures ODE prints, never made-up numbers. The maintainer reviews one visual at a
+time: save desktop and phone screenshots of each page that shows it, and if this session can publish an artifact,
+publish a preview built from the branch and link it in the PR.
 
 PR body, in this order: **Summary** (what changes for readers or for the archive's workflow, in two or three plain
 sentences); **What changed** (files, briefly); **How it was checked** (commands run, which tests you saw fail before the code, pages looked at, screenshots);

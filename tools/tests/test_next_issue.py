@@ -28,6 +28,7 @@ class QueueLabel(unittest.TestCase):
     def test_queue_label(self):
         assert queue_label([]) == "queue"
         assert queue_label(["--enhancements"]) == "enhancement-queue"
+        assert queue_label(["--visuals"]) == "visuals-queue"
 
 
 if __name__ == "__main__":
