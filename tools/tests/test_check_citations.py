@@ -268,6 +268,85 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_conditions_visuals(self):
+        # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
+        self.write("analysis/data/leg.csv", "id,chamber,members,source\nh,House,60,[SRC:gov/test_page.html]\n")
+        self.write(
+            "analysis/derived/z.csv",
+            "id,value,unit,kind,label,method,inputs,assumptions\n"
+            "need,36,seats,derived,N,ceil,data/leg.csv,\nfrac,3.5,seats,derived,F,x,data/leg.csv,\n"
+            "big,61,seats,derived,B,x,data/leg.csv,\nneg,-1,seats,derived,M,x,data/leg.csv,\n",
+        )
+        cite = "[SRC:gov/test_page.html]"
+        ok = {
+            "id": "ok-cond",
+            "kind": "conditions",
+            "title": "T",
+            "description": "D",
+            "groups": [
+                {
+                    "mode": "all",
+                    "boxes": [
+                        {"label": "A", "cite": cite, "seats": {"total": "data/leg/h", "needed": "derived/z/need"}}
+                    ],
+                },
+                {
+                    "mode": "any",
+                    "boxes": [
+                        {
+                            "label": "B",
+                            "cite": cite,
+                            "items": [{"label": "Bee", "cite": cite}, {"label": "Bye", "open": "why"}],
+                        },
+                        {"label": "C", "cite": cite},
+                    ],
+                },
+            ],
+            "result": {"label": "R", "cite": cite},
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        box = lambda **k: {"label": "X", "cite": cite, **k}
+        group = lambda mode, *boxes: {"mode": mode, "boxes": list(boxes)}
+        bad = {
+            "bad-mode": [group("some", box())],
+            "bad-any": [group("any", box())],
+            "bad-items": [group("all", box(items=[{"label": "I", "cite": cite}]))],
+            "bad-nested": [group("all", box(items=[{"label": "I", "cite": cite, "items": [], "seats": {}}] * 2))],
+            "bad-cite": [group("all", {"label": "X"})],
+            "bad-digit": [group("all", box(label="Three percent (3%)"))],
+            "bad-seats": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/big"}))],
+            "bad-whole": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/frac"}))],
+            "bad-neg": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/neg"}))],
+            "bad-ref": [group("all", box(seats={"total": "data/leg/nope", "needed": "derived/z/need"}))],
+            "bad-total": [group("all", box(seats={"total": "derived/z/need", "needed": "derived/z/need"}))],
+        }
+        for name, groups in bad.items():
+            visual(dict(ok, id=name, groups=groups))
+        visual(dict(ok, id="bad-result", result={"label": "R"}))
+        visual(dict(ok, id="bad-none", groups=[]))
+        visual(dict(ok, id="bad-notes", notes=["N [SRC:x]"]))
+        out = self.run_tool("check_citations.py").stdout
+        for want in (
+            "bad-mode.json: group 1: mode must be all or any",
+            "bad-any.json: group 1: an any group needs at least 2 boxes",
+            "bad-items.json: box 'X': items need at least 2 entries",
+            "bad-nested.json: item 'I': items hold only a label and a cite or open",
+            "bad-cite.json: box 'X' has no citation",
+            "bad-digit.json: box 'Three percent (3%)': a label types a number",
+            "bad-seats.json: box 'X': seats needed (61) is more than total (60)",
+            "bad-whole.json: box 'X': seats must be whole numbers",
+            "bad-neg.json: box 'X': seats can't be negative or a total of zero",
+            "bad-ref.json: seats total 'data/leg/nope' doesn't point to a row with a number",
+            "bad-total.json: box 'X': seats total must be a data/ row with a chamber",
+            "bad-notes.json: a conditions visual has no notes",
+            "bad-result.json: result 'R' has no citation",
+            "bad-none.json: a conditions visual needs groups",
+        ):
+            assert want in out, (want, out)
+
     def test_guides(self):
         # a guide's topics list is its steps' order; each topic is linked in the body, first links in that order;
         # a marker is an error; a step figure missing from its topic warns; other files keep no front matter

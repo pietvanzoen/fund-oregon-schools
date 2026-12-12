@@ -84,7 +84,13 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     rows. A diagram: every box
     and arrow says only what its own citation supports at the cited page or section (an arrow's direction too); a
     path no source confirms is marked `open` rather than cited to something that doesn't say it; and nothing drawn
-    contradicts the topic it links to. Notes are checked like any sentence. Read the generated text version (the
+    contradicts the topic it links to. A `conditions` visual (a rule's conditions): read each box, item and the result
+    against the wording of the rule it cites (for the Education Stability Fund, Article XV section 4(6) in
+    `legislature/constitution/oregon-constitution.html`): what it covers (the principal, not the earnings), whose
+    approval (three-fifths of the members serving in each house), which conditions are all required and which are
+    alternatives (`all` and `any` groups), each trigger's threshold and period, and the governor's emergency. A label
+    that drops a condition, adds one or changes a threshold is an error, and the `seats` rows must be the chamber
+    sizes the cited source gives. Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.
 11. **Positions**: for each new or changed `analysis/positions.csv` row, the `venue` matches what the cited source

@@ -285,10 +285,11 @@ const visuals = Object.fromEntries(
     .map((f) => JSON.parse(read(`analysis/visuals/${f}`)))
     .map((v) => [v.id, v]),
 );
+const DIAGRAMS = new Set(["flow", "steps", "conditions"]); // the rest are charts
 for (const v of Object.values(visuals))
   entities[`visual:${v.id}`] = {
-    kind: v.kind === "flow" || v.kind === "steps" ? "Diagram" : "Chart",
-    icon: v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart",
+    kind: DIAGRAMS.has(v.kind) ? "Diagram" : "Chart",
+    icon: DIAGRAMS.has(v.kind) ? "diagram" : "chart",
     title: v.title,
     url: `/visuals/${v.id}/`,
     lines: [v.description],
@@ -370,6 +371,9 @@ const stepTexts = (st) => [
 // A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
 const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
 const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
+// A conditions visual's boxes (adr/20261212-0739-conditions-visuals.md) and the rows its seat grids read
+const condBoxes = (v) => (v.kind === "conditions" ? v.groups : []).flatMap((g) => g.boxes);
+const condSeatRows = (v, b) => (b.seats ? [b.seats.total, b.seats.needed].map((ref) => rowOf(v, ref, "members")) : []);
 const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
 // Every citation a visual rests on, in order, once
 const visualTags = (v) => [
@@ -385,13 +389,19 @@ const visualTags = (v) => [
           .map((r) => r.cite),
         x.gap || "",
       ]),
-      ...[v.total, ...(v.groups || []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share]))]
+      ...[
+        v.total,
+        ...(v.kind === "pie" ? v.groups : []).flatMap((g) => [g, ...g.slices].flatMap((x) => [x.ref, x.share])),
+      ]
         .filter(Boolean)
         .map((ref) => rowOf(v, ref).cite),
       ...(v.notes || []),
       ...(v.markers || []).map((m) => m.note || ""),
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
+      ...condBoxes(v).flatMap((b) => [b.cite || "", ...condSeatRows(v, b).map((r) => r.cite)]),
+      ...condBoxes(v).flatMap((b) => (b.items || []).map((i) => i.cite || "")),
+      v.result?.cite || "",
       ...(v.steps || []).flatMap((st) => [
         st.cite,
         ...(st.notes || []),
@@ -416,6 +426,16 @@ const visualTags = (v) => [
 // A flow's text version, generated from the same file so it can't disagree with the picture
 function visualText(v) {
   const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  if (v.kind === "conditions") {
+    const open = (x) => (x.open ? ` (not yet confirmed: ${esc(x.open)})` : "");
+    const box = (b) =>
+      `${esc(b.label)}${b.seats ? ` (${esc(condSeatLine(condSeats(v, b)))})` : ""}${open(b)}` +
+      (b.items ? `. One of: ${b.items.map((i) => esc(i.label) + open(i)).join("; ")}` : "");
+    return li([
+      ...v.groups.map((g) => `${g.mode === "all" ? "All of these" : "At least one of these"}:${li(g.boxes.map(box))}`),
+      ...(v.result ? [`Result: ${esc(v.result.label)}${open(v.result)}`] : []),
+    ]);
+  }
   const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
   return (
@@ -909,6 +929,65 @@ function stepsHtml(v, here) {
   );
 }
 
+// A rule's conditions (adr/20261212-0739-conditions-visuals.md): groups of cards, each group "All of these" or "At least one of
+// these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:") and draw a seat grid
+// from two rows: seats needed out of seats total, one plain element per seat. The joining words are real text
+const condSeats = (v, b) => {
+  const [total, needed] = condSeatRows(v, b).map((r) => Number(r.value));
+  return { total, needed, chamber: dataRows[b.seats.total].chamber };
+};
+const condSeatLine = (s) => `${s.needed} of ${s.total} members, if every seat is filled`;
+function conditionsHtml(v, here) {
+  const cite = (x) => (here && x.cite ? ` ${x.cite}` : "");
+  const card = (b) => {
+    const s = b.seats && condSeats(v, b);
+    const seatCites =
+      b.seats && here
+        ? ` ${condSeatRows(v, b)
+            .map((r) => r.cite)
+            .join(" ")}`
+        : "";
+    return (
+      `<div class="cond-card${b.open ? " open" : ""}"><p class="cond-label">${esc(b.label)}${cite(b)}</p>` +
+      (b.open ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>` : "") +
+      (s
+        ? `<p class="cond-n">${esc(condSeatLine(s))}${seatCites}</p>` +
+          `<div class="cond-seats" role="img" aria-label="${s.needed} of ${s.total} ${esc(s.chamber)} members needed, if every seat is filled">` +
+          Array.from(
+            { length: s.total },
+            (_, i) => `<span class="cond-seat${i < s.needed ? " on" : ""}" aria-hidden="true"></span>`,
+          ).join("") +
+          `</div>`
+        : "") +
+      (b.items
+        ? `<p class="cond-one">One of:</p><ul class="cond-items">${b.items.map((i) => `<li${i.open ? ' class="open"' : ""}>${esc(i.label)}${i.open ? ` <span class="flow-open">Not yet confirmed: ${esc(i.open)}</span>` : cite(i)}</li>`).join("")}</ul>`
+        : "") +
+      `</div>`
+    );
+  };
+  const key = (g) =>
+    g.boxes.some((b) => b.seats)
+      ? `<ul class="cond-key"><li><span class="cond-seat on" aria-hidden="true"></span> Votes needed (not any party's seats)</li><li><span class="cond-seat" aria-hidden="true"></span> Other seats</li></ul>`
+      : "";
+  const groups = v.groups
+    .map(
+      (g) =>
+        `<div class="cond-group"><p class="cond-head">${g.mode === "all" ? "All of these" : "At least one of these"}</p>` +
+        `<div class="cond-cards">${g.boxes.map(card).join(g.mode === "any" ? `<p class="cond-join">or</p>` : "")}</div>${key(g)}</div>`,
+    )
+    .join(`<p class="cond-join cond-and">and</p>`);
+  const text = visualText(v);
+  return (
+    groups +
+    (v.result
+      ? `<p class="cond-arrow"><span aria-hidden="true">\u2193</span><span class="vh">Then</span></p><div class="cond-result${v.result.open ? " open" : ""}"><p class="cond-label">${esc(v.result.label)}${cite(v.result)}</p>${v.result.open ? `<p class="flow-open">Not yet confirmed: ${esc(v.result.open)}</p>` : ""}</div>`
+      : "") +
+    (here
+      ? `<h3 class="viz-notes-title">Text version</h3>${text}`
+      : `<details class="viz-fns"><summary>Text version</summary>${text}</details>`)
+  );
+}
+
 // One visual, its citation tags left raw for Page.render to turn into chips. On its own page (`here`) it carries its
 // notes and every citation; embedded elsewhere it shows neither and links to that page, so the picture stays readable
 function visualHtml(id, here) {
@@ -920,6 +999,7 @@ function visualHtml(id, here) {
     line: (v) => lineHtml(v, here),
     flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
     steps: (v) => stepsHtml(v, here),
+    conditions: (v) => conditionsHtml(v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
@@ -933,7 +1013,7 @@ function visualHtml(id, here) {
       : `<details class="viz-text"><summary>Text version</summary>${visualText(v)}</details>`) +
     (here
       ? ""
-      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${v.kind === "flow" || v.kind === "steps" ? "diagram" : "chart"}</a></p>`) +
+      : `<p class="chart-src"><a href="/visuals/${id}/">Sources${v.notes?.length && v.kind === "flow" ? " and notes" : ""} for this ${DIAGRAMS.has(v.kind) ? "diagram" : "chart"}</a></p>`) +
     `</figure>`
   );
 }

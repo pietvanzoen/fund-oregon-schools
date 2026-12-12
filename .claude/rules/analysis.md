@@ -91,6 +91,14 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `markers` list (at most three) marks dated events: each an `x` label, a `label` of at most 28 characters and a cited
      `note`; the site draws a dashed line there and lists the markers in the text version. Under
      it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`, `adr/20261206-2223-line-chart-event-markers.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
+     A rule's conditions are `kind: conditions`: `groups` in file order, joined by "and", each `mode: all` ("All of these")
+     or `mode: any` ("At least one of these", at least 2 boxes, joined by "or"); a box has a `label` and a `cite` or
+     `open`, and may hold `items` (at least 2, each a `label` and a `cite` or `open`, shown as "One of:") and `seats` (a
+     `total` and a `needed` row ref: a seat grid with its "36 of 60 members, if every seat is filled" line and its
+     `aria-label` generated from them); an optional `result` is cited too. Labels type no digits; `seats.total` is a data row with a `chamber`; no `notes`.
+     The title states the takeaway, "all" and "any" show in the heading words (a dashed border means `open` only), colours
+     are neutral and a seat grid shows a threshold (key "Votes needed (not any party's seats)"), never a party's seats. The sentence next to an
+     embedded one states the rule with its citation. Why: `adr/20261212-0739-conditions-visuals.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
@@ -136,7 +144,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
