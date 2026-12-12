@@ -58,7 +58,8 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   stack (several sources of different kinds), calc (our calculation or estimate), think (our analysis), topic,
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
-  share and school; calendar (coming-up date); up, down, diff and divide (calculator only, always with a signed
+  share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).

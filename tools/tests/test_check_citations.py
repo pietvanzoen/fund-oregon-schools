@@ -270,6 +270,7 @@ class CheckCitations(ArchiveTest):
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
+        self.write("site-11ty/src/_includes/icons.js", "const I = {\n  capitol: '<path/>',\n};\n")
         self.write("analysis/data/leg.csv", "id,chamber,members,source\nh,House,60,[SRC:gov/test_page.html]\n")
         self.write(
             "analysis/derived/z.csv",
@@ -319,6 +320,7 @@ class CheckCitations(ArchiveTest):
             "bad-digit": [group("all", box(label="Three percent (3%)"))],
             "bad-seats": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/big"}))],
             "bad-whole": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/frac"}))],
+            "bad-icon": [group("all", box(icon="gavel"))],
             "bad-note": [group("all", box(note={"label": "N"}))],
             "bad-neg": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/neg"}))],
             "bad-ref": [group("all", box(seats={"total": "data/leg/nope", "needed": "derived/z/need"}))],
@@ -339,6 +341,7 @@ class CheckCitations(ArchiveTest):
             "bad-digit.json: box 'Three percent (3%)': a label types a number",
             "bad-seats.json: box 'X': seats needed (61) is more than total (60)",
             "bad-whole.json: box 'X': seats must be whole numbers",
+            "bad-icon.json: box 'X': icon 'gavel' isn't in site-11ty/src/_includes/icons.js",
             "bad-note.json: note 'N' has no citation",
             "bad-neg.json: box 'X': seats can't be negative or a total of zero",
             "bad-ref.json: seats total 'data/leg/nope' doesn't point to a row with a number",

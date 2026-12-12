@@ -35,7 +35,7 @@ A steps visual (a worked example) has steps with a title, an equation, rows and 
 cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
-with needed at most total, an optional `note` (label and cite), a total that is a data row with a chamber, and no notes.
+with needed at most total, an optional `note` (label and cite), an `icon` from icons.js, a total that is a data row with a chamber, and no notes.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -90,6 +90,7 @@ DECISION_STATUS = {"open", "decided", "implemented"}
 QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
+ICONS = os.path.join(ROOT, "site-11ty", "src", "_includes", "icons.js")  # the site's icon names
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
 # A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_data/archive.js)
 TOPIC_GROUPS = ("How much", "How it's shared", "What it buys")
@@ -464,6 +465,13 @@ def check_pr_update(pr, base, errors, warnings=None, guide_steps=None):
         )
 
 
+def icon_names():
+    """The names in the site's icon sprite (adr/20261210-1924-one-icon-per-meaning.md)."""
+    if not os.path.exists(ICONS):
+        return set()
+    return set(re.findall(r"^  ([a-z-]+):", open(ICONS, encoding="utf-8").read(), re.MULTILINE))
+
+
 def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
     """A visual holds no numbers of its own: bars point to rows, and every text in it is cited (.claude/rules/analysis.md, Key files)."""
     if not isinstance(v, dict) or v.get("id") != name:
@@ -642,6 +650,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: group {n}: an any group needs at least 2 boxes (an all group, 1)")
             for b in boxes:
                 parts.append(("box", b))
+                if b.get("icon") is not None and b["icon"] not in icon_names():
+                    errors.append(
+                        f"{rel}: box {b.get('label')!r}: icon {b['icon']!r} isn't in site-11ty/src/_includes/icons.js"
+                    )
                 items = b.get("items")
                 if items is not None and len(items) < 2:
                     errors.append(f"{rel}: box {b.get('label')!r}: items need at least 2 entries")

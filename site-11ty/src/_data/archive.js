@@ -955,7 +955,7 @@ function conditionsHtml(v, here) {
             .join(" ")}`
         : "";
     return (
-      `<div class="cond-card${b.open ? " open" : ""}"><p class="cond-label">${esc(b.label)}${cite(b)}</p>` +
+      `<div class="cond-card${b.open ? " open" : ""}"><p class="cond-label">${b.icon ? icon(b.icon, "i cond-i") : ""}${esc(b.label)}${cite(b)}</p>` +
       (b.open ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>` : "") +
       (s
         ? `<p class="cond-n">${esc(condSeatLine(s))}${seatCites}</p>` +

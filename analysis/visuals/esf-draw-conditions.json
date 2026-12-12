@@ -9,6 +9,7 @@
       "boxes": [
         {
           "label": "The Legislature finds an economic trigger",
+          "icon": "trigger",
           "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
           "items": [
             {
@@ -27,6 +28,7 @@
         },
         {
           "label": "The Governor declares an emergency",
+          "icon": "signed",
           "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
           "note": {
             "label": "No past draw has used this",
@@ -40,6 +42,7 @@
       "boxes": [
         {
           "label": "Three-fifths of the members serving in the House approve",
+          "icon": "capitol",
           "seats": {
             "total": "data/legislature/house-members",
             "needed": "derived/reserves/house_three_fifths"
@@ -48,6 +51,7 @@
         },
         {
           "label": "Three-fifths of the members serving in the Senate approve",
+          "icon": "capitol",
           "seats": {
             "total": "data/legislature/senate-members",
             "needed": "derived/reserves/senate_three_fifths"
