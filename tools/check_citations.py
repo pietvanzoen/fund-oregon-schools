@@ -92,7 +92,7 @@ ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 ICONS = os.path.join(ROOT, "site-11ty", "src", "_includes", "icons.js")  # the site's icon names
 VISUAL_MARKER = re.compile(r"<!-- site: visual ([\w-]+) -->")
-# A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_data/archive.js)
+# A topic's `group`: the question it sits under on the site's topic list (site-11ty/src/_includes/archive/entities.js)
 TOPIC_GROUPS = ("How much", "How it's shared", "What it buys")
 SUMMARY_MARKER = re.compile(r"<!-- site: summary ([\w-]+) -->")  # no longer used: guides write their own step text
 TOPIC_LINK = re.compile(r"\]\(topics/([\w-]+)\.md(?:#[\w-]+)?\)")  # [text](topics/<slug>.md#anchor) in a guide
