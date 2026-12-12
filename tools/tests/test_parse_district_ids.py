@@ -1,7 +1,7 @@
 """Expected values are worked out by hand from the fake files below, not copied from the script's output.
 
 Three fake ODE districts: 1001 is in the unified file, 1002 in the elementary file, and 1003 has an NCES row but no
-Census boundary under its NCES ID (as Malheur County SD 51 has none)."""
+Census boundary under its NCES ID (as Malheur County SD 51 has none) and no NCES locale."""
 
 import csv
 import io
@@ -45,11 +45,12 @@ DISTRICTS = [
     {"id": "1003", "district": "Three SD 3", "source": "[SRC:ode/ssf/x.pdf p.4] [SRC:ode/ssf/y.pdf p.3]"},
 ]
 TIGER = {"unified": UNSD, "elementary": ELSD, "secondary": SCSD}
+EDGE = dbf([("LEAID", 7), ("LOCALE", 2)], [{"LEAID": "4100100", "LOCALE": "13"}, {"LEAID": "4100200", "LOCALE": "43"}])
 
 
 class ParseDistrictIds(unittest.TestCase):
     def setUp(self):
-        self.rows = {r["id"]: r for r in p.rows(DISTRICTS, CCD, TIGER)}
+        self.rows = {r["id"]: r for r in p.rows(DISTRICTS, CCD, TIGER, EDGE)}
 
     def test_reads_a_dbf(self):
         assert p.dbf(ELSD) == [
@@ -60,6 +61,9 @@ class ParseDistrictIds(unittest.TestCase):
         assert list(self.rows) == ["1001", "1002", "1003"]  # the ESD and the other state's row are left out
         assert self.rows["1001"]["nces_leaid"] == "4100100" and self.rows["1001"]["ccd_name"] == "One SD 1"
         assert self.rows["1003"]["nces_leaid"] == "4100300"
+
+    def test_nces_locale_by_nces_id(self):
+        assert [self.rows[i]["nces_locale"] for i in ("1001", "1002", "1003")] == ["13", "43", ""]
 
     def test_census_boundary_by_nces_id_and_layer(self):
         one, two, three = self.rows["1001"], self.rows["1002"], self.rows["1003"]
@@ -74,12 +78,12 @@ class ParseDistrictIds(unittest.TestCase):
 
     def test_source_cites_the_ode_page_and_the_files_used(self):
         one, three = self.rows["1001"], self.rows["1003"]
-        assert one["source"] == f"[SRC:ode/ssf/x.pdf p.2] [SRC:{p.CCD}] [SRC:{p.TIGER['unified']}]"
+        assert one["source"] == f"[SRC:ode/ssf/x.pdf p.2] [SRC:{p.CCD}] [SRC:{p.EDGE}] [SRC:{p.TIGER['unified']}]"
         assert three["source"] == f"[SRC:ode/ssf/x.pdf p.4] [SRC:{p.CCD}]"
 
     def test_a_district_nces_doesnt_list_fails(self):
         with self.assertRaises(ValueError):
-            p.rows(DISTRICTS, CCD.replace("OR-00000000001002", "OR-00000000009999"), TIGER)
+            p.rows(DISTRICTS, CCD.replace("OR-00000000001002", "OR-00000000009999"), TIGER, EDGE)
 
 
 class RealData(unittest.TestCase):
