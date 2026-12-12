@@ -76,7 +76,7 @@ handle the Copilot review threads as it says. Label the PR `enhancement` and `ne
 tools always gets the maintainer's look before merge.
 
 A new or changed visual: label the PR `visuals` and `needs-human` instead of `enhancement`, and follow the
-visuals rules in `.claude/rules/analysis.md` (a trend over time is a line chart; figures only through `{data/...}`
+visuals rules in `.claude/rules/analysis.md` (a trend over time is a line chart; figures only through `{data/...}` or `{derived/...}`
 refs). A worked example uses a real district and figures ODE prints, never made-up numbers. The maintainer reviews one visual at a
 time: save desktop and phone screenshots of each page that shows it, and if this session can publish an artifact,
 publish a preview built from the branch and link it in the PR.
