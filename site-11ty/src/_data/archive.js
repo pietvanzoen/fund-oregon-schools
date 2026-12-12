@@ -1613,6 +1613,8 @@ const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
     .join("");
   const bySize = model.districts.map((d) => sizeOf(d.admr));
   const byLocale = model.districts.map((d) => localeOf(d.locale));
+  const unplaced = model.districts.filter((d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
+  if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   const groupTable = (id, caption, first, names, of) =>
     `<section class="scroll" tabindex="0" aria-label="${caption}"><table class="calc-groups"><caption>${caption}</caption><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th><th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">Total change</th><th scope="col">Median per ADMw</th></tr></thead><tbody id="${id}">${groupHtml(groups(base.rows, of, names))}</tbody></table></section>`;
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
@@ -1628,7 +1630,7 @@ The results are our own illustrative calculation, not department figures. Studen
       `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
 
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
-- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator lets you scale them instead.
+- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator has a separate box that scales them.
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
 - **The 11% special education limit and the 2.0 limit on a student's combined extra weight** ${ORS}: limits, not weights, and not modelled here.`,
       "tools/formula-calculator",
@@ -1660,7 +1662,7 @@ The results are our own illustrative calculation, not department figures. Studen
       .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
     `<h2>Who gains and loses</h2>` +
     p.render(
-      `The table's changes, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student. Counts include changes of $1 or more.`,
+      `The table's changes, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student (with an even number of districts, the average of the middle two). Counts include changes of $1 or more.`,
       "tools/formula-calculator",
     ) +
     groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
@@ -1717,7 +1719,7 @@ The tables below show one district's students with extra weight, then work it th
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
 - **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
 - **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
-- **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}).
+- **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}); each district's locale: [\`${IDS}\`](${BLOB}${IDS}).
 `,
       "tools/formula-calculator",
     ) +
