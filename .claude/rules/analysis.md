@@ -95,7 +95,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      or `mode: any` ("At least one of these", at least 2 boxes, joined by "or"); a box has a `label` and a `cite` or
      `open`, and may hold `items` (at least 2, each a `label` and a `cite` or `open`, shown as "One of:") and `seats` (a
      `total` and a `needed` row ref: a seat grid with its "36 of 60 members, if every seat is filled" line and its
-     `aria-label` generated from them); an optional `result` is cited too. Labels type no digits and carry no `icon`.
+     `aria-label` generated from them); an optional `result` is cited too. Labels type no digits; `seats.total` is a data row with a `chamber`; no `notes`.
      The title states the takeaway, "all" and "any" show in the heading words (a dashed border means `open` only), colours
      are neutral and a seat grid shows a threshold (key "Votes needed (not any party's seats)"), never a party's seats. The sentence next to an
      embedded one states the rule with its citation. Why: `adr/20261212-0739-conditions-visuals.md`.

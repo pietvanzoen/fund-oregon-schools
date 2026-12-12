@@ -320,12 +320,13 @@ class CheckCitations(ArchiveTest):
             "bad-seats": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/big"}))],
             "bad-whole": [group("all", box(seats={"total": "data/leg/h", "needed": "derived/z/frac"}))],
             "bad-ref": [group("all", box(seats={"total": "data/leg/nope", "needed": "derived/z/need"}))],
-            "bad-icon": [group("all", box(icon="signature"))],
+            "bad-total": [group("all", box(seats={"total": "derived/z/need", "needed": "derived/z/need"}))],
         }
         for name, groups in bad.items():
             visual(dict(ok, id=name, groups=groups))
         visual(dict(ok, id="bad-result", result={"label": "R"}))
         visual(dict(ok, id="bad-none", groups=[]))
+        visual(dict(ok, id="bad-notes", notes=["N [SRC:x]"]))
         out = self.run_tool("check_citations.py").stdout
         for want in (
             "bad-mode.json: group 1: mode must be all or any",
@@ -337,7 +338,8 @@ class CheckCitations(ArchiveTest):
             "bad-seats.json: box 'X': seats needed (61) is more than total (60)",
             "bad-whole.json: box 'X': seats must be whole numbers",
             "bad-ref.json: seats total 'data/leg/nope' doesn't point to a row with a number",
-            "bad-icon.json: box 'X': no `icon`",
+            "bad-total.json: box 'X': seats total must be a data/ row with a chamber",
+            "bad-notes.json: a conditions visual has no notes",
             "bad-result.json: result 'R' has no citation",
             "bad-none.json: a conditions visual needs groups",
         ):

@@ -17,7 +17,7 @@ outlined for the rest, in Muted), with one generated label on the grid. Seat cou
 (`analysis/data/legislature.csv`); the votes needed is a derive row (`ceil(3/5 x members)`). Labels type no digits. Borders are solid;
 dashed is reserved for `open`. There is no `icon` field: the icon rule
 ([20261210-1924-one-icon-per-meaning.md](20261210-1924-one-icon-per-meaning.md)) adds an icon only for a meaning on three or more
-pages, and a falling-trend or signature icon would recur on none yet. The checker rejects an `icon`.
+pages, and a falling-trend or signature icon would recur on none yet. A conditions visual has no notes (none would render); the rule's context goes in the page text.
 
 ## Options weighed
 - **Own `conditions` kind** (chosen): fits the rule's shape and reflows; about 70 lines of JS and 20 of CSS.

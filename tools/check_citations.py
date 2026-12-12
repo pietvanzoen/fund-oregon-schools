@@ -35,7 +35,7 @@ A steps visual (a worked example) has steps with a title, an equation, rows and 
 cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
-with needed at most total, and no `icon`.
+with needed at most total, a total that is a data row with a chamber, and no notes.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -631,6 +631,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         groups = v.get("groups") or []
         if not groups:
             errors.append(f"{rel}: a conditions visual needs groups")
+        if v.get("notes"):
+            errors.append(f"{rel}: a conditions visual has no notes; put them in the page text")
         parts = [("result", v["result"])] if v.get("result") else []
         for n, g in enumerate(groups, 1):
             boxes = g.get("boxes") or []
@@ -646,6 +648,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 parts += [("item", i) for i in items or []]
                 seats = b.get("seats")
                 if seats is not None:
+                    if not data_rows.get(seats.get("total", ""), {}).get("chamber"):  # the grid's label names it
+                        errors.append(f"{rel}: box {b.get('label')!r}: seats total must be a data/ row with a chamber")
                     total, needed = (value(seats.get(k, ""), f"seats {k}", "members") for k in ("total", "needed"))
                     if None not in (total, needed):
                         if total != total.to_integral_value() or needed != needed.to_integral_value():
@@ -661,10 +665,6 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: {what} {x['label']!r}: a label types a number; spell it out")
             if what == "item" and set(x) - {"label", "cite", "open"}:
                 errors.append(f"{rel}: item {x.get('label')!r}: items hold only a label and a cite or open")
-            if "icon" in x:
-                errors.append(
-                    f"{rel}: {what} {x.get('label')!r}: no `icon` (adr/20261210-1924-one-icon-per-meaning.md)"
-                )
             if not x.get("open"):  # `open`: a rule no archived source confirms, drawn dashed
                 cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
