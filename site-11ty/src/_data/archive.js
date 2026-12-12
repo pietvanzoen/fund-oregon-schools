@@ -12,8 +12,14 @@ import {
   balance,
   balanceHtml,
   exampleHtml,
+  groupHtml,
+  groups,
+  LOCALE_NAMES,
+  localeOf,
   rowHtml,
+  SIZE_NAMES,
   signed,
+  sizeOf,
   studentsHtml,
   summarize,
   workedExample,
@@ -1544,7 +1550,10 @@ const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
     el: n(r, `el_${y}`),
     poverty: n(r, `poverty_${y}`) + n(r, `foster_nd_${y}`), // ORS 327.013 weighs both at 0.25 together
     pregnant_parenting: n(r, `pregnant_parenting_${y}`),
+    small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
   });
+  const IDS = "analysis/data/district_ids.csv";
+  const locale = Object.fromEntries(csv(IDS).map((r) => [r.id, Number(r.nces_locale)]));
   const model = {
     pot: state.district_pot,
     ratio: state.funding_ratio,
@@ -1553,6 +1562,7 @@ const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
       el: state.weight_el,
       poverty: state.weight_poverty,
       pregnant_parenting: state.weight_pregnant_parenting,
+      small: 1,
     },
     districts: csv(DATA).map((r) => ({
       id: r.id,
@@ -1567,6 +1577,8 @@ const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
       adj: n(r, "revenue_adjustment"),
       ssf: n(r, "ssf_grant"),
       counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
+      admr: n(r, "admr_2026_27"),
+      locale: locale[r.id],
     })),
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
@@ -1588,14 +1600,21 @@ const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
     ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
   ];
   const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
-  const form = FIELDS.map(
-    ([k, label, who]) =>
-      `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
-  ).join("");
+  const smallAdmw = model.districts.reduce((t, d) => t + d.counts.cur.small, 0);
+  const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(smallAdmw).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
+  const form =
+    FIELDS.map(
+      ([k, label, who]) =>
+        `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
+    ).join("") + smallField;
   const rows = [...base.rows]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(rowHtml)
     .join("");
+  const bySize = model.districts.map((d) => sizeOf(d.admr));
+  const byLocale = model.districts.map((d) => localeOf(d.locale));
+  const groupTable = (id, caption, first, names, of) =>
+    `<section class="scroll" tabindex="0" aria-label="${caption}"><table class="calc-groups"><caption>${caption}</caption><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th><th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">Total change</th><th scope="col">Median per ADMw</th></tr></thead><tbody id="${id}">${groupHtml(groups(base.rows, of, names))}</tbody></table></section>`;
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
@@ -1609,7 +1628,7 @@ The results are our own illustrative calculation, not department figures. Studen
       `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
 
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
-- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}.
+- **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator lets you scale them instead.
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
 - **The 11% special education limit and the 2.0 limit on a student's combined extra weight** ${ORS}: limits, not weights, and not modelled here.`,
       "tools/formula-calculator",
@@ -1639,6 +1658,19 @@ The results are our own illustrative calculation, not department figures. Studen
         "tools/formula-calculator",
       )
       .replace("<p>", '<p id="calc-zero" class="calc-hint calc-note">') +
+    `<h2>Who gains and loses</h2>` +
+    p.render(
+      `The table's changes, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student. Counts include changes of $1 or more.`,
+      "tools/formula-calculator",
+    ) +
+    groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
+    groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
+    p
+      .render(
+        `A district's locale comes from the locales of its schools, weighted by enrollment, not from its land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+        "tools/formula-calculator",
+      )
+      .replace("<p>", '<p class="calc-hint">') +
     `<h2>The math</h2>` +
     p.render(
       `The formula shares a fixed amount. Transportation grants come off the top, and one multiplier, the funding ratio, spreads the rest over every weighted student in the state ${ORS} ${E}.`,
@@ -1679,6 +1711,7 @@ The tables below show one district's students with extra weight, then work it th
       `## How it works
 
 - **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
+- **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside the district pages stay at the department's count and get the new ratio too.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
@@ -1690,7 +1723,7 @@ The tables below show one district's students with extra weight, then work it th
     ) +
     `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   Object.assign(p, {
-    sourceFile: [DATA, STATE, "site-11ty/src/assets/ssf-formula.js"],
+    sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:
       "Change the State School Fund formula's student weights and see each Oregon school district's 2026-27 grant, at the same total.",
