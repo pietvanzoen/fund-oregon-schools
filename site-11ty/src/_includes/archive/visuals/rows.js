@@ -30,7 +30,7 @@ export const vizLinks = (ctx, s) =>
     if (!ctx.FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
     return `<a href="${ctx.entities[ctx.FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
   });
-export const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
+const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
 export const fill = (ctx, v, text) =>
   (text || "").replace(REF_RE, (_, ref) => {
@@ -40,7 +40,7 @@ export const fill = (ctx, v, text) =>
 // A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
 // the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
 // a negative figure gets a minus sign before the $ (−$41.75)
-export const STEP_REF = /\{((?:data|derived)\/[^}|:]+)(?::([\w-]+))?(?:\|([^}]*))?\}/g;
+const STEP_REF = /\{((?:data|derived)\/[^}|:]+)(?::([\w-]+))?(?:\|([^}]*))?\}/g;
 export function figure(r, spec = "") {
   const m = spec.match(/^([M#]?)(\d?)$/);
   if (!m) throw new Error(`bad display spec |${spec}`);

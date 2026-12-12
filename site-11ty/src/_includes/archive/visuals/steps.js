@@ -6,7 +6,7 @@ import { figure, fillStep, rowOf, stepRefs, tagsIn, vizLinks } from "./rows.js";
 // A worked example in steps (adr/20261205-0547-worked-example-steps-from-data-rows.md): each step an equation in boxes,
 // then the example district's figures as a calculation table, one labelled operation per row with the result in bold.
 // Plain HTML, so it reflows on phones and screen readers read the tables; every figure is filled from a row
-export const STEP_OPS = new Set(["+", "−", "×", "="]);
+const STEP_OPS = new Set(["+", "−", "×", "="]);
 export function stepsHtml(ctx, v, here) {
   const f = (t) => vizLinks(ctx, esc(fillStep(ctx, v, t)));
   // an operator stays on the line of the box after it when the equation wraps

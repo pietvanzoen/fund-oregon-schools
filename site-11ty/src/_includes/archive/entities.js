@@ -15,10 +15,9 @@ export const termCard = (g) => ({
 });
 // Every row, found in page text for "Terms on this page" and its term page's backlinks. An acronym matches in its
 // own case or as its full name (pages usually write "State School Fund"); words match in any case
-export const wordRe = (w, flags) =>
-  new RegExp(`(^|[^\\w-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, flags);
+const wordRe = (w, flags) => new RegExp(`(^|[^\\w-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, flags);
 
-export const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
+const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
 
 // Topics are grouped by the home page's three questions, from each topic's `group` front matter
 export const TOPIC_GROUPS = {

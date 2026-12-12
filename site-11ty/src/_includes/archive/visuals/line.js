@@ -9,7 +9,7 @@ import { fill, lineRows, vizLinks } from "./rows.js";
 // its end with its last value and shows its first value at its start; a dash pattern is the second cue, colour the third.
 // A null point is a gap: the line breaks. Hovering a dot shows its value where the chart is wide enough to aim at one.
 // Under the plot, one section is the text version (a table of every value) and the notes
-export const LINE_H = 240; // the plot's height in px, at every width
+const LINE_H = 240; // the plot's height in px, at every width
 
 export function lineHtml(ctx, v, here) {
   const n = v.x.length;

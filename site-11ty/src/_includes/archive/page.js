@@ -259,7 +259,7 @@ export function numberTiles(text) {
 
 // A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary);
 // lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
-export const PAGE_ICON = {
+const PAGE_ICON = {
   glossary: "term",
   questions: "question",
   decisions: "decision",

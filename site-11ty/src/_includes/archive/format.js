@@ -10,22 +10,9 @@ export const plain = (s) =>
     .replace(/ ([.,;)])/g, "$1")
     .trim();
 
-export const AP_MONTH = [
-  "Jan.",
-  "Feb.",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "Aug.",
-  "Sept.",
-  "Oct.",
-  "Nov.",
-  "Dec.",
-];
+const AP_MONTH = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
 // AP style dates (STYLE.md); a month alone is spelled out ("August 2026")
-export const MONTH = [
+const MONTH = [
   "January",
   "February",
   "March",

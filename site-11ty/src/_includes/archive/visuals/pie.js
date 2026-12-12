@@ -8,11 +8,11 @@ import { fill, rowOf, vizLinks } from "./rows.js";
 // local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
 // value, so it is both the key and the text version, and colour is never the only cue. Notes sit under it, collapsed
 // where the chart is embedded
-export const PIE = [
+const PIE = [
   ["var(--deep)", "var(--blue)", "var(--pie-blue-3)", "var(--pie-blue-4)", "var(--pie-blue-5)"],
   ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)", "var(--pie-slate-5)"],
 ];
-export const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
+const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 export function pieHtml(ctx, v, here) {
   const val = (ref) => Number(rowOf(ctx, v, ref).value);
   // each ring is scaled to its own sum, so a rounding gap between the slices and their group doesn't open a hole
