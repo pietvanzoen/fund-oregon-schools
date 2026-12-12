@@ -1,7 +1,7 @@
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
-import { people, profiles, topicFiles } from "./data.js";
-import { ctx, entities } from "./entities.js";
+import { index } from "./data.js";
+import { registry } from "./entities.js";
 import { finish } from "./finish.js";
 import { glossaryPages } from "./pages/glossary.js";
 import { guidePages } from "./pages/guides.js";
@@ -24,7 +24,10 @@ export const BUILDERS = [
   listPages,
 ];
 
-export function build() {
+export function build(archive) {
+  const ctx = index(archive);
+  Object.assign(ctx, registry(ctx));
+  const { entities, people, profiles, topicFiles } = ctx;
   const pages = [];
   for (const b of BUILDERS) b(ctx, pages);
   finish(ctx, pages);

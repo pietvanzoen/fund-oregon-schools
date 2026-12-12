@@ -63,7 +63,16 @@ describe("people", () => {
   const ctx = {
     ...base,
     people: [jo],
-    entities: { "person:jo": { kind: "Person", icon: "person", title: "Sen. Jo Doe", url: "/people/jo/", lines: [], name: "Jo Doe" } },
+    entities: {
+      "person:jo": {
+        kind: "Person",
+        icon: "person",
+        title: "Sen. Jo Doe",
+        url: "/people/jo/",
+        lines: [],
+        name: "Jo Doe",
+      },
+    },
   };
   const pages = [];
   peoplePages(ctx, pages);
@@ -100,14 +109,7 @@ describe("What's new", () => {
 });
 
 describe("home", () => {
-  const START = [
-    "# Home title",
-    "",
-    "Intro.",
-    "",
-    "- x **Alpha:** the first → `topics/a.md`",
-    "",
-  ].join("\n");
+  const START = ["# Home title", "", "Intro.", "", "- x **Alpha:** the first → `topics/a.md`", ""].join("\n");
   const ctx = (timeline) => ({
     ...base,
     start: START,
@@ -118,7 +120,10 @@ describe("home", () => {
   const rows = (...r) => r.map(([d, e]) => `| ${d} | ${e} | note |`).join("\n");
   it('picks "Coming up" as the first timeline row on or after today', () => {
     const html = buildHome(ctx(rows(["2026-12-10", "Past"], ["2026-12-12", "Today"], ["2027-01-05", "Later"]))).html;
-    assert.match(html, /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/);
+    assert.match(
+      html,
+      /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
+    );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
   });
   it("leaves Coming up out when every row is past", () =>

@@ -1,0 +1,105 @@
+// index (data.js) and registry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { index } from "../src/_includes/archive/data.js";
+import { registry } from "../src/_includes/archive/entities.js";
+
+const archive = {
+  queue: [
+    { path: "a/x.pdf ", title: "Queue title", date: "2026-01-01", url: "https://q/x" },
+    { path: "b/y.pdf", title: "Y queue", date: "", url: "https://q/y" },
+  ],
+  manifest: [
+    { path: "a/x.pdf", url: "https://m/x", final_url: "https://m/final", title: "Manifest title", date: "2020-01-01" },
+    { path: "b/y.pdf", url: "https://m/y", final_url: "", title: "", date: "2026-02-02", stored_at: "https://rel/y" },
+  ],
+  news: [{ id: "n1", outlet: "O" }],
+  derived: { "ssf.csv": [{ id: "r1", label: "L" }] },
+  data: { "t.csv": [{ id: "1", v: "a" }, { v: "no id" }] },
+  visuals: [{ id: "v", title: "V" }],
+  decisions: [{ id: "d1", decision: "D" }],
+  glossary: [],
+  topics: { "a.md": {} },
+  guides: { "g.md": {} },
+};
+
+describe("index", () => {
+  const d = index(archive);
+  it("takes the manifest's final_url over the queue URL, the queue's title and date over the manifest's", () =>
+    assert.deepEqual(d.srcInfo["a/x.pdf"], {
+      title: "Queue title",
+      date: "2026-01-01",
+      url: "https://m/final",
+      copy: undefined,
+    }));
+  it("falls back to the manifest for what the queue leaves empty, and keeps a stored copy", () =>
+    assert.deepEqual(d.srcInfo["b/y.pdf"], {
+      title: "Y queue",
+      date: "2026-02-02",
+      url: "https://m/y",
+      copy: "https://rel/y",
+    }));
+  it("keys derived rows <file>/<id>", () => assert.deepEqual(d.derived, { "ssf/r1": { id: "r1", label: "L" } }));
+  it("keys data rows data/<file>/<id>, skipping a row with no id", () =>
+    assert.deepEqual(Object.keys(d.dataRows), ["data/t/1"]));
+  it("keys the other lists by id or path", () => {
+    assert.deepEqual(Object.keys(d.news), ["n1"]);
+    assert.deepEqual(Object.keys(d.decisions), ["d1"]);
+    assert.deepEqual(Object.keys(d.visuals), ["v"]);
+    assert.deepEqual(Object.keys(d.manifest), ["a/x.pdf", "b/y.pdf"]);
+    assert.deepEqual([d.topicFiles, d.guideFiles], [["a.md"], ["g.md"]]);
+  });
+});
+
+describe("registry", () => {
+  const topic = (group, title) => ({ data: { group }, content: `# ${title}\n\nBody.\n` });
+  const base = {
+    people: [{ id: "jo", name: "Jo Doe", office: "Senate", role_2027: "Chair" }],
+    topics: {
+      "a.md": topic("How much", "The Aardvark"),
+      "b.md": topic("How much", "Middle"),
+      "c.md": topic("How it's shared", "Zebra"),
+    },
+    guides: { "g.md": { data: {}, content: "# Guide\n" } },
+    glossaryAll: [
+      { term: "ADM", kind: "acronym", full_name: "Average daily membership", tooltip: "t", definition: "d" },
+    ],
+    visuals: { v: { id: "v", kind: "bars", title: "V", description: "dv" } },
+    topicFiles: ["a.md", "b.md", "c.md"],
+    guideFiles: ["g.md"],
+  };
+  const r = registry(base);
+  it("orders topics by group, then title without a leading The", () =>
+    assert.deepEqual(r.topicOrder, ["topic:a", "topic:b", "topic:c"]));
+  it("keeps entity keys in the order people, topics, guides, terms, visuals", () =>
+    assert.deepEqual(Object.keys(r.entities), [
+      "person:jo",
+      "topic:a",
+      "topic:b",
+      "topic:c",
+      "guide:g",
+      "term:ADM",
+      "visual:v",
+    ]));
+  it("maps analysis paths to entity ids", () =>
+    assert.deepEqual(r.FILE_ENTITY, {
+      "people/jo.md": "person:jo",
+      "topics/a.md": "topic:a",
+      "topics/b.md": "topic:b",
+      "topics/c.md": "topic:c",
+      "guides/g.md": "guide:g",
+    }));
+  it("matches an acronym in its own case or as its full name in any case", () => {
+    const res = r.termRes[0][1];
+    const hits = (t) => res.some((re) => re.test(t));
+    assert.deepEqual(
+      [hits("the ADM rose"), hits("Average Daily Membership"), hits("the adm rose")],
+      [true, true, false],
+    );
+  });
+  it("throws on a topic whose group isn't one of the three questions", () =>
+    assert.throws(
+      () => registry({ ...base, topics: { "x.md": topic("Elsewhere", "X") }, topicFiles: ["x.md"] }),
+      /topics\/x\.md: front matter needs `group:` set to one of: How much; How it's shared; What it buys/,
+    ));
+});

@@ -53,7 +53,10 @@ describe("chart grouping", () => {
   const heads = [...html.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, ""));
   it("puts a visual under the first topic in topic order, ahead of a guide that shows it", () => {
     assert.equal(heads[0], "On Topic B");
-    assert.match(html, /^<h2>On <a href="\/topic\/b\/">Topic B<\/a><\/h2><ul class="topic-list box"><li><a class="list-link" href="\/visuals\/v\/"/);
+    assert.match(
+      html,
+      /^<h2>On <a href="\/topic\/b\/">Topic B<\/a><\/h2><ul class="topic-list box"><li><a class="list-link" href="\/visuals\/v\/"/,
+    );
   });
   it("puts a visual with no topic or guide under other pages, then unshown ones last", () =>
     assert.deepEqual(heads, ["On Topic B", "On Start here", "Not on a page yet"]));

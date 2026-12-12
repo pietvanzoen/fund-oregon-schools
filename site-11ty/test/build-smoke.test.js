@@ -3,8 +3,14 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { BUILDERS, build } from "../src/_includes/archive/build.js";
-import { ctx } from "../src/_includes/archive/entities.js";
+import { index } from "../src/_includes/archive/data.js";
+import { registry } from "../src/_includes/archive/entities.js";
+import { load } from "../src/_includes/archive/load.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
+
+const archive = load();
+const ctx = index(archive);
+Object.assign(ctx, registry(ctx));
 
 const fails = (items, run) =>
   items.flatMap((x) => {
@@ -31,7 +37,7 @@ it("draws every visual, on its own page and embedded", () => {
 });
 
 it("gives every page a description", () => {
-  const { pages } = build();
+  const { pages } = build(archive);
   assert.deepEqual(
     pages.filter((p) => !p.description).map((p) => p.url),
     [],

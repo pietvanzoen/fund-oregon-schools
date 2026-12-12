@@ -24,7 +24,8 @@ describe("SRC", () => {
     assert.equal(c.url, "https://x.gov/report.pdf#page=7");
     assert.equal(c.chip, "Report, p.7");
   });
-  it("adds no #page to a non-PDF", () => assert.equal(citeCard(ctx, "SRC", "a/page.html p.3").url, "https://x.gov/page"));
+  it("adds no #page to a non-PDF", () =>
+    assert.equal(citeCard(ctx, "SRC", "a/page.html p.3").url, "https://x.gov/page"));
   it("falls back to the archived copy on GitHub for an unknown path", () => {
     const c = citeCard(ctx, "SRC", "z/none.pdf");
     assert.equal(c.url, `${BLOB}sources/z/none.pdf`);
@@ -32,7 +33,8 @@ describe("SRC", () => {
   });
 });
 
-it("names a NEWS chip for the outlet before any slash", () => assert.equal(citeCard(ctx, "NEWS", "n1").chip, "The Oregonian"));
+it("names a NEWS chip for the outlet before any slash", () =>
+  assert.equal(citeCard(ctx, "NEWS", "n1").chip, "The Oregonian"));
 
 describe("DER", () => {
   it("calls an estimate an estimate", () => {
