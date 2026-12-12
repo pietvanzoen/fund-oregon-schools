@@ -26,8 +26,12 @@
           ]
         },
         {
-          "label": "The Governor declares an emergency (no past draw has used this)",
-          "cite": "[SRC:legislature/constitution/oregon-constitution.html] [SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.6] [SRC:legislature/bills/2009R1_SB5554_enrolled.pdf p.1] [SRC:legislature/bills/2010S1_SB5565_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_HB5055_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_SB5553_enrolled.pdf p.1] [SRC:legislature/bills/2020S2_HB4303_enrolled.pdf p.1]"
+          "label": "The Governor declares an emergency",
+          "cite": "[SRC:legislature/constitution/oregon-constitution.html]",
+          "note": {
+            "label": "No past draw has used this",
+            "cite": "[SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.6] [SRC:legislature/bills/2009R1_SB5554_enrolled.pdf p.1] [SRC:legislature/bills/2010S1_SB5565_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_HB5055_enrolled.pdf p.1] [SRC:legislature/bills/2011R1_SB5553_enrolled.pdf p.1] [SRC:legislature/bills/2020S2_HB4303_enrolled.pdf p.1]"
+          }
         }
       ]
     },

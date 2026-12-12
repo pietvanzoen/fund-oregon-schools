@@ -35,7 +35,7 @@ A steps visual (a worked example) has steps with a title, an equation, rows and 
 cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
-with needed at most total, a total that is a data row with a chamber, and no notes.
+with needed at most total, an optional `note` (label and cite), a total that is a data row with a chamber, and no notes.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
@@ -646,6 +646,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 if items is not None and len(items) < 2:
                     errors.append(f"{rel}: box {b.get('label')!r}: items need at least 2 entries")
                 parts += [("item", i) for i in items or []]
+                if b.get("note") is not None:
+                    parts.append(("note", b["note"]))
                 seats = b.get("seats")
                 if seats is not None:
                     if not data_rows.get(seats.get("total", ""), {}).get("chamber"):  # the grid's label names it
@@ -665,8 +667,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: a {what} has no label")
             elif re.search(r"\d", x["label"]):  # a typed figure can drift from its row; seats are filled from rows
                 errors.append(f"{rel}: {what} {x['label']!r}: a label types a number; spell it out")
-            if what == "item" and set(x) - {"label", "cite", "open"}:
-                errors.append(f"{rel}: item {x.get('label')!r}: items hold only a label and a cite or open")
+            if what in ("item", "note") and set(x) - {"label", "cite", "open"}:
+                errors.append(f"{rel}: {what} {x.get('label')!r}: {what}s hold only a label and a cite or open")
             if not x.get("open"):  # `open`: a rule no archived source confirms, drawn dashed
                 cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md

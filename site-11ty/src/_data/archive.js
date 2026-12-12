@@ -406,7 +406,7 @@ const visualTags = (v) => [
       ...flowBoxes(v).map((b) => b.cite || ""),
       ...(v.arrows || []).map((a) => a.cite || ""),
       ...condBoxes(v).flatMap((b) => [b.cite || "", ...condSeatRows(v, b).map((r) => r.cite)]),
-      ...condBoxes(v).flatMap((b) => (b.items || []).map((i) => i.cite || "")),
+      ...condBoxes(v).flatMap((b) => [...(b.items || []), ...(b.note ? [b.note] : [])].map((i) => i.cite || "")),
       v.result?.cite || "",
       ...(v.steps || []).flatMap((st) => [
         st.cite,
@@ -436,7 +436,8 @@ function visualText(v) {
     const open = (x) => (x.open ? ` (not yet confirmed: ${esc(x.open)})` : "");
     const box = (b) =>
       `${esc(b.label)}${b.seats ? ` (${esc(condSeatLine(condSeats(v, b)))})` : ""}${open(b)}` +
-      (b.items ? `. One of: ${b.items.map((i) => esc(i.label) + open(i)).join("; ")}` : "");
+      (b.items ? `. One of: ${b.items.map((i) => esc(i.label) + open(i)).join("; ")}` : "") +
+      (b.note ? `. ${esc(b.note.label)}` : "");
     return li([
       ...v.groups.map((g) => `${g.mode === "all" ? "All of these" : "At least one of these"}:${li(g.boxes.map(box))}`),
       ...(v.result ? [`Result: ${esc(v.result.label)}${open(v.result)}`] : []),
@@ -936,7 +937,7 @@ function stepsHtml(v, here) {
 }
 
 // A rule's conditions (adr/20261212-0739-conditions-visuals.md): groups of cards, each group "All of these" or "At least one of
-// these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:") and draw a seat grid
+// these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:"), add a cited note and draw a seat grid
 // from two rows: seats needed out of seats total, one plain element per seat. The joining words are real text
 const condSeats = (v, b) => {
   const [total, needed] = condSeatRows(v, b).map((r) => Number(r.value));
@@ -968,6 +969,7 @@ function conditionsHtml(v, here) {
       (b.items
         ? `<p class="cond-one">One of:</p><ul class="cond-items">${b.items.map((i) => `<li${i.open ? ' class="open"' : ""}>${esc(i.label)}${i.open ? ` <span class="flow-open">Not yet confirmed: ${esc(i.open)}</span>` : cite(i)}</li>`).join("")}</ul>`
         : "") +
+      (b.note ? `<p class="cond-note">${esc(b.note.label)}${cite(b.note)}</p>` : "") +
       `</div>`
     );
   };

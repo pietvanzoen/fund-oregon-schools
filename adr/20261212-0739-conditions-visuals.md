@@ -10,7 +10,7 @@ conditions are all required and which are alternatives. Every figure must still 
 ([20261125-0411-visuals-as-derived-entities.md](20261125-0411-visuals-as-derived-entities.md)).
 
 ## Decision
-A new kind, `conditions`: `groups` of cards, each `all` or `any`, cards optionally holding a flat `items` list and a `seats` pair
+A new kind, `conditions`: `groups` of cards, each `all` or `any`, cards optionally holding a flat `items` list, a cited `note` and a `seats` pair
 of row refs, and an optional `result`. It is HTML that wraps on phones; "and", "or", "One of:" and the group headings are real
 text. A seat grid is one `<span>` per seat styled by CSS (10 columns, same size in every chamber, filled for the votes needed,
 outlined for the rest, in Muted), with one generated label on the grid. Seat counts are data rows
