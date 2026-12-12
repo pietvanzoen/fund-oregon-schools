@@ -117,6 +117,8 @@ before Measure 5's limits began [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62]
 [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7], the State School Fund paid 66.0% of formula
 revenue, a different total from the earlier figure [SRC:fiscal/lro/2026-02_basic-facts.pdf p.62].
 
+<!-- site: visual state-share-history -->
+
 Step 5 turns from how much money there is to what it's meant to buy.
 
 ## 5. What the money is supposed to buy {#what-the-money-is-supposed-to-buy}
