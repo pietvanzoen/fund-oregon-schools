@@ -3,7 +3,7 @@
 import path from "node:path";
 import { esc, STACK } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
-import { BLOB, REPO } from "../../site.js";
+import { BLOB, CONTACT, REPO } from "../../site.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
 
@@ -176,7 +176,7 @@ export function listPages(ctx, pages) {
       "Questions",
       [
         "What readers have asked, what's still being researched, and what this archive can answer so far. Each question belongs to a [decision](/decisions/) or to " +
-          "standing research. Have a question? Email [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Askers are described, never named.",
+          `standing research. Have a question? Email [${CONTACT}](mailto:${CONTACT}). Askers are described, never named.`,
         "",
         "## Answered",
         "",

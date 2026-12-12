@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as pagefind from "pagefind";
+import { CONTACT } from "./src/_includes/site.js";
 
 // PREVIEW=1 writes relative links (dir/index.html) so the build works from any folder, e.g. a hosted preview
 const PREVIEW = process.env.PREVIEW === "1";
@@ -12,7 +13,6 @@ export default function (cfg) {
   // Write the contact address as HTML entities so plain-text address scrapers miss it; browsers show and link it as usual.
   // "mailto:" stays literal for the link check below. shortcut: the address stays plain in the repo's README and
   // LICENSE-content.md on GitHub; move to a contact form only if Fastmail's spam filter and Screener stop coping.
-  const CONTACT = "hello@oregonedtrail.org";
   const CONTACT_ENCODED = [...CONTACT].map((c) => `&#${c.charCodeAt(0)};`).join("");
   cfg.addTransform("encode-contact", function (html) {
     if (!String(this.page.outputPath).endsWith(".html")) return html; // false for a page not written (cards outside CI)
