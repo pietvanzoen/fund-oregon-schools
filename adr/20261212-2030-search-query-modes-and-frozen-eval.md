@@ -1,6 +1,6 @@
 # Search reads queries as typed and is measured on frozen query sets
 
-Status: accepted (2026-12-12, PR #TBD)
+Status: accepted (2026-12-12, PR #432)
 
 ## Context
 `tools/search.py` passed the query straight to SQLite FTS5, so `2027-29`, `$8.2 billion`, a comma figure, an
