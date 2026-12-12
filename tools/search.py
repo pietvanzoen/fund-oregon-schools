@@ -161,6 +161,26 @@ def build():
     return con
 
 
+def find(con, query, kinds=None, person=None, n=15):
+    """The hits for a query, best first: (kind, cite, person, date, snippet) rows. Raises sqlite3.OperationalError on
+    a query FTS5 can't parse."""
+    sql = "SELECT kind, cite, person, date, snippet(docs, 4, '«', '»', ' … ', 24) FROM docs WHERE docs MATCH ?"
+    params = [query]
+    if kinds:
+        sql += f" AND kind IN ({','.join('?' * len(kinds))})"
+        params += kinds
+    if person:
+        sql += " AND person LIKE ?"
+        params.append(f"%{person}%")
+    sql += " ORDER BY rank LIMIT ?"
+    params.append(n)
+    return con.execute(sql, params).fetchall()
+
+
+def connect():
+    return build() if stale() else sqlite3.connect(DB)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("query")
@@ -169,19 +189,8 @@ def main():
     ap.add_argument("--person")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    con = build() if stale() else sqlite3.connect(DB)
-    sql = "SELECT kind, cite, person, date, snippet(docs, 4, '«', '»', ' … ', 24) FROM docs WHERE docs MATCH ?"
-    params = [a.query]
-    if a.kind:
-        sql += f" AND kind IN ({','.join('?' * len(a.kind))})"
-        params += a.kind
-    if a.person:
-        sql += " AND person LIKE ?"
-        params.append(f"%{a.person}%")
-    sql += " ORDER BY rank LIMIT ?"
-    params.append(a.n)
     try:
-        res = con.execute(sql, params).fetchall()
+        res = find(connect(), a.query, a.kind, a.person, a.n)
     except sqlite3.OperationalError as e:
         sys.exit(f"bad query: {e}")
     if a.json:
