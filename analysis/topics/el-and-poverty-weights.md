@@ -2,8 +2,8 @@
 title: >
   English learner and poverty weights in the formula
 description: >
-  Oregon's State School Fund formula weights English learners and students in poverty; by our estimate,
-  doubling the poverty weight would shift about $28 million.
+  Oregon's school formula weights English learners and students in poverty; by our estimate, doubling the
+  poverty weight would shift $28 million among districts.
 summary: >
   Oregon's school funding formula counts each English learner as 1.5 students and each student counted in poverty as
   1.25. A 2025 study for the Legislature found state and local spending per student barely changes with district poverty.
@@ -46,7 +46,7 @@ Two other state grants already use a poverty weight of 0.5 instead of 0.25: the 
 to districts [SRC:legislature/ors/ors327.html] and the Statewide Education Initiatives Account's payments to education
 service districts [SRC:legislature/ors/ors327.html].
 
-### One archived study estimates what these students cost; by our comparison, its English learner figure is near the formula's where English learners are few and higher where they are many
+### A cost study's English learner figure is near the formula's where English learners are few and higher where they are many
 
 The American Institutes for Research (AIR) cost study for the Legislature's research office, January 2025, estimated
 what each district would need to reach an outcome target AIR recommends: one standard deviation above Oregon's
@@ -117,8 +117,9 @@ By our estimate, doubling the poverty weight at the same 2026-27 total would mov
 0.25 to 0.5 and leaving foster care and neglected and delinquent children at 0.25
 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]. It never left the Senate Committee on Education
 [SRC:legislature/bills/2025R1_SB401_overview.html]. The Legislative Fiscal Office's statement on it gave no dollar
-figure; it said a fuller analysis would be prepared once the Joint Committee on Ways and Means took up the bill,
-which it never did [SRC:fiscal/lfo/2025-04-09_sb401-fiscal-impact.pdf p.1]. Two 2021 bills proposed the same doubling and also stayed in
+figure; it said a fuller analysis would be prepared as the Joint Committee on Ways and Means considered the bill
+[SRC:fiscal/lfo/2025-04-09_sb401-fiscal-impact.pdf p.1]; the bill never reached that committee
+[SRC:legislature/bills/2025R1_SB401_overview.html]. Two 2021 bills proposed the same doubling and also stayed in
 committee: House Bill 2501, whose sponsors included Reps. Ricki Ruiz, D-District 50 (Gresham)
 [SRC:legislature/members/ruiz.html], and Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham,
 Portland) [SRC:legislature/members/hudson.html] [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.1]
@@ -145,15 +146,19 @@ revenue:
   at 8.4% [DER:el_and_poverty_weights/portland_poverty_share_admr], would lose $2.75 million [DER:el_and_poverty_weights/sb401_portland_loss_m], $53 per
   weighted student [DER:el_and_poverty_weights/sb401_portland_loss_per_admw].
 - Making up every losing district's loss would cost about $27.0 million in 2026-27 [DER:el_and_poverty_weights/sb401_loss_m]. Funding
-  the extra weight without lowering the amount per weighted student would take up to about $170 million more state
-  money in 2026-27, an upper bound [DER:el_and_poverty_weights/sb401_added_cost_m].
+  the extra weight without lowering the amount per weighted student would take at most about $170 million more state
+  money in 2026-27; the figure includes districts whose local taxes would already cover their increase, so the real
+  amount would be lower [DER:el_and_poverty_weights/sb401_added_cost_m].
 
-So doubling the weight without changing how poverty is counted would move $121 per weighted student for Reynolds [DER:el_and_poverty_weights/sb401_reynolds_gain_per_admw] against $11,638 [DER:el_and_poverty_weights/per_weighted_student], and districts with
+So doubling the weight without changing how poverty is counted would add $121 per weighted student for Reynolds [DER:el_and_poverty_weights/sb401_reynolds_gain_per_admw],
+compared with the formula amount of $11,638 per weighted student [DER:el_and_poverty_weights/per_weighted_student], and districts with
 lower poverty would get less unless money is added. Counting students the way the department's own measure does
-would be a different change. A Salem-Keizer model reported by The Oregonian would add all directly certified students
-at the current extra amount, which the article puts at roughly $2,800 on its own base of about $11,200 (our $2,909
-above uses the $4,500 target and the 2026-27 funding ratio), with no added money. That would lower the base by about
-$400 per student [NEWS:NEWS-20260709-oregonian-1]. The [formula calculator](/tools/formula-calculator/) runs other weights the same way
+would be a different change. A model built for the Salem-Keizer School District, reported by The Oregonian, would count every student the
+department's measure counts (students directly certified through benefits such as food assistance) at the current
+extra amount, with no added money [NEWS:NEWS-20260709-oregonian-1]. The article puts that extra amount at roughly
+$2,800 on a base of about $11,200 [NEWS:NEWS-20260709-oregonian-1]; our $2,909 is a quarter of the 2026-27 formula
+amount per weighted student. The model would lower the base by about $400 per student, according to the article,
+which doesn't say which year the model uses [NEWS:NEWS-20260709-oregonian-1]. The [formula calculator](/tools/formula-calculator/) runs other weights the same way
 as our estimate.
 
 ### Where the 2027 decision stands
@@ -175,8 +180,8 @@ School Administrators warned that past bills stalled without new money to soften
   program" and 0.25 times the sum of students in poverty families (as the department determines under State Board
   rules that use Census Bureau poverty data, district student data and other data), children in foster homes and
   children in facilities for neglected and delinquent children [SRC:legislature/ors/ors327.html].
-- The target grant per weighted student is the statewide target per ADMw grant plus a teacher experience factor
-  [SRC:legislature/ors/ors327.html].
+- The target grant per weighted student is $4,500 plus $25 for each year a district's average teacher experience
+  differs from the statewide average [SRC:legislature/ors/ors327.html].
 - The total extra weight for any student may not exceed 2.0, not counting the weights for poverty, foster care, neglected and delinquent children and small schools
   [SRC:legislature/ors/ors327.html].
 - Student Investment Account grants use ADMw "except that the additional amount allowed for students who are in
@@ -278,8 +283,8 @@ School Administrators warned that past bills stalled without new money to soften
   department said future changes could include evaluating targeted investments before broader structural changes; and
   the Coalition of Oregon School Administrators said past bills stalled without new money [NEWS:NEWS-20260709-oregonian-1].
 - It says Oregon spends about $11,200 on a student with no special needs whose teachers' experience matches state
-  averages and adds $2,800, a 25% boost, for a student from a poor family. It reports a Salem-Keizer model: adding all
-  directly certified students at that roughly $2,800 extra amount, at the same total, would cut the base by about $400 per student [NEWS:NEWS-20260709-oregonian-1].
+  averages and adds $2,800, a 25% boost, for a student recognized as being from a poor family. It reports a Salem-Keizer model in
+  which adding all directly certified students at that extra amount, at the same total, would reduce the base by about $400 per student [NEWS:NEWS-20260709-oregonian-1].
 
 ## Derived figures
 
