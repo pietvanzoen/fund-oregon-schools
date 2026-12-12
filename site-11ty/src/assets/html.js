@@ -1,4 +1,4 @@
-// HTML escaping and table wrappers, shared by the site build and (later) page scripts.
+// HTML escaping and table wrappers, shared by the site build and the page scripts (search.js, calculator-core.js).
 
 // "|" too: escaped text in a Markdown table cell (a chip's data-card id) would otherwise end the cell (#392)
 export const esc = (s) => String(s ?? "").replace(/[&<>"'|]/g, (c) => `&#${c.charCodeAt(0)};`);

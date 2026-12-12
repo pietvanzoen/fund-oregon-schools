@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as pagefind from "pagefind";
-import { CONTACT } from "./src/_includes/site.js";
+import { CONTACT, SITE } from "./src/_includes/site.js";
 
 // PREVIEW=1 writes relative links (dir/index.html) so the build works from any folder, e.g. a hosted preview
 const PREVIEW = process.env.PREVIEW === "1";
@@ -46,7 +46,7 @@ export default function (cfg) {
         }
         if (!p.endsWith(".html")) return;
         // og:image names the page's link-preview card by its full address; cards exist only in CI builds (og.11ty.js)
-        const html = fs.readFileSync(p, "utf8").replace(/(og:image" content=")https:\/\/oregonedtrail\.org/, "$1");
+        const html = fs.readFileSync(p, "utf8").replace(`og:image" content="${SITE}`, 'og:image" content="');
         for (const [, href] of html.matchAll(
           process.env.CI ? /(?:href|og:image" content)="([^"#]+)/g : /href="([^"#]+)/g,
         )) {
