@@ -1,12 +1,9 @@
 // The person pages and the Who decides page.
 
-import fs from "node:fs";
-import path from "node:path";
-import matter from "@11ty/gray-matter";
 import { esc, STACK } from "../../../assets/html.js";
+import { decisions, options, people, positions, profiles } from "../data.js";
 import { entities } from "../entities.js";
 import { clip } from "../format.js";
-import { decisions, options, people, positions, ROOT, read } from "../load.js";
 import { Page, table } from "../page.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
@@ -17,9 +14,9 @@ export function peoplePages(pages) {
     const e = entities[id];
     const p = new Page(id, e.url, e.title);
     const file = `analysis/people/${person.id}.md`;
-    const has = fs.existsSync(path.join(ROOT, file));
+    const has = !!profiles[person.id];
     // A profile's front matter holds its <title> and description; a person without one gets both from people.csv below
-    const { data: fm, content } = has ? matter(read(file)) : { data: {}, content: `# ${e.title}\n` };
+    const { data: fm, content } = has ? profiles[person.id] : { data: {}, content: `# ${e.title}\n` };
     const text = content.replace(/^Official page: .*\n/m, "");
     const [h1, ...rest] = text.split("\n");
     const pos = positions.filter((r) => r.actor === person.id);

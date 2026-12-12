@@ -38,10 +38,11 @@ Least new code that fully does the job; adapted from the ponytail rules
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
   (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) and the build's modules in `src/_includes/archive/`
-  get `node:test` cases in `site-11ty/test/` (no dependencies; `make test` runs them). A page script stays a thin
+  get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
+  `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
-  shell is to be `load.js`, the only module that reads files, runs `git` or reads the clock; #433 is moving the build
-  there and adding its tests (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
+  shell is `load.js`, the only module that reads files, runs `git` or reads the clock; #433 is adding the build's
+  tests (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
   npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`

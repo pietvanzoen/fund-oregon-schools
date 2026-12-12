@@ -1,9 +1,9 @@
 // What the visual renderers share: row lookups, filled text, figures and flow/condition helpers.
 
 import { esc } from "../../../assets/html.js";
+import { dataRows, derived } from "../data.js";
 import { entities, FILE_ENTITY } from "../entities.js";
 import { money, plain, thousands } from "../format.js";
-import { dataRows, derived } from "../load.js";
 
 // A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation.
 // A bar may name its own `column` (adr/20261204-1511-per-bar-column.md); otherwise the visual's is used

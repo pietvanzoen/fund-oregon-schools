@@ -1,10 +1,8 @@
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
-import fs from "node:fs";
-import path from "node:path";
+import { people, profiles, topicFiles } from "./data.js";
 import { entities } from "./entities.js";
 import { finish } from "./finish.js";
-import { people, ROOT, topicFiles } from "./load.js";
 import { glossaryPages } from "./pages/glossary.js";
 import { guidePages } from "./pages/guides.js";
 import { buildHome } from "./pages/home.js";
@@ -14,16 +12,21 @@ import { toolPages } from "./pages/tools.js";
 import { topicPages, topicsListPage } from "./pages/topics.js";
 import { visualPages } from "./pages/visuals.js";
 
+// Each pushes its pages, in the order the site lists them
+export const BUILDERS = [
+  topicPages,
+  peoplePages,
+  glossaryPages,
+  visualPages,
+  toolPages,
+  guidePages,
+  topicsListPage,
+  listPages,
+];
+
 export function build() {
   const pages = [];
-  topicPages(pages);
-  peoplePages(pages);
-  glossaryPages(pages);
-  visualPages(pages);
-  toolPages(pages);
-  guidePages(pages);
-  topicsListPage(pages);
-  listPages(pages);
+  for (const b of BUILDERS) b(pages);
   finish(pages);
 
   const home = buildHome();
@@ -32,7 +35,7 @@ export function build() {
     topics: topicFiles.map((f) => entities[`topic:${f.slice(0, -3)}`]),
     people: people.map((r) => ({
       ...entities[`person:${r.id}`],
-      stub: !fs.existsSync(path.join(ROOT, `analysis/people/${r.id}.md`)),
+      stub: !profiles[r.id],
     })),
   };
 

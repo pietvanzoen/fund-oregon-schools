@@ -15,7 +15,8 @@ dates and reads the clock; everything else is functions of the data it returns. 
 data file and keeps its export (`{ pages, nav, home }`), so the templates don't change. The core gets `node:test`
 cases in `site-11ty/test/` like the page scripts, against hand-worked fixtures; local mutation inside the build
 (filling entities, pushing pages, backlinks) stays. The split lands as pure moves first, checked by an unchanged
-`_site/` (two builds of one commit are byte-identical), and behaviour changes last.
+`_site/` (two builds of one commit are byte-identical), and behaviour changes last. Because the build's tests import
+the site's pinned dependencies (Markdown, CSV, front matter), CI's check job now runs `npm ci` before `make test`.
 
 ## Options weighed
 - **Functional core, imperative shell, tested with node:test (chosen):** the build's logic becomes testable without

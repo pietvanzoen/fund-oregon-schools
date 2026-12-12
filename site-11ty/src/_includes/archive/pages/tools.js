@@ -1,4 +1,5 @@
 // The /tools/ pages: the formula calculator and the list.
+import path from "node:path";
 
 import {
   balance,
@@ -20,14 +21,14 @@ import { esc } from "../../../assets/html.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
-import { csv } from "../load.js";
+import { tables } from "../data.js";
 import { Page } from "../page.js";
 
 export function toolPages(pages) {
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
   const DATA = "analysis/data/ssf_districts_2026-27.csv";
   const STATE = "analysis/data/ssf_statewide_2026-27.csv";
-  const state = Object.fromEntries(csv(STATE).map((r) => [r.id, Number(r.value)]));
+  const state = Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, Number(r.value)]));
   const n = (r, k) => Number(r[k]);
   const counts = (r, y) => ({
     sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
@@ -37,7 +38,7 @@ export function toolPages(pages) {
     small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
   });
   const IDS = "analysis/data/district_ids.csv";
-  const locale = Object.fromEntries(csv(IDS).map((r) => [r.id, Number(r.nces_locale)]));
+  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, Number(r.nces_locale)]));
   const model = {
     pot: state.district_pot,
     ratio: state.funding_ratio,
@@ -48,7 +49,7 @@ export function toolPages(pages) {
       pregnant_parenting: state.weight_pregnant_parenting,
       small: 1,
     },
-    districts: csv(DATA).map((r) => ({
+    districts: tables[path.basename(DATA)].map((r) => ({
       id: r.id,
       name: r.district,
       county: r.county,

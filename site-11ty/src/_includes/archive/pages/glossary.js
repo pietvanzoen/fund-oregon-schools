@@ -1,9 +1,9 @@
 // The glossary: a page for each term and the list of them.
 
 import { esc } from "../../../assets/html.js";
+import { glossaryAll } from "../data.js";
 import { termTitle } from "../entities.js";
 import { clip, plain, termSlug } from "../format.js";
-import { glossaryAll } from "../load.js";
 import { Page } from "../page.js";
 
 export function glossaryPages(pages) {

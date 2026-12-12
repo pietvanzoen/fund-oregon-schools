@@ -1,13 +1,29 @@
 // Pages built from the decision files, data and lists, through the About page.
 
 import path from "node:path";
-import matter from "@11ty/gray-matter";
 import { esc, STACK } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { BLOB, REPO } from "../../site.js";
+import {
+  about,
+  decisions,
+  decisionsText,
+  manifest,
+  news,
+  options,
+  people,
+  positions,
+  promises,
+  questions,
+  quotes,
+  srcInfo,
+  tables,
+  timeline,
+  today,
+  updates,
+} from "../data.js";
 import { entities } from "../entities.js";
 import { apDate, apMonth } from "../format.js";
-import { csv, decisions, jsonl, manifest, news, options, people, positions, read, srcInfo } from "../load.js";
 import { Page } from "../page.js";
 
 export function listPages(pages) {
@@ -30,7 +46,6 @@ export function listPages(pages) {
     ].join("\n");
   // A people.csv id as a linked name; an organization's name as it is
   const actor = (a) => (entities[`person:${a}`] ? `[${entities[`person:${a}`].name}](/people/${a}/)` : a);
-  const questions = csv("analysis/questions.csv");
 
   // One generated page: Markdown through the same rendering as topics, sections as cards
   function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
@@ -68,7 +83,7 @@ export function listPages(pages) {
   {
     const optText = Object.fromEntries(options.map((o) => [o.id, o.option]));
     let n = 0;
-    let text = read("analysis/decisions.md").replace(/<!-- site: decision ([\w-]+) -->\n/g, (_, id) => {
+    let text = decisionsText.replace(/<!-- site: decision ([\w-]+) -->\n/g, (_, id) => {
       const d = decisions[id];
       if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
       n++;
@@ -189,7 +204,7 @@ export function listPages(pages) {
 
   // The numbers: both charts, reserves, and every figure in the data files
   {
-    const ssf = csv("analysis/data/ssf_history.csv");
+    const ssf = tables["ssf_history.csv"];
     const nice = (s) => s.replace(/_/g, " ");
     const text = `The state's own Quality Education Commission prices what Oregon schools need. These charts use its 2026 report.
 
@@ -199,7 +214,7 @@ export function listPages(pages) {
 
 ## Reserves
 
-${csv("analysis/data/reserves.csv")
+${tables["reserves.csv"]
   .map(
     (r) => `### ${r.fund}: about $${r.amount_billion.replace(/^~/, "")} billion (as of ${r.as_of})
 
@@ -215,14 +230,7 @@ More: \`topics/reserves.md\`.
 
 ${mdTable(
   ["Budget", "Report", "Measure", "$ billion", "Note", "Source"],
-  csv("analysis/data/qem_gap.csv").map((r) => [
-    r.biennium,
-    r.report,
-    nice(r.measure),
-    r.amount_billion,
-    r.note,
-    r.source,
-  ]),
+  tables["qem_gap.csv"].map((r) => [r.biennium, r.report, nice(r.measure), r.amount_billion, r.note, r.source]),
 )}
 
 ### State School Fund history
@@ -250,7 +258,6 @@ ${mdTable(
 
   // What they've said: every quote, with a filter by person
   {
-    const quotes = jsonl("analysis/people/quotes_all.jsonl");
     const who = [...new Set(quotes.map((q) => q.person))];
     const p = new Page("quotes", "/quotes/", "What they've said");
     const cards = quotes.map((q) => {
@@ -295,7 +302,7 @@ ${mdTable(
 (what was funded, enacted or voted), not intentions: not yet rated, in the works, stalled, kept, compromise or broken.`,
         "promises.csv",
       ) +
-      `<ul class="promises">${csv("analysis/promises.csv")
+      `<ul class="promises">${promises
         .map(
           (r) =>
             `<li class="box promise-card"><p class="promise">${esc(r.promise)}</p>` +
@@ -315,11 +322,10 @@ ${mdTable(
 
   // Timeline: upcoming rows first (soonest first), then past rows (newest first), split at build time
   {
-    const text = read("analysis/timeline.md");
+    const text = timeline;
     const rows = text.match(/^\| \d{4}-.*\|$/gm);
     const block = rows.join("\n");
     if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
-    const today = new Date().toISOString().slice(0, 10);
     const ahead = rows.filter((r) => r.slice(2, 12) >= today); // month-only dates ("2026-08") count as past once that month starts
     const past = rows.filter((r) => !ahead.includes(r)).reverse();
     const nice = (r) =>
@@ -409,7 +415,7 @@ ${mdTable(
   }
 
   // What's new: updates.csv, newest first (same date: the later row first)
-  const updatesSorted = csv("analysis/updates.csv")
+  const updatesSorted = updates
     .map((r, i) => [r, i])
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1])
     .map(([r]) => r);
@@ -444,7 +450,7 @@ ${mdTable(
 
   // About this site: hand-written, the only page that may say "we" (STYLE.md)
   {
-    const { data, content } = matter(read("website/about.md"));
+    const { data, content } = about;
     const p = listPage("about", "/about/", data.title || "About this site", content, ["website/about.md"], {
       boxes: false,
       description: data.description,

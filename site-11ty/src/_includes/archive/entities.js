@@ -1,8 +1,7 @@
 // The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
 
-import matter from "@11ty/gray-matter";
+import { glossaryAll, guideFiles, guides, people, topicFiles, topics, visuals } from "./data.js";
 import { clip, plain, termSlug } from "./format.js";
-import { glossaryAll, guideFiles, people, read, topicFiles, visuals } from "./load.js";
 
 export const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term);
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
@@ -42,7 +41,7 @@ for (const p of people) {
 }
 
 for (const f of topicFiles) {
-  const { data, content: text } = matter(read(`analysis/topics/${f}`));
+  const { data, content: text } = topics[f];
   const summary = String(data.summary || "").trim();
   const h1 = (text.match(/^# (.+)$/m)?.[1] ?? f).trim();
   const lead = (text.split(/^## Analysis\s*$/m)[1] || text.split("\n\n")[1] || "").trim().split(/\n\s*\n/)[0];
@@ -81,7 +80,7 @@ export const topicOrder = Object.keys(TOPIC_GROUPS).flatMap((g) =>
 // Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)
 
 for (const f of guideFiles) {
-  const { data, content: text } = matter(read(`analysis/guides/${f}`));
+  const { data, content: text } = guides[f];
   const summary = String(data.summary || "").trim();
   entities[`guide:${f.slice(0, -3)}`] = {
     kind: "Guide",

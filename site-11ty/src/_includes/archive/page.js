@@ -6,9 +6,9 @@ import { esc } from "../../assets/html.js";
 import { icon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
 import { citeCard, meta, shortTitle } from "./cite.js";
+import { gitDate, srcInfo } from "./data.js";
 import { entities, FILE_ENTITY, LINKS, PAGE_FILES, termRes } from "./entities.js";
 import { apDate, termSlug } from "./format.js";
-import { gitDate, srcInfo } from "./load.js";
 import { visualHtml } from "./visuals/index.js";
 
 export const md = markdownIt({ html: true });

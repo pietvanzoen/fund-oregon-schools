@@ -2,9 +2,9 @@
 
 import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
+import { start, timeline, today, updates } from "../data.js";
 import { entities, FILE_ENTITY, LINKS } from "../entities.js";
 import { apDate, plain } from "../format.js";
-import { csv, read } from "../load.js";
 import { Page, pageMeta } from "../page.js";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
@@ -19,7 +19,7 @@ export function buildHome() {
       .render(t, "START.md")
       .trim()
       .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
-  const text = read("analysis/START.md");
+  const text = start;
   const section = (h) => (text.split(new RegExp(`^## ${h}\\s*$`, "m"))[1] || "").split(/^## /m)[0];
   const items = (block, marker) =>
     block.split("\n").reduce((out, l) => {
@@ -47,12 +47,9 @@ export function buildHome() {
     `<button type="submit" class="search-go">${icon("search")}<span class="vh">Search</span></button></form></div></section>`;
 
   // Coming up: the next dated row of timeline.md, as on the live site
-  const today = new Date().toISOString().slice(0, 10);
-  const next = [
-    ...read("analysis/timeline.md").matchAll(
-      /^\| (\d{4}-\d{2}-\d{2})(?: to \d{2}-(\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm,
-    ),
-  ].find((m) => m[1] >= today);
+  const next = [...timeline.matchAll(/^\| (\d{4}-\d{2}-\d{2})(?: to \d{2}-(\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm)].find(
+    (m) => m[1] >= today,
+  );
   const coming = next
     ? `<section class="coming-up" aria-labelledby="coming-up">${icon("calendar", "i cu-icon")}<div class="cu-text">` +
       `<h2 id="coming-up">Coming up</h2><p class="cu-event"><strong>${apDate(next[1], next[2])}:</strong> ${inline(`${next[3].trim()} ${next[4]}`)}</p></div>` +
@@ -73,7 +70,7 @@ export function buildHome() {
     });
 
   // What's new: the latest three research or correction rows of updates.csv, newest first (same date: the later row first)
-  const ups = csv("analysis/updates.csv")
+  const ups = updates
     .map((r, i) => [r, i])
     .filter(([r]) => r.kind !== "site")
     .sort((a, b) =>
