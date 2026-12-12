@@ -22,8 +22,10 @@ OUT = os.path.join(ROOT, "analysis", "derived", "el_and_poverty_weights.csv")
 
 # Extra weights in law [SRC:legislature/ors/ors327.html]
 W_EL, W_POV = 0.5, 0.25
+# Statewide Target per ADMw Grant [SRC:legislature/ors/ors327.html]
+TARGET = 4500
 # SB 401 (2025) as introduced: 0.5 times the students in poverty families; foster care and neglected and delinquent
-# students stay at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.3]
+# students stay at 0.25 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2]
 SB401_POV = 0.5
 # AIR's raw English learner cost weight, model calibrated to the statewide average + 1 standard deviation outcome
 # target, the one AIR recommends [SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.34]; the effective weight
@@ -135,30 +137,30 @@ add(
 )
 add(
     "per_weighted_student",
-    round(4500 * ratio),
+    round(TARGET * ratio),
     "$",
     "derived",
     "Formula amount per weighted student at the statewide target, 2026-27",
     "$4,500 x funding ratio",
-    f"{STATE}: funding_ratio",
+    f"{STATE}: funding_ratio; ORS 327.013 target $4,500",
 )
 add(
     "el_extra_per_student",
-    round(W_EL * 4500 * ratio),
+    round(W_EL * TARGET * ratio),
     "$",
     "derived",
     "Extra formula amount per English learner at the statewide target, 2026-27",
     "0.5 x $4,500 x funding ratio",
-    f"{STATE}: funding_ratio",
+    f"{STATE}: funding_ratio; ORS 327.013 target $4,500",
 )
 add(
     "poverty_extra_per_student",
-    round(W_POV * 4500 * ratio),
+    round(W_POV * TARGET * ratio),
     "$",
     "derived",
     "Extra formula amount per student counted in poverty at the statewide target, 2026-27",
     "0.25 x $4,500 x funding ratio",
-    f"{STATE}: funding_ratio",
+    f"{STATE}: funding_ratio; ORS 327.013 target $4,500",
 )
 
 # Largest poverty uplift among districts with 1,000 or more students
@@ -290,7 +292,7 @@ add(
 )
 add(
     "sb401_per_weighted_student",
-    round(4500 * new_ratio),
+    round(TARGET * new_ratio),
     "$",
     "est",
     "Formula amount per weighted student at the statewide target under SB 401, 2026-27",
@@ -300,7 +302,7 @@ add(
 )
 add(
     "sb401_poverty_extra_per_student",
-    round(SB401_POV * 4500 * new_ratio),
+    round(SB401_POV * TARGET * new_ratio),
     "$",
     "est",
     "Extra formula amount per student counted in poverty at the statewide target under SB 401, 2026-27",
@@ -315,11 +317,11 @@ add(
     round(added_usd / 1e6),
     "$M",
     "est",
-    "Added formula revenue SB 401's extra weight would need in 2026-27 for no district to lose (today's funding "
-    "ratio kept)",
+    "Added state money SB 401's extra weight would need in 2026-27 at today's funding ratio, at most",
     "sum of target per ADMw x added extended ADMw, x funding ratio",
     IN_SIM,
-    NOTE_SIM + "; state and local together, since added weight raises formula revenue, not only the state grant",
+    NOTE_SIM + "; local revenue is fixed, so added formula revenue is state money, except in $0-grant districts "
+    "whose local taxes already cover the increase (counted here, so this is an upper bound)",
 )
 order = sorted(range(len(rows)), key=lambda i: chg[i])
 for tag, i in (("top_gain", order[-1]), ("top_loss", order[0])):

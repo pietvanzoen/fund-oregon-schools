@@ -68,6 +68,8 @@ Governor's Recommended Budget for 2027-29 in December [NEWS:NEWS-2026-salemrepor
   established almost 30 years ago. Maybe it has to be student need" [NEWS:NEWS-2026-katu-kotek-pps-1]. She added
   that rethinking it "is a longer conversation than what is happening in districts right now"
   [NEWS:NEWS-2026-katu-kotek-pps-1].
+- In July 2026, a spokesperson said she is open to further conversation on education funding, particularly poverty
+  weighting and the special education cap, as reported by The Oregonian [NEWS:NEWS-20260709-oregonian-1].
 - The press conference video has not been archived or checked yet.
 
 ## On online schools
