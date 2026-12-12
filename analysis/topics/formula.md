@@ -90,6 +90,15 @@ follows each step, from the district's weighted students to its State School Fun
 The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
 at the same total, as our own illustrative calculation.
 
+### Union high and elementary district weights
+
+The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
+adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1 for each
+student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. By
+our reading, nine Harney County districts are the kind these weights name. Eight are elementary districts for
+kindergarten through grade 8, and one is Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. The department's breakout of weighted students prints no line for either weight on
+any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
+
 ## What the sources say
 
 - The formula in chapter 327 of the Oregon Revised Statutes divides the State School Fund among districts [SRC:legislature/ors/ors327.html].
@@ -170,6 +179,40 @@ at the same total, as our own illustrative calculation.
   revenue of $12,085,451.76, of which $11,650,000.00 is property taxes; and a State School Fund grant of $24,769,850.82, the formula revenue minus the local
   revenue [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The page's formula revenue leaves out the high-cost disability grant [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. The department's breakout of the
   district's weighted students is on another page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.15].
+
+### District numbers and boundaries
+
+- The National Center for Education Statistics' 2024-25 district directory (preliminary, data as of May 14, 2025) gives
+  each agency an "NCES Agency Identification Number" (`LEAID`) and a "State Local Education Number" (`ST_LEAID`),
+  "State's own ID for the education agency" [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip]
+  [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary_release-notes.pdf p.1]. For Oregon, `ST_LEAID` is `OR-` and the
+  Department of Education's district number padded with zeros, such as `OR-00000000002180` for Portland SD 1J, district 2180
+  [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.143].
+- The Census Bureau's TIGER/Line 2026 school district files show boundaries "in operation as of January 1, 2026".
+  The bureau gets the boundaries, names, agency codes and grade ranges from state education officials through the
+  School District Review Program, which NCES sponsors. There are separate files for elementary, secondary, unified and
+  administrative school districts. Each district's `GEOID` is the state code followed by its local education agency code
+  [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
+- The unified file lists McDermitt School District 51 under `GEOID` 4107880, for kindergarten through grade 12 [SRC:reference/census/tiger/tl_2026_41_unsd.zip].
+  The NCES directory lists Malheur County SD 51 under NCES number 4100042 [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip].
+- The unified file names the district with NCES number 4107280 "Lakeview School District 7" and the one with NCES
+  number 4106000 "Gresham-Barlow School District 1J" [SRC:reference/census/tiger/tl_2026_41_unsd.zip] [SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip]. The Department of Education's pages for the same
+  districts read "Lake County SD 7" and "Gresham-Barlow SD 10J" [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.92] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.146].
+- The 2026 Census files list Harney County Union High School District 1J as a secondary district for grades 9-12, and
+  Diamond, Double O, Drewsey, Frenchglen, Harney County SD 4, Pine Creek, South Harney and Suntex as elementary districts
+  for kindergarten through grade 8, each with its land area [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:reference/census/tiger/tl_2026_41_elsd.zip]. All nine are in Harney County, by the
+  Department of Education's pages [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. Juntura School District 12 is in the elementary file for kindergarten through
+  grade 12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip]; the department lists it in Malheur County [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.123].
+- The Department of Education's breakout of weighted students prints a page for Harney County Union High SD 1J
+  (district 2023) and one for Diamond SD 7 (district 2017), each with the same lines as other districts' pages
+  [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.81] [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.75]. The lines on its pages carry weights of 1.00, 0.50, 0.25 and -0.25, and none for a
+  union high or elementary district [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
+- The formula adds 0.2 for each student in a union high school district, or in an area of a unified district where
+  the district is "only responsible for educating students in grades 9 through 12" there. It subtracts 0.1 for each student in an
+  elementary district that runs kindergarten through grade 6 or 8, or in an area of a unified district where the
+  district is "only responsible for educating students in kindergarten through grade eight" there [SRC:legislature/ors/ors327.html].
+- The Department of Education's Nov. 16, 2026, estimate for Malheur County SD 51 counts 1.00 student in average daily
+  membership [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] and gives a State School Fund grant of $0 [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126].
 
 ### Who handles formula bills
 

@@ -1,0 +1,614 @@
+NCES 2025-046d
+
+Common Core of Data (CCD) Nonfiscal – Preliminary Version 0a Files
+Release Notes
+School Year (SY): 2024–25
+As of date for all data files: May 14, 2025.
+Format: SAS and CSV
+Level: Local Education Agency (LEA) and School
+
+Other Resources to Support CCD Data Use
+Refer to the CCD Online Documentation for a full list of CCD resources. Contact the
+Department of Education’s National Center for Education Statistics, EDFacts Partner Support
+Center (EDFacts@ed.gov) for more information.
+While much of the file documentation is unchanged from year to year, the resources listed below
+are specific to each release cycle:
+• Companion files. Each CCD file is paired with a file-specific companion file, which
+includes the file layout and frequencies for all variables.
+• State Data Notes. This document provides detailed information from the data quality
+follow-up with states for that collection cycle, including information on state trends.
+• File specifications. The EDFacts file specifications contain the guidance states use as
+they prepare and submit the data files that make up the CCD.
+
+Data Changes for SY 2024–25
+•
+
+None
+
+Missing Data
+The following data are missing state-wide because the states did not submit the data files in time
+for inclusion in this publication.
+• Alaska: Alaska did not submit Directory (FS029), Grades Offered (FS039), Charter
+School Authorizer Directory (FS190), as of the May 14, 2025 due date.
+• American Samoa: American Samoa did not submit Grades Offered (FS039) as of the
+May 14, 2025 due date.
+• Rhode Island: Rhode Island did not submit Directory (FS029), Grades Offered (FS039),
+Charter School Authorizer Directory (FS190), as of the May 14, 2025 due date.
+
+State-Specific Data Quality Concerns
+
+The following data quality concerns were identified prior to publication and should be
+considered when using these data files.
+• None
+
+1
+
+NCES 2025-046d
+
+Multi-Year Summary Tables
+The remaining pages of these document provide summary tables to help users understand this
+data release in the form of selected frequencies from the LEA and school-level data files. The
+summary values in these tables include all states and outlying areas present in the data file; no
+adjustments were made.
+
+2
+
+NCES 2025-046d
+
+Selected Frequencies
+Note: The frequency tables in this group are based on records for all reporting jurisdictions and are not restricted to just the 50 states
+and District of Columbia.
+Table 1.1: Start of year Status (SY_STATUS) frequency table for all records in the LEA data file: School years 2020–21 through 2024–25
+Start of year Status (SY_STATUS)
+
+SY 2020–21
+Count
+Percent
+19,319
+98
+119
+1
+135
+1
+5
+#
+10
+#
+41
+#
+60
+#
+1
+#
+19,690
+100
+
+SY 2021–22
+Count
+Percent
+19,359
+98
+121
+1
+104
+1
+6
+#
+12
+#
+46
+#
+61
+#
+4
+#
+19,713
+100
+
+SY 2022–23
+Count
+Percent
+19,263
+98
+197
+1
+120
+1
+1
+#
+36
+#
+44
+#
+52
+#
+1
+#
+19,714
+100
+
+SY 2023–24
+Count
+Percent
+19,278
+98
+137
+1
+109
+1
+2
+#
+10
+#
+48
+#
+49
+#
+4
+#
+19,637
+100
+
+SY 2024–25
+Count
+Percent
+19,155
+98
+113
+1
+101
+1
+1
+#
+15
+#
+58
+#
+39
+#
+2
+#
+19,484
+100
+
+1-Open
+2-Closed
+3-New
+4-Added
+5-Changed Boundary/Agency
+6-Inactive
+7-Future
+8-Reopened
+Total
+# Rounds to zero.
+NOTE: Detail may not sum to totals due to rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), "Public Elementary/Secondary Local Education Agency (LEA) Universe Survey," 2020–21
+through 2023–24, Final Version 1a, 2024-25 Preliminary 0a.
+
+Table 1.2: LEA Type (LEA_TYPE) frequency table for all records in the LEA data file: School years 2020–21 through 2024–25
+LEA Type (LEA_TYPE)
+1-Regular public school district that is not a component of a supervisory union
+2-Regular public school district that is a component of a supervisory union
+3-Supervisory union administrative center
+4-Service agency
+5-State agency
+6-Federal agency
+7-Independent charter district
+8-Other education agency
+9-Specialized public school district
+Total
+
+SY 2020–21
+Count Percent
+13,246
+67
+350
+2
+216
+1
+742
+4
+227
+1
+4
+#
+4,258
+22
+253
+1
+394
+2
+19,690
+100
+
+SY 2021–22
+Count Percent
+13,225
+67
+349
+2
+218
+1
+702
+4
+226
+1
+4
+#
+4,293
+22
+252
+1
+444
+2
+19,713
+100
+
+SY 2022–23
+Count Percent
+13,387
+68
+171
+1
+217
+1
+702
+4
+197
+1
+4
+#
+4,343
+22
+246
+1
+447
+2
+19,714
+100
+
+SY 2023–24
+Count Percent
+13,374
+68
+173
+1
+114
+1
+698
+4
+199
+1
+5
+#
+4,380
+22
+249
+1
+445
+2
+19,637
+100
+
+SY 2024–25
+Count Percent
+13,272
+68
+173
+1
+114
+1
+688
+4
+184
+1
+4
+#
+4,355
+22
+250
+1
+444
+2
+19,484
+100
+
+# Rounds to zero.
+NOTE: Detail may not sum to totals due to rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), "Public Elementary/Secondary Local Education Agency (LEA) Universe Survey," 2020–21
+through 2023–24, Final Version 1a, 2024-25 Preliminary 0a.
+
+3
+
+NCES 2025-046d
+
+Table 1.3: Start of year Status (SY_STATUS) frequency table for all records in the school data file: School years 2020–21 through 2024–
+25
+Start of year Status (SY_STATUS)
+1-Open
+2-Closed
+3-New
+4-Added
+5-Changed Boundary/Agency
+6-Inactive
+7-Future
+8-Reopened
+Total
+
+SY 2020–21
+Count
+Percent
+98,717
+97
+940
+1
+902
+1
+73
+#
+40
+#
+521
+1
+438
+#
+31
+#
+101,662
+100
+
+SY 2021–22
+Count
+Percent
+99,010
+97
+852
+1
+1,168
+1
+188
+#
+31
+#
+483
+#
+370
+#
+28
+#
+102,130
+100
+
+SY 2022–23
+Count
+Percent
+99,528
+97
+878
+1
+890
+1
+74
+#
+57
+#
+480
+#
+339
+#
+22
+#
+102,268
+100
+
+SY 2023–24
+Count
+Percent
+99,596
+97
+1,029
+1
+767
+1
+30
+#
+30
+#
+450
+#
+337
+#
+35
+#
+102,274
+100
+
+SY 2024–25
+Count
+98,465
+1,055
+864
+34
+48
+496
+347
+24
+101,333
+
+Percent
+97
+1
+1
+#
+#
+#
+#
+#
+100
+
+# Rounds to zero.
+NOTE: Detail may not sum to totals due to rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), "Public Elementary/Secondary Local Education Agency (LEA) Universe Survey," 2020–21
+through 2023–24, Final Version 1a, 2024-25 Preliminary 0a.
+
+Table 1.4: School Type (SCH_TYPE) frequency table for all records in the school data file: School years 2020–21 through 2024–25
+School Type (SCH_TYPE)
+1-Regular School
+2-Special Education School
+3-Career and Technical School
+4-Alternative School
+Total
+
+SY 2020–21
+Count
+Percent
+92,334
+91
+1,997
+2
+1,606
+2
+5,725
+6
+101,662
+100
+
+SY 2021–22
+Count
+Percent
+92,762
+91
+1,969
+2
+1,611
+2
+5,788
+6
+102,130
+100
+
+SY 2022–23
+Count
+Percent
+92,875
+91
+1,950
+2
+1,632
+2
+5,811
+6
+102,268
+100
+
+SY 2023–24
+Count
+Percent
+92,887
+91
+1,941
+2
+1,648
+2
+5,798
+6
+102,274
+100
+
+SY 2024–25
+Count
+Percent
+91,929
+91
+1,925
+2
+1,637
+2
+5,842
+6
+101,333
+100
+
+NOTE: Detail may not sum to totals due to rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), "Public Elementary/Secondary Local Education Agency (LEA) Universe Survey," 2020–21
+through 2023–24, Final Version 1a, 2024-25 Preliminary 0a.
+
+4
+
+NCES 2025-046d
+Table 1.5: Charter school (CHARTER_TEXT) frequency table for all records in the school data file: School years 2020–21 through 2024–
+25
+Whether the school is a Charter school (CHARTER_TEXT)
+No
+Not applicable
+Yes
+Total
+
+SY 2020–21
+Count
+Percent
+89,186
+88
+4,458
+4
+8,018
+8
+101,662
+100
+
+Count
+90,226
+3,736
+8,168
+102,130
+
+SY 2021–22
+Percent
+88
+4
+8
+100
+
+SY 2022–23
+Count
+Percent
+90,240
+88
+3,740
+4
+8,288
+8
+102,268
+100
+
+SY 2023–24
+Count
+Percent
+90,165
+88
+3,757
+4
+8,352
+8
+102,274
+100
+
+SY 2024–25
+Count
+Percent
+89,270
+88
+3,754
+4
+8,309
+8
+101,333
+100
+
+NOTE: Detail may not sum to totals due to rounding.
+SOURCE: U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), "Public Elementary/Secondary Local Education Agency (LEA) Universe Survey," 2020–21
+through 2023–24, Final Version 1a, 2024-25 Preliminary 0a.
+
+5
+
+

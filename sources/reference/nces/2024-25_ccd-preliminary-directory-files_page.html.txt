@@ -1,0 +1,99 @@
+2024–25 Common Core of Data (CCD) Preliminary Directory Files | IES
+
+Skip to main content
+
+DATASET
+
+2024–25 Common Core of Data (CCD) Preliminary Directory Files
+
+NCES
+
+Dataset point of contact:
+
+National Center for Education Statistics (NCES)
+
+Study/Program:
+
+CCD - Common Core of Data
+
+Release date:
+
+August 2025
+
+Publication number:
+
+NCES 2025046
+
+Summary
+
+File download
+
+Data profile information
+
+Summary
+
+add
+
+remove
+
+Summary
+
+These files are a product of the CCD data collection for the 2024–25 school year. Data were submitted by states and jurisdictions in spring 2025.
+
+The preliminary directory files include basic identifying information for each public school and local education agency (LEA), including the NCES identification numbers, location and mailing address, and some limited attributes about the school or LEA, such as type, operational status, the lowest and highest grades offered, and whether a school is a charter school. This release provides data users with a timely release of basic information for schools and LEAs.
+
+File download
+
+add
+
+remove
+
+File download
+
+Under law, public use data collected and distributed by the National Center for Education Statistics (NCES) may be used only for statistical purposes. Any effort to determine the identity of any reported case by public-use data users is prohibited by law. Violations are subject to Class E felony charges of a fine up to $250,000 and/or a prison term up to 5 years. NCES does all it can to assure that the identity of data subjects cannot be disclosed. All direct identifiers, as well as any characteristics that might lead to identification, are omitted or modified in the dataset to protect the true characteristics of individual cases. Any intentional identification or disclosure of a person or institution violates the assurances of confidentiality given to the providers of the information. Therefore, users shall:
+
+- Use the data in any dataset for statistical purposes only.
+
+- Make no use of the identity of any person or institution discovered inadvertently, and advise NCES of any such discovery.
+
+- Not link any dataset with individually identifiable data from other NCES or non-NCES datasets.
+
+I agree to the NCES Data Usage Agreement
+
+2024–25 Common Core of Data (CCD) Preliminary Directory Files
+
+May 14, 2025
+
+These files are a product of the CCD data collection for the 2024–25 school year. Data were submitted by states and jurisdictions in spring 2025.
+
+Download
+
+Additional attachments
+
+Common Core of Data (CCD) Nonfiscal – Preliminary Version 0a Files Release Notes
+
+User manual
+
+</sites/default/files/data-asset/ccd-common-core-data/2025/08/common-core-data-ccd-nonfiscal-preliminary-version-0a-files-release-notes/SY%202024-25%20Preliminary%20Data%20Release%20CCD%20Nonfiscal%20Release%20Notes_0.pdf> Download
+
+Data profile information
+
+add
+
+remove
+
+Data profile information
+
+Metadata
+Description
+
+Data weighted
+
+No
+
+Data part of a series
+
+No
+
+Data access
+Public-use
