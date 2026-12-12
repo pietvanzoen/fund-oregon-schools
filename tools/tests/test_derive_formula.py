@@ -35,14 +35,6 @@ property-taxes,d,y,i,900.25,,,$,x
 base,d,y,i,4500,,,$,x
 funding-ratio,d,y,i,2.5,,,,x
 """
-IDS = """id,district,nces_leaid,ccd_name,census_geoid,tiger_layer,tiger_name,tiger_grades,tiger_land_m2,source
-1,a,41001,a,41001,unified,a,KG-12,5000,x
-2,b,41002,b,41002,elementary,b,KG-08,600,x
-3,c,41003,c,41003,secondary,c,09-12,1000,x
-4,d,41004,d,,,,,,x
-5,e,41005,e,41005,elementary,e,KG-08,450,x
-6,f,41006,f,41006,elementary,f,KG-12,70,x
-"""
 
 
 class DeriveFormula(ArchiveTest):
@@ -51,7 +43,6 @@ class DeriveFormula(ArchiveTest):
     def test_values(self):
         self.write("analysis/data/formula_revenue.csv", DATA)
         self.write("analysis/data/formula_example.csv", EXAMPLE)
-        self.write("analysis/data/district_ids.csv", IDS)
         got = {k: r["value"] for k, r in self.derive("formula").items()}
         assert got == {
             "ode_2025_27_state_bn": 1.05,  # (500 + 550) / 1000
@@ -67,7 +58,6 @@ class DeriveFormula(ArchiveTest):
             "molalla_2026_27_experience_dollars": -62.5,  # -2.5 x 25
             "molalla_2026_27_other_local": 100.25,  # 1000.50 - 900.25
             "base_times_ratio_2026_27": 11250.0,  # 4500 x 2.5
-            "secondary_minus_k8_elementary_land_m2": -50,  # 1000 - (600 + 450); the K-12 elementary row is left out
             # shares of the 2000.0 total
             "lfo_2025_27_share_state": 55.0,  # 1100 / 2000
             "lfo_2025_27_share_local": 27.5,  # 550 / 2000

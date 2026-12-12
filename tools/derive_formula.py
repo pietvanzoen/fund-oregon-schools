@@ -180,23 +180,6 @@ out += [
         "",
     ),
 ]
-IDS = "data/district_ids.csv"
-ids = list(csv.DictReader(open(os.path.join(ROOT, "analysis", IDS), newline="", encoding="utf-8")))
-out += [
-    (
-        "secondary_minus_k8_elementary_land_m2",
-        sum(int(r["tiger_land_m2"]) for r in ids if r["tiger_layer"] == "secondary")
-        - sum(
-            int(r["tiger_land_m2"]) for r in ids if r["tiger_layer"] == "elementary" and r["tiger_grades"] == "KG-08"
-        ),
-        "square meters",
-        "derived",
-        "Land area of the Census secondary (union high) district minus the land areas of the K-8 elementary districts added up",
-        "secondary land area - sum of K-8 elementary land areas",
-        f"{IDS}: tiger_layer, tiger_grades, tiger_land_m2",
-        "Oregon's secondary file holds one district, Harney County Union High SD 1J, and all its K-8 elementary districts are in Harney County",
-    ),
-]
 # Each line's and each part's share of 2025-27 formula revenue, for the pie chart's key (visuals/formula-revenue-2025-27)
 SHARES = {
     "state": "state resources",

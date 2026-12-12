@@ -90,28 +90,13 @@ follows each step, from the district's weighted students to its State School Fun
 The [formula calculator](/tools/formula-calculator/) reruns the same estimate for every district with other weights,
 at the same total, as our own illustrative calculation.
 
-### Districts that split kindergarten through grade 12
-
-Nine Harney County districts split kindergarten through grade 12 between them. Eight elementary districts teach
-kindergarten through grade 8, and Harney County Union High SD 1J teaches grades 9-12
-[SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. In the
-Census Bureau's 2026 boundary files, the union high district's land area minus the eight elementary districts' land
-areas added up comes to 0 square meters, by our sum [DER:formula/secondary_minus_k8_elementary_land_m2]. By our
-reading it covers the same ground as the eight. These are the kinds of districts the formula's union high and
-elementary district weights name (below).
-
-One district can't yet be placed on a Census map. Malheur County SD 51, which the Department of Education counts as
-one student with a $0 grant, has no Census boundary under its federal district number
-[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.145] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.126]
-[SRC:reference/nces/2024-25_ccd-nonfiscal-preliminary.zip]. The Census file has a McDermitt School District 51 under
-another number [SRC:reference/census/tiger/tl_2026_41_unsd.zip]. By our reading it is most likely the same district,
-but no archived source ties the two.
-
 ### Union high and elementary district weights
 
 The archive doesn't yet show whether or how the Department of Education applies two weights in state law. The law
 adds 0.2 to the weighted student count for each student in a union high school district and subtracts 0.1 for each
-student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. The department's breakout of weighted students prints no line for either weight on
+student in an elementary district that runs kindergarten through grade 6 or 8 [SRC:legislature/ors/ors327.html]. By
+our reading, nine Harney County districts are the kind these weights name: eight elementary districts for kindergarten
+through grade 8 and Harney County Union High SD 1J for grades 9-12 [SRC:reference/census/tiger/tl_2026_41_elsd.zip] [SRC:reference/census/tiger/tl_2026_41_scsd.zip] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.65] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.66] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.67] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.68] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.69] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.70] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.71] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.72] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.73]. The department's breakout of weighted students prints no line for either weight on
 any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 
 ## What the sources say
@@ -287,6 +272,5 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 | Share of 2025-27 formula revenue: Common School Fund (our share) | 0.9% | [DER:formula/lfo_2025_27_share_common_school_fund] |
 | Share of 2025-27 formula revenue: County School Fund (our share) | 0.2% | [DER:formula/lfo_2025_27_share_county_school_fund] |
 | Share of 2025-27 formula revenue: state timber (our share) | 0.3% | [DER:formula/lfo_2025_27_share_state_timber] |
-| Land area of the union high district minus the eight K-8 elementary districts' land areas (our sum) | 0 square meters | [DER:formula/secondary_minus_k8_elementary_land_m2] |
 
 Online charter figures are in `topics/virtual-charters.md`.
