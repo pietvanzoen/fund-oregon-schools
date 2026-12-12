@@ -44,9 +44,11 @@ committee's report spells his name "Ricky".) His 2027 committee roles aren't ann
 - Same interview: "We're not repeating the same cycle and expecting different results" [NEWS:NEWS-20260121-katu-1].
 
 - In July 2026, as quoted by The Oregonian in a section on a new cost model: "Our formulas are not built to serve
-  students in districts with the highest needs" [NEWS:NEWS-20260709-oregonian-1].
-- Co-sponsored House Bill 2501 (2021), which would have doubled the formula's poverty weight; it stayed in committee
-  [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.1] [SRC:legislature/bills/2021R1_HB2501_overview.html].
+  students in districts with the highest needs" [NEWS:NEWS-20260709-oregonian-1]. Same story: "I am putting all my
+  marbles into changing the methodology of calculating funding per student." [NEWS:NEWS-20260709-oregonian-1].
+- Was a chief sponsor of House Bill 2501 (2021), which would have doubled the formula's poverty weight; it stayed in
+  committee [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.1] [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2]
+  [SRC:legislature/bills/2021R1_HB2501_overview.html].
 
 ## November 2026 proposals
 - Nov. 19, 2026, in his own Instagram post after an Oregon School Boards Association panel: "Our long-term vision is to build a new education funding system that is equitable, targeted,
