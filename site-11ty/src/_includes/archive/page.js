@@ -4,10 +4,11 @@ import path from "node:path";
 import markdownIt from "markdown-it";
 import { esc } from "../../assets/html.js";
 import { icon } from "../icons.js";
+import { BLOB, REPO } from "../site.js";
 import { citeCard, meta, shortTitle } from "./cite.js";
 import { entities, FILE_ENTITY, LINKS, PAGE_FILES, termRes } from "./entities.js";
-import { termSlug } from "./format.js";
-import { srcInfo } from "./load.js";
+import { apDate, termSlug } from "./format.js";
+import { gitDate, srcInfo } from "./load.js";
 import { visualHtml } from "./visuals/index.js";
 
 export const md = markdownIt({ html: true });
@@ -265,3 +266,9 @@ export const PAGE_ICON = {
   tool: "calc",
 };
 export const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+
+// "Last updated" and the files a page is built from, at its foot
+export function pageMeta(files) {
+  const date = gitDate(files);
+  return `<p>${date ? `Last updated ${apDate(date)} · ` : ""}Source on GitHub: ${files.map((f) => `<a href="${BLOB}${f}"><code>${f}</code></a> · <a href="${REPO}/commits/main/${f}">history</a>`).join(" · ")}</p>`;
+}

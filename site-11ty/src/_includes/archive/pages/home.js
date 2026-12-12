@@ -3,10 +3,9 @@
 import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { entities, FILE_ENTITY, LINKS } from "../entities.js";
-import { pageMeta } from "../finish.js";
 import { apDate, plain } from "../format.js";
 import { csv, read } from "../load.js";
-import { Page } from "../page.js";
+import { Page, pageMeta } from "../page.js";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TAGLINE = "Following the money behind Oregon's schools.";

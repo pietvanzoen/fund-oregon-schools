@@ -2,11 +2,11 @@
 
 import { esc, scrollTables } from "../../assets/html.js";
 import { icon } from "../icons.js";
-import { BLOB, REPO } from "../site.js";
+import { REPO } from "../site.js";
 import { entities, termCard, termTitle, topicOrder } from "./entities.js";
-import { apDate, slug, termSlug } from "./format.js";
-import { gitDate, read, visuals } from "./load.js";
-import { pageIcon } from "./page.js";
+import { slug, termSlug } from "./format.js";
+import { read, visuals } from "./load.js";
+import { pageIcon, pageMeta } from "./page.js";
 
 // List pages long enough to need the "On this page" box that topics and guides have
 const LIST_TOC = new Set(["decisions", "sources", "questions", "timeline", "updates"]);
@@ -161,10 +161,4 @@ export function finish(pages) {
     // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
     p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
   }
-}
-
-// "Last updated" and the files a page is built from, at its foot
-export function pageMeta(files) {
-  const date = gitDate(files);
-  return `<p>${date ? `Last updated ${apDate(date)} · ` : ""}Source on GitHub: ${files.map((f) => `<a href="${BLOB}${f}"><code>${f}</code></a> · <a href="${REPO}/commits/main/${f}">history</a>`).join(" · ")}</p>`;
 }
