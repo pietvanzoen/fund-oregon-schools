@@ -44,7 +44,38 @@ class Search(ArchiveTest):
         )
         r = self.run_tool("search.py", "bold", "--kind", "src")
         assert "[VID:legislature/video/h@1:02:05]" in r.stdout and "@0:00:02" not in r.stdout, r.stdout
-        assert self.run_tool("search.py", "verify").stdout.strip() == "no matches"
+        assert self.run_tool("search.py", "verify").stdout.startswith("no matches")
+
+    def test_plain_words(self):
+        # punctuation is not query syntax: a typed question, a budget period and a dollar figure all search
+        for q in ("How big is the State School Fund in 2027-29?", "$13 billion", "school fund's"):
+            r = self.run_tool("search.py", q, "--kind", "src")
+            assert r.returncode == 0 and "[SRC:gov/test_page.html]" in r.stdout, (q, r.stdout + r.stderr)
+
+    def test_all_words_first_then_any(self):
+        # pages with every word come first; pages with some of them fill the rest
+        self.write("sources/gov/some.html.txt", "zebra zebra zebra zebra zebra")
+        self.write("sources/gov/all.html.txt", "a long page about a zebra and, much later, one quagga")
+        cites = [h["cite"] for h in json.loads(self.run_tool("search.py", "zebra quagga", "--json").stdout)]
+        assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], cites
+
+    def test_raw(self):
+        self.write("sources/gov/all.html.txt", "zebra and quagga")
+        r = self.run_tool("search.py", "--raw", "zebra NOT quagga")
+        assert "no matches" in r.stdout, r.stdout
+        r = self.run_tool("search.py", "--raw", "2027-29")
+        assert r.returncode != 0 and "bad query" in r.stderr and "without --raw" in r.stderr, r.stderr
+        assert "try fewer or other words" in self.run_tool("search.py", "okapi").stdout
+
+    def test_log(self):
+        # each search is logged locally, so a research run can report how search went
+        self.run_tool("search.py", "school fund")
+        self.run_tool("search.py", "--raw", "a-b")
+        log = [json.loads(line) for line in self.read(".cache/search_log.jsonl").splitlines()]
+        assert [(e["query"], e["raw"], e["hits"], e["error"]) for e in log] == [
+            ("school fund", False, 1, ""),
+            ("a-b", True, 0, "no such column: b"),
+        ], log
 
 
 if __name__ == "__main__":

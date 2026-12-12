@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Full-text search over sources, news records, analysis and quotes (SQLite FTS5, stdlib only).
 
-    python3 tools/search.py "State School Fund" -n 20
+    python3 tools/search.py "How much did the 2025-27 budget give the State School Fund?"
     python3 tools/search.py "current service level" --kind src     # archived documents only
     python3 tools/search.py "reserves" --kind analysis --kind derived   # our inference and our calculations
+
+Type words, a question or a figure as you would say it: punctuation is not syntax ($97,197,652, 2027-29 and Kotek's
+all search as typed). Pages with every word come first, then pages with some of them, so a longer, more specific query
+ranks better than a short one. --raw takes FTS5 syntax instead: AND, OR, NOT, NEAR(a b, 10), "exact phrases", prefix*.
+Each search is logged to .cache/search_log.jsonl (query, hits, error), never committed.
 
 Kinds: src (archived documents), news (news records), quote (quotes_all.jsonl); and the archive's own files in
 analysis/: cited (what sources say, cited), analysis (our inference: a "## Analysis" section or an "Analysis:"
 item), derived (our calculations, cited as [DER:...]) and summary (front matter: uncited, never cite it).
     python3 tools/search.py "budget" --kind quote --person Kotek
-    python3 tools/search.py '"Education Stability Fund" AND emergency' --json
+    python3 tools/search.py --raw '"Education Stability Fund" AND emergency' --json
 
 Machine transcripts of audio/video (<file>.txt) come back one line per hit, as [VID:<path>@H:MM:SS].
 The index lives in .cache/search.sqlite and rebuilds itself when any file is newer than it.
@@ -161,11 +166,29 @@ def build():
     return con
 
 
-def find(con, query, kinds=None, person=None, n=15):
-    """The hits for a query, best first: (kind, cite, person, date, snippet) rows. Raises sqlite3.OperationalError on
-    a query FTS5 can't parse."""
+# words that say little about which page answers a question; dropped unless the query has nothing else
+STOPWORDS = re.compile(
+    r"a|an|and|are|as|at|be|by|did|do|does|for|from|had|has|have|how|in|is|it|its|of|on|or|that|the|their|this|to|"
+    r"was|were|what|when|where|which|who|why|will|with",
+    re.IGNORECASE,
+)
+
+
+def terms(query):
+    """The query as FTS5 terms, each quoted so nothing typed is syntax: a run of letters and digits is a word, and a
+    chunk like 2027-29, $97,197,652 or Kotek's is a phrase of its parts, the way the index splits it."""
+    chunks = [re.findall(r"\w+", c) for c in query.split()]
+    chunks = [c for c in chunks if c]
+    kept = [c for c in chunks if len(c) > 1 or not STOPWORDS.fullmatch(c[0])] or chunks
+    return list(dict.fromkeys('"' + " ".join(c) + '"' for c in kept))
+
+
+def find(con, query, kinds=None, person=None, n=15, raw=False):
+    """The hits for a query, best first: (kind, cite, person, date, snippet) rows. By default pages with every word
+    come first and pages with some of them fill the rest; raw=True passes FTS5 syntax through, and raises
+    sqlite3.OperationalError on a query FTS5 can't parse."""
     sql = "SELECT kind, cite, person, date, snippet(docs, 4, '«', '»', ' … ', 24) FROM docs WHERE docs MATCH ?"
-    params = [query]
+    params = []
     if kinds:
         sql += f" AND kind IN ({','.join('?' * len(kinds))})"
         params += kinds
@@ -173,12 +196,27 @@ def find(con, query, kinds=None, person=None, n=15):
         sql += " AND person LIKE ?"
         params.append(f"%{person}%")
     sql += " ORDER BY rank LIMIT ?"
-    params.append(n)
-    return con.execute(sql, params).fetchall()
+    if raw:
+        return con.execute(sql, [query, *params, n]).fetchall()
+    ts = terms(query)
+    if not ts:
+        return []
+    hits = {}
+    for match in (" AND ".join(ts), " OR ".join(ts)):
+        for row in con.execute(sql, [match, *params, n]):
+            hits.setdefault((row[0], row[1]), row)
+        if len(hits) >= n:
+            break
+    return list(hits.values())[:n]
 
 
 def connect():
     return build() if stale() else sqlite3.connect(DB)
+
+
+def log(entry):
+    with open(os.path.join(ROOT, ".cache", "search_log.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
 
 
 def main():
@@ -187,12 +225,17 @@ def main():
     ap.add_argument("-n", type=int, default=15)
     ap.add_argument("--kind", action="append", choices=KINDS, help="repeat for several")
     ap.add_argument("--person")
+    ap.add_argument("--raw", action="store_true", help='FTS5 query syntax: AND, OR, NOT, NEAR(), "phrases", prefix*')
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    con = connect()
+    entry = {"query": a.query, "raw": a.raw, "hits": 0, "error": ""}
     try:
-        res = find(connect(), a.query, a.kind, a.person, a.n)
+        res = find(con, a.query, a.kind, a.person, a.n, a.raw)
     except sqlite3.OperationalError as e:
-        sys.exit(f"bad query: {e}")
+        log(entry | {"error": str(e)})
+        sys.exit(f"bad query: {e}\n(--raw takes FTS5 syntax; run it without --raw to search the words as typed)")
+    log(entry | {"hits": len(res)})
     if a.json:
         print(json.dumps([dict(zip(["kind", "cite", "person", "date", "snippet"], r)) for r in res], indent=1))
         return
@@ -200,7 +243,7 @@ def main():
         meta = " ".join(x for x in (date, person) if x)
         print(f"{kind:8} {cite} {meta}\n         {' '.join(snip.split())}\n")
     if not res:
-        print("no matches")
+        print("no matches: try fewer or other words (an official name, a bill number, a figure)")
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ class EvalSearch(ArchiveTest):
         base = json.loads(self.read(SETS + "baseline.json"))
         assert base["questions"] == {"n": 2, "p5": 0.5, "p15": 0.5, "mrr": 0.5, "d15": 0.5, "errors": 0.0}, base
         assert base["paraphrase"]["p15"] == 1.0, base
-        assert base["typed"]["errors"] == 1.0, base  # "$" is FTS5 syntax
+        assert base["typed"]["p15"] == 1.0, base  # "$13" is typed text, not FTS5 syntax
 
     def test_check(self):
         self.run_tool("eval_search.py", "--write-baseline")

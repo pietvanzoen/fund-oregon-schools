@@ -23,7 +23,7 @@ there. If github.com can't be reached, read the same files through the GitHub co
 
 ## 2. Find things
 ```bash
-python3 tools/search.py "State School Fund" -n 20              # full-text over sources + analysis
+python3 tools/search.py "How much did the 2025-27 budget give the State School Fund?"  # sources + analysis
 python3 tools/search.py "current service level" --kind src      # archived documents only
 python3 tools/search.py "reserves" --kind cited --kind analysis  # the archive's own files (repeat --kind)
 python3 tools/search.py "Kotek" --kind quote
@@ -32,6 +32,13 @@ python3 tools/doc.py qec/2026_qem_report 12                     # page 12 of a s
 python3 tools/doc.py qec/2026_qem_report --grep "current service level"
 python3 tools/linkify.py analysis/decisions.md                  # print with citation tags turned into links
 ```
+Search takes words, a question or a figure as typed (`2027-29`, `$97,197,652` and apostrophes are fine). Pages
+with every word come first, then pages with some, so a specific query with the official name, the bill number, the
+period or the figure ranks better than one or two words. `--raw` takes FTS5 syntax (AND, OR, NOT,
+`NEAR(a b, 10)`, `"exact phrase"`, `prefix*`). When a page isn't found, try other words before concluding the
+archive lacks it, then `grep -ril` over `sources/` for an exact string (tables with no headers, such as Census
+files, only match exact names).
+
 Each hit's kind says what it is. Sources: `src` (archived documents), `news` (news records, our summaries),
 `quote`. The archive's own files, by line (`file:line (heading)`): `cited` (what sources say, with citations),
 `analysis` (our inference: a `## Analysis` section or an "Analysis:" item), `derived` (our calculations, cited as
