@@ -1,6 +1,6 @@
 # A rule's conditions are a `conditions` visual, drawn in HTML with plain-CSS seat grids and no icons
 
-Status: accepted (2026-12-12, issue #215)
+Status: accepted (2026-12-12, PR #425)
 
 ## Context
 Some findings are rules with conditions: what spending the Education Stability Fund's principal needs (three-fifths of the
