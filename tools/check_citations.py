@@ -642,6 +642,8 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if v.get("notes"):
             errors.append(f"{rel}: a conditions visual has no notes; put them in the page text")
         parts = [("result", v["result"])] if v.get("result") else []
+        if v.get("result", {}).get("icon") not in (None, *icon_names()):
+            errors.append(f"{rel}: result: icon {v['result']['icon']!r} isn't in site-11ty/src/_includes/icons.js")
         for n, g in enumerate(groups, 1):
             boxes = g.get("boxes") or []
             if g.get("mode") not in ("all", "any"):
