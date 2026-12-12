@@ -383,6 +383,26 @@ document from the Governor with the $12.57 billion figure.
   bills in 2027 isn't settled.
 - The [formula calculator](/tools/formula-calculator/) shows how other weights would move each district's 2026-27
   grant at the same total, as our own illustrative calculation.
+- Bills to double the poverty weight from 0.25 to 0.5 stayed in committee in 2021 and 2025, most recently Senate
+  Bill 401 [SRC:legislature/bills/2025R1_SB401_introduced.pdf p.2] [SRC:legislature/bills/2025R1_SB401_overview.html]
+  [SRC:legislature/bills/2021R1_HB2501_introduced.pdf p.2] [SRC:legislature/bills/2021R1_HB2501_overview.html]
+  [SRC:legislature/bills/2021R1_SB444_introduced.pdf p.2] [SRC:legislature/bills/2021R1_SB444_overview.html].
+- By our estimate, doubling the poverty weight, as SB 401 proposed, would move about $28.0 million
+  [DER:el_and_poverty_weights/sb401_gain_m] to 90 districts [DER:el_and_poverty_weights/sb401_districts_up] at the same 2026-27 formula total. By our estimate, another
+  103 districts [DER:el_and_poverty_weights/sb401_districts_down] would lose about $27.0 million in all
+  [DER:el_and_poverty_weights/sb401_loss_m]. By our estimate, the rest of the $28.0 million would come from lower amounts for students the Oregon Department of
+  Education funds outside its district-by-district estimates, about $1.3 million
+  [DER:el_and_poverty_weights/sb401_outside_m], less about $0.2 million [DER:el_and_poverty_weights/sb401_floor_m]
+  that would raise the formula amounts of districts whose local taxes already cover them. See `topics/el-and-poverty-weights.md`.
+- In July 2026, Rep. Zach Hudson, D-District 49 (Troutdale, Fairview, Wood Village, Gresham, Portland)
+  [SRC:legislature/members/hudson.html], who chaired the House Education Committee in 2026
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], said he would work toward
+  a broader formula rewrite for 2027; Speaker Julie Fahey, D-District 14 (West Eugene & Veneta)
+  [SRC:legislature/members/fahey.html], said the goal is broader than measuring poverty; a
+  spokesperson said Kotek is open to talks on poverty weighting and the special education cap; the department said
+  future changes could include evaluating targeted investments before broader structural changes; and the Coalition of Oregon
+  School Administrators warned that past bills stalled without new money to soften districts' losses
+  [NEWS:NEWS-20260709-oregonian-1].
 - The formula's weights and caps are set in chapter 327 of the Oregon Revised Statutes [SRC:legislature/ors/ors327.html]. See
   `topics/formula.md`.
 - Kotek, Nov. 6, 2026, as quoted by KATU: "Maybe enrollment is the wrong marker. That was established almost 30 years

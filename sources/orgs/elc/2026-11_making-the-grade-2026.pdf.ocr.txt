@@ -1,0 +1,5459 @@
+2026
+
+Making
+the Grade
+HOW FAIR IS SCHOOL
+FUNDING IN YOUR STATE?
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+EDUCATION
+LAW CENTER
+
+~~ 2026
+\
+| Making
+
+\
+the Grade
+\
+
+\ HOW FAIR IS SCHOOL
+
+FUNDING IN YOUR STATE?
+
+About the Authors
+Danielle Farrie, Ph.D., is research director at Education Law Center (ELC). She conducts
+analysis to support litigation and public policy efforts for ELC and partner organizations.
+Dr. Farrie has authored book chapters and peer-reviewed articles on topics such as school
+finance and school segregation. She has testified about school funding issues before
+numerous state and national commissions and has provided expert testimony in state school
+funding lawsuits. She holds a Ph.D. in sociology from Temple University.
+Robert Kim, Esq., is executive director of Education Law Center. He is a leading expert in
+education law and policy in the United States. Mr. Kim has written extensively on a wide
+range of legal and policy issues impacting public education. He is the author of several
+graduate-level textbooks on education and the law and a book for K-12 teachers on U.S.
+Supreme Court cases impacting public education. He received his B.A. from Williams College
+and his J.D. from Boston College Law School.
+About Education Law Center
+Education Law Center pursues justice and equity for public school students by enforcing their
+right to a high-quality education in safe, equitable, nondiscriminatory, integrated, and wellfunded learning environments. We seek to support and improve public schools as the center
+of communities and the foundation of a multicultural and multiracial democratic society.
+We strive to secure and protect the rights of students who are underserved, experience
+inadequate learning opportunities, or face discrimination based on race, ethnicity,
+socioeconomic status, language, religion, sex, sexual orientation, gender identity, immigrant or
+migrant status, or disability. To achieve these goals, we engage in litigation, research and data
+analysis, policy advocacy, communications, and strategic partnerships and collaborations.
+About ELC’s Fair School Funding Research
+ELC conducts and publishes research to advance policy and advocacy for fair school funding
+in the states, with support from the W.K. Kellogg Foundation. Visit ELC’s Making the Grade
+webpage to access:
+• an online, interactive version of this report
+• downloadable state profiles
+• a deeper dive into the methodology behind the rankings and numbers in this report.
+
+Table of Contents
+Introduction
+
+03
+
+Key Takeaways
+
+03
+
+2026 Spotlight: How Federal Data Supports Fair School Funding
+
+04
+
+How Fair Is School Funding in Your State?
+
+06
+
+What Is Fair School Funding?
+
+06
+
+Why the States?
+
+06
+
+Why Does Fair School Funding Matter?
+
+06
+
+Measuring Fair School Funding
+
+07
+
+Methodology
+
+08
+
+The Fairness Measures
+
+09
+
+Funding Level
+
+09
+
+Funding Distribution
+
+16
+
+Funding Effort
+
+21
+
+Putting It All Together
+
+27
+
+Conclusion
+
+30
+
+Table of Figures
+Figure 1a. Funding Level
+
+10
+
+Figure 1b. Regional Funding Disparities
+
+11
+
+Figure 1c. Change in Inflation-Adjusted Per-Pupil Funding Level, 2023 to 2024
+
+13
+
+Figure 1d. Change in Funding Level Rank, 2023 to 2024
+
+15
+
+Figure 2a. Funding Distribution
+
+17
+
+Figure 2b. Number of Progressive, Flat, and Regressive States, 2015 to 2024
+
+18
+
+Figure 2c. Change in Funding Distribution Ratio, 2023 to 2024
+
+19
+
+Figure 2d. Fairness Profiles: Combining Funding Level and Distribution
+
+20
+
+Figure 3a. Funding Effort
+
+22
+
+Figure 3b. The Relationship Between Funding Effort, Funding Level, and State Wealth
+
+24
+
+Figure 3c. National Effort Trends
+
+25
+
+Figure 3d. Change in Effort Index, 2023 to 2024
+
+26
+
+Table 1. Making the Grade 2026
+
+28
+
+Introduction
+Education Law Center’s Making the Grade is an
+annual overview of the condition of school finance
+in the states. This report presents a picture of
+school funding in the 2023–2024 school year, the
+most recent data available. The report provides a
+comparative analysis of how fairly states fund schools
+so that all students have the chance to succeed.
+For students to have a meaningful opportunity
+to achieve a state’s academic standards, three core
+principles must be followed: (1) students need
+a sufficient level of funding so that schools have
+adequate staff, programs, and services; (2) lowincome school districts need even greater funding
+to address the additional costs associated with
+student poverty; and (3) state lawmakers need to
+raise sufficient revenue, either through state or
+local sources, to ensure that all schools have
+adequate funding.
+Making the Grade evaluates states on three measures
+of funding fairness aligned with those principles:
+funding level, funding distribution, and funding
+effort. The funding level measure assesses betweenstate funding equity by ranking states by average
+cost-adjusted per-pupil funding levels. The funding
+distribution measure assesses within-state equity by
+examining how state and local funds are distributed
+relative to student poverty. We characterize states
+as progressive (with higher funding levels in highpoverty districts), regressive (with lower funding
+levels in high-poverty districts), or flat (where there
+is no clear pattern in funding relative to poverty).
+The funding effort measure analyzes how much
+states prioritize education funding by ranking state
+and local revenue as a proportion of each state’s
+economic activity, or gross domestic product (GDP).
+
+Key Takeaways
+The main findings of Making the Grade 2026 are:
+• Average per-pupil funding levels continue to
+vary greatly among states. There is a funding
+gap of more than $18,000 per pupil between
+the highest-funded (New York) and lowestfunded (North Carolina) states, even after
+accounting for regional cost differences.
+• Twenty-two states had at least a modestly
+progressive distribution of state and local
+funding relative to student poverty. While this
+is an improvement over 2023 (18 progressive
+states), it is still below the recent high of 28
+states in 2022.
+• States are making markedly different efforts
+to fund their public schools, where effort
+is defined as state and local revenue as a
+percentage of the state’s GDP. The highesteffort state (Vermont) makes nearly three
+times the effort to fund schools as the lowesteffort state (North Carolina). Not surprisingly,
+high effort is associated with high funding
+levels, though exceptions exist in high-effort,
+low-capacity states such as Arkansas and
+Alabama. Most states increased their effort
+over the prior year as investment in public
+schools outpaced economic growth.
+
+03 | MAKING THE GRADE 2026
+
+2026 Spotlight: How Federal Data Supports Fair School Funding
+Making the Grade relies on several federal data
+collections to assess the fairness of school funding
+in states across the country. The federal government
+is, for now, the only accessible and reliable source of
+school finance data that is comparable across states.
+School finance research is dependent on data from
+the U.S. Census Bureau, the Bureau of Labor Statistics
+(BLS), and the National Center for Education Statistics
+(NCES). The federal government also collects
+and disseminates a broad range of educational
+and economic data that allows researchers to
+investigate the characteristics and quality of our
+public education system. Federal data is also used to
+determine funding allocations of federal education
+
+grants, such as Title I grants for students from
+low-income backgrounds and grants under the
+Individuals with Disabilities Education Act (IDEA)
+for students with disabilities. This data is also a core
+component of some states’ school funding formulas.
+Two states — Oregon and Pennsylvania — use the
+Census Small Area Income and Poverty Estimates
+(SAIPE) to allocate supplemental funding for
+students in poverty. Yet recent actions by the federal
+government are compromising the reliability and
+accessibility of that data with little regard for how
+those changes will affect our ability to hold public
+schools accountable and make data-driven decisions
+about how best to improve the system.
+
+Staffing
+Perhaps the most significant threat to the
+reliability of federal data collection is the drastic
+reduction in staffing at many of the federal
+government’s statistical agencies. The Department
+of Government Efficiency (DOGE) decimated
+staffing at many agencies, without considering how
+these departments would be able to fulfill their
+congressionally mandated responsibilities or how
+the departure of senior staff and the resulting loss
+of institutional knowledge would affect their ability
+to produce quality work. The American Statistical
+Association’s 2025 report, The Nation’s Data at Risk,
+did not mince words:
+“Immediate action must be taken to halt the severe
+decline in the federal statistical agencies’ ability to
+meet their basic mission and be positioned to keep
+up with increasing information needs and to address
+
+uncertainty in the trustworthiness of federal statistics.
+Top leadership in both the Congress and Executive
+Branch must prioritize investment in modernization
+to provide the resources, vision, momentum, and
+oversight required for a robust, relevant, and efficient
+statistical system for the nation and affirm the
+importance of credible and objective statistics.” 1
+According to the report, NCES experienced the most
+severe cuts when “all but three employees were
+terminated in March 2025.” 2 Nine more employees
+have since returned, but the agency remains far
+below its previous staffing levels of about 100.3
+Though less drastic, initial cuts also reduced staffing
+at BLS (-20%) and Census (-15%).
+
+04 | MAKING THE GRADE 2026
+
+Compromised Data
+While the Census Bureau has maintained a consistent
+release schedule for the main survey data and
+estimates used in this report’s analysis — the
+Annual Survey of School System Finances (F33)4
+and the Small Area Income and Poverty Estimates
+(SAIPE) — other core education data collections
+have been affected by the administration’s actions.
+The following are examples of education-related
+data collections or reports that have been delayed,
+canceled, or otherwise compromised:
+Comparable Wage Index for Teachers (CWIFT)
+In 2015, NCES began annually producing the CWIFT
+to facilitate comparisons of educational finance
+data across geographic areas. CWIFT is extremely
+important for researchers seeking to make accurate
+comparisons of education funding in different labor
+markets (see p. 11). Experts have also recommended
+it for regional cost adjustments within state school
+funding formulas5 and as an alternative to improve
+the allocation of Title I grants.6 NCES has not
+produced updated statistics for 2023 or 2024.
+School Pulse Panel (SPP)
+The SPP is a rapid-response survey of school
+principals that is fielded quickly and frequently,
+allowing topics to respond to the current climate
+and providing immediate results that can be used
+by policymakers and others. The survey was canceled
+in July 2025.
+Digest of Education Statistics/
+Condition of Education
+The Digest is a compendium of data tables ranging
+from enrollment, finance, and staffing information
+to school crime statistics, parental involvement, and
+more. Some data collections supporting these tables
+have been canceled, while others are delayed. The
+Condition of Education, a congressionally mandated
+report based on statistics from the Digest, missed
+
+its 2025 publication deadline, and limited highlights
+were released on a rolling basis. Education Week
+reported that the 2026 report was released on time
+but initially updated only 17 of the 702 indicators.7
+Civil Rights Data Collection (CRDC)
+The most recent CRDC was released in August 2026,
+eight months after its December 2025 deadline.
+The survey collects information on many civil rights
+issues in education, with data disaggregated by race/
+ethnicity, sex, English learner status, and disability.
+Notably, the most recent release suppressed
+information on nonbinary students to comply with
+President Trump’s executive order declaring that the
+federal government would only recognize two sexes.8
+The intentional weakening of the Department of
+Education’s statistical arm and disinvestment in
+other key statistical agencies threaten our ability to
+produce timely, reliable, and accurate research on
+the issues facing public education. While the current
+administration aims to reduce the federal role in
+public schools, favoring instead what it calls a return
+of decision-making to the state and local levels,
+the collective benefit that well-run and well-staffed
+federal agencies provide is ignored.9 The ability of
+researchers, whether they work within those agencies
+themselves or at academic institutions, nonprofit
+organizations, state departments of education,
+school buildings, or district offices, depends on
+reliable and accurate data collected by the federal
+government. That requires a government that values
+education, values research, and values data-driven
+approaches to improve educational opportunities for
+students across the country.
+
+05 | MAKING THE GRADE 2026
+
+How Fair Is School
+Funding in Your State?
+What Is Fair School Funding?
+We define fair school funding as the funding needed
+in each state to provide qualified teachers, support
+staff, programs, services, and other resources
+essential for all students to have a meaningful
+opportunity to achieve a state’s academic standards
+and graduate from high school prepared for
+citizenship, postsecondary education, and the
+workforce. A fair funding system is the basic
+building block for high-performing, effective PK-12
+public school systems. Fair funding has two basic
+components: a sufficient level of funding for all
+students and increased funding for high-poverty
+districts to address the additional cost of educating
+students in those districts. These two components
+depend on a third factor: the effort made by state
+lawmakers to raise sufficient revenue to support their
+public schools so they can meet state-established
+curriculum content and performance objectives.
+
+Why the States?
+Unlike other countries, the United States has no
+national education system. Instead, under their
+respective constitutions, states have the obligation
+to support and maintain a system of free public
+schools for all resident children. States, not local
+school districts or the U.S. Congress, are the units
+of government legally responsible for operating the
+nation’s public schools and providing the funding
+necessary to support and maintain those schools.
+
+All states fund their schools through a statewide
+method or formula enacted by the state legislature.
+These school funding formulas, or school finance
+systems, determine how much revenue school
+districts are permitted to raise from local property
+and other taxes and the amount of funding or aid
+the state is expected to contribute from state taxes.
+In annual or biennial state budgets, legislatures also
+determine the actual amount of funding districts will
+receive to operate their schools — amounts that do
+not always align with the state’s funding formula.
+
+Why Does Fair School Funding Matter?
+A fair, equitable, and adequate school funding
+formula is the basic building block of a wellresourced and academically successful school system
+for all students. A strong funding foundation is even
+more critical for low-income students, students of
+color, English learners, students with disabilities, and
+students facing homelessness, trauma, and other
+challenges. These students and the schools that
+serve them need additional staff, programs, and
+supports to put them on the same footing as their
+peers. Research on the needs of vulnerable student
+populations for extra academic and academically
+related programs and services is compelling, as is
+growing evidence that increased investments in
+these students improve academic achievement
+and other outcomes.10
+
+06 | MAKING THE GRADE 2026
+
+Measuring Fair School Funding
+
+Making the Grade analyzes the condition of public school funding in all 50 states and the District of
+Columbia. Using the most recently available data from the 2023–2024 school year, the report ranks
+and grades each state on three measures to answer the key question: How fair is school funding in
+your state?
+
+The three fairness measures are:
+• Funding Level — cost-adjusted per-pupil revenue from state and local sources (Figure 1a);
+• Funding Distribution — the extent to which additional funds are distributed to school districts
+with high levels of student poverty (Figure 2a);11
+• Funding Effort — funding allocated to support PK-12 public education as a percentage of the
+state’s economic activity (GDP) (Figure 3a).
+
+The state rankings and grades on these measures provide crucial data to inform advocates,
+policymakers, business and community leaders, teachers, parents, and students about the
+equity and adequacy of public school funding in their state. Making the Grade is designed to assist
+residents working to improve the level and distribution of funding for public school students.
+
+07 | MAKING THE GRADE 2026
+
+Methodology
+This report utilizes national data sets to analyze the condition of school funding in the states.
+
+Data Sources
+Data sources include the U.S. Census Bureau’s Annual Survey of School System Finances, the U.S.
+Census Bureau’s Small Area Income and Poverty Estimates, and the U.S. Bureau of Economic Analysis’
+State Gross Domestic Product reports. The report focuses on data from the 2023–2024 school year.
+
+Funding Level
+Funding level is determined by dividing state and local revenue for PK-12 education by student
+enrollment. Because our focus is on state finance systems, federal revenue is not included, except for
+Indian, Native Hawaiian, and Alaska Native Education Aid (Title VI) and Impact Aid (Title VII), which are
+intended to replace, not supplement, state and local funds.12 We also exclude state revenue for capital
+outlay and debt service programs. These revenues tend to vary year to year, and one-time or short-term
+investments may obscure more prevalent funding patterns. Finally, district-level payments to charter
+schools, private schools, and other school systems that are reported as expenditures are subtracted
+from the revenue total. These revenues typically apply to students not included in the enrollment
+count.13 The resulting per-pupil funding levels are adjusted for regional differences using the National
+Center for Education Statistics’ Comparable Wage Index for Teachers.14
+
+Funding Distribution
+We use a modified version of the regression-based method developed by Bruce Baker, professor
+in the School of Education and Human Development at the University of Miami, and published in Is
+School Funding Fair? A National Report Card (editions 1–7), to model the pattern of funding relative to
+district poverty within each state.15 The analysis essentially asks: Once differences in costs related to
+district size and geography are accounted for, do states provide more or less funding to districts as
+the poverty rate increases? Using district-level revenue data (as defined above for funding level), the
+model predicts funding in a high-poverty district (30% Census poverty) relative to a low-poverty district
+(5% Census poverty). States that provide higher per-pupil funding levels to high-poverty districts are
+progressive; states that provide less to high-poverty districts are regressive; and states where there is
+no meaningful difference are flat.
+
+Funding Effort
+Effort is measured as total state and local revenue for PK-12 education (including capital outlay and debt
+service, excluding all federal funds) divided by the state’s GDP. GDP is the value of all goods and services
+produced by each state’s economy and is used here to represent the state’s economic capacity to raise
+funds for schools.
+
+Grades
+Grades are assigned using the normal curve. This means that grades indicate how each state
+performed relative to other states, not relative to any particular benchmark. A standardized score is
+calculated as the state’s difference from the mean or average, expressed in standard deviations. Grades
+are as follows: A = at least 2/3 standard deviation above the mean; B = between 1/3 and 2/3 standard
+deviations above the mean; C = between 1/3 standard deviation below and 1/3 standard deviation above
+the mean; D = between 1/3 and 2/3 standard deviations below the mean; F = at least 2/3 standard
+deviation below the mean.
+For more information on the methodology used in this report, see the Technical Appendix.
+08 | MAKING THE GRADE 2026
+
+The Fairness Measures
+Funding Level
+Funding level is determined by dividing combined
+state and local revenue for PK-12 education by
+student enrollment and adjusting to account for
+regional variations in labor market costs. These
+adjustments allow us to make more meaningful
+comparisons among states by taking into account the
+different labor market conditions that can influence
+teacher salaries (see p. 11)
+A state’s funding level grade is based on its rank
+relative to other states; the grade does not measure
+whether a state meets any particular threshold
+of funding adequacy based on the actual cost of
+education resources necessary to achieve state or
+national academic standards.16
+
+Our analysis highlights the significant disparities
+in per-pupil funding across states, with many states
+spending thousands of dollars more per pupil than
+the national average and other states spending
+thousands of dollars less per pupil (Figure 1a).
+The highest-funded state, New York, spends two
+and a half times as much as the lowest-funded state,
+North Carolina. Even after adjusting for regional cost
+differences, the highest-funded states are largely in
+the Northeast, while the lowest-funded states mostly
+span the South and Southwest (Figure 1b).
+
+09 | MAKING THE GRADE 2026
+
+Figure 1a. Funding Level
+
+Level
+Grade
+A
+
+B
+
+C
+
+D
+
+F
+
+State
+New York
+
+Funding
+Level
+$31,710
+
+Amount Above/ Below National Average
+
+Vermont
+
+$30,416
+
+2
+
+New Jersey
+
+$25,376
+
+3
+
++$6,127
+
+D.C.
+
+$25,252
+
+4
+
++$6,003
+
+Connecticut
+
+$23,987
+
+5
+
++$4,738
+
+New Hampshire
+
+$23,906
+
+6
+
++$4,657
+
+Pennsylvania
+
+$23,647
+
+7
+
+Illinois
+
+$23,235
+
+8
+
+Michigan
+
+$22,790
+
+9
+
+Maine
+
+$22,356
+
+10
+
+Wyoming
+
+$21,814
+
+11
+
++$2,565
+
+New Mexico
+
+$21,590
+
+12
+
++$2,341
+
+Delaware
+
+$20,816
+
+13
+
++$1,566
+
+Massachusetts
+
+$20,603
+
+14
+
++$1,354
+
+Ohio
+
+$20,587
+
+15
+
++$1,337
+
+Oregon
+
+$20,371
+
+16
+
++$1,122
+
+North Dakota
+
+$20,329
+
+17
+
++$1,079
+
+California
+
+$20,214
+
+18
+
++$965
+
+Hawaii
+
+$20,053
+
+19
+
++$804
+
+Rhode Island
+
+$20,029
+
+20
+
++$779
+
+Minnesota
+
+$19,815
+
+21
+
++$565
+
+Nebraska
+
+$19,709
+
+22
+
+Kansas
+
+$19,413
+
+23
+
+South Carolina
+
+$19,250
+
+24
+
+West Virginia
+
+$19,126
+
+-$124
+
+25
+
+Maryland
+
+$19,052
+
+-$197
+
+26
+
+Washington
+
+$18,885
+
+-$365
+
+27
+
+Wisconsin
+
+$18,797
+
+-$453
+
+28
+
+Colorado
+
+$18,464
+
+Missouri
+
+$18,043
+
+-$1,206
+
+30
+
+Alaska
+
+$17,989
+
+-$1,260
+
+31
+
+Louisiana
+
+$17,886
+
+-$1,363
+
+32
+
+Georgia
+
+$17,719
+
+-$1,530
+
+33
+
+Indiana
+
+$17,540
+
+-$1,710
+
+34
+
+Virginia
+
+$17,427
+
+-$1,823
+
+35
+
+Alabama
+
+$17,030
+
+-$2,219
+
+36
+
+Iowa
+
+$16,763
+
+-$2,486
+
+37
+
+Montana
+
+$16,629
+
+-$2,621
+
+38
+
+South Dakota
+
+$16,507
+
+-$2,742
+
+39
+
+Kentucky
+
+$16,394
+
+-$2,855
+
+40
+
+Nevada
+
+$16,272
+
+-$2,978
+
+41
+
+Arkansas
+
+$15,751
+
+Texas
+
+$14,974
+
+-$4,276
+
+43
+
+Oklahoma
+
+$14,959
+
+-$4,290
+
+44
+
+Tennessee
+
+$14,911
+
+-$4,338
+
+45
+
+Florida
+
+$14,672
+
+-$4,578
+
+46
+
+Mississippi
+
+$14,417
+
+-$4,833
+
+47
+
+Utah
+
+$14,097
+
+Idaho
+
+$13,664
+
+-$5,586
+
+49
+
+Arizona
+
+$13,560
+
+-$5,689
+
+50
+
+North Carolina
+
+$12,922
+
+1
+
+-$785
+
+-$3,498
+
+-$5,153
+
++$12,461
++$11,166
+
++$4,398
++$3,986
++$3,541
++$3,107
+
++$460
++$164
++$0
+
+National Average:
+
+$19,249
+
+29
+
+42
+
+48
+
+-$6,327
+
+51
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024.
+Notes: States are ranked from highest to lowest according to their cost-adjusted per-pupil funding level, with the color of the horizontal bar indicating funding
+above /below the national average. For example, New York provides $12,461 per pupil above the national average of $19,249, for a total of $31,710. For more on the
+methodology for this report, see the Technical Appendix.
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024.
+
+Notes: States are ranked from highest to lowest according to their cost-adjusted per-pupil funding level, with the color of the horizontal bar indicating
+funding above/below the national average. For example, New York provides $12,461 per pupil above the national average of $19,249 for a total of $31,710.
+For more on the methodology for this report, see the Technical Appendix.
+
+10 | MAKING THE GRADE 2026
+
+Figure 1b. Regional Funding Disparities
+
+New York
++$12,461
+
+North Carolina
+-$6,327
+Funding level above/below
+national average ($19,249)
+-$6,327
+
++$12,461
+
+Source: ELC analysis
+U.S.
+Census
+Annual
+Survey
+of School
+System
+2024. 2024.
+Source:of
+ELC
+analysis
+of U.S.
+Census
+Annual
+Survey of
+SchoolFinances,
+System Finances,
+Notes:
+Statesaccording
+are coloredtoaccording
+to their distance
+above/below
+the national
+average
+($19,249)
+using
+per-pupil
+funding levels
+levels adjusted
+Notes: States are
+colored
+their distance
+above /below
+the national
+average
+($19,249)
+using
+per
+pupil funding
+adjusted for labor market
+differences. for labor market differences.
+
+Understanding Regional Cost Adjustments
+
+To accurately assess whether one state invests
+“more” or “less” in education than another, per-pupil
+comparisons should consider regional differences
+that influence how much school districts must
+pay teachers to be competitive within their labor
+market. In other words, in some places, a dollar spent
+on education simply goes further, or less far, than
+it would elsewhere. Regional wage adjustments
+attempt to balance funding comparisons by taking
+into consideration cost-of-living differences that may
+account for some of the variation in average funding
+levels among states. We apply the NCES’ Comparable
+Wage Index for Teachers (CWIFT) to our funding data
+to achieve this balance.
+Take, for example, San Francisco, a notoriously
+expensive place to live. Without any adjustment, the
+reported funding level in the San Francisco Unified
+
+School District is $28,320 per pupil. However, the
+CWIFT estimate of 1.433, the highest in the country,
+tells us that wages and salaries for college graduates
+working outside teaching are 43% higher than
+the national average. This means that the school
+district faces pressure to offer competitive wages,
+and its dollars buy fewer resources than they would
+elsewhere. The CWIFT-adjusted per-pupil revenue we
+use to calculate our state averages ($28,320/1.433) is
+reduced to $19,763 and reflects the funding level in
+San Francisco as if it were operating in a labor market
+with average costs.
+Similarly, unadjusted funding levels in a low-cost
+region would also exaggerate comparisons because
+these districts can employ staff at a lower cost than
+the average school district. Consider Etowah County
+School District, located halfway between Huntsville
+
+11 | MAKING THE GRADE 2026
+
+and Birmingham, Alabama. Its CWIFT estimate, 0.658,
+is among the lowest in the country. College graduates
+working outside teaching in that region earn about 66
+cents for every dollar earned by similar workers in the
+average labor market. This means the school district
+can likely hire employees for less than the average
+school district across the country, providing more
+resources with fewer dollars. In this case, the CWIFTadjusted per-pupil revenue rises from $11,795 to
+$17,926 to reflect comparable funding in the average
+labor market. In these extreme examples, the wage
+index adjustment shrinks the funding level difference
+between San Francisco and Etowah County from over
+$16,000 per pupil to less than $2,000 per pupil.
+
+Using CWIFT estimates to adjust for regional cost
+differences does have some limitations,17 but the
+example above illustrates the importance of taking
+into consideration these differences when making
+assessments of the relative funding levels of school
+districts or average funding levels across states. School
+finance researchers need an accurate and consistent
+methodology to account for these regional differences.
+As stated previously, NCES has not issued updated
+CWIFT estimates for several years, leaving researchers
+without a consistent and timely wage index that can
+be used in school finance research.
+
+12 | MAKING THE GRADE 2026
+
+Figure 1c. Change in Inflation-Adjusted Per-Pupil Funding Level, 2023 to 2024
+
+Funding Level Change
+-5.6%
+
+27.4%
+
+Funding Level Change
+-5.6%
+
+27.4%
+
+State
+Alabama
+
+Level 2023
+$15,513
+
+Level 2024
+$17,030
+
+Change (%)
+9.8%
+
+State
+Montana
+
+Level 2023
+$16,581
+
+Level 2024
+$16,629
+
+Alaska
+
+$17,616
+
+$17,989
+
+2.1%
+
+Nebraska
+
+$18,343
+
+$19,709
+
+State Arizona
+Arkansas
+Alabama
+
+Level$12,759
+2023
+$14,095
+$15,513
+
+$13,560
+Level
+2024
+$15,751
+$17,030
+
+Change
+6.3% (%)
+
+Nevada
+State
+
+$12,769
+Level 2023 $16,272
+Level 2024
+
+27.4%Change (%)
+
+11.7%
+9.8%
+
+New
+Hampshire
+Montana
+
+$22,531
+$16,581
+
+$23,906
+$16,629
+
+6.1%
+
+0.3%
+
+AlaskaCalifornia
+
+$20,247
+$17,616
+
+$20,214
+$17,989
+
+-0.2%
+2.1%
+
+New
+Jersey
+Nebraska
+
+$24,836
+$18,343
+
+$25,376
+$19,709
+
+2.2%
+
+7.4%
+
+ArizonaColorado
+
+$17,079
+$12,759
+
+$18,464
+$13,560
+
+8.1%
+6.3%
+
+New
+Mexico
+Nevada
+
+$18,947
+$12,769
+
+$21,590
+$16,272
+
+-0.1%
+
+New York
+
+$29,963
+
+$31,710
+
+14.0% 27.4%
+5.8%
+
+-5.4%
+
+North Carolina
+
+$12,410
+
+$12,922
+
+4.1%
+
+5.2%
+
+North Dakota
+
+$18,974
+
+$20,329
+
+7.1%
+
+Connecticut
+
+$24,003
+
+$23,987
+
+$15,751
+
+11.7%
+
+California
+
+$20,247
+
+$20,214
+
+-0.2%
+
+Colorado
+
+$17,079
+
+$18,464
+
+8.1%
+
+Connecticut
+
+$24,003
+
+$23,987
+
+9.0%
+
+Ohio
+
+$19,394
+
+$20,587
+
+-0.1%
+
+6.2%
+
+$17,719
+
+8.5%
+
+Oklahoma
+
+$13,531
+
+$14,959
+
+10.6%
+
+D.C.
+
+Hawaii
+
+$26,689
+$17,779
+
+$25,252
+$20,053
+
+-5.4%
+12.8%
+
+North Carolina
+Oregon
+
+$12,410
+$19,758
+
+$12,922
+$20,371
+
+3.1%
+
+4.1%
+
+Delaware
+Idaho
+
+$19,781
+$12,015
+
+$20,816
+$13,664
+
+5.2%
+13.7%
+
+North Dakota
+Pennsylvania
+
+$18,974
+$23,002
+
+$20,329
+$23,647
+
+2.8%
+
+7.1%
+
+FloridaIllinois
+
+$22,313
+$13,462
+
+$23,235
+$14,672
+
+4.1%
+9.0%
+
+Rhode
+OhioIsland
+
+$20,534
+$19,394
+
+$20,029
+$20,587
+
+-2.5%
+
+6.2%
+
+Indiana
+Georgia
+
+$16,587
+$16,334
+
+$17,540
+$17,719
+
+5.7%
+8.5%
+
+South
+Carolina
+Oklahoma
+
+$18,013
+$13,531
+
+$19,250
+$14,959
+
+6.9%
+
+10.6%
+
+HawaiiIowa
+
+$16,224
+$17,779
+
+$16,763
+$20,053
+
+3.3%
+12.8%
+
+South
+Dakota
+Oregon
+
+$15,278
+$19,758
+
+$16,507
+$20,371
+
+8.0%
+
+3.1%
+
+$18,454
+
+$19,413
+
+5.2%
+
+Tennessee
+
+$13,825
+
+$14,911
+
+7.9%
+
+-5.6%
+
+Texas
+
+$14,098
+
+$14,974
+
+6.2%
+
+$17,886
+
+11.8%
+
+Utah
+
+$12,744
+
+$14,097
+
+10.6%
+
+$22,356
+
+4.2%
+
+Vermont
+
+$27,549
+
+$30,416
+
+10.4%
+
+5.1%
+
+8.3%
+
+Delaware
+Florida
+Georgia
+
+Idaho
+
+Kansas
+
+$19,781
+$13,462
+$16,334
+
+$25,252
+$20,816
+$14,672
+
+New Jersey
+
+New Mexico
+New York
+
+$18,947
+$29,963
+
+$21,590
+$31,710
+
+5.8%
+
+Illinois
+
+$22,313
+
+$23,235
+
+Indiana
+
+$16,587
+
+$17,540
+
+Iowa
+
+$16,224
+
+$16,763
+
+3.3%
+
+Virginia
+
+$16,096
+
+$17,427
+
+KansasMassachusetts $18,454
+$19,437
+
+$19,413
+$20,603
+
+5.2%
+6.0%
+
+Tennessee
+Washington
+
+$13,825
+$18,206
+
+$14,911
+$18,885
+
+3.7%
+
+7.9%
+
+Kentucky
+Michigan
+
+$17,361
+$21,291
+
+$16,394
+$22,790
+
+-5.6%
+7.0%
+
+Texas
+West
+Virginia
+
+$14,098
+$16,959
+
+$14,974
+$19,126
+
+12.8%
+
+6.2%
+
+Louisiana
+Minnesota
+
+$15,996
+$17,968
+
+$17,886
+$19,815
+
+11.8%
+10.3%
+
+Utah
+Wisconsin
+
+$12,744
+$18,101
+
+$14,097
+$18,797
+
+3.8%
+
+10.6%
+
+Maine Mississippi
+
+$13,800
+$21,453
+
+$14,417
+$22,356
+
+4.5%
+4.2%
+
+Wyoming
+Vermont
+
+$21,344
+$27,549
+
+$21,814
+$30,416
+
+2.2%
+
+10.4%
+
+Missouri
+Maryland
+
+$17,166
+$18,125
+
+$18,043
+$19,052
+
+5.1%
+5.1%
+
+Virginia
+
+$16,096
+
+$17,427
+
+Massachusetts
+
+$19,437
+
+$20,603
+
+6.0%
+
+Washington
+
+$18,206
+
+$18,885
+
+3.7%
+
+Michigan
+
+$21,291
+
+$22,790
+
+7.0%
+
+West Virginia
+
+$16,959
+
+$19,126
+
+12.8%
+
+$18,101
+
+$18,797
+
+3.8%
+
+Louisiana
+Maine
+Maryland
+
+$17,361
+$15,996
+$21,453
+$18,125
+
+$16,394
+
+$19,052
+
+4.1%
+5.7%
+
+Rhode Island
+South Carolina
+South Dakota
+
+Minnesota
+$17,968
+$19,815
+Wisconsin
+10.3%
+Source: ELC analysis
+of U.S. Census Annual
+Survey of School System
+Finances, 2023 & 2024.
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2023 & 2024.
+
+$20,534
+$18,013
+$15,278
+
+$23,647
+
+2.2%
+14.0%
+
+$13,664
+
+Kentucky
+
+$23,002
+
+$25,376
+
+6.1%
+
+$12,015
+
+13.7%
+
+Pennsylvania
+
+$24,836
+
+$23,906
+
+7.4%
+
+$14,095
+
+$26,689
+
+$22,531
+
+0.3%
+
+Arkansas
+
+D.C.
+
+New Hampshire
+
+Change (%)
+
+$20,029
+$19,250
+$16,507
+
+2.8%
+-2.5%
+6.9%
+8.0%
+
+8.3%
+
+Mississippi
+$14,417
+Wyomingbetween 2023 and
+$21,344
+$21,814
+Notes: The map is$13,800
+colored to indicate
+whether a state’s funding level
+2024. Revenue is
+adjusted for inflation using
+the
+4.5%increased or decreased
+2.2%
+Notes:
+Maps
+are colored
+to indicate
+whether
+a state's funding level
+State and
+Local
+Government
+Implicit
+Price Deflator.
+
+Missouri
+$17,166
+$18,043
+the State and Local
+Government Implicit
+Price Deflator.
+
+increased or decreased between 2023 and 2024. Revenue is adjusted for inflation using
+
+5.1%
+
+13 | MAKING THE GRADE 2026
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2023 & 2024.
+Notes: Maps are colored to indicate whether a state's funding level
+
+increased or decreased between 2023 and 2024. Revenue is adjusted for inflation using
+
+Funding Level Trends
+Nearly all states increased their per-pupil funding
+levels from 2023, even after adjusting for inflation
+(Figure 1c). Only three areas had significant per-pupil
+funding losses: Rhode Island (-2.5%), Washington, D.C.
+(-5.4%), and Kentucky (-5.6%). Eleven states saw their
+funding levels increase by more than 10%. Notably,
+while these states, like most others, experienced
+some enrollment loss, the per-pupil increases were
+also driven by state and local revenue investments,
+not just fewer students.
+For some states, per-pupil funding changes
+significantly affected their rankings relative to
+other states.
+
+Figure 1d highlights states whose funding rank
+improved (blue) or declined (yellow) by more than two
+positions. For example, Kentucky fell from 29th to 40th
+(C to F), and Rhode Island slipped from 12th to 20th (B
+to C). New Mexico, by contrast, moved up seven spots
+to 12th (C to B), continuing its upward climb from 31st
+in 2021. Nevada moved up six places from 47th to
+41st. This improvement is especially notable because
+Nevada has consistently ranked among the lowestranked states, and it is rare for those states to make
+such substantial year-to-year gains.
+
+14 | MAKING THE GRADE 2026
+
+Figure 1d. Change in Funding Level Rank, 2023 to 2024
+
+New York 1
+Vermont 2
+D.C. 3
+New Jersey 4
+Connecticut 5
+Pennsylvania 6
+New Hampshire 7
+Illinois 8
+Maine 9
+Wyoming 10
+Michigan 11
+Rhode Island 12
+California 13
+Delaware 14
+Oregon 15
+Massachusetts 16
+Ohio 17
+North Dakota 18
+New Mexico 19
+Kansas 20
+Nebraska 21
+Washington 22
+Maryland 23
+Wisconsin 24
+South Carolina 25
+Minnesota 26
+Hawaii 27
+Alaska 28
+Kentucky 29
+Missouri 30
+Colorado 31
+West Virginia 32
+Indiana 33
+Montana 34
+Georgia 35
+Iowa 36
+Virginia 37
+Louisiana 38
+Alabama 39
+South Dakota 40
+Texas 41
+Arkansas 42
+Tennessee 43
+Mississippi 44
+Oklahoma 45
+Florida 46
+Nevada 47
+Arizona 48
+Utah 49
+North Carolina 50
+Idaho 51
+
+2023
+
+1 New York
+2 Vermont
+3 New Jersey
+4 D.C.
+5 Connecticut
+6 New Hampshire
+7 Pennsylvania
+8 Illinois
+9 Michigan
+10 Maine
+11 Wyoming
+12 New Mexico
+13 Delaware
+14 Massachusetts
+15 Ohio
+16 Oregon
+17 North Dakota
+18 California
+19 Hawaii
+20 Rhode Island
+21 Minnesota
+22 Nebraska
+23 Kansas
+24 South Carolina
+25 West Virginia
+26 Maryland
+27 Washington
+28 Wisconsin
+29 Colorado
+30 Missouri
+31 Alaska
+32 Louisiana
+33 Georgia
+34 Indiana
+35 Virginia
+36 Alabama
+37 Iowa
+38 Montana
+39 South Dakota
+40 Kentucky
+41 Nevada
+42 Arkansas
+43 Texas
+44 Oklahoma
+45 Tennessee
+46 Florida
+47 Mississippi
+48 Utah
+49 Idaho
+50 Arizona
+51 North Carolina
+
+Source: ELC analysis of U.S. Census
+Annual Survey of School System
+Finances, 2023 & 2024.
+Notes: Lines connect states according
+to their relative rank in 2023 and
+2024. Lines are colored to indicate
+whether their relative funding level
+rank increased or decreased by more
+than two positions between 2023
+and 2024.
+
+View the 2026 Funding
+Level state profiles for more
+detailed data by state.
+
+2024
+
+ELC analysis of U.S. Census Annual Survey of School System Finances, 2023 & 2024.
+
+nes connect states according to their relative rank in 2023 and 2024. Lines are colored to indicate whether their relative funding level rank
+ased by more than two positions between 2023 and 2024.
+15 | MAKING THE GRADE 2026
+
+increased
+
+Funding Distribution
+A critical element of school funding fairness is
+whether funding is allocated within states to address
+the additional costs associated with student poverty.
+The funding distribution measure describes the
+relationship between district-level per-pupil funding
+and student poverty in each state.
+Figure 2a depicts funding distribution in each
+state by comparing the average per-pupil funding
+allocated to high-poverty districts to that allocated
+to low-poverty districts (the funding distribution
+ratio). States are defined as “progressive” if highpoverty districts receive at least 5% more funding
+than low-poverty districts. States where high-poverty
+districts receive at least 5% less funding than lowpoverty districts are “regressive.” States with similar
+funding levels in high- and low-poverty districts, even
+if there is wide variation in funding among districts
+that is unrelated to student poverty, have
+a “flat” distribution.
+
+While we do not propose a specific target for how
+much progressivity is enough, we maintain that
+flat or regressive distribution patterns are unlikely
+to adequately support low-income students and
+certainly put high-poverty districts at a disadvantage.
+However, it is important to remember that our grades
+are assigned on a relative basis, meaning that states
+are compared to each other, and their grades do
+not necessarily align with these categorizations. The
+average distribution ratio in 2024 was 108%, and
+states receiving a grade of C range from flat (103% in
+South Carolina) to progressive (113% in Arkansas).
+In 2024, 22 states met our definition of progressive,
+14 states had a flat distribution, and 12 states were
+regressive. States vary widely: the most progressive
+state, Utah, provides, on average, 66% more funding
+per pupil to high-poverty districts, while the most
+regressive state, Connecticut, provides, on average,
+20% less funding to high-poverty districts.
+
+16 | MAKING THE GRADE 2026
+
+Figure 2a. Funding Distribution
+Funding Distribution:
+Advantage (+)/Disadvantage (-) in High-Poverty Districts
+
+Distribution
+Grade
+
+State
+
+Low-Poverty
+
+High-Poverty
+
+A
+
+Utah
+
+$13,489
+
+$22,349
+
+1
+
+Alaska
+
+$14,914
+
+$22,425
+
+2
+
+Minnesota
+
+$18,253
+
+$25,752
+
+3
+
+41%
+
+Wyoming
+
+$19,848
+
+$27,789
+
+4
+
+40%
+
+Maryland
+
+$18,264
+
+$25,531
+
+5
+
+California
+
+$17,795
+
+$23,297
+
+6
+
+South Dakota
+
+$14,573
+
+$18,893
+
+New Mexico
+
+$18,447
+
+$22,693
+
+Montana
+
+$14,296
+
+$17,169
+
+Nevada
+
+$15,732
+
+$18,636
+
+Ohio
+
+$17,657
+
+$20,626
+
+Delaware
+
+$19,839
+
+$23,160
+
+North Dakota
+
+$17,845
+
+$20,469
+
+Arkansas
+
+$13,919
+
+$15,771
+
+Virginia
+
+$17,141
+
+$19,303
+
+Massachusetts
+
+$19,571
+
+$21,853
+
+16
+
+12%
+
+Idaho
+
+$13,033
+
+$14,406
+
+17
+
+11%
+
+Colorado
+
+$18,195
+
+$19,862
+
+18
+
+9%
+
+New York
+
+$31,117
+
+$33,363
+
+19
+
+7%
+
+Nebraska
+
+$17,786
+
+$18,989
+
+20
+
+7%
+
+North Carolina
+
+$12,671
+
+$13,493
+
+21
+
+6%
+
+Kansas
+
+$17,741
+
+$18,679
+
+22
+
+5%
+
+Michigan
+
+$19,324
+
+$20,268
+
+23
+
+5%
+
+Indiana
+
+$16,957
+
+$17,749
+
+24
+
+5%
+
+Wisconsin
+
+$18,213
+
+$19,031
+
+25
+
+4%
+
+Arizona
+
+$13,076
+
+$13,625
+
+26
+
+4%
+
+Mississippi
+
+$13,641
+
+$14,174
+
+27
+
+4%
+
+Georgia
+
+$17,501
+
+$18,147
+
+Oklahoma
+
+$13,950
+
+$14,432
+
+South Carolina
+
+$18,952
+
+$19,462
+
+Iowa
+
+$16,141
+
+$16,146
+
+New Jersey
+
+$24,661
+
+West Virginia
+
+$18,452
+
+Louisiana
+
+B
+
+C
+
+D
+
+F
+
+P
+R
+O
+G
+R
+E
+S
+S
+I
+V
+E
+
+66%
+50%
+
+40%
+31%
+
+7
+
+30%
+
+8
+
+F
+L
+A
+T
+
+23%
+
+9
+
+20%
+
+10
+
+18%
+
+11
+
+17%
+
+12
+
+17%
+
+13
+
+15%
+
+14
+
+13%
+
+15
+
+13%
+
+28
+
+4%
+
+29
+
+3%
+
+30
+
+3%
+
+31
+
+0%
+
+$24,361
+
+-1%
+
+32
+
+$18,125
+
+-2%
+
+33
+
+$16,848
+
+$16,495
+
+-2%
+
+34
+
+Texas
+
+$14,987
+
+$14,573
+
+-3%
+
+35
+
+Tennessee
+
+$15,189
+
+$14,499
+
+-5%
+
+36
+
+Oregon
+
+$19,367
+
+$18,374
+
+-5%
+
+37
+
+Illinois
+
+$22,998
+
+$21,235
+
+-8%
+
+38
+
+Rhode Island
+
+$20,741
+
+$19,037
+
+-8%
+
+39
+
+Kentucky
+
+$16,905
+
+$15,326
+
+-9%
+
+40
+
+Washington
+
+$19,357
+
+$17,415
+
+-10%
+
+41
+
+Pennsylvania
+
+$22,735
+
+$20,235
+
+-11%
+
+42
+
+Alabama
+
+$17,927
+
+$15,893
+
+-11%
+
+43
+
+New Hampshire
+
+$23,133
+
+$20,299
+
+-12%
+
+44
+
+Florida
+
+$15,621
+
+$13,678
+
+-12%
+
+45
+
+Missouri
+
+$17,766
+
+$15,087
+
+Maine
+
+$21,622
+
+$18,055
+
+Connecticut
+
+$24,432
+
+$19,462
+
+R
+E
+G
+R
+E
+S
+S
+I
+V
+E
+
+-15%
+
+46
+
+-17%
+
+47
+
+-20%
+
+48
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Census Small Area Income and Poverty Estimates, 2024.
+Notes: States are ranked from most progressive to most regressive using our Funding Distribution measure. For example, Utah has a progressive funding distribution
+so
+that, on
+high-poverty
+district
+(30%Survey
+Census of
+poverty)
+would
+receive 60%
+more
+per-pupil
+a Area
+low-poverty
+district
+Census
+poverty). Hawaii
+Source:
+ELCaverage,
+analysisa of U.S.
+Census
+Annual
+School
+System
+Finances,
+2024;
+U.S. funding
+Census than
+Small
+Income
+and(5%
+Poverty
+Estimates,
+2024.and
+D.C. are excluded because they are single district systems. Vermont is excluded because of reporting inconsistencies.
+
+Notes: States are ranked from most progressive to most regressive using our Funding Distribution measure. For example, Utah has a progressive funding
+distribution so that, on average, a high-poverty district (30% Census poverty) would receive 66% more per-pupil funding than a low-poverty district
+(5% Census poverty). Hawaii and D.C. are excluded because they are single-district systems. Vermont is excluded because of reporting inconsistencies.
+
+17 | MAKING THE GRADE 2026
+
+Figure 2b. Number of Progressive, Flat, and Regressive States, 2015 to 2024
+
+30
+
+25
+22 Progressive
+
+# States
+
+20
+
+Source: ELC analysis of U.S. Census
+Annual Survey of School System
+Finances, 2015–2024; U.S. Census
+Small Area Income and Poverty
+Estimates, 2015–2024.
+
+15
+14 Flat
+12 Regressive
+
+10
+
+Progressive
+Flat
+Regressive
+
+5
+
+0
+2014
+
+2015
+
+2016
+
+2017
+
+2018
+
+2019
+
+2020
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2015 - 2024; U.S. Census Small Area Income and
+Poverty Estimates, 2015 - 2024.
+
+Funding Distribution Trends
+In last year’s installment of Making the Grade,
+we documented a troubling reversal of a decadelong trend toward increasing progressivity in states.
+Fortunately, 2024 saw some rebounding, with the
+number of progressive states rising from 18 to 22,
+though that is still far behind 2022’s 28 progressive
+states (Figure 2b).
+Figure 2c shows how each state’s funding distribution
+ratio changed between 2023 and 2024. States with
+the largest gains were Alaska (+25), North Dakota
+(+22), Idaho (+15), and Nevada and Maryland (+13
+each). States with the largest losses were Rhode
+Island (-15), Nebraska (-13), Kentucky (-12), California
+(-11), and New Mexico (-10).
+It can be difficult to assess the causes of year-toyear fluctuations in the funding distribution ratio.
+Many factors can influence the distribution pattern.
+
+Changes may result from district-level movement in
+estimated poverty rates, student enrollment, or state
+and local funding levels.
+Therefore, it can be more useful to focus on longerterm trends that are more likely to be driven by
+deliberate state policy reforms rather than on yearto-year fluctuations.
+This underscores the importance of more detailed
+analyses of the conditions in individual states that
+influence the funding distribution measure. While
+such analyses are beyond the scope of this report,
+we have provided additional tools that can be
+used as a starting point for deeper research and
+discussion. Visit our website for interactive versions
+of the figures presented here and to view state
+profiles that include trend data for all indicators.
+
+18 | MAKING THE GRADE 2026
+
+Figure 2c. Change in Funding Distribution Ratio, 2023 to 2024
+Distribution
+Grade
+
+State
+
+A
+
+Utah
+
+Change in Distribution Ratio, 2023 to 2024
+
+s
+
+Alaska
+
+s
+
+Minnesota
+
+s
+
+Wyoming
+Maryland
+
+s
+
+California
+
+-11 s
+
+-10 s
+
+Montana
+Nevada
+
+Year
+
+s
+
+2023
+
++13
+s
+
+Delaware
+
+-6 s
+s
+
+2023 to 2024 Ratio Change
+2023
+to 2024 Ratio Change
+Improved
+
++22
+
+Arkansas
+
+s
+s
+s
+
+Idaho
+
+Minor/no
+change
+Improved
+
++11
+
+Massachusetts
+
+Worsened
+
+Minor/no change
+
++5
+
+s
+
++15
+
+Colorado
+
+2023
+
+2024 2024
+
+Ohio
+
+Virginia
+
+Worsened
+
+-7 s
+
+New York
+
+s
+
+Nebraska
+
+-13 s
+
+North Carolina
+
+s
+
+Kansas
+
+s
+
+Michigan
+
+s
+
++10
+
+Indiana
+
+s
+
+Wisconsin
+
+s
+
+Arizona
+
+s
+
+Mississippi
+
+s
+
+Georgia
+
+s
+
+Oklahoma
+
+s
+
+South Carolina
+
+s
+
+Iowa
+
+s
+
+New Jersey
+
+s
+
+West Virginia
+
+s
+
+Louisiana
+
++7
+-5 s
+
+Texas
+F
+
+Year
+
+s
+
+North Dakota
+
+D
+
++13
+
+s
+
+New Mexico
+
+C
+
++5
+s
+
+South Dakota
+
+B
+
++6
+
++25
+
+s
+
+Tennessee
+
+s
+
+Oregon
+
++9
+s
+
+Illinois
+
++5
+s
+
+Rhode Island
+
+-15 s
+
+Kentucky
+
+-12 s
+
+Washington
+
+View the 2026 Funding
+Distribution state profiles for
+more detailed data by state.
+
+s
+
+Pennsylvania
+
+s
+
+Alabama
+
+s
+
+New Hampshire
+
+s
+
+Florida
+
+s
+
+Missouri
+
+s
+
+Maine
+
++6
+
+s
+
+Connecticut
+
+s
+
+40%
+
+60%
+
+80%
+
+100%
+100%
+
+120%
+
+140%
+
+160%
+
+Distribution Ratio
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances; U.S. Census Small Area Income and Poverty
+Estimates.
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances; U.S. Census Small Area Income and Poverty Estimates.
+Notes:
+Highlighted
+bars show
+states
+where
+the funding
+distribution
+ratio
+increased or
+decreased
+by or
+more than
+5
+percentage
+Notes:
+Highlighted
+bars
+show
+states
+where the
+funding
+distribution
+ratio
+increased
+decreased
+by
+morepoints
+than 5 percentage points between
+between 2023 and 2024. The length of the bar indicates the size of the change. States are ordered by the 2024 ratio.
+
+2023 and 2024. The length of the bar indicates the size of the change. States are ordered by the 2024 ratio.
+
+19 | MAKING THE GRADE 2026
+
+Fairness Profiles
+A state’s school funding system is only fair when
+it provides adequate funding and distributes it
+progressively. Some seemingly well-resourced states,
+such as Connecticut and New Hampshire, do a poor
+job of targeting funds where they are most needed,
+leaving large disparities in the average funding
+
+levels of the districts with the highest and lowest
+poverty rates. Likewise, some states with a
+progressive distribution, such as Arkansas and
+Montana, have low overall funding levels, leaving
+even their highest-poverty districts with funding that
+does not reach the national average (Figure 2d).
+
+Figure 2d. Fairness Profiles: Combining Funding Level and Distribution
+
+$30,000
+
+Funding Level
+
+$25,000
+
+$20,000
+
+$15,000
+
+Connecticut
+New Hampshire
+National Average: $19,249
+
+Montana
+Arkansas
+
+$10,000
+
+$5,000
+
+Low Poverty
+
+>
+
+High Poverty
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Census Small
+Area Income
+and
+Poverty
+2024.
+Source:
+ELC analysis
+of U.S.
+CensusEstimates,
+Annual Survey
+of School System Finances, 2024; U.S. Census Small Area Income and Poverty Estimates, 2024.
+
+20 | MAKING THE GRADE 2026
+
+Funding Effort
+Figure 3a ranks states on effort measured as PK-12 revenue as a percentage of the state’s economic activity (GDP).
+GDP is the value of all goods and services produced by each state’s economy. It is important to note that the effort
+calculation includes both state and local funding for schools and serves as an indicator of the overall capacity of
+the state to generate revenue through taxes, whether at the local or state level.
+In 2024, state effort ranged from a high of 5.61% in Vermont to a low of 1.95% in North Carolina. In other words,
+the highest-effort state is making nearly three times the effort to fund its schools as the lowest-effort state.
+
+21 | MAKING THE GRADE 2026
+
+Figure 3a. Funding Effort
+
+GDP per
+capita
+
+State
+
+A
+
+B
+
+C
+
+D
+
+F
+
+Funding
+Level
+
+Effort Index
+
+Vermont
+
+$56,300
+
+$30,416
+
+1
+
+New Jersey
+
+$71,100
+
+$25,376
+
+2
+
+5.61%
+
+Michigan
+
+$55,661
+
+$22,790
+
+3
+
+3.92%
+
+Pennsylvania
+
+$61,570
+
+$23,647
+
+4
+
+3.90%
+
+Illinois
+
+$70,780
+
+$23,235
+
+5
+
+3.83%
+
+Connecticut
+
+$77,878
+
+$23,987
+
+6
+
+3.75%
+
+New Mexico
+
+$55,974
+
+$21,590
+
+7
+
+3.72%
+
+West Virginia
+
+$46,801
+
+$19,126
+
+8
+
+3.66%
+
+New York
+
+$91,996
+
+$31,710
+
+9
+
+Kansas
+
+$61,243
+
+$19,413
+
+10
+
+3.54%
+
+Maryland
+
+$69,349
+
+$19,052
+
+11
+
+3.54%
+
+Maine
+
+$55,209
+
+$22,356
+
+12
+
+3.53%
+
+South Carolina
+
+$50,641
+
+$19,250
+
+13
+
+3.49%
+
+Wyoming
+
+$67,802
+
+$21,814
+
+14
+
+3.49%
+
+Rhode Island
+
+$57,149
+
+$20,029
+
+15
+
+3.42%
+
+Arkansas
+
+$47,605
+
+$15,751
+
+16
+
+3.33%
+
+Alabama
+
+$49,511
+
+$17,030
+
+17
+
+3.32%
+
+Oregon
+
+$61,742
+
+$20,371
+
+18
+
+3.31%
+
+Mississippi
+
+$41,835
+
+$14,417
+
+19
+
+3.23%
+
+New Hampshire
+
+$67,394
+
+$23,906
+
+20
+
+3.19%
+
+Wisconsin
+
+$59,488
+
+$18,797
+
+21
+
+3.18%
+
+Iowa
+
+$63,904
+
+$16,763
+
+22
+
+3.17%
+
+Alaska
+
+$75,958
+
+$17,989
+
+23
+
+3.17%
+
+Georgia
+
+$62,249
+
+$17,719
+
+24
+
+3.17%
+
+Kentucky
+
+$50,385
+
+$16,394
+
+25
+
+3.15%
+
+Minnesota
+
+$68,868
+
+$19,815
+
+26
+
+3.12%
+
+California
+
+$84,007
+
+$20,214
+
+27
+
+3.10%
+
+Ohio
+
+$60,873
+
+$20,587
+
+28
+
+3.09%
+
+Louisiana
+
+$55,702
+
+$17,886
+
+29
+
+3.07%
+
+Oklahoma
+
+$51,325
+
+$14,959
+
+30
+
+3.05%
+
+Hawaii
+
+$64,029
+
+$20,053
+
+31
+
+3.04%
+
+Missouri
+
+$56,588
+
+$18,043
+
+32
+
+Indiana
+
+$59,411
+
+$17,540
+
+33
+
+Nebraska
+
+$73,845
+
+$19,709
+
+34
+
+2.93%
+
+Virginia
+
+$69,584
+
+$17,427
+
+35
+
+2.92%
+
+Massachusetts
+
+$88,083
+
+$20,603
+
+36
+
+2.77%
+
+Colorado
+
+$74,950
+
+$18,464
+
+37
+
+2.75%
+
+North Dakota
+
+$79,868
+
+$20,329
+
+38
+
+2.69%
+
+Utah
+
+$66,886
+
+$14,097
+
+39
+
+2.66%
+
+Montana
+
+$53,277
+
+$16,629
+
+40
+
+2.65%
+
+Texas
+
+$70,946
+
+$14,974
+
+41
+
+2.61%
+
+Idaho
+
+$49,762
+
+$13,664
+
+42
+
+2.59%
+
+Washington
+
+$88,577
+
+$18,885
+
+43
+
+2.56%
+
+Nevada
+
+$63,731
+
+$16,272
+
+44
+
+South Dakota
+
+$62,256
+
+$16,507
+
+45
+
+Delaware
+
+$81,277
+
+$20,816
+
+46
+
+Tennessee
+
+$60,706
+
+$14,911
+
+47
+
+Florida
+
+$58,123
+
+$14,672
+
+48
+
+Arizona
+
+$59,151
+
+$13,560
+
+49
+
+2.01%
+
+North Carolina
+
+$60,091
+
+$12,922
+
+50
+
+1.95%
+
+4.76%
+
+3.65%
+
+3.03%
+2.94%
+
+2.45%
+2.44%
+2.35%
+2.28%
+2.19%
+
+Nat'l Average: 3.15%
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Bureau of Economic Analysis' State Gross Domestic Product reports, 2024.
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Bureau of Economic Analysis’ State Gross Domestic Product reports, 2024.
+Notes: States are ranked by funding effort. For context, the state's relative wealth (per-capita GDP) is presented as an indicator of the state's fiscal capacity and our
+Notes:
+States are ranked by funding effort. For context, the state’s relative wealth (per-capita GDP) is presented as an indicator of the state’s fiscal capacity and our costcost-adjusted state and local revenue per pupil measure is presented to show funding levels resulting from the state's effort. All indicators are colored to indicate whether
+adjusted
+and local
+revenue
+per pupil
+measure is presented to show funding levels resulting from the state’s effort. All indicators are colored to indicate whether
+the state state
+falls above
+or below
+the national
+average.
+the state falls above or below the national average.
+
+22 | MAKING THE GRADE 2026
+
+How Funding Effort, Funding Level, and State Wealth Interact
+Figure 3b shows the relationship between funding
+effort, funding level, and state wealth. A state’s
+wealth is measured as its per capita GDP and
+provides a comparable measure of the size of a
+state’s economy relative to its population. The four
+quadrants represent above- and below-average
+funding levels and funding effort. The dotted line
+illustrates the relationship between funding level
+and funding effort. The two are strongly related
+(r=.75), indicating that about half of the variation in
+states’ funding levels can be explained by funding
+effort: higher-effort states generate higher funding
+levels, and lower-effort states generate lower funding
+levels. Most states are located in either the top-right
+or bottom-left quadrants, with fewer states in the
+opposing quadrants (low effort/high level and high
+effort/low level).
+A third factor also influences this relationship:
+a state’s wealth or its capacity to generate tax
+revenue. In Figure 3b, state wealth is indicated by
+the color of the circle representing each state: states
+in the high GDP-per-capita category are blue, those
+in the average category are gray, and those in the
+low category are yellow. Some general patterns
+stand out:
+
+• In general, wealthier (blue) states fall above the
+trend line, with funding levels that are somewhat
+higher than other states with similar effort.
+• Nearly all the wealthiest states, except Connecticut
+and New York, have average or below-average
+effort levels. Their overall wealth allows them
+to exert less effort while generating aboveaverage funding.
+• Poorer (yellow) states generally fall below the trend
+line, with funding levels that are lower than other
+states with similar effort.
+• Poorer states are slightly more likely to make an
+above-average effort, but in most cases this still
+generates below-average funding levels (except in
+South Carolina and West Virginia).
+The relationships in Figure 3b help explain the
+capacity of states to increase revenue, if necessary.
+For example, states in the lower-left quadrant could
+reasonably be expected to increase their effort to
+generate funding levels more in line with national
+averages. In contrast, states in the lower-right
+corner are already making above-average effort but
+generally have low capacity, so they might require
+additional federal investment in order to reach the
+national funding average.
+
+23 | MAKING THE GRADE 2026
+
+Figure 3b. The Relationship Between Funding Effort,
+Funding Level, and State Wealth
+Low Effort,
+New York
+High Effort,
+High Funding Level
+High Funding Level
+
+0
+
+0
+
+Vermont
+
+0
+
+0
+
+$32,000
+
+Low Effort,
+High Funding Level
+
+$30,000
+
+0
+
+High
+Effort,
+New Jersey
+High Funding Level
+
+New York
+Connecticut
+
+Maine
+
+Vermont
+
+Michigan
+
+$28,000
+
+0
+
+0
+
+Massachusetts
+
+$26,000
+
+New Mexico
+Delaware
+
+Average Funding Level $24,000
+
+Connecticut
+
+Washington
+
+0
+Funding Level
+
+$22,000
+
+0
+
+Maine
+
+Colorado
+
+New Jersey
+
+Michigan
+
+Massachusetts
+
+GDP per capita
+
+New Mexico
+$20,000
+
+Delaware
+
+Nevada
+Average Funding
+Level
+Tennessee
+
+$18,000
+
+Florida
+
+Low ($41K–$59K)
+
+Arkansas
+
+Kentucky
+Washington
+
+Average ($59K–$75K)
+
+Colorado
+
+High ($75K–$92K)
+
+GDP per capita
+
+Utah
+
+0
+
+Arizona
+
+$16,000
+
+Idaho
+
+0
+
+$14,000
+
+Mississippi
+Nevada
+Tennessee
+Kentucky
+
+Low ($41K–$59K)
+
+Arkansas
+
+Average ($59K–$75K)
+
+Florida
+
+North Carolina
+
+Utah
+Arizona
+
+High ($75K–$92K)
+Mississippi
+
+Idaho
+North Carolina
+
+$12,000
+
+0
+
+$10,000
+
+Low Effort,
+Low
+Funding Level Low Effort,
+$8,000
+
+0
+
+High Effort,
+Low Funding
+Level
+High Effort,
+
+Low Funding Level
+
+0
+0.005
+
+0.010
+
+$6,000
+
+0.015
+
+Low Funding Level
+
+Average Effort Index
+0.005
+
+0.020
+0.010
+
+0.025
+
+0.015
+
+0.030 0.025
+
+0.020
+
+0.035
+0.030
+
+Effort Index
+
+Average Effort Index
+
+0.040
+0.035
+
+0.045
+
+0.040
+
+0.045
+
+0.0500.050
+
+0.055
+0.055
+
+Effort Index
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Bureau of Economic Analysis' State Gross Domestic Product
+
+reports, 2024.
+nalysis of U.S. Census Annual
+Survey of School System Finances, 2024; U.S. Bureau of Economic Analysis' State Gross Domestic Product
+.
+
+Notes: The scatter plot shows the relationship between funding effort and funding level in the 50 states with the trend illustrated by the dotted line. The
+quadrants divide the states into those above and below national averages of funding level and effort.The state dots are colored to show whether their GDP per
+atter plot shows the capita
+relationship
+between
+funding effort and funding level in the 50 states with the trend illustrated by the dotted line. The
+is low, average,
+or high.
+
+vide the states into those above and below national averages of funding level and effort.The state dots are colored to show whether their GDP per
+average, or high.
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024; U.S. Bureau of Economic Analysis’ State Gross Domestic
+Product reports, 2024.
+Notes: The scatter plot shows the relationship between funding effort and funding level in the 50 states with the trend illustrated by the dotted line.
+The quadrants divide the states into those above and below national averages of funding level and effort. The state dots are colored to show whether
+their GDP per capita is low, average, or high.
+
+24 | MAKING THE GRADE 2026
+
+Funding Effort Trends
+The average funding effort remains at the lower levels
+observed since effort declined in the post-COVID
+years, though it did increase slightly between 2023
+and 2024 (Figure 3c). Funding effort declined in 15
+states and increased in the other 35 (Figure 3d). Hawaii
+saw the largest decline in funding effort, driven by an
+increase in GDP (7%) and a decline in total state and
+local funding for schools (-8%). In other words, Hawaii’s
+economy grew while its investment in PK-12 schools
+declined. However, it’s worth noting that the change
+in Hawaii’s school investments was driven by uneven
+funding for capital projects that temporarily increased
+state revenue in 2023.
+
+At the other extreme, Nevada posted a significant
+increase in its effort index with a substantial school
+funding investment (28%) that outpaced economic
+growth (9%). Unlike Hawaii, Nevada enacted school
+finance reforms that significantly increased funding
+in areas such as general formula assistance, special
+education, bilingual education, and basic skills and
+compensatory education. These investments are
+likely to benefit classrooms directly and, if the state
+continues to follow the new formula, should be
+sustained over time.
+
+View the 2026 Funding
+Effort state profiles for more
+detailed data by state.
+
+Figure 3c. National Effort Trends
+
+State GDP (2017 dollars)
+
+State & Local Revenue (2024 dollars)
+$893.2B
+
+$23.2T
+
+$23.0T
+
+Effort Index
+3.60%
+
+$880B
+3.50%
+$22.0T
+
+$860B
+
+3.47%
+3.40%
+
+$21.0T
+
+$840B
+
+$20.0T
+
+$820B
+
+3.30%
+
+3.20%
+3.15%
+
+$800B
+
+$19.0T
+
+2014 2016
+
+3.10%
+
+$789.3B
+
+$18.7T
+2018
+
+2020
+
+2022
+
+2024
+
+2014 2016
+
+2018
+
+2020
+
+2022
+
+2024
+
+2014 2016
+
+2018
+
+2020
+
+2022
+
+2024
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2015-2024; U.S. Bureau of Economic Analysis' State Gross Domestic Product reports,
+2015-2024.
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2015–2024; U.S. Bureau of Economic Analysis’ State Gross Domestic Product
+reports, 2015–2024.
+
+25 | MAKING THE GRADE 2026
+
+Figure 3d. Change in Effort Index, 2023 to 2024
+
+Change in Effort Index (%)
+-13%
+Change in Effort Index (%)
+
+26%
+
+-13%
+
+State & Local
+Revenue Change
+State & Local
+Revenue Change
+8.8%
+
+Effort Index
+Change
+Effort Index
+Change
+3.8%
+
+3.5%
+4.2%
+5.8%
+3.5%
+3.2%
+5.8%
+1.8%
+3.2%
+2.7%
+1.8%
+-0.2%
+2.7%
+9.4%
+-0.2%
+4.6%
+9.4%
+2.8%
+4.6%
+3.7%
+2.8%
+3.8%
+
+0.4%
+8.8%
+4.9%
+0.4%
+9.9%
+4.9%
+-1.2%
+9.9%
+7.2%
+-1.2%
+1.1%
+7.2%
+2.4%
+1.1%
+8.8%
+2.4%
+8.4%
+8.8%
+-9.2%
+8.4%
+12.1%
+
+-2.8%
+3.8%
+-2.1%
+-2.8%
+6.1%
+-2.1%
+-3.8%
+6.1%
+3.6%
+-3.8%
+-0.2%
+3.6%
+-7.9%
+-0.2%
+2.7%
+-7.9%
+4.1%
+2.7%
+-13.4%
+4.1%
+7.0%
+
+Idaho
+Indiana
+
+3.7%
+1.5%
+3.8%
+1.9%
+
+-9.2%
+4.2%
+12.1%
+5.2%
+
+-13.4%
+1.4%
+7.0%
+2.9%
+
+Illinois
+Iowa
+
+1.5%
+2.2%
+
+4.2%
+2.1%
+
+1.4%
+-0.7%
+
+Indiana
+Kansas
+
+1.9%
+-1.2%
+
+5.2%
+4.3%
+
+2.9%
+5.0%
+
+IowaKentucky
+
+2.2%
+2.9%
+
+2.1%
+-3.9%
+
+-0.7%
+-7.3%
+
+Louisiana
+Kansas
+
+-1.2%
+3.4%
+
+4.3%
+4.3%
+
+5.0%
+1.6%
+
+Kentucky
+Maine
+
+3.4%
+2.9%
+
+3.5%
+-3.9%
+
+Maryland
+Louisiana
+
+2.4%
+3.4%
+
+Massachusetts
+Maine
+
+GDP Change
+
+Alabama
+Alaska
+Alabama
+Arizona
+Alaska
+Arkansas
+Arizona
+California
+Arkansas
+Colorado
+California
+Connecticut
+Colorado
+Delaware
+Connecticut
+Florida
+Delaware
+Georgia
+Florida
+Hawaii
+Georgia
+Idaho
+Hawaii
+Illinois
+
+GDP Change
+4.2%
+
+GDP Change
+5.6%
+
+State & Local
+Revenue Change
+State & Local
+Revenue Change
+2.3%
+
+Effort Index
+Change
+Effort Index
+Change
+-2.7%
+
+2.1%
+5.6%
+6.1%
+2.1%
+1.6%
+6.1%
+1.8%
+1.6%
+7.9%
+1.8%
+2.7%
+7.9%
+4.1%
+2.7%
+5.0%
+4.1%
+1.7%
+5.0%
+1.2%
+1.7%
+0.5%
+
+7.3%
+2.3%
+26.2%
+7.3%
+3.5%
+26.2%
+3.3%
+3.5%
+13.3%
+3.3%
+5.6%
+13.3%
+3.4%
+5.6%
+7.3%
+3.4%
+5.8%
+7.3%
+9.9%
+5.8%
+2.2%
+
+4.6%
+-2.7%
+17.4%
+4.6%
+0.8%
+17.4%
+0.2%
+0.8%
+5.8%
+0.2%
+0.5%
+5.8%
+-1.7%
+0.5%
+3.7%
+-1.7%
+3.2%
+3.7%
+8.9%
+3.2%
+0.5%
+
+GDP Change
+Montana
+Nebraska
+Montana
+Nevada
+Nebraska
+New Hampshire
+Nevada
+New Jersey
+New Hampshire
+New Mexico
+New Jersey
+New York
+New Mexico
+North Carolina
+New York
+North Dakota
+North Carolina
+Ohio
+North
+Dakota
+Oklahoma
+
+Ohio
+Oregon
+Oklahoma
+Pennsylvania
+
+26%
+
+1.2%
+0.5%
+
+9.9%
+3.2%
+
+8.9%
+1.8%
+
+Oregon
+Rhode Island
+
+0.5%
+0.3%
+
+2.2%
+-3.0%
+
+0.5%
+-4.7%
+
+Pennsylvania
+South
+Carolina
+
+0.5%
+6.0%
+
+3.2%
+6.0%
+
+1.8%
+-1.1%
+
+Rhode
+South Island
+Dakota
+
+0.3%
+0.8%
+
+-3.0%
+7.1%
+
+-4.7%
+5.1%
+
+South
+Carolina
+Tennessee
+
+6.0%
+4.3%
+
+6.0%
+6.3%
+
+-1.1%
+0.8%
+
+Texas Dakota
+South
+
+6.0%
+0.8%
+
+7.0%
+7.1%
+
+1.6%
+5.1%
+
+Utah
+Tennessee
+
+-0.9%
+-7.3%
+
+3.9%
+4.3%
+
+10.6%
+6.3%
+
+5.8%
+0.8%
+
+Vermont
+Texas
+
+7.0%
+4.3%
+
+2.8%
+1.6%
+
+3.3%
+6.0%
+
+7.7%
+7.0%
+
+3.1%
+1.6%
+
+2.2%
+3.4%
+
+5.6%
+3.5%
+
+1.7%
+-0.9%
+
+Michigan
+Maryland
+
+1.4%
+2.4%
+
+8.0%
+7.0%
+
+5.5%
+2.8%
+
+Virginia
+Utah
+Washington
+Vermont
+
+2.7%
+3.9%
+3.7%
+3.3%
+
+6.8%
+10.6%
+3.6%
+7.7%
+
+Minnesota
+Massachusetts
+Mississippi
+Michigan
+Missouri
+Minnesota
+
+2.1%
+2.2%
+3.2%
+1.4%
+
+9.8%
+5.6%
+3.5%
+8.0%
+
+6.4%
+1.7%
+0.7%
+5.5%
+
+1.4%
+2.1%
+
+5.0%
+9.8%
+
+2.5%
+6.4%
+
+West Virginia
+Virginia
+Wisconsin
+Washington
+Wyoming
+West Virginia
+U.S.
+Wisconsin
+
+2.4%
+2.7%
+2.8%
+3.7%
+-1.1%
+2.4%
+2.9%
+2.8%
+
+11.8%
+6.8%
+3.1%
+3.6%
+0.9%
+11.8%
+4.7%
+3.1%
+
+2.7%
+5.8%
+-0.5%
+3.1%
+9.2%
+2.7%
+
+Mississippi
+
+3.2%
+
+3.5%
+
+0.7%
+
+Wyoming
+
+-1.1%
+
+0.9%
+
+Missouri
+U.S.
+1.4%
+5.0%ofofSchool
+2.5%
+2.9%
+4.7%
+Source: ELC
+ELC analysis
+Census
+Finances,
+2023
+&
+2024;
+U.S.
+Bureau
+of Economic
+Analysis
+State
+Gross
+Domestic
+Source:
+analysis of
+of U.S.
+U.S.
+CensusAnnual
+AnnualSurvey
+Survey
+SchoolSystem
+System
+Finances,
+2023
+& 2024;
+U.S.
+Bureau
+of Economic
+Analysis’
+State
+Gross
+Domestic
+Product reports,
+reports, 2023
+2023 &
+& 2024.
+2024.
+Product
+
+-0.8%
+-0.5%
+3.7%
+9.2%
+1.6%
+-0.8%
+
+3.7%
+1.6%
+
+Notes: The map is colored
+increased or
+ordecreased
+decreased between
+between2023
+2023and
+and2024.
+2024.The
+Theheat
+heat map
+map shows one-year
+Notes:
+coloredto
+toshow
+showwhether
+whetherstates'
+states’effort
+effortindex
+index increased
+one-yearchange
+change
+Source:
+ELC or
+analysis
+of U.S.ininthe
+Census
+Annual
+Survey
+ofeffort
+School
+System
+Finances,
+2023
+& 2024;
+Bureau
+of
+Economic
+Analysis
+Gross Domestic
+(positive
+or
+negative)
+the
+components
+of
+index:
+state
+revenue
+and
+GDP,
+both
+ofof
+which
+areare
+adjusted
+forState
+inflation.
+(positive
+negative)
+components
+of the
+the
+effort
+index:
+stateand
+andlocal
+local
+revenue
+andU.S.
+GDP,
+both
+which
+adjusted
+for
+inflation.
+Product reports, 2023 & 2024.
+
+Notes: The map is colored to show whether states' effort index increased or decreased between 2023 and 2024. The heat map shows one-year change
+(positive or negative) in the components of the effort index: state and local revenue and GDP, both of which are adjusted for inflation.
+
+26 | MAKING THE GRADE 2026
+
+Putting It All Together
+Making the Grade provides an overview of school funding fairness in the states by examining three interrelated
+factors (Table 1). We urge readers to consider each state’s rankings on the three measures collectively and
+not in isolation. In some cases, a state’s stellar performance in one area is completely undermined by its poor
+performance in another.
+Some key takeaways:
+• In 2024, no states earned an A on all three funding
+fairness indicators (level, distribution, and effort).
+New Mexico, a state that has made significant
+investments in its school funding system, had the
+highest grades overall, with an A in both funding
+effort and funding distribution and a B in funding
+level (see p. 29)
+• Many states, all located in the Northeast or
+Midwest, have high funding levels but a flat or
+regressive distribution of funding (Connecticut,
+Illinois, Maine, Michigan, New Hampshire, New
+Jersey, and Pennsylvania). These states require
+school finance reforms that better allocate revenue
+according to student need to reduce opportunity
+gaps between wealthy and poor school districts.
+
+• Of the 20 states that earned a D or F on funding
+level, 11 also earned a D or F on effort (the rest
+earned a C). These states are not leveraging their
+economic capacity to better fund public schools.
+Raising their effort to align with the national
+average would significantly raise funding levels.
+• Florida and Tennessee earn an F across all three
+indicators. These states have low funding levels
+due at least in part to their limited effort to raise
+revenue relative to their economic capacity.
+Neither state distributes funds progressively:
+in Florida, funding is regressive, while in Tennessee,
+funding is essentially flat. In either case, highpoverty districts are not getting the additional
+resources they need to help students succeed.
+
+27 | MAKING THE GRADE 2026
+
+Table 1. Making the Grade 2026
+
+State
+Alabama
+
+Poverty Rate
+(ages 5–17)
+19%
+
+Funding
+Level
+D
+
+Funding
+Distribution
+F
+
+Funding
+Effort
+C
+
+State
+Montana
+
+Poverty Rate
+(ages 5–17)
+11%
+
+Funding
+Level
+D
+
+Funding
+Distribution
+A
+
+Funding
+Effort
+F
+
+Alaska
+
+12%
+
+Arizona
+
+14%
+
+C
+
+A
+
+C
+
+Nebraska
+
+11%
+
+C
+
+C
+
+D
+
+F
+
+C
+
+F
+
+Nevada
+
+14%
+
+F
+
+B
+
+Arkansas
+
+F
+
+18%
+
+F
+
+C
+
+C
+
+New Hampshire
+
+6%
+
+A
+
+F
+
+C
+
+California
+
+14%
+
+C
+
+A
+
+C
+
+New Jersey
+
+11%
+
+A
+
+D
+
+A
+
+Colorado
+
+10%
+
+C
+
+C
+
+D
+
+New Mexico
+
+19%
+
+B
+
+A
+
+A
+
+Connecticut
+
+12%
+
+A
+
+F
+
+A
+
+New York
+
+17%
+
+A
+
+C
+
+A
+
+D.C.
+
+25%
+
+A
+
+--
+
+--
+
+North Carolina
+
+16%
+
+F
+
+C
+
+F
+
+Delaware
+
+13%
+
+B
+
+B
+
+F
+
+North Dakota
+
+11%
+
+C
+
+B
+
+F
+
+Florida
+
+15%
+
+F
+
+F
+
+F
+
+Ohio
+
+15%
+
+B
+
+B
+
+C
+
+Georgia
+
+16%
+
+D
+
+C
+
+C
+
+Oklahoma
+
+17%
+
+F
+
+C
+
+C
+
+Hawaii
+
+11%
+
+C
+
+--
+
+C
+
+Oregon
+
+12%
+
+C
+
+F
+
+C
+
+Idaho
+
+10%
+
+F
+
+C
+
+F
+
+Pennsylvania
+
+14%
+
+A
+
+F
+
+A
+
+Illinois
+
+13%
+
+A
+
+F
+
+A
+
+Rhode Island
+
+14%
+
+C
+
+F
+
+B
+
+Indiana
+
+14%
+
+D
+
+C
+
+C
+
+South Carolina
+
+17%
+
+C
+
+C
+
+B
+
+Iowa
+
+12%
+
+D
+
+D
+
+C
+
+South Dakota
+
+11%
+
+F
+
+A
+
+F
+
+Kansas
+
+12%
+
+C
+
+C
+
+B
+
+Tennessee
+
+17%
+
+F
+
+F
+
+F
+
+Kentucky
+
+18%
+
+F
+
+F
+
+C
+
+Texas
+
+17%
+
+F
+
+D
+
+F
+
+Louisiana
+
+23%
+
+D
+
+D
+
+C
+
+Utah
+
+8%
+
+F
+
+A
+
+F
+
+Maine
+
+11%
+
+A
+
+F
+
+B
+
+Vermont
+
+9%
+
+A
+
+--
+
+A
+
+Maryland
+
+10%
+
+C
+
+A
+
+B
+
+Virginia
+
+11%
+
+D
+
+C
+
+D
+
+Massachusetts
+
+10%
+
+B
+
+C
+
+D
+
+Washington
+
+11%
+
+C
+
+F
+
+F
+
+Michigan
+
+16%
+
+A
+
+C
+
+A
+
+West Virginia
+
+19%
+
+C
+
+D
+
+A
+
+Minnesota
+
+8%
+
+C
+
+A
+
+C
+
+Wisconsin
+
+11%
+
+C
+
+C
+
+C
+
+Mississippi
+
+24%
+
+F
+
+C
+
+C
+
+Wyoming
+
+9%
+
+B
+
+A
+
+B
+
+Missouri
+
+14%
+
+C
+
+F
+
+C
+
+Source: ELC analysis of U.S. Census Annual Survey of School System Finances, 2024.
+Note: D.C.
+Hawaii
+do not
+receive
+Distribution
+they are 2024.
+single-district systems; Vermont is excluded because of reporting
+Source:
+ELC and
+analysis
+of U.S.
+Census
+Annual
+Survey of grades
+School becaues
+System Finances,
+inconsistencies. D.C. is excluded from Effort because its GDP is better compared to other cities, not other states.
+Note: D.C. and Hawaii do not receive Distribution grades because they are single-district systems; Vermont is excluded because of reporting inconsistencies.
+D.C. is excluded from Effort because its GDP is better compared to other cities, not other states.
+
+View 2026 State Profiles and access shareable social media content.
+
+28 | MAKING THE GRADE 2026
+
+Progress in New Mexico, but Work Remains
+
+In 2012, the Mexican American Legal Defense and Educational Fund (MALDEF) first announced its plans
+to investigate achievement gaps for students of color in New Mexico and, if necessary, sue the state
+for violating students’ constitutional right to an equitable and sufficient education. Within a few years,
+two lawsuits, Martinez v. New Mexico (brought by MALDEF) and Yazzie v. New Mexico (brought by the New
+Mexico Center for Law and Poverty), were filed in state court and eventually consolidated. After a trial, the
+court ruled in 2018 that the existing system violated students’ fundamental rights and ordered the state to
+address the violations.
+In 2020, the state argued that the Public Education Department (PED) had made significant changes
+to satisfy the court, asking the case to be dismissed. The plaintiffs objected, and the court ordered
+that the public school system would remain under the court’s oversight until long-term reforms were
+implemented. In 2025, the court again agreed with the plaintiffs that the state had not complied with the
+original orders and ordered the PED to develop a comprehensive remedial plan to address educational
+deficiencies for economically disadvantaged students, Native American students, students with
+disabilities, and English learners.18
+These court actions prompted significant investments in New Mexico’s public schools in tandem with
+considerable research, advocacy, and community engagement that led to an understanding of what is
+necessary to transform the education system in New Mexico. This includes the state-led Martinez/Yazzie
+Action Plan, advocacy led by the Transform Education New Mexico (TENM) coalition, and the development
+of a Tribal Remedy Framework specifically focused on Native American students and tribal communities.19
+New Mexico’s improved rankings on Making the Grade measures make clear that progress has been made.
+Since 2012, New Mexico’s rankings have improved considerably on all three measures: from 34th in funding
+level to 12th, from 23rd in distribution to 8th, and from 25th in effort to 7th. Most importantly, New Mexico
+went from having a completely flat distribution of funds to a system that allocates, on average, more than
+20% additional funding to high-poverty districts. As a result of legal pressure and committed advocacy,
+New Mexico now has the highest combined scores of any state. But is that enough?
+New Mexico has come a long way, but the court has made clear that the state has not yet fully remedied
+the constitutional violations facing students from low-income backgrounds, English learners, and
+students with disabilities. New Mexico is a clear illustration of why it is so important to gauge a state’s
+fairness not only in relation to what other states are doing but also against the educational and adequacy
+standards that exist within that state.
+Even when a state reforms its school funding formula, a sustained effort is needed to ensure that the
+reforms are enough and are being implemented well. Transparency and accountability at the district
+and school levels are crucial to ensuring that the additional funds allocated to support specific groups
+of students are, in fact, providing programs and services that will improve educational experiences and
+outcomes for those students. New Mexico’s story is a clear reminder that progress is possible, but also
+that sustained advocacy and effective implementation are key to ensuring that school finance litigation
+results in meaningful reforms for the students most at risk.
+
+29 | MAKING THE GRADE 2026
+
+Conclusion
+Making the Grade 2026 again paints a portrait of
+a nation with vast disparities in school funding.
+Sometimes those disparities are obvious, for example,
+when students in neighboring school districts have
+vastly different access to advanced courses, small
+class sizes, extracurricular activities, art and music
+education, and state-of-the-art facilities. In other
+cases, these disparities are less obvious, such as when
+they are defined by state borders or even broader
+regional patterns. But whether these differences
+exist between schools a few blocks or hundreds of
+miles apart, we cannot continue to fund an education
+system marked by inequity and then question why
+we are not getting the academic outcomes that
+we desire.
+
+California and New Mexico made significant gains
+in all three fairness measures, while Maryland and
+Nevada saw improvement in two of the three.
+The efforts in these states share a commitment
+to evidence-based, expert-informed reforms that
+are responsive to community members and other
+stakeholders. Community engagement and advocacy
+have been integral to each state’s success.
+Our hope is that Making the Grade serves as an
+accessible research tool that sparks conversation and
+eventually change in the form of improved equity
+and adequacy in every state’s school finance system.
+
+Many states can, and must, do better. Students in
+Tennessee and Florida sit in poorly funded schools
+while policymakers make minimal effort to raise
+revenue relative to their states’ economic capacity.
+Students from low-income backgrounds are doubly
+disadvantaged, since neither state’s finance system
+delivers additional funding to higher-need school
+districts. Despite these glaring inequities, both states
+are using public dollars to fund universal school
+voucher programs, instead of making necessary
+investments in the public school system. And far too
+many states, predominantly in the Northeast and
+Midwest, operate well-funded but regressive funding
+systems where the opportunities that students
+receive are dictated by school district boundaries that
+sort students by economic status.
+Recent school finance success stories do, of course,
+exist. California, Maryland, Nevada, and New Mexico
+are seeing real gains from school finance reforms that
+have been underway for many years.
+
+30 | MAKING THE GRADE 2026
+
+Endnotes
+1
+
+Bowen, C.M. The Nation’s Data At Risk: 2025 Report. The American Statistical Association. December 2025. p. 6.
+
+2
+
+Ibid., p. 16.
+
+3
+
+Heckman, J. Staffing Cuts are Leaving Federal Statistical Agencies Stretched Thin. Government Executive. July 29, 2026.
+
+4
+
+It is worth noting that, despite its skeletal staff, NCES did publish its companion F33 school finance dataset in the typical time frame.
+The NCES dataset provides additional variables and modifications more suitable for some types of research.
+
+5
+
+See, for example, Illinois, New York, and North Carolina.
+
+6
+
+Gordon, N. & Rever, S. Title I of ESEA: How the Formulas Benefit Different Types of School Districts. All4Ed. January 24, 2023.
+
+7
+
+Sparks, S.D. & Riser-Kositsky, M. Feds Issue a Slimmed-Down Data Release on U.S. Schools. Education Week. May 29, 2026.
+
+8
+
+Mehta, J. Federal Civil Rights Data About Students Is Finally Out. It’s Different Under Trump. NPR. September 4, 2026.
+
+9
+
+U.S. Department of Education. Returning Education to the States. Accessed October 8, 2026.
+
+10 McKillip, M. & Luhm, T. Investing Additional Resources in Schools Serving Low-Income Students. Education Law Center. 2020.
+11 This measure does not include figures for Hawaii and the District of Columbia, which operate as single-district systems. Vermont is also
+excluded because of reporting inconsistencies. See the Technical Appendix for more information.
+12 Federal revenue varies by state and typically ranges between 4% and 14% of total revenue. U.S. Department of Education, National Center
+for Education Statistics, Common Core of Data (CCD), “National Public Education Financial Survey (State Fiscal),” 2019–20 (FY 2020) v.2a.
+13 We updated the calculation in this year’s report and no longer exclude charter payments from Oregon’s revenues. Oregon school districts
+that authorize charter schools report both revenue and enrollment data associated with charter students. Excluding charter payments led
+us to underestimate per-pupil revenue. For a more detailed discussion of how these payments are handled in different states, see the
+Technical Appendix.
+14 Updated Comparable Wage Index data was not available at the time of publication, so the 2022 index is applied to the FY 2023 and FY 2024
+revenue data.
+15 Poverty is measured using the Census definition due to reporting inconsistencies for the National School Lunch Program, the more
+commonly used metric of school poverty. Census poverty is a stricter measure than either free lunch (130% of Census poverty) or reduced
+lunch (185%) eligibility. We define high-poverty districts as having a 30% Census poverty rate among school-aged children and low-poverty
+districts as having a 5% poverty rate. For more detail, see the Technical Appendix.
+16 The United States has no established “opportunity to learn” standards that define the resources needed to ensure students have the
+opportunity to achieve common outcomes. Without a defined standard, it is not possible to determine the cost of the resources and funding
+levels that would be needed across states to reach that standard. However, Baker, Weber, and Srikanth developed the National Education
+Cost Model to estimate how much school districts must spend to achieve a common outcome, which they set to national average math
+and reading scores in grades 3–8. While the authors acknowledge that this outcome is a modest goal, the findings clearly demonstrate that
+many states are not adequately funding students even at this standard, especially in high-poverty school districts. See Baker, B.D., Weber, M.,
+& Srikanth, A. (2021). Informing Federal School Finance Policy with Empirical Evidence. Journal of Education Finance 47(1):1–25 and Baker, B.,
+Di Carlo, M., & Weber, M. (2026). The Adequacy and Fairness of State School Finance Systems. Albert Shanker Institute.
+17 For example, the estimates are based solely on labor costs, even though school district budgets are affected by other cost differentials, e.g.,
+energy or transportation costs, and the estimates are based on a sample collected by the U.S. Census Bureau and are therefore subject to
+sampling error. See this NCES report for more on CWIFT’s methodology.
+18 MALDEF. Martinez v. New Mexico Timeline. October 30, 2019.
+19 See Jiménez-Castellanos, O., Farrie, D., & Quinn, D. M. 2023. “Toward Transformative Justice in School Finance.” In Our Children Can’t Wait. Ed.
+Joseph P. Bishop, Teachers College Press.
+
+31 | MAKING THE GRADE 2026
+
+
