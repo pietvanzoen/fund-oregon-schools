@@ -1,0 +1,795 @@
+National Center for Education Statistics
+U.S. Department of Education
+
+Public School and Local
+Education Agency
+Geocodes
+Technical Documentation
+
+Education Demographic and Geographic
+Estimates (EDGE) Program
+
+
+--- OCR of this page (tesseract), not checked by a person: check the PDF before quoting or copying a figure ---
+Institute of
+Education Sciences
+
+National Center for Education Statistics
+U.S. Department of Education
+
+Public School and Local
+Education Agency
+Geocodes
+
+Technical Documentation
+
+Education Demographic and Geographic
+Estimates (EDGE) Program
+National Center for Education Statistics
+U.S. Department of Education
+
+Public School and Local
+Education Agency Geocodes
+Technical Documentation
+
+Education Demographic and Geographic Estimates
+(EDGE) Program
+
+National Center for Education Statistics
+
+U.S. Department of Education
+
+U.S. Department of Education
+Linda McMahon
+Secretary of Education
+Institute of Education Sciences
+Matthew Soldner
+Acting Director
+National Center for Education Statistics
+Matthew Soldner
+Acting Commissioner
+The National Center for Education Statistics (NCES) is the primary federal entity for collecting, analyzing, and
+reporting data related to education in the United States and other nations. It fulfills a congressional mandate
+to collect, collate, analyze, and report full and complete statistics on the condition of education in the United
+States; conduct and publish reports and specialized analyses of the meaning and significance of such
+statistics; assist state and local education agencies in improving their statistical systems; and review and
+report on education activities in foreign countries.
+NCES activities are designed to address high-priority education data needs; provide consistent, reliable,
+complete, and accurate indicators of education status and trends; and report timely, useful, and high-quality
+data to the U.S. Department of Education, Congress, states, other education policymakers, practitioners, data
+users, and the general public. Unless specifically noted, all information contained herein is in the public
+domain.
+We strive to make our products available in a variety of formats and in language that is appropriate to a
+variety of audiences. You, as our customer, are the best judge of our success in communicating information
+effectively. If you have any comments or suggestions about this or any other NCES product or report, we
+would like to hear from you. Please direct your comments to
+NCES, IES, U.S. Department of Education
+400 Maryland Ave SW
+Washington, DC 20202
+The NCES Home Page address is https://nces.ed.gov.
+The NCES Publications and Products address is https://nces.ed.gov/pubsearch.
+Mention of trade names, commercial products, or organizations does not imply endorsement by the U.S.
+Government.
+Suggested Citation
+Geverdt, D. and Maselli, A. (2024). Education Demographic and Geographic Estimates Program (EDGE): Public
+School and Local Education Agency Geocodes Technical Documentation. U.S. Department of Education,
+National Center for Education Statistics. Washington, DC. Retrieved [date] from
+https://nces.ed.gov/programs/edge/Geographic/SchoolLocations.
+Content Contact
+Chris Greene
+(202) 453-5926
+Chris.Greene@ed.gov
+
+Contents
+1.0
+2.0
+3.0
+4.0
+5.0
+
+5.1
+5.2
+5.3
+5.4
+5.5
+5.6
+5.7
+5.8
+5.9
+5.10
+5.11
+5.12
+5.13
+5.14
+5.15
+5.16
+5.17
+5.18
+5.19
+5.20
+5.21
+
+6.0
+6.1
+6.2
+7.0
+7.1
+7.2
+
+PURPOSE ...............................................................................................................................1
+LOCATING SCHOOLS AND AGENCY ADMINISTRATIVE OFFICES .................................................1
+IDENTIFYING GEOGRAPHIC ASSOCIATIONS .............................................................................1
+LEA GEOGRAPHIC ASSOCIATIONS ...........................................................................................2
+RECORD LAYOUT AND ITEM DESCRIPTIONS ............................................................................3
+Record Layout .................................................................................................................................... 3
+School and Agency Identification Number (NCESSCH, LEAID).................................................................. 5
+Name of Institution or Agency (NAME) ................................................................................................. 5
+FIPS State Code for Operating State (OPSTFIPS) .................................................................................... 5
+Reported Location Street Address (STREET) .......................................................................................... 5
+Reported Location City (CITY) .............................................................................................................. 5
+Reported Location State (STATE) .......................................................................................................... 5
+Reported Location ZIP Code (ZIP) ......................................................................................................... 5
+State FIPS (STFIP) ................................................................................................................................ 5
+County FIPS (CNTY) ............................................................................................................................. 5
+County Name (NMCNTY) ..................................................................................................................... 5
+Locale (LOCALE)… ............................................................................................................................... 6
+Latitude of School or Agency Office Location (LAT) ................................................................................ 7
+Longitude of School or Agency Office Location (LON)............................................................................. 7
+Core Based Statistical Area (CBSA) and Name (NMCBSA) ....................................................................... 7
+Metropolitan/Micropolitan Indicator (CBSATYPE).................................................................................. 8
+Combined Statistical Area (CSA) and Name (NMCSA) ............................................................................. 8
+Congressional District Code (CD) .......................................................................................................... 8
+State Legislative District – Lower (SLDL) and Upper (SLDU) ..................................................................... 8
+School Year (SCHOOLYEAR) ................................................................................................................. 9
+Supplemental Locale Information for Districts (PCT_CITY11, PCT_CITY12, etc.) ........................................ 9
+DATA ADJUSTMENTS AND DATA VALUE EXCEPTIONS..............................................................9
+Missing and Not Applicable Values .................................................................................................. 9
+Supplemental Location Information ................................................................................................ 9
+FILE TYPES .............................................................................................................................9
+Excel and SAS Tables ........................................................................................................................ 9
+Shapefiles…… ................................................................................................................................. 10
+
+iii
+
+1.0
+PURPOSE
+The National Center for Education Statistics (NCES) Education Demographic and Geographic Estimates
+(EDGE) program develops data resources and information to help data users investigate the social and
+spatial context of education. School point locations (latitude/longitude values) are a key component of
+the NCES data collection. These data are needed to address a variety of spatially-oriented tasks and
+research questions. They provide information needed to construct NCES school-based surveys; they
+provide indicators needed to help determine program eligibility; and they provide the foundation for
+determining geographic associations with other types of entities.
+This document describes the content of geocode files developed for schools and local education
+agencies (LEAs) reported in the Common Core of Data (CCD) school and agency universe. The CCD
+universe is a comprehensive collection of public elementary and secondary schools and the LEAs that
+operate and support them. The CCD provides administrative data about enrollment, staffing, and
+program participation for schools, LEAs, and states. State education agencies (SEAs) report these data to
+the U.S. Department of Education in a series of file submissions throughout the school year. The
+geocode files include the unique school and agency identifiers assigned by CCD, and this shared ID can
+be used to integrate the geocodes with the CCD directory files. Additional discussion and documentation
+for the CCD school and agency files is available at NCES's CCD website.
+LOCATING SCHOOLS AND AGENCY ADMINISTRATIVE OFFICES
+2.0
+The estimated location of schools and agency administrative offices is primarily derived from the
+physical address reported in the CCD directory files. The reported address is compared to the location of
+known address points and street locations using a process known as address geocoding. A geocoder is
+an algorithm that parses parts of an address (structure number, street name, city, and ZIP code) and
+attempts to match that information to addresses stored in geographic databases that contain verified
+latitude/longitude values. Commercial and non-commercial address point information is continuously
+updated and improved, so the estimated point location for an address may potentially change, even if
+the reported address has not. Estimated point locations may also change as part of regular manual
+review and curation by program staff to ensure that school points are positioned appropriately. All
+reported cases with a missing address are manually reviewed, and the results of all reviewed cases are
+maintained in subsequent years as long as the reported address remains stable. Schools that report a
+new address after being manually reviewed are reassessed so that the point location can be
+repositioned. Once all cases in the directory file have been assigned a final latitude and longitude value,
+these estimated locations are used to assign additional geographic indicators and identifiers.
+IDENTIFYING GEOGRAPHIC ASSOCIATIONS
+3.0
+One of the primary purposes for identifying school and agency point locations is to identify the spatial
+relationship between these locations and other types of geographic areas like counties, core based
+statistical areas (CBSAs), congressional districts, and other jurisdictions or statistical areas. These
+associations are determined using a geographic information system (GIS), an application that can
+manage and evaluate geographic data to identify spatial relationships. The associations are represented
+using unique geographic identifiers from the Federal Information Processing Series (FIPS).
+NCES develops geographic indicators by associating school point locations with boundaries from the U.S.
+Census Bureau’s Topologically Integrated Geographic Encoding and Referencing (TIGER) database, a
+continuously updated geographic database maintained by the Census Bureau’s Geography Division that
+provides an authoritative collection of legal and statistical area boundaries for the United States. NCES
+also uses Census TIGER boundaries to develop NCES Locale boundaries that are used to assign Locale
+1
+
+codes to schools and LEAs. The native geographic coordinate system for the TIGER boundaries is North
+American Datum, 1983 (NAD83), and the data vintage corresponds to the starting year of the academic
+year.
+LEA GEOGRAPHIC ASSOCIATIONS
+4.0
+Most LEAs are independent local governments that have authority to determine their geographic
+boundaries. These boundaries may or may not be consistent with boundaries for other types of legal
+and statistical areas. As a result, LEAs may have multiple spatial associations with other types of
+geographic areas. For example, an LEA boundary may include territory in two different counties or
+intersect three different congressional districts. The LEA geocode file assigns a single geographic
+association for counties, CBSAs, combined statistical areas (CSAs), , and congressional districts to each
+agency based on the reported location of its administrative office. These associations are useful, but not
+necessarily complete.
+A complete set of associations is available from the EDGE School District Geographic Relationship Files
+(GRF). The GRFs are based on the Census Bureau’s TIGER database, and they provide a separate record
+for each part of a school district that is uniquely associated with another type of geographic area. The
+files are designed to help answer spatially-oriented questions like: How many congressional districts are
+represented in a school district? How many school districts in the U.S. serve more than one county?
+Which ZIP codes or census tracts are included in a school district? And what portion of a school district is
+contained within a metropolitan area?
+The geographic associations on the LEA location file are most useful for identifying spatial relationships
+based on the location of the agency administrative office, or in cases where a single association or a
+primary association is required. The EDGE GRFs are most useful when a full set of geographic
+associations is needed. More information about the EDGE GRF tables is available on the NCES's EDGE
+Geographic Relationship Files website.
+
+2
+
+5.0
+5.1
+
+RECORD LAYOUT AND ITEM DESCRIPTIONS
+Record Layout
+
+Public School Geocode File (EDGE_GEOCODE_PUBLICSCH_YYYY) Record Layout
+Field
+NCESSCH
+LEAID
+NAME
+OPSTFIPS
+STREET
+CITY
+STATE
+ZIP
+STFIP
+CNTY
+NMCNTY
+LOCALE
+LAT
+LON
+CBSA
+NMCBSA
+CBSATYPE
+CSA
+NMCSA
+CD
+SLDL
+SLDU
+SCHOOLYEAR
+
+Length
+12
+7
+60
+2
+60
+30
+2
+5
+2
+5
+100
+2
+10.6
+11.6
+5
+100
+1
+3
+100
+4
+5
+5
+9
+
+Type
+String
+String
+String
+String
+String
+String
+String
+String
+String
+String
+String
+String
+Double
+Double
+String
+String
+String
+String
+String
+String
+String
+String
+String
+
+Description
+School identification number
+School district identification number
+Name of institution
+FIPS state code for operating state
+Reported location street address
+Reported location city
+Reported location state
+Reported location ZIP code
+State FIPS
+County FIPS
+County name
+Locale code
+Latitude of school location
+Longitude of school location
+Core Based Statistical Area
+Core Based Statistical Area name
+Metropolitan or Micropolitan Statistical Area indicator
+Combined Statistical Area
+Combined Statistical Area name
+Congressional District
+State Legislative District - Lower
+State Legislative District - Upper
+School year
+
+3
+
+Public Local Education Agency Geocode File (EDGE_GEOCODE_PUBLICLEA_YYYY) Record Layout
+Field
+LEAID
+NAME
+OPSTFIPS
+STREET
+CITY
+STATE
+ZIP
+STFIP
+CNTY
+NMCNTY
+LAT
+LON
+CBSA
+NMCBSA
+CBSATYPE
+CSA
+NMCSA
+CD
+SLDL
+SLDU
+SCHOOLYEAR
+LOCALE
+
+Length
+7
+60
+2
+60
+30
+2
+5
+2
+5
+100
+10.6
+11.6
+5
+100
+1
+3
+100
+4
+5
+5
+9
+2
+
+Type
+String
+String
+String
+String
+String
+String
+String
+String
+String
+String
+Double
+Double
+String
+String
+String
+String
+String
+String
+String
+String
+String
+String
+
+PCT_CITY11
+
+8
+
+Number
+
+PCT_CITY12
+
+8
+
+Number
+
+PCT_CITY13
+
+8
+
+Number
+
+PCT_SUB21
+
+8
+
+Number
+
+PCT_SUB22
+
+8
+
+Number
+
+PCT_SUB23
+
+8
+
+Number
+
+PCT_TOWN31
+
+8
+
+Number
+
+PCT_TOWN32
+
+8
+
+Number
+
+PCT_TOWN33
+
+8
+
+Number
+
+PCT_RURAL41
+
+8
+
+Number
+
+PCT_RURAL42
+
+8
+
+Number
+
+PCT_RURAL43
+
+8
+
+Number
+
+Description
+Agency identification number
+Name of agency
+FIPS state code for operating state
+Reported location street address
+Reported location city
+Reported location state
+Reported location ZIP code
+State FIPS
+County FIPS
+County name
+Latitude of agency office location
+Longitude of agency office location
+Core Based Statistical Area
+Core Based Statistical Area name
+Metropolitan or Micropolitan Statistical Area indicator
+Combined Statistical Area
+Combined Statistical Area name
+Congressional District
+State Legislative District - Lower
+State Legislative District - Upper
+School year
+Locale assigned to district
+Percentage of enrolled students attending schools in
+locale 11 (city – large)
+Percentage of enrolled students attending schools in
+locale 12 (city – midsize)
+Percentage of enrolled students attending schools in
+locale 13 (city – small)
+Percentage of enrolled students attending schools in
+locale 21 (suburban – large)
+Percentage of enrolled students attending schools in
+locale 22 (suburban – midsize)
+Percentage of enrolled students attending schools in
+locale 23 (suburban – small)
+Percentage of enrolled students attending schools in
+locale 31 (town – fringe)
+Percentage of enrolled students attending schools in
+locale 32 (town – distant)
+Percentage of enrolled students attending schools in
+locale 33 (town – remote)
+Percentage of enrolled students attending schools in
+locale 41 (rural – fringe)
+Percentage of enrolled students attending schools in
+locale 42 (rural – distant)
+Percentage of enrolled students attending schools in
+locale 43 (rural – remote)
+
+4
+
+5.2
+School and Agency Identification Number (NCESSCH, LEAID)
+Each record of the public school geocode file contains a unique NCES school identifier comprised of
+three components. The first two digits identify the state FIPS code. The next five digits identify the LEA
+code. The last five digits contain the school code. The combined twelve-digit ID provides a unique
+identifier for all schools on the file. Each record of the school and LEA location files includes a unique
+seven-digit LEA identifier comprised of the state FIPS code and the LEA code.
+5.3
+Name of Institution or Agency (NAME)
+Name of school or LEA provided by the reporting agency.
+5.4
+FIPS State Code for Operating State (OPSTFIPS)
+Schools and agencies reported in the CCD directory are identified by the state responsible for their
+administration, which is not necessarily the state where an agency or school may be located. Some SEAs
+or charter school administrators occasionally operate schools in a neighboring state to accommodate
+unique program needs. This may also occur with schools that are centrally administered by the Bureau
+of Indian Education (BIE) and the Department of Defense Education Activity (DoDEA). BIE-operated
+schools are assigned an operation state code of 59 and DoDEA-operated schools are assigned an
+operation state code of 63. In cases of inter-state administration, the state abbreviations used in the
+physical location address will not necessarily reflect the SEA responsible for administering the school or
+agency.
+5.5
+Reported Location Street Address (STREET)
+The reported location address for the school or agency administrative office. If no location address is
+available on the directory file, the address fields are set to M.
+5.6
+Reported Location City (CITY)
+The reported location city for the school or agency administrative office.
+Reported Location State (STATE)
+5.7
+The reported location state for the school or agency administrative office.
+5.8
+Reported Location ZIP Code (ZIP)
+The reported location ZIP code for the school or agency administrative office.
+State FIPS (STFIP)
+5.9
+STFIP represents the two-digit FIPS code of the state where the school or agency administrative office is
+located, based on the latitude and longitude values of the school or agency.
+5.10 County FIPS (CNTY)
+The county code is a five-digit code that uniquely identifies all counties in the United States. It includes a
+two-digit state FIPS prefix, followed by a three-digit county identifier. The county code is assigned to a
+school or agency administrative office using the latitude and longitude values of the school or agency. A
+county code is available for all counties and other geographic entities that function as county
+equivalents.
+5.11 County Name (NMCNTY)
+The county name includes the legal area description reported by the U.S. Census Bureau for the county
+where a school or agency administrative office is located. In states with county equivalents, this legal
+5
+
+descriptor may not be identified as “county.” This includes independent cities in Virginia, parishes in
+Louisiana, and census areas and boroughs in Alaska.
+5.12 Locale (LOCALE)
+The locale code is a general geographic indicator that classifies the type of area where a school is
+located. Locale codes are based on a twelve-category framework that includes four primary
+classifications (City, Suburban, Town, and Rural) that each have three sub-types. NCES uses locale codes
+for general description, analysis, sampling, and other statistical purposes. The classifications begin with
+standard urban and rural criteria defined by the Census Bureau, and NCES extends these designations to
+provide additional detail. More discussion of the locale criteria is available in the Locale Boundaries
+Technical Documentation, and locale geography can be explored and visualized with the Locale Lookup
+tool.
+Locale assignments for schools are based on the estimated location of a school building. If a school does
+not have a locale code (i.e., is outside of the United States), this value will be ‘N’ for Not Applicable.
+Unlike NCES school locale assignments that are based on the physical location of the school, NCES school
+district locale assignments are based on enrollment-weighted locale assignments of the schools
+operated by the district. If a single locale accounts for the majority of students in schools, that locale is
+also assigned to the district. If the district lacks a majority locale, the assignment is determined by first
+identifying whether a majority of students in schools are attributable to a basic type (City, Suburban,
+Town, Rural), and the district is assigned to the subtype that accounts for a plurality of students in its
+schools. If the district lacks a majority basic type, the district is assigned to the locale that accounts for a
+plurality of enrollment-weighted schools. Although most district assignments are based on a majority
+locale, many school systems—particularly large, county-based districts in the mid-Atlantic and Southern
+states—contain substantial geographic variation that is not reflected by the single locale assigned to the
+district in CCD. LOCALE has been set to ‘N’ for all DoD agencies, as many operate schools not located in
+the United States and enrollment numbers are not reported. Note that unlike the locale assignment,
+school district geocodes for county, CBSA, and other types of geographic areas are based on the
+reported location of the school district administrative office.
+The classifications include:
+City – Large (11): Territory inside an urban area with population of 50,000 or more and inside a
+principal city with population of 250,000 or more.
+City – Midsize (12): Territory inside an urban area with population of 50,000 or more and inside
+a principal city with population less than 250,000 and greater than or equal to 100,000.
+City – Small (13): Territory inside an urban area with population of 50,000 or more and inside a
+principal city with population less than 100,000.
+Suburban – Large (21): Territory outside a principal city and inside an urban area with
+population of 250,000 or more.
+Suburban – Midsize (22): Territory outside a principal city and inside an urban area with
+population less than 250,000 and greater than or equal to 100,000.
+
+6
+
+Suburban – Small (23): Territory outside a principal city and inside an urban area with
+population less than 100,000 and greater than or equal to 50,000.
+Town – Fringe (31): Territory inside an urban area with population less than 50,000 that is less
+than or equal to 10 miles from an urban area with population of 50,000 or more.
+Town – Distant (32): Territory inside an urban area with population less than 50,000 that is more
+than 10 miles and less than or equal to 35 miles from an urban area with population of 50,000
+or more.
+Town – Remote (33): Territory inside an urban area with population less than 50,000 that is
+more than 35 miles from an urban area with population of 50,000 or more.
+Rural – Fringe (41): Territory outside an urban area that is less than or equal to 5 miles from an
+urban area with population of 50,000 or more, as well as territory outside an urban area that is
+less than or equal to 2.5 miles from an urban area with population less than 50,000.
+Rural – Distant (42): Territory outside an urban area that is more than 5 miles but less than or
+equal to 25 miles from an urban area with population of 50,000 or more, as well as territory
+outside an urban area that is more than 2.5 miles but less than or equal to 10 miles from an
+urban area with population less than 50,000.
+Rural – Remote (43): Territory outside an urban area that is more than 25 miles from an urban
+area with population of 50,000 or more and is also more than 10 miles from an urban area with
+population less than 50,000.
+5.13 Latitude of School or Agency Office Location (LAT)
+Longitude and latitude values (often referred to as XY coordinates) are geographic coordinates that are
+used to identify the estimated location of a school building or an agency administrative office. Latitude is
+the north or south angular distance from the equator, with positive values going north and negative
+values going south. When combined with longitude, it reflects an estimation of where the school or
+office is located. Coordinate degrees, minutes, and seconds have been converted to six-digit decimal
+degrees.
+5.14 Longitude of School or Agency Office Location (LON)
+Longitude and latitude values (often referred to as XY coordinates) are geographic coordinates that are
+used to identify the estimated location of a school building or an agency administrative office. Longitude
+is the east or west angular distance from the prime meridian, with positive values going east and
+negative values going west. When combined with latitude, it reflects an estimation of where the school
+or office is located. Coordinate degrees, minutes, and seconds have been converted to six-digit decimal
+degrees.
+5.15 Core Based Statistical Area (CBSA) and Name (NMCBSA)
+A CBSA is a geographic entity associated with at least one population core of 10,000 or more, plus
+adjacent territory that has a high degree of social and economic integration with the core, as measured
+by commuting ties. CBSAs that contain a census urbanized area are designated as metropolitan
+statistical areas, while those that contain only an urban cluster are designated as micropolitan statistical
+areas. CBSAs consist of counties and equivalent entities throughout the United States and Puerto Rico.
+7
+
+They are not delineated for other U.S. island areas. The largest city in each metropolitan or micropolitan
+statistical area is designated a "principal city." Additional cities qualify if specified requirements are met
+concerning population size and employment. The title of each metropolitan or micropolitan statistical
+area consists of the names of up to three of its principal cities and the name of each state into which the
+metropolitan or micropolitan statistical area extends. The CBSA code is a 5-digit identifier assigned to
+schools and agency administrative offices based on their latitude and longitude values. The CBSA
+classification is not an urban–rural classification; metropolitan and micropolitan statistical areas and
+counties outside CBSAs may contain both urban and rural territory. More discussion of urban and rural
+areas and their relationship to CBSAs is available in the Locale Boundaries Technical Documentation.
+5.16 Metropolitan/Micropolitan Indicator (CBSATYPE)
+This indicator identifies the location of a school or agency administrative office relative to a CBSA. The
+indicator distinguishes between schools located in metropolitan, micropolitan, and non-CBSA areas. The
+CBSATYPE code is a single-digit indicator assigned to a school or agency administrative office using the
+latitude and longitude values. The indicator is coded as ‘1’ for Metropolitan, ‘2’ for Micropolitan, and ‘0’
+if not included in a CBSA.
+5.17 Combined Statistical Area (CSA) and Name (NMCSA)
+A Combined Statistical Area (CSA) consists of two or more adjacent CBSAs that share a high degree of
+interchange between workers who live in one area but commute to work in another area. The CSA code
+is a 3-digit identifier assigned to a school or agency administrative office using the latitude and longitude
+values. The title of a Combined Statistical Area will include the names of the two largest principal cities
+in the combination of the component CBSAs and the name of the third-largest principal city, if present.
+Additional information about CSA names and identifiers is available at the Census Bureau’s Metropolitan
+and Micropolitan website.
+5.18 Congressional District Code (CD)
+Congressional districts are legislatively defined subdivisions of a state for the purpose of electing
+representatives or delegates to the House of Representatives of the United States Congress. A state or
+equivalent entity may comprise a single congressional district or similar representational area. The
+congressional district code is a four-digit numeric code used to represent the congressional districts of
+each multi-district state of the United States. The congressional district codes are prefixed with the twodigit state FIPS code to ensure each entity is uniquely identified. For example, the first congressional
+district of Alabama is identified as “0101,” the second congressional district as “0102,” etc. A
+congressional district in a state with only a single representative elected at large is designated as State
+FIPS + “00.” For an entity with a non-voting delegate—the District of Columbia, American Samoa, Guam,
+the Commonwealth of the Northern Mariana Islands, Puerto Rico (whose delegate is referred to as a
+“resident commissioner”), and the U.S. Virgin Islands—the representational area is designated as State
+FIPS + “98.” The CD code is assigned to a school or agency administrative office using the latitude and
+longitude values.
+5.19 State Legislative District – Lower (SLDL) and Upper (SLDU)
+State legislative districts are the areas from which members are elected to state or equivalent entity
+legislatures. State legislative districts embody the upper (senate—SLDU) and lower (house—SLDL)
+chambers of the state legislatures for all 50 states, the District of Columbia, and Puerto Rico. Nebraska
+has a unicameral legislature and the District of Columbia has a single council, both of which the Census
+Bureau treats as upper-chamber legislative areas for the purpose of data presentation. Therefore, the
+lower house of the state legislative districts for Nebraska and the District of Columbia are coded as N.
+8
+
+The SLDL and SLDU codes are 5-digit identifiers assigned to a school or agency administrative office
+using the latitude and longitude values. The codes are unique within each state and must be combined
+with 2-digit state FIPS (STFIP) to create unique codes across the nation.
+5.20 School Year (SCHOOLYEAR)
+This indicator identifies the academic year (e.g., 2023-2024).
+5.21 Supplemental Locale Information for Districts (PCT_CITY11, PCT_CITY12, etc.)
+School districts may operate schools in more than one type of locale, therefore the PCT field series
+identifies the percentage of enrollment in each type of geographic area. These indicators were added to
+the Agency file in 2018-2019 and replace three supplemental indicators added in 2016-2017 that
+identified the number of locales in each district, the types of locales in each district, and the percentage
+of students in each district attending schools in a locale other than the one assigned to the district.
+These indicators were originally added to provide more information about geographic variation within a
+district. The PCT series provides this original information and offers significantly more flexibility to
+examine other potential conditions. These fields do not contain a value for DoDEA agency records (when
+present), because they have not been assigned locale values. This supplemental locale information is not
+applicable for districts that do not operate any schools listed in the CCD schools file (where LOCALE was
+assigned based on office location). For those districts, the value is set to -2.
+6.0
+DATA ADJUSTMENTS AND DATA VALUE EXCEPTIONS
+6.1
+Missing and Not Applicable Values
+In cases where an expected response was missing, the cell value was set to M. In cases where field
+values were not applicable, the cell value was set to either -2 (for numeric variables) or N (for character
+variables). For example, DoDEA schools located outside the U.S. or island territories may have missing
+address information (‘M’), but these locations are outside the scope of the official legal and statistical
+areas used for the geographic associations and indicators. Therefore, geographic indicators for these
+records are set to N.
+6.2
+Supplemental Location Information
+Point locations are based on reported location address information to the greatest extent possible,
+however points may also be assigned based on visual review of satellite imagery and other
+supplemental data sources. In these cases, a reverse geocode of the estimated point location may not
+necessarily produce an address consistent with a reported address. In instances of missing address
+information, internet searches are employed in an attempt to find a viable location address for the
+school or agency administrative office. The missing location addresses are not populated in the final CCD
+files. Only the location addresses reported by the CCD program are included in the data products.
+7.0
+FILE TYPES
+NCES provides the geocode files in multiple formats to facilitate different types of uses. Excel and SAS
+files provide the data in traditional tabular formats, while the shapefiles provide the data in a geographic
+format.
+7.1
+Excel and SAS Tables
+The school and agency Excel files have an .xlsx extension (EDGE_GEOCODE_PUBLICSCH_YYYY.xlsx and
+EDGE_GEOCODE_PUBLICLEA_YYYY.xlsx), while the SAS data files have a .sas7bdat extension
+(EDGE_GEOCODE_PUBLICSCH_YYYY.sas7bdat and EDGE_GEOCODE_PUBLICLEA_YYYY.sas7bdat).
+
+9
+
+YYYY represents the abbreviated academic year represented by the public school and agency locations
+(e.g., 2324).
+7.2
+Shapefiles
+A shapefile is a geographic data format composed of multiple files that combine to define the geometry
+and characteristics of geographic features. All geographic files developed from Census TIGER are in
+Global Coordinate System North American Datum of 1983 (GCS NAD83).
+The name of each file is:
+EDGE_GEOCODE_PUBLICSCH_YYYY.<ext>
+EDGE_GEOCODE_PUBLICLEA _YYYY.<ext>
+Where:
+
+SCH = School
+LEA = Local Education Agency
+<ext> = file extension:
+• .shp – The .shp file contains information about feature geometry and encapsulates
+information for all of the vertices needed to construct points or polygons.
+• .dbf – The .dbf file is a table that provides attributes for each feature. The table contains a
+unique record for each feature identified in the .shp file.
+• .shx – The .shx file provides an index that supports the link between feature geometry and
+table attributes.
+• .prj – The .prj file specifies the spatial coordinate system applied to the features. It identifies
+how the features are referenced and centered relative to an ellipsoidal representation
+of the earth.
+• .shp.xml – The .shp.xml file contains metadata about the shapefile.
+• .cpg – The .cpg file defines the character encoding used for the .dbf file.
+
+The geocode shapefiles include metadata that describe various characteristics about data quality,
+purpose, spatial extent, publication date, attribute descriptions, valid field values, contact information,
+and various other features. The metadata file is compatible with a text editor, web browser, and
+common GIS applications, and is provided in Extensible Markup Language (XML) format, the Federal
+Geographic Data Committee’s (FGDC) content standard for digital geospatial metadata.
+
+10
+
+
