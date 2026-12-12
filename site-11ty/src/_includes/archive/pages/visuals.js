@@ -15,7 +15,7 @@ export function visualPages(pages) {
     for (const t of visualTags(ctx, v)) {
       const [, k, b] = t.match(/^\[(\w+):(.+)\]$/);
       const key = k === "SRC" ? `SRC:${b.split(/\s+p\./)[0]}` : `${k}:${b}`;
-      if (!docs.has(key)) docs.set(key, [citeCard(k, b).title, []]);
+      if (!docs.has(key)) docs.set(key, [citeCard(ctx, k, b).title, []]);
       docs.get(key)[1].push(t);
     }
     const sources = [...docs.values()].map(([title, tags]) => `- ${title} ${tags.join(" ")}`);

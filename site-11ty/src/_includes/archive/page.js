@@ -88,14 +88,14 @@ export class Page {
           entries.push({ kind, body, p, pages: [page] });
       }
       const cards = entries.map(({ kind, body, p, pages }) => {
-        const c = citeCard(kind, body);
+        const c = citeCard(ctx, kind, body);
         if (pages.length < 2) return c;
         const list = new Intl.ListFormat("en-GB").format(pages);
         return Object.assign(c, {
           chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
           label: `${shortTitle(c.title)}, pages ${list}`,
           lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
-          pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          pages: pages.map((page) => ({ page, url: citeCard(ctx, "SRC", `${p} p.${page}`).url })),
         });
       });
       const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
