@@ -18,9 +18,9 @@ A draw on the Education Stability Fund's principal needs a three-fifths vote in 
 economic conditions set in the Oregon Constitution (a trigger) or an emergency declared by the governor
 [SRC:legislature/constitution/oregon-constitution.html]. The constitution sets that rule for the principal only and
 treats the fund's investment earnings separately: they are kept in the fund or spent on public education as state law
-provides [SRC:legislature/constitution/oregon-constitution.html]. No draw so far has used the Governor's declaration:
-the first transfer was written into the amendment that created the fund, and for each later draw the Legislature found
-a revenue-forecast or payroll-jobs trigger met [SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.1]
+provides [SRC:legislature/constitution/oregon-constitution.html]. The first transfer from the fund was written into
+the amendment that created it [SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.1]. For each later draw the
+Legislature found a revenue-forecast or payroll-jobs trigger met, so no draw so far has used the Governor's declaration
 [SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.6]
 [SRC:legislature/bills/2009R1_SB5554_enrolled.pdf p.1]
 [SRC:legislature/bills/2010S1_SB5565_enrolled.pdf p.1]
