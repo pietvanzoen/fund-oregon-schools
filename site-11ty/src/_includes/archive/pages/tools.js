@@ -22,6 +22,7 @@ import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
 import { tables } from "../data.js";
+import { ctx } from "../entities.js";
 import { Page } from "../page.js";
 
 export function toolPages(pages) {
@@ -84,7 +85,12 @@ export function toolPages(pages) {
     ],
     ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
   ];
-  const p = new Page("tool:formula-calculator", "/tools/formula-calculator/", "State School Fund formula calculator");
+  const p = new Page(
+    ctx,
+    "tool:formula-calculator",
+    "/tools/formula-calculator/",
+    "State School Fund formula calculator",
+  );
   const smallAdmw = model.districts.reduce((t, d) => t + d.counts.cur.small, 0);
   const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(smallAdmw).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   const form =
@@ -98,7 +104,7 @@ export function toolPages(pages) {
     .join("");
   const bySize = model.districts.map((d) => sizeOf(d.admr));
   const byLocale = model.districts.map((d) => localeOf(d.locale));
-  const unplaced = model.districts.filter((d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
+  const unplaced = model.districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   const groupTable = (id, caption, first, names, of) =>
     `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th><th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">Total change</th><th scope="col">Median per ADMw</th></tr></thead><tbody id="${id}">${groupHtml(groups(base.rows, of, names))}</tbody></table></section>`;
@@ -223,7 +229,7 @@ The tables below show one district's students with extra weight, then work it th
   });
   pages.push(p);
 
-  const t = new Page("tools", "/tools/", "Tools");
+  const t = new Page(ctx, "tools", "/tools/", "Tools");
   t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${esc(p.title)}</a><p>${esc(p.description)}</p></li></ul>`;
   Object.assign(t, {
     sourceFile: "site-11ty/src/_includes/archive/pages/tools.js",

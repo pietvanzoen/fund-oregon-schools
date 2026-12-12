@@ -9,7 +9,7 @@ import { visualTags } from "../visuals/index.js";
 export function visualPages(pages) {
   // Visuals: one page each, with the visual, its text version, its sources and (in the side column) the pages that use it
   for (const v of Object.values(visuals)) {
-    const p = new Page(`visual:${v.id}`, `/visuals/${v.id}/`, v.title);
+    const p = new Page(ctx, `visual:${v.id}`, `/visuals/${v.id}/`, v.title);
     // One line per document, with a chip for each page cited
     const docs = new Map();
     for (const t of visualTags(ctx, v)) {
@@ -27,7 +27,7 @@ export function visualPages(pages) {
     pages.push(p);
   }
   // The list is filled once backlinks are known: each visual under the first page that shows it (see below)
-  const visualsPage = new Page("visuals", "/visuals/", "Charts and diagrams");
+  const visualsPage = new Page(ctx, "visuals", "/visuals/", "Charts and diagrams");
   Object.assign(visualsPage, {
     sourceFile: "analysis/visuals",
     seo: "Charts and diagrams of Oregon school funding",

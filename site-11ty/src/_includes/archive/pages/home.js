@@ -3,7 +3,7 @@
 import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { start, timeline, today, updates } from "../data.js";
-import { entities, FILE_ENTITY, LINKS } from "../entities.js";
+import { ctx, entities, FILE_ENTITY, LINKS } from "../entities.js";
 import { apDate, plain } from "../format.js";
 import { Page, pageMeta } from "../page.js";
 
@@ -13,7 +13,7 @@ const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's fou
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 export function buildHome() {
-  const p = new Page("home", "/", "");
+  const p = new Page(ctx, "home", "/", "");
   const inline = (t) =>
     p
       .render(t, "START.md")
@@ -103,6 +103,6 @@ export function buildHome() {
     `<section class="home-sec" aria-labelledby="reference"><h2 id="reference">Look things up</h2><ul class="look-up">${refs.join("")}</ul></section>`;
   p.html = scrollTables(p.html, p.title);
   p.hero = hero;
-  p.meta = pageMeta(["analysis/START.md"]);
+  p.meta = pageMeta(ctx, ["analysis/START.md"]);
   return p;
 }
