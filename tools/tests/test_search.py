@@ -54,6 +54,25 @@ class Search(ArchiveTest):
         assert [h["cite"] for h in hits if "VID" in h["cite"]] == ["[VID:legislature/video/h@1:02:09]"], hits
         assert "bold" in hits[0]["snippet"] and "funding" in hits[0]["snippet"], hits
 
+    def test_long_document_doesnt_crowd_out_others(self):
+        # a document with more matching pages than one read of the index still leaves room for the next one
+        self.write("sources/gov/long.pdf.txt", "\f".join(["zebra"] * 120))
+        self.write("sources/gov/short.html.txt", "zebra and more words so it ranks below")
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "src", "--json").stdout)
+        assert {h["cite"].split(" p.")[0].rstrip("]") for h in hits} >= {"[SRC:gov/long.pdf", "[SRC:gov/short.html"}, (
+            hits
+        )
+
+    def test_transcript_edge_cases(self):
+        # a transcript with no timed lines doesn't break the index; --raw still cites the matching line
+        self.write("sources/legislature/video/empty.mp4.txt", "no timestamps here\n")
+        lines = ["good morning", "the agenda", "public comment", "the reserve fund is low", "thanks", "adjourn"]
+        self.write("sources/legislature/video/r.mp4.txt", "".join(f"0:00:0{i} {t}\n" for i, t in enumerate(lines)))
+        r = self.run_tool("search.py", "--raw", "reserve AND fund", "--json")
+        assert r.returncode == 0, r.stderr
+        hit = next(h for h in json.loads(r.stdout) if "VID" in h["cite"])
+        assert hit["cite"] == "[VID:legislature/video/r@0:00:03]" and hit["also"] == [], hit
+
     def test_grouped_by_document(self):
         # pages of one document are one result, so 15 results are 15 documents; the other pages are listed
         self.write("sources/gov/b.pdf.txt", "zebra one\fnothing\fzebra two\fzebra three")

@@ -16,8 +16,8 @@ item), derived (our calculations, cited as [DER:...]) and summary (front matter:
     python3 tools/search.py "budget" --kind quote --person Kotek
     python3 tools/search.py --raw '"Education Stability Fund" AND emergency' --json
 
-Hits are grouped by document: each result is a document's best page, with its other matching pages listed after
-"also", so 15 results are 15 documents. Machine transcripts of audio/video (<file>.txt) are indexed in overlapping
+Archived documents (src) are grouped: each result is a document's best page, with up to 8 of its other matching
+pages listed after "also"; other kinds are one result per row. Machine transcripts of audio/video (<file>.txt) are indexed in overlapping
 runs of lines, so a sentence split across lines is found; a hit is cited at the line with most of the query's words,
 as [VID:<path>@H:MM:SS].
 The index lives in .cache/search.sqlite and rebuilds itself when any file is newer than it.
@@ -144,6 +144,8 @@ def build():
             if rel.lower().endswith(MEDIA):  # transcript: runs of "H:MM:SS text" lines, cited as VID
                 lines = [ln.strip().partition(" ")[::2] for ln in open(full, encoding="utf-8", errors="replace")]
                 lines = [(ts, said) for ts, said in lines if re.fullmatch(r"\d+:\d\d:\d\d", ts)]
+                if not lines:
+                    continue
                 for i in range(0, max(len(lines) - WINDOW // 2, 1), WINDOW // 2):
                     run = lines[i : i + WINDOW]
                     rows.append(
@@ -240,13 +242,14 @@ def find(con, query, kinds=None, person=None, n=15, raw=False):
     if person:
         sql += " AND person LIKE ?"
         params.append(f"%{person}%")
-    sql += " ORDER BY rank LIMIT ?"
-    ts = [query] if raw else terms(query)
+    sql += " ORDER BY rank LIMIT ? OFFSET ?"
+    # in raw mode, best_line scores the query's words; FTS5 operators aren't words on the line
+    ts = [w for w in re.findall(r"\w+", query) if w not in ("AND", "OR", "NOT", "NEAR")] if raw else terms(query)
     if not ts:
         return []
     groups, seen = {}, set()  # documents in rank order; rowids already read (quotes and pages can share a cite)
     for match in [query] if raw else (" AND ".join(ts), " OR ".join(ts)):
-        for rowid, kind, cite, pers, date, snip, lines in con.execute(sql, [match, *params, n * 5]):
+        for rowid, kind, cite, pers, date, snip, lines in rows(con, sql, [match, *params], n, groups):
             if rowid in seen:
                 continue
             seen.add(rowid)
@@ -263,6 +266,18 @@ def find(con, query, kinds=None, person=None, n=15, raw=False):
         if len(groups) >= n:
             break
     return [tuple(g) for g in list(groups.values())[:n]]
+
+
+def rows(con, sql, params, n, groups):
+    """The rows of one pass, read a page at a time until n documents are grouped (one long document can match
+    hundreds of pages) or the matches run out."""
+    offset = 0
+    while len(groups) < n:
+        page = con.execute(sql, [*params, n * 5, offset]).fetchall()
+        yield from page
+        if len(page) < n * 5:
+            return
+        offset += len(page)
 
 
 def connect():

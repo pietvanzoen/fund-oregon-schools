@@ -40,8 +40,8 @@ period or the figure ranks better than one or two words. `--raw` takes FTS5 synt
 archive lacks it, then `grep -ril` over `sources/` for an exact string (tables with no headers, such as Census
 files, only match exact names).
 
-Results are grouped by document: each is a document's best page, and `(also p.7, p.12)` lists its other matching
-pages (or transcript times), so check those before opening another document. A transcript hit is cited at the line
+Archived documents (`src`) are grouped: each result is a document's best page, and `(also p.7, p.12)` lists up to 8
+of its other matching pages (or transcript times), so check those before opening another document. A transcript hit is cited at the line
 with most of your words; read around it with `doc.py <path> --grep <word> -C 5`, since the answer often comes a few
 lines after the question.
 

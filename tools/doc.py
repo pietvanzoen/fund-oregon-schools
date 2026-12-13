@@ -80,7 +80,10 @@ def main():
     else:
         if not 1 <= a.page <= len(pages):
             sys.exit(f"{rel} has {len(pages)} pages")
-        print(f"[SRC:{rel} p.{a.page}]\n")
+        if rel.lower().endswith(MEDIA):
+            print(f"[VID:{os.path.splitext(rel)[0]}@H:MM:SS] (cite the line's time)\n")
+        else:
+            print(f"[SRC:{rel}{f' p.{a.page}' if rel.lower().endswith('.pdf') else ''}]\n")
         print(pages[a.page - 1])
 
 

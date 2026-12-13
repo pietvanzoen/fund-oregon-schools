@@ -14,18 +14,19 @@ archived file, so agents who found the right hit couldn't read the answer.
 ## Decision
 - Transcripts are indexed in overlapping runs of 6 lines (step 3). A hit is cited at the run's line with most of the
   query's terms, so citations stay `[VID:<path>@H:MM:SS]` of one line.
-- `find()` groups hits by document: each result is the best page, with up to 8 other matching pages or times
-  listed as `also`, so 15 results are 15 documents.
+- `find()` groups archived-document (`src`) hits by document: each result is the best page, with up to 8 other
+  matching pages or times listed as `also`, and it reads further down the ranking until it has n documents (one long
+  document can match hundreds of pages). Other kinds stay one result per row.
 - `doc.py` opens `.txt` originals and transcripts without archived media, cites transcript lines as VID, and
   `-C N` shows lines around each `--grep` match.
 - The eval counts a result as a hit when its page or one of its `also` pages is gold, and treats each transcript
   line as a page.
 
 ## Results
-Eval (doc@15): questions 93.0% to 96.5%, paraphrase 80.7% to 82.2%, typed 52.0% to 61.9%. P@15 now counts `also`
+Eval (doc@15): questions 93.0% to 96.5%, paraphrase 80.7% to 82.2%, typed 52.2% to 65.0%. P@15 now counts `also`
 pages, so it isn't comparable with #432's numbers. Agent test, same 25 questions: search 24, 23, 22 valid (mean 23.0,
 75 calls a run) against grep 22, 22, 23 (mean 22.3, 86 calls). Before `doc.py` could open transcripts: 20, 22, 23.
-Details: `tools/tests/search_eval/AB.md`.
+The agent test ran before results read past the first 75 rows, which only adds documents. Details: `tools/tests/search_eval/AB.md`.
 
 ## Options weighed
 - **Rank transcript lines higher (a kind boost)**: tunes one corpus against the others and still misses split
