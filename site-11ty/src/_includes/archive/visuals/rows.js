@@ -1,0 +1,115 @@
+// What the visual renderers share: row lookups, filled text, figures and flow/condition helpers.
+
+import { esc } from "../../../assets/html.js";
+import { entities, FILE_ENTITY } from "../entities.js";
+import { money, plain, thousands } from "../format.js";
+import { dataRows, derived } from "../load.js";
+
+// A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation.
+// A bar may name its own `column` (adr/20261204-1511-per-bar-column.md); otherwise the visual's is used
+export function rowOf(v, ref, column = v.column) {
+  const der = ref.startsWith("derived/");
+  const r = der ? derived[ref.slice(8)] : dataRows[ref];
+  if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
+  return der
+    ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
+    : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit
+}
+// A bar's row: the row its `ref` points to, or, for a stacked bar with no `ref`, the sum of its parts' rows, used only to size the bar and never shown (adr/20261204-0600-stacked-bar-parts.md)
+export function barRow(v, b) {
+  if (b.ref) return rowOf(v, b.ref, b.column);
+  const vals = b.parts.map((x) => rowOf(v, x.ref, x.column ?? b.column).value);
+  const dec = Math.max(...vals.map((x) => (String(x).split(".")[1] || "").length));
+  return { value: vals.reduce((a, x) => a + Number(x), 0).toFixed(dec), unit: v.unit };
+}
+
+// A Markdown link in a visual's text, [text](topics/<file>.md#anchor), as a link to that file's page. The visual is
+// spliced into a page as HTML, so Page.render's own link handling doesn't reach it
+export const vizLinks = (s) =>
+  s.replace(/\[([^\]]+)\]\(([\w./-]+\.md)(#[\w-]+)?\)/g, (_, text, ref, hash = "") => {
+    if (!FILE_ENTITY[ref]) throw new Error(`a visual links to ${ref}, which has no page`);
+    return `<a href="${entities[FILE_ENTITY[ref]].url}${hash}">${text}</a>`;
+  });
+export const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
+// {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
+export const fill = (v, text) =>
+  (text || "").replace(REF_RE, (_, ref) => {
+    const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
+    return money(rowOf(v, row, column));
+  });
+// A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
+// the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
+// a negative figure gets a minus sign before the $ (−$41.75)
+export const STEP_REF = /\{((?:data|derived)\/[^}|:]+)(?::([\w-]+))?(?:\|([^}]*))?\}/g;
+export function figure(r, spec = "") {
+  const m = spec.match(/^([M#]?)(\d?)$/);
+  if (!m) throw new Error(`bad display spec |${spec}`);
+  const [, mode, d] = m;
+  const n = Number(r.value);
+  const abs =
+    mode === "M" ? (Math.abs(n) / 1e6).toFixed(d || 2) : d ? Math.abs(n).toFixed(d) : String(r.value).replace(/^-/, "");
+  const s = `${n < 0 ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
+  if (mode === "M" || r.unit === "$M") return `${s} million`;
+  if (mode === "#" || !r.unit || r.unit === "$") return s;
+  return r.unit === "%" ? `${s}%` : `${s} ${r.unit}`;
+}
+export const stepRefs = (text) => [...(text || "").matchAll(STEP_REF)];
+export const fillStep = (v, text) =>
+  (text || "").replace(STEP_REF, (_, ref, column, spec) => figure(rowOf(v, ref, column || "value"), spec));
+// Every text in a step, and the rows its bar points to
+export const stepTexts = (st) => [
+  ...st.equation,
+  ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])]),
+  ...(st.notes || []),
+  st.bar?.label || "",
+];
+// A flow's groups (containers) and boxes, in reading order: rows top to bottom, groups left to right
+export const flowGroups = (v) => (v.rows || []).flatMap((r) => r.groups);
+export const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
+// A conditions visual's boxes (adr/20261212-0739-conditions-visuals.md) and the rows its seat grids read
+export const condBoxes = (v) => (v.kind === "conditions" ? v.groups : []).flatMap((g) => g.boxes);
+export const condSeatRows = (v, b) =>
+  b.seats ? [b.seats.total, b.seats.needed].map((ref) => rowOf(v, ref, "members")) : [];
+export const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
+
+// A flow's text version, generated from the same file so it can't disagree with the picture
+export function visualText(v) {
+  const li = (items) => `<ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  if (v.kind === "conditions") {
+    const open = (x) => (x.open ? ` (not yet confirmed: ${esc(x.open)})` : "");
+    const box = (b) =>
+      `${esc(b.label)}${b.seats ? ` (${esc(condSeatLine(condSeats(v, b)))})` : ""}${open(b)}` +
+      (b.items ? `. One of: ${b.items.map((i) => esc(i.label) + open(i)).join("; ")}` : "") +
+      (b.note ? `. ${esc(b.note.label)}` : "");
+    return li([
+      ...v.groups.map((g) => `${g.mode === "all" ? "All of these" : "At least one of these"}:${li(g.boxes.map(box))}`),
+      ...(v.result ? [`Result: ${esc(v.result.label)}${open(v.result)}`] : []),
+    ]);
+  }
+  const notes = v.notes?.length ? `<p>Notes:</p>${li(v.notes.map((n) => esc(plain(fill(v, n)))))}` : "";
+  const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
+  return (
+    li(
+      flowGroups(v).map(
+        (g) =>
+          `<strong>${esc(g.name)}</strong>` +
+          li(
+            g.boxes.map((b) => {
+              const to = v.arrows
+                .filter((a) => a.from === b.id)
+                .map((a) => `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}`);
+              return `${esc(b.label)}${b.open ? ` (not yet confirmed: ${esc(b.open)})` : ""}${to.length ? li(to) : ""}`;
+            }),
+          ),
+      ),
+    ) + notes
+  );
+}
+
+export const lineRows = (v, s) => s.points.map((ref) => (ref ? rowOf(v, ref, s.column) : null));
+
+export const condSeats = (v, b) => {
+  const [total, needed] = condSeatRows(v, b).map((r) => Number(r.value));
+  return { total, needed, chamber: dataRows[b.seats.total].chamber };
+};
+export const condSeatLine = (s) => `${s.needed} of ${s.total} members, if every seat is filled`;
