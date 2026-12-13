@@ -2,7 +2,7 @@
 
 import path from "node:path";
 import { BLOB } from "../site.js";
-import { derived, news, srcInfo } from "./load.js";
+import { derived, news, srcInfo } from "./data.js";
 
 // A card for one citation chip; built per chip because the page number differs
 export function citeCard(kind, body) {

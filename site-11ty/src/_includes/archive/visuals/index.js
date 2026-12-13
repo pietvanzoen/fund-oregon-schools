@@ -1,8 +1,8 @@
 // Every citation a visual rests on, and the dispatcher to each visual's renderer.
 
 import { esc } from "../../../assets/html.js";
+import { visuals } from "../data.js";
 import { DIAGRAMS } from "../entities.js";
-import { visuals } from "../load.js";
 import { barsHtml } from "./bars.js";
 import { conditionsHtml } from "./conditions.js";
 import { flowSteps, flowSvg } from "./flow.js";

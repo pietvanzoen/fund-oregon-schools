@@ -11,12 +11,15 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   generated person pages (a stub for everyone in `people.csv` without a profile), the decision tables from the
   decision CSVs, and the list pages (numbers, quotes, promises, timeline, sources, What's new, questions, glossary).
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
-  `load.js` reads the files, `format.js` formats dates and numbers, `entities.js` registers everything that gets a
+  `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
+  the clock, `data.js` indexes what it returns, `format.js` formats dates and numbers, `entities.js` registers everything that gets a
   card (and `LINKS`, the files with a page of their own), `cite.js` builds citation cards, `visuals/` draws each kind
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
   `src/assets/html.js` holds the HTML escaping and table wrappers. #433 is turning these into a tested functional
   core behind `load.js` (`adr/20261212-2130-site-build-functional-core.md`).
+- `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
+  page without a description; `make test` runs it (after `npm ci`).
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js`), then Pagefind indexes

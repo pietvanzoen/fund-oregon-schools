@@ -14,6 +14,15 @@ jobs:
         with:
           fetch-depth: 0  # history, so the PR's changes can be diffed against its base branch
           filter: blob:none  # but no old file contents: sources/ holds large PDFs
+      # make test runs the site build's tests, which import the site's dependencies
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site-11ty/package-lock.json
+      - name: Install site dependencies
+        working-directory: site-11ty
+        run: npm ci
       # the same targets as `make check` (Makefile), one step each so a failure names its check
       - name: Citations and data files
         run: make citations

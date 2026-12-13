@@ -1,8 +1,8 @@
 // The topic pages and the /topics/ list.
 
 import { esc } from "../../../assets/html.js";
+import { topicFiles } from "../data.js";
 import { entities, TOPIC_GROUPS, topicOrder } from "../entities.js";
-import { topicFiles } from "../load.js";
 import { numberTiles, Page } from "../page.js";
 
 export function topicPages(pages) {

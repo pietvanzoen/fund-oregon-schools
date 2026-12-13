@@ -1,8 +1,8 @@
 // The guide pages and the /guides/ list.
 
 import { esc } from "../../../assets/html.js";
+import { guideFiles } from "../data.js";
 import { entities } from "../entities.js";
-import { guideFiles } from "../load.js";
 import { Page } from "../page.js";
 
 export function guidePages(pages) {

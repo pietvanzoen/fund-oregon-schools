@@ -1,7 +1,7 @@
 // The visual pages and the shell of the /visuals/ list (finish.js fills its body).
 
 import { citeCard } from "../cite.js";
-import { visuals } from "../load.js";
+import { visuals } from "../data.js";
 import { Page } from "../page.js";
 import { visualTags } from "../visuals/index.js";
 

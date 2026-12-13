@@ -3,9 +3,9 @@
 import { esc, scrollTables } from "../../assets/html.js";
 import { icon } from "../icons.js";
 import { REPO } from "../site.js";
+import { start, visuals } from "./data.js";
 import { entities, termCard, termTitle, topicOrder } from "./entities.js";
 import { slug, termSlug } from "./format.js";
-import { read, visuals } from "./load.js";
 import { pageIcon, pageMeta } from "./page.js";
 
 // List pages long enough to need the "On this page" box that topics and guides have
@@ -25,7 +25,7 @@ export function finish(pages) {
   for (const p of pages) p.backlinks = [];
   for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
   // The home page is built last, from START.md, so its visuals are found here
-  for (const [, id] of read("analysis/START.md").matchAll(/<!-- site: visual ([\w-]+) -->/g))
+  for (const [, id] of start.matchAll(/<!-- site: visual ([\w-]+) -->/g))
     byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });
   // Charts and diagrams, grouped under the first page that shows or links to each: topics in list order, then guides, then other pages
   {
