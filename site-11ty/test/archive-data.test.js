@@ -118,6 +118,10 @@ describe("registry", () => {
       run({ "o.md": fm("How much"), "p.md": fm("How much", "o"), "x.md": fm("How much", "p") }),
       /topics\/x\.md: parent p is itself a part page/,
     );
+    const ord = (order, parent) => ({ data: { group: "How much", order, parent }, content: "# T\n" });
+    assert.throws(run({ "x.md": ord(0) }), /topics\/x\.md: order 0 isn't a whole number from 1/);
+    assert.throws(run({ "x.md": ord("1.5") }), /order 1\.5 isn't a whole number from 1/);
+    assert.throws(run({ "o.md": ord(1), "x.md": ord(2, "o") }), /topics\/x\.md: a part page has no `order`/);
     assert.throws(
       run({ "o.md": fm("How much"), "x.md": fm("What it buys", "o") }),
       /topics\/x\.md: group What it buys isn't its parent's \(How much\)/,

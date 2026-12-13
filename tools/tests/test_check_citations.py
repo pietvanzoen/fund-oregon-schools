@@ -140,7 +140,7 @@ class CheckCitations(ArchiveTest):
         assert "lost.md: parent nope isn't a topic" in out, out
         assert "moved.md: group What it buys isn't its parent's (How much)" in out, out
         assert "ordered.md: a part page has no `order`" in out, out
-        assert "words.md: order first isn't a whole number" in out, out
+        assert "words.md: order first isn't a whole number from 1" in out, out
 
     def test_derived_figures(self):
         # derived figures, DER tags, topic sections, the "our sum" rule outside topics/ and the number warning

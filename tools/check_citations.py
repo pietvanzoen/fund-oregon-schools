@@ -886,8 +886,8 @@ def check_topic_parents(topic_meta, errors):
     with no parent of its own, in the same group; only overview pages take an `order` on the topic list."""
     for rel, meta in topic_meta.values():
         parent = meta.get("parent")
-        if "order" in meta and not str(meta["order"]).isdigit():
-            errors.append(f"{rel}: order {meta['order']} isn't a whole number")
+        if "order" in meta and not re.fullmatch(r"[1-9]\d*", str(meta["order"])):
+            errors.append(f"{rel}: order {meta['order']} isn't a whole number from 1")
         if parent is None:
             continue
         if "order" in meta:

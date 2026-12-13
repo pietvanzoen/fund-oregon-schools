@@ -18,7 +18,7 @@ export function topicPages(ctx, pages) {
       p.crumbs = [
         ["Home", "/"],
         ["Topics", "/topics/"],
-        [up.title, up.url],
+        [up.seo || up.title, up.url],
       ];
     pages.push(p);
   }

@@ -21,7 +21,7 @@ const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
 
 // Topics are grouped by the home page's three questions, from each topic's `group` front matter
 export const TOPIC_GROUPS = {
-  "How much": "The State School Fund against the state's own estimates of need.",
+  "How much": "Where school money comes from, what the state budgets and what schools need.",
   "How it's shared": "The funding formula, its weights and caps.",
   "What it buys": "Results, outcome targets and accountability.",
 };
@@ -89,7 +89,7 @@ export function registry({ people, topics, topicFiles, guides, guideFiles, gloss
       group: String(data.group || "").trim(),
       // An overview page covers a whole system; a part page names it in `parent` (adr/20261213-2348-overview-and-part-topic-pages.md)
       parent: data.parent ? `topic:${String(data.parent).trim()}` : "",
-      order: Number(data.order) || Infinity,
+      order: data.order ?? "",
     };
   }
   for (const f of topicFiles)
@@ -103,7 +103,9 @@ export function registry({ people, topics, topicFiles, guides, guideFiles, gloss
     const fail = (why) => {
       throw new Error(`topics/${f}: ${why}`);
     };
+    if (e.order !== "" && !/^[1-9]\d*$/.test(String(e.order))) fail(`order ${e.order} isn't a whole number from 1`);
     if (!e.parent) continue;
+    if (e.order !== "") fail("a part page has no `order`; it's listed under its parent by title");
     if (!up) fail(`parent ${e.parent.slice(6)} isn't a topic`);
     if (up.parent) fail(`parent ${e.parent.slice(6)} is itself a part page`);
     if (up.group !== e.group) fail(`group ${e.group} isn't its parent's (${up.group})`);
@@ -116,7 +118,9 @@ export function registry({ people, topics, topicFiles, guides, guideFiles, gloss
   const topicOrder = Object.keys(TOPIC_GROUPS).flatMap((g) =>
     ids
       .filter((id) => entities[id].group === g && !entities[id].parent)
-      .sort((a, b) => entities[a].order - entities[b].order || byTitle(a, b))
+      .sort(
+        (a, b) => (Number(entities[a].order) || Infinity) - (Number(entities[b].order) || Infinity) || byTitle(a, b),
+      )
       .flatMap((o) => [o, ...ids.filter((id) => entities[id].parent === o).sort(byTitle)]),
   );
   // Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)

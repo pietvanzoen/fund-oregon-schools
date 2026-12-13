@@ -34,7 +34,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      two or three plain sentences, about 35 words, at most 25 a sentence (`STYLE.md`, "In short"); a `description` for search results and link previews
      (one plain sentence, at most 160 characters); a `title` when the H1 is over 55 characters (the browser tab
      and search results; at most 55); and a `group`, the question it sits under on the site's topic list: `How much`,
-     `How it's shared` or `What it buys` (`adr/20261210-2250-list-pages-grouped-and-jump-links.md`). A part page also names its overview page in `parent` (same group; the overview has no parent of its own), and an overview page may set `order`, a whole number, for its place in its group on the topic list (`adr/20261213-2348-overview-and-part-topic-pages.md`). `tools/check_citations.py` enforces all four, both lengths, a summary's sentence count and length, the group's value, and `parent` and `order`. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
+     `How it's shared` or `What it buys` (`adr/20261210-2250-list-pages-grouped-and-jump-links.md`). A part page also names its overview page in `parent` (same group; the overview has no parent of its own), and an overview page may set `order`, a whole number, for its place in its group on the topic list (`adr/20261213-2348-overview-and-part-topic-pages.md`). `tools/check_citations.py` and the site build enforce the required keys, both lengths, a summary's sentence count and length, the group's value, and `parent` and `order`. Person profiles (`analysis/people/<id>.md`) hold a `description` and may hold
      a `title`; people keep factual cards from `people.csv`, never a summary. Guides (`analysis/guides/<slug>.md`) hold
      a `summary`, a `description`, an optional `title` and `topics`, the ordered list of topics whose pages their steps
      are built from (below). Write each text as `key: >` with indented
@@ -148,7 +148,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
-- `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long) in front matter, then the three sections; each is published on the website automatically
+- `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long; `parent` on a part page, `order` optionally on an overview page) in front matter, then the three sections; each is published on the website automatically
 - `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition
