@@ -30,7 +30,7 @@ certification, which matches school records with families on food assistance or 
 migrant student counts [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx].
 
 By our estimate, the department's March 2026 identified student percentages imply 220,605 identified students in the
-districts we could compare [DER:poverty_count/dc_estimate_2026]. Those districts hold 95.5% of the statewide count of
+districts our analysis could compare [DER:poverty_count/dc_estimate_2026]. Those districts hold 95.5% of the statewide count of
 resident students [DER:poverty_count/coverage_2026]. That is 162,351 more than the formula counts there
 [DER:poverty_count/gap_2026], so the formula counts 26.4% of them [DER:poverty_count/recognized_2026]. Our estimate
 applies each district's percentage to its 2025-26 resident count less its online charter students, and uses the
@@ -101,7 +101,7 @@ doesn't count is a larger number of students.
 
 Of the 10 districts Salem-Keizer lists as most undercounted, 8 sponsor an online charter school, by our reading of
 its list [DER:poverty_count/sk_top10_virtual_sponsors]. The paper cuts off one district's name as "Harney County S"
-[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. We read it as
+[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. Our reading is
 Harney County SD 4; if it is Harney County SD 3, which sponsors no online charter, the count is seven, and the share
 below changes. Online charter students made up 86.6% of those eight
 districts' 2025-26 resident count [DER:poverty_count/sk_top10_virtual_admr_share]. The rule caps the ratio of
@@ -120,7 +120,7 @@ With no new money, counting identified students would move money between distric
 share of the formula would grow. Salem-Keizer's model of adding direct certification to the Census data for 2023-24
 finds 96 districts would lose and 77 would gain
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. Our estimate, which
-swaps the count outright with the March 2026 percentages, finds 88 of the districts we compared losing
+swaps the count outright with the March 2026 percentages, finds 88 of the districts compared losing
 [DER:poverty_count/reshuffle_losers] and 82 gaining [DER:poverty_count/reshuffle_gainers]. It leaves out the
 statute's provision that funds the greater of a district's current or prior-year weighted count
 [SRC:legislature/ors/ors327.html] and the teacher-experience adjustment. The department's own run shows Salem-Keizer gaining about $2.77
