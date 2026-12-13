@@ -275,7 +275,7 @@ out += [
         "Virtual charter students' share of those sponsors' 2025-26 resident count",
         "sum of virtual charters' admr_2025_26 / sum of sponsors' admr_2025_26",
         f"{SSF}; {VC}",
-        "the paper's cut-off 'Harney County S' row read as Harney County SD 4; the count is 7 if it is SD 3, which sponsors no online charter",
+        "the paper's cut-off 'Harney County S' row read as Harney County SD 4; if it is SD 3, which sponsors no online charter; the share is then over seven districts, not eight",
     ),
 ]
 
