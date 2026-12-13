@@ -16,7 +16,10 @@ item), derived (our calculations, cited as [DER:...]) and summary (front matter:
     python3 tools/search.py "budget" --kind quote --person Kotek
     python3 tools/search.py --raw '"Education Stability Fund" AND emergency' --json
 
-Machine transcripts of audio/video (<file>.txt) come back one line per hit, as [VID:<path>@H:MM:SS].
+Hits are grouped by document: each result is a document's best page, with its other matching pages listed after
+"also", so 15 results are 15 documents. Machine transcripts of audio/video (<file>.txt) are indexed in overlapping
+runs of lines, so a sentence split across lines is found; a hit is cited at the line with most of the query's words,
+as [VID:<path>@H:MM:SS].
 The index lives in .cache/search.sqlite and rebuilds itself when any file is newer than it.
 """
 
@@ -117,7 +120,10 @@ def build():
     if os.path.exists(DB):
         os.remove(DB)
     con = sqlite3.connect(DB)
-    con.execute("CREATE VIRTUAL TABLE docs USING fts5(kind, cite, person, date, body, tokenize='porter unicode61')")
+    con.execute(
+        "CREATE VIRTUAL TABLE docs USING fts5(kind, cite, person, date, body, lines UNINDEXED,"
+        " tokenize='porter unicode61')"
+    )
     rows = []
     # archived source text, one row per page
     for dirpath, _, files in os.walk(SOURCES):
@@ -135,12 +141,21 @@ def build():
                 if os.path.exists(full + ".txt"):
                     continue  # its extracted text (x.txt.txt) is indexed instead
                 rel = os.path.relpath(full, SOURCES)
-            if rel.lower().endswith(MEDIA):  # transcript: one row per "H:MM:SS text" line, cited as VID
-                # shortcut: a phrase split across two transcript lines isn't found; index runs of lines if that bites
-                for line in open(full, encoding="utf-8", errors="replace"):
-                    ts, _, said = line.strip().partition(" ")
-                    if re.fullmatch(r"\d+:\d\d:\d\d", ts):
-                        rows.append(("src", f"[VID:{os.path.splitext(rel)[0]}@{ts}]", "", "", said))
+            if rel.lower().endswith(MEDIA):  # transcript: runs of "H:MM:SS text" lines, cited as VID
+                lines = [ln.strip().partition(" ")[::2] for ln in open(full, encoding="utf-8", errors="replace")]
+                lines = [(ts, said) for ts, said in lines if re.fullmatch(r"\d+:\d\d:\d\d", ts)]
+                for i in range(0, max(len(lines) - WINDOW // 2, 1), WINDOW // 2):
+                    run = lines[i : i + WINDOW]
+                    rows.append(
+                        (
+                            "src",
+                            f"[VID:{os.path.splitext(rel)[0]}@{run[0][0]}]",
+                            "",
+                            "",
+                            " ".join(said for _, said in run),
+                            json.dumps(run),
+                        )
+                    )
                 continue
             pages = open(full, encoding="utf-8", errors="replace").read().split("\f")
             is_pdf = rel.lower().endswith(".pdf")
@@ -165,9 +180,30 @@ def build():
             if f.endswith((".md", ".csv")) or dirpath.endswith("visuals") and f.endswith(".json"):
                 full = os.path.join(dirpath, f)
                 rows += analysis_rows(os.path.relpath(full, ROOT), open(full, encoding="utf-8").read())
-    con.executemany("INSERT INTO docs VALUES (?,?,?,?,?)", rows)
+    con.executemany("INSERT INTO docs VALUES (?,?,?,?,?,?)", [r if len(r) == 6 else (*r, "") for r in rows])
     con.commit()
     return con
+
+
+WINDOW = 6  # transcript lines per row; rows overlap by half
+ALSO = 8  # other pages or lines listed per document
+
+
+def best_line(run, ts):
+    """The transcript line with most of the query's terms (as stems: a term's words cut to 5 letters), and its
+    neighbours as the snippet."""
+    stems = [[w[:5] for w in re.findall(r"\w+", t.lower())] for t in ts]
+
+    def score(said):
+        words = re.findall(r"\w+", said.lower())
+        return sum(all(any(w.startswith(s) for w in words) for s in t) for t in stems)
+
+    i = max(range(len(run)), key=lambda k: score(run[k][1]))
+    return run[i][0], " ".join(said for _, said in run[max(i - 1, 0) : i + 2])
+
+
+def doc_key(cite):
+    return re.sub(r"( p\.\d+|@[\d:]+)\]$", "]", cite)
 
 
 # words that say little about which page answers a question; dropped unless the query has nothing else
@@ -189,10 +225,14 @@ def terms(query):
 
 
 def find(con, query, kinds=None, person=None, n=15, raw=False):
-    """The hits for a query, best first: (kind, cite, person, date, snippet) rows. By default pages with every word
-    come first and pages with some of them fill the rest; raw=True passes FTS5 syntax through, and raises
-    sqlite3.OperationalError on a query FTS5 can't parse."""
-    sql = "SELECT kind, cite, person, date, snippet(docs, 4, '«', '»', ' … ', 24) FROM docs WHERE docs MATCH ?"
+    """The hits for a query, best first: (kind, cite, person, date, snippet, also) rows, one per document, where also
+    lists the document's other matching pages or lines. By default pages with every word come first and pages with
+    some of them fill the rest; raw=True passes FTS5 syntax through, and raises sqlite3.OperationalError on a query
+    FTS5 can't parse."""
+    sql = (
+        "SELECT rowid, kind, cite, person, date, snippet(docs, 4, '«', '»', ' … ', 24), lines FROM docs"
+        " WHERE docs MATCH ?"
+    )
     params = []
     if kinds:
         sql += f" AND kind IN ({','.join('?' * len(kinds))})"
@@ -201,19 +241,28 @@ def find(con, query, kinds=None, person=None, n=15, raw=False):
         sql += " AND person LIKE ?"
         params.append(f"%{person}%")
     sql += " ORDER BY rank LIMIT ?"
-    if raw:
-        return con.execute(sql, [query, *params, n]).fetchall()
-    ts = terms(query)
+    ts = [query] if raw else terms(query)
     if not ts:
         return []
-    hits = {}  # by rowid: quotes and transcript lines can share a cite
-    sql = sql.replace("SELECT ", "SELECT rowid, ", 1)
-    for match in (" AND ".join(ts), " OR ".join(ts)):
-        for row in con.execute(sql, [match, *params, n]):
-            hits.setdefault(row[0], row[1:])
-        if len(hits) >= n:
+    groups, seen = {}, set()  # documents in rank order; rowids already read (quotes and pages can share a cite)
+    for match in [query] if raw else (" AND ".join(ts), " OR ".join(ts)):
+        for rowid, kind, cite, pers, date, snip, lines in con.execute(sql, [match, *params, n * 5]):
+            if rowid in seen:
+                continue
+            seen.add(rowid)
+            if lines:  # a run of transcript lines: cite the line that matches best
+                at, snip = best_line(json.loads(lines), ts)
+                cite = re.sub(r"@[\d:]+\]$", f"@{at}]", cite)
+            key = doc_key(cite) if kind == "src" else (kind, rowid)
+            if key not in groups:
+                groups[key] = [kind, cite, pers, date, snip, []]
+            elif cite != groups[key][1]:
+                part = re.search(r"( p\.\d+|@[\d:]+)\]$", cite).group(1).strip(" @")
+                if part not in groups[key][5] and len(groups[key][5]) < ALSO:
+                    groups[key][5].append(part)
+        if len(groups) >= n:
             break
-    return list(hits.values())[:n]
+    return [tuple(g) for g in list(groups.values())[:n]]
 
 
 def connect():
@@ -243,10 +292,10 @@ def main():
         sys.exit(f"bad query: {e}\n(--raw takes FTS5 syntax; run it without --raw to search the words as typed)")
     log(entry | {"hits": len(res)})
     if a.json:
-        print(json.dumps([dict(zip(["kind", "cite", "person", "date", "snippet"], r)) for r in res], indent=1))
+        print(json.dumps([dict(zip(["kind", "cite", "person", "date", "snippet", "also"], r)) for r in res], indent=1))
         return
-    for kind, cite, person, date, snip in res:
-        meta = " ".join(x for x in (date, person) if x)
+    for kind, cite, person, date, snip, also in res:
+        meta = " ".join(x for x in (date, person, f"(also {', '.join(also)})" if also else "") if x)
         print(f"{kind:8} {cite} {meta}\n         {' '.join(snip.split())}\n")
     if not res:
         print("no matches: try fewer or other words (an official name, a bill number, a figure)")

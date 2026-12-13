@@ -45,6 +45,25 @@ class Search(ArchiveTest):
         r = self.run_tool("search.py", "bold", "--kind", "src")
         assert "[VID:legislature/video/h@1:02:05]" in r.stdout and "@0:00:02" not in r.stdout, r.stdout
         assert self.run_tool("search.py", "verify").stdout.startswith("no matches")
+        # a phrase split across lines is found, cited at the line with most of its words, once
+        self.write(
+            "sources/legislature/video/h.mp4.txt",
+            "0:00:02 Good morning.\n1:02:05 We have to be bold\n1:02:09 on school funding.\n1:02:15 Thank you.\n",
+        )
+        hits = json.loads(self.run_tool("search.py", "bold school funding", "--kind", "src", "--json").stdout)
+        assert [h["cite"] for h in hits if "VID" in h["cite"]] == ["[VID:legislature/video/h@1:02:09]"], hits
+        assert "bold" in hits[0]["snippet"] and "funding" in hits[0]["snippet"], hits
+
+    def test_grouped_by_document(self):
+        # pages of one document are one result, so 15 results are 15 documents; the other pages are listed
+        self.write("sources/gov/b.pdf.txt", "zebra one\fnothing\fzebra two\fzebra three")
+        self.write("sources/gov/c.html.txt", "zebra")
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "src", "--json").stdout)
+        assert sorted(h["cite"] for h in hits) == ["[SRC:gov/b.pdf p.1]", "[SRC:gov/c.html]"], hits
+        b = next(h for h in hits if "b.pdf" in h["cite"])
+        assert b["also"] == ["p.3", "p.4"], b
+        out = self.run_tool("search.py", "zebra", "--kind", "src").stdout
+        assert "(also p.3, p.4)" in out, out
 
     def test_plain_words(self):
         # punctuation is not query syntax: a typed question, a budget period and a dollar figure all search
