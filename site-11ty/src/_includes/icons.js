@@ -30,6 +30,13 @@ const I = {
   down: '<path d="M12 4v16M5 13l7 7 7-7"/>',
   diff: '<path d="M12 4v10M7 9h10M7 19h10"/>',
   divide: '<path d="M5 12h14"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/>',
+  // ESF draw diagram (adr/20261212-0739-conditions-visuals.md): an act of the Legislature, an official's signed
+  // declaration or order, an economic trigger (a trend falling through a threshold; not `down`, which means less)
+  capitol: '<path d="M3 21h18M4 21v-6h16v6M8 15v-4h8v4M9.5 11V6h5v5M12 6V2.5M7.5 18v3M12 18v3M16.5 18v3"/>',
+  signed:
+    '<path d="M13 21H6V3h8l4 4v3"/><path d="M14 3v4h4"/><path d="M8.5 16c.8-1.5 1.6-1.5 2 0s1.2 1.5 2 0"/><path d="M14.5 21l.7-2.8 5-5a1.4 1.4 0 0 1 2 2l-5 5z"/>',
+  trigger:
+    '<path d="M3 13h2M8 13h2M13 13h2M19 13h2"/><path d="M3 5l5 2 4-1 3.5 9L21 19"/><circle cx="14.3" cy="13" r="1.6"/>',
 };
 export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(I)
   .map(

@@ -1,0 +1,108 @@
+// The person pages and the Who decides page.
+
+import { esc, STACK } from "../../../assets/html.js";
+import { clip } from "../format.js";
+import { Page, table } from "../page.js";
+
+const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
+
+export function peoplePages(ctx, pages) {
+  const { decisions, options, people, positions, profiles, entities } = ctx;
+  for (const person of people) {
+    const id = `person:${person.id}`;
+    const e = entities[id];
+    const p = new Page(ctx, id, e.url, e.title);
+    const file = `analysis/people/${person.id}.md`;
+    const has = !!profiles[person.id];
+    // A profile's front matter holds its <title> and description; a person without one gets both from people.csv below
+    const { data: fm, content } = has ? profiles[person.id] : { data: {}, content: `# ${e.title}\n` };
+    const text = content.replace(/^Official page: .*\n/m, "");
+    const [h1, ...rest] = text.split("\n");
+    const pos = positions.filter((r) => r.actor === person.id);
+    const opts = options.filter((r) => r.proposed_by.split(/[;,]\s*/).includes(person.id));
+    const decisionLink = (d) => `<a href="/decisions/#${d}">${esc(decisions[d]?.decision || d)}</a>`;
+    let gen = "";
+    if (pos.length)
+      gen +=
+        `\n\n## Positions on decisions\n\n${STACK}\n` +
+        table(
+          ["Decision", "Date", "Position", "Venue", "Source"],
+          pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
+        );
+    if (opts.length)
+      gen +=
+        `\n\n## Options proposed\n\n${STACK}\n` +
+        table(
+          ["Decision", "Date", "Option", "Source"],
+          opts.map((r) => [decisionLink(r.decision), esc(r.proposed_on), esc(r.option), r.source]),
+        );
+    p.body = p.render(
+      [h1, "", "<!--summary-->", ...rest].join("\n") +
+        (has
+          ? ""
+          : `\n\n<p class="box no-profile">The archive has no profile of this person yet. Here's their role and the pages that mention them.</p>`) +
+        gen,
+      `people/${person.id}.md`,
+    );
+    // People get a factual card from people.csv, never a prose summary
+    const r = person;
+    const office = [r.office + (r.district ? `, District ${r.district}` : ""), PARTY[r.party] || r.party]
+      .filter(Boolean)
+      .join(" · ");
+    const cites = p.render(r.source, "people/people.csv").replace(/^<p>|<\/p>\n?$/g, "");
+    p.personCard =
+      `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${esc(office)}</p>${r.area ? `<p>${esc(r.area)}</p>` : ""}` +
+      (r.role_2027 ? `<p><span class="year">2027</span><span class="vh">: </span> ${esc(r.role_2027)}</p>` : "") +
+      `<p class="pc-more">${[r.role_2025_26 && `2025-26: ${esc(r.role_2025_26)}`, r.official_page && `<a href="${esc(r.official_page)}">Official page</a>`].filter(Boolean).join(" · ")}</p>` +
+      `<p class="pc-src">Sources: ${cites}</p></section>`;
+    p.line = [office, r.area].filter(Boolean).join(" · ");
+    Object.assign(p, {
+      seo: fm.title?.trim(),
+      description:
+        fm.description?.trim() ||
+        clip(
+          (
+            `${e.title} (${[PARTY[r.party], r.district && `${r.office.split(" ")[0]} District ${r.district}`, r.area].filter(Boolean).join(", ") || r.office}): ` +
+            `${r.role_2025_26 || r.role_2027}. Their part in Oregon's school budget, cited.`
+          )
+            .replace(/\bN\/NE\b/g, "North and Northeast")
+            .replace(/\bS\/SW\b/g, "South and Southwest"),
+          160,
+        ),
+    });
+    p.sourceFile = has ? file : "analysis/people/people.csv";
+    p.stub = !has;
+    pages.push(p);
+  }
+
+  const who = new Page(ctx, "who", "/who-decides/", "Who decides");
+  who.body =
+    who.render(
+      `# Who decides
+
+The Governor proposes a budget; the Legislature's Ways and Means committee writes the final one. These are the
+people with a role in a decision this archive tracks.`,
+      "who-decides.md",
+    ) +
+    table(
+      ["Name", "Office", "Area", "Role 2025-26", "Role 2027"],
+      people.map((r) => [
+        `<a href="/people/${r.id}/" data-card="person:${r.id}">${esc(r.name)}</a>`,
+        esc([r.office, r.district && `District ${r.district}`, r.party && `(${r.party})`].filter(Boolean).join(" ")),
+        esc(r.area),
+        esc(r.role_2025_26),
+        esc(r.role_2027),
+      ]),
+    );
+  people.forEach((r) => {
+    who.refs.add(`person:${r.id}`);
+    who.card(`person:${r.id}`, entities[`person:${r.id}`]);
+  });
+  who.sourceFile = "analysis/people/people.csv";
+  Object.assign(who, {
+    seo: "Who decides Oregon's K-12 budget",
+    description:
+      "Gov. Kotek and the Oregon legislators who write the school budget: Ways and Means co-chairs and the Education Subcommittee, with their roles.",
+  });
+  pages.push(who);
+}

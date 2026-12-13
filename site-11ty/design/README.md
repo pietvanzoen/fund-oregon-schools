@@ -58,7 +58,8 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   stack (several sources of different kinds), calc (our calculation or estimate), think (our analysis), topic,
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
-  share and school; calendar (coming-up date); up, down, diff and divide (calculator only, always with a signed
+  share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
@@ -66,6 +67,13 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   option kinds and status are label pills.
 - From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
   for a commissioned set; swap the paths in `icons.js` and keep the names.
+
+Conditions (`.cond-*`, `kind: conditions`; `adr/20261212-0739-conditions-visuals.md`): groups with a solid 1px Muted border (radius 12),
+headed "All of these" or "At least one of these" and joined by "and"; cards Blue 2px border, `#e8f1fa` fill, Deep blue 14px labels
+(500), "or" between the cards of an "any" group, a Ground result box. Dashed borders mean `open` only. No icons: the label carries
+the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per seat, a 16px circle outlined in Muted, filled for the votes needed,
+10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
+label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
 
 ## Link-preview cards
 

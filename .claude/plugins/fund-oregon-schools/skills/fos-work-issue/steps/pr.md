@@ -87,7 +87,7 @@ Then update the issue body so its status is clear at a glance (`gh api -X PATCH 
     `https://oregonedtrail.org/<page>/`: `analysis/topics/<name>.md` → `/<name>/`; `analysis/guides/<slug>.md` → `/guides/<slug>/`; `decisions.md` →
     `/decisions/`; `people/<slug>.md` → `/people/<slug>/`; `timeline.md` → `/timeline/`; `promises.csv` →
     `/promises/`; `people/quotes_all.jsonl` → `/quotes/`; `glossary.csv` → `/glossary/` (one term: `/glossary/<term
-    in lowercase, hyphenated>/`); the files listed in `LINKS` in `site-11ty/src/_data/archive.js` → their page there
+    in lowercase, hyphenated>/`); the files listed in `LINKS` in `site-11ty/src/_includes/archive/entities.js` → their page there
     (e.g. `data/qem_gap.csv` → `/numbers/`). Link a
     decision's section by its anchor (`/decisions/#<id>`) when one changed. Note "(live after #<PR> merges)".
   - **In the repo**, the changed resources that have no page of their own: new or changed `analysis/data/*.csv`

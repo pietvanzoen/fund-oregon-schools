@@ -1,13 +1,14 @@
 // The formula calculator's functional core (#358): turns inputs and ssf-formula.js results into what the page shows.
 // No DOM here; calculator.js reads the page, calls these and writes the results. Tested in test/calculator-core.test.js.
 
+import { esc } from "./html.js";
+
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
 export const usd = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
 export const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
 // colour repeats the sign, never replaces it: blue for a gain, orange for a loss
 export const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
 export const range = (k) => (k === "small" ? [0.5, 2] : [0, 3]);

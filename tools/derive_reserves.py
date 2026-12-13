@@ -128,6 +128,22 @@ with open(os.path.join(DATA, "esf_next_biennium_test.csv"), encoding="utf-8") as
             )
         )
 
+# The constitution's three-fifths is "of the members serving" [SRC:legislature/constitution/oregon-constitution.html]; seats stand in for members serving
+with open(os.path.join(DATA, "legislature.csv"), encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        out.append(
+            (
+                f"{r['id'].removesuffix('-members')}_three_fifths",
+                -(-3 * int(r["members"]) // 5),  # ceil(3/5 x members) in whole numbers
+                "seats",
+                "derived",
+                f"Three-fifths of the {r['chamber']}'s seats, rounded up",
+                "ceil(3/5 x members)",
+                f"data/legislature.csv ({r['id']})",
+                "seats, not members serving: fewer if seats are vacant",
+            )
+        )
+
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])

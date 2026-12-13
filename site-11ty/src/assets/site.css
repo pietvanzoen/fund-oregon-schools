@@ -264,15 +264,20 @@ path.viz-line-s3{stroke:var(--l3);stroke-dasharray:7 4}path.viz-line-s4{stroke:v
 .viz-line-key{flex:none;width:16px;height:0;margin-top:.6em;border-top:3px solid}
 .viz-line-key.viz-line-s1{border-color:var(--l1)}.viz-line-key.viz-line-s2{border-color:var(--l2)}
 .viz-line-key.viz-line-s3{border-top-style:dashed;border-color:var(--l3)}.viz-line-key.viz-line-s4{border-top-style:dotted;border-color:var(--l4)}
+.viz-line-legend{display:none}
+@media(max-width:640px){.viz-line-wrap{padding-right:0}.viz-line-ends{display:none}.viz-line-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}.viz-line-item{display:flex;gap:6px;align-items:flex-start}.viz-line-item b{font-weight:600}} /* phone: names in a key under the plot, so the plot gets the full width */
 .viz-line-evs{position:relative;font-size:13px;line-height:18px;color:var(--ink)}
-.viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;border-left:1px dashed var(--muted);white-space:nowrap;line-height:18px}
-.viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;border-left:0;border-right:1px dashed var(--muted)}
-.viz-line-evline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted)}
+/* marker lines are a 1px dashed gradient, not a dashed border: iOS Safari dropped a dashed border's dashes on the phone plot */
+.viz-line-wrap{--dash:repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 6px)}
+.viz-line-ev{position:absolute;bottom:0;padding:0 0 0 5px;background:var(--dash) left/1px 100% no-repeat;white-space:nowrap;line-height:18px}
+.viz-line-ev--r{transform:translateX(-100%);padding:0 5px 0 0;background-position:right}
+.viz-line-evline{position:absolute;top:0;bottom:0;width:1px;background:var(--dash)}
 .viz-line-xs{position:relative;height:26px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .viz-line-x{position:absolute;top:0;padding-top:7px;transform:translateX(-50%);white-space:nowrap}
 .viz-line-x::before{content:"";position:absolute;top:0;left:50%;height:4px;border-left:1px solid var(--muted)}
 .viz-line-x-first{transform:none}.viz-line-x-first::before{left:0}
 .viz-line-x-last{transform:translateX(-100%)}.viz-line-x-last::before{left:auto;right:0}
+.viz-line-x-tick{color:transparent} /* long series: a tick, no label */
 @container (max-width:640px){.viz-line-x-minor{color:transparent}}
 @container (max-width:300px){.viz-line-x:not(.viz-line-x-first,.viz-line-x-last){color:transparent}}
 /* a dot's value on hover, only where the plot (the container's content box) is wide enough to aim at one dot; the table has every value */
@@ -513,6 +518,30 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .steps-pair{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:640px){.viz-steps{padding-inline:10px}.steps-step{padding:12px 8px}.steps-ex{padding:8px 6px 8px 8px;border-left-width:3px}
   .steps-table{font-size:13px}.steps-table th,.steps-table td{padding:5px 3px}.steps-step+.steps-step::before{left:20px}}
+
+/* Conditions (adr/20261212-0739-conditions-visuals.md): groups of cards joined by words; seats are plain spans in a
+   10-column grid, the same size in every chamber. Solid borders: dashed means `open` only. Slate seats, never a party colour */
+.viz-conditions{container-type:inline-size;--tint:#e8f1fa;--seat:16px}
+.cond-group{border:1px solid var(--muted);border-radius:12px;padding:12px}
+.cond-head{margin:0 0 10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cond-cards{display:flex;flex-direction:column;gap:8px}
+.cond-card{flex:1 1 0;background:var(--tint);border:2px solid var(--blue);border-radius:10px;padding:10px 12px}
+.cond-card.open,.cond-result.open{border-style:dashed;border-color:var(--muted)}
+.cond-label{margin:0;font-size:14px;font-weight:500;color:var(--deep);line-height:1.5}
+.cond-n{margin:6px 0;font-size:14px;color:var(--ink)}
+.cond-seats{display:grid;grid-template-columns:repeat(10,minmax(0,var(--seat)));gap:2px;max-width:calc(10 * var(--seat) + 18px)}
+.cond-seat{display:inline-block;width:100%;aspect-ratio:1;box-sizing:border-box;border:2px solid var(--muted);border-radius:50%}
+.cond-seat.on{background:var(--muted)}
+.cond-key{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)}
+.cond-key .cond-seat{width:12px;vertical-align:-1px;margin-right:4px}
+.cond-one{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.cond-items{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.cond-items li{margin:4px 0}.cond-i{width:24px;height:24px;margin-right:6px;vertical-align:-6px;color:var(--blue)}.cond-note{margin:8px 0 0;font-size:14px;line-height:1.5}.cond-items li.open{border:1px dashed var(--muted);border-radius:6px;padding:2px 6px}
+.cond-join{margin:0;text-align:center;font-weight:600;color:var(--muted);align-self:center}
+.cond-and{margin:6px 0}
+.cond-arrow{margin:6px 0;text-align:center;font-size:22px;line-height:1;color:var(--muted)}
+.cond-result{max-width:240px;margin:0 auto;background:var(--ground);border:1px solid var(--muted);border-radius:10px;padding:10px 12px;text-align:center}
+.cond-result .cond-label{color:var(--ink)}
+@container (min-width:560px){.cond-cards{flex-direction:row;align-items:flex-start}}
 
 /* formula calculator (/tools/formula-calculator/) */
 .calc-field{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} /* a list, one weight a row: name and hint left, box right */
