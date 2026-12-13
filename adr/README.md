@@ -104,4 +104,5 @@ The concrete signal that should reopen this.
 | [2026-12-10](20261210-2250-list-pages-grouped-and-jump-links.md) | Topics are grouped by the home page's three questions, the glossary by letter, and long list pages get jump links; sources get a text filter |
 | [2026-12-12](20261212-0730-nightly-run-for-the-visuals-queue.md) | A third nightly run works the Visuals queue and skips while one of its PRs is open |
 | [2026-12-12](20261212-0739-conditions-visuals.md) | A rule's conditions are a `conditions` visual in HTML, with plain-CSS seat grids and no icons |
+| [2026-12-12](20261212-2030-search-query-modes-and-frozen-eval.md) | Search reads queries as typed (AND first, then OR); a frozen eval measures it and gates search PRs |
 | [2026-12-12](20261212-2130-site-build-functional-core.md) | The site build is a tested functional core behind one I/O module, `load.js` |

@@ -2,7 +2,7 @@
 # locally means the check job will too. Why a Makefile: adr/20261126-2010-makefile-for-common-commands.md.
 PYTHON ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help check citations sources test derive derive-check lint site serve
+.PHONY: help check citations sources test derive derive-check eval-search lint site serve
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -25,6 +25,9 @@ derive: ## Rerun every derive script; commit what changes in analysis/derived/
 derive-check: derive ## Fail if analysis/derived/ differs from what the scripts write
 	@git add --intent-to-add analysis/derived/ 2>/dev/null || true  # a new, uncommitted output shows in the diff too
 	@git diff --exit-code --stat -- analysis/derived/ || { echo "analysis/derived/ is out of date: commit it"; exit 1; }
+
+eval-search: ## How well search finds the answer page (tools/tests/search_eval/); --check is CI's gate
+	$(PYTHON) tools/eval_search.py
 
 lint: ## Ruff on tools/ (CI pins its version in lint.yml; needs ruff installed)
 	@command -v ruff >/dev/null || { echo "ruff isn't installed; CI runs it (lint.yml)"; exit 1; }

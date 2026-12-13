@@ -1,0 +1,276 @@
+id,query,gold,claim_has_quote
+p001,What were Oregon's statewide graduation rates and five-year completion rates in the latest state report card?,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38],0
+p005,How much more than the status quo does the Quality Education Model's 2027-29 funding level require?,[SRC:ode/qec/2026_qem_report.pdf p.117],0
+p013,How is a school district's state grant worked out from its formula amount and its local revenue?,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59],0
+p017,When does the Oregon Senate convene in 2027 to organize?,[SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1],0
+p021,What does the December 2026 revenue forecast expect General Fund collections to total for 2027-29?,[SRC:fiscal/oea/2026-12_forecast.pdf p.33],0
+p025,When did the House Education Committee meet on House Bill 3444 in 2025?,[SRC:legislature/bills/2025R1_HB3444_introduced.pdf p.1];[SRC:legislature/bills/2025R1_HB3444_overview.html];[SRC:legislature/olis/2025R1/294106_hb3444-staff-measure-summary.pdf p.1],0
+p029,What share of the Quality Education Model's estimated need does the 2026 commission summary say is left uncovered by funds beyond school dollars or service cuts?,[SRC:ode/qec/2026_qem_report.pdf p.13],0
+p033,"What rules did the State Board adopt in 2026 for meeting growth targets, and when would directed and intensive coaching start?",[SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html],0
+p037,What does the 2011 Oregon adequacy report say about how Measures 5 and 50 changed school property tax rates?,[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14],1
+p041,"Do student outcomes directly feed into the Quality Education Model's calculations, or only shape the commission's decisions?",[SRC:ode/qec/2026_qem_report.pdf p.95],0
+p045,"What did a November 2025 legislative committee critique say about the model's goals, its use of professional judgment, and its links to district requirements?",[SRC:legislature/olis/2025I1/310695_jpea.pdf p.5],1
+p049,What rule in Oregon law picks the target district for state grants to lower-wealth districts' levies?,[SRC:legislature/ors/ors327.html],0
+p053,What does the revenue forecast say about how a shrinking child population could affect school budget allocations and future labor supply?,[SRC:fiscal/oea/2026-12_forecast.pdf p.48],1
+p057,What role did Sanchez play in the 2025 co-chairs' budget framework for State School Fund?,[SRC:fiscal/lfo/2025-03_co-chair-budget-framework.pdf p.2];[SRC:legislature/press/2025-03-19_jwm-framework.pdf p.1],0
+p061,"What share of its General Purpose Grant must a sponsoring district pass along to the charter schools it authorizes, including virtual ones?",[SRC:legislature/ors/ors338.html],0
+p065,What percentage limit applies to extra weight for students in a district when the state has not signed off?,[SRC:legislature/ors/ors327.html],0
+p069,"What did the 2026 Senate Bill 1555 amendments propose to replace the model's main goal, and which versions added public hearings or expert panels?",[SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.2],0
+p073,What does the 2026 commission report say about graduation rates if school funding had been at the full model level since 2012-13?,[SRC:ode/qec/2026_qem_report.pdf p.95],0
+p077,Does the Oregon Department of Education use the percent sign for percentage-point differences in its Student Investment Account targets overview?,[SRC:ode/sia/2023-2028_lpgt-overview-of-targets.pdf p.2],1
+p081,"What does the 2024 Quality Education Model report say about which funds the full model covers, and whether it accounts for funds outside the State School Fund?",[SRC:ode/qec/2024_qem_report.pdf p.64],1
+p085,What amount does the governor's 2027-29 budget propose for State School Fund?,[SRC:gov/budget/2027-29_gb_education.pdf p.2],1
+p089,"How much will district pension obligation bond debt service peak at, according to the 2026 Quality Education Commission report?",[SRC:ode/qec/2026_qem_report.pdf p.114],1
+p093,"What district services does the Baker 5J service agreement with its charter schools cover, such as state reporting or printing?",[SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.1];[SRC:districts/baker-5j/2025-26_service-agreement_baker-charter-schools.pdf p.2],0
+p101,"What has Gov. Kotek said about drawing on the Education Stability Fund for districts, and would she convene lawmakers for it?",[SRC:gov/eo/eo-26-06_faq.pdf p.2];[SRC:gov/eo/eo-26-06_faq.pdf p.3],1
+p105,Did State Board member Cynthia Richardson ask whether the education department had capacity to run district coaching under the growth target rules?,[SRC:orgs/osba/2026-05-22_state-board-adopts-growth-target-rules.html],0
+p109,What share of Education Stability Fund deposits goes to the Oregon Growth Account by law?,[SRC:legislature/ors/ors348.html],0
+p113,Which quarter does the table in the December 2026 revenue forecast start with?,[SRC:fiscal/oea/2026-12_forecast.pdf p.54],0
+p117,How did Senate and House leaders describe the total State School Fund for 2025-27 in their May 2025 press release?,[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1],0
+p121,"How many days can the 2027 Oregon legislative session run, and what vote is needed to extend it?",[SRC:legislature/constitution/oregon-constitution.html];[SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf],0
+p129,What economic conditions in Oregon's constitution trigger a withdrawal from the rainy day reserve?,[SRC:legislature/constitution/oregon-constitution.html],0
+p133,Do the newest state graduation and completion figures track the same cohorts used for the 2024-25 starting point?,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1];[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.38],0
+p137,By how much did the share of ninth-graders counted as on track change in the latest state report card?,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.36],0
+p141,When would intensive coaching begin for a district that keeps missing SB 141 targets?,[SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.13],0
+p145,"Is money a district raises through a local option levy, up to its cap, deducted from its state school grant?",[SRC:legislature/ors/ors327.html],0
+p153,How many years of Student Investment Account target data has the department reported so far?,[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.39],0
+p161,"Which Oregon education department report lists each virtual charter, its sponsoring district and its student counts for 2024-25 and 2025-26?",[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1];[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2],0
+p165,Which research firm produced a 2025 cost study for the state's legislative policy office on school costs?,[SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.1],0
+p169,Is the disability grant for high-cost students counted in the 2026-27 State School Fund formula revenue?,[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13],0
+p173,"Where does a corporate tax kicker go under Oregon school funding rules, compared with other kickers?",[SRC:fiscal/lro/2026-02_basic-facts.pdf p.16],0
+p177,What reason did the 2011 adequacy report give for earlier reports finding school funding insufficient?,[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14],1
+p181,On what date do the state's annual payments to school districts start under the school funding statute?,[SRC:legislature/ors/ors327.html],0
+p185,Did Janeen Sollman lose her primary in the House District 15 race?,[SRC:legislature/members/sollman.html],0
+p189,"What share of school operating spending did state aid cover in 1990-91, before Measure 5 limits began?",[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7];[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62],0
+p193,"Does the 2027-29 forecast expect any personal income tax kicker, and would a corporate kicker be dedicated to K-12 education?",[SRC:gov/budget/2027-29_gb_special-reports.pdf p.1],1
+p197,"Where are the six 2025 virtual charter bills in the legislative process, and do any have chapter numbers?",[SRC:legislature/bills/2025R1_HB2144_overview.html];[SRC:legislature/bills/2025R1_HB2583_overview.html];[SRC:legislature/bills/2025R1_HB3444_overview.html];[SRC:legislature/bills/2025R1_SB562_overview.html];[SRC:legislature/bills/2025R1_SB633_overview.html];[SRC:legislature/bills/2025R1_SB647_overview.html],0
+p201,What statewide result do the May 2026 performance growth targets project for 2029-30?,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1],0
+p205,Does SB 141 let a district that agreed to the earlier intensive program finish that agreement before being reviewed?,[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p209,"How does the department count a full-time online student as present for state funding, according to the Secretary of State audit?",[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.35],0
+p213,"Was Senate Bill 1555 introduced by a legislator, or at a committee's request?",[SRC:legislature/bills/2026R1_SB1555_introduced.pdf p.1],0
+p217,"What did the December 2026 forecast show as the state's projected year-end balance for the current budget, which the next budget starts from?",[SRC:fiscal/oea/2026-12_forecast.pdf p.30],0
+p221,"How much did regular attendance change in the latest state report card, and what share of students attended regularly?",[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.3];[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.42],0
+p225,Is the 2027-29 State School Fund figure in the Quality Education Model report an adopted budget or a projection?,[SRC:ode/qec/2026_qem_report.pdf p.14],0
+p229,What did Janeen Sollman say about pairing more State School Fund money with clear expectations?,[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1],1
+p233,"Does the 2024 commission report cite research on school funding and achievement gaps, such as the 'Mind the Gap' report?",[SRC:ode/qec/2024_qem_report.pdf p.112];[SRC:ode/qec/2024_qem_report.pdf p.113],1
+p237,"In the department's 2025-27 allocation lists, are Fossil Charter School and Paisley School printed with their own rows?",[SRC:ode/grants/2025-27_hss-allocations_2025-09-16.pdf p.3];[SRC:ode/grants/2025-27_hss-allocations_2025-09-16.pdf p.7],0
+p241,How much state money outside the State School Fund does the 2026 commission report leave for core K-12 education under the status quo?,[SRC:ode/qec/2026_qem_report.pdf p.103],1
+p245,"Relative to the December 2026 forecast's projected balance, how big would districts' combined pension rate request be?",[SRC:fiscal/oea/2026-12_forecast.pdf p.73],0
+p249,"What baseline level does the 2026 commission report expect for districts' pension bond debt service in later years, once the peak passes?",[SRC:ode/qec/2026_qem_report.pdf p.114],1
+p257,How much higher is the 2027-29 State School Fund than the amount adopted for 2025-27?,[SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1],0
+p261,Does the governor's 2027-29 education budget set amounts for the High School Success Fund or early literacy grants?,[SRC:gov/budget/2027-29_gb_education.pdf p.7];[SRC:gov/budget/2027-29_gb_education.pdf],0
+p265,Which 2026 bill would have abolished the Quality Education Commission?,[SRC:legislature/bills/2026R1_SB1555_overview.html],0
+p269,When could a district under SB 141 become obligated to take part in state-provided coaching for the first time?,[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p273,Did Gov. Kotek link her calls for responsible investments to the revenue forecast's gains?,[SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html],0
+p277,"What limit does ORS 327.336 set for the grant for levies in lower-wealth districts, and how does it rise each year?",[SRC:legislature/ors/ors327.html],0
+p285,"How did state money's portion of school operating funding shift after Measure 5, and where did it level off?",[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59];[SRC:fiscal/lro/2026-02_basic-facts.pdf p.62],0
+p289,"Who picks the target district for the lower-wealth levy grant, and what data do they use?",[SRC:legislature/ors/ors327.html],1
+p293,Does the current service level in the 2026 commission report account for falling federal funds and PERS earnings that offset pension costs?,[SRC:ode/qec/2026_qem_report.pdf p.100],0
+p297,How many virtual schools and students did the 2026 commission report count in 2024-25?,[SRC:ode/qec/2026_qem_report.pdf p.16],0
+p006,"While bonds remain outstanding, how are interest earnings on this fund divided between the Oregon Education Funds and the State Scholarship Fund?",[SRC:fiscal/oea/2026-12_forecast.pdf p.73],0
+p010,Which House lawmaker co-chairs the legislative panel that handles education spending and writes the State School Fund budget?,[SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3],0
+p014,"What starting baseline do budget writers use for the 2027-29 State School Fund, and which agency estimates it?",[SRC:ode/qec/2026_qem_report.pdf p.100],0
+p018,What did House Bill 5006 do to lottery spending and the General Fund in the 2021 session?,[SRC:fiscal/lro/2021-10_2021-measures-passed.pdf p.28],0
+p022,"Which Oregon statute says how to calculate the general purpose grant for each weighted student, used for virtual charter minimums?",[SRC:legislature/ors/ors338.html],1
+p026,"In the Quality Education Model prototype schools, where do the staffing ratios for the full model and the status quo come from?",[SRC:ode/qec/2026_qem_report.pdf p.93],0
+p030,When did the Office of Economic Analysis publish its December 2026 state revenue projection?,[SRC:fiscal/oea/2026-12_forecast.pdf p.1],0
+p034,"What do the 2026-27 state estimates show for Molalla River School District's formula revenue, local revenue and State School Fund amount?",[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13],0
+p038,What did a legislator say in a May 2025 press release about Oregon's K-12 investments and success stories?,[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1];[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2],1
+p042,How much State School Fund money does Gov. Kotek propose for 2027-29 in her Governor's Recommended Budget?,[SRC:gov/budget/2027-29_gb_education.pdf p.2],0
+p046,What is the main recommendation in the 2026 Quality Education Model report from the Quality Education Commission?,[SRC:ode/qec/2026_qem_report.pdf p.109],0
+p050,"For 2027-29, does state budget guidance make the current service level estimate mandatory?",[SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.30],1
+p058,"Under Oregon law, what test decides whether a district qualifies for state grants for its local option levy?",[SRC:legislature/ors/ors327.html],0
+p066,What did Portland Public Schools list as a 2027-29 deficit factor related to PERS employer rates?,[SRC:districts/pps/board/2026-04-28_3997181_2026-27-proposed-budget.pdf p.52],1
+p070,"When were Oregon's property tax limits fully in place, according to the history brief?",[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7],0
+p074,What label does the formula revenue table give the subtotal row for local resources?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22],0
+p082,"What cap does current law place on the special education weight for a district's share of students, and who can approve more?",[SRC:legislature/ors/ors327.html],0
+p086,How does the current service level calculation account for projected enrollment?,[SRC:ode/qec/2026_qem_report.pdf p.111],0
+p090,Which General Fund revenue sources are largest in the 2027-29 outlook from the state's December forecast?,[SRC:fiscal/oea/2026-12_forecast.pdf p.63],0
+p094,"Where did Senate Bill 1555 (2026) stand on the Legislature's bill tracking site, and did it get a chapter number?",[SRC:legislature/bills/2026R1_SB1555_overview.html],0
+p102,"Were House Bills 3444 and 2583 enacted in 2025, according to the Legislature's education summary?",[SRC:legislature/lpro/2025_education-legislative-summary.pdf p.12];[SRC:legislature/lpro/2025_education-legislative-summary.pdf p.1],0
+p106,"Is the 2027-29 current service level a mechanical update of the last budget, and what factors does it adjust?",[SRC:ode/qec/2026_qem_report.pdf p.111],0
+p110,"When did the House pass Senate Bill 5516 in 2025, and when did that bill take effect?",[SRC:legislature/bills/2025R1_SB5516_enrolled.pdf p.2];[SRC:legislature/bills/2025R1_SB5516_overview.html],0
+p114,Can the commission say where and how much service declines would come if federal money goes away without state replacement?,[SRC:ode/qec/2026_qem_report.pdf p.101],1
+p122,Do the department's 2025-27 High School Success allocation documents list 9-12 weighted student counts for each district?,[SRC:ode/grants/2025-27_hss-allocations_2025-09-16.pdf p.1],1
+p126,"How many students did Baker Web Academy, Fossil Charter School and Oregon Charter Academy count in 2025-26?",[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1];[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2],0
+p130,What did the Legislature's joint committee conclude in November 2025 about 2025-27 funding and the QEM funding gap?,[SRC:legislature/olis/2025I1/310695_jpea.pdf p.4],1
+p138,How does the department characterize the ninth grade on-track change in its Student Investment Account legislative report?,[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41],1
+p142,What General Fund amount for 2001-03 appears in the Legislative Fiscal Office's budget highlights document?,[SRC:fiscal/lfo/2001-10_budget-highlights-2001-03.pdf p.14],0
+p146,Does Senate Bill 141 (2025) cover Student Investment Account awards in its rules for districts that keep missing targets?,[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p150,What does the December 2026 state revenue forecast say about the growth of capital gains and dividend income compared to other income?,[SRC:fiscal/oea/2026-12_forecast.pdf p.6],1
+p154,Did Senate Bill 1555 (2026) propose removing the current goals language from the law?,[SRC:legislature/olis/2025I1/311607_jpea-legislative-concepts.pdf p.1],0
+p158,"Who can receive Student Investment Account money, and is it paid separately from the State School Fund?",[SRC:legislature/ors/ors327.html],0
+p162,"How does the department summarize, for 2024-25, the share of districts and programs that met their targets?",[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.41],1
+p166,"According to the Legislative Fiscal Office, which legislative sessions approved the school bonds behind the bond payments?",[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2],0
+p170,"How many students were enrolled in the state's public schools in October 2013, per the 2014 report card?",[SRC:ode/accountability/2014_statewide-report-card_2013-14.pdf p.7],0
+p174,How much extra employer contribution cost did the district attribute to the 2021-23 valuation period?,[SRC:districts/pps/board/2026-02-24_3996942_finance-focus-on-pers.pdf p.10];[SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.9],1
+p178,"What is driving growth in Portland Public Schools' Debt Service Fund, and how does its fringe rate on pension-eligible payroll change in 2026-27?",[SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.145],1
+p182,What does Gov. Kotek's governor's budget for 2027-29 propose using existing Student Investment Account money for instructional time?,[SRC:gov/budget/2027-29_gb_education.pdf p.5],1
+p186,"Which legislator sponsored the 2025 bills on online charter rules and funding, and what district does he represent?",[SRC:legislature/members/representatives-all.html];[SRC:legislature/members/wright.html],0
+p190,"Who appoints the commission that decides what goes into the Quality Education Model, who runs it, and what does the joint committee do in odd-numbered years?",[SRC:legislature/olis/2026R1/313103_sb1555-genesis-memo.pdf p.1],0
+p194,How has Oregon's per-student school spending moved relative to the national average since the Oregon Business & Industry research foundation's 2024 study?,[SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1];[SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.1];[SRC:orgs/obi/2024-08_scherzinger_oregon-school-funding-sources-and-distribution.pdf p.4],1
+p198,What share of formula revenue for schools comes from state money in the 2025-27 budget?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21];[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1],0
+p202,"How many districts were funded in 2023-24, according to the Legislative Fiscal Office's 2025-27 budget review?",[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1],0
+p206,"How are federal school meal cash payments calculated for state agencies, and do they cover administrative costs?",[SRC:reference/usda/2026_nslp-cash-payments-by-state_fy2021-2025.pdf p.1];[SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1],0
+p210,What does the 2019 health benefits report say about whether spending limits make it hard to hold premium growth below trend?,[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.10],1
+p214,What dollar limit applied to Oregon local option levies in 2016-17 and in 2017-18?,[SRC:legislature/olis/2018R1/146437_lro-school-local-option.pdf p.4],0
+p218,How did Rep. Ricki Ruiz vote on the budget for SB 141 at the full Ways and Means panel?,[SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1],0
+p222,What would draft measure LC 1002 change about the high-cost disabilities grant test for special education?,[SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.27],0
+p226,How did the Legislature's joint committee assess 2025-27 funding against the 2024 report's full model cost in November 2025?,[SRC:legislature/olis/2025I1/310695_jpea.pdf p.4],1
+p230,Does the department's virtual charter transparency report break down student counts by grade?,[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1],0
+p234,"What share of Student Investment Account money did grantees report spending each year, and how did annual amounts grow from 2020-21 to 2024-25?",[SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13];[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16];[SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22];[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23],0
+p238,"Which legislator carried Senate Bill 141 on the budget panel, and what district does that legislator represent?",[SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1],0
+p242,How did the PERS rate-collar memo from April 2026 describe the floor the board may choose?,[SRC:fiscal/pers/2026-04-03_sd-rate-collar.pdf p.5],0
+p246,How much does the December 2026 forecast project the Education Stability Fund to hold at the end of 2025-27?,[SRC:fiscal/oea/2026-12_forecast.pdf p.73],0
+p250,When does the 2027 Oregon legislative session start?,[SRC:legislature/ors/ors171.html];[SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4],0
+p254,Why does the Legislative Fiscal Office's formula revenue total for 2015-17 look inconsistent with its state and local parts?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23],0
+p258,What did the Department of Education's 2024 report card say about staff salaries and benefit and pension costs during the 2010s?,[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25],1
+p262,What total budget and staff positions does the Governor's recommended budget give the Department of Education for 2027-29 across all fund types?,[SRC:gov/budget/2027-29_gb_education.pdf p.5],0
+p266,"Did the state education department say meeting SB 141 targets would need new money, and did its rule filing expect costs for districts?",[SRC:ode/rules/oard-filing-60761_redline.pdf p.2],0
+p270,"What does SB 141 require the department to do when setting targets for districts, such as comparing similar districts and offering technical help?",[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.2];[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.3],0
+p278,What share of school formula revenue does the Legislative Revenue Office assign to the State School Fund?,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59],0
+p282,"Starting in 2026-27, what voluntary support does the Oregon Department of Education give districts before mandatory coaching?",[SRC:ode/accountability/continuum-of-supports.pdf p.1],0
+p286,What did the 2019 Cascade paper say about the growth of pension costs and district borrowing?,[SRC:orgs/cascade/2019-05-21_disinvesting.pdf p.2],0
+p290,What did the state economists' December 2026 forecast say about September 2026 job data compared with a year earlier?,[SRC:fiscal/oea/2026-12_forecast.pdf p.13],0
+p294,"Which legislator led Senate Bill 1555 in 2026, and what did that bill propose as its replacement for the cost model?",[SRC:legislature/olis/2025I1/311607_jpea-legislative-concepts.pdf p.1];[SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1],0
+p298,Which federal programs does Gov. Kotek's 2027-29 spending plan for education agencies say federal money supports?,[SRC:gov/budget/2027-29_gb_education.pdf p.6],0
+p003,Where in Oregon law are the school funding formula's weights and caps set?,[SRC:legislature/ors/ors327.html],0
+p007,"How much federal School Breakfast Program cash did Oregon receive in fiscal year 2025, compared with earlier years?",[SRC:reference/usda/2026_sbp-cash-payments-by-state_fy2021-2025.pdf p.1],0
+p011,Did the Legislature's public education appropriation committee report say 2025-27 school funding closed the Quality Education Model funding gap?,[SRC:legislature/olis/2025I1/310695_jpea.pdf p.4],1
+p015,What non-general-fund sources make up the Other Funds part of the State School Fund?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22],0
+p019,Which areas does the governor's 2027-29 education budget name for expanded summer learning?,[SRC:gov/budget/2027-29_gb_education.pdf p.8],0
+p023,"In the Quality Education Model report's first exhibit, what revenue is removed from each scenario's requirement total?",[SRC:ode/qec/2026_qem_report.pdf p.14],1
+p027,Does the 2024 Quality Education Model report count funds outside the State School Fund in its model?,[SRC:ode/qec/2024_qem_report.pdf p.64],1
+p031,How did the state's share of school operating revenue change after the property tax limits of Measures 5 and 50?,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59],0
+p035,What percentage of Oregon third-graders met the English language arts standard on the 2025-26 statewide report card?,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.29],0
+p039,"What were the state, local and federal shares of school district operating revenue in 2024-25?",[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24],1
+p043,"What does the 2026 Quality Education Model report treat the full model as, relative to current services?",[SRC:ode/qec/2026_qem_report.pdf p.101],0
+p047,"Which agency prepared the 2019 Legislature-requested report on PEBB and OEBB cost containment, and when was it dated?",[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.2];[SRC:fiscal/oebb/2019_hb2266-pebb-oebb-cost-containment-report.pdf p.3],0
+p051,Does the calculation of the state payment needed for current school service subtract any state grant programs?,[SRC:ode/qec/2026_qem_report.pdf p.103],0
+p055,Which groups of students does the school funding formula count extra when weighting district enrollment?,[SRC:legislature/ors/ors327.html],0
+p059,How much more does Kotek's recommended budget put into the State School Fund than the current service level?,[SRC:ode/qec/2026_qem_report.pdf p.103],0
+p063,"What share of Portland Public Schools expenditures goes to personnel costs, according to its April 2026 budget presentation?",[SRC:districts/pps/board/2026-04-14_3997150_budget-development-presentation.pdf p.13],1
+p067,What employer contribution rates did PERS's 2024 rate table set for 2025-27 before Senate Bill 849?,[SRC:fiscal/pers/2024_2025-27-employer-rates-all-employers.pdf p.8],0
+p071,Does Kotek's 2027-29 recommended budget draw on the Education Stability Fund balance or transfer money from the Rainy Day Fund?,[SRC:gov/budget/2027-29_gb_revenue.pdf p.2];[SRC:gov/budget/2027-29_gb_revenue.pdf p.9],0
+p075,How does the 2018 enacted legislation treat levy revenue above the ORS 327.011 limits in a district's State School Fund grant?,[SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9],0
+p079,What conditions does the Legislative Fiscal Office describe for accessing the principal of the budget reserve funds?,[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2],0
+p083,How much of school districts' overall operating revenue was intermediate revenue?,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24],0
+p087,"How much federal money went into district operating revenue in 2024-25, and what share was it?",[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.24];[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.25],0
+p091,What did the Secretary of State's audit find about small districts sponsoring statewide virtual charters and the oversight fees they received?,[SRC:fiscal/sos/2017-30_alternative-and-online-education.pdf p.36],0
+p095,"What per-pupil figure did the outside evaluators of the Quality Education Model estimate, and how did the commission compare its target to it?",[SRC:ode/qec/2026_qem_report.pdf p.100],0
+p099,Who commissioned the Scherzinger study cited in 2026 testimony on HB 4050?,[SRC:legislature/olis/2026R1/245452_obi-hb4050-testimony.pdf p.1],0
+p103,When did the State Board of Education adopt statewide performance targets under the SB 141 accountability system?,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1],0
+p111,"How does the statute set the base for the Student Investment Account's 50% share, relative to the State School Fund transfer?",[SRC:legislature/ors/ors327.html],0
+p115,What balance does the December 2026 state revenue forecast project for the Rainy Day Fund?,[SRC:fiscal/oea/2026-12_forecast.pdf p.1],0
+p119,What share of total school formula resources comes from state money versus local money in the adequacy report?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.21],0
+p123,How is the state money outside the State School Fund in the status quo split among accounts such as the Student Investment Account and the Early Learning Account?,[SRC:fiscal/oea/2026-12_forecast.pdf p.75],0
+p127,What votes and conditions are needed to withdraw money from the Rainy Day Fund?,[SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],0
+p131,Which accountability law does the 2026 Quality Education Model report say its practices are expected to improve outcomes under?,[SRC:ode/qec/2026_qem_report.pdf p.13],1
+p135,Which subaccount is omitted from the earnings table in the November 2026 state revenue forecast?,[SRC:fiscal/oea/2026-12_forecast.pdf p.1];[SRC:fiscal/oea/2026-12_forecast.pdf p.73],0
+p139,How does Baker School District 5J's 2024-25 financial report account for revenue it passes on to its sponsored charter academies?,[SRC:districts/baker-5j/fy2024-25_annual-financial-report.pdf p.34],0
+p143,"At the 2025 Ways and Means session on SB 5516, what did the Legislative Fiscal Office propose?",[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3];[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.4],0
+p147,What did the Oregon Education Association say about why the 2025-27 K-12 budget falls short?,[SRC:orgs/oregon-education-association/2025-10-30_legislative-report.pdf p.7],0
+p151,"How much are Student Success Act transfers projected to total in the 2025-27 and 2027-29 biennia, according to the department's report card?",[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23],1
+p155,What did the September 2025 revenue forecast say H.R. 1 did to General Fund revenues and total available resources?,[SRC:fiscal/oea/2025-09_forecast.pdf p.6],1
+p159,What did a state lawmaker say in May 2025 about whether K-12 investments are producing success stories?,[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1];[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2],1
+p163,"What are the main sources of State School Fund revenue, according to the Legislative Revenue Office?",[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59],1
+p167,Was the Quality Education Model still in statute when the 2026 legislative session ended?,[SRC:ode/legislation/2026_summary-enacted-education-legislation.pdf p.4],0
+p171,"Does the school funding formula treat any federal payments, such as forest payments, as local revenue?",[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59];[SRC:legislature/ors/ors327.html],0
+p175,What do school boards do mid-budget when state allocations fall short of contract costs?,[SRC:ode/qec/2026_qem_report.pdf p.113],0
+p179,"What ending balance does the governor's 2027-29 budget project for the Rainy Day Fund, and what share of General Fund spending is that?",[SRC:gov/budget/2027-29_gb_revenue.pdf p.2],1
+p183,"Who presided as co-chair at the March 2025 hearing on the 2025-27 school fund bill, SB 5516?",[SRC:legislature/olis/2025R1/recordinglog_jwmed_2025-03-27.pdf p.1],0
+p187,What did the Office of Economic Analysis's early estimates show for Oregon's economy in the first half of 2026?,[SRC:fiscal/oea/2026-06_forecast.pdf p.48];[SRC:fiscal/oea/2026-09_forecast.pdf p.47],0
+p191,"What was Oregon's per-pupil current spending in 2022-23 without federal funding, per the 2025 cost-of-adequacy report?",[SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.41],0
+p195,How does the governor's budget divide the beginning balance from the December 2026 forecast between 2025-27 needs and the Rainy Day Fund?,[SRC:gov/budget/2027-29_gb_revenue.pdf p.1];[SRC:gov/budget/2027-29_gb_revenue.pdf p.8],0
+p199,How did the March 2019 Secretary of State follow-up rate recommendation 10 on alternative and online education?,[SRC:fiscal/sos/2019-12_alternative-and-online-education-follow-up.pdf p.7],0
+p203,What set-up work has the Oregon Department of Education done so far under the SB 141 accountability law?,[SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.10];[SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.7];[SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.8];[SRC:ode/accountability/2025-12_sb141-progress-report.pdf p.9],0
+p207,Which legislators co-led the budget subcommittee that handles K-12 spending in 2026?,[SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3],0
+p211,How much did the status quo and full model costs change for 2025-27 compared with 2023-25?,[SRC:ode/qec/2026_qem_report.pdf p.14],0
+p215,"What did Governor Kotek's executive order on preserving instructional time say, and when was it issued?",[SRC:gov/eo/eo-26-06_preserving-instructional-time.pdf p.3],0
+p219,Who represents House District 43 in Portland?,[SRC:legislature/members/sanchez.html],0
+p223,Which 2019 law does the governor's 2027-29 education section link the Student Investment Account to?,[SRC:gov/budget/2027-29_gb_education.pdf p.7],0
+p227,Why did state revenue come to replace local revenue in school funding after the property tax limits?,[SRC:fiscal/lro/2026-02_basic-facts.pdf p.59],1
+p231,Which state representative serves Oregon House District 43?,[SRC:legislature/members/sanchez.html],0
+p235,How many points a year would the statewide rate need to gain to meet the SB 141 growth target from its 2024-25 level?,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1],0
+p243,How does the State School Fund formula treat local option levy revenue when counting a district's local revenue?,[SRC:legislature/ors/ors327.html],0
+p247,Did a governor veto part of a 2021 school-funding bill that would have let the Education Stability Fund be spent?,[SRC:legislature/laws/2021orlaw0289.pdf p.1],0
+p251,Do the Student Investment Account spending figures in the department's annual reports include later corrections?,[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16];[SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22],0
+p255,How much did the December 2026 revenue forecast change projected available resources for 2027-29?,[SRC:fiscal/oea/2026-12_forecast.pdf p.63],0
+p263,Has the Joint Committee on Public Education Appropriation judged the 2025-27 school budget adequate under the Quality Education Model?,[SRC:legislature/olis/2025I1/310695_jpea.pdf p.4],0
+p267,"Under the 2015 change to ORS 348.696, where do lottery transfers go when debt service does not need them?",[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.3],0
+p271,"Under Oregon statute, which poverty share does an online charter use when a district sponsors it?",[SRC:legislature/ors/ors338.html],0
+p275,"Who sets the targets grantees are held to under the Student Investment Account, and which students do gap-closing targets cover?",[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.26];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.27],0
+p279,How far back does the jobs test for an economic trigger look for employment declines?,[SRC:legislature/constitution/oregon-constitution.html],0
+p287,Which amounts does Oregon law compare to pick the smallest for local option revenue a district does not count as local revenue?,[SRC:legislature/ors/ors327.html],1
+p291,"What does compression loss mean in Oregon property tax limits, and are bonds exempt?",[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.7],0
+p295,Did the governor's December 2026 budget press release state any dollar figure for school funding?,[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],0
+p299,Who represents Gresham's House district in the Oregon Legislature?,[SRC:legislature/members/ruiz.html],0
+p004,"What are the two cost estimates the Quality Education Model commission produces, and how does the full model differ from the status quo?",[SRC:ode/qec/2026_qem_report.pdf p.92],0
+p008,"How does the state build the current service level budget for K-12, starting from the prior biennium's approved budget and adding cost increases and program phase-ins?",[SRC:fiscal/das/2026-03_budget-instructions-2027-29.pdf p.6],0
+p012,"When does the clock start for SB 141 steps against a district that keeps missing targets, and what is the earliest date for coaching?",[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p016,"Is a local option tax the only way for school districts to raise operating money above their permanent rate, and who has to sign off on one?",[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4],1
+p020,Which research does the commission's 2026 model report cite on socioeconomic status and student learning?,[SRC:ode/qec/2026_qem_report.pdf p.20],0
+p024,"What student outcome target did the Quality Education Model's 2022 report assume, and which earlier study did it cite for that?",[SRC:ode/qec/2022_qem_report.pdf p.11],0
+p028,When did Oregon's Office of Economic Analysis publish its latest state revenue outlook?,[SRC:fiscal/oea/2026-12_forecast.pdf p.1],0
+p032,Does the Education Stability Fund's reserve history show withdrawals roughly matching its earnings across biennia since 2021?,[SRC:fiscal/oea/2026-12_forecast.pdf p.73],0
+p036,What's the first document a new reader should look at about the state's latest revenue forecast in this archive?,[SRC:fiscal/oea/2026-12_forecast.pdf p.1],0
+p040,"What length of salary history does the Quality Education Model use to project staff pay now, and what did a review find about the earlier approach?",[SRC:ode/qec/2026_qem_report.pdf p.112],0
+p044,"What did most of the Student Investment Account money pay for, according to the department's legislative reports?",[SRC:ode/sia/2022-01_sia-legislative-report.pdf p.14];[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17];[SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23];[SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.24],0
+p048,How did the 2025 outside cost of adequacy study explain why its estimate differed from the Quality Education Model's?,[SRC:legislature/lpro/2025-01_air_cost-of-adequacy.pdf p.45],0
+p052,"Which 2025 Oregon legislation took out the statute citation ORS 311.175, and what session law number is it?",[SRC:legislature/laws/2025orlaw0321.pdf p.1];[SRC:legislature/laws/2025orlaw0321.pdf p.3],0
+p056,"In 2025, when and where did the Ways and Means committee hold community meetings about the full state budget?",[SRC:fiscal/lfo/2025-10_budget-highlights-2025-27.pdf p.6],0
+p064,What total did lawmakers approve for State School Fund spending in the 2025-27 biennium?,[SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1],0
+p068,"If a school district misses its SB 141 performance targets for many years running, what extra powers does the state have over its formula money?",[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.4];[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p072,What did Portland Public Schools tell its board about pension obligations in a presentation from September 2026?,[SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.1],0
+p076,How much formula revenue does the 2025-27 spending plan count when it adds state and local shares together?,[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22],0
+p080,What PERS employer rate did the 2025-27 baseline cost estimate assume for both years?,[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.3],0
+p084,"Under SB 141, do districts that committed to an earlier state intensive program before the law started get to complete it prior to a progress check?",[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.5],0
+p088,How is the leftover room under a state grant limit for a lower-wealth district's levy worked out in Oregon's grant rules?,[SRC:legislature/ors/ors327.html],0
+p092,How much lottery revenue does the governor's 2027-29 revenue budget expect to deposit into the Education Stability Fund?,[SRC:gov/budget/2027-29_gb_revenue.pdf p.9],0
+p096,"What is the kicker rule, and where does extra personal income tax money go when collections beat the end-of-session forecast?",[SRC:fiscal/lro/2026-02_basic-facts.pdf p.16],0
+p100,"How much has the State School Fund grown after adjusting for inflation, and how much of that growth was tied to benefit costs?",[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25],0
+p108,"What did the 2009-11 rebalance use reserve money for, according to the Legislative Fiscal Office's reserve history?",[SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.3],0
+p112,"In the latest revenue forecast, how far below its threshold is the revenue that drives the personal kicker, and do corporate taxes clear it?",[SRC:fiscal/oea/2026-12_forecast.pdf p.30],1
+p116,What did the commission's 2026 report estimate for the fully implemented model's state share of K-12 costs in each year from 2023-25 through 2027-29?,[SRC:ode/qec/2026_qem_report.pdf p.14],1
+p120,What did the district's September 2026 pension presentation say happens when side accounts expire and how pension bond payments are funded?,[SRC:districts/pps/board/2026-09-01_14330795_ia-committee-pers-update.pdf p.9],1
+p124,Which legislator who represents Beaverton co-chairs the Legislature's full budget panel?,[SRC:legislature/members/lieber.html];[SRC:legislature/members/wagner.html];[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1];[SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1],0
+p128,When must the state education department finish estimating what each school district will get from the State School Fund for the next year?,[SRC:legislature/ors/ors327.html],0
+p132,"How did Portland Public Schools' staffing counts, in full-time equivalents across all funds, change by job category from fiscal 2019 to 2025, and were contracted workers included?",[SRC:districts/pps/board/2026-10-06_14493920_board-questions-and-answers.pdf p.13],1
+p136,"In the Student Investment Account report, what share of licensed staff were the two counselor categories?",[SRC:ode/sia/2023-01_sia-legislative-report.pdf p.19],0
+p140,When does a public defense agency's explainer expect the 2027 Legislature to make budget decisions and hold final votes?,[SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4],0
+p144,"Under SB 141, which measures does the State Board set statewide targets for, and how many local metrics can a district choose from?",[SRC:legislature/bills/2025R1_SB141_enrolled.pdf p.2],0
+p148,"How many teachers, district administrators, and school employees were reported in the 2013-14 statewide staffing table, and did it list psychologists separately?",[SRC:ode/accountability/2014_statewide-report-card_2013-14.pdf p.14],0
+p152,"What State School Fund amount did Governor Kotek recommend for 2025-27, and did lawmakers adopt the same figure?",[SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1];[SRC:gov/press/2024-12-02_releases-2025-27-budget.html],0
+p156,Through which fiscal year do Portland Public Schools' 2002B and 2003 pension obligations and its 2021 pension bonds get paid?,[SRC:districts/pps/board/2026-05-13_3997236_2026-27-proposed-budget-volume-1.pdf p.149],1
+p160,"Which costs or revenue changes does the commission's 2026 model report omit from the State School Fund projection, such as federal funds and side account earnings?",[SRC:ode/qec/2026_qem_report.pdf p.100],0
+p164,Does the state education department's report on virtual charter schools in 2025-26 include Nyssa?,[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1];[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2],0
+p168,"What are the 2025-26 virtual charter enrollment figures for Prairie City and Baker School District, compared with the counts of students in each district?",[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.1];[SRC:ode/ssf/2025-26_virtual-charter-ext-admw-transparency_2026-04-27.pdf p.2],0
+p172,"Was Senate Bill 1555 from 2026, meant to swap out the Quality Education cost model, ever passed into law?",[SRC:ode/qec/minutes/2026-10-21.pdf p.78],0
+p176,"What base employer rate for the Public Employees Retirement System applies in 2027-29 compared with 2025-27, as a share of payroll?",[SRC:fiscal/pers/2026-07-24_valuation-2025-12-31.pdf p.46],0
+p180,"In the department's Student Investment Account report, how did gap-closing targets for early high school on-track and regular attendance perform, and what about literacy in third grade?",[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.39];[SRC:ode/sia/2026-01_sia-legislative-report.pdf p.40],0
+p184,What did the state forecast office say in September 2026 about how Oregon's jobs market was changing?,[SRC:fiscal/oea/2026-09_forecast.pdf p.13],1
+p188,"How were lottery distributions split between grants and bond payments across 2023-25 and 2025-27 budgets, per the March 2026 Senate Bill 5703 tables?",[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.3],0
+p192,"How does Oregon statute define an online-only charter school, and would a school mainly serving kids in a building fall under that definition?",[SRC:legislature/ors/ors338.html],0
+p196,How much does the latest forecast expect Oregon's General Fund to collect in 2025-27 from estate taxes and from interest earnings?,[SRC:fiscal/oea/2026-12_forecast.pdf p.62],0
+p204,Why did the commission's 2026 report say it did not revise the prototype schools after the American Institutes for Research review?,[SRC:ode/qec/2026_qem_report.pdf p.13],0
+p208,"What enrollment, class size and staff roles does the prototype elementary school in the commission's 2026 report include?",[SRC:ode/qec/2026_qem_report.pdf p.93],0
+p212,When did the record K-12 funding bill move out of its Ways and Means subcommittee in 2025?,[SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1],0
+p216,"On what February 2026 dates did a Senate education panel hear Senate Bill 1555, and what topics came up?",[SRC:legislature/olis/2026R1/313691_sb1555-staff-measure-summary.pdf p.1],0
+p220,Did the 2011 adequacy report name the personal income tax's volatility as a concern for school funding?,[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.14];[SRC:legislature/lpro/2011-11_jspea-adequacy-report-2011-13.pdf p.15],0
+p224,Which forecast did the state's economic analysts say the adopted 2025-27 budget rested on?,[SRC:fiscal/oea/2025-09_forecast.pdf p.6],1
+p228,"Did the Department of Revenue find that Measures 5 and 50 had much effect on state school funding, and what reason did it give?",[SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4],0
+p232,When did the state education board approve its SB 141 targets for the shared measures?,[SRC:ode/accountability/2026-05_statewide-performance-growth-targets.pdf p.1],0
+p236,"Is the threshold for drawing on the Education Stability Fund expected to be met, and how much would remain for general education?",[SRC:gov/budget/2027-29_gb_revenue.pdf p.9],0
+p240,What share of the state's General Fund forecast would the 2027-29 Rainy Day and Education Stability Fund balances make up?,[SRC:fiscal/oea/2026-12_forecast.pdf p.41],0
+p244,"How is the local option tax cap currently applied, and does the state subtract any amount from a district's grants when setting its state payment?",[SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.2],0
+p248,Does the state education department's total operating revenue figure for districts include only the amounts the funding formula distributes?,[SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.23],0
+p260,"Which Oregon legislator is the Democrat for District 15, covering Forest Grove and Hillsboro?",[SRC:legislature/members/sollman.html],0
+p264,"Were there any withdrawals from the Education Stability Fund in the early 2020s budgets, according to legislative lottery data?",[SRC:legislature/olis/2023R1/276164_hb5029-revenue-allocations.pdf p.3],0
+p268,"Who can receive Student Investment Account money, and is it added to State School Fund dollars?",[SRC:legislature/ors/ors327.html],0
+p272,"Under Senate Bill 1555 from 2026, what tool would a legislative budget panel have used to work out the money needed for education quality goals?",[SRC:legislature/bills/2026R1_SB1555_overview.html],0
+p276,What did Governor Kotek write to Portland school district leaders in October 2026 about closing schools?,[SRC:gov/letters/2026-10-13_kotek-letter-to-pps-school-closures.pdf p.1],0
+p280,How did the number of Oregon school employees and the number of students change from 2015-16 to 2023-24?,[SRC:legislature/olis/2025R1/288500_edunomics-presentation.pdf p.11],0
+p288,"Across all budgets, is the local portion of total formula resources larger, or lower than, the state portion?",[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.23],0
+p292,Did the commission's 2024 prototype school report add new inputs or test any new assumptions besides a minor fix?,[SRC:ode/qec/2024_qem_report.pdf p.63],0
+p296,Did the governor's budget release say the budget tries to limit disruption to the state's health and food assistance programs during federal cuts?,[SRC:gov/press/2026-12-01_unveils-2027-29-budget.html],1
+p300,Did the legislator's vote on the full budget committee back the budget for Senate Bill 141?,[SRC:legislature/bills/2025R1_SB141_budget-report.pdf p.1],0

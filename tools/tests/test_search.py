@@ -44,7 +44,62 @@ class Search(ArchiveTest):
         )
         r = self.run_tool("search.py", "bold", "--kind", "src")
         assert "[VID:legislature/video/h@1:02:05]" in r.stdout and "@0:00:02" not in r.stdout, r.stdout
-        assert self.run_tool("search.py", "verify").stdout.strip() == "no matches"
+        assert self.run_tool("search.py", "verify").stdout.startswith("no matches")
+
+    def test_plain_words(self):
+        # punctuation is not query syntax: a typed question, a budget period and a dollar figure all search
+        for q in ("How big is the State School Fund in 2027-29?", "$13 billion", "school fund's"):
+            r = self.run_tool("search.py", q, "--kind", "src")
+            assert r.returncode == 0 and "[SRC:gov/test_page.html]" in r.stdout, (q, r.stdout + r.stderr)
+
+    def test_all_words_first_then_any(self):
+        # pages with every word come first; pages with some of them fill the rest
+        self.write("sources/gov/some.html.txt", "zebra zebra zebra zebra zebra")
+        self.write("sources/gov/all.html.txt", "a long page about a zebra and, much later, one quagga")
+        for q in ("zebra quagga", "What's the zebra's quagga?"):  # an 's isn't a word the page must have
+            cites = [h["cite"] for h in json.loads(self.run_tool("search.py", q, "--json").stdout)]
+            assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], (q, cites)
+
+    def test_text_originals(self):
+        # a .txt that is the archived file itself (an email reply, a data table) is cited by its own path, as
+        # analysis cites it; when it has extracted text of its own (x.txt.txt), that is the one indexed
+        self.write("sources/gov/reply.txt", "zebra reply")
+        self.write("sources/gov/table.txt", "zebra table raw")
+        self.write("sources/gov/table.txt.txt", "zebra table text")
+        cites = sorted(h["cite"] for h in json.loads(self.run_tool("search.py", "zebra", "--json").stdout))
+        assert cites == ["[SRC:gov/reply.txt]", "[SRC:gov/table.txt]"], cites
+
+    def test_initials(self):
+        # only an apostrophe's s or t is dropped: U.S. stays the phrase "U S", not the letter U
+        self.write("sources/gov/us.html.txt", "U.S. Census Bureau estimates")
+        self.write("sources/gov/sched.html.txt", "Schedule U allocation")
+        cites = [h["cite"] for h in json.loads(self.run_tool("search.py", "U.S.", "--json").stdout)]
+        assert cites == ["[SRC:gov/us.html]"], cites
+
+    def test_rows_sharing_a_cite(self):
+        # two quotes from one press release are two hits, not one
+        quotes = [{"person": "Kotek", "cite": "[SRC:gov/p.html]", "quote": f"zebra {w}"} for w in ("one", "two")]
+        self.write("analysis/people/quotes_all.jsonl", "".join(json.dumps(q) + "\n" for q in quotes))
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "quote", "--json").stdout)
+        assert len(hits) == 2, hits
+
+    def test_raw(self):
+        self.write("sources/gov/all.html.txt", "zebra and quagga")
+        r = self.run_tool("search.py", "--raw", "zebra NOT quagga")
+        assert "no matches" in r.stdout, r.stdout
+        r = self.run_tool("search.py", "--raw", "2027-29")
+        assert r.returncode != 0 and "bad query" in r.stderr and "without --raw" in r.stderr, r.stderr
+        assert "try fewer or other words" in self.run_tool("search.py", "okapi").stdout
+
+    def test_log(self):
+        # each search is logged locally, so a research run can report how search went
+        self.run_tool("search.py", "school fund")
+        self.run_tool("search.py", "--raw", "a-b")
+        log = [json.loads(line) for line in self.read(".cache/search_log.jsonl").splitlines()]
+        assert [(e["query"], e["raw"], e["hits"], e["error"]) for e in log] == [
+            ("school fund", False, 1, ""),
+            ("a-b", True, 0, "no such column: b"),
+        ], log
 
 
 if __name__ == "__main__":
