@@ -11,7 +11,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 (github.com/DietrichGebert/ponytail). Lazy about the solution, never about the scope.
 
 - **Before writing:** read the affected code and list everywhere the change must reach: callers, tests, the
-  workflows, the site build (`site-11ty/`, mainly `src/_data/archive.js`), the skills (each `SKILL.md` and fos-work-issue's `steps/`), the reviewer prompts, CLAUDE.md and
+  workflows, the site build (`site-11ty/`, mainly `src/_includes/archive/`), the skills (each `SKILL.md` and fos-work-issue's `steps/`), the reviewer prompts, CLAUDE.md and
   `.claude/rules/`, the nightly scheduled tasks' prompts (they call `tools/next_issue.py`; tell the maintainer), README, RUNBOOK,
   the entity diagram in `RESEARCH.md` ("The model": a new file type or relationship), and any record in `adr/`
   that the change touches or reverses.
@@ -64,7 +64,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`
 - Site: `site-11ty/` builds oregonedtrail.org with Eleventy (`make serve`);
-  every page but About (`website/about.md`) is generated from `analysis/` and `sources/` in `src/_data/archive.js`,
+  every page but About (`website/about.md`) is generated from `analysis/` and `sources/` by `src/_includes/archive/` (entry: `src/_data/archive.js`; module map in `site-11ty/README.md`),
   guides included (`/guides/`, `adr/20261128-0005-guides-built-from-topic-summaries.md`).
   Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`
 - Citation chips (`Page.render`, `card.js`): each chip is only its icon, named by `aria-label`. A run of back-to-back
