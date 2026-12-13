@@ -41,7 +41,8 @@ co-chairs are in the archive's sources yet.
 
 Still to research: the final status of House Bill 2953 (2025), which as introduced would remove the cap on special
 education weight [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1] (extra weight only up to 11% of a district's enrollment without state approval [SRC:legislature/ors/ors327.html]), how closures change transportation costs, the English learner
-and poverty weights, and the 2027 reform proposals.
+and poverty weights, and the 2027 reform proposals. How the formula counts students in poverty is on
+[Counting students in poverty](topics/poverty-count.md).
 
 ### How much money the formula counts
 

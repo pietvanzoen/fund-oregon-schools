@@ -14,6 +14,7 @@ VC = "data/virtual_charters_2025-26.csv"
 OUT = os.path.join(ROOT, "analysis", "derived", "poverty_count.csv")
 
 WEIGHT = 0.25  # extra weight per student in poverty [SRC:legislature/ors/ors327.html]
+POVERTY_DOLLARS = 167751582  # 2024-25 poverty weight dollars [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.20]
 PER_ADMW = 10518  # 2024-25 State School Fund dollars per ADMw [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.20]
 SK_GAP = 114000  # Salem-Keizer's 2023-24 undercount [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8]
 # Salem-Keizer's ten most undercounted districts, in ODE's spelling [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.9] [... p.10]
@@ -74,21 +75,12 @@ def compared(year):
 
 ASSUME = (
     "the percentage, which ODE estimates over each sponsor's meal-program enrollment (pre-K included), applies "
-    "to the district's 2025-26 resident count less its virtual charters' students; identified students include "
-    "homeless, migrant, foster and Head Start students as well as direct certification"
+    "to the district's 2025-26 resident count less its virtual charters' students; ODE's March 2026 percentages "
+    "count students directly certified through SNAP or Medicaid, homeless and migrant students, so they run above "
+    "a count of families under the poverty line"
 )
 INPUTS = f"{SSF}; {ISP}; {VC}"
 out = [
-    (
-        "formula_count_2025_26",
-        round(sum(count.values()), 2),
-        "students",
-        "derived",
-        "Students the formula counts as in poverty, all districts, 2025-26",
-        "sum of poverty_2025_26",
-        SSF,
-        "",
-    ),
     (
         "sk_cost_check",
         round(SK_GAP * WEIGHT * PER_ADMW / 1e6, 1),
@@ -100,6 +92,20 @@ out = [
         "",
     ),
 ]
+dc26 = compared("2026")
+compared_gap = sum(dc26.values()) - sum(count[i] for i in dc26)
+out.append(
+    (
+        "cost_gap_2026_vs_poverty_2024_25",
+        round(compared_gap * WEIGHT * PER_ADMW / POVERTY_DOLLARS, 1),
+        "times",
+        "est",
+        "Cost of weighting the 2026 gap with new money, as a multiple of the poverty weight's 2024-25 dollars",
+        "cost_gap_2026 / 167,751,582",
+        INPUTS,
+        ASSUME,
+    )
+)
 for year in ("2026", "2024"):
     dc = compared(year)
     f_sum = sum(count[i] for i in dc)
@@ -255,7 +261,7 @@ out += [
         "Districts on Salem-Keizer's most-undercounted list that sponsor a virtual charter",
         "count",
         f"{SSF}; {VC}",
-        "",
+        "the paper's truncated 'Harney County S' row read as Harney County SD 4 (SD 3 has no online charter)",
     ),
     (
         "sk_top10_virtual_admr_share",
@@ -292,18 +298,19 @@ for k, v, what in (("isp_over_dc_min", min(diffs), "smallest"), ("isp_over_dc_ma
 admw = {r["id"]: float(r["admw_2025_26"]) for r in ssf}
 new = {i: admw[i] + WEIGHT * (dc[i] - count[i]) if i in dc else admw[i] for i in admw}
 old_t, new_t = sum(admw.values()), sum(new.values())
-gainers = sum(new[i] / new_t > admw[i] / old_t for i in admw)
-for k, v, what in (("reshuffle_gainers", gainers, "gain"), ("reshuffle_losers", len(admw) - gainers, "lose")):
+gainers = sum(new[i] / new_t > admw[i] / old_t for i in dc)
+for k, v, what in (("reshuffle_gainers", gainers, "gain"), ("reshuffle_losers", len(dc) - gainers, "lose")):
     out.append(
         (
             k,
             v,
             "districts",
             "est",
-            f"Districts that would {what} with no new money if the formula counted identified students (2026 percentages)",
+            f"Districts compared that would {what} with no new money if the formula counted identified students (2026 percentages)",
             "share of total ADMw before and after adding 0.25 x gap to each compared district",
             INPUTS,
-            ASSUME + "; other districts keep their count; ignores the extended ADMw and teacher-experience adjustments",
+            ASSUME
+            + "; districts not compared keep their count and aren't counted here; ignores the extended ADMw and teacher-experience adjustments",
         )
     )
 

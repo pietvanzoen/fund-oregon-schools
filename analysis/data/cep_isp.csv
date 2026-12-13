@@ -76,7 +76,7 @@ id,district,cep_lea_id,cep_lea_name,isp_2024,isp_2026,source
 2055,Three Rivers/Josephine County SD,1720001,Three Rivers SD,0.6371,0.6348,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
 2057,Klamath County SD,1811002,Klamath Co SD,0.556,0.5454,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
 2056,Klamath Falls City Schools,1811005,Klamath Falls SD,0.6394,0.6239,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
-2059,Lake County SD 7,1912001,Lake County SD 7,,0.4992,[SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
+2059,Lake County SD 7,1912001,Lake County SD 7,0.5,0.4992,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
 2061,North Lake SD 14,1914001,North Lake SD 14,0.6624,0.646,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
 2088,Bethel SD 52,2002002,Bethel SD 52,0.5208,0.5238,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]
 2095,Blachly SD 90,2002003,Blachly SD 90,0.4254,0.4677,[SRC:ode/child-nutrition/2024_cep-eligibility-notification-reports.xlsx] [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx]

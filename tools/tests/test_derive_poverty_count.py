@@ -52,7 +52,6 @@ class DerivePovertyCount(ArchiveTest):
         # direct-cert estimate 200+800+300+250+120 = 1,670; gap 1,450. 2024 (no C): own 3,900; formula 210;
         # estimate 250+600+250+160 = 1,260; gap 1,050.
         expected = {
-            "formula_count_2025_26": 225,
             "sk_cost_check": 299.8,
             "districts_2026": 5,
             "own_admr_2026": 4400,
@@ -68,7 +67,12 @@ class DerivePovertyCount(ArchiveTest):
             "gap_2024": 1050,
             "cost_gap_2024": 2.8,
             # quintiles by 2026 ISP: A .2, E .3, B .4, D .5, C .6, one district each
+            "coverage_2024": 70.9,  # 3,900 / 5,500, one decimal
             "isp_q1": 20,
+            "isp_q2": 30,
+            "isp_q3": 40,
+            "isp_q4": 50,
+            "cost_gap_2026_vs_poverty_2024_25": 0.0,  # 3.81M / 167.75M rounds to 0.0
             "isp_q5": 60,
             "points_gap_q1": 15,  # (200 - 50) / 1,000
             "points_gap_q2": 20,  # (120 - 40) / 400
@@ -78,8 +82,8 @@ class DerivePovertyCount(ArchiveTest):
             "sk_top10_virtual_sponsors": 1,
             "isp_over_dc_min": -1,  # B is Salem-Keizer: 0.40 against ODE's 0.41
             "isp_over_dc_max": -1,
-            "reshuffle_gainers": 2,  # B and C; A, D, E and F lose share (worked out in test_reshuffle)
-            "reshuffle_losers": 4,
+            "reshuffle_gainers": 2,  # B and C; A, D and E lose share (worked out in test_reshuffle); F isn't compared
+            "reshuffle_losers": 3,
         }
         for k, v in expected.items():
             self.assertAlmostEqual(self.got[k], v, places=3, msg=k)
@@ -104,8 +108,8 @@ class DerivePovertyCount(ArchiveTest):
 
     def test_reshuffle(self):
         # ADMw 6,630 -> 6,992.5 (+0.25 x gap per district). B: 2,500/6,630 = .3771 -> 2,675/6,992.5 = .3826 (gains);
-        # A: .1810 -> 1,237.5/6,992.5 = .1770 (loses). Gainers plus losers cover every district.
-        self.assertEqual(self.got["reshuffle_gainers"] + self.got["reshuffle_losers"], 6)
+        # A: .1810 -> 1,237.5/6,992.5 = .1770 (loses). Gainers plus losers cover the five compared districts.
+        self.assertEqual(self.got["reshuffle_gainers"] + self.got["reshuffle_losers"], 5)
 
 
 if __name__ == "__main__":
