@@ -1,6 +1,6 @@
 # Search groups hits by document and indexes transcripts in runs of lines
 
-Status: accepted (2026-12-13, PR #TBD)
+Status: accepted (2026-12-13, PR #441)
 
 ## Context
 After PR #432 fixed query errors, a harder agent test (25 questions on pages `analysis/` doesn't cite, reworded
