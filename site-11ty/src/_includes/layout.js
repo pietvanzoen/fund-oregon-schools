@@ -1,11 +1,9 @@
+import { esc } from "../assets/html.js";
 import { icon, SPRITE } from "./icons.js";
-import { CARD, cardPath, MARK_SVG, TAGLINE } from "./og-card.js";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+import { CARD, cardPath, MARK_SVG } from "./og-card.js";
+import { CONTACT, SITE, TAGLINE } from "./site.js";
 
 const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
-
-const SITE = "https://oregonedtrail.org";
 
 // seo: the <title> and link-preview title when it differs from the H1; the home page's is the site name.
 // The home page also names the site for Google's site-name display (WebSite structured data)
@@ -96,7 +94,7 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
 </div>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="About the site"><ul class="foot-links"><li><a href="/about/">About this site</a></li><li><a href="/updates/">What's new</a></li><li><a href="/questions/#open">Research in progress</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/sources/">Sources</a></li><li><a href="/visuals/">Charts and diagrams</a></li><li><a href="/tools/formula-calculator/">Formula calculator</a></li><li><a href="mailto:hello@oregonedtrail.org">Contact: hello@oregonedtrail.org</a></li><li><a href="https://github.com/pietvanzoen/fund-oregon-schools">Research archive on GitHub</a></li></ul></nav>
+    <nav aria-label="About the site"><ul class="foot-links"><li><a href="/about/">About this site</a></li><li><a href="/updates/">What's new</a></li><li><a href="/questions/#open">Research in progress</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/sources/">Sources</a></li><li><a href="/visuals/">Charts and diagrams</a></li><li><a href="/tools/formula-calculator/">Formula calculator</a></li><li><a href="mailto:${CONTACT}">Contact: ${CONTACT}</a></li><li><a href="https://github.com/pietvanzoen/fund-oregon-schools">Research archive on GitHub</a></li></ul></nav>
     <p>Every fact links to where it comes from. Tap or hover a source mark to see it: <span class="cite cite-src">${icon("doc")}</span> a document, <span class="cite cite-news">${icon("news")}</span> a news report, <span class="cite cite-vid">${icon("video")}</span> a recording, <span class="cite cite-pps">${icon("archive")}</span> another research archive, <span class="cite cite-der">${icon("calc")}</span> our own calculation or estimate. A number, as in <span class="cite cite-src">${icon("doc")}<span class="cite-n">2</span></span> or <span class="cite cite-src">${icon("stack")}<span class="cite-n">3</span></span> (sources of different kinds), means several sources, each listed when you open it. Our interpretation is kept apart from what the documents say, in yellow boxes headed or starting <span class="analysis"><strong>Our analysis</strong></span>.</p>
     <p class="foot-small">Run by Oregon public school parents. Analysis licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
@@ -112,7 +110,7 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
 <script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
 <script src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
-${search === "page" ? '<script src="/assets/search.js"></script>' : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
+${search === "page" ? '<script type="module" src="/assets/search.js"></script>' : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
 </body>
 </html>`;
 }

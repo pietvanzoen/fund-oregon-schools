@@ -2,12 +2,12 @@
 
 import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
+import { TAGLINE } from "../../site.js";
 import { LINKS } from "../entities.js";
 import { apDate, plain } from "../format.js";
 import { Page, pageMeta } from "../page.js";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-const TAGLINE = "Following the money behind Oregon's schools.";
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -37,7 +37,7 @@ export function buildHome(ctx) {
     .split(/\n\s*\n/)
     .map((t) => t.trim())
     .filter(Boolean)
-    .filter((t) => plain(t) !== TAGLINE);
+    .filter((t) => plain(t) !== `${TAGLINE}.`);
   const runBy = intro.findIndex((t) => t.startsWith("Run by "));
   const hero =
     `<section class="hero"><div class="wrap"><h1>${esc(p.title)}</h1>` +

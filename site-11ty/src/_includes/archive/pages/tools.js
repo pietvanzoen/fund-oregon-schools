@@ -15,6 +15,7 @@ import {
   sizeOf,
   studentsHtml,
   summarize,
+  usd,
   workedExample,
 } from "../../../assets/calculator-core.js";
 import { esc } from "../../../assets/html.js";
@@ -68,7 +69,6 @@ export function toolPages(ctx, pages) {
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const bal = balance(summarize(base));
-  const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
   const trans = model.districts.reduce((s, d) => s + d.trans, 0);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";

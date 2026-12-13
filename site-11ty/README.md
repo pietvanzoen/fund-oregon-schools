@@ -15,7 +15,8 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   the clock; `data.js` (`index`) indexes what it returns and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
-  `src/assets/html.js` holds the HTML escaping and table wrappers. They are a tested functional core behind
+  `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
+  `calculator.js` load as modules). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).

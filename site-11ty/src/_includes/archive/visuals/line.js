@@ -2,7 +2,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { barMoney, money, plainNum } from "../format.js";
-import { fill, lineRows, vizLinks } from "./rows.js";
+import { fill, lineRows, notesBlock, vizLinks } from "./rows.js";
 
 // Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
 // dots, value labels and x labels are HTML placed by percentage, so text keeps its size on a phone. Each line is named at
@@ -171,8 +171,6 @@ export function lineHtml(ctx, v, here) {
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
     `<div class="viz-line-xs" aria-hidden="true">${xs}</div><div class="viz-line-legend" aria-hidden="true">${legend}</div></div>` +
-    (here
-      ? `<h3 class="viz-notes-title">Notes and text version</h3>${list}`
-      : `<details class="viz-fns"><summary>Notes and text version</summary>${list}</details>`)
+    notesBlock(here, "Notes and text version", list)
   );
 }

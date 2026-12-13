@@ -1,3 +1,5 @@
+import { esc } from "./html.js";
+
 // Search results from Pagefind's index, in the site's own markup. Every result loads at once (the index is
 // small), so the filter counts and switching filters need no new search.
 {
@@ -6,7 +8,6 @@
   const query = (params.get("q") || "").trim();
   let kind = params.get("kind") || "";
   const ICON = { Guide: "guide", Topic: "topic", Person: "person", Term: "term" };
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   // Pagefind's excerpt is escaped text with <mark> around matches; keep only the marks
   const excerpt = (html) => html.replace(/<(?!\/?mark>)[^>]*>/g, "");
   // The hosted preview serves files, not folders, so its links end in index.html (see eleventy.config.js)
