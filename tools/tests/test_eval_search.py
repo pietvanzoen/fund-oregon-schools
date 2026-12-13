@@ -1,4 +1,5 @@
 import json
+import os
 import unittest
 
 from helpers import ArchiveTest
@@ -51,6 +52,11 @@ class EvalSearch(ArchiveTest):
         r = self.run_tool("eval_search.py", "--check")
         assert r.returncode != 0 and "paraphrase p15: 90.0% -> 50.0%" in r.stderr, r.stdout + r.stderr
         assert "not now: q2" in r.stdout, r.stdout
+        # CI passes the base branch's baseline, so a PR that rewrites baseline.json can't grade itself
+        self.write("base.json", json.dumps(base))
+        self.run_tool("eval_search.py", "--write-baseline")
+        r = self.run_tool("eval_search.py", "--check", "--baseline", os.path.join(self.root, "base.json"))
+        assert r.returncode != 0 and "paraphrase p15: 90.0% -> 50.0%" in r.stderr, r.stdout + r.stderr
         # a query set edited without rewriting the baseline isn't compared
         self.write(
             SETS + "typed.csv", "id,query,gold\nt1,$13,[SRC:gov/test_page.html]\nt2,x,[SRC:gov/test_page.html]\n"

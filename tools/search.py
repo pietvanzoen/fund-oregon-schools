@@ -131,6 +131,10 @@ def build():
             if full.endswith(".txt") and os.path.exists(orig + ".ocr.txt") and not full.endswith(".ocr.txt"):
                 continue  # prefer OCR text when present
             rel = os.path.relpath(orig, SOURCES)
+            if not os.path.splitext(orig)[1]:  # no extension under the .txt: the .txt is the archived file itself
+                if os.path.exists(full + ".txt"):
+                    continue  # its extracted text (x.txt.txt) is indexed instead
+                rel = os.path.relpath(full, SOURCES)
             if rel.lower().endswith(MEDIA):  # transcript: one row per "H:MM:SS text" line, cited as VID
                 # shortcut: a phrase split across two transcript lines isn't found; index runs of lines if that bites
                 for line in open(full, encoding="utf-8", errors="replace"):

@@ -1,6 +1,8 @@
 # Scores tools/search.py on the frozen query sets and fails if any set dropped more than 2 standard errors below
-# tools/tests/search_eval/baseline.json. Only on PRs that change search or the eval: other PRs don't change its
-# queries. adr/20261212-2030-search-query-modes-and-frozen-eval.md.
+# the base branch's tools/tests/search_eval/baseline.json, so a PR that rewrites the baseline can't grade itself. A
+# PR that adds or edits the sets is checked against its own baseline: there is no older one for them. Only on PRs
+# that change search or the eval: other PRs don't change its queries.
+# adr/20261212-2030-search-query-modes-and-frozen-eval.md.
 name: search-eval
 on:
   pull_request:
@@ -17,5 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Score search against the baseline
-        run: python3 tools/eval_search.py --check
+        with:
+          fetch-depth: 0
+      - name: Score search against the base branch's baseline
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          sets=tools/tests/search_eval
+          if git cat-file -e "$BASE:$sets/baseline.json" 2>/dev/null && git diff --quiet "$BASE" -- "$sets/*.csv"; then
+            git show "$BASE:$sets/baseline.json" > "$RUNNER_TEMP/base.json"
+            python3 tools/eval_search.py --check --baseline "$RUNNER_TEMP/base.json"
+          else
+            echo "query sets are new or edited: checking against this PR's baseline"
+            python3 tools/eval_search.py --check
+          fi

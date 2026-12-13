@@ -3,14 +3,16 @@
 
     python3 tools/eval_search.py                      # the table
     python3 tools/eval_search.py --write-baseline     # record the scores in tools/tests/search_eval/baseline.json
-    python3 tools/eval_search.py --check              # CI: fail if a gated set dropped more than 2 standard errors
+    python3 tools/eval_search.py --check              # fail if a gated set dropped more than 2 standard errors
+    python3 tools/eval_search.py --check --baseline F # CI: against the base branch's baseline.json
 
 It scores archived documents only (--kind src). The query sets in tools/tests/search_eval/ are frozen, so a
 research PR doesn't change them: questions.csv (written by agents from a page they read, without searching), paraphrase.csv (cited claims in
 analysis/ rewritten as questions, without the claim's wording) and typed.csv (figures and glossary terms as an agent
 types them). Each query has one or more gold cites; a hit on any of them, or on a page with the same text, counts.
 The paraphrase and typed sets gate CI; the 57 questions are too few to gate, so --check lists the ones lost. Scores
-still drift a little as the archive grows (BM25 counts every row), so a search PR rewrites the baseline.
+still drift a little as the archive grows (BM25 counts every row), so a search PR rewrites the baseline; CI compares
+with the base branch's baseline, so that rewrite can't hide a drop.
 Why: adr/20261212-2030-search-query-modes-and-frozen-eval.md.
 """
 
@@ -86,6 +88,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
     ap.add_argument("--check", action="store_true", help="fail on a drop of more than 2 standard errors")
+    ap.add_argument("--baseline", default=BASELINE, help="the scores --check compares with (CI: the base branch's)")
     a = ap.parse_args()
     res = run()
     print(f"{'set':11} {'n':>4} {'P@5':>6} {'P@15':>6} {'MRR':>6} {'doc@15':>7}")
@@ -100,7 +103,7 @@ def main():
             json.dump(base, f, indent=1)
             f.write("\n")
     if a.check:
-        with open(BASELINE, encoding="utf-8") as f:
+        with open(a.baseline, encoding="utf-8") as f:
             base = json.load(f)
         problems = [
             f"{name}: changed since the baseline ({r['n']} queries, baseline has {base[name]['n']}): rewrite it"

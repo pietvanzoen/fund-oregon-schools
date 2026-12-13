@@ -60,6 +60,15 @@ class Search(ArchiveTest):
             cites = [h["cite"] for h in json.loads(self.run_tool("search.py", q, "--json").stdout)]
             assert cites == ["[SRC:gov/all.html]", "[SRC:gov/some.html]"], (q, cites)
 
+    def test_text_originals(self):
+        # a .txt that is the archived file itself (an email reply, a data table) is cited by its own path, as
+        # analysis cites it; when it has extracted text of its own (x.txt.txt), that is the one indexed
+        self.write("sources/gov/reply.txt", "zebra reply")
+        self.write("sources/gov/table.txt", "zebra table raw")
+        self.write("sources/gov/table.txt.txt", "zebra table text")
+        cites = sorted(h["cite"] for h in json.loads(self.run_tool("search.py", "zebra", "--json").stdout))
+        assert cites == ["[SRC:gov/reply.txt]", "[SRC:gov/table.txt]"], cites
+
     def test_initials(self):
         # only an apostrophe's s or t is dropped: U.S. stays the phrase "U S", not the letter U
         self.write("sources/gov/us.html.txt", "U.S. Census Bureau estimates")
