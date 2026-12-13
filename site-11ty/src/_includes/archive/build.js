@@ -1,7 +1,7 @@
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
-import { people, profiles, topicFiles } from "./data.js";
-import { entities } from "./entities.js";
+import { index } from "./data.js";
+import { registry } from "./entities.js";
 import { finish } from "./finish.js";
 import { glossaryPages } from "./pages/glossary.js";
 import { guidePages } from "./pages/guides.js";
@@ -24,12 +24,20 @@ export const BUILDERS = [
   listPages,
 ];
 
-export function build() {
-  const pages = [];
-  for (const b of BUILDERS) b(pages);
-  finish(pages);
+// The indexed archive and its registry: what every module takes
+export function context(archive) {
+  const ctx = index(archive);
+  return Object.assign(ctx, registry(ctx));
+}
 
-  const home = buildHome();
+export function build(archive) {
+  const ctx = context(archive);
+  const { entities, people, profiles, topicFiles } = ctx;
+  const pages = [];
+  for (const b of BUILDERS) b(ctx, pages);
+  finish(ctx, pages);
+
+  const home = buildHome(ctx);
 
   const nav = {
     topics: topicFiles.map((f) => entities[`topic:${f.slice(0, -3)}`]),

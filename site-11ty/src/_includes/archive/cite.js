@@ -2,10 +2,9 @@
 
 import path from "node:path";
 import { BLOB } from "../site.js";
-import { derived, news, srcInfo } from "./data.js";
 
 // A card for one citation chip; built per chip because the page number differs
-export function citeCard(kind, body) {
+export function citeCard({ srcInfo, news, derived }, kind, body) {
   body = body.trim();
   if (kind === "SRC") {
     const [, p, page] = body.match(/^(.*?)(?:\s+p\.(\d+)(?:-\d+)?)?$/);

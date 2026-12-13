@@ -4,29 +4,29 @@ import path from "node:path";
 import { esc, STACK } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { BLOB, REPO } from "../../site.js";
-import {
-  about,
-  decisions,
-  decisionsText,
-  manifest,
-  news,
-  options,
-  people,
-  positions,
-  promises,
-  questions,
-  quotes,
-  srcInfo,
-  tables,
-  timeline,
-  today,
-  updates,
-} from "../data.js";
-import { entities } from "../entities.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
 
-export function listPages(pages) {
+export function listPages(ctx, pages) {
+  const {
+    about,
+    decisions,
+    decisionsText,
+    manifest,
+    news,
+    options,
+    people,
+    positions,
+    promises,
+    questions,
+    quotes,
+    srcInfo,
+    tables,
+    timeline,
+    today,
+    updates,
+    entities,
+  } = ctx;
   // A Markdown table; cells may hold Markdown and citation tags
   const mdTable = (head, rows, stack = false) =>
     [
@@ -49,7 +49,7 @@ export function listPages(pages) {
 
   // One generated page: Markdown through the same rendering as topics, sections as cards
   function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
-    const p = new Page(id, url, title);
+    const p = new Page(ctx, id, url, title);
     // the chart's citation tags stay raw here: render turns them into pills with the rest of the page
     p.body = p.render(text, srcFile || path.posix.relative("analysis", files[0]));
     Object.assign(p, { sourceFile: files, seo, description, boxes, wide });
@@ -259,7 +259,7 @@ ${mdTable(
   // What they've said: every quote, with a filter by person
   {
     const who = [...new Set(quotes.map((q) => q.person))];
-    const p = new Page("quotes", "/quotes/", "What they've said");
+    const p = new Page(ctx, "quotes", "/quotes/", "What they've said");
     const cards = quotes.map((q) => {
       const person = people.find((r) => r.name === q.person);
       const more = person ? ` · <a href="/people/${person.id}/">More on ${esc(q.person.split(" ").at(-1))}</a>` : "";
@@ -294,7 +294,7 @@ ${mdTable(
 
   // Promises tracker
   {
-    const p = new Page("promises", "/promises/", "Promises tracker");
+    const p = new Page(ctx, "promises", "/promises/", "Promises tracker");
     const cell = (t) => p.render(t, "promises.csv").replace(/^<p>|<\/p>\n?$/g, "");
     p.body =
       p.render(
@@ -401,7 +401,7 @@ ${mdTable(
     html.push(
       `<h2>Portland Public Schools archive</h2><p>Portland-specific material lives in the <a href="https://github.com/timaelliott/save-our-schools">PPS research archive</a>.</p>`,
     );
-    const p = new Page("sources", "/sources/", "Sources");
+    const p = new Page(ctx, "sources", "/sources/", "Sources");
     p.body = html.join("\n");
     Object.assign(p, {
       sourceFile: ["sources/_manifest.jsonl", "sources/news/index.jsonl"],

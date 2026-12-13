@@ -6,18 +6,17 @@ import { esc } from "../../assets/html.js";
 import { icon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
 import { citeCard, meta, shortTitle } from "./cite.js";
-import { gitDate, srcInfo } from "./data.js";
-import { entities, FILE_ENTITY, LINKS, PAGE_FILES, termRes } from "./entities.js";
+import { LINKS, PAGE_FILES } from "./entities.js";
 import { apDate, termSlug } from "./format.js";
 import { visualHtml } from "./visuals/index.js";
 
-export const md = markdownIt({ html: true });
+const md = markdownIt({ html: true });
 
 // ------------------------------------------------------------- page rendering
 
 export class Page {
-  constructor(id, url, title) {
-    Object.assign(this, { id, url, title, refs: new Set(), terms: new Set(), cards: {} });
+  constructor(ctx, id, url, title) {
+    Object.assign(this, { ctx, id, url, title, refs: new Set(), terms: new Set(), cards: {} });
   }
 
   card(id, data) {
@@ -40,9 +39,10 @@ export class Page {
 
   // Markdown with our conventions -> HTML
   render(text, srcFile) {
+    const { entities, FILE_ENTITY } = this.ctx;
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
-      return visualHtml(id, this.id === `visual:${id}`);
+      return visualHtml(this.ctx, id, this.id === `visual:${id}`);
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
       const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));
@@ -77,6 +77,8 @@ export class Page {
     );
     return this.linkMentions(md.render(text));
     function renderRun(run) {
+      const { ctx } = this;
+      const { srcInfo } = ctx;
       const entries = [];
       for (const [, kind, raw] of run.matchAll(TAG)) {
         const body = raw.trim();
@@ -88,14 +90,14 @@ export class Page {
           entries.push({ kind, body, p, pages: [page] });
       }
       const cards = entries.map(({ kind, body, p, pages }) => {
-        const c = citeCard(kind, body);
+        const c = citeCard(ctx, kind, body);
         if (pages.length < 2) return c;
         const list = new Intl.ListFormat("en-GB").format(pages);
         return Object.assign(c, {
           chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
           label: `${shortTitle(c.title)}, pages ${list}`,
           lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
-          pages: pages.map((page) => ({ page, url: citeCard("SRC", `${p} p.${page}`).url })),
+          pages: pages.map((page) => ({ page, url: citeCard(ctx, "SRC", `${p} p.${page}`).url })),
         });
       });
       const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
@@ -118,6 +120,7 @@ export class Page {
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>
   linkMentions(html) {
+    const { entities, termRes } = this.ctx;
     this.seen = this.seen || new Set([this.id]); // first mention per page, across every render call
     const seen = this.seen;
     html = html.replace(/<a href="(\/[^"#]*)(#[^"]*)?"/g, (m, url, anchor = "") => {
@@ -256,7 +259,7 @@ export function numberTiles(text) {
 
 // A page's icon in Related pages and its card: its entity's, else by page (glossary:<term> counts as glossary);
 // lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
-export const PAGE_ICON = {
+const PAGE_ICON = {
   glossary: "term",
   questions: "question",
   decisions: "decision",
@@ -265,10 +268,10 @@ export const PAGE_ICON = {
   who: "person",
   tool: "calc",
 };
-export const pageIcon = (id) => entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+export const pageIcon = (ctx, id) => ctx.entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
 
 // "Last updated" and the files a page is built from, at its foot
-export function pageMeta(files) {
-  const date = gitDate(files);
+export function pageMeta(ctx, files) {
+  const date = ctx.gitDate(files);
   return `<p>${date ? `Last updated ${apDate(date)} · ` : ""}Source on GitHub: ${files.map((f) => `<a href="${BLOB}${f}"><code>${f}</code></a> · <a href="${REPO}/commits/main/${f}">history</a>`).join(" · ")}</p>`;
 }

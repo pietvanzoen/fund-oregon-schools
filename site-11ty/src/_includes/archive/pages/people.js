@@ -1,18 +1,17 @@
 // The person pages and the Who decides page.
 
 import { esc, STACK } from "../../../assets/html.js";
-import { decisions, options, people, positions, profiles } from "../data.js";
-import { entities } from "../entities.js";
 import { clip } from "../format.js";
 import { Page, table } from "../page.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
-export function peoplePages(pages) {
+export function peoplePages(ctx, pages) {
+  const { decisions, options, people, positions, profiles, entities } = ctx;
   for (const person of people) {
     const id = `person:${person.id}`;
     const e = entities[id];
-    const p = new Page(id, e.url, e.title);
+    const p = new Page(ctx, id, e.url, e.title);
     const file = `analysis/people/${person.id}.md`;
     const has = !!profiles[person.id];
     // A profile's front matter holds its <title> and description; a person without one gets both from people.csv below
@@ -76,7 +75,7 @@ export function peoplePages(pages) {
     pages.push(p);
   }
 
-  const who = new Page("who", "/who-decides/", "Who decides");
+  const who = new Page(ctx, "who", "/who-decides/", "Who decides");
   who.body =
     who.render(
       `# Who decides

@@ -1,19 +1,19 @@
 // The glossary: a page for each term and the list of them.
 
 import { esc } from "../../../assets/html.js";
-import { glossaryAll } from "../data.js";
 import { termTitle } from "../entities.js";
 import { clip, plain, termSlug } from "../format.js";
 import { Page } from "../page.js";
 
-export function glossaryPages(pages) {
+export function glossaryPages(ctx, pages) {
+  const { glossaryAll } = ctx;
   // Glossary: one page per row of glossary.csv (search returns terms), and a list of them all
   const slugs = new Set();
   for (const g of glossaryAll) {
     const slug = termSlug(g.term);
     if (slugs.has(slug)) throw new Error(`glossary.csv: two terms make the page /glossary/${slug}/`);
     slugs.add(slug);
-    const p = new Page(`glossary:${slug}`, `/glossary/${slug}/`, termTitle(g));
+    const p = new Page(ctx, `glossary:${slug}`, `/glossary/${slug}/`, termTitle(g));
     p.term = g;
     p.body = p.render(`# ${termTitle(g)}\n\n${g.definition} ${g.source}`, "glossary.csv");
     p.line = g.tooltip || clip(plain(g.definition), 160);
@@ -21,7 +21,7 @@ export function glossaryPages(pages) {
     p.sourceFile = "analysis/glossary.csv";
     pages.push(p);
   }
-  const glossaryPage = new Page("glossary", "/glossary/", "Glossary");
+  const glossaryPage = new Page(ctx, "glossary", "/glossary/", "Glossary");
   {
     // One box per first letter (digits under #), with an A-Z bar; a letter with no terms shows greyed, not linked
     const byLetter = Object.groupBy(

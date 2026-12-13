@@ -8,13 +8,13 @@ import { condSeatLine, condSeatRows, condSeats, visualText } from "./rows.js";
 // these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:"), add a cited note and draw a seat grid
 // from two rows: seats needed out of seats total, one plain element per seat. The joining words are real text
 
-export function conditionsHtml(v, here) {
+export function conditionsHtml(ctx, v, here) {
   const cite = (x) => (here && x.cite ? ` ${x.cite}` : "");
   const card = (b) => {
-    const s = b.seats && condSeats(v, b);
+    const s = b.seats && condSeats(ctx, v, b);
     const seatCites =
       b.seats && here
-        ? ` ${condSeatRows(v, b)
+        ? ` ${condSeatRows(ctx, v, b)
             .map((r) => r.cite)
             .join(" ")}`
         : "";
@@ -48,7 +48,7 @@ export function conditionsHtml(v, here) {
         `<div class="cond-cards">${g.boxes.map(card).join(g.mode === "any" ? `<p class="cond-join">or</p>` : "")}</div>${key(g)}</div>`,
     )
     .join(`<p class="cond-join cond-and">and</p>`);
-  const text = visualText(v);
+  const text = visualText(ctx, v);
   return (
     groups +
     (v.result

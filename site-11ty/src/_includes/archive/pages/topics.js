@@ -1,14 +1,14 @@
 // The topic pages and the /topics/ list.
 
 import { esc } from "../../../assets/html.js";
-import { topicFiles } from "../data.js";
-import { entities, TOPIC_GROUPS, topicOrder } from "../entities.js";
+import { TOPIC_GROUPS } from "../entities.js";
 import { numberTiles, Page } from "../page.js";
 
-export function topicPages(pages) {
+export function topicPages(ctx, pages) {
+  const { topicFiles, entities } = ctx;
   for (const f of topicFiles) {
     const e = entities[`topic:${f.slice(0, -3)}`];
-    const p = new Page(`topic:${f.slice(0, -3)}`, e.url, e.title);
+    const p = new Page(ctx, `topic:${f.slice(0, -3)}`, e.url, e.title);
     p.summaryHtml = e.summary && p.render(e.summary, `topics/${f}`); // before the body: the summary comes first on the page
     p.body = p.render(numberTiles(e.text), `topics/${f}`);
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
@@ -17,9 +17,10 @@ export function topicPages(pages) {
   }
 }
 
-export function topicsListPage(pages) {
+export function topicsListPage(ctx, pages) {
+  const { entities, topicOrder } = ctx;
   // Topics: the list the old placeholder home page held, now its own page
-  const topicsPage = new Page("topics", "/topics/", "Topics");
+  const topicsPage = new Page(ctx, "topics", "/topics/", "Topics");
   topicsPage.body = Object.entries(TOPIC_GROUPS)
     .map(
       ([group, lede]) =>

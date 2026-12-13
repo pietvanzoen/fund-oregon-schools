@@ -1,14 +1,13 @@
 // The guide pages and the /guides/ list.
 
 import { esc } from "../../../assets/html.js";
-import { guideFiles } from "../data.js";
-import { entities } from "../entities.js";
 import { Page } from "../page.js";
 
-export function guidePages(pages) {
+export function guidePages(ctx, pages) {
+  const { guideFiles, entities } = ctx;
   for (const f of guideFiles) {
     const e = entities[`guide:${f.slice(0, -3)}`];
-    const p = new Page(`guide:${f.slice(0, -3)}`, e.url, e.title);
+    const p = new Page(ctx, `guide:${f.slice(0, -3)}`, e.url, e.title);
     p.summaryHtml = e.summary && p.render(e.summary, `guides/${f}`);
     p.body = p.render(e.text, `guides/${f}`);
     // "Last updated" counts the topics its steps are built from
@@ -24,7 +23,7 @@ export function guidePages(pages) {
     pages.push(p);
   }
   {
-    const p = new Page("guides", "/guides/", "Guides");
+    const p = new Page(ctx, "guides", "/guides/", "Guides");
     p.body = `<ul class="topic-list box">${guideFiles
       .map((f) => {
         const id = p.card(`guide:${f.slice(0, -3)}`, entities[`guide:${f.slice(0, -3)}`]);

@@ -3,8 +3,7 @@
 import { esc, scrollTables } from "../../assets/html.js";
 import { icon } from "../icons.js";
 import { REPO } from "../site.js";
-import { start, visuals } from "./data.js";
-import { entities, termCard, termTitle, topicOrder } from "./entities.js";
+import { termCard, termTitle } from "./entities.js";
 import { slug, termSlug } from "./format.js";
 import { pageIcon, pageMeta } from "./page.js";
 
@@ -19,7 +18,8 @@ const SECTIONS = {
   "derived-figures": ["box-numbers", "calc", "Our calculations"],
 };
 
-export function finish(pages) {
+export function finish(ctx, pages) {
+  const { entities, start, topicOrder, visuals } = ctx;
   // Backlinks: every page that links to or first-mentions an entity
   const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
   for (const p of pages) p.backlinks = [];
@@ -112,7 +112,7 @@ export function finish(pages) {
         .sort((a, b) => a.title.localeCompare(b.title))
         .map(
           (b) =>
-            `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(b.id))}<span>${esc(b.title)}</span></a></li>`,
+            `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(ctx, b.id))}<span>${esc(b.title)}</span></a></li>`,
         )
         .join("")}</ul></section>`;
     if (p.terms.size) {
@@ -134,7 +134,13 @@ export function finish(pages) {
       p.card(
         b.id,
         entities[b.id] ||
-          (b.term && termCard(b.term)) || { kind: "Page", icon: pageIcon(b.id), title: b.title, url: b.url, lines: [] },
+          (b.term && termCard(b.term)) || {
+            kind: "Page",
+            icon: pageIcon(ctx, b.id),
+            title: b.title,
+            url: b.url,
+            lines: [],
+          },
       );
     if (p.boxes)
       // each section of a generated page is a white card; the text before the first one stays as the intro
@@ -144,7 +150,7 @@ export function finish(pages) {
       );
     if (walk && p.summary)
       p.html = `<section class="box box-short" aria-labelledby="in-short"><h2 id="in-short">In short</h2>${p.summaryHtml}</section>${p.html}`;
-    p.meta = (p.note || "") + pageMeta([p.sourceFile].flat());
+    p.meta = (p.note || "") + pageMeta(ctx, [p.sourceFile].flat());
     p.back = p.id.startsWith("person:")
       ? ["Who decides", "/who-decides/"]
       : p.id.startsWith("glossary:")

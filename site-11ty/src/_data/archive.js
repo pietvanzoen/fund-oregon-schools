@@ -2,5 +2,6 @@
 // Output: { pages: [{url, title, html, cards}], home }. Templates only wrap it in the layout.
 
 import { build } from "../_includes/archive/build.js";
+import { load } from "../_includes/archive/load.js";
 
-export default build();
+export default build(load());

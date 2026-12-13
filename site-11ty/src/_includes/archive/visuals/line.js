@@ -9,11 +9,11 @@ import { fill, lineRows, vizLinks } from "./rows.js";
 // its end with its last value and shows its first value at its start; a dash pattern is the second cue, colour the third.
 // A null point is a gap: the line breaks. Hovering a dot shows its value where the chart is wide enough to aim at one.
 // Under the plot, one section is the text version (a table of every value) and the notes
-export const LINE_H = 240; // the plot's height in px, at every width
+const LINE_H = 240; // the plot's height in px, at every width
 
-export function lineHtml(v, here) {
+export function lineHtml(ctx, v, here) {
   const n = v.x.length;
-  const rows = v.series.map((s) => lineRows(v, s));
+  const rows = v.series.map((s) => lineRows(ctx, v, s));
   const max = Math.max(
     ...rows
       .flat()
@@ -160,9 +160,9 @@ export function lineHtml(v, here) {
     : "";
   const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
   const notes = [
-    ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(esc(fill(v, m.note)))}`),
-    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(esc(fill(v, s.gap)))}`),
-    ...(v.notes || []).map((t) => vizLinks(esc(fill(v, t)))),
+    ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(ctx, esc(fill(ctx, v, m.note)))}`),
+    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
+    ...(v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (

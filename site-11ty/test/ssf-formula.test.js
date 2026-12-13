@@ -52,7 +52,10 @@ describe("three districts, English learner weight 0.5 to 1", () => {
   it("says what the $0 district's formula amount gives up, so the changes add to $0", () => {
     // no outside students here (3,700,000 / 2 = 1,850,000 = the districts' target x ext); A's formula amount falls
     near(run.outsideTaken, 0);
-    near(run.zeroTaken, run.rows.reduce((t, x) => t + x.change, 0));
+    near(
+      run.zeroTaken,
+      run.rows.reduce((t, x) => t + x.change, 0),
+    );
   });
 });
 
@@ -120,9 +123,21 @@ describe("a $0 district whose formula amount passes its local revenue before ODE
 });
 
 describe("sum", () => {
-  it("adds each item's value", () => assert.equal(sum([2, 3, 4], (x) => x * 10), 90));
-  it("passes each item's position", () => assert.equal(sum(["a", "b", "c"], (_, i) => i), 3));
-  it("is 0 for no items", () => assert.equal(sum([], (x) => x), 0));
+  it("adds each item's value", () =>
+    assert.equal(
+      sum([2, 3, 4], (x) => x * 10),
+      90,
+    ));
+  it("passes each item's position", () =>
+    assert.equal(
+      sum(["a", "b", "c"], (_, i) => i),
+      3,
+    ));
+  it("is 0 for no items", () =>
+    assert.equal(
+      sum([], (x) => x),
+      0,
+    ));
 });
 
 describe("addedAdmw", () => {
@@ -141,7 +156,8 @@ describe("addedAdmw", () => {
 describe("extendedAdmw", () => {
   // ADMw 100 this year, 110 last year; ODE prints 112 (2 from a charter school block outside the two years' ADMw)
   const district = (elThisYear, elLastYear) => d("X", 4500, 112, 100, 110, elThisYear, elLastYear, 0, 0, 0);
-  it("gives back ODE's printed figure at ODE's weights", () => assert.equal(extendedAdmw(district(40, 0), LAW, LAW), 112));
+  it("gives back ODE's printed figure at ODE's weights", () =>
+    assert.equal(extendedAdmw(district(40, 0), LAW, LAW), 112));
   it("moves with this year when this year becomes the larger", () =>
     // 40 learners at +0.5: this year 120 beats last year's 110, so 112 + 120 - 110 = 122
     near(extendedAdmw(district(40, 0), LAW, { ...LAW, el: 1 }), 122));

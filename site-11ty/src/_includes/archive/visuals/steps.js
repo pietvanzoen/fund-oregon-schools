@@ -6,9 +6,9 @@ import { figure, fillStep, rowOf, stepRefs, tagsIn, vizLinks } from "./rows.js";
 // A worked example in steps (adr/20261205-0547-worked-example-steps-from-data-rows.md): each step an equation in boxes,
 // then the example district's figures as a calculation table, one labelled operation per row with the result in bold.
 // Plain HTML, so it reflows on phones and screen readers read the tables; every figure is filled from a row
-export const STEP_OPS = new Set(["+", "−", "×", "="]);
-export function stepsHtml(v, here) {
-  const f = (t) => vizLinks(esc(fillStep(v, t)));
+const STEP_OPS = new Set(["+", "−", "×", "="]);
+export function stepsHtml(ctx, v, here) {
+  const f = (t) => vizLinks(ctx, esc(fillStep(ctx, v, t)));
   // an operator stays on the line of the box after it when the equation wraps
   const eq = (items) =>
     `<p class="steps-eq">${items
@@ -46,15 +46,15 @@ export function stepsHtml(v, here) {
           st.cite,
           ...[...(st.equation || []), ...st.rows.flatMap((r) => [r.label, ...(r.cells || [])])]
             .flatMap(stepRefs)
-            .map(([, ref, column]) => rowOf(v, ref, column || "value").cite),
+            .map(([, ref, column]) => rowOf(ctx, v, ref, column || "value").cite),
         ].flatMap(tagsIn),
       ),
     ];
     return `<p class="steps-src">Sources: ${tags.join(" ")}</p>`;
   };
   const bar = (b) => {
-    const parts = b.parts.map((x) => ({ label: x.label, r: rowOf(v, x.ref, "value") }));
-    const label = esc(fillStep(v, b.label));
+    const parts = b.parts.map((x) => ({ label: x.label, r: rowOf(ctx, v, x.ref, "value") }));
+    const label = esc(fillStep(ctx, v, b.label));
     return (
       `<div class="steps-split"><div class="steps-bar" role="img" aria-label="${label}: ${parts.map((x) => `${esc(x.label)} ${esc(figure(x.r, "M2"))}`).join(", ")}">` +
       parts
