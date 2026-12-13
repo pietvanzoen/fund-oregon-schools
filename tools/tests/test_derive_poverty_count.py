@@ -72,7 +72,7 @@ class DerivePovertyCount(ArchiveTest):
             "isp_q2": 30,
             "isp_q3": 40,
             "isp_q4": 50,
-            "cost_gap_2026_vs_poverty_2024_25": 0.0,  # 3.81M / 167.75M rounds to 0.0
+            "cost_gap_2026_vs_poverty_2024_25": 0.02,  # 1,450 x 0.25 x 10,518 = 3,812,775; / 167,751,582 = 0.0227
             "isp_q5": 60,
             "points_gap_q1": 15,  # (200 - 50) / 1,000
             "points_gap_q2": 20,  # (120 - 40) / 400

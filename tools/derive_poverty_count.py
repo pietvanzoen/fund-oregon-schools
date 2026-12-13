@@ -75,10 +75,14 @@ def compared(year):
 
 ASSUME = (
     "the percentage, which ODE estimates over each sponsor's meal-program enrollment (pre-K included), applies "
-    "to the district's 2025-26 resident count less its virtual charters' students; ODE's March 2026 percentages "
-    "count students directly certified through SNAP or Medicaid, homeless and migrant students, so they run above "
-    "a count of families under the poverty line"
+    "to the district's 2025-26 resident count less its virtual charters' students"
 )
+COUNTS = {
+    "2026": "; ODE's March 2026 percentages count students directly certified through SNAP or Medicaid, homeless and "
+    "migrant students, so they run above a count of families under the poverty line",
+    "2024": "; ODE describes its spring 2024 percentages as calculated from direct certification data, which reach "
+    "families above the poverty line",
+}
 INPUTS = f"{SSF}; {ISP}; {VC}"
 out = [
     (
@@ -97,13 +101,13 @@ compared_gap = sum(dc26.values()) - sum(count[i] for i in dc26)
 out.append(
     (
         "cost_gap_2026_vs_poverty_2024_25",
-        round(compared_gap * WEIGHT * PER_ADMW / POVERTY_DOLLARS, 1),
+        round(compared_gap * WEIGHT * PER_ADMW / POVERTY_DOLLARS, 2),
         "times",
         "est",
         "Cost of weighting the 2026 gap with new money, as a multiple of the poverty weight's 2024-25 dollars",
         "cost_gap_2026 / 167,751,582",
         INPUTS,
-        ASSUME,
+        ASSUME + COUNTS["2026"],
     )
 )
 for year in ("2026", "2024"):
@@ -162,7 +166,7 @@ for year in ("2026", "2024"):
             f"Students ODE's identified percentages ({released}) imply in the districts compared",
             "sum of isp x own count",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS[year],
         ),
         (
             "gap_" + year,
@@ -172,7 +176,7 @@ for year in ("2026", "2024"):
             f"Identified students the formula doesn't count ({released} percentages)",
             "dc_estimate - formula_count",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS[year],
         ),
         (
             "recognized_" + year,
@@ -182,7 +186,7 @@ for year in ("2026", "2024"):
             f"Formula count as a share of identified students ({released} percentages)",
             "formula_count / dc_estimate",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS[year],
         ),
         (
             "cost_gap_" + year,
@@ -192,7 +196,7 @@ for year in ("2026", "2024"):
             f"Yearly cost of weighting the gap at 0.25 with new money ({released} percentages)",
             "gap x 0.25 x 10,518 (ODE's 2024-25 dollars per ADMw)",
             INPUTS,
-            ASSUME + "; 2024-25 dollars per ADMw",
+            ASSUME + COUNTS[year] + "; 2024-25 dollars per ADMw",
         ),
     ]
 
@@ -212,7 +216,7 @@ for q in range(5):
             "Identified percentage, " + label,
             "dc_estimate / own count",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS["2026"],
         ),
         (
             f"recognized_q{q + 1}",
@@ -222,7 +226,7 @@ for q in range(5):
             "Formula count as a share of identified students, " + label,
             "formula_count / dc_estimate",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS["2026"],
         ),
         (
             f"points_gap_q{q + 1}",
@@ -232,7 +236,7 @@ for q in range(5):
             "Gap as a share of all students, " + label,
             "(dc_estimate - formula_count) / own count",
             INPUTS,
-            ASSUME,
+            ASSUME + COUNTS["2026"],
         ),
     ]
 for name in ("city", "suburb", "town", "rural"):
@@ -246,7 +250,7 @@ for name in ("city", "suburb", "town", "rural"):
             f"Formula count as a share of identified students, {name} districts (NCES locale)",
             "formula_count / dc_estimate",
             INPUTS + f"; {IDS}",
-            ASSUME,
+            ASSUME + COUNTS["2026"],
         )
     )
 
@@ -257,21 +261,21 @@ out += [
         "sk_top10_virtual_sponsors",
         len(sponsors),
         "districts",
-        "derived",
+        "est",
         "Districts on Salem-Keizer's most-undercounted list that sponsor a virtual charter",
         "count",
         f"{SSF}; {VC}",
-        "the paper's truncated 'Harney County S' row read as Harney County SD 4 (SD 3 has no online charter)",
+        "the paper's cut-off 'Harney County S' row read as Harney County SD 4; the count is 7 if it is SD 3, which sponsors no online charter",
     ),
     (
         "sk_top10_virtual_admr_share",
         round(100 * sum(virtual[r["district"]] for r in sponsors) / sum(admr[r["id"]] for r in sponsors), 1),
         "%",
-        "derived",
+        "est",
         "Virtual charter students' share of those sponsors' 2025-26 resident count",
         "sum of virtual charters' admr_2025_26 / sum of sponsors' admr_2025_26",
         f"{SSF}; {VC}",
-        "",
+        "the paper's cut-off 'Harney County S' row read as Harney County SD 4; the count is 7 if it is SD 3, which sponsors no online charter",
     ),
 ]
 
@@ -310,6 +314,7 @@ for k, v, what in (("reshuffle_gainers", gainers, "gain"), ("reshuffle_losers", 
             "share of total ADMw before and after adding 0.25 x gap to each compared district",
             INPUTS,
             ASSUME
+            + COUNTS["2026"]
             + "; districts not compared keep their count and aren't counted here; ignores the extended ADMw and teacher-experience adjustments",
         )
     )

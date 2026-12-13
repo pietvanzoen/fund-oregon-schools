@@ -22,9 +22,9 @@ should give poverty is a separate question (#19).
 
 ### By our estimate, the formula counts about a quarter of the students the state's meal data identify
 
-The State School Fund formula counted 58,456.10 students in poverty statewide in 2025-26
-[SRC:ode/ssf/2025-26_2nd-period-poverty-calculation_2026-02-17.pdf p.6]. The Oregon Department of Education's school
-meal data identify far more. Identified students are those in food or cash assistance, foster
+By our estimate, the formula counts about a quarter of the students the Oregon Department of Education's school meal
+data identify, in districts holding 95.5% of resident students [DER:poverty_count/coverage_2026]. The formula counted 58,456.10 students in poverty statewide in 2025-26
+[SRC:ode/ssf/2025-26_2nd-period-poverty-calculation_2026-02-17.pdf p.6]. Identified students are those in food or cash assistance, foster
 care, Head Start and similar programs, and homeless, migrant and runaway students [SRC:ode/child-nutrition/isp-explained.pdf]. The department estimates its March 2026 percentages from direct
 certification, which matches school records with families on food assistance or Medicaid, and from homeless and
 migrant student counts [SRC:ode/child-nutrition/2026-03-05_cep-eligibility-notification-reports.xlsx].
@@ -33,18 +33,21 @@ By our estimate, the department's March 2026 identified student percentages impl
 districts we could compare [DER:poverty_count/dc_estimate_2026]. Those districts hold 95.5% of the statewide count of
 resident students [DER:poverty_count/coverage_2026]. That is 162,351 more than the formula counts there
 [DER:poverty_count/gap_2026], so the formula counts 26.4% of them [DER:poverty_count/recognized_2026]. Our estimate
-applies each district's percentage to its 2025-26 resident count less its online charter students. The percentages
+applies each district's percentage to its 2025-26 resident count less its online charter students, and uses the
+2025-26 counts as the department printed them in its November 2026 estimates, which differ slightly from the
+February 2026 calculation. The percentages
 released in spring 2024 give nearly the same share, 26.5% [DER:poverty_count/recognized_2024].
 
 Salem-Keizer Public Schools put the gap at 114,000 students for 2023-24
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8], from adding direct
 certification data to the Census data [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
-Our figure is for 2025-26 and is higher. It is also larger than a count of direct certification alone would be,
-since it includes homeless and migrant students. For the 10 districts on a department
-slide, those percentages run 8.0 [DER:poverty_count/isp_over_dc_min] to 14.2 percentage points
+Our figure is for 2025-26 and is higher. The March 2026 percentages also count homeless and migrant students, but
+the spring 2024 percentages, which the department describes as direct certification alone, give nearly the same
+share. For the 10 districts on a department slide, the department's March 2026 percentages run 8.0 [DER:poverty_count/isp_over_dc_min] to 14.2 percentage points
 [DER:poverty_count/isp_over_dc_max] above the direct-certification rates the slide gives
-[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.32]. The archive has no
-district-level direct-certification counts for the rest of the state.
+[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.32]. The slide doesn't
+say how or for which year those rates were measured, and the archive has no district-level direct-certification
+counts for the rest of the state.
 
 ### Part of the gap comes from what each count measures
 
@@ -63,11 +66,13 @@ children and children in neglected and delinquent facilities, counted separately
 our comparison leaves them out.
 
 Each count has its own weakness. The Census Bureau's guidance, written for its 2009 estimates, says its district
-estimates carry errors whose exact size is unknown. It puts the median relative error at 0.67 for districts under
-2,500 people and 0.15 for those of 65,000 and up [SRC:reference/census/saipe/district-estimates-guidance_page.html].
+estimates carry errors whose exact size is unknown. Its median relative standard error for the count of children in
+poverty runs from 67% of the estimate in districts of under 2,500 people to 15% in districts of 65,000 and up,
+figures it calls an approximate upper bound for its estimates from 2010 on [SRC:reference/census/saipe/district-estimates-guidance_page.html].
 Direct certification has no sampling and no reporting lag, according to Salem-Keizer
-[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.12]. It misses eligible
-families who aren't enrolled in food assistance or Medicaid; the archive has no source on how many there are.
+[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.12]. By our reading,
+it misses eligible families who aren't enrolled in food assistance or Medicaid; the archive has no source on how
+many there are.
 
 ### The share counted is similar in high- and low-poverty districts
 
@@ -86,21 +91,24 @@ regressive, with high-poverty districts undercounted the most
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8].
 
 Measured as a share, our estimate doesn't show that pattern. Both readings fit the same data. In every group of
-districts, the formula counts about a quarter of identified students, and the rest is more students where poverty
-is higher. District by district the share varies much more.
+districts, the formula counts about a quarter of identified students. The other three-quarters are more students
+where poverty is higher.
 
 ### Most of the "most undercounted" districts sponsor online charters
 
-Of the 10 districts Salem-Keizer lists as most undercounted, 8 sponsor an online charter school, by our reading of
-its list [DER:poverty_count/sk_top10_virtual_sponsors]. Online charter students made up 86.6% of those eight
+Of the 10 districts Salem-Keizer lists as most undercounted, 8 sponsor an online charter school, by our estimate
+[DER:poverty_count/sk_top10_virtual_sponsors]. The count is 7 if the paper's cut-off "Harney County S" row means
+Harney County SD 3 rather than SD 4
+[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. Online charter students made up 86.6% of those eight
 districts' 2025-26 resident count [DER:poverty_count/sk_top10_virtual_admr_share]. The rule caps the ratio of
 students to school-age children at 100% [SRC:ode/rules/oar-581-023-0102.html]. So a district whose count is mostly
 online students from across the state gets no more than the Census poverty count for children living in it.
 
-Online charters don't add poverty counts of their own: a charter's weighted count assumes the same share of
-children in poverty as its sponsor [SRC:legislature/ors/ors338.html]. Salem-Keizer's paper doesn't say how it counted
+Online charters don't add poverty counts of their own. A charter's weighted count assumes the same share of
+children in poverty as the district where it is located [SRC:legislature/ors/ors338.html]. Salem-Keizer's paper doesn't say how it counted
 online charter students [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf].
-Our estimate leaves them out, so its figures for these districts measure something different.
+Our estimate leaves online charter students out, so for these districts it compares only the students who live
+there.
 
 ### What a switch would move between districts
 
@@ -109,8 +117,9 @@ share of the formula would grow. Salem-Keizer's model of adding direct certifica
 finds 96 districts would lose and 77 would gain
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. Our estimate, which
 swaps the count outright with the March 2026 percentages, finds 88 of the districts we compared losing
-[DER:poverty_count/reshuffle_losers] and 82 gaining [DER:poverty_count/reshuffle_gainers]. It leaves out the
-extended count and the teacher-experience adjustment. The department's own run shows Salem-Keizer gaining about $2.77
+[DER:poverty_count/reshuffle_losers] and 82 gaining [DER:poverty_count/reshuffle_gainers]. It leaves out two
+adjustments: the rule that funds the greater of a district's current or prior-year weighted count
+[SRC:legislature/ors/ors327.html], and the teacher-experience adjustment. The department's own run shows Salem-Keizer gaining about $2.77
 million and Portland and Beaverton each losing more than $5 million
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.32].
 
@@ -118,17 +127,18 @@ With new money, Salem-Keizer estimates the cost at about $300 million a year
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10]. That is close to our
 check of $299.8 million, 114,000 students at the 0.25 weight and the department's 2024-25 amount per weighted student
 [DER:poverty_count/sk_cost_check]. On the same basis, our larger gap would cost about $426.9 million a year, by our
-estimate [DER:poverty_count/cost_gap_2026]. That is 2.5 times what the poverty weight paid in 2024-25
-[DER:poverty_count/cost_gap_2026_vs_poverty_2024_25], and it runs high because identified students include families
-above the poverty line.
+estimate [DER:poverty_count/cost_gap_2026]. That is 2.54 times what the poverty weight paid in 2024-25
+[DER:poverty_count/cost_gap_2026_vs_poverty_2024_25], $167.8 million
+[SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.20]. It is higher than
+weighting only students below the poverty line would be, because identified students include families above it.
 
-The objections on record are about money and stability. The department's Mike Wiltfong said past attempts failed
-partly over concerns about sustainable funding
+The concerns the archive records are about funding. The department's Mike Wiltfong said about 14 attempts to change
+the formula in general failed partly over concerns about sustainable funding
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.3]. A department slide on
 the 2025 special education cap bills names the same problem: moving money between districts without new funds to
 hold them harmless
 [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.29]. Salem-Keizer backs
-neither simple change, saying the one without new money "could do more harm than good across the state", and asks for
+neither change, saying the one without new money "could do more harm than good across the state", and asks for
 research first [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
 
 ### What a change would take
@@ -208,7 +218,7 @@ according to Wiltfong [SRC:gov/racial-justice-council/2025-12-10_education-commi
   [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.8]. Its chart plots the
   percentage-point gap against the direct-certification rate
   [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.9].
-- Its ten most undercounted districts, by share of students in poverty recognized: Mitchell 1%, Prairie City 5%,
+- Its ten most undercounted districts (the Harney County row is cut off as "Harney County S"), by share of students in poverty recognized: Mitchell 1%, Prairie City 5%,
   Fossil 6%, Harney County Union High 9%, Santiam Canyon 10%, Blachly 10%, Harney County 11%, Marcola 12%, Scio 15%
   and Banks 18% [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.9]
   [SRC:gov/racial-justice-council/2025-12-10_education-committee-minutes-and-materials.pdf p.10].
@@ -278,7 +288,7 @@ according to Wiltfong [SRC:gov/racial-justice-council/2025-12-10_education-commi
 | No new money: districts compared gaining, losing | 82, 88 | [DER:poverty_count/reshuffle_gainers] [DER:poverty_count/reshuffle_losers] |
 | Salem-Keizer's 114,000 at 0.25 and $10,518 | $299.8 million | [DER:poverty_count/sk_cost_check] |
 | Our gap at 0.25 and $10,518 | $426.9 million | [DER:poverty_count/cost_gap_2026] |
-| That cost against the poverty weight's 2024-25 dollars | 2.5 times | [DER:poverty_count/cost_gap_2026_vs_poverty_2024_25] |
+| That cost against the poverty weight's 2024-25 dollars | 2.54 times | [DER:poverty_count/cost_gap_2026_vs_poverty_2024_25] |
 
 Assumptions for the estimates are in each row of `derived/poverty_count.csv`: the percentage applies to the
 district's 2025-26 resident count less its online charters; the no-new-money count covers only the districts
