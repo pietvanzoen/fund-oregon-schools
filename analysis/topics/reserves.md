@@ -7,6 +7,7 @@ summary: >
   mid-2027. Lawmakers can spend its savings only with a three-fifths vote, plus either an economic condition in the
   constitution or a governor's emergency.
 group: How much
+parent: grb-2027-29
 ---
 # The Education Stability Fund: Oregon's school reserve
 

@@ -9,6 +9,7 @@ summary: >
   behavioral health and academic achievement. The grants mostly pay for staff, and state reports alone can't show
   whether they changed results.
 group: What it buys
+order: 2
 ---
 # The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
 

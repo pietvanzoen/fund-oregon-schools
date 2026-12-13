@@ -9,6 +9,7 @@ summary: >
   two years must accept state coaching. After four years, the state may direct how a district uses up to 25% of its
   main state grants.
 group: What it buys
+parent: results
 ---
 # The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
 

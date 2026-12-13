@@ -106,3 +106,4 @@ The concrete signal that should reopen this.
 | [2026-12-12](20261212-0739-conditions-visuals.md) | A rule's conditions are a `conditions` visual in HTML, with plain-CSS seat grids and no icons |
 | [2026-12-12](20261212-2030-search-query-modes-and-frozen-eval.md) | Search reads queries as typed (AND first, then OR); a frozen eval measures it and gates search PRs |
 | [2026-12-12](20261212-2130-site-build-functional-core.md) | The site build is a tested functional core behind one I/O module, `load.js` |
+| [2026-12-13](20261213-2348-overview-and-part-topic-pages.md) | Topic pages are overview pages and part pages (`parent`, two levels); runs extend a page by default and explain each thing once |

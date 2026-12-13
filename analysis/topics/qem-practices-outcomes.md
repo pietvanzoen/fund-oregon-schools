@@ -9,6 +9,7 @@ summary: >
   classes and counselors. The commission judges this list would get 90% of students graduating on time; the model
   doesn't calculate that.
 group: How much
+parent: quality-education-model
 ---
 # What full funding is meant to buy: the Quality Education Model's practices and outcomes
 

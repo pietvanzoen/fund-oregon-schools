@@ -177,7 +177,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Define a term in the text** the first time it appears on a page, in a few plain words: "the fund's current
   service level, the cost of keeping existing programs going". The glossary card opens on hover or tap, but a reader
   shouldn't need it to follow the sentence. Dates, rules and caveats go in the term's glossary row, not the text.
-- **One explanation, one place.** An explanation that repeats across pages (the 2027 session's dates and extension
+- **One explanation, one place.** How a mechanism works, and each of our estimates, is explained on one topic page;
+  other pages give one sentence and link to its heading. A part page gives one sentence of context and links to its
+  overview page rather than explaining it again. A figure a source prints may repeat, with the same citation as on its
+  home page. An explanation that repeats across pages (the 2027 session's dates and extension
   rule) goes in a glossary row, and the text uses the row's term or full name exactly ("the 2027 session"), so the
   site links it on first use. Variants ("the 2027 legislative session") get no card. "The 2027 Legislature" is the
   body that sits in it, not the session, and stays as is.

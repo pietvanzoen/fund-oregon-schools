@@ -78,8 +78,12 @@ Read the issue and its comments, then `RESEARCH.md`, `analysis/decisions.md` and
 `Serves: <id>` line) or that it's `standing` research; if neither is clear, say so in the PR. Then read any topic,
 people or data files the issue names.
 
-**Check for overlapping issues.** List the open issues on the same decision or question: search open issue bodies
-for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Stay out of their scope
+**Check for overlapping issues and PRs.** List the open issues on the same decision or question: search open issue bodies
+for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Then list the open PRs that
+change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
+read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
+same thing again: write only what's new, link where their page will be, and name the PR in yours; or, if they cover the
+issue, take the next free one. Stay out of their scope
 rather than half-answering it, and say in the PR which parts belong to them (#85's scope grew in a comment into
 how Student Success Act money is counted, which #91 covers, so the two now overlap).
 
