@@ -5,23 +5,29 @@ description: How the Oregon Ed Trail site works, from archived primary sources a
 
 # About this site
 
-This site is a readable view of the [Oregon Ed Trail archive](https://github.com/pietvanzoen/fund-oregon-schools),
-a collection of primary documents and cited analysis on Oregon K-12 funding: how much the state spends on public
-schools, how that money is shared, and what it buys, focused on the 2027-29 budget.
+Oregon Ed Trail explains in plain words how Oregon pays for its K-12 public schools and who decides. It's written for
+someone new to the subject, and it says so where something isn't known yet. Every fact links to the document it comes
+from, and tools help you explore what could change. The current focus is the 2027-29 budget. The documents and analysis
+behind the site are in a [public repository on GitHub](https://github.com/pietvanzoen/fund-oregon-schools).
 
-## What this archive is for
+## What this site is for
 
-- Put the facts on Oregon K-12 funding for the 2027-29 budget in one place, each one traceable to the original
-  document.
-- Keep a dated, word-for-word record of what officials have promised and said.
-- Make it easy for anyone (parents, reporters, legislative staff) to check a number before repeating it.
+- **Explain the money.** A [guide](guides/how-oregon-school-funding-works.md), topic pages, a [glossary](glossary.csv)
+  and charts explain how Oregon pays for its schools to someone new to it.
+- **Show who decides.** [People pages](people/people.csv) cover the officials, legislators and committees with a role
+  in school funding, with what they've said, word for word and dated.
+- **Make every fact checkable.** Each fact links to a saved copy of its original document, each page carries its date,
+  and corrections are logged.
+- **Show how funding could change.** The [formula calculator](/tools/formula-calculator/) lets you change the formula's
+  weights and see each district's share change, at the same total, as our own illustrative calculation. A bill tracker
+  is planned, to show how the legislative process works and where each proposed change stands.
 
-It's a research archive, not a campaign: it doesn't advocate for anything or offer talking points. Campaigns can use it to
-check facts and build their own materials.
+It's a guide, not a campaign. It doesn't advocate for anything or offer talking points. Campaigns can use it to check
+facts and build their own materials.
 
 ## For example
 
-- [Check how far school funding falls short](numbers.md) of what the Quality Education Model says schools need
+- [Compare school funding with what the Quality Education Model says schools need](numbers.md)
 - [Find what Gov. Kotek has said](quotes.md) about school funding, word for word and dated
 - [See when the session starts](timeline.md) and when revenue forecasts land
 - [Look up the rules for using the Education Stability Fund](reserves.md)
@@ -49,7 +55,7 @@ check facts and build their own materials.
 
 ## Who runs this
 
-A volunteer group of Oregon public school parents maintains this archive. Our children are in Oregon public schools,
+A volunteer group of Oregon public school parents maintains this site. Our children are in Oregon public schools,
 including Portland Public Schools, so we have a stake in these decisions. That's why every claim links to its source:
 check it rather than take our word for it, and the site records options and positions on all sides of each decision.
 
