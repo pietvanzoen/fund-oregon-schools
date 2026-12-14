@@ -135,12 +135,14 @@ class CheckCitations(ArchiveTest):
         topic("moved", "group: What it buys\nparent: over\n")
         topic("ordered", "group: How much\nparent: over\norder: 2\n")
         topic("words", "group: How much\norder: first\n")
+        topic("listed", "group: How much\nparent:\n  - over\n")
         out = self.run_tool("check_citations.py").stdout
         assert "deep.md: parent part is itself a part page" in out, out
         assert "lost.md: parent nope isn't a topic" in out, out
         assert "moved.md: group What it buys isn't its parent's (How much)" in out, out
         assert "ordered.md: a part page has no `order`" in out, out
         assert "words.md: order first isn't a whole number from 1" in out, out
+        assert "listed.md: parent is one topic name" in out, out
 
     def test_derived_figures(self):
         # derived figures, DER tags, topic sections, the "our sum" rule outside topics/ and the number warning

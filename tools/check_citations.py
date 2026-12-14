@@ -890,6 +890,9 @@ def check_topic_parents(topic_meta, errors):
             errors.append(f"{rel}: order {meta['order']} isn't a whole number from 1")
         if parent is None:
             continue
+        if not isinstance(parent, str):
+            errors.append(f"{rel}: parent is one topic name (`parent: <topic>`), not a list")
+            continue
         if "order" in meta:
             errors.append(f"{rel}: a part page has no `order`; it's listed under its parent by title")
         if parent not in topic_meta:
