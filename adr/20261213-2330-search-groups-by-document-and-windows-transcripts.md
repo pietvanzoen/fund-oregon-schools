@@ -23,6 +23,9 @@ archived file, so agents who found the right hit couldn't read the answer.
   bodies and re-runs each query. Once a month (RUNBOOK, "Search misses") the ones search still misses become eval
   questions with origin `log`, so the sets grow from real failures, not only from questions written to test search.
   The run's log itself stays in `.cache/`, which goes with the run's container.
+- `eval` is now a required check on main (maintainer, Dec 14), so the workflow runs on every PR and passes at once
+  when the PR changes nothing in search or the eval. A `paths` filter would leave other PRs waiting on a check that
+  never runs.
 - The eval counts a result as a hit when its page or one of its `also` pages is gold, and treats each transcript
   line as a page.
 
