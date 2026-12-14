@@ -30,6 +30,7 @@ python3 tools/search.py "Kotek" --kind quote
 python3 tools/search.py "school funding" --kind src             # also hearing transcripts: [VID:...@H:MM:SS] hits
 python3 tools/doc.py qec/2026_qem_report 12                     # page 12 of a sources/ PDF by path fragment
 python3 tools/doc.py qec/2026_qem_report --grep "current service level"
+python3 tools/doc.py video/2026-06-15_house-education --grep punitive -C 5   # a transcript, 5 lines around each match
 python3 tools/linkify.py analysis/decisions.md                  # print with citation tags turned into links
 ```
 Search takes words, a question or a figure as typed (`2027-29`, `$97,197,652` and apostrophes are fine). Pages
@@ -38,6 +39,11 @@ period or the figure ranks better than one or two words. `--raw` takes FTS5 synt
 `NEAR(a b, 10)`, `"exact phrase"`, `prefix*`). When a page isn't found, try other words before concluding the
 archive lacks it, then `grep -ril` over `sources/` for an exact string (tables with no headers, such as Census
 files, only match exact names).
+
+Archived documents (`src`) are grouped: each result is a document's best page, and `(also p.7, p.12)` lists up to 8
+of its other matching pages (or transcript times), so check those before opening another document. A transcript hit is cited at the line
+with most of your words; read around it with `doc.py <path> --grep <word> -C 5`, since the answer often comes a few
+lines after the question.
 
 Each hit's kind says what it is. Sources: `src` (archived documents), `news` (news records, our summaries),
 `quote`. The archive's own files, by line (`file:line (heading)`): `cited` (what sources say, with citations),

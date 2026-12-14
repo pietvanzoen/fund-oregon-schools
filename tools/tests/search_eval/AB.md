@@ -31,3 +31,16 @@ ran only before the change.
 | grep | 29, 29, 29 | 2.8 | — |
 | search.py before | 27, 28, 28 | 3.6 | 30% (58 of 193) |
 | search.py after | 28, 30, 26 | 2.9 | 0 of 134 in the search log (agents reported 9 thin results) |
+
+### Harder test
+
+Dec 13, 2026 (Opus 5.5, 3 runs per arm). The 25 reworded questions in `ab_hard.md` (pages `analysis/` doesn't
+cite, no document names), `analysis/` off-limits to both arms, at most 6 calls a question. Valid answers include
+hand-checked pages other than the gold (q29's LFO highlights, q41's QEM report p.107).
+
+| Arm | Valid answers (per run) | Calls per run | Misses in most runs |
+|---|---|---|---|
+| grep | 22, 22, 23 | 83, 84, 90 | q10, q11 |
+| search.py after #432 | 22, 20, 19 | 85, 78, 80 | transcripts q16, q25; q11, q17, q23 |
+| + grouped results, transcript runs | 20, 22, 23 | 84, 89, 70 | q16, q23 (doc.py couldn't open the transcript or .txt) |
+| + doc.py opens transcripts and .txt | 24, 23, 22 | 72, 69, 84 | q11, q23 (a headerless Census table) |
