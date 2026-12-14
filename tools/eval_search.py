@@ -47,8 +47,13 @@ def doc(cite):
     return re.sub(r"( p\.\d+|@[\d:]+)\]$", "]", cite)
 
 
+def expand(cite, part):
+    """The cite of a document's other page or line, from a result's also list."""
+    return doc(cite)[:-1] + (f" {part}]" if part.startswith("p.") else f"@{part}]")
+
+
 def score(con, queries, twins):
-    """P@5, P@15, MRR and document recall@15 over (id, query, gold cites), the ids found in the top 15, and how many
+    """P@5, P@15, MRR (counting results: a document with its other matching pages) and document recall@15 over (id, query, gold cites), the ids found in the top 15, and how many
     queries have no gold page in the index (a renamed or removed file: fix the set)."""
     p5 = d15 = 0
     rr = 0.0
@@ -57,8 +62,11 @@ def score(con, queries, twins):
         gold_keys = {twins[g] for g in gold if g in twins}
         unreachable += not gold_keys
         gold_docs = {doc(g) for g in gold}
-        cites = [r[1] for r in search.find(con, query, ["src"], n=K)]
-        rank = next((i for i, c in enumerate(cites) if c in gold or twins.get(c) in gold_keys), None)
+        results = [[r[1]] + [expand(r[1], part) for part in r[5]] for r in search.find(con, query, ["src"], n=K)]
+        cites = [c for res in results for c in res]
+        rank = next(
+            (i for i, res in enumerate(results) if any(c in gold or twins.get(c) in gold_keys for c in res)), None
+        )
         if rank is not None:
             p5 += rank < 5
             rr += 1 / (rank + 1)
@@ -70,7 +78,12 @@ def score(con, queries, twins):
 
 def run():
     con = search.connect()
-    twins = {cite: text_key(body) for cite, body in con.execute("SELECT cite, body FROM docs WHERE kind = 'src'")}
+    twins = {}
+    for cite, body, lines in con.execute("SELECT cite, body, lines FROM docs WHERE kind = 'src'"):
+        if lines:  # a run of transcript lines: each line is a page
+            twins |= {f"{doc(cite)[:-1]}@{ts}]": text_key(said) for ts, said in json.loads(lines)}
+        else:
+            twins[cite] = text_key(body)
     res = {}
     for name, field in (("questions", "question"), ("paraphrase", "query"), ("typed", "query")):
         queries = load(f"{name}.csv", field)
