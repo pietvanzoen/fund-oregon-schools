@@ -8,6 +8,11 @@ summary: >
   income taxes.
 group: How much
 order: 1
+mechanisms:
+  - state-revenue
+  - federal-programs
+  - state-school-fund
+  - local-option-levy
 ---
 # Where Oregon's school money comes from
 

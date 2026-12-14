@@ -135,12 +135,19 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
     Office of Economic Analysis, so write out "Oregon Education Association".
+12\. **Baselines and benchmarks.** State a proposal's amount or effect against its mechanism's baseline
+    (`analysis/mechanisms.csv`; RESEARCH.md, "How neutrality is kept"): in reader text, "if nothing changes" and name
+    the measure (current service level, current law, no draw). Label a benchmark as a benchmark, never as a baseline;
+    the Quality Education Model's estimates are compared with each other, not with the current service level. Treat
+    every proposal on a mechanism the same way: the same baseline, the strongest case for and against it on record,
+    and the same questions.
 
 ## Key files
 - `analysis/people/<slug>.md`, `analysis/people/quotes_all.jsonl` — what officials said, dated and cited
 - `analysis/decisions.csv`, `options.csv`, `positions.csv`, `questions.csv` — the decision model (`RESEARCH.md`);
   `analysis/decisions.md` — where each decision stands, with short cited answers
 - `analysis/people/people.csv` — everyone with a role in a decision (`id` used across the decision files)
+- `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv` — the new model (mechanisms with baselines, proposals with formality, bills); `positions.csv` points at mechanisms (RESEARCH.md, "The new model")
 - `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)

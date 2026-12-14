@@ -29,7 +29,8 @@ archive's emails and records requests.
   `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → one
   independent code reviewer → PR; the maintainer merges).
 - **What to research and how it's organized:** `RESEARCH.md`: decisions, their baselines and options, dated
-  positions and questions; the checks an issue passes before it's labelled `next`; staying neutral; how to write
+  positions and questions, and the mechanisms, proposals and bills that are replacing them (each mechanism has a
+  baseline); the checks an issue passes before it's labelled `next`; staying neutral; how to write
   so the analysis gets used.
 - **How the text reads:** `STYLE.md` (house style: voice, weight, numbers, names, dates). It covers our own
   sentences in reader-facing files; quotes stay verbatim.

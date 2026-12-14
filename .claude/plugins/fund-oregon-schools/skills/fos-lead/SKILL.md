@@ -41,8 +41,8 @@ who pointed at it (`CLAUDE.md` rule 7).
 - Skim each one with web fetch before queueing and drop plain misses (wrong document, a news write-up, off-topic).
   This saves a fetch round trip; the real vetting is step 3, on the archived text.
 - Branch from the latest `main`: `claude/sources-<YYYYMMDD>-<slug>`. Add one row per document to
-  `sources/_queue.csv`. In `notes`, say what decision or topic it serves (`Serves: <decision id>` or
-  `standing: <topic>`) and end with `from: <page URL>`. Run `python3 tools/check_sources.py`.
+  `sources/_queue.csv`. In `notes`, say what decision or topic it serves (`Serves: <decision id>`, `Topic: <slug>` or
+  `standing: <topic>`; add `Mechanisms: <ids>` when a listed mechanism applies) and end with `from: <page URL>`. Run `python3 tools/check_sources.py`.
 - Commit only `sources/_queue.csv` and push. Open the PR right away, so `check` and `build` run on the fetch bot's
   commit:
 
@@ -70,8 +70,8 @@ the title page, contents, method or summary, and the pages the lead pointed at.
 - readable: the text extracted, or OCR covers the pages that matter.
 
 **Valuable**, all of:
-- bears on a decision in `analysis/decisions.csv` or on standing research (`RESEARCH.md`: results, the formula,
-  history);
+- bears on a decision in `analysis/decisions.csv`, a mechanism in `analysis/mechanisms.csv` or a topic (`RESEARCH.md`:
+  results, the formula, history);
 - adds something the archive doesn't already have: check with `python3 tools/search.py "<key terms>"`. A newer
   edition of an archived report counts; a copy of one doesn't.
 
@@ -114,7 +114,8 @@ and add to an existing issue rather than opening a duplicate.
   (a date from an official page, or "unknown" with where you looked), where it will appear, and what to do once
   it's out. Labels `research` and `blocked`.
 - **Question worth researching**: write the body so the issue can pass `RESEARCH.md`'s `next` checks:
-  `Serves: <decision id>` or `standing`; the range of answers expected and what would differ across it; a checklist
+  `Topic: <slug>` (required for a new issue; `Serves: <decision id>` is still accepted), optional `Mechanisms: <ids>` and
+  `Needed by: <date>`, or `standing`; the range of answers expected and what would differ across it; a checklist
   where each item names its source, citing the paths just archived; scope that fits one PR. Label `research`.
 
 Show each draft to the maintainer and create it after their yes. Never add `next` or `auto` and never edit the

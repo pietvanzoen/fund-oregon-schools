@@ -8,6 +8,10 @@ summary: >
   constitution or a governor's emergency.
 group: How much
 order: 4
+mechanisms:
+  - education-stability-fund
+  - rainy-day-fund
+  - pers-employer-rates
 ---
 # The Education Stability Fund: Oregon's school reserve
 

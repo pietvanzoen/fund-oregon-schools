@@ -41,7 +41,7 @@ The concrete signal that should reopen this.
 | [2026-11-21](20261121-1525-fetch-bot-pushes-with-deploy-key.md) | The fetch-sources bot pushes with a deploy key |
 | [2026-11-21](20261121-1526-no-test-framework-for-now.md) | Tests are plain asserts in one script, no framework, for now (superseded) |
 | [2026-11-21](20261121-1646-whats-new-from-a-csv.md) | What's new is a CSV with a PR column, checked in CI, not built from commits |
-| [2026-11-21](20261121-2205-research-organized-around-decisions.md) | Research is organized around decisions, with questions in a CSV |
+| [2026-11-21](20261121-2205-research-organized-around-decisions.md) | Research is organized around decisions, with questions in a CSV (superseded) |
 | [2026-11-22](20261122-1551-vale-in-ci-stdlib-in-tools.md) | Python tools stay stdlib-only; heavier checks run in GitHub Actions |
 | [2026-11-22](20261122-1607-house-style.md) | Reader-facing text follows a short house style, checked by a clarity reviewer |
 | [2026-11-22](20261122-1635-runs-do-not-split-issues.md) | Runs don't split issues; scope is set when an issue is labelled `next` |
@@ -71,7 +71,7 @@ The concrete signal that should reopen this.
 | [2026-11-26](20261126-2036-partial-answers-on-open-questions.md) | An open question can link to what's known so far; there's no "partly answered" status |
 | [2026-11-27](20261127-0051-analysis-subheadings-and-lists.md) | Long Analysis sections get specific subheadings, short paragraphs and lists only for parallel items |
 | [2026-11-28](20261128-0005-guides-built-from-topic-summaries.md) | Guides walk through topics in order, built from each topic's summary plus cited joining sentences |
-| [2026-11-30](20261130-1813-which-stances-count.md) | A stance counts only if it's on the record, about this decision and from an actor with a role in it; each records its venue |
+| [2026-11-30](20261130-1813-which-stances-count.md) | A stance counts only if it's on the record, about this mechanism and from an actor with a role in it; each records its venue |
 | [2026-12-01](20261201-0646-positions-corrected-in-place.md) | A wrong positions row is corrected in place; git keeps the history |
 | [2026-12-01](20261201-2302-bars-in-panels-without-charts-css.md) | Bar charts are drawn with our own CSS, in panels, with styles, stacked parts, a line, notes and annotations filled from rows (superseded) |
 | [2026-12-02](20261202-1858-acronym-full-names-get-the-card.md) | An abbreviation's full name gets its glossary card too |
@@ -108,3 +108,4 @@ The concrete signal that should reopen this.
 | [2026-12-12](20261212-2130-site-build-functional-core.md) | The site build is a tested functional core behind one I/O module, `load.js` |
 | [2026-12-13](20261213-2330-search-groups-by-document-and-windows-transcripts.md) | Search groups hits by document and indexes transcripts in runs of lines; doc.py opens transcripts |
 | [2026-12-13](20261213-2348-overview-and-part-topic-pages.md) | Topic pages are overview pages and part pages (`parent`, two levels); runs extend a page by default and explain each thing once |
+| [2026-12-14](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) | Mechanisms, proposals and bills replace decisions and options |

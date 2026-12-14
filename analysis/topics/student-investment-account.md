@@ -10,6 +10,8 @@ summary: >
   whether they changed results.
 group: What it buys
 order: 2
+mechanisms:
+  - student-investment-account
 ---
 # The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
 

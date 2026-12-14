@@ -9,6 +9,9 @@ summary: >
   district can add a local option levy, an extra property tax, but levy money above a cap lowers its state grant.
 group: How much
 parent: school-revenue
+mechanisms:
+  - property-tax-limits
+  - local-option-levy
 ---
 # Measures 5 and 50: why school funding is a state decision
 

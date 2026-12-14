@@ -23,7 +23,7 @@ git diff {{BASE}} -- analysis/ sources/news/ sources/_queue.csv
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
 In your clone, read `.claude/rules/analysis.md` (the archive's rules), rule 7 in `CLAUDE.md` (members of the
-public), `RESEARCH.md` "Neutral by design" and "The model" (how research is organized) and `analysis/decisions.md`
+public), `RESEARCH.md` "Neutral by design", "The model" and "The new model" (how research is organized) and `analysis/decisions.md`
 (where each decision stands) before you start.
 
 ## Consistency
@@ -64,6 +64,13 @@ dismiss it over.
     (`.claude/rules/analysis.md` rule 11), and no abbreviation means two things.
 11. **Which stances count**: each new `positions.csv` row passes the inclusion rule (a) to (c) in `RESEARCH.md`
     ("The model", `positions.csv`). A stance that fails is an **error**.
+11a. **Baselines**: wherever the change gives a proposal's amount or effect, it's stated against its mechanism's
+    baseline in `analysis/mechanisms.csv` ("if nothing changes", naming the measure; `.claude/rules/analysis.md`
+    rule 12). A proposal with no baseline beside it is an **error**.
+11b. **Benchmarks and equal treatment**: a benchmark (the Quality Education Model's estimates, last biennium's
+    amount) is labelled a benchmark and never used as the baseline. Every proposal on the same mechanism gets the same
+    treatment: the same baseline, the case for and against it on the record, and the same questions. A new
+    `proposals.csv` row has a mechanism, a formality and a cited source.
 
 ## Copyright and privacy
 
