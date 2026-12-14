@@ -21,8 +21,8 @@ Then, as the issue needs:
 - **Which page.** Pages are subjects, not issues: add to the topic page that covers the subject, found on the site's
   topic list (`site-11ty/_site/topics/index.html` after a build) or by each topic's `group`, `parent` and H1. An
   overview page covers a whole system (the formula) in short sections; a part page covers one piece of it in depth
-  (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own bill or
-  proposal, its own derive script, or its section on the overview would pass about 600 words of analysis; then add a
+  (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own derive
+  script or its section on the overview would pass about 600 words of analysis; then add a
   short section on the overview that links to it. Start a new overview page only when no page's H1 covers the subject.
   Write the detail on the part page first, then update the overview's section in the same PR. Don't explain again what
   another page explains (`STYLE.md`, "One explanation, one place"): one sentence and a link to its heading. Say in the

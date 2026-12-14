@@ -82,8 +82,9 @@ people or data files the issue names.
 for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Then list the open PRs that
 change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
 read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
-same thing again: write only what's new, link where their page will be, and name the PR in yours; or, if they cover the
-issue, take the next free one. Stay out of their scope
+same thing again: write only what's new and name their PR in yours, without linking its page (the build fails on a link to
+a page `main` doesn't have; whichever PR merges second adds the link); or, if they cover the issue, take the next free
+one. Stay out of their scope
 rather than half-answering it, and say in the PR which parts belong to them (#85's scope grew in a comment into
 how Student Success Act money is counted, which #91 covers, so the two now overlap).
 

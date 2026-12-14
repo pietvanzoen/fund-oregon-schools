@@ -108,8 +108,8 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     topic page, or an open PR's topic diff, already explain the same mechanism or give the same estimate? Search the
     topics (`grep -il "<key term>" analysis/topics/*.md`) and the open PRs that change `analysis/topics/`. Report each
     repeat with both places and say which page should hold it (a finding, `should`). A new topic file: is there a page
-    whose H1 covers it, and does it meet a test for a new part page (its own bill or proposal, its own derive script,
-    or more than about 600 words of analysis on its overview)?
+    whose H1 covers it, and does it meet a test for a new part page (its own derive script or
+    more than about 600 words of analysis on its overview)?
 
 ## Scope
 

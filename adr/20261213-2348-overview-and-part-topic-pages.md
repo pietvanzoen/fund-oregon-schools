@@ -16,13 +16,16 @@ maintainer chose this from a write-up with a mockup on Dec. 13, 2026.
   a part, a part in another group, or an `order` that isn't a whole number or sits on a part.
 - The topic list shows each group's overview pages, with their parts listed under "In more depth". A part page's
   breadcrumb names its overview.
-- Runs add to the page that covers the subject. A new part page needs its own bill or proposal, its own derive script,
-  or more than about 600 words of analysis on its overview; a new overview page needs a subject no H1 covers. Detail
-  goes on the part page first, and the overview's section is updated in the same PR.
+- Runs add to the page that covers the subject. A new part page needs its own derive script or more than about 600
+  words of analysis on its overview; a new overview page needs a subject no H1 covers. A bill or proposal doesn't earn
+  a page of its own: it's shown on the page of the mechanism it changes. Detail goes on the part page first, and the
+  overview's section is updated in the same PR.
 - One explanation, one place (`STYLE.md`) now covers topic pages: a mechanism or an estimate is explained once and
   linked elsewhere. Runs read open PRs' topic diffs before writing, and the fact-check reviewer checks for repeats.
 - Measures 5 and 50 moves to How much, under school revenue: it limits local revenue rather than deciding how money is
-  shared. Topics are no longer sorted by title alone; this replaces that part of
+  shared. The Education Stability Fund (reserves) and cost drivers are overview pages in How much, not parts of the
+  2027-29 Recommended Budget: they explain lasting mechanisms, and the budget is a dated proposal. Topics are no
+  longer sorted by title alone; this replaces that part of
   `20261210-2250-list-pages-grouped-and-jump-links.md`.
 
 ## Options weighed
