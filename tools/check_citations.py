@@ -432,6 +432,22 @@ def check_mechanisms(topic_meta, glossary, errors):
             return list(rd)
 
     mechs, bills, proposals = read("mechanisms.csv"), read("bills.csv"), read("proposals.csv")
+    # A short row leaves missing cells as None; treat them as empty so the checks report, not crash.
+    for row in (*mechs, *bills, *proposals):
+        for k, v in row.items():
+            if v is None:
+                row[k] = ""
+    data_ids = {}
+
+    def data_row_ids(stem):
+        if stem not in data_ids:
+            path = os.path.join(ANALYSIS, "data", f"{stem}.csv")
+            data_ids[stem] = set()
+            if os.path.exists(path):
+                with open(path, newline="", encoding="utf-8") as f:
+                    data_ids[stem] = {r.get("id") for r in csv.DictReader(f)}
+        return data_ids[stem]
+
     mech_ids = {m["id"] for m in mechs}
     listed = {}  # mechanism id -> topics that list it
     for name, (rel, meta) in topic_meta.items():
@@ -460,17 +476,11 @@ def check_mechanisms(topic_meta, glossary, errors):
             errors.append(f"{where}: term {m['term']} isn't in analysis/glossary.csv")
         if m["baseline_row"]:
             stem, _, row = m["baseline_row"].partition(":")
-            path = os.path.join(ANALYSIS, "data", f"{stem}.csv")
-            ids = (
-                {r.get("id") for r in csv.DictReader(open(path, newline="", encoding="utf-8"))}
-                if os.path.exists(path)
-                else set()
-            )
-            if row not in ids:
+            if row not in data_row_ids(stem):
                 errors.append(f"{where}: baseline_row {m['baseline_row']} isn't a row in analysis/data/{stem}.csv")
         if m["page"] not in topic_meta:
             errors.append(f"{where}: page {m['page']} isn't a topic (analysis/topics/{m['page']}.md)")
-        elif m["page"] not in listed.get(m["id"], ()):
+        elif m["id"] in listed and m["page"] not in listed[m["id"]]:
             errors.append(f"{where}: page {m['page']} doesn't list {m['id']} in its `mechanisms:`")
         if m["id"] not in listed:
             errors.append(f"{where}: no topic lists {m['id']} in its `mechanisms:`")
@@ -488,6 +498,8 @@ def check_mechanisms(topic_meta, glossary, errors):
             errors.append(f"{where}: bill {p['bill']} isn't in analysis/bills.csv")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
+        if not (p.get("mechanisms") or "").strip():
+            errors.append(f"{where}: no mechanisms")
         unknown(where, p.get("mechanisms") or "")
         if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
             errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or bills.csv")

@@ -128,7 +128,8 @@ class CheckCitations(ArchiveTest):
             "m2,M two,fund,,Leg,,d:zz,,NOPE,t2,[NEWS:NEWS-1]\n"
             "m3,M three,fund,,Leg,Base.,,[NEWS:NEWS-404],,t2,[NEWS:NEWS-1]\n"
             "m4,M four,fund,,Leg,Base.,,[NEWS:NEWS-1],,nope,[NEWS:NEWS-1]\n"
-            "m5,M five,fund,,Leg,Base.,,uncited,,t1,[NEWS:NEWS-1]\n",
+            "m5,M five,fund,,Leg,Base.,,uncited,,t1,[NEWS:NEWS-1]\n"
+            "m6,M six\n",  # a short row is reported, not a crash
         )
         self.write(
             "analysis/bills.csv",
@@ -146,7 +147,7 @@ class CheckCitations(ArchiveTest):
             "analysis/positions.csv",
             "decision,option,actor,date,stance,source,venue,mechanisms,about\n"
             "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
-            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,b1\n",
+            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (
@@ -155,7 +156,9 @@ class CheckCitations(ArchiveTest):
             "mechanisms.csv:4: no baseline_source",
             "mechanisms.csv:4: term NOPE isn't in analysis/glossary.csv",
             "mechanisms.csv:4: baseline_row d:zz isn't a row in analysis/data/d.csv",
-            "mechanisms.csv:4: page t2 doesn't list m2 in its `mechanisms:`",
+            "mechanisms.csv:4: no topic lists m2",
+            "mechanisms.csv:8: no kind",
+            "positions.csv:4: no mechanisms",
             "unknown NEWS id NEWS-404",
             "mechanisms.csv:5: page t2 doesn't list m3 in its `mechanisms:`",
             "mechanisms.csv:6: page nope isn't a topic",

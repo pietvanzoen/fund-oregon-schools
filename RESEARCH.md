@@ -231,7 +231,7 @@ Decisions, options and questions are retiring (plan: `adr/20261214-2307-mechanis
 Until the old files are removed, both models are in the repo and the old sections above still apply. The new one
 organizes research by topic and issue. Four tables carry what decisions did: **mechanisms** (anything that affects
 school funding and that a law, a budget or a public body can change, each with its baseline), **proposals** (every
-proposal on record, with its formality), **positions** and **bills**, all keyed to a mechanism. Cost drivers no one
+proposal on record, with its formality), **positions** and **bills**. Proposals and positions are keyed to one or more mechanisms; a bill may be. Cost drivers no one
 sets, such as inflation or enrollment, stay as data in their topics.
 
 ```mermaid
@@ -248,7 +248,7 @@ erDiagram
     PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
     POSITION { file csv "analysis/positions.csv: one row per stance" }
     PERSON { file csv "analysis/people/people.csv; profile in people/*.md" }
-    QUOTE { file jsonl "analysis/people/quotes_all.jsonl: with mechanism and about" }
+    QUOTE { file jsonl "analysis/people/quotes_all.jsonl" }
     VISUAL { file json "analysis/visuals/*.json" }
     GUIDE { file md "analysis/guides/*.md" }
 
@@ -284,9 +284,6 @@ erDiagram
     POSITION }o--o| BILL : about
     POSITION }o--o| PROPOSAL : about
     PERSON ||--o{ QUOTE : said
-    QUOTE }o--o| MECHANISM : on
-    QUOTE }o--o| BILL : about
-    QUOTE }o--o| PROPOSAL : about
     TOPIC }o--o{ GLOSSARY_TERM : uses
     TOPIC }o--o{ VISUAL : embeds
     GUIDE }o--|{ TOPIC : "places summaries of, in order"
