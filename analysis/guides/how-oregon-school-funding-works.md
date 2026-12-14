@@ -49,7 +49,7 @@ step 2 covers how.
 
 The Legislature sets the State School Fund amount in each two-year budget; for 2025-27 it adopted $11.36 billion
 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The State School Fund's current service level, the amount needed
-to continue existing programs, is the baseline that 2027-29 proposals are compared
+to continue existing programs, is the baseline this archive compares 2027-29 proposals
 against [SRC:gov/press/2024_ssf-csl-proposal.html]. The Department of Administrative Services' 2027-29 figure is
 $12.56 billion, the estimate available when the Quality Education Commission published its 2026 report in August 2026
 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
@@ -70,7 +70,7 @@ estimate of what schools need. Its figures cover other state money as well as th
 current service level leaves that money out [SRC:ode/qec/2026_qem_report.pdf p.100]
 [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
 
-Where the 2027-29 amount stands, and who has proposed what: [The Governor's recommended budget for 2027-29](topics/grb-2027-29.md). Step 3 follows the amount,
+Where the Governor's 2027-29 proposal stands: [The Governor's recommended budget for 2027-29](topics/grb-2027-29.md). Step 3 follows the amount,
 once set, to the districts.
 
 ## 3. How it's shared among districts {#how-its-shared-among-districts}
