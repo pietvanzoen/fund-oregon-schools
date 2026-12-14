@@ -71,7 +71,8 @@ PR body, in this order:
 8. **Search**: from `.cache/search_log.jsonl` (each `tools/search.py` run appends one line), how many searches
    you ran and how many found nothing or failed. Then up to three queries that missed a page you later found another
    way, one per line in exactly this form, so `tools/search_misses.py` can collect them (RUNBOOK, "Search misses"):
-   ``- miss: `<query as you typed it>` -> [SRC:<page>] (<how you found it>)``
+   ``- miss: `<query as you typed it>` -> [SRC:<page>] (<how you found it>)`` (start the query with `--raw ` if you ran it
+   with `--raw`)
 
 Then add the What's new row to `analysis/updates.csv` with the PR's number (step 5), commit and push it.
 

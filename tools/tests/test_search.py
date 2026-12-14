@@ -68,6 +68,9 @@ class Search(ArchiveTest):
         self.write("sources/legislature/video/empty.mp4.txt", "no timestamps here\n")
         lines = ["good morning", "the agenda", "public comment", "the reserve fund is low", "thanks", "adjourn"]
         self.write("sources/legislature/video/r.mp4.txt", "".join(f"0:00:0{i} {t}\n" for i, t in enumerate(lines)))
+        # the line is picked with the index's own stemming: "funding" matches "fund" on the last line
+        hits = json.loads(self.run_tool("search.py", "funding", "--json").stdout)
+        assert [h["cite"] for h in hits if "VID" in h["cite"]] == ["[VID:legislature/video/r@0:00:03]"], hits
         r = self.run_tool("search.py", "--raw", "reserve AND fund", "--json")
         assert r.returncode == 0, r.stderr
         hit = next(h for h in json.loads(r.stdout) if "VID" in h["cite"])

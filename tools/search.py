@@ -192,15 +192,21 @@ ALSO = 8  # other pages or lines listed per document
 
 
 def best_line(run, ts):
-    """The transcript line with most of the query's terms (as stems: a term's words cut to 5 letters), and its
-    neighbours as the snippet."""
-    stems = [[w[:5] for w in re.findall(r"\w+", t.lower())] for t in ts]
-
-    def score(said):
-        words = re.findall(r"\w+", said.lower())
-        return sum(all(any(w.startswith(s) for w in words) for s in t) for t in stems)
-
-    i = max(range(len(run)), key=lambda k: score(run[k][1]))
+    """The transcript line with most of the query's words, then the best FTS5 rank, matched in an in-memory table
+    with the index's own tokenizer (so "funding" finds "fund"), and its neighbours as the snippet. The run's first
+    line if none matches."""
+    mem = sqlite3.connect(":memory:")
+    mem.execute("CREATE VIRTUAL TABLE t USING fts5(said, tokenize='porter unicode61')")
+    mem.executemany("INSERT INTO t (rowid, said) VALUES (?, ?)", [(k, said) for k, (_, said) in enumerate(run)])
+    words = list(dict.fromkeys('"' + w + '"' for t in ts for w in re.findall(r"\w+", t)))
+    if not words:
+        return run[0][0], " ".join(said for _, said in run[:2])
+    count = [0] * len(run)  # how many of the query's words each line has
+    for w in words:
+        for (k,) in mem.execute("SELECT rowid FROM t WHERE t MATCH ?", [w]):
+            count[k] += 1
+    ranked = [k for (k,) in mem.execute("SELECT rowid FROM t WHERE t MATCH ? ORDER BY rank", [" OR ".join(words)])]
+    i = max(ranked, key=lambda k: (count[k], -ranked.index(k)), default=0)
     return run[i][0], " ".join(said for _, said in run[max(i - 1, 0) : i + 2])
 
 

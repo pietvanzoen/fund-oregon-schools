@@ -7,6 +7,7 @@ BODY = """## Search
 12 searches, 1 found nothing.
 - miss: `state school fund thirteen` -> [SRC:gov/test_page.html] (grep "13 billion")
 - miss: `okapi herd` -> [SRC:gov/okapi.pdf p.2] (a link in the issue)
+- miss: `--raw "okapi grew"` -> [SRC:gov/okapi.pdf p.2] (grep)
 - this line isn't a miss
 """
 
@@ -26,6 +27,7 @@ class SearchMisses(ArchiveTest):
             "pr,query,gold,how,rank_now",
             '7,state school fund thirteen,[SRC:gov/test_page.html],"grep ""13 billion""",1',
             "7,okapi herd,[SRC:gov/okapi.pdf p.2],a link in the issue,1",
+            '7,"--raw ""okapi grew""",[SRC:gov/okapi.pdf p.2],grep,',  # replayed as a raw phrase: still missed
         ], r.stdout
         self.write(
             "prs.json", json.dumps([{"number": 9, "merged_at": "x", "body": BODY.replace("okapi herd", "zebra")}])

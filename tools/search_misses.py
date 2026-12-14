@@ -6,7 +6,7 @@
 
 A research PR's "Search" section lists each miss as `- miss: `<query>` -> [SRC:...] (<how it was found>)`
 (fos-work-issue steps/pr.md, item 8). This reads merged PRs' bodies from GitHub's pulls JSON, re-runs each query and
-prints CSV: pr, query, gold, how, rank_now (the result that has the page, or empty if search still misses it). Rows
+prints CSV: pr, query, gold, how, rank_now. A query written `--raw <query>` is replayed in raw mode (the result that has the page, or empty if search still misses it). Rows
 with an empty rank_now go into tools/tests/search_eval/questions.csv (RUNBOOK, "Search misses").
 """
 
@@ -15,6 +15,7 @@ import csv
 import json
 import os
 import re
+import sqlite3
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,12 @@ MISS = re.compile(r"^\s*[-*]\s*miss:\s*`([^`]+)`\s*->\s*(\[(?:SRC|VID):[^\]]+\])
 
 
 def rank(con, query, gold):
-    for i, r in enumerate(search.find(con, query, ["src"], n=K), 1):
+    raw = query.startswith("--raw ")  # the miss was a --raw search: replay it as one
+    try:
+        hits = search.find(con, query.removeprefix("--raw ").strip(), ["src"], n=K, raw=raw)
+    except sqlite3.OperationalError:
+        return ""
+    for i, r in enumerate(hits, 1):
         if gold in [r[1]] + [expand(r[1], part) for part in r[5]]:
             return i
     return ""
