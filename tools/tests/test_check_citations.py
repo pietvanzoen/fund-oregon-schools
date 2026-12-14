@@ -127,7 +127,8 @@ class CheckCitations(ArchiveTest):
             "m1,M dup,fund,,Leg,Base.,,[NEWS:NEWS-1],,t1,[NEWS:NEWS-1]\n"
             "m2,M two,fund,,Leg,,d:zz,,NOPE,t2,[NEWS:NEWS-1]\n"
             "m3,M three,fund,,Leg,Base.,,[NEWS:NEWS-404],,t2,[NEWS:NEWS-1]\n"
-            "m4,M four,fund,,Leg,Base.,,[NEWS:NEWS-1],,nope,[NEWS:NEWS-1]\n",
+            "m4,M four,fund,,Leg,Base.,,[NEWS:NEWS-1],,nope,[NEWS:NEWS-1]\n"
+            "m5,M five,fund,,Leg,Base.,,uncited,,t1,[NEWS:NEWS-1]\n",
         )
         self.write(
             "analysis/bills.csv",
@@ -159,6 +160,7 @@ class CheckCitations(ArchiveTest):
             "mechanisms.csv:5: page t2 doesn't list m3 in its `mechanisms:`",
             "mechanisms.csv:6: page nope isn't a topic",
             "mechanisms.csv:6: no topic lists m4",
+            "mechanisms.csv:7: baseline_source has no citation tag",
             "t1.md: mechanism ghost isn't in analysis/mechanisms.csv",
             "proposals.csv:3: id 'p1' is empty or used twice",
             "proposals.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
@@ -173,7 +175,7 @@ class CheckCitations(ArchiveTest):
             assert msg in out, (msg, out)
         assert "mechanisms.csv:2:" not in out and "positions.csv:2:" not in out and "positions.csv:5:" not in out, out
         assert "bills.csv:2:" not in out and "proposals.csv:2:" not in out, out
-        self.write("analysis/bills.csv", "id,number,source\nb1,HB 1,[NEWS:NEWS-1]\n")
+        self.write("analysis/bills.csv", "id,number,source\n")  # a header with no rows still needs its columns
         out = self.run_tool("check_citations.py").stdout
         assert (
             "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out

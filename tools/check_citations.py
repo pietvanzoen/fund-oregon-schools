@@ -420,12 +420,16 @@ def check_mechanisms(topic_meta, glossary, errors):
     }
 
     def read(name):
-        rows = model_csv(name)
-        missing = [c for c in cols[name].split() if rows and c not in rows[0]]
-        if missing:
-            errors.append(f"analysis/{name}: no {', '.join(missing)} column")
+        path = os.path.join(ANALYSIS, name)
+        if not os.path.exists(path):
             return []
-        return rows
+        with open(path, newline="", encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            missing = [c for c in cols[name].split() if c not in (rd.fieldnames or [])]
+            if missing:
+                errors.append(f"analysis/{name}: no {', '.join(missing)} column")
+                return []
+            return list(rd)
 
     mechs, bills, proposals = read("mechanisms.csv"), read("bills.csv"), read("proposals.csv")
     mech_ids = {m["id"] for m in mechs}
@@ -450,6 +454,8 @@ def check_mechanisms(topic_meta, glossary, errors):
         for col in ("name", "kind", "set_by", "baseline", "baseline_source", "page"):
             if not (m.get(col) or "").strip():
                 errors.append(f"{where}: no {col}")
+        if m["baseline_source"].strip() and not TAG_RE.search(m["baseline_source"]):
+            errors.append(f"{where}: baseline_source has no citation tag")
         if m["term"] and m["term"] not in glossary:
             errors.append(f"{where}: term {m['term']} isn't in analysis/glossary.csv")
         if m["baseline_row"]:
