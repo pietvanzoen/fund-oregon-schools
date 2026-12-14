@@ -221,8 +221,7 @@ Boomer Wright, R-District 9 (Coos Bay), so our analysis takes the sponsor to be 
 
 As of Dec. 1, 2026, no proposal from Gov. Tina Kotek on virtual schools is in the archive. Her 2027-29 recommended
 budget, released that day, names no virtual or online charter item in its education section or summary book
-[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf] (see
-`decisions.md#grb-2027-29`).
+[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 
 ### What moving to an online charter does to other districts' shares
 

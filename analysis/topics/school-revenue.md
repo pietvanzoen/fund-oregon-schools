@@ -16,7 +16,7 @@ mechanisms:
 ---
 # Where Oregon's school money comes from
 
-Decisions this informs: standing background for all of `decisions.md`. Open research: #182 (parent), #136 (federal H.R. 1 effects).
+Open research: #182 (parent), #136 (federal H.R. 1 effects).
 
 ## Analysis
 

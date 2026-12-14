@@ -205,6 +205,10 @@ million gap. The district's $500 million request for all districts' pension rate
 million balance projected for the end of 2025-27 in the December 2026 forecast [SRC:fiscal/oea/2026-12_forecast.pdf p.73]
 [DER:reserves/pps_ask_share_of_esf].
 
+Withdrawals must go to public education, which the Legislative Fiscal Office describes as K-12 and post-secondary
+education; no archived source says whether paying down districts' pension costs counts
+[SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1] [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
+
 ## What the sources say
 
 - The Education Stability Fund, one of the state's two general reserve accounts, is projected at $1,273.3 million at
@@ -429,7 +433,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
   instance goes against what we are talking about around enrollment-driving state investment", about Portland Public
   Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
 - Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators
-  (`decisions.md#grb-2027-29`), don't mention the Education Stability Fund or other reserves
+  (see their quotes on each person's page), don't mention the Education Stability Fund or other reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html]
   [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
