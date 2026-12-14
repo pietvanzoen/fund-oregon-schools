@@ -75,11 +75,14 @@ git checkout -b claude/issue-<n>-<short-slug>
 
 Read the issue and its comments, then `RESEARCH.md`, `analysis/decisions.md` and the decision files
 (`decisions.csv`, `options.csv`, `positions.csv`, `questions.csv`). Note the decision the issue serves (its
-`Serves: <id>` line) or that it's `standing` research; if neither is clear, say so in the PR. Then read any topic,
+`Serves: <id>` line) or that it's `standing` research; if neither is clear, say so in the PR. A new issue names its
+`Topic: <slug>`, and may name `Mechanisms: <ids>` (read their rows in `mechanisms.csv`, with their baselines, and the
+proposals and bills that change them) and `Needed by: <date>` beside `Serves:`; an older issue with only `Serves:` is
+still worked as before. Then read any topic,
 people or data files the issue names.
 
 **Check for overlapping issues and PRs.** List the open issues on the same decision or question: search open issue bodies
-for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Then list the open PRs that
+for the issue's `Serves:`, `Topic:` and `Mechanisms:` values and `Answers question:` ids, and titles for its key terms. Then list the open PRs that
 change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
 read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
 same thing again: write only what's new and name their PR in yours, without linking its page (the build fails on a link to

@@ -261,7 +261,13 @@ def main():
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
                     check_front_matter(
-                        rel, meta, body, {"summary", "description", "group"}, errors, warnings, {"parent", "order"}
+                        rel,
+                        meta,
+                        body,
+                        {"summary", "description", "group"},
+                        errors,
+                        warnings,
+                        {"parent", "order", "mechanisms"},
                     )
                     topic_meta[f[:-3]] = (rel, meta)
                     if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
@@ -325,6 +331,7 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     if os.path.exists(os.path.join(ANALYSIS, "decisions.csv")):
         check_model(errors)
+    check_mechanisms(topic_meta, glossary, errors)
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
@@ -398,6 +405,86 @@ def check_model(errors):
             errors.append(f"{where}: an {q['status']} question needs an answer (a link, or what was found)")
         if q["needed_by"] and not DATE_RE.fullmatch(q["needed_by"]):
             errors.append(f"{where}: needed_by must be YYYY-MM-DD")
+
+
+PROPOSAL_FORMALITY = {"bill", "budget", "request", "statement", "post"}
+
+
+def check_mechanisms(topic_meta, glossary, errors):
+    """mechanisms, proposals, bills and positions point at each other by id (RESEARCH.md, "The model"); topics list the
+    mechanisms they cover in `mechanisms:` front matter."""
+    cols = {
+        "mechanisms.csv": "id name kind legal_basis set_by baseline baseline_row baseline_source term page source",
+        "proposals.csv": "id proposal proposed_by date mechanisms amount formality bill source",
+        "bills.csv": "id session number title sponsors committee status status_date mechanisms source",
+    }
+
+    def read(name):
+        rows = model_csv(name)
+        missing = [c for c in cols[name].split() if rows and c not in rows[0]]
+        if missing:
+            errors.append(f"analysis/{name}: no {', '.join(missing)} column")
+            return []
+        return rows
+
+    mechs, bills, proposals = read("mechanisms.csv"), read("bills.csv"), read("proposals.csv")
+    mech_ids = {m["id"] for m in mechs}
+    listed = {}  # mechanism id -> topics that list it
+    for name, (rel, meta) in topic_meta.items():
+        ms = meta.get("mechanisms", [])
+        if not isinstance(ms, list):
+            errors.append(f"{rel}: mechanisms is a list (`mechanisms:` then `  - id` lines)")
+            continue
+        for m in ms:
+            listed.setdefault(m, set()).add(name)
+            if m not in mech_ids:
+                errors.append(f"{rel}: mechanism {m} isn't in analysis/mechanisms.csv")
+
+    def unknown(where, ids, what="mechanism"):
+        for i in filter(None, ids.split(";")):
+            if i not in mech_ids:
+                errors.append(f"{where}: {what} {i} isn't in analysis/mechanisms.csv")
+
+    for n, m in enumerate(mechs, 2):
+        where = f"analysis/mechanisms.csv:{n}"
+        for col in ("name", "kind", "set_by", "baseline", "baseline_source", "page"):
+            if not (m.get(col) or "").strip():
+                errors.append(f"{where}: no {col}")
+        if m["term"] and m["term"] not in glossary:
+            errors.append(f"{where}: term {m['term']} isn't in analysis/glossary.csv")
+        if m["baseline_row"]:
+            stem, _, row = m["baseline_row"].partition(":")
+            path = os.path.join(ANALYSIS, "data", f"{stem}.csv")
+            ids = (
+                {r.get("id") for r in csv.DictReader(open(path, newline="", encoding="utf-8"))}
+                if os.path.exists(path)
+                else set()
+            )
+            if row not in ids:
+                errors.append(f"{where}: baseline_row {m['baseline_row']} isn't a row in analysis/data/{stem}.csv")
+        if m["page"] not in topic_meta:
+            errors.append(f"{where}: page {m['page']} isn't a topic (analysis/topics/{m['page']}.md)")
+        elif m["page"] not in listed.get(m["id"], ()):
+            errors.append(f"{where}: page {m['page']} doesn't list {m['id']} in its `mechanisms:`")
+        if m["id"] not in listed:
+            errors.append(f"{where}: no topic lists {m['id']} in its `mechanisms:`")
+    bill_ids = {b["id"] for b in bills}
+    for n, b in enumerate(bills, 2):
+        unknown(f"analysis/bills.csv:{n}", b["mechanisms"])
+    for n, p in enumerate(proposals, 2):
+        where = f"analysis/proposals.csv:{n}"
+        if not p["mechanisms"]:
+            errors.append(f"{where}: no mechanisms")
+        unknown(where, p["mechanisms"])
+        if p["formality"] not in PROPOSAL_FORMALITY:
+            errors.append(f"{where}: formality must be one of {', '.join(sorted(PROPOSAL_FORMALITY))}")
+        if p["bill"] and p["bill"] not in bill_ids:
+            errors.append(f"{where}: bill {p['bill']} isn't in analysis/bills.csv")
+    for n, p in enumerate(model_csv("positions.csv"), 2):
+        where = f"analysis/positions.csv:{n}"
+        unknown(where, p.get("mechanisms") or "")
+        if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
+            errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or bills.csv")
 
 
 def measures():

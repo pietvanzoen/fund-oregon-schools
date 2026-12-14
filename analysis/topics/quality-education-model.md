@@ -9,6 +9,9 @@ summary: >
   goals. For 2027-29 that is about $16.2 billion of state money, some of it outside the State School Fund.
 group: How much
 order: 3
+mechanisms:
+  - quality-education-model
+  - state-school-fund
 ---
 # The Quality Education Model: the state's estimate of what schools need
 

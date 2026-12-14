@@ -225,6 +225,164 @@ Readers can send questions by email; the maintainer adds them here. Standing res
 to do gets a row too (`asked_by` the maintainer, no `decision`), so the site's Questions page lists all open research
 and the text needn't cite issue numbers (`STYLE.md`, Structure).
 
+## The new model: mechanisms, proposals and bills
+
+Decisions, options and questions are retiring (plan: `adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md`).
+Until the old files are removed, both models are in the repo and the old sections above still apply. The new one
+organizes research by topic and issue. Four tables carry what decisions did: **mechanisms** (anything that affects
+school funding and that a law, a budget or a public body can change, each with its baseline), **proposals** (every
+proposal on record, with its formality), **positions** and **bills**, all keyed to a mechanism. Cost drivers no one
+sets, such as inflation or enrollment, stay as data in their topics.
+
+```mermaid
+erDiagram
+    SOURCE { file any "sources/**, in _manifest.jsonl" }
+    NEWS_RECORD { file jsonl "sources/news/*.jsonl" }
+    CITATION { tag text "SRC, VID, NEWS or DER" }
+    DATA_ROW { file csv "analysis/data/*.csv: values copied from sources" }
+    DERIVED_ROW { file csv "analysis/derived/*.csv, by tools/derive_*.py" }
+    TOPIC { file md "analysis/topics/*.md; parent: and mechanisms: front matter" }
+    GLOSSARY_TERM { file csv "analysis/glossary.csv: defines words" }
+    MECHANISM { file csv "analysis/mechanisms.csv: id, name, kind, set_by, baseline, term, page" }
+    BILL { file csv "analysis/bills.csv: number, session, sponsors, status, mechanisms" }
+    PROPOSAL { file csv "analysis/proposals.csv: every proposal on record, with formality" }
+    POSITION { file csv "analysis/positions.csv: one row per stance" }
+    PERSON { file csv "analysis/people/people.csv; profile in people/*.md" }
+    QUOTE { file jsonl "analysis/people/quotes_all.jsonl: with mechanism and about" }
+    VISUAL { file json "analysis/visuals/*.json" }
+    GUIDE { file md "analysis/guides/*.md" }
+
+    CITATION }o--o| SOURCE : "SRC, VID point to"
+    CITATION }o--o| NEWS_RECORD : "NEWS points to"
+    CITATION }o--o| DERIVED_ROW : "DER points to"
+    TOPIC ||--o{ CITATION : carries
+    GUIDE ||--o{ CITATION : "step text"
+    DATA_ROW ||--|{ CITATION : "source column"
+    MECHANISM ||--|{ CITATION : "source column"
+    BILL ||--|{ CITATION : "source column"
+    PROPOSAL ||--|{ CITATION : "source column"
+    POSITION ||--|{ CITATION : "source column"
+    PERSON ||--|{ CITATION : "source column"
+    QUOTE ||--|{ CITATION : cite
+    GLOSSARY_TERM ||--|{ CITATION : "source column"
+    VISUAL ||--|{ CITATION : "notes, boxes, arrows"
+    DERIVED_ROW }o--|{ DATA_ROW : inputs
+    VISUAL }o--o{ DATA_ROW : "bars point to by id"
+    VISUAL }o--o{ DERIVED_ROW : "bars point to"
+    TOPIC |o--o{ TOPIC : "parent of"
+    TOPIC }o--o{ MECHANISM : covers
+    MECHANISM }o--|| TOPIC : "page (link target)"
+    MECHANISM }o--o| GLOSSARY_TERM : "defined by"
+    MECHANISM }o--o| DATA_ROW : "baseline"
+    BILL }o--o{ MECHANISM : changes
+    PROPOSAL }o--|{ MECHANISM : changes
+    PROPOSAL }o--o| BILL : "filed as"
+    PERSON }o--o{ BILL : sponsors
+    PERSON ||--o{ PROPOSAL : "makes (or an organization)"
+    PERSON ||--o{ POSITION : "takes (or an organization)"
+    POSITION }o--|{ MECHANISM : on
+    POSITION }o--o| BILL : about
+    POSITION }o--o| PROPOSAL : about
+    PERSON ||--o{ QUOTE : said
+    QUOTE }o--o| MECHANISM : on
+    QUOTE }o--o| BILL : about
+    QUOTE }o--o| PROPOSAL : about
+    TOPIC }o--o{ GLOSSARY_TERM : uses
+    TOPIC }o--o{ VISUAL : embeds
+    GUIDE }o--|{ TOPIC : "places summaries of, in order"
+    GUIDE }o--o{ VISUAL : embeds
+```
+
+Each table has one job. The glossary defines words for readers, mechanisms are the key everything else points at,
+and topics explain. On the site the word "mechanism" doesn't appear: a proposal row reads "Changes: State School Fund
+formula" and a topic page reads "Covers: Education Stability Fund, Rainy Day Fund".
+
+### `mechanisms.csv`
+
+`id, name, kind, legal_basis, set_by, baseline, baseline_row, baseline_source, term, page, source`
+
+- **A baseline on every row.** `baseline` is a short sentence naming the provision or figure and its period ("current
+  law: special education weight capped at 11%", "no draw"); `baseline_source` carries its citation tags;
+  `baseline_row` (optional) is `<data file>:<row id>` and is checked to exist. A benchmark such as the 2025-27 State
+  School Fund isn't a baseline. `check_citations.py` fails a row with no baseline or no baseline citation.
+- `set_by`: who can change it (the Legislature, the Governor's budget, the PERS board, voters). Due dates go in issues' `Needed by:`.
+- `term`: the glossary row that defines it, optional. Checked to exist when set.
+- **Coverage.** Each topic lists the mechanisms it covers in `mechanisms:` front matter, so one mechanism can appear on
+  many topics. `page` is the one topic the mechanism's name links to, and that topic must list it. A mechanism no topic covers fails the check.
+- **Coarse rows to start.** A proposal or bill that fits no row adds or splits one in the same PR. The corporate
+  kicker sits under `state-revenue`; the personal kicker becomes a mechanism only when an on-record proposal would use it for schools.
+
+### `proposals.csv`
+
+`id, proposal, proposed_by, date, mechanisms, amount, formality, bill, source`
+
+- **Inclusion rule:** any on-record proposal from an actor with a role in it (`adr/20261130-1813-which-stances-count.md`,
+  parts (a) and (c)) that would change K-12 funding gets a row, official or not. If no mechanism fits, the same PR adds or
+  splits one, so the mechanism list never decides whose ideas appear. Analyses by the Legislative Fiscal Office or
+  Revenue Office aren't proposals; what's already law is a mechanism's baseline.
+- `formality`: `bill`, `budget`, `request`, `statement` or `post`. It records how the proposal was made and doesn't
+  change; a later bill goes in `bill`.
+- `proposed_by`: a `people.csv` id, or an organization's name. `mechanisms`: one or more ids, separated by `;`.
+
+### `bills.csv`
+
+`id, session, number, title, sponsors, committee, status, status_date, mechanisms, source`
+
+Ids look like `2025R1-HB2953`. Seeded by hand from the archived sources with the bills existing rows cite; empty
+cells mean the archived sources don't show it. `status` and `status_date` come from a cited page. Listed by a fixed
+filter once the OLIS refresh lands (#356): referred to the education committees, plus Ways and Means education and
+revenue bills that touch a listed mechanism. A bill's mechanisms are optional.
+
+### Positions in the new model
+
+`positions.csv` gains `mechanisms` (one or more ids) and `about` (a proposal or bill id, optional). A stance on a
+choice with no bill or proposal yet keeps `about` empty. `decision` and `option` stay until the old files are retired.
+
+### How neutrality is kept
+
+1. **Every mechanism has a baseline**, machine-checked. Any proposal's amount or effect is stated against its
+   mechanism's baseline, in reader text as "if nothing changes" naming the measure (current service level, current law)
+   (`.claude/rules/analysis.md` rule 12).
+2. **Every proposal gets the same treatment**: the strongest case for and against it on record, and the same
+   questions. **Benchmarks are labelled as benchmarks**, never as baselines; the Quality Education Model's estimates are
+   compared with each other, not with the current service level.
+3. **Every proposal on record is listed**, with formality, so the archive doesn't choose whose ideas appear. Options
+   come from everyone involved; at each review we ask who's missing.
+4. **Positions keep the rule in `adr/20261130-1813-which-stances-count.md`**, with their venue column.
+5. **Bills are listed by a fixed filter.**
+6. **No reader-facing comparison view yet.** The writing rule puts the baseline next to any proposal a topic
+   discusses. A generated per-mechanism view waits until real bills show what readers need.
+7. **What's weaker than the decision model:** which issues get researched has no check. The guard is the issue audit
+   and the queue order.
+
+### How questions become issues
+
+With `questions.csv` retiring, a research issue is the one place a question lives until its answer lands in a topic.
+
+**Where questions come from**, in order of weight:
+
+1. A reader's emailed question (label `reader-question`, asker described, not named).
+2. A proposal or bill on a mechanism: what would a reader need to know to compare it with the baseline and the other proposals?
+3. An objection on record to a proposal or bill: each claim made for or against is a question to check.
+4. A gap a topic names in its own analysis.
+
+**An issue body holds:**
+
+- **Question:** one sentence a reader could ask.
+- **Topic:** the page the answer lands on (`Topic: <slug>`, or `new: <slug>` with the reason under the extend-by-default rule). Required for new issues; `Serves:` is still accepted until the old files are retired.
+- **Mechanisms:** the mechanism ids it bears on, if any; none for standing research. A run starts at each mechanism's `page`.
+- **Proposals or bills:** the ids it helps compare, if any.
+- **Needed by:** a date, only when a budget or session step makes the answer matter by then.
+- **Asked by:** described, not named (`CLAUDE.md` rule 7).
+- **Expected answers:** the range of answers and what would differ across it.
+- **Sources to find,** and **done when:** the topic section or data table that will hold the answer.
+
+**The `next` check** for an issue in the new model: it names its topic; it bears on a listed mechanism or is standing
+research; it helps a reader compare proposals on any criterion that matters, not only the deciders'; it can land
+before its `Needed by` date; it isn't waiting on a document that doesn't exist yet (the `blocked` label and "Waits
+for"); and it is one PR a reviewer can check. Two issues naming the same topic get the overlap check. Checks 3 and 4
+above (answer not settled, nobody official answers it) still apply.
+
 ## Choosing what to work on
 
 There are two tracks.

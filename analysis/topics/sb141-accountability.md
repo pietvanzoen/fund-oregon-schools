@@ -10,6 +10,8 @@ summary: >
   main state grants.
 group: What it buys
 parent: results
+mechanisms:
+  - sb141-targets
 ---
 # The Education Accountability Act (Senate Bill 141): targets, progress and what happens to districts that miss them
 

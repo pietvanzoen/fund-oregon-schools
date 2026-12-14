@@ -10,6 +10,9 @@ summary: >
   revenue, mainly property taxes.
 group: How it's shared
 order: 1
+mechanisms:
+  - ssf-formula
+  - state-school-fund
 ---
 # The funding formula: how the State School Fund is shared
 

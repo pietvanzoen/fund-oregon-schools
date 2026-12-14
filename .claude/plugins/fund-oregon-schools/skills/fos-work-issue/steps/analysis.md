@@ -18,7 +18,9 @@ Investment Account and High School Success revenue is netted out of the funding 
 
 Then, as the issue needs:
 
-- **Which page.** Pages are subjects, not issues: add to the topic page that covers the subject, found on the site's
+- **Which page.** A run on an issue with `Mechanisms:` starts at each mechanism's `page` in `analysis/mechanisms.csv`
+  and extends it, or adds a part under it; a proposal's amount is stated against the mechanism's baseline
+  (`.claude/rules/analysis.md` rule 12). Pages are subjects, not issues: add to the topic page that covers the subject, found on the site's
   topic list (`site-11ty/_site/topics/index.html` after a build) or by each topic's `group`, `parent` and H1. An
   overview page covers a whole system (the formula) in short sections; a part page covers one piece of it in depth
   (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own derive

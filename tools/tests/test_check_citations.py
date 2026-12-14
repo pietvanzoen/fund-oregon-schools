@@ -102,6 +102,83 @@ class CheckCitations(ArchiveTest):
         assert "1 open, 1 answered" in r.stdout and "d1 (due 2026-12-01): baseline yes" in r.stdout, r.stdout
         assert "proposals none, 4 stances" in r.stdout, r.stdout  # line 2 is replaced by line 5
 
+    def test_mechanisms_proposals_bills(self):
+        # mechanisms, proposals and bills (RESEARCH.md, "The model"): ids agree, every mechanism has a cited
+        # baseline and a page that lists it, and topics list only mechanisms that exist
+        def topic(name, mechs):
+            lst = "mechanisms:\n" + "".join(f"  - {m}\n" for m in mechs) if mechs else ""
+            self.write(
+                f"analysis/topics/{name}.md",
+                f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n{lst}---\n# {name}\n\n"
+                "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+            )
+
+        topic("t1", ["m1", "m3", "ghost"])
+        topic("t2", [])
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source\nSSF,State School Fund,acronym,t,d,[NEWS:NEWS-1]\n",
+        )
+        self.write("analysis/data/d.csv", "id,v,source\nr1,1,[NEWS:NEWS-1]\n")
+        head = "id,name,kind,legal_basis,set_by,baseline,baseline_row,baseline_source,term,page,source\n"
+        self.write(
+            "analysis/mechanisms.csv",
+            head + "m1,M one,fund,,Leg,Base.,d:r1,[NEWS:NEWS-1],SSF,t1,[NEWS:NEWS-1]\n"
+            "m1,M dup,fund,,Leg,Base.,,[NEWS:NEWS-1],,t1,[NEWS:NEWS-1]\n"
+            "m2,M two,fund,,Leg,,d:zz,,NOPE,t2,[NEWS:NEWS-1]\n"
+            "m3,M three,fund,,Leg,Base.,,[NEWS:NEWS-404],,t2,[NEWS:NEWS-1]\n"
+            "m4,M four,fund,,Leg,Base.,,[NEWS:NEWS-1],,nope,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/bills.csv",
+            "id,session,number,title,sponsors,committee,status,status_date,mechanisms,source\n"
+            "b1,2026R1,HB 1,T,,,,,m1,[NEWS:NEWS-1]\nb1,2026R1,HB 2,T,,,,,,[NEWS:NEWS-1]\n"
+            "b2,2026R1,HB 3,T,,,,,zz,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/proposals.csv",
+            "id,proposal,proposed_by,date,mechanisms,amount,formality,bill,source\n"
+            "p1,P,kotek,2026-12,m1;m3,$1,bill,b1,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
+            "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,,,post,,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/positions.csv",
+            "decision,option,actor,date,stance,source,venue,mechanisms,about\n"
+            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
+            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,b1\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        for msg in (
+            "mechanisms.csv:3: id 'm1' is empty or used twice",
+            "mechanisms.csv:4: no baseline",
+            "mechanisms.csv:4: no baseline_source",
+            "mechanisms.csv:4: term NOPE isn't in analysis/glossary.csv",
+            "mechanisms.csv:4: baseline_row d:zz isn't a row in analysis/data/d.csv",
+            "mechanisms.csv:4: page t2 doesn't list m2 in its `mechanisms:`",
+            "unknown NEWS id NEWS-404",
+            "mechanisms.csv:5: page t2 doesn't list m3 in its `mechanisms:`",
+            "mechanisms.csv:6: page nope isn't a topic",
+            "mechanisms.csv:6: no topic lists m4",
+            "t1.md: mechanism ghost isn't in analysis/mechanisms.csv",
+            "proposals.csv:3: id 'p1' is empty or used twice",
+            "proposals.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "proposals.csv:4: formality must be one of",
+            "proposals.csv:4: bill b9 isn't in analysis/bills.csv",
+            "proposals.csv:5: no mechanisms",
+            "bills.csv:3: id 'b1' is empty or used twice",
+            "bills.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "positions.csv:3: mechanism zz isn't in analysis/mechanisms.csv",
+            "positions.csv:4: about nope isn't an id in proposals.csv or bills.csv",
+        ):
+            assert msg in out, (msg, out)
+        assert "mechanisms.csv:2:" not in out and "positions.csv:2:" not in out and "positions.csv:5:" not in out, out
+        assert "bills.csv:2:" not in out and "proposals.csv:2:" not in out, out
+        self.write("analysis/bills.csv", "id,number,source\nb1,HB 1,[NEWS:NEWS-1]\n")
+        out = self.run_tool("check_citations.py").stdout
+        assert (
+            "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
+        ), out
+
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
         self.write(
