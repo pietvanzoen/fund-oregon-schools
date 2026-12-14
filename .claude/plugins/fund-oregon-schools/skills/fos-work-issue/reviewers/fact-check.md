@@ -104,6 +104,13 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     changes a topic file, find the guides that link it (`grep -lF "topics/<slug>.md" analysis/guides/*.md`), read each step
     built from it, and report any step that no longer agrees with the topic (a finding, `should`).
 
+13. **Overlap** (`STYLE.md`, "One explanation, one place"): for each new or changed passage in a topic file, does another
+    topic page, or an open PR's topic diff, already explain the same mechanism or give the same estimate? Search the
+    topics (`grep -il "<key term>" analysis/topics/*.md`) and the open PRs that change `analysis/topics/`. Report each
+    repeat with both places and say which page should hold it (a finding, `should`). A new topic file: is there a page
+    whose H1 covers it, and does it meet a test for a new part page (its own derive script or
+    more than about 600 words of analysis on its overview)?
+
 ## Scope
 
 - For each checklist item ticked in the issue (or claimed as done in the PR description), does the branch actually do

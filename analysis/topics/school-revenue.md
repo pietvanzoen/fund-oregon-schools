@@ -7,6 +7,7 @@ summary: >
   Most of the State School Fund comes from the General Fund, a state budget account that rests mostly on personal
   income taxes.
 group: How much
+order: 1
 ---
 # Where Oregon's school money comes from
 

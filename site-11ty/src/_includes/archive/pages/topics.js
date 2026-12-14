@@ -13,6 +13,13 @@ export function topicPages(ctx, pages) {
     p.body = p.render(numberTiles(e.text), `topics/${f}`);
     Object.assign(p, { summary: e.summary, line: e.summary, seo: e.seo, description: e.description });
     p.sourceFile = `analysis/topics/${f}`;
+    const up = entities[e.parent];
+    if (up)
+      p.crumbs = [
+        ["Home", "/"],
+        ["Topics", "/topics/"],
+        [up.seo || up.title, up.url],
+      ];
     pages.push(p);
   }
 }
@@ -25,11 +32,18 @@ export function topicsListPage(ctx, pages) {
     .map(
       ([group, lede]) =>
         `<h2>${esc(group)}</h2><p class="list-lede">${esc(lede)}</p><ul class="topic-list box">${topicOrder
-          .filter((id) => entities[id].group === group)
+          .filter((id) => entities[id].group === group && !entities[id].parent)
           .map((id) => {
             const e = entities[id];
             topicsPage.card(id, e);
-            return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p></li>`;
+            const parts = topicOrder.filter((k) => entities[k].parent === id);
+            for (const k of parts) topicsPage.card(k, entities[k]);
+            const more = parts.length
+              ? `<p class="parts-label" id="${id.slice(6)}-parts">In more depth</p><ul class="parts" aria-labelledby="${id.slice(6)}-parts">${parts
+                  .map((k) => `<li><a href="${entities[k].url}" data-card="${k}">${esc(entities[k].title)}</a></li>`)
+                  .join("")}</ul>`
+              : "";
+            return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.lines[0])}</p>${more}</li>`;
           })
           .join("")}</ul>`,
     )

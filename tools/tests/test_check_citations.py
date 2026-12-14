@@ -117,6 +117,33 @@ class CheckCitations(ArchiveTest):
         assert r.returncode == 0 and r.stdout.count("glossary.csv") == 2, r.stdout
         assert "QEM isn't in" in r.stdout and "ADMr isn't in" in r.stdout, r.stdout
 
+    def test_topic_parents(self):
+        # a part page names its overview page in `parent`; overviews may set an `order` on the topic list
+        def topic(name, extra):
+            self.write(
+                f"analysis/topics/{name}.md",
+                f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\n{extra}---\n# {name}\n\n"
+                "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+            )
+
+        topic("over", "group: How much\norder: 1\n")
+        topic("part", "group: How much\nparent: over\n")
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        topic("deep", "group: How much\nparent: part\n")
+        topic("lost", "group: How much\nparent: nope\n")
+        topic("moved", "group: What it buys\nparent: over\n")
+        topic("ordered", "group: How much\nparent: over\norder: 2\n")
+        topic("words", "group: How much\norder: first\n")
+        topic("listed", "group: How much\nparent:\n  - over\n")
+        out = self.run_tool("check_citations.py").stdout
+        assert "deep.md: parent part is itself a part page" in out, out
+        assert "lost.md: parent nope isn't a topic" in out, out
+        assert "moved.md: group What it buys isn't its parent's (How much)" in out, out
+        assert "ordered.md: a part page has no `order`" in out, out
+        assert "words.md: order first isn't a whole number from 1" in out, out
+        assert "listed.md: parent is one topic name" in out, out
+
     def test_derived_figures(self):
         # derived figures, DER tags, topic sections, the "our sum" rule outside topics/ and the number warning
         self.write(

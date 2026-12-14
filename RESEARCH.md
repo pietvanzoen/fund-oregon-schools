@@ -155,7 +155,10 @@ erDiagram
 ```
 
 **Topics are evidence, organized by subject** (the Education Stability Fund, the Quality Education Model, the
-formula, Measures 5 and 50). They keep their three sections and grow slowly. **People profiles are evidence,
+formula, Measures 5 and 50). They keep their three sections and grow slowly. An overview page covers a whole system;
+a part page covers one piece in depth and names its overview in `parent`, at most two levels. A run adds to the page
+that covers its subject and starts a new one only when `fos-work-issue`'s "Which page" tests are met
+(`adr/20261213-2348-overview-and-part-topic-pages.md`). **People profiles are evidence,
 organized by person**: what someone has said and done, dated and cited, with their quotes in `quotes_all.jsonl`.
 Facts live in one place: a fact lands in a topic, profile or data table first, and a position, option or answer
 cites the same source.

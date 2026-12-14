@@ -8,6 +8,7 @@ summary: >
   State money for online charter students goes through the districts that sponsor the schools. State law sets a
   minimum share the sponsor must pass on, and each school's contract sets how much the sponsor keeps.
 group: How it's shared
+parent: formula
 ---
 # Online charters: State School Fund money that follows students
 

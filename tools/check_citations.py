@@ -239,6 +239,7 @@ def main():
             glossary = {r["term"] for r in csv.DictReader(fh)}
 
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
+    topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
     for dirpath, _, files in os.walk(ANALYSIS):
         for f in sorted(files):
             full = os.path.join(dirpath, f)
@@ -259,7 +260,10 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description", "group"}, errors, warnings)
+                    check_front_matter(
+                        rel, meta, body, {"summary", "description", "group"}, errors, warnings, {"parent", "order"}
+                    )
+                    topic_meta[f[:-3]] = (rel, meta)
                     if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
@@ -315,6 +319,7 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+    check_topic_parents(topic_meta, errors)
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
@@ -845,15 +850,15 @@ def check_summary_length(rel, summary, errors):
         )
 
 
-def check_front_matter(rel, meta, body, required, errors, warnings):
+def check_front_matter(rel, meta, body, required, errors, warnings, optional=frozenset()):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
     for k in sorted(required - meta.keys()):
         errors.append(f"{rel}: no `{k}` in front matter (.claude/rules/analysis.md rule 4)")
-    for k in sorted(meta.keys() - required - {"title"}):
+    for k in sorted(meta.keys() - required - optional - {"title"}):
         errors.append(
-            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | {'title'}))}"
+            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | optional | {'title'}))}"
         )
     for k in sorted(meta.keys() & {"summary", "description", "title"}):
         if not isinstance(meta[k], str):
@@ -874,6 +879,28 @@ def check_front_matter(rel, meta, body, required, errors, warnings):
             f"{rel}: page title is {len(title)} characters; search results show about {TITLE_MAX}, so "
             f"{'shorten the `title`' if 'title' in meta else 'add a shorter `title` to the front matter'}"
         )
+
+
+def check_topic_parents(topic_meta, errors):
+    """Overview and part pages (.claude/rules/analysis.md rule 4): a part page's `parent` is an overview page, a topic
+    with no parent of its own, in the same group; only overview pages take an `order` on the topic list."""
+    for rel, meta in topic_meta.values():
+        parent = meta.get("parent")
+        if "order" in meta and not re.fullmatch(r"[1-9]\d*", str(meta["order"])):
+            errors.append(f"{rel}: order {meta['order']} isn't a whole number from 1")
+        if parent is None:
+            continue
+        if not isinstance(parent, str):
+            errors.append(f"{rel}: parent is one topic name (`parent: <topic>`), not a list")
+            continue
+        if "order" in meta:
+            errors.append(f"{rel}: a part page has no `order`; it's listed under its parent by title")
+        if parent not in topic_meta:
+            errors.append(f"{rel}: parent {parent} isn't a topic (analysis/topics/{parent}.md)")
+        elif "parent" in topic_meta[parent][1]:
+            errors.append(f"{rel}: parent {parent} is itself a part page; parts sit under an overview page")
+        elif meta.get("group") != topic_meta[parent][1].get("group"):
+            errors.append(f"{rel}: group {meta.get('group')} isn't its parent's ({topic_meta[parent][1].get('group')})")
 
 
 def check_guide(rel, meta, body, errors, warnings):

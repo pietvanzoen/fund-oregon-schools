@@ -1,6 +1,6 @@
 # List pages: topics grouped by question, the glossary by letter, jump links on long pages
 
-Status: accepted (2026-12-10, issue #411)
+Status: accepted (2026-12-10, issue #411). Topic sort order superseded by [20261213-2348-overview-and-part-topic-pages.md](20261213-2348-overview-and-part-topic-pages.md)
 
 ## Context
 The list pages were hard to navigate (#411). Topics and charts were listed in file-name order, the glossary was one

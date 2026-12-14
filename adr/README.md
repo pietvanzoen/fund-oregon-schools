@@ -107,3 +107,4 @@ The concrete signal that should reopen this.
 | [2026-12-12](20261212-2030-search-query-modes-and-frozen-eval.md) | Search reads queries as typed (AND first, then OR); a frozen eval measures it and gates search PRs |
 | [2026-12-12](20261212-2130-site-build-functional-core.md) | The site build is a tested functional core behind one I/O module, `load.js` |
 | [2026-12-13](20261213-2330-search-groups-by-document-and-windows-transcripts.md) | Search groups hits by document and indexes transcripts in runs of lines; doc.py opens transcripts |
+| [2026-12-13](20261213-2348-overview-and-part-topic-pages.md) | Topic pages are overview pages and part pages (`parent`, two levels); runs extend a page by default and explain each thing once |

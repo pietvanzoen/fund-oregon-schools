@@ -9,6 +9,7 @@ summary: >
   The formula counts each district's students, weighting some more, such as English learners, and subtracts local
   revenue, mainly property taxes.
 group: How it's shared
+order: 1
 ---
 # The funding formula: how the State School Fund is shared
 
