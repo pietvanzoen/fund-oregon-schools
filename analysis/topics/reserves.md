@@ -78,7 +78,7 @@ bill. It still needs the same vote and trigger. Ruiz describes his proposal as r
 
 Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
 which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
-We found no archived source that says whether paying down districts' pension costs counts.
+The archive has no source that says whether paying down districts' pension costs counts.
 
 ### Whether an economic trigger is met
 
