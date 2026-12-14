@@ -243,10 +243,16 @@ def find(con, query, kinds=None, person=None, n=15, raw=False):
         sql += " AND person LIKE ?"
         params.append(f"%{person}%")
     sql += " ORDER BY rank LIMIT ? OFFSET ?"
-    # in raw mode, best_line scores the query's words; FTS5 operators aren't words on the line
-    ts = [w for w in re.findall(r"\w+", query) if w not in ("AND", "OR", "NOT", "NEAR")] if raw else terms(query)
-    if not ts:
-        return []
+    if raw:  # best_line scores the query's words: quoted ones, and unquoted ones that aren't FTS5 operators
+        quoted = re.findall(r'"([^"]*)"', query)
+        bare = re.sub(r'"[^"]*"', " ", query)
+        ts = re.findall(r"\w+", " ".join(quoted)) + [
+            w for w in re.findall(r"\w+", bare) if w not in ("AND", "OR", "NOT", "NEAR")
+        ]
+    else:
+        ts = terms(query)
+        if not ts:
+            return []
     groups, seen = {}, set()  # documents in rank order; rowids already read (quotes and pages can share a cite)
     for match in [query] if raw else (" AND ".join(ts), " OR ".join(ts)):
         for rowid, kind, cite, pers, date, snip, lines in rows(con, sql, [match, *params], n, groups):

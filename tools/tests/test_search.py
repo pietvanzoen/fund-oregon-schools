@@ -127,6 +127,10 @@ class Search(ArchiveTest):
         assert "no matches" in r.stdout, r.stdout
         r = self.run_tool("search.py", "--raw", "2027-29")
         assert r.returncode != 0 and "bad query" in r.stderr and "without --raw" in r.stderr, r.stderr
+        # a quoted operator is a word, and a query with no words is still checked as FTS5 syntax
+        assert "[SRC:gov/all.html]" in self.run_tool("search.py", "--raw", '"AND"').stdout
+        r = self.run_tool("search.py", "--raw", ")")
+        assert r.returncode != 0 and "bad query" in r.stderr, r.stdout + r.stderr
         assert "try fewer or other words" in self.run_tool("search.py", "okapi").stdout
 
     def test_log(self):
