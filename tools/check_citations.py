@@ -489,7 +489,7 @@ def check_mechanisms(topic_meta, glossary, errors):
         unknown(f"analysis/bills.csv:{n}", b["mechanisms"])
     for n, p in enumerate(proposals, 2):
         where = f"analysis/proposals.csv:{n}"
-        if not p["mechanisms"]:
+        if not any(i.strip() for i in p["mechanisms"].split(";")):
             errors.append(f"{where}: no mechanisms")
         unknown(where, p["mechanisms"])
         if p["formality"] not in PROPOSAL_FORMALITY:
@@ -498,7 +498,7 @@ def check_mechanisms(topic_meta, glossary, errors):
             errors.append(f"{where}: bill {p['bill']} isn't in analysis/bills.csv")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
-        if not (p.get("mechanisms") or "").strip():
+        if not any(i.strip() for i in (p.get("mechanisms") or "").split(";")):
             errors.append(f"{where}: no mechanisms")
         unknown(where, p.get("mechanisms") or "")
         if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:

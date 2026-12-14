@@ -141,7 +141,7 @@ class CheckCitations(ArchiveTest):
             "analysis/proposals.csv",
             "id,proposal,proposed_by,date,mechanisms,amount,formality,bill,source\n"
             "p1,P,kotek,2026-12,m1;m3,$1,bill,b1,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
-            "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,,,post,,[NEWS:NEWS-1]\n",
+            "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,;,,post,,[NEWS:NEWS-1]\n",
         )
         self.write(
             "analysis/positions.csv",
