@@ -1,6 +1,6 @@
 # Semantic (embedding) search: tested, not adopted yet
 
-Status: accepted (2026-12-14, PR #TBD)
+Status: accepted (2026-12-14, PR #445)
 
 ## Context
 After #441, search ties or beats grep in the agent test, but it matches words, not meaning: a claim reworded away from
