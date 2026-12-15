@@ -24,7 +24,8 @@ analysis/updates.csv (What's new) has its own columns instead of a source: date,
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
 exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
-must match a people.csv row's party, district and area or a legislature/members/ page cited on its line. Tags in any *source column are checked.
+must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited on its
+line (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -349,11 +350,17 @@ def member_text(path):
     return ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()) if tp else ""
 
 
-def amp(s):
-    return s.replace(" & ", " and ")  # STYLE.md, Names: "&" may be written "and"
+COMPASS = {"northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw"}
+COMPASS |= {"north": "n", "south": "s", "east": "e", "west": "w"}
 
 
-def check_people_and_positions(errors, labels=()):
+def norm_area(s):
+    # STYLE.md, Names: "&" may be "and", compass words may be abbreviated ("N/NE" = "North and Northeast")
+    s = re.sub(r"\b(" + "|".join(COMPASS) + r")\b", lambda m: COMPASS[m.group(1)], s.lower())
+    return " ".join(s.replace("&", " and ").replace("/", " and ").split())
+
+
+def check_people_and_positions(errors, labels):
     """people.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
     rows = model_csv("people/people.csv")
     people = {r["id"] for r in rows}
@@ -363,16 +370,24 @@ def check_people_and_positions(errors, labels=()):
         pages = [p for p in MEMBER_PAGE.findall(r.get("source") or "") if text_path(p)]  # no page, no check
         if r.get("area") and pages and not any(r["area"] in member_text(p) for p in pages):
             errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
-    areas = {(r.get("party"), r.get("district"), amp(r.get("area") or "")) for r in rows}
+    # shortcut: a label matches any row or cited page with its party, district and area, not the named person or
+    # chamber (Senate 14 and House 14 can share a party), and only .md lines, quotes included; add a name matcher
+    # if a wrong-person label gets through review
+    areas = {(r.get("party"), r.get("district"), norm_area(r.get("area") or "")) for r in rows}
     for where, line, m in labels:
         party, district, area = m.groups()
-        if (party, district, amp(area)) not in areas and not any(
-            amp(area) in amp(member_text(p)) for p in MEMBER_PAGE.findall(line)
+        on_page = (
+            re.search(rf"District {district} - (.+?)(?: - |$)", member_text(p), re.MULTILINE)
+            for p in MEMBER_PAGE.findall(line)
+        )
+        if (party, district, norm_area(area)) not in areas and not any(
+            pm and norm_area(pm.group(1)) == norm_area(area) for pm in on_page
         ):
             errors.append(
                 f"{where}: district label {m.group(0)!r} matches no people/people.csv row (party, district, area) "
                 "and no legislature/members/ page cited on the line"
             )
+
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if p.get("venue") not in VENUES:

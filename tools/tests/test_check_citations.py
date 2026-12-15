@@ -73,7 +73,10 @@ class CheckCitations(ArchiveTest):
             "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].\n"
             "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.\n"
             "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.\n"
-            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.\n",
+            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.\n"
+            "Sen. Jane Doe, D-District 22 (North and Northeast Portland), spoke.\n"
+            "Sen. Al Low, R-District 99 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].\n"
+            "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].\n",
         )
         self.write(
             "analysis/positions.csv",
@@ -92,10 +95,12 @@ class CheckCitations(ArchiveTest):
             "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
             "analysis/notes.md:4: district label 'D-District 22 (Southeast Portland)'",
             "analysis/notes.md:5: district label 'R-District 9 (Lincoln City)'",
+            "analysis/notes.md:7: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
+            "analysis/notes.md:8: district label 'R-District 5 (Lincoln)'",  # part of the page's label
         ):
             assert msg in out, (msg, out)
         assert "people.csv:5" not in out and "notes.md:1" not in out and "notes.md:2" not in out, out
-        assert "notes.md:3" not in out, out  # "&" may be written "and" (STYLE.md, Names)
+        assert "notes.md:3" not in out and "notes.md:6" not in out, out  # "&" and compass words (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
