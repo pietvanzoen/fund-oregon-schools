@@ -795,7 +795,10 @@ class CheckCitations(ArchiveTest):
             "early,Too early,2026-01-05,,happened,[SRC:gov/test_page.html]\n"
             "back,Backwards,2027-03-01,2027-02-01,set by law,[SRC:gov/test_page.html]\n"
             "odd,Odd,2027-13-40,,maybe,[SRC:gov/test_page.html]\n"
-            "vague,Vague,2027-03,,set by law,[SRC:gov/test_page.html]\n",
+            "vague,Vague,2027-03,,set by law,[SRC:gov/test_page.html]\n"
+            "mixed,Mixed,2027-04-01,2027-05,expected,[SRC:gov/test_page.html]\n"
+            "law,Law months,2027-03,2027-04,set by law,[SRC:gov/test_page.html]\n"
+            "feb,Feb 31,2027-02-31,,set by law,[SRC:gov/test_page.html]\n",
         )
         ok = {
             "id": "ok",
@@ -817,7 +820,7 @@ class CheckCitations(ArchiveTest):
         assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
         lanes = [
             {"label": "L" * 25, "events": ["data/c/early", "data/c/back", "data/c/gone"]},
-            {"label": "Other", "events": ["data/c/odd", "data/c/vague"]},
+            {"label": "Other", "events": ["data/c/odd", "data/c/vague", "data/c/mixed", "data/c/law", "data/c/feb"]},
         ]
         visual(dict(ok, id="bad", lanes=lanes, rule="data/c/b", notes=["Uncited."]))
         r = self.run_tool("check_citations.py")
@@ -829,7 +832,10 @@ class CheckCitations(ArchiveTest):
             "event data/c/gone isn't a data row",
             "event data/c/odd: start must be YYYY-MM-DD or YYYY-MM",
             "event data/c/odd: status must be one of",
-            "event data/c/vague: a one-day event needs a full date",
+            "event data/c/vague: only an expected span may give months alone",
+            "event data/c/law: only an expected span may give months alone",
+            "event data/c/mixed: start and end need the same precision",
+            "event data/c/feb: 2027-02-31 isn't a real date",
             "bad.json: rule data/c/b must be a one-day event in a lane",
             "bad.json: note has no citation",
         ):

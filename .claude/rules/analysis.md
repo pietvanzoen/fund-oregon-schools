@@ -152,7 +152,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions; `kind: calendar` for dated steps): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line` and `kind: calendar` for dated steps, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

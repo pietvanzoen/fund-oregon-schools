@@ -576,7 +576,7 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 .cal-bar.cal-expected,i.cal-k.cal-expected{height:12px;padding:0;overflow:visible;color:var(--ink);font-weight:400;background:repeating-linear-gradient(135deg,transparent 0 4px,var(--line) 4px 8px);border:1.5px dashed var(--muted)}
 .cal-bar.cal-expected span{position:absolute;top:14px;left:0;font-size:12px}
 .cal-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0 132px;font-size:13px;color:var(--muted)}
-.cal-key span{display:inline-flex;align-items:center;gap:8px}.cal-k{margin:0 0 0 2px}i.cal-k.cal-expected{display:inline-block;width:18px;transform:none;margin:0}
+.cal-key span{display:inline-flex;align-items:center;gap:8px}.cal-k{margin:0 0 0 2px}i.cal-k{display:inline-block;width:18px;transform:none;margin:0}i.cal-k.cal-span{height:12px;background:var(--blue);border-color:var(--blue);border-radius:2px}
 .cal-list{list-style:none;margin:0;padding:0;font-size:14px}
 .cal-list li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 10px;padding:8px 0;border-top:1px solid var(--line)}
 .cal-list .cal-d{grid-row:span 2;font-weight:600}.cal-list .cal-w{color:var(--muted);font-size:13px}

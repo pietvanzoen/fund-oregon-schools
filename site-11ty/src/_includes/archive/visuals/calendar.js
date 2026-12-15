@@ -97,6 +97,7 @@ export function calendarHtml(ctx, v, here) {
   const key = [
     (has.has("done") || has.has("law")) &&
       `<span><b class="cal-k cal-law"></b>Date set by law${has.has("done") ? ", or already happened" : ""}</span>`,
+    all.some((r) => r.end && r.cls !== "expected") && `<span><i class="cal-k cal-span"></i>Period set by law</span>`,
     has.has("tentative") && `<span><b class="cal-k cal-tentative"></b>Tentative date</span>`,
     has.has("expected") && `<span><i class="cal-k cal-expected"></i>Expected time frame</span>`,
   ]

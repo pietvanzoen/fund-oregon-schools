@@ -2,10 +2,10 @@
   "id": "budget-calendar-2027",
   "kind": "calendar",
   "title": "The 2027 session can run until days before districts' fiscal year starts",
-  "description": "Calendar of the 2027-29 school budget, November 2026 to August 2027: forecasts, the Governor's budget, the session, state estimates and payments.",
+  "description": "Calendar of the 2027-29 school budget, November 2026 to July 2027: forecasts, the Governor's budget, the session, state estimates and payments.",
   "subtitle": "Who acts when on the 2027-29 State School Fund.",
   "from": "2026-11",
-  "to": "2027-08",
+  "to": "2027-07",
   "lanes": [
     {
       "label": "Revenue forecasts",

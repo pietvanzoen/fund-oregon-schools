@@ -46,6 +46,7 @@ A data file with an `id` column needs a unique id on every row.
 
 import argparse
 import csv
+import datetime
 import glob
 import json
 import os
@@ -811,10 +812,19 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     errors.append(f"{rel}: event {ref}: status must be one of {', '.join(CALENDAR_STATUSES)}")
                 if not (row.get("event") or "").strip():
                     errors.append(f"{rel}: event {ref} has no `event` text")
-                if dated and not end and len(start) == 7 and row.get("status") != "expected":
+                if dated and end and len(start) != len(end):
                     errors.append(
-                        f"{rel}: event {ref}: a one-day event needs a full date (only an expected span is a month)"
+                        f"{rel}: event {ref}: start and end need the same precision (both days or both months)"
                     )
+                    dated = []
+                if dated and len(start) == 7 and row.get("status") != "expected":
+                    errors.append(f"{rel}: event {ref}: only an expected span may give months alone; give full dates")
+                for d in dated if len(start) == 10 else []:
+                    try:
+                        datetime.date.fromisoformat(d)
+                    except ValueError:
+                        errors.append(f"{rel}: event {ref}: {d} isn't a real date")
+                        dated = []
                 if dated and end and end < start:
                     errors.append(f"{rel}: event {ref} ends before it starts")
                 if dated and (start[:7] < months[0] or (end or start)[:7] > months[1]):
