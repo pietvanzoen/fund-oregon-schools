@@ -387,7 +387,7 @@ class CheckCitations(ArchiveTest):
         visual({k: x for k, x in dict(flow, id="no-unit").items() if k != "unit"})
         out = self.run_tool("check_citations.py").stdout
         assert out.count("ERROR") == 3, out
-        assert "bad-flow.json: arrow amount 'data/h/zz' doesn't point to a row with a number" in out, out
+        assert "bad-flow.json: text ref 'data/h/zz' doesn't point to a row with a number" in out, out
         assert "bad-flow.json: arrow b -> a: amount '$9.9 billion' types a number" in out, out
         assert "no-unit.json: a flow with amounts needs a column and a unit" in out, out
 

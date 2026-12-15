@@ -41,9 +41,18 @@ export const fill = (ctx, v, text, fmt = money) =>
 export const amountLines = (a) => [a.amount || []].flat();
 export const amountCites = (ctx, v, a) =>
   amountLines(a).flatMap((t) => [...t.matchAll(REF_RE)].map((m) => rowOf(ctx, v, ...m[1].split(":")).cite));
-// On the diagram an amount of $1 billion or more reads in billions ($9.9 billion); the text versions keep money()'s exact figure
+// An amount of $1 billion or more reads in billions ($9.9 billion), in the picture and the text versions alike; the
+// visual's own page cites each row for the exact figure
 export const flowMoney = (r) =>
   r.unit === "$M" && Math.abs(Number(r.value)) >= 1000 ? `$${(Number(r.value) / 1000).toFixed(1)} billion` : money(r);
+export const amountText = (ctx, v, a) =>
+  a.amount
+    ? `. Amount: ${esc(
+        amountLines(a)
+          .map((t) => fill(ctx, v, t, flowMoney))
+          .join("; "),
+      )}`
+    : "";
 // A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
 // the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
 // a negative figure gets a minus sign before the $ (−$41.75)
@@ -107,13 +116,7 @@ export function visualText(ctx, v) {
                 .map(
                   (a) =>
                     `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}` +
-                    (a.amount
-                      ? `. Amount: ${esc(
-                          amountLines(a)
-                            .map((t) => fill(ctx, v, t))
-                            .join("; "),
-                        )}`
-                      : ""),
+                    amountText(ctx, v, a),
                 );
               return `${esc(b.label)}${b.open ? ` (not yet confirmed: ${esc(b.open)})` : ""}${to.length ? li(to) : ""}`;
             }),

@@ -10,8 +10,8 @@ into another. The state amounts are two-year figures; local and federal ones are
 ## Decision
 A flow arrow may carry an `amount`: a text, or a list of lines, that types no digits and shows figures only through
 `{data/...}` or `{derived/...}` refs, read from the visual's `column` in its `unit`. The diagram draws it under the
-arrow's start (above a side arrow, whose gap widens to fit), $1 billion and up in billions with one decimal; the text
-versions show each row's exact figure, and the visual's own page cites each row. Arrow widths stay fixed. The
+arrow's start (above a side arrow, whose gap widens to fit), $1 billion and up in billions with one decimal, in the
+picture and the text versions alike; the visual's own page cites each row for the exact figure. Arrow widths stay fixed. The
 `subtitle` names the period and stage. Only the 2025-27 state arrows carry amounts.
 
 ## Options weighed

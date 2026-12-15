@@ -1,19 +1,12 @@
 // The flow diagram.
 
 import { esc } from "../../../assets/html.js";
-import { amountCites, amountLines, fill, flowBoxes, flowGroups, flowMoney } from "./rows.js";
+import { amountCites, amountLines, amountText, fill, flowBoxes, flowGroups, flowMoney } from "./rows.js";
 
 // Each step with its citations, as a list under the diagram on its own page
 export function flowSteps(ctx, v) {
   const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
-  const amount = (a) =>
-    a.amount
-      ? `. Amount: ${esc(
-          amountLines(a)
-            .map((t) => fill(ctx, v, t))
-            .join("; "),
-        )} ${amountCites(ctx, v, a).join(" ")}`
-      : "";
+  const amount = (a) => (a.amount ? `${amountText(ctx, v, a)} ${amountCites(ctx, v, a).join(" ")}` : "");
   const goes = (b) =>
     v.arrows
       .filter((a) => a.from === b.id)

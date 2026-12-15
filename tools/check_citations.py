@@ -29,7 +29,8 @@ a known kind, a title and a description; a flow's rows hold groups (containers) 
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
 with a known style, in the visual's `column` or its own; a bar's `parts` add up to it (a stacked bar without a `ref` shows its parts and no total); a pie's slices add up to their group and its groups to its `total`, and a `share` is its value over the total; {data/...} and {derived/...} in text point to
 rows with numbers; a link in a note goes to a heading in a topics/ or people/ file; every note, box and arrow is cited (or, for a box or
-arrow, marked `open` with why), arrows join boxes that exist, and every `<!-- site: visual <id> -->` marker has a file.
+arrow, marked `open` with why), arrows join boxes that exist, an arrow's `amount` (text or lines) types no digits and its refs
+point to rows with numbers, in a `column` and `unit` the flow names, and every `<!-- site: visual <id> -->` marker has a file.
 A steps visual (a worked example) has steps with a title, an equation, rows and a citation; its equation, row labels and
 cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), and each row has cells or `pending`.
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
@@ -638,9 +639,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         if amounts and (not v.get("column") or not v.get("unit")):
             errors.append(f"{rel}: a flow with amounts needs a column and a unit")
         for a in amounts:
-            for t in [a["amount"]] if isinstance(a["amount"], str) else a["amount"]:
-                for ref in VISUAL_REF.findall(t):
-                    value(ref.partition("|")[0], "arrow amount")
+            lines = [a["amount"]] if isinstance(a["amount"], str) else a["amount"]
+            if not isinstance(lines, list) or not all(isinstance(t, str) for t in lines):
+                errors.append(f"{rel}: arrow {a['from']} -> {a['to']}: amount must be a text or a list of texts")
+                continue
+            for t in lines:
+                refs_in(t)
                 if re.search(r"\d", VISUAL_REF.sub("", t)):
                     errors.append(f"{rel}: arrow {a['from']} -> {a['to']}: amount {t!r} types a number")
         for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
