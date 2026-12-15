@@ -58,7 +58,8 @@ Then, as the issue needs:
 - New questions you hit become research issues (`research` label, a `Topic: <slug>` line, the asker described, never
   a member of the public named; never `next` or `auto`), not research you chase in this PR.
 - Add a row to `analysis/glossary.csv` for every abbreviation or term of art you use that isn't there yet
-  (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` for acronyms. `check_citations.py` warns on ones it finds.
+  (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` for acronyms that says what the term is (it's
+  also the search snippet), and `topics` naming the topic page that explains it. `check_citations.py` warns on ones it finds.
 - `analysis/START.md`: change what it says only when the new material changes
   something already there (a figure, a date, a stance), and call it out in the PR. Our own figures go in their own
   sentence, marked "our sum" or "our estimate" with the DER tag, anywhere outside `topics/`.

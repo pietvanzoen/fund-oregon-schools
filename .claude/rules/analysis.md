@@ -159,7 +159,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long; `parent` on a part page, `order` optionally on an overview page) in front matter, then the three sections; each is published on the website automatically
 - `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
-- `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition
+- `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition, and `topics` (optional:
+  the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)
 - `analysis/START.md` (home page), `analysis/timeline.md`
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes

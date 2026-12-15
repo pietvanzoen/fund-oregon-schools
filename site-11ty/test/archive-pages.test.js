@@ -37,6 +37,67 @@ const base = {
 
 describe("glossary", () => {
   const term = (t) => ({ term: t, kind: "term", definition: "A fund.", source: "", tooltip: "A fund." });
+  const one = (g, ctx = {}) => {
+    const pages = [];
+    glossaryPages(
+      { ...base, ...ctx, glossaryAll: [{ source: "", tooltip: "", full_name: "", topics: "", ...g }] },
+      pages,
+    );
+    return pages[0];
+  };
+  const qem = { term: "QEM", full_name: "Quality Education Model", kind: "acronym" };
+  it("describes an acronym by its full name, the acronym and its tooltip", () =>
+    assert.equal(
+      one({ ...qem, tooltip: "Quality Education Model: the state's estimate", definition: "Long text." }).description,
+      "Quality Education Model (QEM): the state's estimate.",
+    ));
+  it("falls back to the definition when the tooltip is only the name", () =>
+    assert.equal(
+      one({
+        term: "DOR",
+        full_name: "Oregon Department of Revenue",
+        kind: "acronym",
+        tooltip: "Oregon Department of Revenue",
+        definition: "The state agency that assesses property. It publishes a history [SRC:x.pdf p.4].",
+      }).description,
+      "Oregon Department of Revenue (DOR): the state agency that assesses property. It publishes a history.",
+    ));
+  it("keeps whole sentences up to 160 characters, and doesn't split at Aug. or e.g.", () => {
+    const s1 = "A plan for members hired after Aug. 29, 2003, e.g. Teachers.";
+    const s2 = `X${"x".repeat(159 - s1.length)}.`; // s1, a space and s2 make 162, over the 154 left after "Plan: "
+    assert.equal(
+      one({ term: "plan", kind: "term", definition: `${s1} ${s2} Third one.` }).description,
+      `Plan: a ${s1.slice(2)}`,
+    );
+    assert.equal(
+      one({ term: "plan", kind: "term", definition: `${s1} Short. ${s2}` }).description,
+      `Plan: a ${s1.slice(2)} Short.`,
+    );
+  });
+  it("clips a first sentence over 160 characters", () => {
+    const d = one({ term: "t", kind: "term", definition: `${"word ".repeat(40)}end.` }).description;
+    assert.ok(d.length <= 161 && d.endsWith("…"), d);
+  });
+  const topicCtx = {
+    entities: {
+      "topic:a": { title: "Topic A", url: "/topics/a/", description: "What A finds." },
+      "topic:b": { title: "Topic B", url: "/topics/b/", description: "B." },
+      "guide:g": { title: "The guide", url: "/guides/g/" },
+    },
+  };
+  it("adds a Read more box: the first topic with its description, the rest, and the first guide", () => {
+    const b = one({ ...qem, definition: "D.", topics: "a; b" }, topicCtx).body;
+    const box = b.slice(b.indexOf('class="box readmore"'));
+    assert.ok(box.includes('href="/topics/a/"') && box.includes("What A finds."), box);
+    assert.ok(box.split("Also explained in")[1].includes('href="/topics/b/"'), box);
+    assert.ok(box.includes('href="/guides/g/"'), box);
+  });
+  it("shows only the guide when a term has no topics", () => {
+    const b = one({ ...qem, definition: "D." }, topicCtx).body;
+    assert.ok(b.includes('href="/guides/g/"') && !b.includes("/topics/") && !b.includes("Also explained in"), b);
+  });
+  it("throws on a topic that doesn't exist", () =>
+    assert.throws(() => one({ ...qem, definition: "D.", topics: "nope" }, topicCtx), /QEM: topic nope/));
   it("throws when two terms make one page", () =>
     assert.throws(
       () => glossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),

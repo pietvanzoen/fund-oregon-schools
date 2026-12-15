@@ -158,6 +158,23 @@ class CheckCitations(ArchiveTest):
             "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
         ), out
 
+    def test_glossary_topics(self):
+        # a term's `topics` (its Read more pages) are topic file names, `;`-separated
+        self.write(
+            "analysis/topics/t1.md",
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n---\n# t1\n\n"
+            "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+        )
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source,topics\n"
+            "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
+        assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
+
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
         self.write(
