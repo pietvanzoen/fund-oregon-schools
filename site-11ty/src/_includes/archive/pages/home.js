@@ -7,7 +7,6 @@ import { LINKS } from "../entities.js";
 import { apDate, plain } from "../format.js";
 import { Page, pageMeta } from "../page.js";
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -20,13 +19,6 @@ export function buildHome(ctx) {
       .trim()
       .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
   const text = start;
-  const section = (h) => (text.split(new RegExp(`^## ${h}\\s*$`, "m"))[1] || "").split(/^## /m)[0];
-  const items = (block, marker) =>
-    block.split("\n").reduce((out, l) => {
-      if (marker.test(l)) out.push(l.replace(marker, ""));
-      else if (/^\s+\S/.test(l) && out.length) out[out.length - 1] += ` ${l.trim()}`;
-      return out;
-    }, []);
   const [, title] = text.match(/^# (.+)$/m);
   p.title = title.trim();
 
@@ -38,13 +30,22 @@ export function buildHome(ctx) {
     .map((t) => t.trim())
     .filter(Boolean)
     .filter((t) => plain(t) !== `${TAGLINE}.`);
-  const runBy = intro.findIndex((t) => t.startsWith("Run by "));
+  // A paragraph of only links is the hero's buttons (the first one primary); an image is the hero's illustration
+  const isCta = (t) => /^(\[[^\]]+\]\([^)]+\)\s*·?\s*)+$/.test(t);
+  const cta = (t) => {
+    let n = 0;
+    return `<p class="cta">${inline(t)
+      .replace(/\s*·\s*/g, "")
+      .replace(/<a /g, () => `<a class="cta-${n++ ? 2 : 1}" `)}</p>`;
+  };
+  const art = intro.find((t) => t.startsWith("!["));
   const hero =
-    `<section class="hero"><div class="wrap"><h1>${esc(p.title)}</h1>` +
-    intro.map((t, i) => `<p class="${i === runBy ? "run-by" : "lead"}">${inline(t)}</p>`).join("") +
-    `<form class="search" role="search" action="/search/" method="get"><label class="vh" for="q">Search topics, people and terms</label>` +
-    `<input id="q" name="q" type="search" placeholder="Search topics, people and terms" autocomplete="off">` +
-    `<button type="submit" class="search-go">${icon("search")}<span class="vh">Search</span></button></form></div></section>`;
+    `<section class="hero${art ? " has-art" : ""}"><div class="wrap"><div class="hero-text"><h1>${esc(p.title)}</h1>` +
+    intro
+      .filter((t) => t !== art)
+      .map((t) => (isCta(t) ? cta(t) : `<p class="${t.startsWith("Run by ") ? "run-by" : "lead"}">${inline(t)}</p>`))
+      .join("") +
+    `</div>${art ? `<div class="hero-art">${inline(art)}</div>` : ""}</div></section>`;
 
   // Coming up: the next dated row of timeline.md, as on the live site
   const next = [...timeline.matchAll(/^\| (\d{4}-\d{2}-\d{2})(?: to \d{2}-(\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm)].find(
@@ -56,7 +57,7 @@ export function buildHome(ctx) {
       `<p class="cu-more"><a href="/timeline/">All dates</a></p></section>`
     : "";
 
-  // Start here: START.md's four entry points as cards
+  // Go deeper: START.md's four entry points as cards
   const starts = text
     .split(/^- /m)
     .slice(1, 5)
@@ -79,28 +80,30 @@ export function buildHome(ctx) {
     .slice(0, 3)
     .map(([r]) => `<li class="box update"><p class="up-date">${apDate(r.date)}</p><p>${inline(r.text)}</p></li>`);
 
-  // Read first: the first four, then the rest behind "All eight"
-  const reads = items(section("Read first"), /^\d+\. /).map((t) => `<li>${inline(t)}</li>`);
-  const n = reads.length;
-  const readFirst =
-    `<ol class="box read-first">${reads.slice(0, 4).join("")}</ol>` +
-    (n > 4
-      ? `<details class="read-more"><summary>All ${WORDS[n] || n}</summary><ol class="box read-first" start="5">${reads.slice(4).join("")}</ol></details>`
-      : "");
-
-  // Look things up: the Reference list
-  const refs = items(section("Reference"), /^- /).map((t) => {
-    const [, ref, desc] = t.match(/^`([^`]+)`:\s*(.+)$/);
-    const [name, url] = LINKS[ref];
-    return `<li class="look"><a href="${url}">${esc(name[0].toUpperCase() + name.slice(1))}</a><p>${inline(cap(desc))}</p></li>`;
-  });
+  // Start with a guide: every guide, with its numbered steps and a reading time at 200 words a minute
+  const guides = Object.entries(entities)
+    .filter(([, e]) => e.kind === "Guide")
+    .map(([id, g]) => {
+      p.card(id, g);
+      const steps = [...g.text.matchAll(/^## \d+\. (.+?)(?:\s*\{#[\w-]+\})?$/gm)].map((m) => m[1]);
+      const words = g.text
+        .replace(/\[(SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]|\{#[\w-]+\}/g, "")
+        .match(/[\p{L}\p{N}]+/gu).length;
+      const mins = Math.max(1, Math.round(words / 200));
+      return (
+        `<li class="guide-card"><p class="g-kicker">${icon("guide")}Guide · ${steps.length} steps · about ${mins} minute${mins > 1 ? "s" : ""}</p>` +
+        `<a class="g-title" href="${g.url}" data-card="${id}">${esc(g.title)}</a><p class="g-desc">${esc(g.description || "")}</p>` +
+        `<ol class="g-steps">${steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></li>`
+      );
+    });
 
   p.html =
     coming +
-    `<section class="home-sec" aria-labelledby="start-here"><h2 id="start-here">Start here</h2><ul class="start-cards">${starts.join("")}</ul></section>` +
-    `<div class="home-two"><section class="home-sec" aria-labelledby="latest-updates"><h2 id="latest-updates">What's new</h2><ol class="updates">${ups.join("")}</ol><p class="sec-more"><a href="/updates/">All updates</a></p></section>` +
-    `<section class="home-sec" aria-labelledby="read-first"><h2 id="read-first">Read first</h2>${readFirst}</section></div>` +
-    `<section class="home-sec" aria-labelledby="reference"><h2 id="reference">Look things up</h2><ul class="look-up">${refs.join("")}</ul></section>`;
+    (guides.length
+      ? `<section class="home-sec" aria-labelledby="guides"><h2 id="guides">Start with a guide</h2><ul class="guide-cards">${guides.join("")}</ul><p class="sec-more"><a href="/guides/">All guides</a></p></section>`
+      : "") +
+    `<section class="home-sec" aria-labelledby="go-deeper"><h2 id="go-deeper">Go deeper</h2><ul class="start-cards">${starts.join("")}</ul></section>` +
+    `<section class="home-sec" aria-labelledby="latest-updates"><h2 id="latest-updates">What's new</h2><ol class="updates">${ups.join("")}</ol><p class="sec-more"><a href="/updates/">All updates</a></p></section>`;
   p.html = scrollTables(p.html, p.title);
   p.hero = hero;
   p.meta = pageMeta(ctx, ["analysis/START.md"]);

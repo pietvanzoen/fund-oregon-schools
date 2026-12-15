@@ -210,4 +210,40 @@ describe("home", () => {
   });
   it("leaves Coming up out when every row is past", () =>
     assert.ok(!buildHome(ctx(rows(["2026-12-10", "Past"]))).html.includes("Coming up")));
+  const guide = {
+    kind: "Guide",
+    icon: "guide",
+    title: "Gee",
+    url: "/guides/g/",
+    lines: [],
+    description: "About gee.",
+    text: `# Gee\n\nIntro [SRC:x.pdf p.1].\n\n## 1. First step {#first}\n\n${"word ".repeat(397)}\n\n## 2. Second's step\n\n## Where to go next\n`,
+  };
+  const withGuide = (start) =>
+    buildHome({
+      ...ctx(rows(["2026-12-10", "Past"])),
+      start,
+      FILE_ENTITY: { "topics/a.md": "topic:a", "guides/g.md": "guide:g" },
+      entities: { ...ctx("").entities, "guide:g": guide },
+    });
+  it("lists each guide with its numbered steps and a reading time at 200 words a minute", () => {
+    const { html } = withGuide(START);
+    assert.match(html, /Guide · 2 steps · about 2 minutes/);
+    assert.match(html, /<a class="g-title" href="\/guides\/g\/"[^>]*>Gee<\/a><p class="g-desc">About gee\.<\/p>/);
+    assert.match(html, /<ol class="g-steps"><li>First step<\/li><li>Second&#39;s step<\/li><\/ol>/);
+  });
+  it("turns a hero paragraph of links into buttons, the first one primary, and an image into the hero's art", () => {
+    const start = START.replace(
+      "Intro.",
+      "Intro.\n\n[Go](guides/g.md) · [Also](about.md)\n\n![A drawing](/assets/hero.png)",
+    );
+    const { hero } = withGuide(start);
+    assert.match(
+      hero,
+      /<p class="cta"><a class="cta-1" href="\/guides\/g\/"[^>]*>Go<\/a><a class="cta-2" href="\/about\/">Also<\/a><\/p>/,
+    );
+    assert.match(hero, /<div class="hero-art"><img src="\/assets\/hero.png" alt="A drawing"/);
+    assert.match(hero, /class="hero has-art"/);
+    assert.ok(!withGuide(START).hero.includes("has-art"));
+  });
 });
