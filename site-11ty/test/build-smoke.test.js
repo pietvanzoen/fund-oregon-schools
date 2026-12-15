@@ -42,9 +42,9 @@ it("draws every visual, on its own page and embedded", () => {
   );
 });
 
-it("gives every page a description", () => {
+it("gives every indexable page a description", () => {
   assert.deepEqual(
-    pages.filter((p) => !(p.description || p.summary)).map((p) => p.url),
+    pages.filter((p) => !p.noindex && !(p.description || p.summary)).map((p) => p.url),
     [],
   );
 });

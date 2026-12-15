@@ -13,7 +13,7 @@ schools, how that money is shared, and what it buys, focused on the 2027-29 budg
 
 - Put the facts on Oregon K-12 funding for the 2027-29 budget in one place, each one traceable to the original
   document.
-- Keep a dated, word-for-word record of what officials have promised and said.
+- Keep a dated, word-for-word record of what officials have said.
 - Make it easy for anyone (parents, reporters, legislative staff) to check a number before repeating it.
 
 It's a research archive, not a campaign: it doesn't advocate for anything or offer talking points. Campaigns can use it to
@@ -43,22 +43,22 @@ check facts and build their own materials.
     > Please set me up using https://raw.githubusercontent.com/pietvanzoen/fund-oregon-schools/main/SETUP.md
 
 - **Have a question the site doesn't answer?** Email it to
-  [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open questions are listed on
-  [What's being decided](decisions.md); we describe who asked, never name them.
+  [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open research questions are listed as
+  [issues on GitHub](https://github.com/pietvanzoen/fund-oregon-schools/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch); we describe who asked, never name them.
 - **Found a gap or a mistake?** [Tell us](#spot-a-mistake-or-have-a-source-to-add).
 
 ## Who runs this
 
 A volunteer group of Oregon public school parents maintains this archive. Our children are in Oregon public schools,
 including Portland Public Schools, so we have a stake in these decisions. That's why every claim links to its source:
-check it rather than take our word for it, and the site records options and positions on all sides of each decision.
+check it rather than take our word for it, and the site records proposals and positions on all sides.
 
 Contact: [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org)
 
 ## How it works
 
 - **Primary documents** (budgets, reports, bills, meeting materials) are saved in the archive. See [Sources](sources.md).
-- **The analysis** (decisions, topics, quotes, promises, figures, timeline) cites those documents claim by claim. Every page on
+- **The analysis** (topics, proposals and positions, quotes, figures, timeline) cites those documents claim by claim. Every page on
   this site is built automatically from those files, so it always matches the archive.
 - **Citation links:** <span class="cite cite-src">Title, p.N</span> opens a state or legislative document at the cited page.
   <span class="cite cite-news">Outlet</span> opens a news story. <span class="cite cite-pps">PPS archive</span>

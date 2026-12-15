@@ -57,6 +57,7 @@ export function build(archive) {
       back: p.back,
       description: p.description || p.summary || "",
       stub: !!p.stub,
+      noindex: !!p.noindex,
       seo: p.seo || "",
       wide: !!p.wide,
       script: p.script || "",

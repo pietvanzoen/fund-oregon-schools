@@ -12,7 +12,7 @@ Claude reads this page and walks you through the rest, one step at a time. It ta
 
 The person who sent you this link is probably a parent or volunteer working on Oregon school funding (the 2027-29 state budget, Gov. Tina Kotek and the 2027 Legislature). They're probably not a developer. This page sets them up to ask you questions answered from a public research archive, https://github.com/pietvanzoen/fund-oregon-schools: the Governor's budget documents, Legislature hearing documents and video, Quality Education Commission reports, revenue forecasts, district budgets, and a cited analysis of all of it.
 
-When setup is done they'll have a skill, `fund-oregon-research`, on their account. In any new chat they can ask something like "What has Kotek promised about school funding?" and you'll download a copy of the archive into your workspace (about 90 MB, a few seconds; nothing goes on their computer), search it, and answer with links to the documents and video moments you used. You only read the archive and never change it.
+When setup is done they'll have a skill, `fund-oregon-research`, on their account. In any new chat they can ask something like "What has Kotek said about school funding?" and you'll download a copy of the archive into your workspace (about 90 MB, a few seconds; nothing goes on their computer), search it, and answer with links to the documents and video moments you used. You only read the archive and never change it.
 
 Before you start, tell them in two or three sentences what you're about to set up (the above) and ask if they'd like to go ahead.
 
@@ -73,7 +73,7 @@ If skills aren't available to them (for example a work or school account has tur
 
 Tell them setup is finished, and suggest a few first questions:
 
-- "What has Gov. Kotek promised about school funding, in her own words?"
+- "What has Gov. Kotek said about school funding, in her own words?"
 - "How much does the Quality Education Model say schools need, and how far short has the State School Fund been?"
 - "Could the state's reserves cover the gap? What are the arguments against using them?"
 - "Give me three facts with sources I could use in a call to the Governor's office."

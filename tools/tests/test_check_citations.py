@@ -43,9 +43,9 @@ class CheckCitations(ArchiveTest):
         subprocess.run(git + ["commit", "-qam", "row"], check=True)
         assert self.run_tool("check_citations.py", "--pr", "7", "--base", "main").returncode == 0
 
-    def test_decision_files(self):
-        # decision files (RESEARCH.md): ids agree across files, a baseline per decision, known statuses.
-        # people.csv area must be on the member page it cites (zero-width spaces ignored); no page, no check
+    def test_people_and_positions(self):
+        # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
+        # a position's actor is a people.csv id or an organization's name, with a known venue and a date
         for m in ("doe", "roe"):
             self.write(f"sources/legislature/members/{m}.html", "x")
             self.write(f"sources/legislature/members/{m}.html.txt", "Democrat - District 22 - N/NE\u200b Portland\n")
@@ -56,51 +56,24 @@ class CheckCitations(ArchiveTest):
             "roe,Ray Roe,North and Northeast Portland,[SRC:legislature/members/roe.html]\n",
         )
         self.write(
-            "analysis/decisions.csv",
-            "id,decision,decided_by,due,status,related,outcome,outcome_source,source\n"
-            "d1,D,Gov,2026-12-01,open,,,,[NEWS:NEWS-1]\nd2,D,Gov,Dec 1,done,zz,,,[NEWS:NEWS-1]\n",
-        )
-        self.write(
-            "analysis/options.csv",
-            "id,decision,kind,option,proposed_by,proposed_on,amount,formality,source\n"
-            "o1,d1,baseline,B,,,,law,[NEWS:NEWS-1]\no2,nope,idea,X,,,,bill,[NEWS:NEWS-1]\n",
-        )
-        self.write(
             "analysis/positions.csv",
-            "decision,option,actor,date,stance,source,venue\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
-            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],testimony\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],blog\n"
-            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],\n",
-        )
-        self.write(
-            "analysis/questions.csv",
-            "id,question,decision,criterion,asked_by,needed_by,status,answer,issue\n"
-            "q1,Q?,d1,c,a parent,2027-01-19,open,,\nq2,Q?,,c,a parent,,answered,,\n",
+            "actor,date,stance,source,venue\nkotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
+            "lieber,soon,s,[NEWS:NEWS-404],testimony\nPortland Public Schools,2026,s,[NEWS:NEWS-1],blog\n"
+            "kotek,2026-11-06,s,[NEWS:NEWS-1],\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (
-            "decisions.csv:3: status must be",
-            "decisions.csv:3: due must be",
-            "related decision zz",
-            "decision d2 has no baseline",
-            "options.csv:3: decision nope",
-            "options.csv:3: kind must be",
-            "positions.csv:3: option o9",
             "actor lieber isn't an id",
             "positions.csv:3: date must be",
             "unknown NEWS id NEWS-404",
-            "questions.csv:3: an answered question needs an answer",
-            "a done decision needs an outcome",
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
         ):
             assert msg in out, (msg, out)
-        assert "Portland Public Schools" not in out and "questions.csv: no 'source'" not in out, out
+        assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
-        r = self.run_tool("check_citations.py", "--measures")
-        assert "1 open, 1 answered" in r.stdout and "d1 (due 2026-12-01): baseline yes" in r.stdout, r.stdout
-        assert "proposals none, 4 stances" in r.stdout, r.stdout  # line 2 is replaced by line 5
 
     def test_mechanisms_proposals_bills(self):
         # mechanisms, proposals and bills (RESEARCH.md, "The model"): ids agree, every mechanism has a cited
@@ -120,6 +93,7 @@ class CheckCitations(ArchiveTest):
             "term,full_name,kind,tooltip,definition,source\nSSF,State School Fund,acronym,t,d,[NEWS:NEWS-1]\n",
         )
         self.write("analysis/data/d.csv", "id,v,source\nr1,1,[NEWS:NEWS-1]\n")
+        self.write("analysis/people/people.csv", "id,name,area,source\nkotek,Tina Kotek,,[NEWS:NEWS-1]\n")
         head = "id,name,kind,legal_basis,set_by,baseline,baseline_row,baseline_source,term,page,source\n"
         self.write(
             "analysis/mechanisms.csv",
@@ -145,9 +119,9 @@ class CheckCitations(ArchiveTest):
         )
         self.write(
             "analysis/positions.csv",
-            "decision,option,actor,date,stance,source,venue,mechanisms,about\n"
-            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
-            "d1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
+            "actor,date,stance,source,venue,mechanisms,about\n"
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (

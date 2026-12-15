@@ -241,7 +241,7 @@ the sponsor's rather than adding to the statewide total. Other districts' shares
 None of these can be sized from the archived documents.
 
 The larger questions are what the money buys: the share sponsors keep (above), what the charters' operators spend it
-on, and outcomes. Those are outside this issue; see open questions.
+on, and outcomes. Those are outside this issue and still open research.
 
 ### Still to find
 
@@ -258,7 +258,7 @@ on, and outcomes. Those are outside this issue; see open questions.
 - A 9-12 weighted count for Fossil Charter School and Paisley School: the High School Success allocations print only
   their sponsor districts' rows (Fossil School District 21J 25.53, Paisley School District 11 43.12), so this would
   have to come from the department. It isn't being pursued, because the check above already covers 18 of the 20
-  charters (`questions.csv`, `virtual-charter-hs-admw`).
+  charters.
 
 ## What the sources say
 

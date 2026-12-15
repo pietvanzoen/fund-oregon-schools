@@ -18,7 +18,7 @@ Setup:
 ```bash
 d=$(mktemp -d) && git clone -q https://github.com/pietvanzoen/fund-oregon-schools "$d" && cd "$d"
 git fetch -q origin {{BRANCH}} && git checkout -q FETCH_HEAD   # run every later command in "$d"
-git diff {{BASE}} -- analysis/START.md analysis/decisions.md analysis/guides/ analysis/topics/ analysis/people/*.md analysis/timeline.md analysis/visuals/
+git diff {{BASE}} -- analysis/START.md analysis/guides/ analysis/topics/ analysis/people/*.md analysis/timeline.md analysis/visuals/
 ```
 
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
@@ -99,7 +99,7 @@ give the line it starts on.
 
 | # | Severity | Check | Where | Sentence | Reader would take it as | Suggested rewrite |
 |---|---|---|---|---|---|---|
-| 1 | must | weight | analysis/decisions.md:41 | "DAS would adjust …" | the state will adjust it | "The department would have adjusted … had SB 1555 passed." |
+| 1 | must | weight | analysis/topics/grb-2027-29.md:41 | "DAS would adjust …" | the state will adjust it | "The department would have adjusted … had SB 1555 passed." |
 
 Not checked / couldn't check: <list or none>
 ```

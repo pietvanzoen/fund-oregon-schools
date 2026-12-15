@@ -26,14 +26,11 @@ const base = {
   people: [],
   profiles: {},
   positions: [],
-  options: [],
-  decisions: {},
+  proposals: [],
+  mechanisms: [],
   glossaryAll: [],
   about: { data: { title: "About" }, content: "About text." },
-  decisionsText: "",
   manifest: {},
-  promises: [],
-  questions: [],
   quotes: [],
   tables: { "ssf_history.csv": [], "reserves.csv": [], "qem_gap.csv": [] },
 };
@@ -87,6 +84,91 @@ describe("people", () => {
       p.description,
       "Sen. Jo Doe (Democrat, Senate District 5, Salem): Co-chair. Their part in Oregon's school budget, cited.",
     ));
+});
+
+describe("people's stances and proposals", () => {
+  const person = (id) => ({
+    id,
+    name: id.toUpperCase(),
+    office: "Senate",
+    district: "",
+    party: "",
+    area: "",
+    role_2025_26: "",
+    role_2027: "",
+    source: "",
+    official_page: "",
+  });
+  const entity = (id) => ({ kind: "Person", icon: "person", title: id, url: `/people/${id}/`, lines: [], name: id });
+  const ctx = {
+    ...base,
+    people: [person("jo"), person("al")],
+    entities: { "person:jo": entity("jo"), "person:al": entity("al") },
+    mechanisms: [
+      { id: "m1", name: "Fund One", page: "t1" },
+      { id: "m2", name: "Fund Two", page: "t2" },
+    ],
+    positions: [
+      { actor: "jo", date: "2026-05", stance: "Jo's stance", venue: "remarks", mechanisms: "m1;m2", source: "" },
+      { actor: "Some Org", date: "2026-06", stance: "Org stance", venue: "letter", mechanisms: "m1", source: "" },
+    ],
+    proposals: [
+      {
+        id: "p1",
+        proposed_by: "jo",
+        date: "2026-11",
+        proposal: "Jo's idea",
+        mechanisms: "m2",
+        amount: "$5M",
+        source: "",
+      },
+      {
+        id: "p2",
+        proposed_by: "al; jo",
+        date: "2026-12",
+        proposal: "Joint idea",
+        mechanisms: "m1",
+        amount: "",
+        source: "",
+      },
+      {
+        id: "p3",
+        proposed_by: "Some Org",
+        date: "2026-07",
+        proposal: "Org idea",
+        mechanisms: "m1",
+        amount: "",
+        source: "",
+      },
+    ],
+  };
+  const pages = [];
+  peoplePages(ctx, pages);
+  const body = (id) => pages.find((x) => x.id === `person:${id}`).body;
+  it("lists a person's own stances with the topic pages of the mechanisms they bear on", () => {
+    assert.ok(body("jo").includes("Jo&#39;s stance") || body("jo").includes("Jo's stance"));
+    assert.ok(body("jo").includes('<a href="/topics/t1/">Fund One</a>, <a href="/topics/t2/">Fund Two</a>'));
+    assert.ok(!body("jo").includes("Org stance") && !body("al").includes("Positions"));
+  });
+  it("lists the proposals whose proposed_by names the person, alone or among several", () => {
+    assert.ok(body("jo").includes("Jo's idea") || body("jo").includes("Jo&#39;s idea"));
+    assert.ok(body("jo").includes("Joint idea") && body("al").includes("Joint idea"));
+    assert.ok(!body("jo").includes("Org idea") && !body("al").includes("Jo&#39;s idea"));
+  });
+});
+
+describe("retired pages", () => {
+  const pages = [];
+  listPages(base, pages);
+  for (const id of ["decisions", "questions", "promises"])
+    it(`/${id}/ is a noindex stub that says where its content went`, () => {
+      const p = pages.find((x) => x.id === id);
+      assert.ok(p.noindex);
+      assert.match(p.body, /This page has been retired\./);
+      assert.match(p.body, /<a href="\//);
+    });
+  it("/questions/ points to the open research issues on GitHub", () =>
+    assert.ok(pages.find((x) => x.id === "questions").body.includes("label%3Aresearch")));
 });
 
 describe("What's new", () => {

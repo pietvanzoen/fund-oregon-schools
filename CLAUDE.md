@@ -5,8 +5,8 @@ how it's shared (the formula) and what it buys (results and accountability), foc
 the **2027-29 budget: Gov. Tina Kotek's Recommended Budget and the 2027 Legislature**. It's a data warehouse, not a
 campaign site: no talking points or asks; those are made elsewhere from this data. Core topics: the State School Fund (SSF), the
 Quality Education Model (QEM) and its funding gap, the Governor's Recommended Budget (due Dec 1, 2026), revenue
-forecasts and reserves (Education Stability Fund, Rainy Day Fund), what Kotek and key legislators have promised
-or said, how district budget gaps (PPS and others) connect to state decisions, the funding formula, and what the
+forecasts and reserves (Education Stability Fund, Rainy Day Fund), what Kotek and key legislators have
+said, how district budget gaps (PPS and others) connect to state decisions, the funding formula, and what the
 money buys (results, the Student Investment Account, SB 141 accountability).
 
 Structure and rules are modeled on the PPS research archive (github.com/timaelliott/save-our-schools). That repo
@@ -28,17 +28,16 @@ archive's emails and records requests.
 - **Working an enhancement issue** (site, tools, workflows, process and visuals; the Enhancements and Visuals queues): follow
   `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → one
   independent code reviewer → PR; the maintainer merges).
-- **What to research and how it's organized:** `RESEARCH.md`: decisions, their baselines and options, dated
-  positions and questions, and the mechanisms, proposals and bills that are replacing them (each mechanism has a
-  baseline); the checks an issue passes before it's labelled `next`; staying neutral; how to write
-  so the analysis gets used.
+- **What to research and how it's organized:** `RESEARCH.md`: the mechanisms (each with a baseline), the proposals and
+  bills that would change them, dated positions, and how a question becomes a research issue; the checks an issue
+  passes before it's labelled `next`; staying neutral; how to write so the analysis gets used.
 - **How the text reads:** `STYLE.md` (house style: voice, weight, numbers, names, dates). It covers our own
   sentences in reader-facing files; quotes stay verbatim.
 - **Why the repo is built this way:** `adr/` (architecture decision records, one per choice, including choices not
   to do something). Read the relevant ones before changing `tools/`, workflows or how `sources/` is stored; add one
   when you weigh options and pick one (template in `adr/README.md`).
-- **Where things stand:** `analysis/decisions.md` (what's being decided, per decision) and `analysis/START.md` (the
-  website's home page). Guides (`analysis/guides/`) walk a new reader through topics in order.
+- **Where things stand:** the topic pages (`analysis/topics/`), `analysis/START.md` (the
+  website's home page) and the open `research` issues on GitHub. Guides (`analysis/guides/`) walk a new reader through topics in order.
 - **Rules by area** are in `.claude/rules/`: `sources.md` (archiving: path conventions, news records),
   `analysis.md` (citations, quotes, how analysis files are laid out, glossary) and `code.md` (tools, workflows,
   site build). Each loads on its own when a session reads files in its folders; skills and reviewers also name

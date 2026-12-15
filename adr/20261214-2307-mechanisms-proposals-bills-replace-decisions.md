@@ -1,8 +1,7 @@
 # Mechanisms, proposals and bills replace decisions and options
 
 Status: accepted (2026-12-14, PR 1 of retiring decisions, #446). Supersedes
-[20261121-2205-research-organized-around-decisions.md](20261121-2205-research-organized-around-decisions.md) once the
-old files are retired; until then both models are in the repo.
+[20261121-2205-research-organized-around-decisions.md](20261121-2205-research-organized-around-decisions.md); the old files were retired in PR 3 of retiring decisions (#450).
 
 ## Context
 Decisions gave research a shape, but they are one-off: each has a due date, a status and an outcome, and `decisions.md` holds

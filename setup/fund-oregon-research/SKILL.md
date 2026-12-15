@@ -1,6 +1,6 @@
 ---
 name: fund-oregon-research
-description: Answer questions about Oregon K-12 school funding (State School Fund, QEM gap, Gov. Kotek's promises and budget, reserves, legislators) from the pietvanzoen/fund-oregon-schools archive, with citations.
+description: Answer questions about Oregon K-12 school funding (State School Fund, QEM gap, Gov. Kotek's record and budget, reserves, legislators) from the pietvanzoen/fund-oregon-schools archive, with citations.
 ---
 
 # Oregon Ed Trail archive

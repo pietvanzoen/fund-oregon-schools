@@ -106,8 +106,8 @@ its data row.
 Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md: "our analysis", never a bare "we".)
 
 Menu and footer (`chrome/`): on phones the three nav links go behind a **Menu** button in the masthead (white tab
-with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Topics,
-Who decides, What's being decided, a divider, then **About this site**. Desktop keeps the three links inline, with no
+with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Guides, Topics,
+Who decides, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
 Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Analysis licensed CC BY 4.0."

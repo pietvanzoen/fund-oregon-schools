@@ -1,36 +1,17 @@
-// Pages built from the decision files, data and lists, through the About page.
+// Pages built from data and lists, through the About page.
 
 import path from "node:path";
-import { esc, STACK } from "../../../assets/html.js";
+import { esc } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
-import { BLOB, CONTACT, REPO } from "../../site.js";
+import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
 
 export function listPages(ctx, pages) {
-  const {
-    about,
-    decisions,
-    decisionsText,
-    manifest,
-    news,
-    options,
-    people,
-    positions,
-    promises,
-    questions,
-    quotes,
-    srcInfo,
-    tables,
-    timeline,
-    today,
-    updates,
-    entities,
-  } = ctx;
+  const { about, manifest, news, people, quotes, srcInfo, tables, timeline, today, updates, entities } = ctx;
   // A Markdown table; cells may hold Markdown and citation tags
-  const mdTable = (head, rows, stack = false) =>
+  const mdTable = (head, rows) =>
     [
-      ...(stack ? [STACK, ""] : []),
       `| ${head.join(" | ")} |`,
       `|${"---|".repeat(head.length)}`,
       ...rows.map(
@@ -44,9 +25,6 @@ export function listPages(ctx, pages) {
             .join(" | ")} |`,
       ),
     ].join("\n");
-  // A people.csv id as a linked name; an organization's name as it is
-  const actor = (a) => (entities[`person:${a}`] ? `[${entities[`person:${a}`].name}](/people/${a}/)` : a);
-
   // One generated page: Markdown through the same rendering as topics, sections as cards
   function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
     const p = new Page(ctx, id, url, title);
@@ -57,150 +35,27 @@ export function listPages(ctx, pages) {
     return p;
   }
 
-  // an open question's answer is what's known so far (adr/20261126-2036-partial-answers-on-open-questions.md);
-  // an answer may name several pages, separated by "; "
-  const answerLinks = (a) =>
-    a
-      .split(/;\s*/)
-      .map((x) => `\`${x}\``)
-      .join(", ");
-  // A closed-set label (option kind, status) as a text pill: the word is the cue, no icon or colour
-  const pill = (t) => `<span class="pill">${esc(t[0].toUpperCase() + t.slice(1))}</span>`;
-  const knownSoFar = (q) => (q.status === "open" && q.answer ? ` · what's known so far: ${answerLinks(q.answer)}` : "");
-
-  function questionRows(qs) {
-    const status = (q) =>
-      q.status === "answered" && q.answer
-        ? `${pill("answered")} ${answerLinks(q.answer)}`
-        : pill(q.status) + knownSoFar(q) + (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : "");
-    return mdTable(
-      ["Question", "Asked by", "Needed by", "Status"],
-      qs.map((q) => [q.question, q.asked_by, q.needed_by || "no date", status(q)]),
-    );
-  }
-
-  // What's being decided: decisions.md, with each "<!-- site: decision <id> -->" replaced by that decision's tables
-  {
-    const optText = Object.fromEntries(options.map((o) => [o.id, o.option]));
-    let n = 0;
-    let text = decisionsText.replace(/<!-- site: decision ([\w-]+) -->\n/g, (_, id) => {
-      const d = decisions[id];
-      if (!d) throw new Error(`decisions.md: no decision ${id} in decisions.csv`);
-      n++;
-      const out = [`**Decided by:** ${d.decided_by} · **Due:** ${d.due} · **Status:** ${pill(d.status)} ${d.source}`];
-      if (d.outcome) out.push("", `**Outcome:** ${d.outcome} ${d.outcome_source}`);
-      out.push(
-        "",
-        "### Baseline and options",
-        "",
-        mdTable(
-          ["", "Option", "Proposed by", "When", "Amount", "Formality", "Source"],
-          options
-            .filter((o) => o.decision === id)
-            .map((o) => [
-              pill(o.kind),
-              o.option,
-              o.proposed_by ? o.proposed_by.split(/;\s*/).map(actor).join(", ") : "—",
-              o.proposed_on || "—",
-              o.amount || "—",
-              o.formality,
-              o.source,
-            ]),
-          true,
-        ),
-      );
-      const ps = positions.filter((r) => r.decision === id).sort((a, b) => a.date.localeCompare(b.date));
-      if (ps.length)
-        out.push(
-          "",
-          "### Who stands where",
-          "",
-          mdTable(
-            ["Who", "When", "On", "Stance", "Venue", "Source"],
-            ps.map((r) => [
-              actor(r.actor),
-              r.date,
-              optText[r.option] || "the decision as a whole",
-              r.stance,
-              r.venue,
-              r.source,
-            ]),
-            true,
-          ),
-        );
-      const qs = questions.filter((q) => q.decision === id);
-      if (qs.length) out.push("", "### Questions", "", questionRows(qs));
-      return `${out.join("\n")}\n`;
-    });
-    if (n !== Object.keys(decisions).length)
-      throw new Error(
-        `decisions.md has ${n} decision markers; decisions.csv has ${Object.keys(decisions).length} rows`,
-      );
-    const standing = questions.filter((q) => !q.decision);
-    text = text.replace(
-      "<!-- site: standing questions -->\n",
-      `${standing.length ? questionRows(standing) : "None yet."}\n`,
-    );
-    listPage(
-      "decisions",
-      "/decisions/",
-      "What's being decided",
-      text,
-      [
-        "analysis/decisions.md",
-        "analysis/decisions.csv",
-        "analysis/options.csv",
-        "analysis/positions.csv",
-        "analysis/questions.csv",
-      ],
-      {
-        seo: "What's being decided on Oregon K-12 funding, 2027-29",
-        wide: true,
-        description:
-          "The Governor's budget, the State School Fund amount, the Education Stability Fund and the cost model: options, who stands where, open questions, each cited.",
-      },
-    );
-  }
-
-  // Questions: answered first, then open by the date the answer is needed
-  {
-    const about = (q) =>
-      q.decision ? `[${decisions[q.decision].decision}](/decisions/#${q.decision})` : "standing research";
-    const answered = questions.filter((q) => q.status === "answered");
-    const open = questions
-      .filter((q) => q.status === "open")
-      .sort((a, b) => (a.needed_by || "9999").localeCompare(b.needed_by || "9999"));
-    listPage(
-      "questions",
-      "/questions/",
-      "Questions",
-      [
-        "What readers have asked, what's still being researched, and what this archive can answer so far. Each question belongs to a [decision](/decisions/) or to " +
-          `standing research. Have a question? Email [${CONTACT}](mailto:${CONTACT}). Askers are described, never named.`,
-        "",
-        "## Answered",
-        "",
-        ...(answered.length
-          ? answered.map((q) => `- **${q.question}** ${about(q)} · ${answerLinks(q.answer)}`)
-          : ["None yet."]),
-        "",
-        "## Open",
-        "",
-        ...open.map(
-          (q) =>
-            `- **${q.question}**  \n  ${about(q)} · asked by ${q.asked_by} · needed by ${q.needed_by || "no date"}` +
-            knownSoFar(q) +
-            (q.issue ? ` · [follow the work](${REPO}/issues/${q.issue})` : ""),
-        ),
-      ].join("\n"),
-      ["analysis/questions.csv"],
-      {
-        seo: "Questions about Oregon K-12 funding",
-        description:
-          "What readers have asked about Oregon's 2027-29 school budget, what this archive can answer so far, and what's still open.",
-      },
-    );
-  }
+  // Retired pages: noindex stubs say where the content went (adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md)
+  const ADR = "adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md";
+  const stub = (id, title, text) => {
+    const p = listPage(id, `/${id}/`, title, `This page has been retired. ${text}`, [ADR], { boxes: false });
+    p.noindex = true;
+  };
+  stub(
+    "decisions",
+    "What's being decided",
+    "Its content moved to the topic pages: [the Governor's budget](/topics/grb-2027-29/), [reserves](/topics/reserves/), [the Quality Education Model](/topics/quality-education-model/) and [the funding formula](/topics/formula/). Each person's stances and proposals are on their page, listed under [Who decides](/who-decides/).",
+  );
+  stub(
+    "questions",
+    "Questions",
+    `Open research questions are now the issues labelled research on [GitHub](${RESEARCH_ISSUES}), and answers go onto the [topic pages](/topics/). Have a question? Email [${CONTACT}](mailto:${CONTACT}).`,
+  );
+  stub(
+    "promises",
+    "Promises tracker",
+    "The Governor's goals and orders are on [Gov. Kotek's page](/people/kotek/) and in [the Governor's budget](/topics/grb-2027-29/) topic, and the SB 141 targets are in [SB 141 accountability](/topics/sb141-accountability/).",
+  );
 
   // The numbers: both charts, reserves, and every figure in the data files
   {
@@ -288,34 +143,6 @@ ${mdTable(
       script: "quotes",
       description:
         "Verbatim, dated and cited statements on K-12 funding from Gov. Tina Kotek, the legislators who write the school budget and state education leaders.",
-    });
-    pages.push(p);
-  }
-
-  // Promises tracker
-  {
-    const p = new Page(ctx, "promises", "/promises/", "Promises tracker");
-    const cell = (t) => p.render(t, "promises.csv").replace(/^<p>|<\/p>\n?$/g, "");
-    p.body =
-      p.render(
-        `Pledges and mandates on school outcomes and funding, and whether money came with them. Ratings follow outcomes
-(what was funded, enacted or voted), not intentions: not yet rated, in the works, stalled, kept, compromise or broken.`,
-        "promises.csv",
-      ) +
-      `<ul class="promises">${promises
-        .map(
-          (r) =>
-            `<li class="box promise-card"><p class="promise">${esc(r.promise)}</p>` +
-            `<p class="who"><strong>${esc(r.who)}</strong> · ${esc(r.date)} · ${esc(r.type)}</p><dl><dt>Money attached</dt><dd>${esc(r.money_attached)}</dd>` +
-            `<dt>Status</dt><dd>${esc(r.status)}</dd><dt>Rating</dt><dd>${esc(r.rating + (r.rated_on ? ` (as of ${r.rated_on})` : ""))}</dd>` +
-            `<dt>Source</dt><dd>${cell(r.source)}</dd></dl></li>`,
-        )
-        .join("")}</ul>`;
-    Object.assign(p, {
-      sourceFile: ["analysis/promises.csv"],
-      seo: "Oregon school goals and mandates tracker",
-      description:
-        "Gov. Kotek's and the state's K-12 goals and mandates (instructional time, SB 141 targets and more), and whether money was attached to each.",
     });
     pages.push(p);
   }
