@@ -14,7 +14,7 @@ how it's shared, and how it could change.
 ## Transparency and neutrality
 
 Everything here is meant to be checked. Every fact links to the document it comes from, and the math behind every
-figure we calculate ourselves is [public on GitHub](https://github.com/pietvanzoen/fund-oregon-schools) for anyone to
+figure we calculate ourselves is [public on GitHub](https://github.com/pietvanzoen/oregon-ed-trail) for anyone to
 review.
 
 We aim to stay neutral. The site sets out the facts as they stand, and anything that is our own analysis is
@@ -54,11 +54,11 @@ points. Campaigns can use it to check facts and build their own materials.
 - **Ask in plain language:** paste this into a new Claude chat, and Claude will set itself up to answer your
   questions from the archive, with sources:
 
-    > Please set me up using https://raw.githubusercontent.com/pietvanzoen/fund-oregon-schools/main/SETUP.md
+    > Please set me up using https://raw.githubusercontent.com/pietvanzoen/oregon-ed-trail/main/SETUP.md
 
 - **Have a question the site doesn't answer?** Email it to
   [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open research questions are listed as
-  [issues on GitHub](https://github.com/pietvanzoen/fund-oregon-schools/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch); we describe who asked, never name them.
+  [issues on GitHub](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch); we describe who asked, never name them.
 - **Found a gap or a mistake?** [Tell us](#spot-a-mistake-or-have-a-source-to-add).
 
 ## Who runs this
@@ -99,12 +99,12 @@ This process is still changing. This is an outline of how it works today.
     - Independent reviews check that quotes are word for word and on the cited page, that no claim says more than
       its source, that the framing is fair to everyone named, and that the text is clear.
     - A maintainer reads and approves every change. The full history of changes is public on
-      [GitHub](https://github.com/pietvanzoen/fund-oregon-schools).
+      [GitHub](https://github.com/pietvanzoen/oregon-ed-trail).
 
 Even with these checks, mistakes can get through. That's why every claim links to its source. If you find one,
 [tell us](#spot-a-mistake-or-have-a-source-to-add).
 
 ## Spot a mistake or have a source to add?
 
-[Open an issue](https://github.com/pietvanzoen/fund-oregon-schools/issues/new) on GitHub, or email
+[Open an issue](https://github.com/pietvanzoen/oregon-ed-trail/issues/new) on GitHub, or email
 [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org).

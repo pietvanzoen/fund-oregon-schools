@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List the search misses research PRs reported, and whether search finds those pages now.
 
-    gh api 'repos/pietvanzoen/fund-oregon-schools/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json
+    gh api 'repos/pietvanzoen/oregon-ed-trail/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json
     python3 tools/search_misses.py /tmp/prs.json > /tmp/misses.csv
 
 A research PR's "Search" section lists each miss as `- miss: `<query>` -> [SRC:...] (<how it was found>)`
