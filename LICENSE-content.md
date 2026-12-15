@@ -20,6 +20,12 @@ analysis remain the work of their authors.
 Code in `tools/`, `site-11ty/`, `.github/` and `.claude/` is under the MIT License in
 [`LICENSE`](LICENSE).
 
+## Illustration: unDraw license
+
+The home page illustration, `site-11ty/src/assets/hero.svg`, is "Back to school offers" by Katerina Limpitsouni from
+[unDraw](https://undraw.co), recoloured to the site's colours and set on an outline of Oregon. It is under the
+[unDraw license](https://undraw.co/license), not CC BY or MIT.
+
 ## Archived sources: not ours to license
 
 Files in `sources/` are copies of documents published by others: mostly Oregon state agencies, the Legislature and
