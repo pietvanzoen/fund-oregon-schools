@@ -46,14 +46,34 @@ class CheckCitations(ArchiveTest):
     def test_people_and_positions(self):
         # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
         # a position's actor is a people.csv id or an organization's name, with a known venue and a date
-        for m in ("doe", "roe"):
+        # any cited member page may hold the area (election results live there too); district labels in text
+        # ("D-District 22 (N/NE Portland)") must match a people.csv row or a member page cited on the line
+        pages = {
+            "doe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "roe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "results": "State Representative, District 27: results\n",
+            "lc": "Republican - District 5 - Lincoln City\n",
+        }
+        for m, txt in pages.items():
             self.write(f"sources/legislature/members/{m}.html", "x")
-            self.write(f"sources/legislature/members/{m}.html.txt", "Democrat - District 22 - N/NE\u200b Portland\n")
+            self.write(f"sources/legislature/members/{m}.html.txt", txt)
+        res, doe = "[SRC:legislature/members/results.html]", "[SRC:legislature/members/doe.html]"
         self.write(
             "analysis/people/people.csv",
-            "id,name,area,source\nkotek,Tina Kotek,Statewide,[NEWS:NEWS-1]\n"
-            "doe,Jane Doe,N/NE Portland,[SRC:legislature/members/doe.html]\n"
-            "roe,Ray Roe,North and Northeast Portland,[SRC:legislature/members/roe.html]\n",
+            "id,name,party,district,area,source\nkotek,Tina Kotek,,,Statewide,[NEWS:NEWS-1]\n"
+            f"doe,Jane Doe,D,22,N/NE Portland,{doe}\n"
+            "roe,Ray Roe,D,22,North and Northeast Portland,[SRC:legislature/members/roe.html]\n"
+            f"poe,Pat Poe,D,27,N/NE Portland,{res} {doe}\n"
+            f"zoe,Zed Zoe,D,27,Nowhere,{res} {doe}\n"
+            "moe,Mo Moe,R,9,Hood & Sandy,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/notes.md",
+            "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.\n"
+            "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].\n"
+            "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.\n"
+            "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.\n"
+            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.\n",
         )
         self.write(
             "analysis/positions.csv",
@@ -69,8 +89,13 @@ class CheckCitations(ArchiveTest):
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
+            "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
+            "analysis/notes.md:4: district label 'D-District 22 (Southeast Portland)'",
+            "analysis/notes.md:5: district label 'R-District 9 (Lincoln City)'",
         ):
             assert msg in out, (msg, out)
+        assert "people.csv:5" not in out and "notes.md:1" not in out and "notes.md:2" not in out, out
+        assert "notes.md:3" not in out, out  # "&" may be written "and" (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out

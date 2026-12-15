@@ -22,8 +22,9 @@ with the topic). With --pr, a warning for each guide step built from a topic fil
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
-exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on the
-legislature/members/ page its row cites. Tags in any *source column are checked.
+exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
+legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
+must match a people.csv row's party, district and area or a legislature/members/ page cited on its line. Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -227,6 +228,7 @@ def main():
         with open(glossary_path, newline="", encoding="utf-8") as fh:
             glossary = {r["term"] for r in csv.DictReader(fh)}
 
+    labels = []  # (where, line, district label match), checked against people.csv after the walk
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
     topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
     for dirpath, _, files in os.walk(ANALYSIS):
@@ -246,6 +248,7 @@ def main():
                     for m in TAG_RE.finditer(line):
                         check_tag(f"{rel}:{n}", m.group(1), m.group(2))
                     markers += [(f"{rel}:{n}", v) for v in VISUAL_MARKER.findall(line)]
+                    labels += [(f"{rel}:{n}", line, m) for m in DISTRICT_LABEL.finditer(line)]
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
@@ -316,7 +319,7 @@ def main():
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    check_people_and_positions(errors)
+    check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
@@ -337,15 +340,39 @@ def model_csv(name):
         return list(csv.DictReader(fh))
 
 
-def check_people_and_positions(errors):
-    """people.csv areas, and positions' actor, venue and date (RESEARCH.md, "The model")."""
-    people = {r["id"] for r in model_csv("people/people.csv")}
-    for n, r in enumerate(model_csv("people/people.csv"), 2):
-        # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh
-        m = re.search(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]", r.get("source") or "")
-        tp = m and r.get("area") and text_path(m.group(1))
-        if tp and r["area"] not in ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()):
-            errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {m.group(1)}")
+MEMBER_PAGE = re.compile(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]")
+DISTRICT_LABEL = re.compile(r"\b([DRI])-District (\d+) \(([^)]+)\)")
+
+
+def member_text(path):
+    tp = text_path(path)
+    return ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()) if tp else ""
+
+
+def amp(s):
+    return s.replace(" & ", " and ")  # STYLE.md, Names: "&" may be written "and"
+
+
+def check_people_and_positions(errors, labels=()):
+    """people.csv areas, district labels in text, and positions' actor, venue and date (RESEARCH.md, "The model")."""
+    rows = model_csv("people/people.csv")
+    people = {r["id"] for r in rows}
+    for n, r in enumerate(rows, 2):
+        # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh.
+        # Any cited members/ page may hold it: election results are filed there too
+        pages = [p for p in MEMBER_PAGE.findall(r.get("source") or "") if text_path(p)]  # no page, no check
+        if r.get("area") and pages and not any(r["area"] in member_text(p) for p in pages):
+            errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
+    areas = {(r.get("party"), r.get("district"), amp(r.get("area") or "")) for r in rows}
+    for where, line, m in labels:
+        party, district, area = m.groups()
+        if (party, district, amp(area)) not in areas and not any(
+            amp(area) in amp(member_text(p)) for p in MEMBER_PAGE.findall(line)
+        ):
+            errors.append(
+                f"{where}: district label {m.group(0)!r} matches no people/people.csv row (party, district, area) "
+                "and no legislature/members/ page cited on the line"
+            )
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if p.get("venue") not in VENUES:
