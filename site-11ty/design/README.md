@@ -117,7 +117,7 @@ paragraph of links, the first one blue; an image paragraph
 in START.md, `![alt](/assets/...)`, becomes an illustration to the right of the text, above it on phones); a
 **Coming up** banner for the next dated row of `timeline.md`; **Start with a guide**, a card per guide with its step
 count, reading time (200 words a minute), description and numbered steps; **Go deeper** as four cards from START.md's
-entry points, with line icons; **What's new** (latest three from `updates.csv`). Search is in the masthead. Text the
+entry points, with line icons, and an All topics link; **What's new** (latest three from `updates.csv`). Search is in the masthead. Text the
 layout needs goes in START.md, cited, never in the template.
 
 Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right of the masthead, after a thin divider
