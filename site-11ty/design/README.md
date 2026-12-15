@@ -75,6 +75,13 @@ the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per 
 10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
 label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
 
+Calendar (`.cal-*`, `kind: calendar`; `adr/20261215-0649-calendar-visuals.md`): lanes with a 132px name column and 1px Line
+borders, months across with Line gridlines. A one-day event is an 11px Deep blue diamond (white fill when tentative) with a
+13px label and a 12px Muted date under it; a span is a 26px Blue bar with white text; an expected span is a 12px hatched bar
+with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
+it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
+dated list (tentative and expected items get a dashed left edge).
+
 ## Link-preview cards
 
 Every indexable page names a 1200x630 PNG in `og:image`, drawn at build time by `src/_includes/og-card.js`

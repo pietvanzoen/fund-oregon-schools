@@ -1,6 +1,7 @@
 // The visual renderers (src/_includes/archive/visuals/), on three-row fixtures with hand-worked figures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { calDate } from "../src/_includes/archive/visuals/calendar.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
 import { notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
@@ -78,5 +79,62 @@ describe("notesBlock", () => {
       notesBlock(false, "Text version", "<p>x</p>"),
       '<details class="viz-fns"><summary>Text version</summary><p>x</p></details>',
     );
+  });
+});
+
+describe("calendar", () => {
+  const ev = (id, event, start, end, status) => ({ id, event, start, end, status, source: `[SRC:t.pdf p.${id}]` });
+  const cal = () => ({
+    dataRows: {
+      "data/c/a": ev("a", "Session", "2027-01-01", "2027-01-31", "set by law"),
+      "data/c/b": ev("b", "Forecast", "2027-01-31", "", "tentative"),
+      "data/c/m": ev("m", "Votes", "2027-02", "", "expected"),
+    },
+    derived: {},
+    entities: {},
+    FILE_ENTITY: {},
+    visuals: {
+      k: {
+        id: "k",
+        kind: "calendar",
+        title: "Cal",
+        from: "2027-01",
+        to: "2027-02",
+        lanes: [
+          { label: "Legislature", events: ["data/c/a", "data/c/m"] },
+          { label: "Forecasts", events: ["data/c/b"] },
+        ],
+        rule: "data/c/b",
+        notes: ["A note [SRC:t.pdf p.n]."],
+      },
+    },
+  });
+  it("places events by day from the first of `from` to the end of `to`", () => {
+    // Jan 1 to Mar 1 is 59 days: Jan 31 is day 30 (50.85%); the session runs Jan 1 to the end of Jan 31, 31 days
+    // (52.54%); a month-only span covers all of February, 28 days (47.46%)
+    const html = visualHtml(cal(), "k", true);
+    assert.match(html, /cal-bar cal-law" style="left:0\.00%;width:52\.54%/);
+    assert.match(html, /cal-pt cal-tentative[^"]*" style="left:50\.85%/);
+    assert.match(html, /cal-bar cal-expected" style="left:52\.54%;width:47\.46%/);
+    assert.match(html, /cal-rule" style="left:50\.85%/);
+  });
+  it("writes a month-only span as months", () => {
+    assert.equal(calDate({ start: "2027-04", end: "2027-05" }), "April to May 2027");
+    assert.equal(calDate({ start: "2026-12", end: "2027-01" }), "December 2026 to January 2027");
+    assert.equal(calDate({ start: "2026-12-01", end: "2027-01-05" }), "Dec. 1, 2026 to Jan. 5, 2027");
+  });
+  it("lists every event by date, saying which are tentative or expected", () => {
+    const list = visualHtml(cal(), "k", true).split('<ol class="cal-list')[1].split("</ol>")[0];
+    const items = [...list.matchAll(/<li[^>]*>(.*?)<\/li>/g)].map((m) =>
+      m[1]
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    assert.deepEqual(items, [
+      "Jan. 1 to Jan. 31, 2027 Legislature Session [SRC:t.pdf p.a]",
+      "Jan. 31, 2027 Forecasts Forecast (tentative date) [SRC:t.pdf p.b]",
+      "February 2027 Legislature Votes (expected) [SRC:t.pdf p.m]",
+    ]);
   });
 });

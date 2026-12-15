@@ -2,8 +2,10 @@
 
 *Following the money behind Oregon's schools.*
 
-A research archive on Oregon K-12 funding (how much the state spends, how it's shared and what it buys), focused on the **2027-29 budget** (Gov. Tina Kotek's
-Recommended Budget and the 2027 Legislature): primary sources, and analysis that cites them claim by claim.
+The sources and analysis behind [Oregon Ed Trail](https://oregonedtrail.org), which has guides and tools to help you
+understand where Oregon's school money comes from, how it's shared, and how it could change. Primary sources are kept
+here untouched, and every claim in the analysis cites them. The current focus is the **2027-29 budget** (Gov. Tina
+Kotek's Recommended Budget and the 2027 Legislature).
 
 **Browse it:** <https://oregonedtrail.org>, a readable website built from this repo.
 
