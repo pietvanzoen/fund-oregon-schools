@@ -15,7 +15,7 @@ mechanisms:
 ---
 # Measures 5 and 50: why school funding is a state decision
 
-Decisions this informs: `decisions.md` (all). Open research: #16, #66, #67.
+Open research: #16, #66, #67.
 
 ## Analysis
 

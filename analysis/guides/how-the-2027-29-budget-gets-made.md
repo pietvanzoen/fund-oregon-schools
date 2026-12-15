@@ -16,8 +16,8 @@ topics:
 As of December 2026, the decision on the 2027-29 State School Fund, the main state money school districts use, is
 between the Governor's proposal (step 2) and the 2027 session (step 3)
 [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1]. This guide follows the fund from the first revenue
-forecast to the money districts receive, in five steps, and says who acts at each one and by when. The amounts and who
-has proposed what are on [What's being decided](decisions.md#ssf-2027-29).
+forecast to the money districts receive, in five steps, and says who acts at each one and by when. The Governor's proposed
+amount is on [The Governor's recommended budget for 2027-29](topics/grb-2027-29.md).
 
 ## 1. Revenue forecasts set what there is to spend {#revenue-forecasts}
 

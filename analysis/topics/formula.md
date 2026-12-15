@@ -16,7 +16,7 @@ mechanisms:
 ---
 # The funding formula: how the State School Fund is shared
 
-Decisions this informs: `decisions.md#formula-2027`. Open research: #17, #18, #19, #25.
+Open research: #17, #18, #19, #25.
 
 ## Analysis
 
