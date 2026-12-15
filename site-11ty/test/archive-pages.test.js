@@ -76,7 +76,7 @@ describe("glossary", () => {
   });
   it("clips a first sentence over 160 characters", () => {
     const d = one({ term: "t", kind: "term", definition: `${"word ".repeat(40)}end.` }).description;
-    assert.ok(d.length <= 161 && d.endsWith("…"), d);
+    assert.ok(d.length <= 160 && d.endsWith("…"), d);
   });
   const topicCtx = {
     entities: {
@@ -91,6 +91,29 @@ describe("glossary", () => {
     assert.ok(box.includes('href="/topics/a/"') && box.includes("What A finds."), box);
     assert.ok(box.split("Also explained in")[1].includes('href="/topics/b/"'), box);
     assert.ok(box.includes('href="/guides/g/"'), box);
+  });
+  it("picks the guide that walks through the main topic", () => {
+    const ctx = { entities: { ...topicCtx.entities, "guide:h": { title: "H", url: "/guides/h/", topics: ["b"] } } };
+    assert.ok(one({ ...qem, definition: "D.", topics: "b" }, ctx).body.includes('href="/guides/h/"'));
+    assert.ok(one({ ...qem, definition: "D.", topics: "a" }, ctx).body.includes('href="/guides/g/"'));
+  });
+  it("caps a long tooltip, doesn't end at a semicolon, and lowercases a common first word", () => {
+    const long = one({ ...qem, tooltip: `${"word ".repeat(40)}end`, definition: "D." }).description;
+    assert.ok(long.length <= 160 && long.endsWith("…"), long);
+    const semi = one({ term: "rate", kind: "term", definition: `Money for schools; ${"y ".repeat(90)}z. Second.` });
+    assert.ok(
+      semi.description.startsWith("Rate: money for schools; y y") && semi.description.endsWith("…"),
+      semi.description,
+    );
+    assert.equal(
+      one({ term: "fund", kind: "term", definition: "State School Fund money. More." }).description,
+      "Fund: State School Fund money. More.",
+    );
+    assert.equal(
+      one({ term: "ADM", full_name: "average daily membership", kind: "acronym", tooltip: "x", definition: "D." })
+        .description,
+      "Average daily membership (ADM): x.",
+    );
   });
   it("shows only the guide when a term has no topics", () => {
     const b = one({ ...qem, definition: "D." }, topicCtx).body;

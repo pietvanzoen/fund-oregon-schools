@@ -101,6 +101,12 @@ page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Te
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
 above the article and the other two below it. A topic without a `summary` shows no In short card.
 
+Term page (`/glossary/<slug>/`, often where a search lands): title, the cited definition, then a **Read more** card
+(`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that
+page's description, the others under "Also explained in", and a line pointing to a guide (the one that walks through
+the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
+Topics, Guides, Charts and diagrams, People, Terms, Other pages.
+
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a
 profile: "The archive has no profile of this person yet. Here's their role and the pages that mention them." (STYLE.md: never a bare "we")

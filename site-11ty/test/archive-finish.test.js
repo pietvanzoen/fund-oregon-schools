@@ -75,7 +75,7 @@ describe("related pages on a term's page", () => {
   it("groups them by kind, topics first, other pages last", () =>
     assert.deepEqual(
       [...aside.matchAll(/<h3 class="side-k">(.*?)<\/h3>/g)].map((m) => m[1]),
-      ["Topics", "Guides", "People", "More"],
+      ["Topics", "Guides", "People", "Other pages"],
     ));
   it("puts each page under its kind", () =>
     assert.match(aside, /People<\/h3><ul class="side-list"><li><a[^>]+href="\/person\/p\/"/));

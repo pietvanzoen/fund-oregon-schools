@@ -17,7 +17,7 @@ const RELATED_KINDS = [
   ["visual:", "Charts and diagrams"],
   ["person:", "People"],
   ["glossary:", "Terms"],
-  ["", "More"],
+  ["", "Other pages"],
 ];
 
 // The topic file's sections as cards; ids stay the same, headings say what each one is

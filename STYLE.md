@@ -97,7 +97,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   - No: "This page looks at the formula." (says nothing a search result can use)
   - Glossary pages are built, not written: the description is the term's name and a colon ("Full name (ACRONYM)" for
     an acronym, since people search the acronym), then its `tooltip`, else its definition's whole first sentences, up to
-    160 characters in all. So a tooltip, and a definition's first sentence, says what the term is.
+    160 characters in all; a first sentence longer than that is cut at a word. So a tooltip, and a definition's first
+    sentence, says what the term is, briefly.
 - **No issue numbers in reader-facing text.** Say what's still to research in plain words, without "(#57)". The
   work is tracked in a research issue, which the footer's "Research in progress" link lists on GitHub (open issues with the
   `research` label). A topic's maintainer note (the paragraph before `## Analysis`, shown at the page foot) may keep issue

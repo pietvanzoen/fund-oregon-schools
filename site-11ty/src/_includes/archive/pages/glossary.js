@@ -11,18 +11,20 @@ const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const stripName = (g, t) =>
   t.replace(new RegExp(`^(${reEsc(g.term)}:\\s*)?(${reEsc(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i"), "");
 // Sentence ends, but not after an abbreviation such as Aug. or e.g.
-const SENTENCE = /(?<!\b(?:e\.g|i\.e|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Gov|Sen|Rep|No|St|[A-Z]))[.;]\s+(?=[A-Z])/;
+const SENTENCE = /(?<!\b(?:e\.g|i\.e|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Gov|Sen|Rep|No|St|[A-Z]))\.\s+(?=[A-Z])/;
 
 // The search snippet (STYLE.md): "<name>: " then the tooltip, else the definition's whole first sentences, 160
-// characters in all. An acronym's name is "Full name (ACRONYM)", the words people search for.
+// characters in all (a first sentence too long for that is cut at a word). An acronym's name is "Full name (ACRONYM)",
+// the words people search for.
 function describe(g) {
-  const head =
-    g.kind === "acronym" && g.full_name ? `${g.full_name} (${g.term})` : g.term[0].toUpperCase() + g.term.slice(1);
+  const name = g.kind === "acronym" && g.full_name ? `${g.full_name} (${g.term})` : g.term;
+  const head = name[0].toUpperCase() + name.slice(1);
   const room = 160 - head.length - 2;
-  let text = stripName(g, g.tooltip || "");
+  const def = plain(g.definition).replace(/\s+/g, " ").trim();
+  let text = clip(stripName(g, g.tooltip || ""), room);
   if (!text) {
     const parts = [];
-    let rest = plain(g.definition).replace(/\s+/g, " ").trim();
+    let rest = def;
     for (let m = rest.match(SENTENCE); ; m = rest.match(SENTENCE)) {
       const s = m ? rest.slice(0, m.index + 1) : rest;
       if ([...parts, s].join(" ").length > room) break;
@@ -30,13 +32,14 @@ function describe(g) {
       if (!m) break;
       rest = rest.slice(m.index + m[0].length);
     }
-    text = parts.join(" ") || clip(plain(g.definition).replace(/\s+/g, " ").trim(), room);
+    text = parts.join(" ") || clip(def, room);
   }
-  text = text.replace(/^(The|An?) /, (w) => w.toLowerCase());
+  // a common word after the colon goes lowercase; a name ("State School Fund", "Oregon's") keeps its capital
+  if (/^[A-Z][a-z]* [a-z]/.test(text) && !text.startsWith("Oregon")) text = text[0].toLowerCase() + text.slice(1);
   return `${head}: ${text}${/[.…]$/.test(text) ? "" : "."}`;
 }
 
-// Below the definition: the topic pages that explain the term (glossary.csv `topics`, main one first), and the first guide
+// Below the definition: the topic pages that explain the term (glossary.csv `topics`, main one first), and a guide
 function readMore(entities, g) {
   const ids = (g.topics || "")
     .split(";")
@@ -46,7 +49,9 @@ function readMore(entities, g) {
     if (!entities[`topic:${t}`]) throw new Error(`glossary.csv: ${g.term}: topic ${t} isn't a topic`);
     return entities[`topic:${t}`];
   });
-  const guide = Object.entries(entities).find(([id]) => id.startsWith("guide:"))?.[1];
+  // the guide that walks through the main topic, else the first guide
+  const guides = Object.entries(entities).filter(([id]) => id.startsWith("guide:"));
+  const guide = (guides.find(([, e]) => ids[0] && (e.topics || []).includes(ids[0])) || guides[0])?.[1];
   if (!topics.length && !guide) return "";
   const [main, ...more] = topics;
   const li = (e) => `<li><a class="with-i" href="${e.url}">${icon("topic")}<span>${esc(e.title)}</span></a></li>`;
