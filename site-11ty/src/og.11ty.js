@@ -9,7 +9,7 @@ export const data = {
     // The home page isn't in archive.pages; the card title matches the page's og:title
     before: (pages, { archive }) => [
       { url: "/", description: archive.home.description },
-      ...pages.map((p) => ({ url: p.url, title: p.seo || p.title, kind: p.cardKind })),
+      ...pages.filter((p) => !p.noindex).map((p) => ({ url: p.url, title: p.seo || p.title, kind: p.cardKind })),
     ],
   },
   // Drawn only in CI (GitHub Actions sets CI), which builds what deploys; about 10 s a build. Preview locally with CI=1

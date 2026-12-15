@@ -17,7 +17,6 @@ const archive = {
   derived: { "ssf.csv": [{ id: "r1", label: "L" }] },
   data: { "t.csv": [{ id: "1", v: "a" }, { v: "no id" }] },
   visuals: [{ id: "v", title: "V" }],
-  decisions: [{ id: "d1", decision: "D" }],
   glossary: [],
   topics: { "a.md": {} },
   guides: { "g.md": {} },
@@ -44,7 +43,6 @@ describe("index", () => {
     assert.deepEqual(Object.keys(d.dataRows), ["data/t/1"]));
   it("keys the other lists by id or path", () => {
     assert.deepEqual(Object.keys(d.news), ["n1"]);
-    assert.deepEqual(Object.keys(d.decisions), ["d1"]);
     assert.deepEqual(Object.keys(d.visuals), ["v"]);
     assert.deepEqual(Object.keys(d.manifest), ["a/x.pdf", "b/y.pdf"]);
     assert.deepEqual([d.topicFiles, d.guideFiles], [["a.md"], ["g.md"]]);

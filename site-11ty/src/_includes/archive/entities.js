@@ -27,15 +27,9 @@ export const TOPIC_GROUPS = {
 };
 // Files with a page of their own that isn't a topic or person: [link text, where it goes]
 export const LINKS = {
-  "decisions.md": ["what's being decided", "/decisions/"],
-  "decisions.csv": ["what's being decided", "/decisions/"],
-  "options.csv": ["what's being decided", "/decisions/"],
-  "positions.csv": ["what's being decided", "/decisions/"],
   "timeline.md": ["timeline", "/timeline/"],
   "START.md": ["start here", "/"],
-  "promises.csv": ["promises tracker", "/promises/"],
   "people/quotes_all.jsonl": ["what they've said", "/quotes/"],
-  "questions.csv": ["questions", "/questions/"],
   "people/people.csv": ["who decides", "/who-decides/"],
   "updates.csv": ["what's new", "/updates/"],
   "about.md": ["about this site", "/about/"],
@@ -48,10 +42,8 @@ export const LINKS = {
 export const PAGE_FILES = {
   "numbers.md": "/numbers/",
   "quotes.md": "/quotes/",
-  "promises.md": "/promises/",
   "sources.md": "/sources/",
   "updates.md": "/updates/",
-  "questions.md": "/questions/",
   "who-decides.md": "/who-decides/",
   "glossary.md": "/glossary/",
 };

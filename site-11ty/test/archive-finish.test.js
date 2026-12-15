@@ -30,6 +30,7 @@ const build = () => {
     page("guide:g", "AAA guide", ["visual:v"]),
     ...["v", "w", "x"].map((id) => page(`visual:${id}`, ctx.visuals[id].title)),
     page("visuals", "Charts and diagrams"),
+    Object.assign(page("retired", "Retired", ["topic:a"]), { noindex: true }),
   ];
   finish(ctx, pages);
   return Object.fromEntries(pages.map((p) => [p.id, p]));
@@ -42,6 +43,8 @@ describe("backlinks", () => {
     assert.deepEqual(ids(pages["topic:b"]), ["topic:a"]);
     assert.deepEqual(ids(pages["topic:a"]), []);
   });
+  it("doesn't list a noindex stub as a related page", () =>
+    assert.ok(!ids(pages["topic:a"]).includes("retired") && !ids(pages["topic:b"]).includes("retired")));
   it("lists every page that shows a visual", () =>
     assert.deepEqual(ids(pages["visual:v"]), ["guide:g", "topic:a", "topic:b"]));
   it("gives a visual on the start page a Start here backlink", () =>

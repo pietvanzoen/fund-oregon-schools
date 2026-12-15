@@ -31,10 +31,10 @@ run of the Action adds one). Then do `fos-lead` step 0 (clone, latest `main`, re
 The digest is a list of leads, not sources: nothing in it is quoted or cited (CLAUDE.md rule 1). Give every item
 one action and a one-line reason:
 
-- **Press release that bears on a decision, a listed mechanism or a topic** (`analysis/decisions.csv`, `analysis/mechanisms.csv`, `RESEARCH.md`): a
+- **Press release that bears on a listed mechanism or a topic** (`analysis/mechanisms.csv`, `RESEARCH.md`): a
   statement on the forecast, the budget, reserves, the State School Fund, PERS or school results by someone in
   `analysis/people/people.csv` or an office that speaks for them. → **Queue** it (step 2). If what it says is a
-  dated position or a promise, also note in the issue step that `analysis/positions.csv` (or `promises.csv`) needs a row from a
+  dated position or a proposal, also note in the issue step that `analysis/positions.csv` (or `proposals.csv`) needs a row from a
   research PR (`fos-lead` "Never": no analysis here).
 - **Press release off topic** (a keyword matched but it isn't about K-12 funding, the budget or results: a tribute,
   a campus policy, a federal health bill). → **Drop**.
@@ -43,7 +43,7 @@ one action and a one-line reason:
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it
   (`grep -rn "<path>" analysis/`) and open or add to an issue: "Re-check <topic> after <document> was revised on
   <date>", with the changed lines quoted from the archived texts.
-- **New hearing** (from "New hearings"): → **Save** if its agenda bears on a decision, a listed mechanism or a topic: list it
+- **New hearing** (from "New hearings"): → **Save** if its agenda bears on a listed mechanism or a topic: list it
   in the digest comment for the maintainer to queue: the MP3 link is only in the Legislature's player (RUNBOOK,
   "Hearing video"). Otherwise → **Drop** ("agenda off topic").
 - **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
@@ -61,7 +61,7 @@ Group the many changes that come from one site-wide edit (the same line changed 
 ## 2. One sources PR
 
 Do `fos-lead` steps 2-3 for every item marked **Queue**, on one branch `claude/sources-<YYYYMMDD>-watch-digest-<N>`
-with one PR titled `Sources: watch digest #<N>`. In each row's `notes`: `Serves: <decision id>`, `Topic: <slug>` (with optional `Mechanisms: <ids>` and `Needed by: <date>`) or
+with one PR titled `Sources: watch digest #<N>`. In each row's `notes`: `Topic: <slug>` (with optional `Mechanisms: <ids>` and `Needed by: <date>`) or
 `standing: <topic>`, then `from: <the press-release page or feed>`. Drop failed vets as `fos-lead` says. Then
 update the PR body as `fos-lead` step 4.1 describes and stop: don't merge.
 

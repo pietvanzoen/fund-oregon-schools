@@ -14,7 +14,7 @@ parent: results
 
 The case against a larger State School Fund for 2027-29 often starts from one comparison: Oregon's school spending
 rose sharply while results didn't. This page checks the spending and staffing numbers in that case against federal
-and state data. Whether money changes results is a separate question, listed on the Questions page; test results are
+and state data. Whether money changes results is a separate question, still open research; test results are
 on the "Results and accountability" page.
 
 ## Analysis
@@ -38,7 +38,7 @@ measure, from district audits, so they don't match the Census figure (below).
 
 A third 2022-23 figure, $17,136 per pupil from the American Institutes for Research's cost study, counts state and
 local money only, so it is another measure again (below). How Oregon's spending per student compares with other
-states is still open research, listed on the Questions page.
+states is still open research.
 
 A rise of about 80% in spending per pupil since 2013 appears in a presentation by Edunomics Lab, a Georgetown
 University research group, filed with the Legislature in 2025. Its chart draws an inflation line, ending near 32% in

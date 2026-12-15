@@ -109,8 +109,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      marker, and a topic's `## Analysis` section, as "Our analysis"; files keep "Analysis:" (#167).
 5. Advocacy documents (`orgs/`, district press materials) are labeled as that group's claims or estimates.
 8\. Prefer structured outputs (CSV/JSONL) alongside readable Markdown. Every CSV row has a `source` column, except
-   `analysis/derived/*.csv`, whose rows name their `inputs`, `analysis/updates.csv`, whose rows name their PR, and
-   `analysis/questions.csv`, whose rows are questions, not facts. In `analysis/positions.csv` a new stance gets a new
+   `analysis/derived/*.csv`, whose rows name their `inputs`, and `analysis/updates.csv`, whose rows name their PR. In `analysis/positions.csv` a new stance gets a new
    row; a wrong row is corrected in place, and the PR says what changed and why. Every row has a `venue`
    (RESEARCH.md, `positions.csv`). Why: `adr/20261201-0646-positions-corrected-in-place.md`.
 10\. **Independent fact-check before a PR is ready.** When a session adds research (new or changed files in
@@ -144,11 +143,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 
 ## Key files
 - `analysis/people/<slug>.md`, `analysis/people/quotes_all.jsonl` — what officials said, dated and cited
-- `analysis/decisions.csv`, `options.csv`, `positions.csv`, `questions.csv` — the decision model (`RESEARCH.md`);
-  `analysis/decisions.md` — where each decision stands, with short cited answers
-- `analysis/people/people.csv` — everyone with a role in a decision (`id` used across the decision files)
-- `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv` — the new model (mechanisms with baselines, proposals with formality, bills); `positions.csv` points at mechanisms (RESEARCH.md, "The new model")
-- `analysis/promises.csv` — pledge tracker (who, what, when, status, rating on outcomes, source)
+- `analysis/mechanisms.csv`, `proposals.csv`, `bills.csv`, `positions.csv` — the model (mechanisms with baselines, proposals with formality, bills, dated stances keyed to mechanisms; `RESEARCH.md`, "The model"). Open questions are research issues on GitHub, not files
+- `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
 - `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each

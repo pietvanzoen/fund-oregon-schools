@@ -1,6 +1,6 @@
 # One icon per meaning, beside its word, and none for judgements
 
-Status: accepted (2026-12-10, PR #407)
+Status: accepted (2026-12-10, PR #407). Option kinds, decision status and the decisions page it mentions were retired in #450 ([20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md)); the rest stands.
 
 ## Context
 A review of the site's icons (Dec 9, 2026) found the calculator icon also marking charts and diagrams, the bookmark

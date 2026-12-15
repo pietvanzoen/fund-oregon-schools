@@ -1,6 +1,6 @@
 # Research is organized around decisions, with questions in a CSV
 
-Status: accepted (2026-11-21). Superseded by [20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) once the old files are retired; until then both apply.
+Status: superseded by [20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) (decisions, options, questions and promises were retired in PR 3 of retiring decisions, #450).
 
 ## Context
 For its first two days the archive was organized around a 277-line `BRIEFING.md`, with open items in

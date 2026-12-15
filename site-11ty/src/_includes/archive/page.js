@@ -261,8 +261,6 @@ export function numberTiles(text) {
 // lists without a kind of their own (numbers, timeline, updates, quotes, about) keep the bookmark
 const PAGE_ICON = {
   glossary: "term",
-  questions: "question",
-  decisions: "decision",
   guides: "guide",
   visuals: "chart",
   who: "person",

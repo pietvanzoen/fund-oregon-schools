@@ -21,10 +21,9 @@ guide step whose dollar amount or percentage isn't on the topic page it links (t
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
-The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,
-every decision has a baseline option, statuses and kinds are known values, and a position's actor is a people.csv id
-or an organization's name. A people.csv area must appear on the legislature/members/ page its row cites.
-questions.csv has no source column; tags in any *source column are checked.
+A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
+exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on the
+legislature/members/ page its row cites. Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -37,8 +36,6 @@ A conditions visual (a rule's conditions) has `groups` of mode all or any (an an
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
 with needed at most total, an optional `note` (label and cite), an `icon` from icons.js, a total that is a data row with a chamber, and no notes.
 A data file with an `id` column needs a unique id on every row.
-
-    python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
                                                                 # must add an updates.csv row with its number
@@ -82,12 +79,8 @@ UPDATE_KINDS = {
 }  # site rows stay off the overview (adr/20261124-2210-whats-new-kinds.md)
 UPDATES = os.path.join(ANALYSIS, "updates.csv")
 NOT_READER_FACING = {"analysis/updates.csv"}  # not shown on the site
-QUESTIONS = os.path.join(ANALYSIS, "questions.csv")
 DATE_RE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
-KINDS = {"baseline", "benchmark", "proposal"}
 VENUES = {"testimony", "letter", "official document", "press release", "remarks", "commentary", "post"}
-DECISION_STATUS = {"open", "decided", "implemented"}
-QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 ICONS = os.path.join(ROOT, "site-11ty", "src", "_includes", "icons.js")  # the site's icon names
@@ -148,13 +141,9 @@ def main():
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
     ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
-    ap.add_argument("--measures", action="store_true", help="print RESEARCH.md's review measures")
     a = ap.parse_args()
     errors, warnings = [], []
     guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
-    if a.measures:
-        return measures()
-
     queue = read_queue()
     qpaths = [r["path"].strip() for r in queue]
     for p in {p for p in qpaths if qpaths.count(p) > 1}:
@@ -291,8 +280,6 @@ def main():
                 continue  # checked above
             elif full == UPDATES:
                 check_updates(rel, errors)
-            elif full == QUESTIONS:
-                continue  # checked with the decision files
             elif dirpath == VISUALS and f.endswith(".json"):
                 try:
                     visuals[f[:-5]] = (rel, json.load(open(full, encoding="utf-8")))
@@ -329,8 +316,7 @@ def main():
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    if os.path.exists(os.path.join(ANALYSIS, "decisions.csv")):
-        check_model(errors)
+    check_people_and_positions(errors)
     check_mechanisms(topic_meta, glossary, errors)
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
@@ -351,12 +337,8 @@ def model_csv(name):
         return list(csv.DictReader(fh))
 
 
-def check_model(errors):
-    """decisions, options, positions and questions refer to each other by id (RESEARCH.md, "The model")."""
-    decisions = model_csv("decisions.csv")
-    ids = {d["id"] for d in decisions}
-    options = model_csv("options.csv")
-    opt_ids = {o["id"] for o in options}
+def check_people_and_positions(errors):
+    """people.csv areas, and positions' actor, venue and date (RESEARCH.md, "The model")."""
     people = {r["id"] for r in model_csv("people/people.csv")}
     for n, r in enumerate(model_csv("people/people.csv"), 2):
         # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh
@@ -364,47 +346,14 @@ def check_model(errors):
         tp = m and r.get("area") and text_path(m.group(1))
         if tp and r["area"] not in ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()):
             errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {m.group(1)}")
-    for n, d in enumerate(decisions, 2):
-        where = f"analysis/decisions.csv:{n}"
-        if d["status"] not in DECISION_STATUS:
-            errors.append(f"{where}: status must be one of {', '.join(sorted(DECISION_STATUS))}")
-        if not DATE_RE.fullmatch(d["due"]):
-            errors.append(f"{where}: due must be YYYY-MM-DD")
-        if d["status"] != "open" and not d["outcome"].strip():
-            errors.append(f"{where}: a {d['status']} decision needs an outcome")
-        for r in filter(None, d["related"].split(";")):
-            if r not in ids:
-                errors.append(f"{where}: related decision {r} isn't in decisions.csv")
-        if not any(o["decision"] == d["id"] and o["kind"] == "baseline" for o in options):
-            errors.append(f"{where}: decision {d['id']} has no baseline option in options.csv")
-    for n, o in enumerate(options, 2):
-        where = f"analysis/options.csv:{n}"
-        if o["decision"] not in ids:
-            errors.append(f"{where}: decision {o['decision']} isn't in decisions.csv")
-        if o["kind"] not in KINDS:
-            errors.append(f"{where}: kind must be one of {', '.join(sorted(KINDS))}")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if p.get("venue") not in VENUES:
             errors.append(f"{where}: venue must be one of {', '.join(sorted(VENUES))}")
-        if p["decision"] not in ids:
-            errors.append(f"{where}: decision {p['decision']} isn't in decisions.csv")
-        if p["option"] and p["option"] not in opt_ids:
-            errors.append(f"{where}: option {p['option']} isn't in options.csv")
         if re.fullmatch(r"[a-z-]+", p["actor"]) and p["actor"] not in people:
             errors.append(f"{where}: actor {p['actor']} isn't an id in people/people.csv")
         if not DATE_RE.fullmatch(p["date"]):
             errors.append(f"{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD")
-    for n, q in enumerate(model_csv("questions.csv"), 2):
-        where = f"analysis/questions.csv:{n}"
-        if q["decision"] and q["decision"] not in ids:
-            errors.append(f"{where}: decision {q['decision']} isn't in decisions.csv")
-        if q["status"] not in QUESTION_STATUS:
-            errors.append(f"{where}: status must be one of {', '.join(sorted(QUESTION_STATUS))}")
-        if q["status"] != "open" and not q["answer"].strip():
-            errors.append(f"{where}: an {q['status']} question needs an answer (a link, or what was found)")
-        if q["needed_by"] and not DATE_RE.fullmatch(q["needed_by"]):
-            errors.append(f"{where}: needed_by must be YYYY-MM-DD")
 
 
 PROPOSAL_FORMALITY = {"bill", "budget", "request", "statement", "post"}
@@ -503,23 +452,6 @@ def check_mechanisms(topic_meta, glossary, errors):
         unknown(where, p.get("mechanisms") or "")
         if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
             errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or bills.csv")
-
-
-def measures():
-    """RESEARCH.md, "How we know it's working": counts for the review at each due date."""
-    qs = model_csv("questions.csv")
-    by = {s: [q for q in qs if q["status"] == s] for s in QUESTION_STATUS}
-    print(f"questions: {len(by['open'])} open, {len(by['answered'])} answered, {len(by['not planned'])} not planned")
-    for d in model_csv("decisions.csv"):
-        if d["status"] != "open":
-            continue
-        kinds = {o["kind"] for o in model_csv("options.csv") if o["decision"] == d["id"]}
-        stances = sum(p["decision"] == d["id"] for p in model_csv("positions.csv"))
-        print(
-            f"{d['id']} (due {d['due']}): baseline {'yes' if 'baseline' in kinds else 'NO'}, "
-            f"proposals {'yes' if 'proposal' in kinds else 'none'}, {stances} stances"
-        )
-    return 0
 
 
 def read_updates():

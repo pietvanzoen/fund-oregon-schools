@@ -7,8 +7,9 @@ Recommended Budget and the 2027 Legislature): primary sources, and analysis that
 
 **Browse it:** <https://oregonedtrail.org>, a readable website built from this repo.
 
-**Start here:** [`analysis/START.md`](analysis/START.md) (the home page) and
-[`analysis/decisions.md`](analysis/decisions.md): what's being decided, the options, who stands where and what's open.
+**Start here:** [`analysis/START.md`](analysis/START.md) (the home page) and the topic pages in
+[`analysis/topics/`](analysis/topics/). Open research is the issues labelled
+[`research`](https://github.com/pietvanzoen/fund-oregon-schools/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch).
 How the research is organized: [`RESEARCH.md`](RESEARCH.md).
 
 **Ask questions with Claude:** paste this into a new Claude chat and it will set you up (see [`SETUP.md`](SETUP.md)):
@@ -23,8 +24,8 @@ documents are archived here from PPS's own URLs, using that archive to find them
 
 ## Layout
 - `sources/`: primary documents, untouched, with provenance in `_manifest.jsonl`; `_queue.csv` is what to fetch.
-- `analysis/`: everything derived from them, every claim cited. The research model (decisions, options, positions,
-  questions, evidence) is in [`RESEARCH.md`](RESEARCH.md).
+- `analysis/`: everything derived from them, every claim cited. The research model (mechanisms, proposals, positions,
+  bills, evidence) is in [`RESEARCH.md`](RESEARCH.md).
 - `site-11ty/`: the website, built with Eleventy from `analysis/` and `sources/`. Preview it with
   `cd site-11ty && npm ci && npx eleventy --serve`; CI runs the same build on every PR and deploys it from `main`.
 - Everything else supports the research: see "How the repo supports the research" at the end of `RESEARCH.md`.
@@ -38,7 +39,7 @@ aren't covered by either. Details: [`LICENSE-content.md`](LICENSE-content.md).
 ```bash
 python3 tools/search.py "State School Fund"
 python3 tools/doc.py 2026_qem_report --grep "current service level"
-python3 tools/linkify.py analysis/decisions.md
+python3 tools/linkify.py analysis/topics/reserves.md
 make check     # what CI's check job runs; `make` lists the other commands
 ```
 

@@ -61,13 +61,11 @@ export function load() {
     data: each("analysis/data", ".csv", csv),
     visuals: Object.values(each("analysis/visuals", ".json", (p) => JSON.parse(read(p)))),
     people,
-    decisions: csv("analysis/decisions.csv"),
     positions: csv("analysis/positions.csv"),
-    options: csv("analysis/options.csv"),
+    proposals: csv("analysis/proposals.csv"),
+    mechanisms: csv("analysis/mechanisms.csv"),
     glossary: csv("analysis/glossary.csv"),
-    questions: csv("analysis/questions.csv"),
     updates: csv("analysis/updates.csv"),
-    promises: csv("analysis/promises.csv"),
     quotes: jsonl("analysis/people/quotes_all.jsonl"),
     topics: each("analysis/topics", ".md", (p) => matter(read(p))), // "<file>.md" -> { data, content }
     guides: each("analysis/guides", ".md", (p) => matter(read(p))),
@@ -80,7 +78,6 @@ export function load() {
     about: matter(read("website/about.md")),
     start: read("analysis/START.md"),
     timeline: read("analysis/timeline.md"),
-    decisionsText: read("analysis/decisions.md"),
     // Date of the last commit touching any of these files or folders, for "Last updated"
     gitDate: (files) => {
       let best = null;

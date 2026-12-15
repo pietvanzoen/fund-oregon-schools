@@ -8,7 +8,7 @@ import { slug, termSlug } from "./format.js";
 import { pageIcon, pageMeta } from "./page.js";
 
 // List pages long enough to need the "On this page" box that topics and guides have
-const LIST_TOC = new Set(["decisions", "sources", "questions", "timeline", "updates"]);
+const LIST_TOC = new Set(["sources", "timeline", "updates"]);
 
 // The topic file's sections as cards; ids stay the same, headings say what each one is
 
@@ -23,7 +23,9 @@ export function finish(ctx, pages) {
   // Backlinks: every page that links to or first-mentions an entity
   const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
   for (const p of pages) p.backlinks = [];
-  for (const p of pages) for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
+  // a noindex stub (a retired page) isn't a related page
+  for (const p of pages)
+    if (!p.noindex) for (const id of p.refs) if (byId[id] && id !== p.id) byId[id].backlinks.push(p);
   // The home page is built last, from START.md, so its visuals are found here
   for (const [, id] of start.matchAll(/<!-- site: visual ([\w-]+) -->/g))
     byId[`visual:${id}`]?.backlinks.push({ id: "home", url: "/", title: "Start here" });

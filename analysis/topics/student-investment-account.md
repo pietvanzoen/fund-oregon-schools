@@ -15,7 +15,7 @@ mechanisms:
 ---
 # The Student Investment Account: what the money funds and what the Oregon Department of Education reports it did
 
-Decisions this informs: standing research (what the money buys). Figures copied from sources: `data/sia_spending.csv`.
+Standing research on what the money buys. Figures copied from sources: `data/sia_spending.csv`.
 Our sums: `derived/sia.csv`. Audits and outside reviews are still to come (#57).
 
 ## Analysis

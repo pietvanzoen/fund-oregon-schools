@@ -9,7 +9,7 @@ New to Oregon school funding? Start with `guides/how-oregon-school-funding-works
 
 Run by Oregon public school parents. [About this site](about.md)
 
-- 🗳️ **What's being decided:** the Governor's budget, the State School Fund amount, reserves and the cost model, with the options on the table → `decisions.md`
+- 🗳️ **The 2027-29 budget:** the Governor's recommended budget, the State School Fund amount and what the Legislature decides next → `topics/grb-2027-29.md`
 - 💰 **How much:** the State School Fund against the state's own estimates of need → `topics/quality-education-model.md`
 - ⚖️ **How it's shared:** the funding formula, its weights and caps → `topics/formula.md`
 - 🎯 **What it buys:** results, outcome targets and accountability → `topics/results.md`
@@ -34,8 +34,6 @@ See `updates.csv`.
 
 ## Reference
 
-- `questions.csv`: what readers have asked, what's answered and what's still open
 - `people/quotes_all.jsonl`: officials' statements, verbatim and dated
-- `promises.csv`: goals and mandates, whether money came with them, and how they've been rated
 - `people/people.csv`: who decides, and their roles
 - `timeline.md`: dates coming up and what has happened
