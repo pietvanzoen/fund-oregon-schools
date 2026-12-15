@@ -1,0 +1,65 @@
+2025-26 Common Core of Data (CCD) Preliminary Directory Files | IES
+
+Skip to main content
+
+DATASET
+
+2025-26 Common Core of Data (CCD) Preliminary Directory Files
+
+Dataset point of contact:
+
+Chen-Su Chen
+
+Study/Program:
+
+CCD - Common Core of Data
+
+Release date:
+
+July 2026
+
+Publication number:
+
+NCES 2026-022
+
+Summary
+
+Data profile information
+
+Summary
+
+add
+
+remove
+
+Summary
+
+On July 14, the National Center for Education Statistics (NCES) released the 2025–26 Common Core of Data (CCD) Preliminary Directory Data Files. These files are a product of the CCD data collection for the 2025–26 school year. Data were submitted by states and jurisdictions in spring 2026 and all district- and school-level data are based on a snapshot date of October 1, 2025. The preliminary directory files include basic identifying information for each public school and local education agency (LEA), including the NCES identification numbers, location and mailing address, and some limited attributes about the school or LEA, such as type, operational status, the lowest and highest grades offered, and whether a school is a charter school. This release provides data users with a timely release of basic information for schools and LEAs.
+
+Online Availability
+
+Browse SY 2025-26 CCD Preliminary School Directory
+
+Browse SY 2025-26 CCD Preliminary LEA Directory
+
+Data profile information
+
+add
+
+remove
+
+Data profile information
+
+Metadata
+Description
+
+Data weighted
+
+No
+
+Data part of a series
+
+No
+
+Data access
+Public-use

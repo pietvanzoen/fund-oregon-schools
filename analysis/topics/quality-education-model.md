@@ -8,10 +8,14 @@ summary: >
   The Quality Education Model is a state commission's estimate of the money schools need to meet the state's quality
   goals. For 2027-29 that is about $16.2 billion of state money, some of it outside the State School Fund.
 group: How much
+order: 3
+mechanisms:
+  - quality-education-model
+  - state-school-fund
 ---
 # The Quality Education Model: the state's estimate of what schools need
 
-Decisions this informs: `decisions.md#ssf-2027-29`, `decisions.md#cost-model-2027`. Figures copied from sources:
+Figures copied from sources:
 `data/qem_gap.csv`, `data/ssf_history.csv`.
 
 ## Analysis
@@ -343,7 +347,7 @@ are on "Spending rose, results fell? Checking the spending and staffing figures"
   the total is adjusted for projected enrollment [SRC:ode/qec/2026_qem_report.pdf p.111].
 - Enrollment in that step is unweighted resident enrollment, which the report puts at 537,748 students in 2024-25 and
   530,225 in 2026-27. Districts are paid on weighted enrollment, the higher of the current or prior year, which
-  cushions a declining district's share but not the statewide total [SRC:ode/qec/2026_qem_report.pdf p.114].
+  cushions a declining district's share but not the statewide total [SRC:ode/qec/2026_qem_report.pdf p.114] [SRC:legislature/ors/ors327.html].
 - Three changes Gov. Tina Kotek directed in 2024 (the 49/51 split, a 10-year rather than 20-year window for
   compensation, and yearly local property tax estimates) added an estimated $515 million to the 2025-27 current
   service level and carry forward into later budgets [SRC:ode/qec/2026_qem_report.pdf p.114]

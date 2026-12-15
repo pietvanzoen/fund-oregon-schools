@@ -1,0 +1,54 @@
+{
+  "id": "budget-calendar-2027",
+  "kind": "calendar",
+  "title": "The 2027 session can run until days before districts' fiscal year starts",
+  "description": "Calendar of the 2027-29 school budget, November 2026 to July 2027: forecasts, the Governor's budget, the session, state estimates and payments.",
+  "subtitle": "Who acts when on the 2027-29 State School Fund.",
+  "from": "2026-11",
+  "to": "2027-07",
+  "lanes": [
+    {
+      "label": "Revenue forecasts",
+      "events": [
+        "data/budget_calendar/forecast-2026-12",
+        "data/budget_calendar/forecast-2027-02",
+        "data/budget_calendar/forecast-2027-05"
+      ]
+    },
+    {
+      "label": "Governor",
+      "events": [
+        "data/budget_calendar/grb-2027-29"
+      ]
+    },
+    {
+      "label": "Legislature",
+      "events": [
+        "data/budget_calendar/session-2027",
+        "data/budget_calendar/fiscal-decisions-2027",
+        "data/budget_calendar/final-votes-2027"
+      ]
+    },
+    {
+      "label": "Education Department",
+      "events": [
+        "data/budget_calendar/ssf-estimates-2027-28",
+        "data/budget_calendar/ssf-first-payment-2027-28"
+      ]
+    },
+    {
+      "label": "School districts",
+      "events": [
+        "data/budget_calendar/fiscal-year-2027-28"
+      ]
+    }
+  ],
+  "rule": "data/budget_calendar/fiscal-year-2027-28",
+  "notes": [
+    "June 27 is day 160, the latest the session can run unless two-thirds of the members of each chamber extend it [SRC:legislature/constitution/oregon-constitution.html] [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].",
+    "The Office of Economic Analysis says its 2027 forecast dates are tentative and may change based on legislative days [SRC:fiscal/oea/2027_forecast-calendar.pdf p.1].",
+    "The months for fiscal decisions and final votes are an Oregon Public Defense Commission explainer's time frames, based on 2025; the 2027 work-session and floor deadlines weren't set as of September 2026 [SRC:reference/2026-09-30_opdc-navigating-2027-session.pdf p.4].",
+    "The estimates are due by the first Monday in March, which is March 1 in 2027 [SRC:legislature/ors/ors327.html].",
+    "Not shown: when district boards adopt their budgets. A board adopts its budget after a public hearing [SRC:legislature/ors/ors294.html], and no archived source gives a date."
+  ]
+}

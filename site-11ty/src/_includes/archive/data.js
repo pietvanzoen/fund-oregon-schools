@@ -28,7 +28,6 @@ export function index(archive) {
     news: Object.fromEntries(archive.news.map((r) => [r.id, r])),
     derived,
     srcInfo,
-    decisions: Object.fromEntries(archive.decisions.map((r) => [r.id, r])),
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,

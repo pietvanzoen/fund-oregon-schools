@@ -1,6 +1,6 @@
 # Words the site gives its own meaning are glossary labels, not linked in running text
 
-Status: accepted (2026-11-24, PR #180)
+Status: accepted (2026-11-24, PR #180). The What's being decided page it mentions was retired in #450 ([20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md)); the labels still hold.
 
 ## Context
 Since #173, the first use of every `glossary.csv` row on a page links to its term page. Three rows are ordinary words

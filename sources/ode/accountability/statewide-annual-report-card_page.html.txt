@@ -83,7 +83,7 @@ Science results by year​
 
 </ode/reports-and-data/taskcomm/Documents/2024%20Oregon%20State%20Test%20Results%20Data%20Visualizations.pdf> 2024 Oregon State Test Results Data Visualizations
 
-Statewide Alternate (Extended) Assessment Participation (posted 9/24/2026​​​​)
+Statewide Alternate (Extended) Assessment Participation (posted 9/24/2026​​​​)​
 
 ​​This report shows the number and percentage of students participating in the state alternate (Extended) assessment, by grade and subject, at state and district levels. Counts less than ten are suppressed.​
 
@@ -306,6 +306,8 @@ Discipline Incidents
 
 Public entities with jurisdiction over public education programs and receiving funds under the Every Student Succeeds Act (ESSA) and/or the Individuals with Disabilities Education Act (IDEA) must report disciplinary incidents resulting in in-school suspension, out-of-school suspension, expulsion, or removal to an interim educational setting to the Discipline Incidents Collection. This collection gathers annual student-level discipline incident data from School Districts, Education Service Districts, Early Intervention/Early Childhood Special Education Programs, and State Operated Programs. These data support statewide monitoring of disciplinary practices and help identify areas where additional review or technical assistance may be needed.
 
+2024-2025 Discipline Media File
+
 2023-2024 Discipline Media File
 
 2022-2023 Discipline Media File
@@ -333,7 +335,9 @@ Restraint and Seclusion
 
 Two state collections support reporting related to restraint and seclusion in public education programs. The Restraint and Seclusion Incidents Collection is a student-level annual collection that reports incidents involving restraint or seclusion. The Seclusion Rooms Collection is an institution-level annual collection that reports the structural and physical requirements of rooms designated for seclusion are met. These collections support compliance with OAR 581-022-2267 and OAR 581-021-0568. The Oregon Department of Education (ODE) uses this data to monitor statewide practices and identify areas where additional review or technical assistance may be needed.
 
-​2023-2024 Restraint/Seclusion Media File
+​2024-2025 Restraint/Seclusion Media File
+
+2023-2024 Restraint/Seclusion Media File
 
 2022-2023 Restraint/Seclusion Media File
 

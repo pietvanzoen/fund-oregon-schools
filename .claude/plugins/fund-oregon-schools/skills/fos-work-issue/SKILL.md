@@ -1,6 +1,6 @@
 ---
 name: fos-work-issue
-description: Work a research issue in the fund-oregon-schools repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
+description: Work a research issue in the oregon-ed-trail repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
 ---
 
 # Work a research issue
@@ -13,7 +13,7 @@ Follow `CLAUDE.md` and `.claude/rules/` throughout (citation formats, quote rule
 work and the review gate; where they differ, `CLAUDE.md` and the rules win.
 
 **Check before touching an issue.** Before changing any issue (labels, a comment, its body, closing it), look for
-an open PR that closes it (`gh api "repos/pietvanzoen/fund-oregon-schools/pulls?state=open"`, bodies containing
+an open PR that closes it (`gh api "repos/pietvanzoen/oregon-ed-trail/pulls?state=open"`, bodies containing
 `Closes #<n>`) and for a `claude/issue-<n>-*` branch (`git ls-remote --heads origin "claude/issue-<n>-*"`) other
 than your own. If either exists, another session owns the issue: leave it alone and say so in your report (a run
 once labelled #97 `needs-human` while another run's PR #108 for it was open).
@@ -21,7 +21,7 @@ once labelled #97 `needs-human` while another run's PR #108 for it was open).
 ## 0. Get access first
 
 Before any `git` or `gh` command, attach the repo with write access: call `add_repo` with owner `pietvanzoen`,
-repo `fund-oregon-schools`, access `push`, and clone where it tells you to. The repo is public, so a plain clone
+repo `oregon-ed-trail`, access `push`, and clone where it tells you to. The repo is public, so a plain clone
 works without this, but every `gh api` call and every push is then refused (HTTP 403, "GitHub access to this
 repository is not enabled for this session"). If there's no `add_repo` tool, check the GitHub connector can
 read the issue before going further; if neither works, stop and say so.
@@ -37,7 +37,7 @@ read the issue before going further; if neither works, stop and say so.
 - If nothing in the queue qualifies, stop: say so in one line and pick nothing. Never fall back to issues that
   aren't in the queue, and never edit the queue's order (only the maintainer does).
 - Mark it as yours before starting: add the `in progress` label
-  (`gh api repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels -f "labels[]=in progress"`). It stays on while
+  (`gh api repos/pietvanzoen/oregon-ed-trail/issues/<n>/labels -f "labels[]=in progress"`). It stays on while
   the PR is open; the issue closes on merge through `Closes #<n>`.
 - If most of its checklist needs a document that doesn't exist yet (the Governor's budget before Dec. 1, the next
   forecast, a session's adopted budget), don't start it: comment with the document and when it's expected, add a
@@ -47,10 +47,10 @@ read the issue before going further; if neither works, stop and say so.
   page behind a login for most of its checklist, or asks for a code change rather than research (that is
   `fos-work-enhancement`'s job, from the Enhancements queue). Add
   `needs-human`, remove `in progress`
-  (`gh api -X DELETE "repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels/in%20progress"`) and pick nothing
+  (`gh api -X DELETE "repos/pietvanzoen/oregon-ed-trail/issues/<n>/labels/in%20progress"`) and pick nothing
   else in that run.
 
-**Check the scope before starting.** The issue must be finishable in one targeted PR: one decision's question, or a
+**Check the scope before starting.** The issue must be finishable in one targeted PR: one question, or a
 few closely related ones, that a reviewer can check in one pass. Scope is the maintainer's call, so if it's broader than
 that, don't guess at a narrower version and don't split it. Instead:
 - comment on the issue with a proposed narrower scope: what you would do, and what you would leave out;
@@ -61,7 +61,7 @@ Moving items that need the maintainer or can't be done here into their own issue
 closes the issue. Follow-up issues you create follow the same one-PR scope.
 
 GitHub access: GraphQL isn't available from these sessions. Use `gh api` with REST routes
-(`repos/pietvanzoen/fund-oregon-schools/...`) or the GitHub connector tools.
+(`repos/pietvanzoen/oregon-ed-trail/...`) or the GitHub connector tools.
 
 ## 2. Get oriented
 
@@ -73,13 +73,20 @@ git checkout main && git pull -q
 git checkout -b claude/issue-<n>-<short-slug>
 ```
 
-Read the issue and its comments, then `RESEARCH.md`, `analysis/decisions.md` and the decision files
-(`decisions.csv`, `options.csv`, `positions.csv`, `questions.csv`). Note the decision the issue serves (its
-`Serves: <id>` line) or that it's `standing` research; if neither is clear, say so in the PR. Then read any topic,
-people or data files the issue names.
+Read the issue and its comments, then `RESEARCH.md` and the model's files (`mechanisms.csv`, `proposals.csv`,
+`bills.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
+research; if neither is clear, say so in the PR. An issue may name `Mechanisms: <ids>` (read their rows in
+`mechanisms.csv`, with their baselines, and the proposals and bills that change them) and `Needed by: <date>`. An
+older issue with a `Serves: <id>` line and no `Topic:` still works: take the topic that decision's subject lives on
+(`page` in `mechanisms.csv` for a related mechanism). Then read any topic, people or data files the issue names.
 
-**Check for overlapping issues.** List the open issues on the same decision or question: search open issue bodies
-for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Stay out of their scope
+**Check for overlapping issues and PRs.** List the open issues on the same topic or question: search open issue bodies
+for the issue's `Topic:`, `Mechanisms:` and legacy `Serves:` values, and titles for its key terms. Then list the open PRs that
+change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
+read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
+same thing again: write only what's new and name their PR in yours, without linking its page (the build fails on a link to
+a page `main` doesn't have; whichever PR merges second adds the link); or, if they cover the issue, take the next free
+one. Stay out of their scope
 rather than half-answering it, and say in the PR which parts belong to them (#85's scope grew in a comment into
 how Student Success Act money is counted, which #91 covers, so the two now overlap).
 
@@ -155,4 +162,4 @@ Read each file when you reach its step, together with the files listed beside it
 - Invent, smooth or stitch together a quote, number or source.
 - Name members of the public; describe them instead.
 - Work on issues labelled `needs-judgement` or `manual`, close an issue other than through `Closes #<n>`, or mark
-  a question `not planned` (only the maintainer does).
+  a research issue as not planned (only the maintainer does).

@@ -7,17 +7,21 @@ description: >
 summary: >
   Measures 5 (1990) and 50 (1997) capped property taxes, so schools' operating money comes mainly from the state. A
   district can add a local option levy, an extra property tax, but levy money above a cap lowers its state grant.
-group: How it's shared
+group: How much
+parent: school-revenue
+mechanisms:
+  - property-tax-limits
+  - local-option-levy
 ---
 # Measures 5 and 50: why school funding is a state decision
 
-Decisions this informs: `decisions.md` (all). Open research: #16, #66, #67.
+Open research: #16, #66, #67.
 
 ## Analysis
 
 Measure 5 (1990) capped school property tax rates [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3] and Measure 50 (1997) capped growth in assessed value [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.3], so
 school operating budgets now depend mainly on the state General Fund and on decisions in Salem; a district can add
-only a local option levy, an extra property tax its voters approve for operating costs [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4], and levy money above a cap lowers the district's State School Fund grant [SRC:legislature/ors/ors327.html] [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9]. That is why the decisions in `decisions.md` are made by the governor and the Legislature.
+only a local option levy, an extra property tax its voters approve for operating costs [SRC:fiscal/dor/2009-06_brief-history-property-taxation.pdf p.4], and levy money above a cap lowers the district's State School Fund grant [SRC:legislature/ors/ors327.html] [SRC:ode/legislation/2018_summary-of-enacted-legislation.pdf p.9]. That is why the main decisions about school money are made by the governor and the Legislature.
 
 ### How the state's share changed
 

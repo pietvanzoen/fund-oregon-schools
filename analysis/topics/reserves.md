@@ -7,6 +7,11 @@ summary: >
   mid-2027. Lawmakers can spend its savings only with a three-fifths vote, plus either an economic condition in the
   constitution or a governor's emergency.
 group: How much
+order: 4
+mechanisms:
+  - education-stability-fund
+  - rainy-day-fund
+  - pers-employer-rates
 ---
 # The Education Stability Fund: Oregon's school reserve
 
@@ -70,6 +75,10 @@ Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-co
 the fund. It suggests a narrower draw is being discussed, though it rests on one social media post with no amount or
 bill. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
+
+Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
+which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
+The archive has no source that says whether paying down districts' pension costs counts.
 
 ### Whether an economic trigger is met
 
@@ -423,8 +432,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 - At a Nov. 6, 2026, press conference Kotek said, as quoted by KATU, "To tap the one-time reserves for this particular
   instance goes against what we are talking about around enrollment-driving state investment", about Portland Public
   Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
-- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators
-  (`decisions.md#grb-2027-29`), don't mention the Education Stability Fund or other reserves
+- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators, don't mention the Education Stability Fund or other reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html]
   [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]

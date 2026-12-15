@@ -26,10 +26,10 @@ Units
 Index 1982-1984=100
 
 Date Range
-1913-01-01 to 2026-10-01
+1913-01-01 to 2026-11-01
 
 Last Updated
-2026-11-10 8:12 AM CST
+2026-12-10 8:03 AM CST
 
 Notes
 <https://www.bls.gov/opub/hom/pdf/cpihom.pdf> Handbook of Methods
@@ -3404,6 +3404,7 @@ VALUE
 #2026-08-01|334.980
 #2026-09-01|336.940
 #2026-10-01|337.511
+#2026-11-01|336.040
 
 Back to Top
 

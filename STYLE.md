@@ -1,6 +1,6 @@
 # House style
 
-How the archive's reader-facing text sounds and looks: `analysis/START.md`, `analysis/decisions.md`,
+How the archive's reader-facing text sounds and looks: `analysis/START.md`,
 `analysis/guides/`, `analysis/topics/`, `analysis/people/` pages and `analysis/timeline.md`. It applies to our own sentences; quotes stay
 verbatim. The rules on citations, sections and quotes are in `.claude/rules/analysis.md`; this file covers wording. Where AP style
 covers something this file doesn't, follow AP. Why these choices: `adr/20261122-1607-house-style.md`.
@@ -96,8 +96,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
     and gives extra weight to some students."
   - No: "This page looks at the formula." (says nothing a search result can use)
 - **No issue numbers in reader-facing text.** Say what's still to research in plain words, without "(#57)". The
-  issue goes in a row in `analysis/questions.csv`, which the site lists on its Questions page with a link to the
-  work. A topic's maintainer note (the paragraph before `## Analysis`, shown at the page foot) may keep issue
+  work is tracked in a research issue, which the footer's "Research in progress" link lists on GitHub (open issues with the
+  `research` label). A topic's maintainer note (the paragraph before `## Analysis`, shown at the page foot) may keep issue
   numbers.
   - Yes: "Still to research: outcomes over time set against funding, and unfunded mandates."
   - No: "Still to research: outcomes over time (#58) and unfunded mandates (#72)."
@@ -177,7 +177,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
 - **Define a term in the text** the first time it appears on a page, in a few plain words: "the fund's current
   service level, the cost of keeping existing programs going". The glossary card opens on hover or tap, but a reader
   shouldn't need it to follow the sentence. Dates, rules and caveats go in the term's glossary row, not the text.
-- **One explanation, one place.** An explanation that repeats across pages (the 2027 session's dates and extension
+- **One explanation, one place.** How a mechanism works, and each of our estimates, is explained on one topic page;
+  other pages give one sentence and link to its heading. A part page gives one sentence of context and links to its
+  overview page rather than explaining it again. A figure a source prints may repeat, with the same citation as on its
+  home page. An explanation that repeats across pages (the 2027 session's dates and extension
   rule) goes in a glossary row, and the text uses the row's term or full name exactly ("the 2027 session"), so the
   site links it on first use. Variants ("the 2027 legislative session") get no card. "The 2027 Legislature" is the
   body that sits in it, not the session, and stays as is.

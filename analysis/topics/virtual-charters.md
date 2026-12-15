@@ -8,6 +8,7 @@ summary: >
   State money for online charter students goes through the districts that sponsor the schools. State law sets a
   minimum share the sponsor must pass on, and each school's contract sets how much the sponsor keeps.
 group: How it's shared
+parent: formula
 ---
 # Online charters: State School Fund money that follows students
 
@@ -220,8 +221,7 @@ Boomer Wright, R-District 9 (Coos Bay), so our analysis takes the sponsor to be 
 
 As of Dec. 1, 2026, no proposal from Gov. Tina Kotek on virtual schools is in the archive. Her 2027-29 recommended
 budget, released that day, names no virtual or online charter item in its education section or summary book
-[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf] (see
-`decisions.md#grb-2027-29`).
+[SRC:gov/budget/2027-29_gb_education.pdf] [SRC:gov/budget/2027-29_grb_building_oregons_future_together.pdf].
 
 ### What moving to an online charter does to other districts' shares
 
@@ -241,7 +241,7 @@ the sponsor's rather than adding to the statewide total. Other districts' shares
 None of these can be sized from the archived documents.
 
 The larger questions are what the money buys: the share sponsors keep (above), what the charters' operators spend it
-on, and outcomes. Those are outside this issue; see open questions.
+on, and outcomes. Those are outside this issue and still open research.
 
 ### Still to find
 
@@ -258,7 +258,7 @@ on, and outcomes. Those are outside this issue; see open questions.
 - A 9-12 weighted count for Fossil Charter School and Paisley School: the High School Success allocations print only
   their sponsor districts' rows (Fossil School District 21J 25.53, Paisley School District 11 43.12), so this would
   have to come from the department. It isn't being pursued, because the check above already covers 18 of the 20
-  charters (`questions.csv`, `virtual-charter-hs-admw`).
+  charters.
 
 ## What the sources say
 

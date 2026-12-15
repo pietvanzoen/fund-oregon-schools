@@ -18,6 +18,17 @@ Investment Account and High School Success revenue is netted out of the funding 
 
 Then, as the issue needs:
 
+- **Which page.** A run on an issue with `Mechanisms:` starts at each mechanism's `page` in `analysis/mechanisms.csv`
+  and extends it, or adds a part under it; a proposal's amount is stated against the mechanism's baseline
+  (`.claude/rules/analysis.md` rule 12). Pages are subjects, not issues: add to the topic page that covers the subject, found on the site's
+  topic list (`site-11ty/_site/topics/index.html` after a build) or by each topic's `group`, `parent` and H1. An
+  overview page covers a whole system (the formula) in short sections; a part page covers one piece of it in depth
+  (online charters) and names the overview in `parent`. Start a new part page only when the subject has its own derive
+  script or its section on the overview would pass about 600 words of analysis; then add a
+  short section on the overview that links to it. Start a new overview page only when no page's H1 covers the subject.
+  Write the detail on the part page first, then update the overview's section in the same PR. Don't explain again what
+  another page explains (`STYLE.md`, "One explanation, one place"): one sentence and a link to its heading. Say in the
+  PR which page you added to, or why a new one was needed. Why: `adr/20261213-2348-overview-and-part-topic-pages.md`.
 - Topic file `analysis/topics/<topic>.md`, laid out as `.claude/rules/analysis.md` rule 4 says: front matter, then
   `## Analysis`, `## What the sources say` and `## Derived figures`. It is published on the website automatically,
   titled by its H1. When the research changes what the page found, update the summary and description in the same
@@ -35,44 +46,43 @@ Then, as the issue needs:
   a derived row; every note, box and arrow is cited; ask the maintainer before leaving out or marking `open` a path
   no source confirms.
 - Quotes in `analysis/people/quotes_all.jsonl` and the person's `analysis/people/<slug>.md`.
-- Pledges in `analysis/promises.csv` (rate on outcomes, not intentions: `rating` and `rated_on`); dates in
-  `analysis/timeline.md`.
-- Decision files (`RESEARCH.md`, "The model"): new options in `options.csv` with their formality; each stance stated
-  on the record as a new row in `positions.csv` (to correct a wrong row, edit it in place and say in the PR what
+- Dates in `analysis/timeline.md`.
+- Model files (`RESEARCH.md`, "The model"): each new proposal on record as a row in `proposals.csv` with its
+  formality and the mechanisms it changes (a bill goes in `bills.csv`); each stance stated
+  on the record as a new row in `positions.csv`, keyed to a mechanism (to correct a wrong row, edit it in place and say in the PR what
   changed and why, as `.claude/rules/analysis.md` rule 8 says; that's a `correction` row in What's new); each new row needs a `venue` and must pass the inclusion rule in `RESEARCH.md`
-  (`positions.csv`); an answered question's `status` and
-  `answer` in `questions.csv`, and its short cited answer in that decision's section of `analysis/decisions.md`.
-  Facts land in a topic, profile or data table first; the decision files cite the same source. For #57 (split
-  before runs stopped splitting), only the last open sub-issue writes the question's answer.
+  (`positions.csv`). An answered question's answer lands in its topic, and the PR says
+  "Closes #<n>". Facts land in a topic, profile or data table first; the model's files cite the same source. For #57
+  (split before runs stopped splitting), only the last open sub-issue writes the question's answer.
 - Swap NEWS citations for SRC ones wherever the new primary document supports the same claim.
-- New questions you hit go in `analysis/questions.csv` as `open` rows (describe the asker; never name a member of
-  the public), not as research you chase in this PR.
+- New questions you hit become research issues (`research` label, a `Topic: <slug>` line, the asker described, never
+  a member of the public named; never `next` or `auto`), not research you chase in this PR.
 - Add a row to `analysis/glossary.csv` for every abbreviation or term of art you use that isn't there yet
   (`.claude/rules/analysis.md` rule 11): cited, with a short `tooltip` for acronyms. `check_citations.py` warns on ones it finds.
-- `analysis/START.md` and `analysis/decisions.md`: change "where it stands" only when the new material changes
+- `analysis/START.md`: change what it says only when the new material changes
   something already there (a figure, a date, a stance), and call it out in the PR. Our own figures go in their own
   sentence, marked "our sum" or "our estimate" with the DER tag, anywhere outside `topics/`.
 - A row in `analysis/updates.csv` (the site's What's new page; the newest three show on the overview), added
   right after you open the PR (step 7), because it needs the PR's number: `date` (today), `text` (what changed,
   in plain words for a parent, one or two sentences; name pages by the title the site shows, their H1, e.g.
-  "What's being decided", not by what they're about: #137's first row named "the current service level page",
+  "The funding formula", not by what they're about: #137's first row named "the current service level page",
   which doesn't exist), `page` (the analysis file readers should open, e.g.
-  `topics/reserves.md`, or `decisions.md#esf-draw-2027-29`), `pr`, `kind` (`correction` if it corrects anything the
+  `topics/reserves.md`), `pr`, `kind` (`correction` if it corrects anything the
   archive said before, else `research` for new findings, documents or figures, else `site` for how pages look, read
   or are found; `site` rows stay off the overview). Append it at the end; the site sorts. CI fails
   a PR that changes reader-facing files (anything in `analysis/` except `updates.csv`, or the news index) without a
   row for its number. The PR description is the maintainers' record; this is for readers. For a PR readers don't need to hear about (a typo, a citation page fix), the maintainer labels it
   `no-update` instead; don't add that label yourself.
 
-**Give an option space in line with its formality** (`RESEARCH.md`, "The model": law, bill, budget line, formal
+**Give a proposal space in line with its formality** (`RESEARCH.md`, "The model": law, bill, budget line, formal
 request, statement, social post). A statement or social post with no amount and no bill gets a sentence in the
-decision's Analysis, not a bullet of its own, and never more space than the stated positions of the people who
+topic's Analysis, not a bullet of its own, and never more space than the stated positions of the people who
 decide (committee chairs, leadership, the Governor). Its own framing goes in its source bullet once, not again in
 the analysis. On #221, review fixes grew one Instagram post about an "initial proposal" into a five-line Analysis
 bullet with a caveat and quotes; the maintainer had it cut to one sentence (#235). If a reviewer's finding on such
 a source asks for more context, answer it with a short clause or a pointer to the source bullet.
 
-Stay within what the issue asks. Note related gaps as `open` rows in `analysis/questions.csv` or as a follow-up
+Stay within what the issue asks. Note related gaps as a follow-up
 issue rather than chasing them.
 
 After changing data or a derive script, run `make derive` and commit what changed in `analysis/derived/`. Then

@@ -49,7 +49,7 @@ step 2 covers how.
 
 The Legislature sets the State School Fund amount in each two-year budget; for 2025-27 it adopted $11.36 billion
 [SRC:fiscal/lfo/2025-07_lab-summary-2025-27.pdf p.1]. The State School Fund's current service level, the amount needed
-to continue existing programs, is the baseline that [What's being decided](decisions.md) compares 2027-29 proposals
+to continue existing programs, is the baseline this archive compares 2027-29 proposals
 against [SRC:gov/press/2024_ssf-csl-proposal.html]. The Department of Administrative Services' 2027-29 figure is
 $12.56 billion, the estimate available when the Quality Education Commission published its 2026 report in August 2026
 [SRC:ode/qec/2026_qem_report.pdf p.1] [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
@@ -70,7 +70,7 @@ estimate of what schools need. Its figures cover other state money as well as th
 current service level leaves that money out [SRC:ode/qec/2026_qem_report.pdf p.100]
 [SRC:ode/qec/2026_qem_report.pdf p.103] [SRC:ode/qec/2026_qem_report.pdf p.117].
 
-Where the 2027-29 amount stands, and who has proposed what: `decisions.md#ssf-2027-29`. Step 3 follows the amount,
+Where the Governor's 2027-29 proposal stands: [The Governor's recommended budget for 2027-29](topics/grb-2027-29.md). Step 3 follows the amount,
 once set, to the districts.
 
 ## 3. How it's shared among districts {#how-its-shared-among-districts}
@@ -84,8 +84,7 @@ The formula weights each district's enrollment, counting some students extra, su
 or learning English [SRC:legislature/ors/ors327.html]. Under current law, the extra weight for special education stops
 at 11% of a district's students unless the Oregon Department of Education approves more
 [SRC:legislature/ors/ors327.html]. The Governor's 2027-29 budget would raise that limit to 12%
-[SRC:gov/budget/2027-29_gb_education.pdf p.2]; [What's being decided](decisions.md#formula-2027) tracks the proposal,
-and [How the State School Fund is shared among districts](topics/formula.md) has the details.
+[SRC:gov/budget/2027-29_gb_education.pdf p.2]. [How the State School Fund is shared among districts](topics/formula.md) has the details.
 
 The diagram works the formula through for one district, Molalla River School District 35 in Clackamas County, with the
 Oregon Department of Education's 2026-27 estimate [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13].
@@ -158,6 +157,6 @@ revenue forecasts to district budgets, with the dates.
 
 ## Where to go next {#where-to-go-next}
 
-- [What's being decided](decisions.md): each decision for 2027-29, its options and where it stands.
+- [The Governor's recommended budget](topics/grb-2027-29.md): what it recommends for schools in 2027-29 and what the Legislature decides next.
 - [Who decides](people/people.csv): the officials and committees with a role in it.
-- [Research in progress](questions.csv#open): what the archive is still looking for.
+- [Research in progress](https://github.com/pietvanzoen/oregon-ed-trail/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch): what the archive is still looking for.

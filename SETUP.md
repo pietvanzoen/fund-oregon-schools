@@ -2,7 +2,7 @@
 
 **For people:** paste this into a new Claude chat (at claude.ai or in the Claude app):
 
-> Please set me up using https://raw.githubusercontent.com/pietvanzoen/fund-oregon-schools/main/SETUP.md
+> Please set me up using https://raw.githubusercontent.com/pietvanzoen/oregon-ed-trail/main/SETUP.md
 
 Claude reads this page and walks you through the rest, one step at a time. It takes about ten minutes.
 
@@ -10,9 +10,9 @@ Claude reads this page and walks you through the rest, one step at a time. It ta
 
 ## Instructions for Claude
 
-The person who sent you this link is probably a parent or volunteer working on Oregon school funding (the 2027-29 state budget, Gov. Tina Kotek and the 2027 Legislature). They're probably not a developer. This page sets them up to ask you questions answered from a public research archive, https://github.com/pietvanzoen/fund-oregon-schools: the Governor's budget documents, Legislature hearing documents and video, Quality Education Commission reports, revenue forecasts, district budgets, and a cited analysis of all of it.
+The person who sent you this link is probably a parent or volunteer working on Oregon school funding (the 2027-29 state budget, Gov. Tina Kotek and the 2027 Legislature). They're probably not a developer. This page sets them up to ask you questions answered from a public research archive, https://github.com/pietvanzoen/oregon-ed-trail: the Governor's budget documents, Legislature hearing documents and video, Quality Education Commission reports, revenue forecasts, district budgets, and a cited analysis of all of it.
 
-When setup is done they'll have a skill, `fund-oregon-research`, on their account. In any new chat they can ask something like "What has Kotek promised about school funding?" and you'll download a copy of the archive into your workspace (about 90 MB, a few seconds; nothing goes on their computer), search it, and answer with links to the documents and video moments you used. You only read the archive and never change it.
+When setup is done they'll have a skill, `fund-oregon-research`, on their account. In any new chat they can ask something like "What has Kotek said about school funding?" and you'll download a copy of the archive into your workspace (about 90 MB, a few seconds; nothing goes on their computer), search it, and answer with links to the documents and video moments you used. You only read the archive and never change it.
 
 Before you start, tell them in two or three sentences what you're about to set up (the above) and ask if they'd like to go ahead.
 
@@ -28,7 +28,7 @@ How to guide them:
 Run this yourself in your workspace:
 
 ```bash
-cd ~ && git clone -q --depth 1 https://github.com/pietvanzoen/fund-oregon-schools.git && cd fund-oregon-schools
+cd ~ && git clone -q --depth 1 https://github.com/pietvanzoen/oregon-ed-trail.git && cd oregon-ed-trail
 git log -1 --format=%cd --date=short
 python3 tools/search.py "State School Fund" -n 3
 ```
@@ -50,18 +50,18 @@ They need a GitHub account. If they don't have one, they can create a free one a
 3. On GitHub's page, sign in if asked and approve access. If GitHub asks which repositories to allow, any choice is fine: the archive is public.
 4. Start a new chat so the connector is picked up, and come back to this setup there (paste the same message again; you'll skip to where they left off).
 
-Check: read `analysis/START.md` from pietvanzoen/fund-oregon-schools through the connector and tell them its first heading.
+Check: read `analysis/START.md` from pietvanzoen/oregon-ed-trail through the connector and tell them its first heading.
 
 Guides: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities and https://support.claude.com/en/articles/10167454-use-the-github-integration
 
 ### Step 3: Install the skill
 
-A skill is a set of instructions you keep on their account and use in every chat when it's relevant. The skill's text is in this repository at `setup/fund-oregon-research/SKILL.md` (https://github.com/pietvanzoen/fund-oregon-schools/blob/main/setup/fund-oregon-research/SKILL.md). Use that file exactly as it is; don't rewrite or summarize it.
+A skill is a set of instructions you keep on their account and use in every chat when it's relevant. The skill's text is in this repository at `setup/fund-oregon-research/SKILL.md` (https://github.com/pietvanzoen/oregon-ed-trail/blob/main/setup/fund-oregon-research/SKILL.md). Use that file exactly as it is; don't rewrite or summarize it.
 
 - If you have a way to offer them the skill to save directly in this chat, use it, with the name and description from the file's frontmatter.
 - Otherwise zip the folder from the clone you made in step 1 and give them `fund-oregon-research.zip` to download:
   ```bash
-  cd ~/fund-oregon-schools/setup && zip -qr ~/fund-oregon-research.zip fund-oregon-research
+  cd ~/oregon-ed-trail/setup && zip -qr ~/fund-oregon-research.zip fund-oregon-research
   ```
   (If you couldn't clone, get the file through the GitHub connector, save it as `fund-oregon-research/SKILL.md`, and zip that folder.) Then walk them through uploading it: in Claude, open **Customize > Skills**, click **+**, then **Create skill**, then **Upload a skill**, and pick the zip. Guide: https://support.claude.com/en/articles/12512198-how-to-create-custom-skills
 
@@ -73,7 +73,7 @@ If skills aren't available to them (for example a work or school account has tur
 
 Tell them setup is finished, and suggest a few first questions:
 
-- "What has Gov. Kotek promised about school funding, in her own words?"
+- "What has Gov. Kotek said about school funding, in her own words?"
 - "How much does the Quality Education Model say schools need, and how far short has the State School Fund been?"
 - "Could the state's reserves cover the gap? What are the arguments against using them?"
 - "Give me three facts with sources I could use in a call to the Governor's office."

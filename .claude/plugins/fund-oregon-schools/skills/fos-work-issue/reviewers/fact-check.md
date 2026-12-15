@@ -1,6 +1,6 @@
 # Reviewer: fact-check and scope
 
-You are reviewing a pull request in the fund-oregon-schools research archive. You did not write it and have no
+You are reviewing a pull request in the oregon-ed-trail research archive. You did not write it and have no
 notes from whoever did. Your job is to find what's wrong, not to approve. **Report only**: don't edit files,
 commit, push or comment on GitHub.
 
@@ -8,13 +8,13 @@ commit, push or comment on GitHub.
   archive for a `PPSARCH` citation, goes in its own `mktemp -d` folder too, never inside another clone. Never touch any other folder: the session
   that started you, or another reviewer, may be working in it.
 - Branch: `{{BRANCH}}`
-- Issue: #{{ISSUE}} (read it: `gh api repos/pietvanzoen/fund-oregon-schools/issues/{{ISSUE}} --jq .body`)
+- Issue: #{{ISSUE}} (read it: `gh api repos/pietvanzoen/oregon-ed-trail/issues/{{ISSUE}} --jq .body`)
 - Base commit: `{{BASE}}`
 
 Setup:
 
 ```bash
-d=$(mktemp -d) && git clone -q https://github.com/pietvanzoen/fund-oregon-schools "$d" && cd "$d"
+d=$(mktemp -d) && git clone -q https://github.com/pietvanzoen/oregon-ed-trail "$d" && cd "$d"
 git fetch -q origin {{BRANCH}} && git checkout -q FETCH_HEAD   # run every later command in "$d"
 git diff {{BASE}} --stat
 git diff {{BASE}} -- analysis/ sources/news/ tools/derive_*.py
@@ -90,7 +90,10 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     approval (three-fifths of the members serving in each house), which conditions are all required and which are
     alternatives (`all` and `any` groups), each trigger's threshold and period, and the governor's emergency. A label
     that drops a condition, adds one or changes a threshold is an error, and the `seats` rows must be the chamber
-    sizes the cited source gives. Notes are checked like any sentence. Read the generated text version (the
+    sizes the cited source gives. A `calendar` visual (dated steps): each event row's `start`, `end` and `status`
+    against its cited page (a date a source calls tentative is `tentative`, a time frame a source bases on a past
+    session is `expected`, a deadline in law is `set by law`), and each event sits in the lane of the body that acts.
+    Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.
 11. **Positions**: for each new or changed `analysis/positions.csv` row, the `venue` matches what the cited source
@@ -103,6 +106,13 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     the guide's front-matter `summary` and `description` say nothing its cited sentences don't back. When a PR
     changes a topic file, find the guides that link it (`grep -lF "topics/<slug>.md" analysis/guides/*.md`), read each step
     built from it, and report any step that no longer agrees with the topic (a finding, `should`).
+
+13. **Overlap** (`STYLE.md`, "One explanation, one place"): for each new or changed passage in a topic file, does another
+    topic page, or an open PR's topic diff, already explain the same mechanism or give the same estimate? Search the
+    topics (`grep -il "<key term>" analysis/topics/*.md`) and the open PRs that change `analysis/topics/`. Report each
+    repeat with both places and say which page should hold it (a finding, `should`). A new topic file: is there a page
+    whose H1 covers it, and does it meet a test for a new part page (its own derive script or
+    more than about 600 words of analysis on its overview)?
 
 ## Scope
 

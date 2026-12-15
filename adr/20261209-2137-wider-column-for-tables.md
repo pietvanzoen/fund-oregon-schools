@@ -1,6 +1,6 @@
 # The page column is 1320px wide, text lines stay at 46rem, and decision tables stack on phones
 
-Status: accepted (2026-12-09, PR #394)
+Status: accepted (2026-12-09, PR #394). The decisions page was retired in #450 ([20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md)); the stacking now applies to the "Positions" and "Proposals" tables on people pages.
 
 ## Context
 Tables inside cards had 660px at every desktop width, because `.wrap` was capped at 1040px and the side column takes

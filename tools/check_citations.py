@@ -21,10 +21,9 @@ guide step whose dollar amount or percentage isn't on the topic page it links (t
 with the topic). With --pr, a warning for each guide step built from a topic file the PR changes while the guide is unchanged.
 analysis/updates.csv (What's new) has its own columns instead of a source: date, text, page, pr, kind
 (research, correction or site).
-The decision files (RESEARCH.md) must agree: every option, position and question names a decision in decisions.csv,
-every decision has a baseline option, statuses and kinds are known values, and a position's actor is a people.csv id
-or an organization's name. A people.csv area must appear on the legislature/members/ page its row cites.
-questions.csv has no source column; tags in any *source column are checked.
+A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
+exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on the
+legislature/members/ page its row cites. Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -36,9 +35,10 @@ cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), a
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
 with needed at most total, an optional `note` (label and cite), an `icon` from icons.js, a total that is a data row with a chamber, and no notes.
+A calendar visual has `from` and `to` months and one to six lanes (labels of at most 24 characters) of events, each a data
+row with `event`, a `start` date (and an `end` for a span; only an `expected` span may give months alone) inside the range and a
+known `status`; its `rule` is one of its one-day events, and its notes are cited.
 A data file with an `id` column needs a unique id on every row.
-
-    python3 tools/check_citations.py --measures  # RESEARCH.md's review measures: questions and decisions
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
                                                                 # must add an updates.csv row with its number
@@ -46,6 +46,7 @@ A data file with an `id` column needs a unique id on every row.
 
 import argparse
 import csv
+import datetime
 import glob
 import json
 import os
@@ -75,6 +76,7 @@ from common import (
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
 UPDATE_COLS = ["date", "text", "page", "pr", "kind"]
+CALENDAR_STATUSES = ("happened", "set by law", "tentative", "expected")  # how a calendar event is drawn
 UPDATE_KINDS = {
     "research",
     "correction",
@@ -82,12 +84,8 @@ UPDATE_KINDS = {
 }  # site rows stay off the overview (adr/20261124-2210-whats-new-kinds.md)
 UPDATES = os.path.join(ANALYSIS, "updates.csv")
 NOT_READER_FACING = {"analysis/updates.csv"}  # not shown on the site
-QUESTIONS = os.path.join(ANALYSIS, "questions.csv")
 DATE_RE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
-KINDS = {"baseline", "benchmark", "proposal"}
 VENUES = {"testimony", "letter", "official document", "press release", "remarks", "commentary", "post"}
-DECISION_STATUS = {"open", "decided", "implemented"}
-QUESTION_STATUS = {"open", "answered", "not planned"}
 ZERO_WIDTH = re.compile("[\u200b-\u200d\ufeff]")
 VISUALS = os.path.join(ANALYSIS, "visuals")
 ICONS = os.path.join(ROOT, "site-11ty", "src", "_includes", "icons.js")  # the site's icon names
@@ -148,13 +146,9 @@ def main():
     ap.add_argument("--pending", action="store_true")
     ap.add_argument("--pr", type=int, help="pull request number: require an updates.csv row for it")
     ap.add_argument("--base", default="origin/main", help="branch the PR merges into, for --pr")
-    ap.add_argument("--measures", action="store_true", help="print RESEARCH.md's review measures")
     a = ap.parse_args()
     errors, warnings = [], []
     guide_steps = {}  # guide path -> {topic: heading of the step that first links it}
-    if a.measures:
-        return measures()
-
     queue = read_queue()
     qpaths = [r["path"].strip() for r in queue]
     for p in {p for p in qpaths if qpaths.count(p) > 1}:
@@ -239,6 +233,7 @@ def main():
             glossary = {r["term"] for r in csv.DictReader(fh)}
 
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
+    topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
     for dirpath, _, files in os.walk(ANALYSIS):
         for f in sorted(files):
             full = os.path.join(dirpath, f)
@@ -259,7 +254,16 @@ def main():
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
-                    check_front_matter(rel, meta, body, {"summary", "description", "group"}, errors, warnings)
+                    check_front_matter(
+                        rel,
+                        meta,
+                        body,
+                        {"summary", "description", "group"},
+                        errors,
+                        warnings,
+                        {"parent", "order", "mechanisms"},
+                    )
+                    topic_meta[f[:-3]] = (rel, meta)
                     if meta.get("group", TOPIC_GROUPS[0]) not in TOPIC_GROUPS:
                         errors.append(f"{rel}: group {meta['group']} isn't one of {'; '.join(TOPIC_GROUPS)}")
                     check_sections(rel, body_lines, news_text, errors, warnings)
@@ -281,8 +285,6 @@ def main():
                 continue  # checked above
             elif full == UPDATES:
                 check_updates(rel, errors)
-            elif full == QUESTIONS:
-                continue  # checked with the decision files
             elif dirpath == VISUALS and f.endswith(".json"):
                 try:
                     visuals[f[:-5]] = (rel, json.load(open(full, encoding="utf-8")))
@@ -315,11 +317,12 @@ def main():
 
     for name, (rel, v) in sorted(visuals.items()):
         check_visual(rel, name, v, data_rows, derived, check_tag, errors)
+    check_topic_parents(topic_meta, errors)
     for where, v in markers:
         if v not in visuals:
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
-    if os.path.exists(os.path.join(ANALYSIS, "decisions.csv")):
-        check_model(errors)
+    check_people_and_positions(errors)
+    check_mechanisms(topic_meta, glossary, errors)
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
@@ -339,12 +342,8 @@ def model_csv(name):
         return list(csv.DictReader(fh))
 
 
-def check_model(errors):
-    """decisions, options, positions and questions refer to each other by id (RESEARCH.md, "The model")."""
-    decisions = model_csv("decisions.csv")
-    ids = {d["id"] for d in decisions}
-    options = model_csv("options.csv")
-    opt_ids = {o["id"] for o in options}
+def check_people_and_positions(errors):
+    """people.csv areas, and positions' actor, venue and date (RESEARCH.md, "The model")."""
     people = {r["id"] for r in model_csv("people/people.csv")}
     for n, r in enumerate(model_csv("people/people.csv"), 2):
         # area is the member page's district label, copied exactly (STYLE.md, Names); catches drift on refresh
@@ -352,64 +351,112 @@ def check_model(errors):
         tp = m and r.get("area") and text_path(m.group(1))
         if tp and r["area"] not in ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()):
             errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {m.group(1)}")
-    for n, d in enumerate(decisions, 2):
-        where = f"analysis/decisions.csv:{n}"
-        if d["status"] not in DECISION_STATUS:
-            errors.append(f"{where}: status must be one of {', '.join(sorted(DECISION_STATUS))}")
-        if not DATE_RE.fullmatch(d["due"]):
-            errors.append(f"{where}: due must be YYYY-MM-DD")
-        if d["status"] != "open" and not d["outcome"].strip():
-            errors.append(f"{where}: a {d['status']} decision needs an outcome")
-        for r in filter(None, d["related"].split(";")):
-            if r not in ids:
-                errors.append(f"{where}: related decision {r} isn't in decisions.csv")
-        if not any(o["decision"] == d["id"] and o["kind"] == "baseline" for o in options):
-            errors.append(f"{where}: decision {d['id']} has no baseline option in options.csv")
-    for n, o in enumerate(options, 2):
-        where = f"analysis/options.csv:{n}"
-        if o["decision"] not in ids:
-            errors.append(f"{where}: decision {o['decision']} isn't in decisions.csv")
-        if o["kind"] not in KINDS:
-            errors.append(f"{where}: kind must be one of {', '.join(sorted(KINDS))}")
     for n, p in enumerate(model_csv("positions.csv"), 2):
         where = f"analysis/positions.csv:{n}"
         if p.get("venue") not in VENUES:
             errors.append(f"{where}: venue must be one of {', '.join(sorted(VENUES))}")
-        if p["decision"] not in ids:
-            errors.append(f"{where}: decision {p['decision']} isn't in decisions.csv")
-        if p["option"] and p["option"] not in opt_ids:
-            errors.append(f"{where}: option {p['option']} isn't in options.csv")
         if re.fullmatch(r"[a-z-]+", p["actor"]) and p["actor"] not in people:
             errors.append(f"{where}: actor {p['actor']} isn't an id in people/people.csv")
         if not DATE_RE.fullmatch(p["date"]):
             errors.append(f"{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD")
-    for n, q in enumerate(model_csv("questions.csv"), 2):
-        where = f"analysis/questions.csv:{n}"
-        if q["decision"] and q["decision"] not in ids:
-            errors.append(f"{where}: decision {q['decision']} isn't in decisions.csv")
-        if q["status"] not in QUESTION_STATUS:
-            errors.append(f"{where}: status must be one of {', '.join(sorted(QUESTION_STATUS))}")
-        if q["status"] != "open" and not q["answer"].strip():
-            errors.append(f"{where}: an {q['status']} question needs an answer (a link, or what was found)")
-        if q["needed_by"] and not DATE_RE.fullmatch(q["needed_by"]):
-            errors.append(f"{where}: needed_by must be YYYY-MM-DD")
 
 
-def measures():
-    """RESEARCH.md, "How we know it's working": counts for the review at each due date."""
-    qs = model_csv("questions.csv")
-    by = {s: [q for q in qs if q["status"] == s] for s in QUESTION_STATUS}
-    print(f"questions: {len(by['open'])} open, {len(by['answered'])} answered, {len(by['not planned'])} not planned")
-    for d in model_csv("decisions.csv"):
-        if d["status"] != "open":
+PROPOSAL_FORMALITY = {"bill", "budget", "request", "statement", "post"}
+
+
+def check_mechanisms(topic_meta, glossary, errors):
+    """mechanisms, proposals, bills and positions point at each other by id (RESEARCH.md, "The model"); topics list the
+    mechanisms they cover in `mechanisms:` front matter."""
+    cols = {
+        "mechanisms.csv": "id name kind legal_basis set_by baseline baseline_row baseline_source term page source",
+        "proposals.csv": "id proposal proposed_by date mechanisms amount formality bill source",
+        "bills.csv": "id session number title sponsors committee status status_date mechanisms source",
+    }
+
+    def read(name):
+        path = os.path.join(ANALYSIS, name)
+        if not os.path.exists(path):
+            return []
+        with open(path, newline="", encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            missing = [c for c in cols[name].split() if c not in (rd.fieldnames or [])]
+            if missing:
+                errors.append(f"analysis/{name}: no {', '.join(missing)} column")
+                return []
+            return list(rd)
+
+    mechs, bills, proposals = read("mechanisms.csv"), read("bills.csv"), read("proposals.csv")
+    # A short row leaves missing cells as None; treat them as empty so the checks report, not crash.
+    for row in (*mechs, *bills, *proposals):
+        for k, v in row.items():
+            if v is None:
+                row[k] = ""
+    data_ids = {}
+
+    def data_row_ids(stem):
+        if stem not in data_ids:
+            path = os.path.join(ANALYSIS, "data", f"{stem}.csv")
+            data_ids[stem] = set()
+            if os.path.exists(path):
+                with open(path, newline="", encoding="utf-8") as f:
+                    data_ids[stem] = {r.get("id") for r in csv.DictReader(f)}
+        return data_ids[stem]
+
+    mech_ids = {m["id"] for m in mechs}
+    listed = {}  # mechanism id -> topics that list it
+    for name, (rel, meta) in topic_meta.items():
+        ms = meta.get("mechanisms", [])
+        if not isinstance(ms, list):
+            errors.append(f"{rel}: mechanisms is a list (`mechanisms:` then `  - id` lines)")
             continue
-        kinds = {o["kind"] for o in model_csv("options.csv") if o["decision"] == d["id"]}
-        stances = sum(p["decision"] == d["id"] for p in model_csv("positions.csv"))
-        print(
-            f"{d['id']} (due {d['due']}): baseline {'yes' if 'baseline' in kinds else 'NO'}, "
-            f"proposals {'yes' if 'proposal' in kinds else 'none'}, {stances} stances"
-        )
-    return 0
+        for m in ms:
+            listed.setdefault(m, set()).add(name)
+            if m not in mech_ids:
+                errors.append(f"{rel}: mechanism {m} isn't in analysis/mechanisms.csv")
+
+    def unknown(where, ids, what="mechanism"):
+        for i in filter(None, ids.split(";")):
+            if i not in mech_ids:
+                errors.append(f"{where}: {what} {i} isn't in analysis/mechanisms.csv")
+
+    for n, m in enumerate(mechs, 2):
+        where = f"analysis/mechanisms.csv:{n}"
+        for col in ("name", "kind", "set_by", "baseline", "baseline_source", "page"):
+            if not (m.get(col) or "").strip():
+                errors.append(f"{where}: no {col}")
+        if m["baseline_source"].strip() and not TAG_RE.search(m["baseline_source"]):
+            errors.append(f"{where}: baseline_source has no citation tag")
+        if m["term"] and m["term"] not in glossary:
+            errors.append(f"{where}: term {m['term']} isn't in analysis/glossary.csv")
+        if m["baseline_row"]:
+            stem, _, row = m["baseline_row"].partition(":")
+            if row not in data_row_ids(stem):
+                errors.append(f"{where}: baseline_row {m['baseline_row']} isn't a row in analysis/data/{stem}.csv")
+        if m["page"] not in topic_meta:
+            errors.append(f"{where}: page {m['page']} isn't a topic (analysis/topics/{m['page']}.md)")
+        elif m["id"] in listed and m["page"] not in listed[m["id"]]:
+            errors.append(f"{where}: page {m['page']} doesn't list {m['id']} in its `mechanisms:`")
+        if m["id"] not in listed:
+            errors.append(f"{where}: no topic lists {m['id']} in its `mechanisms:`")
+    bill_ids = {b["id"] for b in bills}
+    for n, b in enumerate(bills, 2):
+        unknown(f"analysis/bills.csv:{n}", b["mechanisms"])
+    for n, p in enumerate(proposals, 2):
+        where = f"analysis/proposals.csv:{n}"
+        if not any(i.strip() for i in p["mechanisms"].split(";")):
+            errors.append(f"{where}: no mechanisms")
+        unknown(where, p["mechanisms"])
+        if p["formality"] not in PROPOSAL_FORMALITY:
+            errors.append(f"{where}: formality must be one of {', '.join(sorted(PROPOSAL_FORMALITY))}")
+        if p["bill"] and p["bill"] not in bill_ids:
+            errors.append(f"{where}: bill {p['bill']} isn't in analysis/bills.csv")
+    for n, p in enumerate(model_csv("positions.csv"), 2):
+        where = f"analysis/positions.csv:{n}"
+        if not any(i.strip() for i in (p.get("mechanisms") or "").split(";")):
+            errors.append(f"{where}: no mechanisms")
+        unknown(where, p.get("mechanisms") or "")
+        if p.get("about") and p["about"] not in {r["id"] for r in proposals} | bill_ids:
+            errors.append(f"{where}: about {p['about']} isn't an id in proposals.csv or bills.csv")
 
 
 def read_updates():
@@ -735,8 +782,62 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         for gone in ("bars", "panels", "line", "annotation"):
             if gone in v:
                 errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
+    elif v.get("kind") == "calendar":  # adr/20261215-0649-calendar-visuals.md
+        months = (v.get("from") or "", v.get("to") or "")
+        if not all(re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m) for m in months) or months[0] >= months[1]:
+            errors.append(f"{rel}: a calendar needs `from` and `to` months (YYYY-MM), from before to")
+        lanes = v.get("lanes") or []
+        if not 1 <= len(lanes) <= 6:
+            errors.append(f"{rel}: a calendar has one to six lanes (more don't read at 360px)")
+        days = []  # one-day events, which a rule can mark
+        for lane in lanes:
+            label = lane.get("label") or ""
+            if not label or len(label) > 24:
+                errors.append(f"{rel}: lane {label!r} needs a label of at most 24 characters (it sits beside the lane)")
+            if not lane.get("events"):
+                errors.append(f"{rel}: lane {label!r} has no events")
+            for ref in lane.get("events") or []:
+                row = data_rows.get(ref)
+                if row is None:
+                    errors.append(f"{rel}: event {ref} isn't a data row (data/<file>/<id>)")
+                    continue
+                start, end = (row.get("start") or "").strip(), (row.get("end") or "").strip()
+                dated = [d for d in (start, end) if d]
+                if not start or not all(
+                    re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?", d) for d in dated
+                ):
+                    errors.append(f"{rel}: event {ref}: start must be YYYY-MM-DD or YYYY-MM (end too, if it has one)")
+                    dated = []
+                if row.get("status") not in CALENDAR_STATUSES:
+                    errors.append(f"{rel}: event {ref}: status must be one of {', '.join(CALENDAR_STATUSES)}")
+                if not (row.get("event") or "").strip():
+                    errors.append(f"{rel}: event {ref} has no `event` text")
+                if dated and end and len(start) != len(end):
+                    errors.append(
+                        f"{rel}: event {ref}: start and end need the same precision (both days or both months)"
+                    )
+                    dated = []
+                if dated and len(start) == 7 and row.get("status") != "expected":
+                    errors.append(f"{rel}: event {ref}: only an expected span may give months alone; give full dates")
+                for d in dated if len(start) == 10 else []:
+                    try:
+                        datetime.date.fromisoformat(d)
+                    except ValueError:
+                        errors.append(f"{rel}: event {ref}: {d} isn't a real date")
+                        dated = []
+                if dated and end and end < start:
+                    errors.append(f"{rel}: event {ref} ends before it starts")
+                if dated and (start[:7] < months[0] or (end or start)[:7] > months[1]):
+                    errors.append(f"{rel}: event {ref} starts before {months[0]} or ends after {months[1]}")
+                if dated and not end and len(start) == 10:
+                    days.append(ref)
+        if v.get("rule") and v["rule"] not in days:
+            errors.append(
+                f"{rel}: rule {v['rule']} must be a one-day event in a lane (the dashed line across every lane)"
+            )
+        cited += [("note", n) for n in v.get("notes", [])]
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps or conditions")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions or calendar")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:
@@ -845,15 +946,15 @@ def check_summary_length(rel, summary, errors):
         )
 
 
-def check_front_matter(rel, meta, body, required, errors, warnings):
+def check_front_matter(rel, meta, body, required, errors, warnings, optional=frozenset()):
     """Topics and person profiles (.claude/rules/analysis.md rule 4): `summary` ("In short", topics only), `description` (search
     results) and an optional `title` (the browser tab and search results, when the H1 is too long). All uncited;
     the page below backs every sentence."""
     for k in sorted(required - meta.keys()):
         errors.append(f"{rel}: no `{k}` in front matter (.claude/rules/analysis.md rule 4)")
-    for k in sorted(meta.keys() - required - {"title"}):
+    for k in sorted(meta.keys() - required - optional - {"title"}):
         errors.append(
-            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | {'title'}))}"
+            f"{rel}: front matter key {k} isn't used; this file holds only {', '.join(sorted(required | optional | {'title'}))}"
         )
     for k in sorted(meta.keys() & {"summary", "description", "title"}):
         if not isinstance(meta[k], str):
@@ -874,6 +975,28 @@ def check_front_matter(rel, meta, body, required, errors, warnings):
             f"{rel}: page title is {len(title)} characters; search results show about {TITLE_MAX}, so "
             f"{'shorten the `title`' if 'title' in meta else 'add a shorter `title` to the front matter'}"
         )
+
+
+def check_topic_parents(topic_meta, errors):
+    """Overview and part pages (.claude/rules/analysis.md rule 4): a part page's `parent` is an overview page, a topic
+    with no parent of its own, in the same group; only overview pages take an `order` on the topic list."""
+    for rel, meta in topic_meta.values():
+        parent = meta.get("parent")
+        if "order" in meta and not re.fullmatch(r"[1-9]\d*", str(meta["order"])):
+            errors.append(f"{rel}: order {meta['order']} isn't a whole number from 1")
+        if parent is None:
+            continue
+        if not isinstance(parent, str):
+            errors.append(f"{rel}: parent is one topic name (`parent: <topic>`), not a list")
+            continue
+        if "order" in meta:
+            errors.append(f"{rel}: a part page has no `order`; it's listed under its parent by title")
+        if parent not in topic_meta:
+            errors.append(f"{rel}: parent {parent} isn't a topic (analysis/topics/{parent}.md)")
+        elif "parent" in topic_meta[parent][1]:
+            errors.append(f"{rel}: parent {parent} is itself a part page; parts sit under an overview page")
+        elif meta.get("group") != topic_meta[parent][1].get("group"):
+            errors.append(f"{rel}: group {meta.get('group')} isn't its parent's ({topic_meta[parent][1].get('group')})")
 
 
 def check_guide(rel, meta, body, errors, warnings):
