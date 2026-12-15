@@ -1,6 +1,6 @@
 # Dated steps are a `calendar` visual: lanes of events across months, drawn in HTML
 
-Status: accepted (2026-12-15, PR #TBD)
+Status: accepted (2026-12-15, PR #462)
 
 ## Context
 The budget-process guide (#189) tells five steps one after another, but their dates overlap: the Education Department's
