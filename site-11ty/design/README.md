@@ -113,7 +113,7 @@ Contact: hello@oregonedtrail.org with the address shown as text, Research archiv
 with pills, and "Run by Oregon public school parents. Analysis licensed CC BY 4.0."
 
 Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
-paragraph of links, the first one blue, and "Run by Oregon public school parents. About this site"; an image paragraph
+paragraph of links, the first one blue; an image paragraph
 in START.md, `![alt](/assets/...)`, becomes an illustration to the right of the text, above it on phones); a
 **Coming up** banner for the next dated row of `timeline.md`; **Start with a guide**, a card per guide with its step
 count, reading time (200 words a minute), description and numbered steps; **Go deeper** as four cards from START.md's
