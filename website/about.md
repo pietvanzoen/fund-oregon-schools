@@ -5,19 +5,21 @@ description: How the Oregon Ed Trail site works, from archived primary sources a
 
 # About this site
 
-The details of Oregon's school funding are broad and complex. History, politics, economics, and more result in layers of complexity that can be tricky to navigate.
+Oregon's school funding is complicated. Decades of history, politics and economics have built it up in layers, and it
+can be hard to know where to start.
 
-Oregon Ed Trail aims to provide clear and accessible information through guides and tools to help you understand where Oregon's school money comes from, how it's shared, and how it could change. 
+Oregon Ed Trail aims to make it clear. Its guides and tools help you understand where Oregon's school money comes from,
+how it's shared, and how it could change.
 
-## Transparency and Neutrality
+## Transparency and neutrality
 
-My goal is to present this information in as transparent and verifiable way as
-possible. To do this Every fact stated links to the document it comes from. The
-math behind any derived data that we calculate from sources is publicly
-available to review. 
+Everything here is meant to be checked. Every fact links to the document it comes from, and the math behind every
+figure we calculate ourselves is [public on GitHub](https://github.com/pietvanzoen/fund-oregon-schools) for anyone to
+review.
 
-We also aim to provide the Information as neutral as possible by presenting the
-facts as they are now. Any analysis is clearly marked. 
+We aim to stay neutral. The site sets out the facts as they stand, and anything that is our own analysis is
+[labelled as ours](#how-to-use-this-research). It isn't a campaign: it doesn't advocate for anything or offer talking
+points. Campaigns can use it to check facts and build their own materials.
 
 ## What this site is for
 
@@ -30,9 +32,6 @@ facts as they are now. Any analysis is clearly marked.
 - **Show how funding could change.** The [formula calculator](/tools/formula-calculator/) lets you change the formula's
   weights and see each district's share change, at the same total, as our own illustrative calculation. A bill tracker
   is planned, to show how the legislative process works and where each proposed change stands.
-
-It's a guide, not a campaign. It doesn't advocate for anything or offer talking points. Campaigns can use it to check
-facts and build their own materials.
 
 ## For example
 
