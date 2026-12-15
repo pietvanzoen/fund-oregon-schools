@@ -23,8 +23,7 @@ Code in `tools/`, `site-11ty/`, `.github/` and `.claude/` is under the MIT Licen
 ## Illustration: unDraw license
 
 The home page illustration, `site-11ty/src/assets/hero.svg`, is "Back to school offers" by Katerina Limpitsouni from
-[unDraw](https://undraw.co), recoloured to the site's colours and set on an outline of Oregon from the U.S. Census Bureau's cartographic boundary file (public domain, via
-[eric.clst.org](https://eric.clst.org/tech/usgeojson/)). The illustration is under the
+[unDraw](https://undraw.co), recoloured to the site's colours. It is under the
 [unDraw license](https://undraw.co/license), not CC BY or MIT.
 
 ## Archived sources: not ours to license
