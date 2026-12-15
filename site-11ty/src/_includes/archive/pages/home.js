@@ -18,12 +18,11 @@ export function buildHome(ctx) {
       .render(t, "START.md")
       .trim()
       .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
-  const text = start;
-  const [, title] = text.match(/^# (.+)$/m);
+  const [, title] = start.match(/^# (.+)$/m);
   p.title = title.trim();
 
   // Top band: the paragraphs between the title and the first list (the masthead already shows the tagline)
-  const intro = text
+  const intro = start
     .split(/^# .+$/m)[1]
     .split(/^- /m)[0]
     .split(/\n\s*\n/)
@@ -34,8 +33,8 @@ export function buildHome(ctx) {
   const isCta = (t) => /^(\[[^\]]+\]\([^)]+\)\s*·?\s*)+$/.test(t);
   const cta = (t) => {
     let n = 0;
-    return `<p class="cta">${inline(t)
-      .replace(/\s*·\s*/g, "")
+    return `<p class="cta">${inline(t.replace(/\)\s*·\s*\[/g, ") ["))
+      .replace(/>\s+</g, "><")
       .replace(/<a /g, () => `<a class="cta-${n++ ? 2 : 1}" `)}</p>`;
   };
   const art = intro.find((t) => t.startsWith("!["));
@@ -58,7 +57,7 @@ export function buildHome(ctx) {
     : "";
 
   // Go deeper: START.md's four entry points as cards
-  const starts = text
+  const starts = start
     .split(/^- /m)
     .slice(1, 5)
     .map((b) => b.split("\n\n")[0].replace(/\n\s+/g, " ").trim())
@@ -86,13 +85,12 @@ export function buildHome(ctx) {
     .map(([id, g]) => {
       p.card(id, g);
       const steps = [...g.text.matchAll(/^## \d+\. (.+?)(?:\s*\{#[\w-]+\})?$/gm)].map((m) => m[1]);
-      const words = g.text
-        .replace(/\[(SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]|\{#[\w-]+\}/g, "")
-        .match(/[\p{L}\p{N}]+/gu).length;
+      const words =
+        g.text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]|\{#[\w-]+\}/g, "").match(/[\p{L}\p{N}]+/gu)?.length || 0;
       const mins = Math.max(1, Math.round(words / 200));
       return (
-        `<li class="guide-card"><p class="g-kicker">${icon("guide")}Guide · ${steps.length} steps · about ${mins} minute${mins > 1 ? "s" : ""}</p>` +
-        `<a class="g-title" href="${g.url}" data-card="${id}">${esc(g.title)}</a><p class="g-desc">${esc(g.description || "")}</p>` +
+        `<li class="guide-card"><p class="g-kicker">${icon("guide")}Guide · ${steps.length} step${steps.length === 1 ? "" : "s"} · about ${mins} minute${mins > 1 ? "s" : ""}</p>` +
+        `<h3 class="g-title"><a href="${g.url}" data-card="${id}">${esc(g.title)}</a></h3><p class="g-desc">${esc(g.description || "")}</p>` +
         `<ol class="g-steps">${steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></li>`
       );
     });

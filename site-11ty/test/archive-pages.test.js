@@ -229,7 +229,10 @@ describe("home", () => {
   it("lists each guide with its numbered steps and a reading time at 200 words a minute", () => {
     const { html } = withGuide(START);
     assert.match(html, /Guide · 2 steps · about 2 minutes/);
-    assert.match(html, /<a class="g-title" href="\/guides\/g\/"[^>]*>Gee<\/a><p class="g-desc">About gee\.<\/p>/);
+    assert.match(
+      html,
+      /<h3 class="g-title"><a href="\/guides\/g\/"[^>]*>Gee<\/a><\/h3><p class="g-desc">About gee\.<\/p>/,
+    );
     assert.match(html, /<ol class="g-steps"><li>First step<\/li><li>Second&#39;s step<\/li><\/ol>/);
   });
   it("turns a hero paragraph of links into buttons, the first one primary, and an image into the hero's art", () => {

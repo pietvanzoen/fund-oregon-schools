@@ -278,7 +278,7 @@ issues to it in the order they should run, and agents take the first free one.
 
 | Page | Built from | Job |
 |---|---|---|
-| Start here (the home page) | `analysis/START.md` | A landing page with no figures: the budget in brief, what's new, and which page to read next |
+| Start here (the home page) | `analysis/START.md` | A landing page with no figures: the guides first, then the main topics and what's new |
 | Guides (`/guides/`) | `analysis/guides/*.md`, placing each linked topic's `summary` | Walk a new reader through how the parts fit, step by step, each step linked to the topic with its evidence |
 | Topics | `analysis/topics/*.md` | The evidence on one subject |
 | Who decides, and each person's page | `people.csv`, `positions.csv`, `proposals.csv`, `analysis/people/*.md` | Roles, plus each person's dated stances and the proposals they made |
