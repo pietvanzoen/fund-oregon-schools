@@ -1,6 +1,6 @@
 # The repository is called oregon-ed-trail; the plugin keeps its name
 
-Status: accepted (2026-12-15, PR #TBD)
+Status: accepted (2026-12-15, PR #467)
 
 ## Context
 The site became Oregon Ed Trail in November ([20261124-0049-site-name-oregon-ed-trail.md](20261124-0049-site-name-oregon-ed-trail.md)),
