@@ -1,4 +1,4 @@
-"""Shared helpers for the fund-oregon-schools tools (stdlib only)."""
+"""Shared helpers for the oregon-ed-trail tools (stdlib only)."""
 
 import csv
 import json

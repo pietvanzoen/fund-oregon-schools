@@ -9,9 +9,9 @@ Answer from what is in this repository. If the archive doesn't cover something, 
 suggest the source to add (a row in `sources/_queue.csv`). Don't fill gaps from memory.
 
 ## 0. Get the archive
-If you're not already in a clone of pietvanzoen/fund-oregon-schools (`git remote get-url origin`), use
-`~/fund-oregon-schools`: `git -C ~/fund-oregon-schools pull -q` if it exists, otherwise
-`git clone -q --depth 1 https://github.com/pietvanzoen/fund-oregon-schools.git ~/fund-oregon-schools`. Work from
+If you're not already in a clone of pietvanzoen/oregon-ed-trail (`git remote get-url origin`), use
+`~/oregon-ed-trail`: `git -C ~/oregon-ed-trail pull -q` if it exists, otherwise
+`git clone -q --depth 1 https://github.com/pietvanzoen/oregon-ed-trail.git ~/oregon-ed-trail`. Work from
 there. If github.com can't be reached, read the same files through the GitHub connector.
 
 ## 1. Orient
@@ -61,7 +61,7 @@ follow its citation to the page before stating what the source says.
 | A figure tagged `[DER:<topic>/<id>]` | the row in `analysis/derived/<topic>.csv` (method, inputs, assumptions); made by `tools/derive_<topic>.py` |
 | Where does someone stand? | `analysis/positions.csv` (dated stances; say each one's venue: "said at a press conference", "in testimony"), `analysis/people/<id>.md`; recordings under `sources/` (`[VID:...]`) |
 | What could change, and what is on the table? | `analysis/mechanisms.csv` (each baseline), `proposals.csv`, `bills.csv`, then the mechanism's topic page |
-| What's still open? | the open issues labelled `research` (`gh api "repos/pietvanzoen/fund-oregon-schools/issues?labels=research&state=open"`), or the footer's "Research in progress" link |
+| What's still open? | the open issues labelled `research` (`gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=research&state=open"`), or the footer's "Research in progress" link |
 | PPS specifics (closures, PPS budget) | `sources/districts/pps/` first; for what isn't archived yet, the PPS archive (`anthropic-skills:pps-research` / timaelliott/save-our-schools): queue the original from PPS's URL rather than citing `[PPSARCH:...]` |
 | What's coming up? | `analysis/timeline.md` |
 

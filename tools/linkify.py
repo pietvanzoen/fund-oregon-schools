@@ -16,8 +16,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import NEWS_INDEX, TAG_RE, manifest_by_path, parse_src, read_jsonl, read_queue
 
-REPO = "https://github.com/pietvanzoen/fund-oregon-schools/blob/main/sources/"
-DERIVED = "https://github.com/pietvanzoen/fund-oregon-schools/blob/main/analysis/derived/"
+REPO = "https://github.com/pietvanzoen/oregon-ed-trail/blob/main/sources/"
+DERIVED = "https://github.com/pietvanzoen/oregon-ed-trail/blob/main/analysis/derived/"
 PPSARCH = "https://github.com/timaelliott/save-our-schools"
 
 

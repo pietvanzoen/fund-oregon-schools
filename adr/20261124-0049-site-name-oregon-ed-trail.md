@@ -1,6 +1,6 @@
 # The site is called Oregon Ed Trail, at oregonedtrail.org
 
-Status: accepted (2026-11-23, PR #152)
+Status: accepted (2026-11-23, PR #152). The line on the repository name is superseded by [20261215-1757-repo-renamed-oregon-ed-trail.md](20261215-1757-repo-renamed-oregon-ed-trail.md).
 
 ## Context
 The domain fundoregonschools.org reads as a demand ("fund Oregon schools"), which works against an archive meant to
