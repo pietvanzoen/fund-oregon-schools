@@ -43,9 +43,9 @@ class CheckCitations(ArchiveTest):
         subprocess.run(git + ["commit", "-qam", "row"], check=True)
         assert self.run_tool("check_citations.py", "--pr", "7", "--base", "main").returncode == 0
 
-    def test_decision_files(self):
-        # decision files (RESEARCH.md): ids agree across files, a baseline per decision, known statuses.
-        # people.csv area must be on the member page it cites (zero-width spaces ignored); no page, no check
+    def test_people_and_positions(self):
+        # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
+        # a position's actor is a people.csv id or an organization's name, with a known venue and a date
         for m in ("doe", "roe"):
             self.write(f"sources/legislature/members/{m}.html", "x")
             self.write(f"sources/legislature/members/{m}.html.txt", "Democrat - District 22 - N/NE\u200b Portland\n")
@@ -56,51 +56,107 @@ class CheckCitations(ArchiveTest):
             "roe,Ray Roe,North and Northeast Portland,[SRC:legislature/members/roe.html]\n",
         )
         self.write(
-            "analysis/decisions.csv",
-            "id,decision,decided_by,due,status,related,outcome,outcome_source,source\n"
-            "d1,D,Gov,2026-12-01,open,,,,[NEWS:NEWS-1]\nd2,D,Gov,Dec 1,done,zz,,,[NEWS:NEWS-1]\n",
-        )
-        self.write(
-            "analysis/options.csv",
-            "id,decision,kind,option,proposed_by,proposed_on,amount,formality,source\n"
-            "o1,d1,baseline,B,,,,law,[NEWS:NEWS-1]\no2,nope,idea,X,,,,bill,[NEWS:NEWS-1]\n",
-        )
-        self.write(
             "analysis/positions.csv",
-            "decision,option,actor,date,stance,source,venue\nd1,,kotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
-            "d1,o9,lieber,soon,s,[NEWS:NEWS-404],testimony\nd1,,Portland Public Schools,2026,s,[NEWS:NEWS-1],blog\n"
-            "d1,,kotek,2026-11-06,s,[NEWS:NEWS-1],\n",
-        )
-        self.write(
-            "analysis/questions.csv",
-            "id,question,decision,criterion,asked_by,needed_by,status,answer,issue\n"
-            "q1,Q?,d1,c,a parent,2027-01-19,open,,\nq2,Q?,,c,a parent,,answered,,\n",
+            "actor,date,stance,source,venue\nkotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
+            "lieber,soon,s,[NEWS:NEWS-404],testimony\nPortland Public Schools,2026,s,[NEWS:NEWS-1],blog\n"
+            "kotek,2026-11-06,s,[NEWS:NEWS-1],\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for msg in (
-            "decisions.csv:3: status must be",
-            "decisions.csv:3: due must be",
-            "related decision zz",
-            "decision d2 has no baseline",
-            "options.csv:3: decision nope",
-            "options.csv:3: kind must be",
-            "positions.csv:3: option o9",
             "actor lieber isn't an id",
             "positions.csv:3: date must be",
             "unknown NEWS id NEWS-404",
-            "questions.csv:3: an answered question needs an answer",
-            "a done decision needs an outcome",
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
         ):
             assert msg in out, (msg, out)
-        assert "Portland Public Schools" not in out and "questions.csv: no 'source'" not in out, out
+        assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
-        r = self.run_tool("check_citations.py", "--measures")
-        assert "1 open, 1 answered" in r.stdout and "d1 (due 2026-12-01): baseline yes" in r.stdout, r.stdout
-        assert "proposals none, 4 stances" in r.stdout, r.stdout  # line 2 is replaced by line 5
+
+    def test_mechanisms_proposals_bills(self):
+        # mechanisms, proposals and bills (RESEARCH.md, "The model"): ids agree, every mechanism has a cited
+        # baseline and a page that lists it, and topics list only mechanisms that exist
+        def topic(name, mechs):
+            lst = "mechanisms:\n" + "".join(f"  - {m}\n" for m in mechs) if mechs else ""
+            self.write(
+                f"analysis/topics/{name}.md",
+                f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n{lst}---\n# {name}\n\n"
+                "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+            )
+
+        topic("t1", ["m1", "m3", "ghost"])
+        topic("t2", [])
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source\nSSF,State School Fund,acronym,t,d,[NEWS:NEWS-1]\n",
+        )
+        self.write("analysis/data/d.csv", "id,v,source\nr1,1,[NEWS:NEWS-1]\n")
+        self.write("analysis/people/people.csv", "id,name,area,source\nkotek,Tina Kotek,,[NEWS:NEWS-1]\n")
+        head = "id,name,kind,legal_basis,set_by,baseline,baseline_row,baseline_source,term,page,source\n"
+        self.write(
+            "analysis/mechanisms.csv",
+            head + "m1,M one,fund,,Leg,Base.,d:r1,[NEWS:NEWS-1],SSF,t1,[NEWS:NEWS-1]\n"
+            "m1,M dup,fund,,Leg,Base.,,[NEWS:NEWS-1],,t1,[NEWS:NEWS-1]\n"
+            "m2,M two,fund,,Leg,,d:zz,,NOPE,t2,[NEWS:NEWS-1]\n"
+            "m3,M three,fund,,Leg,Base.,,[NEWS:NEWS-404],,t2,[NEWS:NEWS-1]\n"
+            "m4,M four,fund,,Leg,Base.,,[NEWS:NEWS-1],,nope,[NEWS:NEWS-1]\n"
+            "m5,M five,fund,,Leg,Base.,,uncited,,t1,[NEWS:NEWS-1]\n"
+            "m6,M six\n",  # a short row is reported, not a crash
+        )
+        self.write(
+            "analysis/bills.csv",
+            "id,session,number,title,sponsors,committee,status,status_date,mechanisms,source\n"
+            "b1,2026R1,HB 1,T,,,,,m1,[NEWS:NEWS-1]\nb1,2026R1,HB 2,T,,,,,,[NEWS:NEWS-1]\n"
+            "b2,2026R1,HB 3,T,,,,,zz,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/proposals.csv",
+            "id,proposal,proposed_by,date,mechanisms,amount,formality,bill,source\n"
+            "p1,P,kotek,2026-12,m1;m3,$1,bill,b1,[NEWS:NEWS-1]\np1,P,kotek,2026-12,m1,,budget,,[NEWS:NEWS-1]\n"
+            "p2,P,kotek,2026-12,zz,,tweet,b9,[NEWS:NEWS-1]\np3,P,kotek,2026-12,;,,post,,[NEWS:NEWS-1]\n",
+        )
+        self.write(
+            "analysis/positions.csv",
+            "actor,date,stance,source,venue,mechanisms,about\n"
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,p1\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,zz;m1,\n"
+            "kotek,2026-11,s,[NEWS:NEWS-1],remarks,,nope\nkotek,2026-11,s,[NEWS:NEWS-1],remarks,m1,b1\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        for msg in (
+            "mechanisms.csv:3: id 'm1' is empty or used twice",
+            "mechanisms.csv:4: no baseline",
+            "mechanisms.csv:4: no baseline_source",
+            "mechanisms.csv:4: term NOPE isn't in analysis/glossary.csv",
+            "mechanisms.csv:4: baseline_row d:zz isn't a row in analysis/data/d.csv",
+            "mechanisms.csv:4: no topic lists m2",
+            "mechanisms.csv:8: no kind",
+            "positions.csv:4: no mechanisms",
+            "unknown NEWS id NEWS-404",
+            "mechanisms.csv:5: page t2 doesn't list m3 in its `mechanisms:`",
+            "mechanisms.csv:6: page nope isn't a topic",
+            "mechanisms.csv:6: no topic lists m4",
+            "mechanisms.csv:7: baseline_source has no citation tag",
+            "t1.md: mechanism ghost isn't in analysis/mechanisms.csv",
+            "proposals.csv:3: id 'p1' is empty or used twice",
+            "proposals.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "proposals.csv:4: formality must be one of",
+            "proposals.csv:4: bill b9 isn't in analysis/bills.csv",
+            "proposals.csv:5: no mechanisms",
+            "bills.csv:3: id 'b1' is empty or used twice",
+            "bills.csv:4: mechanism zz isn't in analysis/mechanisms.csv",
+            "positions.csv:3: mechanism zz isn't in analysis/mechanisms.csv",
+            "positions.csv:4: about nope isn't an id in proposals.csv or bills.csv",
+        ):
+            assert msg in out, (msg, out)
+        assert "mechanisms.csv:2:" not in out and "positions.csv:2:" not in out and "positions.csv:5:" not in out, out
+        assert "bills.csv:2:" not in out and "proposals.csv:2:" not in out, out
+        self.write("analysis/bills.csv", "id,number,source\n")  # a header with no rows still needs its columns
+        out = self.run_tool("check_citations.py").stdout
+        assert (
+            "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
+        ), out
 
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
@@ -116,6 +172,33 @@ class CheckCitations(ArchiveTest):
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0 and r.stdout.count("glossary.csv") == 2, r.stdout
         assert "QEM isn't in" in r.stdout and "ADMr isn't in" in r.stdout, r.stdout
+
+    def test_topic_parents(self):
+        # a part page names its overview page in `parent`; overviews may set an `order` on the topic list
+        def topic(name, extra):
+            self.write(
+                f"analysis/topics/{name}.md",
+                f"---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\n{extra}---\n# {name}\n\n"
+                "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+            )
+
+        topic("over", "group: How much\norder: 1\n")
+        topic("part", "group: How much\nparent: over\n")
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        topic("deep", "group: How much\nparent: part\n")
+        topic("lost", "group: How much\nparent: nope\n")
+        topic("moved", "group: What it buys\nparent: over\n")
+        topic("ordered", "group: How much\nparent: over\norder: 2\n")
+        topic("words", "group: How much\norder: first\n")
+        topic("listed", "group: How much\nparent:\n  - over\n")
+        out = self.run_tool("check_citations.py").stdout
+        assert "deep.md: parent part is itself a part page" in out, out
+        assert "lost.md: parent nope isn't a topic" in out, out
+        assert "moved.md: group What it buys isn't its parent's (How much)" in out, out
+        assert "ordered.md: a part page has no `order`" in out, out
+        assert "words.md: order first isn't a whole number from 1" in out, out
+        assert "listed.md: parent is one topic name" in out, out
 
     def test_derived_figures(self):
         # derived figures, DER tags, topic sections, the "our sum" rule outside topics/ and the number warning

@@ -5,6 +5,6 @@ export const data = { permalink: "/404.html", eleventyExcludeFromCollections: tr
 
 export function render() {
   const body = `<p>There's no page at this address. It may have moved, or the link may have a typo.</p>
-<p>Try the <a href="/">home page</a>, the <a href="/topics/">topic list</a>, <a href="/decisions/">what's being decided</a> or <a href="/search/">search</a>.</p>`;
+<p>Try the <a href="/">home page</a>, the <a href="/topics/">topic list</a>, <a href="/who-decides/">who decides</a> or <a href="/search/">search</a>.</p>`;
   return layout({ title: "Page not found", body, cards: {}, noindex: true });
 }

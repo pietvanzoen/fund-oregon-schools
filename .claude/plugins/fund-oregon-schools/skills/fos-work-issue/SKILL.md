@@ -50,7 +50,7 @@ read the issue before going further; if neither works, stop and say so.
   (`gh api -X DELETE "repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels/in%20progress"`) and pick nothing
   else in that run.
 
-**Check the scope before starting.** The issue must be finishable in one targeted PR: one decision's question, or a
+**Check the scope before starting.** The issue must be finishable in one targeted PR: one question, or a
 few closely related ones, that a reviewer can check in one pass. Scope is the maintainer's call, so if it's broader than
 that, don't guess at a narrower version and don't split it. Instead:
 - comment on the issue with a proposed narrower scope: what you would do, and what you would leave out;
@@ -73,13 +73,20 @@ git checkout main && git pull -q
 git checkout -b claude/issue-<n>-<short-slug>
 ```
 
-Read the issue and its comments, then `RESEARCH.md`, `analysis/decisions.md` and the decision files
-(`decisions.csv`, `options.csv`, `positions.csv`, `questions.csv`). Note the decision the issue serves (its
-`Serves: <id>` line) or that it's `standing` research; if neither is clear, say so in the PR. Then read any topic,
-people or data files the issue names.
+Read the issue and its comments, then `RESEARCH.md` and the model's files (`mechanisms.csv`, `proposals.csv`,
+`bills.csv`, `positions.csv`). Note the topic the issue names (its `Topic: <slug>` line) or that it's `standing`
+research; if neither is clear, say so in the PR. An issue may name `Mechanisms: <ids>` (read their rows in
+`mechanisms.csv`, with their baselines, and the proposals and bills that change them) and `Needed by: <date>`. An
+older issue with a `Serves: <id>` line and no `Topic:` still works: take the topic that decision's subject lives on
+(`page` in `mechanisms.csv` for a related mechanism). Then read any topic, people or data files the issue names.
 
-**Check for overlapping issues.** List the open issues on the same decision or question: search open issue bodies
-for the issue's `Serves:` ids and `Answers question:` ids, and titles for its key terms. Stay out of their scope
+**Check for overlapping issues and PRs.** List the open issues on the same topic or question: search open issue bodies
+for the issue's `Topic:`, `Mechanisms:` and legacy `Serves:` values, and titles for its key terms. Then list the open PRs that
+change `analysis/topics/` (`gh api "repos/<owner>/<repo>/pulls?state=open&per_page=50"`, then each one's `/files`) and
+read the topic diffs of any on the same subject: their pages aren't on `main` yet. Build on them rather than explain the
+same thing again: write only what's new and name their PR in yours, without linking its page (the build fails on a link to
+a page `main` doesn't have; whichever PR merges second adds the link); or, if they cover the issue, take the next free
+one. Stay out of their scope
 rather than half-answering it, and say in the PR which parts belong to them (#85's scope grew in a comment into
 how Student Success Act money is counted, which #91 covers, so the two now overlap).
 
@@ -155,4 +162,4 @@ Read each file when you reach its step, together with the files listed beside it
 - Invent, smooth or stitch together a quote, number or source.
 - Name members of the public; describe them instead.
 - Work on issues labelled `needs-judgement` or `manual`, close an issue other than through `Closes #<n>`, or mark
-  a question `not planned` (only the maintainer does).
+  a research issue as not planned (only the maintainer does).

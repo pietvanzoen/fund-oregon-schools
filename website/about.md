@@ -5,15 +5,15 @@ description: How the Oregon Ed Trail site works, from archived primary sources a
 
 # About this site
 
-Oregon Ed Trail explains in plain words how Oregon pays for its K-12 public schools and who decides. It's written for
-someone new to the subject, and it says so where something isn't known yet. Every fact links to the document it comes
-from, and tools help you explore what could change. The current focus is the 2027-29 budget. The documents and analysis
+Oregon Ed Trail has guides and tools to help you understand where Oregon's school money comes from, how it's shared,
+and how it could change. It's written for someone new to the subject, and it says so where something isn't known yet.
+Every fact links to the document it comes from. The current focus is the 2027-29 budget. The documents and analysis
 behind the site are in a [public repository on GitHub](https://github.com/pietvanzoen/fund-oregon-schools).
 
 ## What this site is for
 
-- **Explain the money.** A [guide](guides/how-oregon-school-funding-works.md), topic pages, a [glossary](glossary.csv)
-  and charts explain how Oregon pays for its schools to someone new to it.
+- **Explain the money.** [Guides](/guides/), topic pages, a [glossary](glossary.csv) and charts explain how Oregon pays
+  for its schools to someone new to it.
 - **Show who decides.** [People pages](people/people.csv) cover the officials, legislators and committees with a role
   in school funding, with what they've said, word for word and dated.
 - **Make every fact checkable.** Each fact links to a saved copy of its original document, each page carries its date,
@@ -49,22 +49,22 @@ facts and build their own materials.
     > Please set me up using https://raw.githubusercontent.com/pietvanzoen/fund-oregon-schools/main/SETUP.md
 
 - **Have a question the site doesn't answer?** Email it to
-  [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open questions are listed on
-  [What's being decided](decisions.md); we describe who asked, never name them.
+  [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org). Open research questions are listed as
+  [issues on GitHub](https://github.com/pietvanzoen/fund-oregon-schools/issues?q=is%3Aissue+is%3Aopen+label%3Aresearch); we describe who asked, never name them.
 - **Found a gap or a mistake?** [Tell us](#spot-a-mistake-or-have-a-source-to-add).
 
 ## Who runs this
 
 A volunteer group of Oregon public school parents maintains this site. Our children are in Oregon public schools,
 including Portland Public Schools, so we have a stake in these decisions. That's why every claim links to its source:
-check it rather than take our word for it, and the site records options and positions on all sides of each decision.
+check it rather than take our word for it, and the site records proposals and positions on all sides.
 
 Contact: [hello@oregonedtrail.org](mailto:hello@oregonedtrail.org)
 
 ## How it works
 
 - **Primary documents** (budgets, reports, bills, meeting materials) are saved in the archive. See [Sources](sources.md).
-- **The analysis** (decisions, topics, quotes, promises, figures, timeline) cites those documents claim by claim. Every page on
+- **The analysis** (topics, proposals and positions, quotes, figures, timeline) cites those documents claim by claim. Every page on
   this site is built automatically from those files, so it always matches the archive.
 - **Citation links:** <span class="cite cite-src">Title, p.N</span> opens a state or legislative document at the cited page.
   <span class="cite cite-news">Outlet</span> opens a news story. <span class="cite cite-pps">PPS archive</span>

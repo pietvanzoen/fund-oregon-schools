@@ -106,19 +106,19 @@ its data row.
 Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md: "our analysis", never a bare "we".)
 
 Menu and footer (`chrome/`): on phones the three nav links go behind a **Menu** button in the masthead (white tab
-with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Topics,
-Who decides, What's being decided, a divider, then **About this site**. Desktop keeps the three links inline, with no
+with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Guides, Topics,
+Who decides, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
 Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Analysis licensed CC BY 4.0."
 
-Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, "Run by Oregon public school
-parents. About this site", a large search box); a **Coming up** banner for the next dated row of `timeline.md`;
-**Start here** as four cards from START.md's entry points, with line icons; **Key numbers for 2027-29** as tiles
-("$12.56 billion", unit smaller) with a source pill each, the "Analysis:" line as the yellow box, the funding chart and
-the other bullets as a list; **What's new** (latest three from `updates.csv`) beside **Read first** (first four, the
-rest behind "All eight"); **Look things up** cards for the Reference list. Text the layout needs goes in START.md,
-cited, never in the template.
+Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
+paragraph of links, the first one blue; an image paragraph
+in START.md, `![alt](/assets/...)`, becomes an illustration to the right of the text, above it on phones); a
+**Coming up** banner for the next dated row of `timeline.md`; **Start with a guide**, a card per guide with its step
+count, reading time (200 words a minute), description and numbered steps; **Go deeper** as four cards from START.md's
+entry points, with line icons, and an All topics link; **What's new** (latest three from `updates.csv`). Search is in the masthead. Text the
+layout needs goes in START.md, cited, never in the template.
 
 Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right of the masthead, after a thin divider
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button

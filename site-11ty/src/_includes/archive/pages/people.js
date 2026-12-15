@@ -7,7 +7,17 @@ import { Page, table } from "../page.js";
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
 export function peoplePages(ctx, pages) {
-  const { decisions, options, people, positions, profiles, entities } = ctx;
+  const { mechanisms, people, positions, profiles, proposals, entities } = ctx;
+  // Mechanism ids as the names of the topic pages they link to ("Changes:" / "On:" in a table)
+  const mechLinks = (ids) =>
+    ids
+      .split(/;\s*/)
+      .filter(Boolean)
+      .map((id) => {
+        const m = mechanisms.find((r) => r.id === id);
+        return m ? `<a href="/topics/${esc(m.page)}/">${esc(m.name)}</a>` : esc(id);
+      })
+      .join(", ");
   for (const person of people) {
     const id = `person:${person.id}`;
     const e = entities[id];
@@ -19,22 +29,21 @@ export function peoplePages(ctx, pages) {
     const text = content.replace(/^Official page: .*\n/m, "");
     const [h1, ...rest] = text.split("\n");
     const pos = positions.filter((r) => r.actor === person.id);
-    const opts = options.filter((r) => r.proposed_by.split(/[;,]\s*/).includes(person.id));
-    const decisionLink = (d) => `<a href="/decisions/#${d}">${esc(decisions[d]?.decision || d)}</a>`;
+    const props = proposals.filter((r) => r.proposed_by.split(/;\s*/).includes(person.id));
     let gen = "";
     if (pos.length)
       gen +=
-        `\n\n## Positions on decisions\n\n${STACK}\n` +
+        `\n\n## Positions\n\n${STACK}\n` +
         table(
-          ["Decision", "Date", "Position", "Venue", "Source"],
-          pos.map((r) => [decisionLink(r.decision), esc(r.date), esc(r.stance), r.venue, r.source]),
+          ["On", "Date", "Position", "Venue", "Source"],
+          pos.map((r) => [mechLinks(r.mechanisms), esc(r.date), esc(r.stance), r.venue, r.source]),
         );
-    if (opts.length)
+    if (props.length)
       gen +=
-        `\n\n## Options proposed\n\n${STACK}\n` +
+        `\n\n## Proposals\n\n${STACK}\n` +
         table(
-          ["Decision", "Date", "Option", "Source"],
-          opts.map((r) => [decisionLink(r.decision), esc(r.proposed_on), esc(r.option), r.source]),
+          ["Changes", "Date", "Proposal", "Amount", "Source"],
+          props.map((r) => [mechLinks(r.mechanisms), esc(r.date), esc(r.proposal), esc(r.amount), r.source]),
         );
     p.body = p.render(
       [h1, "", "<!--summary-->", ...rest].join("\n") +
@@ -81,7 +90,7 @@ export function peoplePages(ctx, pages) {
       `# Who decides
 
 The Governor proposes a budget; the Legislature's Ways and Means committee writes the final one. These are the
-people with a role in a decision this archive tracks.`,
+people with a role in Oregon's school budget, with their stances and proposals on their pages.`,
       "who-decides.md",
     ) +
     table(

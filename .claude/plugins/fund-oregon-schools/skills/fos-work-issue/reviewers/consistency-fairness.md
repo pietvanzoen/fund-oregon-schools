@@ -23,25 +23,24 @@ git diff {{BASE}} -- analysis/ sources/news/ sources/_queue.csv
 If the clone or fetch fails with HTTP 429 (too many concurrent transfers), wait 5 seconds and retry once.
 
 In your clone, read `.claude/rules/analysis.md` (the archive's rules), rule 7 in `CLAUDE.md` (members of the
-public), `RESEARCH.md` "Neutral by design" and "The model" (how research is organized) and `analysis/decisions.md`
-(where each decision stands) before you start.
+public), `RESEARCH.md` "Neutral by design", and "The model" (how research is organized) before you start.
 
 ## Consistency
 
 For every figure, date, stance and name the diff adds or changes:
 
 1. Search the rest of the archive for the same thing: `python3 tools/search.py "<term>" --kind cited --kind analysis --kind derived`,
-   `grep -rn "<figure or key words>" analysis/`. Check `START.md`, `decisions.md`, the decision CSVs,
-   `analysis/guides/`, `analysis/topics/`, `analysis/people/`, `analysis/data/*.csv`, `promises.csv`, `timeline.md`. An answer in
-   `decisions.md` or a stance in `positions.csv` must say what its topic or profile says, citing the same source.
-   Every option in a decision gets the same treatment: the case made for and against it on the record, and no
+   `grep -rn "<figure or key words>" analysis/`. Check `START.md`, the model's CSVs (`mechanisms.csv`, `proposals.csv`, `bills.csv`),
+   `analysis/guides/`, `analysis/topics/`, `analysis/people/`, `analysis/data/*.csv`, `timeline.md`. A stance in
+   `positions.csv` or a row in `proposals.csv` must say what its topic or profile says, citing the same source.
+   Every proposal on a mechanism gets the same treatment: the case made for and against it on the record, and no
    language of asks ("weaker ask", "pushback") for one side only.
 2. Flag any **contradiction**: the same quantity stated differently elsewhere (different amount, year, biennium
    or basis) without saying why they differ.
 3. Flag **superseded figures left behind**: the diff updates a number in one place but an older value is still
    stated as current somewhere else.
-4. Flag **open questions** this change answers that are still listed as open, and timeline or promises entries
-   that should have changed but didn't.
+4. Flag **open questions** this change answers that are still open (a research issue the PR doesn't close, or a topic
+   that still says "still to research"), and timeline entries that should have changed but didn't.
 
 ## Framing and fairness
 
@@ -64,6 +63,13 @@ dismiss it over.
     (`.claude/rules/analysis.md` rule 11), and no abbreviation means two things.
 11. **Which stances count**: each new `positions.csv` row passes the inclusion rule (a) to (c) in `RESEARCH.md`
     ("The model", `positions.csv`). A stance that fails is an **error**.
+11a. **Baselines**: wherever the change gives a proposal's amount or effect, it's stated against its mechanism's
+    baseline in `analysis/mechanisms.csv` ("if nothing changes", naming the measure; `.claude/rules/analysis.md`
+    rule 12). A proposal with no baseline beside it is an **error**.
+11b. **Benchmarks and equal treatment**: a benchmark (the Quality Education Model's estimates, last biennium's
+    amount) is labelled a benchmark and never used as the baseline. Every proposal on the same mechanism gets the same
+    treatment: the same baseline, the case for and against it on the record, and the same questions. A new
+    `proposals.csv` row has a mechanism, a formality and a cited source.
 
 ## Copyright and privacy
 
@@ -82,7 +88,7 @@ give the line it starts on.
 
 | # | Severity | Kind | Where | Finding | Also at |
 |---|---|---|---|---|---|
-| 1 | error | contradiction | analysis/topics/reserves.md:22 | ESF end-of-biennium balance $1.27B | decisions.md:30 says $1.1B (Sept forecast) |
+| 1 | error | contradiction | analysis/topics/reserves.md:22 | ESF end-of-biennium balance $1.27B | analysis/topics/grb-2027-29.md:30 says $1.1B (Sept forecast) |
 
 Not checked / couldn't check: <list or none>
 ```

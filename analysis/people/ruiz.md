@@ -64,7 +64,7 @@ committee's report spells his name "Ricky".) His 2027 committee roles aren't ann
 - The joint committee's sufficiency report, under his co-chairmanship, says 2025-27 funding met the Quality Education
   Model. It compares 2025-27 funding with the 2024 model; the 2026 model (status quo $13.78 billion for 2027-29) sets
   a new bar, so the 2025-27 finding doesn't carry
-  into 2027-29 (see `decisions.md#ssf-2027-29`).
+  into 2027-29.
 - His November 2026 reserve proposal goes further than his February 2026 stance (per KATU's paraphrase, keep
   monitoring). It is narrower than Portland Public Schools' request for a $500 million statewide buy-down of Public Employees Retirement System
   (PERS) rates [NEWS:NEWS-20261102-opb-1]: targeted at districts under strain, especially those that have already

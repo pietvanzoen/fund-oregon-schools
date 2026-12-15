@@ -9,12 +9,13 @@ summary: >
   classes and counselors. The commission judges this list would get 90% of students graduating on time; the model
   doesn't calculate that.
 group: How much
+parent: quality-education-model
 ---
 # What full funding is meant to buy: the Quality Education Model's practices and outcomes
 
 How the Quality Education Commission links its Quality Education Model to practices in schools and to
 student outcomes, and what research it cites for that link. The dollar figures are in `topics/quality-education-model.md`
-and `data/qem_gap.csv`. Decisions this informs: `decisions.md#cost-model-2027`.
+and `data/qem_gap.csv`.
 
 ## Analysis
 
@@ -56,7 +57,7 @@ both they and the Legislature's Joint Committee on Public Education Appropriatio
 (its three sample schools) for ignoring variation in need. In its 2026 report the commission agrees on the prototypes
 and is exploring broader outcome goals, while saying it lacks the staff to act.
 
-With further changes to the model expected in 2027 (`decisions.md#cost-model-2027`), the commission's direction
+With Sen. Lew Frederick expecting significant changes to the model in 2027 (`topics/quality-education-model.md`), the commission's direction
 overlaps with the terms of Senate Bill 141 (2025), the Education Accountability Act. The extra goals the commission is
 exploring resemble the metrics named in the commission's own fallback option if full funding isn't possible: money
 aimed at the SB 141 metrics (reading proficiency, regular attenders, ninth grade on-track) (sources below). The Oregon

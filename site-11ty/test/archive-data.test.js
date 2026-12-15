@@ -17,7 +17,6 @@ const archive = {
   derived: { "ssf.csv": [{ id: "r1", label: "L" }] },
   data: { "t.csv": [{ id: "1", v: "a" }, { v: "no id" }] },
   visuals: [{ id: "v", title: "V" }],
-  decisions: [{ id: "d1", decision: "D" }],
   glossary: [],
   topics: { "a.md": {} },
   guides: { "g.md": {} },
@@ -44,7 +43,6 @@ describe("index", () => {
     assert.deepEqual(Object.keys(d.dataRows), ["data/t/1"]));
   it("keys the other lists by id or path", () => {
     assert.deepEqual(Object.keys(d.news), ["n1"]);
-    assert.deepEqual(Object.keys(d.decisions), ["d1"]);
     assert.deepEqual(Object.keys(d.visuals), ["v"]);
     assert.deepEqual(Object.keys(d.manifest), ["a/x.pdf", "b/y.pdf"]);
     assert.deepEqual([d.topicFiles, d.guideFiles], [["a.md"], ["g.md"]]);
@@ -95,6 +93,36 @@ describe("registry", () => {
     assert.deepEqual(
       [hits("the ADM rose"), hits("Average Daily Membership"), hits("the adm rose")],
       [true, true, false],
+    );
+  });
+  it("lists overview pages by order then title, each followed by its parts by title", () => {
+    const fm = (group, extra) => (title) => ({ data: { group, ...extra }, content: `# ${title}\n` });
+    const topics = {
+      "z.md": fm("How much", { order: 1 })("Zulu"),
+      "p2.md": fm("How much", { parent: "z" })("Part B"),
+      "p1.md": fm("How much", { parent: "z" })("Part A"),
+      "a.md": fm("How much", {})("Alpha"), // no order: after the ordered ones
+      "y.md": fm("How much", { order: 2 })("Yankee"),
+    };
+    const r2 = registry({ ...base, topics, topicFiles: Object.keys(topics) });
+    assert.deepEqual(r2.topicOrder, ["topic:z", "topic:p1", "topic:p2", "topic:y", "topic:a"]);
+    assert.equal(r2.entities["topic:p1"].parent, "topic:z");
+  });
+  it("throws on a part whose parent is missing, is itself a part or sits in another group", () => {
+    const fm = (group, parent) => ({ data: { group, parent }, content: "# T\n" });
+    const run = (topics) => () => registry({ ...base, topics, topicFiles: Object.keys(topics) });
+    assert.throws(run({ "x.md": fm("How much", "nope") }), /topics\/x\.md: parent nope isn't a topic/);
+    assert.throws(
+      run({ "o.md": fm("How much"), "p.md": fm("How much", "o"), "x.md": fm("How much", "p") }),
+      /topics\/x\.md: parent p is itself a part page/,
+    );
+    const ord = (order, parent) => ({ data: { group: "How much", order, parent }, content: "# T\n" });
+    assert.throws(run({ "x.md": ord(0) }), /topics\/x\.md: order 0 isn't a whole number from 1/);
+    assert.throws(run({ "x.md": ord("1.5") }), /order 1\.5 isn't a whole number from 1/);
+    assert.throws(run({ "o.md": ord(1), "x.md": ord(2, "o") }), /topics\/x\.md: a part page has no `order`/);
+    assert.throws(
+      run({ "o.md": fm("How much"), "x.md": fm("What it buys", "o") }),
+      /topics\/x\.md: group What it buys isn't its parent's \(How much\)/,
     );
   });
   it("throws on a topic whose group isn't one of the three questions", () =>

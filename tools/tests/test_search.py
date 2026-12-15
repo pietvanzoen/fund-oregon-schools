@@ -45,6 +45,47 @@ class Search(ArchiveTest):
         r = self.run_tool("search.py", "bold", "--kind", "src")
         assert "[VID:legislature/video/h@1:02:05]" in r.stdout and "@0:00:02" not in r.stdout, r.stdout
         assert self.run_tool("search.py", "verify").stdout.startswith("no matches")
+        # a phrase split across lines is found, cited at the line with most of its words, once
+        self.write(
+            "sources/legislature/video/h.mp4.txt",
+            "0:00:02 Good morning.\n1:02:05 We have to be bold\n1:02:09 on school funding.\n1:02:15 Thank you.\n",
+        )
+        hits = json.loads(self.run_tool("search.py", "bold school funding", "--kind", "src", "--json").stdout)
+        assert [h["cite"] for h in hits if "VID" in h["cite"]] == ["[VID:legislature/video/h@1:02:09]"], hits
+        assert "bold" in hits[0]["snippet"] and "funding" in hits[0]["snippet"], hits
+
+    def test_long_document_doesnt_crowd_out_others(self):
+        # a document with more matching pages than one read of the index still leaves room for the next one
+        self.write("sources/gov/long.pdf.txt", "\f".join(["zebra"] * 120))
+        self.write("sources/gov/short.html.txt", "zebra and more words so it ranks below")
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "src", "--json").stdout)
+        assert {h["cite"].split(" p.")[0].rstrip("]") for h in hits} >= {"[SRC:gov/long.pdf", "[SRC:gov/short.html"}, (
+            hits
+        )
+
+    def test_transcript_edge_cases(self):
+        # a transcript with no timed lines doesn't break the index; --raw still cites the matching line
+        self.write("sources/legislature/video/empty.mp4.txt", "no timestamps here\n")
+        lines = ["good morning", "the agenda", "public comment", "the reserve fund is low", "thanks", "adjourn"]
+        self.write("sources/legislature/video/r.mp4.txt", "".join(f"0:00:0{i} {t}\n" for i, t in enumerate(lines)))
+        # the line is picked with the index's own stemming: "funding" matches "fund" on the last line
+        hits = json.loads(self.run_tool("search.py", "funding", "--json").stdout)
+        assert [h["cite"] for h in hits if "VID" in h["cite"]] == ["[VID:legislature/video/r@0:00:03]"], hits
+        r = self.run_tool("search.py", "--raw", "reserve AND fund", "--json")
+        assert r.returncode == 0, r.stderr
+        hit = next(h for h in json.loads(r.stdout) if "VID" in h["cite"])
+        assert hit["cite"] == "[VID:legislature/video/r@0:00:03]" and hit["also"] == [], hit
+
+    def test_grouped_by_document(self):
+        # pages of one document are one result, so 15 results are 15 documents; the other pages are listed
+        self.write("sources/gov/b.pdf.txt", "zebra one\fnothing\fzebra two\fzebra three")
+        self.write("sources/gov/c.html.txt", "zebra")
+        hits = json.loads(self.run_tool("search.py", "zebra", "--kind", "src", "--json").stdout)
+        assert sorted(h["cite"] for h in hits) == ["[SRC:gov/b.pdf p.1]", "[SRC:gov/c.html]"], hits
+        b = next(h for h in hits if "b.pdf" in h["cite"])
+        assert b["also"] == ["p.3", "p.4"], b
+        out = self.run_tool("search.py", "zebra", "--kind", "src").stdout
+        assert "(also p.3, p.4)" in out, out
 
     def test_plain_words(self):
         # punctuation is not query syntax: a typed question, a budget period and a dollar figure all search
@@ -89,6 +130,10 @@ class Search(ArchiveTest):
         assert "no matches" in r.stdout, r.stdout
         r = self.run_tool("search.py", "--raw", "2027-29")
         assert r.returncode != 0 and "bad query" in r.stderr and "without --raw" in r.stderr, r.stderr
+        # a quoted operator is a word, and a query with no words is still checked as FTS5 syntax
+        assert "[SRC:gov/all.html]" in self.run_tool("search.py", "--raw", '"AND"').stdout
+        r = self.run_tool("search.py", "--raw", ")")
+        assert r.returncode != 0 and "bad query" in r.stderr, r.stdout + r.stderr
         assert "try fewer or other words" in self.run_tool("search.py", "okapi").stdout
 
     def test_log(self):
