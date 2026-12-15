@@ -90,7 +90,10 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     approval (three-fifths of the members serving in each house), which conditions are all required and which are
     alternatives (`all` and `any` groups), each trigger's threshold and period, and the governor's emergency. A label
     that drops a condition, adds one or changes a threshold is an error, and the `seats` rows must be the chamber
-    sizes the cited source gives. Notes are checked like any sentence. Read the generated text version (the
+    sizes the cited source gives. A `calendar` visual (dated steps): each event row's `start`, `end` and `status`
+    against its cited page (a date a source calls tentative is `tentative`, a time frame a source bases on a past
+    session is `expected`, a deadline in law is `set by law`), and each event sits in the lane of the body that acts.
+    Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.
 11. **Positions**: for each new or changed `analysis/positions.csv` row, the `venue` matches what the cited source
