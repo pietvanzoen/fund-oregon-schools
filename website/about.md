@@ -5,10 +5,19 @@ description: How the Oregon Ed Trail site works, from archived primary sources a
 
 # About this site
 
-Oregon Ed Trail has guides and tools to help you understand where Oregon's school money comes from, how it's shared,
-and how it could change. It's written for someone new to the subject, and it says so where something isn't known yet.
-Every fact links to the document it comes from. The current focus is the 2027-29 budget. The documents and analysis
-behind the site are in a [public repository on GitHub](https://github.com/pietvanzoen/fund-oregon-schools).
+The details of Oregon's school funding are broad and complex. History, politics, economics, and more result in layers of complexity that can be tricky to navigate.
+
+Oregon Ed Trail aims to provide clear and accessible information through guides and tools to help you understand where Oregon's school money comes from, how it's shared, and how it could change. 
+
+## Transparency and Neutrality
+
+My goal is to present this information in as transparent and verifiable way as
+possible. To do this Every fact stated links to the document it comes from. The
+math behind any derived data that we calculate from sources is publicly
+available to review. 
+
+We also aim to provide the Information as neutral as possible by presenting the
+facts as they are now. Any analysis is clearly marked. 
 
 ## What this site is for
 
