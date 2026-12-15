@@ -62,7 +62,8 @@ the added or changed sentences in those files, in our own words: skip quotes, ci
    (`party`, `district`, `area`). Each page should say where a legislator's district is at least once, and the
    area in the text should match `area` (the official label from the member page; compass abbreviations like N/NE
    are fine, and "&" may be "and"; `make check` fails a full "D-District 14 (area)" label that matches no row's
-   party, district and area, but not one that matches the wrong person or chamber, so check the person). Don't flag a short label as understating the district: it's the official one. If the
+   party, district and area, but not one that matches the wrong person or chamber, so check the person). Don't flag
+   a short label as understating the district: it's the official one. If the
    person's columns are empty or the person isn't in the file, note it as `style` with "needs: party, district and
    area in people.csv", never `must` or `should`.
 

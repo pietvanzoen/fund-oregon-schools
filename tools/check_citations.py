@@ -24,8 +24,8 @@ analysis/updates.csv (What's new) has its own columns instead of a source: date,
 A position's actor is a people.csv id or an organization's name, its venue and date are known forms, and its mechanisms and `about`
 exist (mechanisms, proposals and bills point at each other by id; RESEARCH.md, "The model"). A people.csv area must appear on a
 legislature/members/ page its row cites, and a district label in analysis text ("D-District 14 (Beaverton & Southwest Portland)")
-must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited on its
-line (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
+must match some people.csv row's party, district and area or the district line of a legislature/members/ page cited in its
+paragraph (not checked: that the row is the named person, or the chamber). Tags in any *source column are checked.
 Visuals (analysis/visuals/<id>.json; adr/20261125-0411-visuals-as-derived-entities.md): the id matches the file name,
 a known kind, a title and a description; a flow's rows hold groups (containers) whose spans fit its `columns`; every bar points to a data row by id (data/<file>/<id>, the file's `id`
 column) or a derived row (derived/<topic>/<id>) with a number; bars sit in `bars` (no panels, lines or annotations),
@@ -249,7 +249,9 @@ def main():
                     for m in TAG_RE.finditer(line):
                         check_tag(f"{rel}:{n}", m.group(1), m.group(2))
                     markers += [(f"{rel}:{n}", v) for v in VISUAL_MARKER.findall(line)]
-                    labels += [(f"{rel}:{n}", line, m) for m in DISTRICT_LABEL.finditer(line)]
+                for m in DISTRICT_LABEL.finditer(text):  # over the text: labels wrap across lines
+                    para = text[text.rfind("\n\n", 0, m.start()) + 1 : (text.find("\n\n", m.end()) + 1 or len(text))]
+                    labels.append((f"{rel}:{text.count(chr(10), 0, m.start()) + 1}", para, m))
                 check_der_figures(rel, body_lines, derived, errors)
                 check_glossary(rel, lines, glossary, warnings)  # the summary too: STYLE.md allows no abbreviations
                 if os.path.dirname(full) == os.path.join(ANALYSIS, "topics"):
@@ -342,7 +344,7 @@ def model_csv(name):
 
 
 MEMBER_PAGE = re.compile(r"\[SRC:(legislature/members/[^\]\s]+\.html)\]")
-DISTRICT_LABEL = re.compile(r"\b([DRI])-District (\d+) \(([^)]+)\)")
+DISTRICT_LABEL = re.compile(r"\b([DRI])-District\s+(\d+)\s+\(([^)]+)\)")
 
 
 def member_text(path):
@@ -350,8 +352,8 @@ def member_text(path):
     return ZERO_WIDTH.sub("", open(tp, encoding="utf-8").read()) if tp else ""
 
 
-COMPASS = {"northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw"}
-COMPASS |= {"north": "n", "south": "s", "east": "e", "west": "w"}
+COMPASS = {"northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw", "north": "n", "south": "s"}
+COMPASS |= {"east": "e", "west": "w"}
 
 
 def norm_area(s):
@@ -371,21 +373,20 @@ def check_people_and_positions(errors, labels):
         if r.get("area") and pages and not any(r["area"] in member_text(p) for p in pages):
             errors.append(f"analysis/people/people.csv:{n}: area {r['area']!r} isn't on {' or '.join(pages)}")
     # shortcut: a label matches any row or cited page with its party, district and area, not the named person or
-    # chamber (Senate 14 and House 14 can share a party), and only .md lines, quotes included; add a name matcher
+    # chamber (Senate 14 and House 14 can share a party), in .md files only, quotes included; add a name matcher
     # if a wrong-person label gets through review
     areas = {(r.get("party"), r.get("district"), norm_area(r.get("area") or "")) for r in rows}
-    for where, line, m in labels:
+    for where, para, m in labels:
         party, district, area = m.groups()
-        on_page = (
-            re.search(rf"District {district} - (.+?)(?: - |$)", member_text(p), re.MULTILINE)
-            for p in MEMBER_PAGE.findall(line)
-        )
+        line = rf"\b(Democrat|Republican|Independent) - District 0*{district} - (.+?)(?: - |$)"
+        on_page = (re.search(line, member_text(p), re.MULTILINE) for p in MEMBER_PAGE.findall(para))
         if (party, district, norm_area(area)) not in areas and not any(
-            pm and norm_area(pm.group(1)) == norm_area(area) for pm in on_page
+            pm and pm.group(1)[0] == party and norm_area(pm.group(2)) == norm_area(area) for pm in on_page
         ):
+            label = " ".join(m.group(0).split())
             errors.append(
-                f"{where}: district label {m.group(0)!r} matches no people/people.csv row (party, district, area) "
-                "and no legislature/members/ page cited on the line"
+                f"{where}: district label {label!r} matches no people/people.csv row (party, district, area) "
+                "and no legislature/members/ page cited in its paragraph"
             )
 
     for n, p in enumerate(model_csv("positions.csv"), 2):

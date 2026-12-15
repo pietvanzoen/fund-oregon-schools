@@ -67,17 +67,19 @@ class CheckCitations(ArchiveTest):
             f"zoe,Zed Zoe,D,27,Nowhere,{res} {doe}\n"
             "moe,Mo Moe,R,9,Hood & Sandy,[NEWS:NEWS-1]\n",
         )
-        self.write(
-            "analysis/notes.md",
-            "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.\n"
-            "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].\n"
-            "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.\n"
-            "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.\n"
-            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.\n"
-            "Sen. Jane Doe, D-District 22 (North and Northeast Portland), spoke.\n"
-            "Sen. Al Low, R-District 99 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].\n"
-            "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].\n",
-        )
+        paras = [
+            "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.",  # 1
+            "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 3
+            "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.",  # 5
+            "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.",  # 7
+            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.",  # 9
+            "Sen. Jane Doe, D-District 22 (North and Northeast Portland), spoke.",  # 11
+            "Sen. Al Low, R-District 99 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 13
+            "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].",  # 15
+            "Sen. Al Low, D-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 17
+            "Sen. Jane Doe, D-District 22\n(SE Portland), spoke.",  # 19: wrapped
+        ]
+        self.write("analysis/notes.md", "\n\n".join(paras))
         self.write(
             "analysis/positions.csv",
             "actor,date,stance,source,venue\nkotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
@@ -93,14 +95,16 @@ class CheckCitations(ArchiveTest):
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
             "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
-            "analysis/notes.md:4: district label 'D-District 22 (Southeast Portland)'",
-            "analysis/notes.md:5: district label 'R-District 9 (Lincoln City)'",
-            "analysis/notes.md:7: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
-            "analysis/notes.md:8: district label 'R-District 5 (Lincoln)'",  # part of the page's label
+            "analysis/notes.md:7: district label 'D-District 22 (Southeast Portland)'",
+            "analysis/notes.md:9: district label 'R-District 9 (Lincoln City)'",
+            "analysis/notes.md:13: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
+            "analysis/notes.md:15: district label 'R-District 5 (Lincoln)'",  # part of the page's label
+            "analysis/notes.md:17: district label 'D-District 5 (Lincoln City)'",  # the page's member is a Republican
+            "analysis/notes.md:19: district label 'D-District 22 (SE Portland)'",
         ):
             assert msg in out, (msg, out)
-        assert "people.csv:5" not in out and "notes.md:1" not in out and "notes.md:2" not in out, out
-        assert "notes.md:3" not in out and "notes.md:6" not in out, out  # "&" and compass words (STYLE.md, Names)
+        assert "people.csv:5" not in out and "notes.md:1:" not in out and "notes.md:3:" not in out, out
+        assert "notes.md:5:" not in out and "notes.md:11:" not in out, out  # "&" and compass words (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out

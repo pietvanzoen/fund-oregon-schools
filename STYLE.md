@@ -150,9 +150,10 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   member's official page on the Legislature's site. `area` is the place label on that page's district line, copied
   exactly, so it stays in sync with the Legislature: "Democrat - District 22 - N/NE Portland" gives `N/NE Portland`
   (a role after the places, like "- Whip", isn't part of it). `tools/check_citations.py` errors if the archived page
-  no longer contains it, and if a full label in the text ("D-District 14 (Beaverton & Southwest Portland)") matches
-  neither some row's `party`, `district` and `area` nor the district line of a member page cited on the same line (it
-  doesn't check that the row is the person named, or the chamber). In running text, write the label as it reads: compass abbreviations (N, NE, SW, N/NE) are
+  no longer contains it, and if a full label in the text ("D-District 14 (Beaverton & Southwest
+  Portland)") matches neither some row's `party`, `district` and `area` nor the district line of a member page cited
+  in the same paragraph (it doesn't check that the row is the person named, or the chamber). In running text, write
+  the label as it reads: compass abbreviations (N, NE, SW, N/NE) are
   fine in a district label, and "&" may be written "and"; add nothing else. The label names the places the
   Legislature lists, not the district's full extent, so write "(Beaverton & Southwest Portland)" or "(Beaverton and
   Southwest Portland)", not "which covers …". We don't use hometowns: most member pages don't state where the
