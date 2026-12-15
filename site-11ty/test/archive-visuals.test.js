@@ -80,3 +80,48 @@ describe("notesBlock", () => {
     );
   });
 });
+
+describe("flow arrow amounts", () => {
+  // two boxes in one row and one below: a side arrow and a down arrow, each with an amount from a $M row
+  const box = (id) => ({ id, label: id.toUpperCase(), cite: "[SRC:b.pdf]" });
+  const v = {
+    id: "f",
+    kind: "flow",
+    title: "Flow",
+    columns: 1,
+    column: "value",
+    unit: "$M",
+    rows: [
+      { groups: [{ name: "G", span: 1, boxes: [box("a"), box("b")] }] },
+      { groups: [{ name: "H", span: 1, boxes: [box("c")] }] },
+    ],
+    arrows: [
+      { from: "a", to: "b", label: "side", cite: "[SRC:s.pdf]", amount: "{data/t/big}" },
+      { from: "a", to: "c", label: "down", cite: "[SRC:d.pdf]", amount: ["{data/t/1} (forecast)", "{data/t/2}"] },
+    ],
+  };
+  const ctx = () => {
+    const c = fixture(v);
+    c.dataRows["data/t/big"] = row("big", "9869.0");
+    return c;
+  };
+  it("draws each amount on the diagram, $1 billion and up as billions", () => {
+    const svg = visualHtml(ctx(), "f", false);
+    assert.ok(svg.includes(">$9.9 billion</tspan>"), svg);
+    assert.ok(svg.includes(">$10 million (forecast)</tspan>") && svg.includes(">$20 million</tspan>"), svg);
+  });
+  it("lists each exact amount with its rows' citations on the visual's own page", () => {
+    const page = visualHtml(ctx(), "f", true);
+    assert.ok(page.includes("Amount: $9,869.0 million [SRC:t.pdf p.big]"), page);
+    assert.ok(page.includes("Amount: $10 million (forecast); $20 million [SRC:t.pdf p.1] [SRC:t.pdf p.2]"), page);
+  });
+  it("lists each amount in the text version", () => {
+    assert.ok(visualText(ctx(), v).includes("to B: side. Amount: $9,869.0 million"));
+  });
+  it("starts a down arrow from the middle of its box when the box's other arrow goes sideways", () => {
+    // a side arrow takes no place in its box's spread of arrows, so the down arrow leaves box A's middle
+    const d = visualHtml(ctx(), "f", false).match(/<path class="fs-arrow" d="M([\d.]+) [\d.]+C/)[1];
+    const a = visualHtml(ctx(), "f", false).match(/<rect class="fs-box" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/);
+    assert.equal(Number(d), Number(a[1]) + Number(a[2]) / 2);
+  });
+});

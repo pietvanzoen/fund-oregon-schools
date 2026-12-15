@@ -3,6 +3,9 @@
   "kind": "flow",
   "title": "How a dollar gets to a school district: day-to-day operating money",
   "description": "Diagram of how state taxes, the State School Fund, property taxes and levies reach an Oregon school district, with a source for each confirmed step.",
+  "subtitle": "Amounts on the arrows are for 2025-27: the budget as adopted by the Legislature, except the Corporate Activity Tax, which is the December 2026 forecast.",
+  "column": "amount_million",
+  "unit": "$M",
   "columns": 3,
   "rows": [
     {
@@ -44,7 +47,7 @@
       "groups": [
         {
           "name": "State funds for schools",
-          "span": 1,
+          "span": 3,
           "boxes": [
             {
               "id": "fss",
@@ -133,25 +136,32 @@
       "from": "general-fund",
       "to": "ssf",
       "label": "appropriated by the Legislature; most of the State School Fund",
-      "cite": "[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]"
+      "cite": "[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]",
+      "amount": "{data/formula_revenue/lfo-2025-27-general-fund}"
     },
     {
       "from": "lottery",
       "to": "ssf",
       "label": "part of the State School Fund",
-      "cite": "[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]"
+      "cite": "[SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1]",
+      "amount": "{data/formula_revenue/lfo-2025-27-lottery}"
     },
     {
       "from": "small-taxes",
       "to": "ssf",
       "label": "small parts of the State School Fund in the Legislative Fiscal Office's 2025-27 budget recommendation",
-      "cite": "[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3]"
+      "cite": "[SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.3]",
+      "amount": [
+        "{data/formula_revenue/lfo-2025-27-marijuana-taxes} marijuana",
+        "{data/formula_revenue/lfo-2025-27-timber-revenues} timber"
+      ]
     },
     {
       "from": "cat",
       "to": "fss",
       "label": "dedicated to education through this fund",
-      "cite": "[SRC:fiscal/oea/2026-09_forecast.pdf p.32]"
+      "cite": "[SRC:fiscal/oea/2026-09_forecast.pdf p.32]",
+      "amount": "{data/school_revenue/oea-2025-27-cat-to-fss} forecast"
     },
     {
       "from": "esf",
@@ -163,13 +173,15 @@
       "from": "fss",
       "to": "ssf",
       "label": "a transfer each two-year budget, set by law to pay for high-cost disability grants and to make up for General Fund revenue changes from the 2019 income tax cut and the Corporate Activity Tax",
-      "cite": "[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025I1/310915_ssa-qem-gap.pdf p.6]"
+      "cite": "[SRC:legislature/ors/ors327.html] [SRC:legislature/olis/2025I1/310915_ssa-qem-gap.pdf p.6]",
+      "amount": "{data/formula_revenue/lfo-2025-27-fund-for-student-success}"
     },
     {
       "from": "fss",
       "to": "sia",
       "label": "at least 50% of what's left after that transfer and a reserve; the rest goes to two other education accounts",
-      "cite": "[SRC:legislature/ors/ors327.html]"
+      "cite": "[SRC:legislature/ors/ors327.html]",
+      "amount": "{data/school_revenue/lfo-2025-27-sia}"
     },
     {
       "from": "ssf",

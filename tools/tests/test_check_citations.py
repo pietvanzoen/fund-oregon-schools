@@ -351,6 +351,46 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_flow_arrow_amounts(self):
+        # a flow arrow's `amount` is filled from rows: refs must resolve, no typed digits, and the flow names a column and unit
+        self.write("analysis/data/h.csv", "id,amount_million,source\na,9869.0,[SRC:gov/test_page.html]\n")
+        box = lambda i: {"id": i, "label": i.upper(), "cite": "[SRC:gov/test_page.html]"}
+        flow = {
+            "id": "ok-flow",
+            "kind": "flow",
+            "title": "T",
+            "description": "D",
+            "columns": 1,
+            "column": "amount_million",
+            "unit": "$M",
+            "rows": [{"groups": [{"name": "R", "span": 1, "boxes": [box("a"), box("b")]}]}],
+            "arrows": [
+                {"from": "a", "to": "b", "label": "x", "cite": "[SRC:gov/test_page.html]", "amount": "{data/h/a}"},
+                {
+                    "from": "b",
+                    "to": "a",
+                    "label": "y",
+                    "cite": "[SRC:gov/test_page.html]",
+                    "amount": ["{data/h/a} (forecast)", "{data/h/a}"],
+                },
+            ],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(flow)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad = [
+            dict(flow["arrows"][0], amount="{data/h/zz}"),
+            dict(flow["arrows"][1], amount="$9.9 billion"),
+        ]
+        visual(dict(flow, id="bad-flow", arrows=bad))
+        visual({k: x for k, x in dict(flow, id="no-unit").items() if k != "unit"})
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 3, out
+        assert "bad-flow.json: arrow amount 'data/h/zz' doesn't point to a row with a number" in out, out
+        assert "bad-flow.json: arrow b -> a: amount '$9.9 billion' types a number" in out, out
+        assert "no-unit.json: a flow with amounts needs a column and a unit" in out, out
+
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
         self.write("site-11ty/src/_includes/icons.js", "const I = {\n  capitol: '<path/>',\n};\n")

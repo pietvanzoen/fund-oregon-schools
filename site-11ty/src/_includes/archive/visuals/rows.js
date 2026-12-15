@@ -32,11 +32,18 @@ export const vizLinks = (ctx, s) =>
   });
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
-export const fill = (ctx, v, text) =>
+export const fill = (ctx, v, text, fmt = money) =>
   (text || "").replace(REF_RE, (_, ref) => {
     const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
-    return money(rowOf(ctx, v, row, column));
+    return fmt(rowOf(ctx, v, row, column));
   });
+// A flow arrow's amount (adr/20261215-1119-flow-arrow-amounts.md): its lines, and the citations of the rows they read
+export const amountLines = (a) => [a.amount || []].flat();
+export const amountCites = (ctx, v, a) =>
+  amountLines(a).flatMap((t) => [...t.matchAll(REF_RE)].map((m) => rowOf(ctx, v, ...m[1].split(":")).cite));
+// On the diagram an amount of $1 billion or more reads in billions ($9.9 billion); the text versions keep money()'s exact figure
+export const flowMoney = (r) =>
+  r.unit === "$M" && Math.abs(Number(r.value)) >= 1000 ? `$${(Number(r.value) / 1000).toFixed(1)} billion` : money(r);
 // A steps visual's figure (adr/20261205-0547-worked-example-steps-from-data-rows.md): {ref:column|spec} in its text, in
 // the row's own unit. The spec rounds to that many decimals (|0), shows dollars as millions (|M2) or drops the unit (|#);
 // a negative figure gets a minus sign before the $ (−$41.75)
@@ -97,7 +104,17 @@ export function visualText(ctx, v) {
             g.boxes.map((b) => {
               const to = v.arrows
                 .filter((a) => a.from === b.id)
-                .map((a) => `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}`);
+                .map(
+                  (a) =>
+                    `to ${esc(box[a.to].label)}: ${esc(a.label)}${a.open ? ` (${esc(a.open)})` : ""}` +
+                    (a.amount
+                      ? `. Amount: ${esc(
+                          amountLines(a)
+                            .map((t) => fill(ctx, v, t))
+                            .join("; "),
+                        )}`
+                      : ""),
+                );
               return `${esc(b.label)}${b.open ? ` (not yet confirmed: ${esc(b.open)})` : ""}${to.length ? li(to) : ""}`;
             }),
           ),

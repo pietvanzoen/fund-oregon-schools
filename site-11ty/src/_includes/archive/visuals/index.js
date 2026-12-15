@@ -7,6 +7,7 @@ import { flowSteps, flowSvg } from "./flow.js";
 import { lineHtml } from "./line.js";
 import { pieHtml } from "./pie.js";
 import {
+  amountCites,
   condBoxes,
   condSeatRows,
   DIAGRAMS,
@@ -43,7 +44,7 @@ export const visualTags = (ctx, v) => [
       ...(v.notes || []),
       ...(v.markers || []).map((m) => m.note || ""),
       ...flowBoxes(v).map((b) => b.cite || ""),
-      ...(v.arrows || []).map((a) => a.cite || ""),
+      ...(v.arrows || []).flatMap((a) => [a.cite || "", ...amountCites(ctx, v, a)]),
       ...condBoxes(v).flatMap((b) => [b.cite || "", ...condSeatRows(ctx, v, b).map((r) => r.cite)]),
       ...condBoxes(v).flatMap((b) => [...(b.items || []), ...(b.note ? [b.note] : [])].map((i) => i.cite || "")),
       v.result?.cite || "",
@@ -77,7 +78,7 @@ export function visualHtml(ctx, id, here) {
     bars: (v) => barsHtml(ctx, v, here),
     pie: (v) => pieHtml(ctx, v, here),
     line: (v) => lineHtml(ctx, v, here),
-    flow: (v) => flowSvg(v) + (here ? flowSteps(v) : ""),
+    flow: (v) => flowSvg(ctx, v) + (here ? flowSteps(ctx, v) : ""),
     steps: (v) => stepsHtml(ctx, v, here),
     conditions: (v) => conditionsHtml(ctx, v, here),
   }[v.kind];
