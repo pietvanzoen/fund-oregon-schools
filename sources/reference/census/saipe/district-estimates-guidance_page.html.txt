@@ -14,9 +14,9 @@ For SAIPE 2010, a methodological change was implemented that makes the guidance 
 
 Methodology
 
-2024 Estimation Procedure Changes
+2025 Estimation Procedure Changes
 
-View changes in the estimation procedures used for school district, county, and state poverty estimates for 2024 relative to the procedures used for 2023.
+View changes in the estimation procedures used for school district, county, and state poverty estimates for 2025 relative to the procedures used for 2024.
 
 The remainder of this document provides an explanation of the SAIPE program’s estimation of the average size of these statistical errors for SAIPE 2009. Given the methodological change for SAIPE 2010, this guidance should be viewed as an approximate upper bound on the uncertainty present in SAIPE 2010 school-district estimates.
 
@@ -30,7 +30,7 @@ Data summarized from federal individual income tax returns.
 
 Methodology
 
-2010 - 2024 Overview of School District Estimates
+2010 - 2025 Overview of School District Estimates
 
 This page describes statistical and geographic inputs to the SAIPE programs estimation of school district-level poverty for children ages 5 to 17 in families.
 
@@ -89,4 +89,4 @@ Median CV
 
 The coefficient of variation presented is a measure of the relative error in an estimate, calculated as the square root of the estimated MSE of the poverty estimate divided by the poverty estimate itself. For an approximate 90% confidence interval (under the assumption that the poverty estimate itself is unbiased), expressed as a proportion of the poverty estimate, multiply the table value by 1.645. For example, for a school district with a total population of 75,000 individuals, an approximate measure of the relative standard error of the SAIPE poverty estimate is 0.15, or 15%. An approximate 90% confidence interval for this school district would be 0.15*1.645*100%, or +/- 25%.
 
-Page Last Revised - December 17, 2025
+Page Last Revised - December 8, 2026
