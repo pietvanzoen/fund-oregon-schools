@@ -20,10 +20,9 @@ should give poverty is a separate question (#19).
 
 ## Analysis
 
-### By our estimate, the formula counts about a quarter of the students the state's meal data identify
+### Three of every four identified students are outside the formula's count, by our estimate
 
-By our estimate, the formula counts about a quarter of the students the Oregon Department of Education's school meal
-data identify, in districts holding 95.5% of resident students [DER:poverty_count/coverage_2026]. The formula counted 58,456.10 students in poverty statewide in 2025-26
+Our comparison covers districts holding 95.5% of resident students [DER:poverty_count/coverage_2026]. The formula counted 58,456.10 students in poverty statewide in 2025-26
 [SRC:ode/ssf/2025-26_2nd-period-poverty-calculation_2026-02-17.pdf p.6]. Identified students are those in food or cash assistance, foster
 care, Head Start and similar programs, and homeless, migrant and runaway students [SRC:ode/child-nutrition/isp-explained.pdf]. The department estimates its March 2026 percentages from direct
 certification, which matches school records with families on food assistance or Medicaid, and from homeless and
