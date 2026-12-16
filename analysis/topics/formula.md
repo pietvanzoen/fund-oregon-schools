@@ -9,10 +9,14 @@ summary: >
   The formula counts each district's students, weighting some more, such as English learners, and subtracts local
   revenue, mainly property taxes.
 group: How it's shared
+order: 1
+mechanisms:
+  - ssf-formula
+  - state-school-fund
 ---
 # The funding formula: how the State School Fund is shared
 
-Decisions this informs: `decisions.md#formula-2027`. Open research: #17, #18, #25.
+Open research: #17, #18, #25.
 
 ## Analysis
 

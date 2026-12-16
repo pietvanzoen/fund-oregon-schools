@@ -20,6 +20,10 @@ b,B,x,1010,1000,10,1000,1000,0,x
 NEXT = """id,forecast,next_biennium,next_biennium_net_revenue_million,current_biennium,current_appropriations_million,source
 n,N,2027-29,1100,2025-27,1000,x
 """
+LEGISLATURE = """id,chamber,members,source
+house-members,House,61,x
+senate-members,Senate,30,x
+"""
 
 
 class DeriveReserves(ArchiveTest):
@@ -30,6 +34,7 @@ class DeriveReserves(ArchiveTest):
         self.write("analysis/data/reserves.csv", RESERVES)
         self.write("analysis/data/esf_trigger_forecasts.csv", FORECASTS)
         self.write("analysis/data/esf_next_biennium_test.csv", NEXT)
+        self.write("analysis/data/legislature.csv", LEGISLATURE)
         got = {k: r["value"] for k, r in self.derive("reserves").items()}
         assert got == {
             "esf_withdrawals_total": 634.3,  # 150.0 + 84.3 + 400.0
@@ -41,6 +46,8 @@ class DeriveReserves(ArchiveTest):
             "esf_2pct_gross_max_decline": 2.0,  # forecast A
             "esf_3pct_n": 10.0,  # 1,100 / 1,000 - 1
             "esf_3pct_drop_needed_n": 11.8,  # 1 - 970 / 1,100 = 0.1182
+            "house_three_fifths": 37.0,  # 3/5 of 61 = 36.6, rounded up
+            "senate_three_fifths": 18.0,  # 3/5 of 30, exact
         }, got
 
 

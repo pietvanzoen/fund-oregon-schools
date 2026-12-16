@@ -1,0 +1,252 @@
+// The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { glossaryPages } from "../src/_includes/archive/pages/glossary.js";
+import { buildHome } from "../src/_includes/archive/pages/home.js";
+import { listPages } from "../src/_includes/archive/pages/lists.js";
+import { peoplePages } from "../src/_includes/archive/pages/people.js";
+
+const base = {
+  srcInfo: {},
+  news: {},
+  derived: {},
+  dataRows: {},
+  // the numbers page shows two charts; empty bars are the smallest thing visualHtml draws
+  visuals: Object.fromEntries(
+    ["funding-2027-29", "ssf-history"].map((id) => [id, { id, kind: "bars", title: id, column: "value", bars: [] }]),
+  ),
+  FILE_ENTITY: {},
+  termRes: [],
+  entities: {},
+  gitDate: () => "",
+  today: "2026-12-12",
+  start: "",
+  timeline: "| 2026-12-10 | Past | note |",
+  updates: [],
+  people: [],
+  profiles: {},
+  positions: [],
+  proposals: [],
+  mechanisms: [],
+  glossaryAll: [],
+  about: { data: { title: "About" }, content: "About text." },
+  manifest: {},
+  quotes: [],
+  tables: { "ssf_history.csv": [], "reserves.csv": [], "qem_gap.csv": [] },
+};
+
+describe("glossary", () => {
+  const term = (t) => ({ term: t, kind: "term", definition: "A fund.", source: "", tooltip: "A fund." });
+  it("throws when two terms make one page", () =>
+    assert.throws(
+      () => glossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),
+      /two terms make the page \/glossary\/state-school-fund\//,
+    ));
+});
+
+describe("people", () => {
+  const jo = {
+    id: "jo",
+    name: "Jo Doe",
+    office: "Senate",
+    district: "5",
+    party: "D",
+    area: "Salem",
+    role_2025_26: "Co-chair",
+    role_2027: "",
+    source: "",
+    official_page: "",
+  };
+  const ctx = {
+    ...base,
+    people: [jo],
+    entities: {
+      "person:jo": {
+        kind: "Person",
+        icon: "person",
+        title: "Sen. Jo Doe",
+        url: "/people/jo/",
+        lines: [],
+        name: "Jo Doe",
+      },
+    },
+  };
+  const pages = [];
+  peoplePages(ctx, pages);
+  const p = pages.find((x) => x.id === "person:jo");
+  it("boxes a person with no profile and marks the page a stub", () => {
+    assert.ok(p.stub);
+    assert.ok(p.body.includes('<p class="box no-profile">The archive has no profile of this person yet.'));
+    assert.equal(p.sourceFile, "analysis/people/people.csv");
+  });
+  it("describes them from people.csv", () =>
+    assert.equal(
+      p.description,
+      "Sen. Jo Doe (Democrat, Senate District 5, Salem): Co-chair. Their part in Oregon's school budget, cited.",
+    ));
+});
+
+describe("people's stances and proposals", () => {
+  const person = (id) => ({
+    id,
+    name: id.toUpperCase(),
+    office: "Senate",
+    district: "",
+    party: "",
+    area: "",
+    role_2025_26: "",
+    role_2027: "",
+    source: "",
+    official_page: "",
+  });
+  const entity = (id) => ({ kind: "Person", icon: "person", title: id, url: `/people/${id}/`, lines: [], name: id });
+  const ctx = {
+    ...base,
+    people: [person("jo"), person("al")],
+    entities: { "person:jo": entity("jo"), "person:al": entity("al") },
+    mechanisms: [
+      { id: "m1", name: "Fund One", page: "t1" },
+      { id: "m2", name: "Fund Two", page: "t2" },
+    ],
+    positions: [
+      { actor: "jo", date: "2026-05", stance: "Jo's stance", venue: "remarks", mechanisms: "m1;m2", source: "" },
+      { actor: "Some Org", date: "2026-06", stance: "Org stance", venue: "letter", mechanisms: "m1", source: "" },
+    ],
+    proposals: [
+      {
+        id: "p1",
+        proposed_by: "jo",
+        date: "2026-11",
+        proposal: "Jo's idea",
+        mechanisms: "m2",
+        amount: "$5M",
+        source: "",
+      },
+      {
+        id: "p2",
+        proposed_by: "al; jo",
+        date: "2026-12",
+        proposal: "Joint idea",
+        mechanisms: "m1",
+        amount: "",
+        source: "",
+      },
+      {
+        id: "p3",
+        proposed_by: "Some Org",
+        date: "2026-07",
+        proposal: "Org idea",
+        mechanisms: "m1",
+        amount: "",
+        source: "",
+      },
+    ],
+  };
+  const pages = [];
+  peoplePages(ctx, pages);
+  const body = (id) => pages.find((x) => x.id === `person:${id}`).body;
+  it("lists a person's own stances with the topic pages of the mechanisms they bear on", () => {
+    assert.ok(body("jo").includes("Jo&#39;s stance") || body("jo").includes("Jo's stance"));
+    assert.ok(body("jo").includes('<a href="/topics/t1/">Fund One</a>, <a href="/topics/t2/">Fund Two</a>'));
+    assert.ok(!body("jo").includes("Org stance") && !body("al").includes("Positions"));
+  });
+  it("lists the proposals whose proposed_by names the person, alone or among several", () => {
+    assert.ok(body("jo").includes("Jo's idea") || body("jo").includes("Jo&#39;s idea"));
+    assert.ok(body("jo").includes("Joint idea") && body("al").includes("Joint idea"));
+    assert.ok(!body("jo").includes("Org idea") && !body("al").includes("Jo&#39;s idea"));
+  });
+});
+
+describe("retired pages", () => {
+  const pages = [];
+  listPages(base, pages);
+  for (const id of ["decisions", "questions", "promises"])
+    it(`/${id}/ is a noindex stub that says where its content went`, () => {
+      const p = pages.find((x) => x.id === id);
+      assert.ok(p.noindex);
+      assert.match(p.body, /This page has been retired\./);
+      assert.match(p.body, /<a href="\//);
+    });
+  it("/questions/ points to the open research issues on GitHub", () =>
+    assert.ok(pages.find((x) => x.id === "questions").body.includes("label%3Aresearch")));
+});
+
+describe("What's new", () => {
+  const ctx = {
+    ...base,
+    updates: [
+      { date: "2026-01-05", kind: "research", text: "Oldest", page: "", pr: "" },
+      { date: "2026-02-01", kind: "research", text: "Same day first row", page: "", pr: "" },
+      { date: "2026-02-01", kind: "research", text: "Same day later row", page: "", pr: "" },
+      { date: "2026-03-09", kind: "research", text: "Newest", page: "", pr: "" },
+    ],
+  };
+  it("lists newest first, and the later row first on one date", () => {
+    const pages = [];
+    listPages(ctx, pages);
+    const html = pages.find((x) => x.id === "updates").body;
+    const at = ["Newest", "Same day later row", "Same day first row", "Oldest"].map((t) => html.indexOf(t));
+    assert.ok(at[0] > 0 && at.every((n, i) => i === 0 || n > at[i - 1]), at.join());
+  });
+});
+
+describe("home", () => {
+  const START = ["# Home title", "", "Intro.", "", "- x **Alpha:** the first → `topics/a.md`", ""].join("\n");
+  const ctx = (timeline) => ({
+    ...base,
+    start: START,
+    timeline,
+    FILE_ENTITY: { "topics/a.md": "topic:a" },
+    entities: { "topic:a": { kind: "Topic", icon: "topic", title: "Alpha", url: "/topics/a/", lines: [] } },
+  });
+  const rows = (...r) => r.map(([d, e]) => `| ${d} | ${e} | note |`).join("\n");
+  it('picks "Coming up" as the first timeline row on or after today', () => {
+    const html = buildHome(ctx(rows(["2026-12-10", "Past"], ["2026-12-12", "Today"], ["2027-01-05", "Later"]))).html;
+    assert.match(
+      html,
+      /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
+    );
+    assert.ok(!html.includes("Past") && !html.includes("Later"));
+  });
+  it("leaves Coming up out when every row is past", () =>
+    assert.ok(!buildHome(ctx(rows(["2026-12-10", "Past"]))).html.includes("Coming up")));
+  const guide = {
+    kind: "Guide",
+    icon: "guide",
+    title: "Gee",
+    url: "/guides/g/",
+    lines: [],
+    description: "About gee.",
+    text: `# Gee\n\nIntro [SRC:x.pdf p.1].\n\n## 1. First step {#first}\n\n${"word ".repeat(397)}\n\n## 2. Second's step\n\n## Where to go next\n`,
+  };
+  const withGuide = (start) =>
+    buildHome({
+      ...ctx(rows(["2026-12-10", "Past"])),
+      start,
+      FILE_ENTITY: { "topics/a.md": "topic:a", "guides/g.md": "guide:g" },
+      entities: { ...ctx("").entities, "guide:g": guide },
+    });
+  it("lists each guide with its numbered steps and a reading time at 200 words a minute", () => {
+    const { html } = withGuide(START);
+    assert.match(html, /Guide · 2 steps · about 2 minutes/);
+    assert.match(
+      html,
+      /<h3 class="g-title"><a href="\/guides\/g\/"[^>]*>Gee<\/a><\/h3><p class="g-desc">About gee\.<\/p>/,
+    );
+    assert.match(html, /<ol class="g-steps"><li>First step<\/li><li>Second&#39;s step<\/li><\/ol>/);
+  });
+  it("turns a hero paragraph of links into buttons, the first one primary, and an image into the hero's art", () => {
+    const start = START.replace(
+      "Intro.",
+      "Intro.\n\n[Go](guides/g.md) · [Also](about.md)\n\n![A drawing](/assets/hero.png)",
+    );
+    const { hero } = withGuide(start);
+    assert.match(
+      hero,
+      /<p class="cta"><a class="cta-1" href="\/guides\/g\/"[^>]*>Go<\/a><a class="cta-2" href="\/about\/">Also<\/a><\/p>/,
+    );
+    assert.match(hero, /<div class="hero-art"><img src="\/assets\/hero.png" alt="A drawing"/);
+    assert.match(hero, /class="hero has-art"/);
+    assert.ok(!withGuide(START).hero.includes("has-art"));
+  });
+});

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Print a Markdown file with citation tags turned into links (the tag text is kept).
 
-    python3 tools/linkify.py analysis/decisions.md           # to stdout
-    python3 tools/linkify.py analysis/decisions.md --repo     # link SRC to the archived copy on GitHub instead
+    python3 tools/linkify.py analysis/topics/reserves.md           # to stdout
+    python3 tools/linkify.py analysis/topics/reserves.md --repo     # link SRC to the archived copy on GitHub instead
 
 SRC → the original URL from the manifest (or the queue, if not fetched yet), with #page=N for PDFs.
 NEWS → the article URL. PPSARCH → the PPS archive on GitHub. VID → URL from the manifest plus #t=seconds.
@@ -16,8 +16,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import NEWS_INDEX, TAG_RE, manifest_by_path, parse_src, read_jsonl, read_queue
 
-REPO = "https://github.com/pietvanzoen/fund-oregon-schools/blob/main/sources/"
-DERIVED = "https://github.com/pietvanzoen/fund-oregon-schools/blob/main/analysis/derived/"
+REPO = "https://github.com/pietvanzoen/oregon-ed-trail/blob/main/sources/"
+DERIVED = "https://github.com/pietvanzoen/oregon-ed-trail/blob/main/analysis/derived/"
 PPSARCH = "https://github.com/timaelliott/save-our-schools"
 
 

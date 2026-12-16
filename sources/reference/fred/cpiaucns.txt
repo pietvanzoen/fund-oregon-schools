@@ -61,12 +61,12 @@
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- pingdom_uptime_check=uXCPjTUzTxL7ULra -->
-<link rel="stylesheet" type="text/css" href=/assets/bootstrap/dist/css/1796162738.bootstrap.min.css>
+<link rel="stylesheet" type="text/css" href=/assets/bootstrap/dist/css/1796935989.bootstrap.min.css>
 <link rel="stylesheet" type="text/css" href=/assets/fontawesome-free/css/all.min.css>
 <script></script>
-<link rel="stylesheet" type="text/css" href=/css/1796162739.pager.min.css>
+<link rel="stylesheet" type="text/css" href=/css/1796935990.pager.min.css>
 <script></script>
-<link rel="stylesheet" type="text/css" href=/assets/select2/dist/css/1796162739.select2.min.css>
+<link rel="stylesheet" type="text/css" href=/assets/select2/dist/css/1796935989.select2.min.css>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -483,11 +483,11 @@
         </tr>
         <tr>
             <th scope="row">Date Range</th>
-            <td>1913-01-01 to 2026-10-01</td>
+            <td>1913-01-01 to 2026-11-01</td>
         </tr>
         <tr>
             <th scope="row">Last Updated</th>
-            <td>2026-11-10 8:12 AM CST</td>
+            <td>2026-12-10 8:03 AM CST</td>
         </tr>
         <tr>
             <th scope="row" class="align-middle">Notes</th>
@@ -4874,6 +4874,7 @@
                 #2026-08-01|334.980
                 #2026-09-01|336.940
                 #2026-10-01|337.511
+                #2026-11-01|336.040
         </div>
 
 <script type="text/javascript">
@@ -4897,7 +4898,7 @@
             </div>
     </div>
 
-<link href=/css/1796162740.footer.min.css rel="stylesheet" media="all">
+<link href=/css/1796935990.footer.min.css rel="stylesheet" media="all">
 <script></script>
 <br class="clear">
 </div>
@@ -4999,20 +5000,18 @@
     dataLayer.push({ 'userId': researchLiruid });
 
 </script>
-<script src="//fred.stlouisfed.org/assets/jquery/dist/1796162739.jquery.min.js" type="text/javascript"></script>
-<script src="//fred.stlouisfed.org/assets/popperjs/dist/umd/1796162738.popper.min.js"></script>
-<script src="//fred.stlouisfed.org/assets/bootstrap/dist/js/1796162738.bootstrap.min.js"></script>
-<script src="//fred.stlouisfed.org/assets/select2/dist/js/1796162739.select2.full.min.js"></script>
+<script src="//fred.stlouisfed.org/assets/jquery/dist/1796935989.jquery.min.js" type="text/javascript"></script>
+<script src="//fred.stlouisfed.org/assets/popperjs/dist/umd/1796935989.popper.min.js"></script>
+<script src="//fred.stlouisfed.org/assets/bootstrap/dist/js/1796935989.bootstrap.min.js"></script>
+<script src="//fred.stlouisfed.org/assets/select2/dist/js/1796935989.select2.full.min.js"></script>
 <script>
     // force expire the .fred.stlouisfed.org _ga cookie
     document.cookie = document.cookie + '_ga=;domain=.fred.stlouisfed.org;expires=Sat, 01-Jan-2000 00:00:00 GMT';
 </script>
 
-<script defer src="//fred.stlouisfed.org/assets/jquery-menu-aim/1796162739.jquery.menu-aim.min.js"></script>
-
-<script src="//fred.stlouisfed.org/js/1796162739.common.min.js"></script>
-
-<script src="//fred.stlouisfed.org/js/1796162739.508.min.js"></script>
+<script defer src="//fred.stlouisfed.org/assets/jquery-menu-aim/1796935989.jquery.menu-aim.min.js"></script>
+<script src="//fred.stlouisfed.org/js/1796935989.common.min.js"></script>
+<script src="//fred.stlouisfed.org/js/1796935989.508.min.js"></script>
 
 <script>
     var appConfig = {
@@ -5044,22 +5043,22 @@
     }
 
 </script>
-<script src="//fred.stlouisfed.org/assets/dompurify/dist/1796162739.purify.min.js"></script>
-<script defer src="//fred.stlouisfed.org/js/1796070595.banner.js"></script>
+<script src="//fred.stlouisfed.org/assets/dompurify/dist/1796935989.purify.min.js"></script>
+<script defer src="//fred.stlouisfed.org/js/1796847878.banner.js"></script>
 <script src="//accounts.google.com/gsi/client" async defer></script>
-<script src="//fred.stlouisfed.org/assets/stlrch-fred/fred-account-react/dist/1796162738.main.dist.js"></script>
-<script src="//fred.stlouisfed.org/assets/stlrch-fred/fred-account-react/dist/1796162738.vendor.dist.js"></script>
+<script src="//fred.stlouisfed.org/assets/stlrch-fred/fred-account-react/dist/1796935989.main.dist.js"></script>
+<script src="//fred.stlouisfed.org/assets/stlrch-fred/fred-account-react/dist/1796935989.vendor.dist.js"></script>
 
 <script type="text/javascript">
     // update mobile footer filter bar active filter count to content.tagsDrawers tags-number
     $('.filter-button-inner .badge').text($('.tags-number').text());
 </script>
 
-<link href=/css/1796162740.contact.min.css rel="stylesheet" media="(min-width: 767px)">
+<link href=/css/1796935990.contact.min.css rel="stylesheet" media="(min-width: 767px)">
 <script></script>
 
 
-<script type="text/javascript"  src="/ZYokyX/om/D5/399j/UD98cpL8ZkNe4/paiD2VhcwSfwf4Eati/EUtTKgJtRA/WSFuTFE/nNSQ"></script></body>
+<script type="text/javascript"  src="/hQ0dNz/K/I/QoyWsGhL7VdO/5mz7GrcfcV0bG6/Z2soa34n/G3h/0Jl9-aj8"></script></body>
 </html>
 
 

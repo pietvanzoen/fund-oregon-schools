@@ -8,10 +8,13 @@ summary: >
   Oregon's school funding formula counts each English learner as 1.5 students and each student counted in poverty as
   1.25. A 2025 study for the Legislature found state and local spending per student barely changes with district poverty.
 group: How it's shared
+parent: formula
+mechanisms:
+  - ssf-formula
 ---
 # English learner and poverty weights in the formula
 
-Decision this informs: `decisions.md#formula-2027`. Our calculations: `derived/el_and_poverty_weights.csv`, written by
+Our calculations: `derived/el_and_poverty_weights.csv`, written by
 `tools/derive_el_and_poverty_weights.py` from ODE's Nov. 16, 2026 estimate of 2026-27 (`data/ssf_districts_2026-27.csv`).
 
 ## Analysis

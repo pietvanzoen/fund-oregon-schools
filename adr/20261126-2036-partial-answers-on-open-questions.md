@@ -1,6 +1,6 @@
 # An open question can link to what's known so far; there's no "partly answered" status
 
-Status: accepted (2026-11-26, PR #214)
+Status: superseded (2026-12-15, #450). `questions.csv` and the Questions page were retired ([20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md)); an open question is now a research issue, and its partial answer is the link in the issue body.
 
 ## Context
 Some questions can be answered only in part. `esf-pers-relief` (from #22, PR #209) is one: the archive has the

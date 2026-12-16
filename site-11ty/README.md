@@ -6,11 +6,22 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
     cd site-11ty && npm ci && npx eleventy --serve      # http://localhost:8080
     PREVIEW=1 npx eleventy                              # relative links, for hosting from any folder
 
-- `src/_data/archive.js` turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
+- `src/_data/archive.js` is the only data file; it runs `build(load())` from `src/_includes/archive/`, which turns the files into pages: citation pills, "Our analysis" boxes (the files' "Analysis:"
   marker), backticked file references as links, first-mention links to people and dotted links from glossary terms to their pages, backlinks,
-  generated person pages (a stub for everyone in `people.csv` without a profile), the decision tables from the
-  decision CSVs, and the list pages (numbers, quotes, promises, timeline, sources, What's new, questions, glossary).
-- `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `archive.js`)
+  generated person pages (a stub for everyone in `people.csv` without a profile, with each person's positions and proposals from the
+  model CSVs), the list pages (numbers, quotes, timeline, sources, What's new, glossary) and `noindex` stubs for the retired
+  `/decisions/`, `/questions/` and `/promises/`.
+- `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
+  `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
+  the clock; `data.js` (`index`) indexes what it returns and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
+  of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
+  `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
+  `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
+  `calculator.js` load as modules). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
+  `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
+- `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
+  page without a description; `make test` runs it (after `npm ci`).
+- `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
 - The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js`), then Pagefind indexes
   topic, person and glossary pages for search.

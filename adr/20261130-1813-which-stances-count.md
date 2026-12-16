@@ -1,6 +1,6 @@
-# A stance counts only if it's on the record, about this decision and from an actor with a role in it, and each records its venue
+# A stance counts only if it's on the record, about this mechanism and from an actor with a role in it, and each records its venue
 
-Status: accepted (2026-11-30, PR #241). Its append-only reasoning for filling `venue` in place is moot since
+Status: accepted (2026-11-30, PR #241). Amended by [20261214-2307-mechanisms-proposals-bills-replace-decisions.md](20261214-2307-mechanisms-proposals-bills-replace-decisions.md): part (b) now reads "this mechanism", keeping "the choice named in the stance" in the current budget period. Its append-only reasoning for filling `venue` in place is moot since
 [20261201-0646-positions-corrected-in-place.md](20261201-0646-positions-corrected-in-place.md): rows are now corrected in place.
 
 ## Context
@@ -11,7 +11,7 @@ and the Senate Republican Caucus were kept.
 
 ## Decision
 Record a stance only if (a) it's in a primary document in the archive, or in a news record that quotes the actor or
-reports what they said (a paraphrase is marked as one in the stance); (b) it's about this decision or the same choice
+reports what they said (a paraphrase is marked as one in the stance); (b) it's about this mechanism (formerly "this decision") or the same choice
 in the current budget period, named in the stance, and states an amount, a direction, a condition, a priority, an
 objection or a refusal to commit, not a prediction or a description of a proposal; and (c) the actor has a role in it (decides, formally advises, testifies to the deciders or represents the people
 affected). Weight isn't rated: each row records its `venue` (`testimony`, `letter`, `official document`,

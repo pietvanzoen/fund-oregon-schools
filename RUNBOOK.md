@@ -141,3 +141,16 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
 - To see the pages as readers will: `make serve` (http://localhost:8080). CI runs
   the same build on every PR; it fails on a broken internal link, an unknown `[[id]]`, or invalid HTML or an
   accessibility error in the built pages (html-validate).
+
+## Search misses
+Research PRs list queries that missed a page the agent then found another way (`fos-work-issue` steps/pr.md,
+item 8). Once a month, or after about 10 new misses, turn them into eval questions:
+1. `gh api 'repos/pietvanzoen/oregon-ed-trail/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json` (add
+   `page=2` and so on for older PRs), then `python3 tools/search_misses.py /tmp/prs.json > /tmp/misses.csv`.
+2. A row with a `rank_now` is found now: skip it. For each row without one, read the gold page and add a row to
+   `tools/tests/search_eval/questions.csv`: the next `q` id, the query as `question`, the answer the page states,
+   the gold, and origin `log`. Skip a miss whose page doesn't answer the query.
+3. Group the new rows by why search misses them (a table with no headers, a spreadsheet, a long HTML page, wording
+   the page doesn't use) and open or update an issue for the most common cause (#431 holds the known ones).
+4. `python3 tools/eval_search.py --write-baseline` and open a PR with the rows and the baseline. A later search PR
+   that fixes the cause shows it in the eval, and CI keeps it fixed.

@@ -7,6 +7,11 @@ summary: >
   mid-2027. Lawmakers can spend its savings only with a three-fifths vote, plus either an economic condition in the
   constitution or a governor's emergency.
 group: How much
+order: 4
+mechanisms:
+  - education-stability-fund
+  - rainy-day-fund
+  - pers-employer-rates
 ---
 # The Education Stability Fund: Oregon's school reserve
 
@@ -15,10 +20,23 @@ group: How much
 ### What a draw needs
 
 A draw on the Education Stability Fund's principal needs a three-fifths vote in each chamber and either one of the
-economic conditions set in the Oregon Constitution (a trigger) or an emergency declared by the governor. The
-constitution sets that rule for the principal only and treats the fund's investment earnings separately: they are kept
-in the fund or spent on public education as state law provides
-[SRC:legislature/constitution/oregon-constitution.html]. State law pays all of the fund's declared earnings out, 75% to
+economic conditions set in the Oregon Constitution (a trigger) or an emergency declared by the governor
+[SRC:legislature/constitution/oregon-constitution.html]. The constitution sets that rule for the principal only and
+treats the fund's investment earnings separately: they are kept in the fund or spent on public education as state law
+provides [SRC:legislature/constitution/oregon-constitution.html]. The first transfer from the fund was written into
+the amendment that created it [SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.1]. For each later draw the
+Legislature found a revenue-forecast or payroll-jobs trigger met, so no draw so far has used the Governor's declaration
+[SRC:fiscal/lro/2004-08_education-stability-fund-report.pdf p.6]
+[SRC:legislature/bills/2009R1_SB5554_enrolled.pdf p.1]
+[SRC:legislature/bills/2010S1_SB5565_enrolled.pdf p.1]
+[SRC:legislature/bills/2011R1_HB5055_enrolled.pdf p.1]
+[SRC:legislature/bills/2011R1_SB5553_enrolled.pdf p.1]
+[SRC:legislature/bills/2020S2_HB4303_enrolled.pdf p.1]
+[SRC:fiscal/lfo/2011-08_budget-highlights-2011-13.pdf p.21].
+
+<!-- site: visual esf-draw-conditions -->
+
+State law pays all of the fund's declared earnings out, 75% to
 the Oregon Education Fund, for public education and payments on education lottery bonds, and 25% to the Oregon
 Opportunity Grant, financial aid for college students; any part of the Education Fund's share that the director of the
 Department of Administrative Services finds is more than needed goes to the grant as well
@@ -57,6 +75,10 @@ Education Subcommittee in 2026 [SRC:legislature/appointments/2026-01-23_house-co
 the fund. It suggests a narrower draw is being discussed, though it rests on one social media post with no amount or
 bill. It still needs the same vote and trigger. Ruiz describes his proposal as relief while longer-term reform is developed
 [SRC:legislature/social/2026-11-19_ruiz-instagram-osba-panel.txt].
+
+Withdrawals from the Education Stability Fund must go to public education [SRC:fiscal/lro/2025-11_reserve-funds.pdf p.1],
+which the Legislative Fiscal Office describes as K-12 and post-secondary education [SRC:fiscal/lfo/2020-09_budget-reserve-funds.pdf p.2].
+The archive has no source that says whether paying down districts' pension costs counts.
 
 ### Whether an economic trigger is met
 
@@ -410,8 +432,7 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 - At a Nov. 6, 2026, press conference Kotek said, as quoted by KATU, "To tap the one-time reserves for this particular
   instance goes against what we are talking about around enrollment-driving state investment", about Portland Public
   Schools' budget problems [NEWS:NEWS-2026-katu-kotek-pps-1].
-- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators
-  (`decisions.md#grb-2027-29`), don't mention the Education Stability Fund or other reserves
+- Kotek's statement on the December 2026 forecast, and statements on it from three Republican legislators, don't mention the Education Stability Fund or other reserves
   [SRC:gov/press/2026-11-18_kotek_revenue-forecast-statement.html]
   [SRC:legislature/press/2026-11-18_house-republicans_revenue-forecast.pdf]
   [SRC:legislature/press/2026-11-18_senate-republicans_revenue-forecast.pdf]
@@ -427,3 +448,5 @@ million balance projected for the end of 2025-27 in the December 2026 forecast [
 | September 2025 forecast: decline in 2025-27 net available resources from the close-of-session forecast | 2.24% | [DER:reserves/esf_2pct_resources_2025-09] |
 | December 2026 forecast: 2027-29 net General Fund revenue compared with 2025-27 General Fund appropriations (our estimate; leaves out the beginning balance) | 13.5% | [DER:reserves/esf_3pct_2026-12] |
 | How far 2027-29 net General Fund revenue would have to fall from the December 2026 forecast to meet the 3% test (our estimate; appropriations unchanged) | 14.6% | [DER:reserves/esf_3pct_drop_needed_2026-12] |
+| Three-fifths of the House's seats, rounded up (our sum; seats, not members serving) | 36 seats | [DER:reserves/house_three_fifths] |
+| Three-fifths of the Senate's seats, rounded up (our sum; seats, not members serving) | 18 seats | [DER:reserves/senate_three_fifths] |

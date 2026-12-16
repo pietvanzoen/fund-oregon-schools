@@ -56,7 +56,7 @@ The `fetch-sources` Action runs on the push, downloads the queued rows on GitHub
 your branch as "fetch-sources bot". Poll for it (every 30–60 s, give up after 20 minutes):
 
 ```bash
-gh api "repos/pietvanzoen/fund-oregon-schools/actions/workflows/fetch-sources.yml/runs?branch=$(git branch --show-current)&per_page=1" \
+gh api "repos/pietvanzoen/oregon-ed-trail/actions/workflows/fetch-sources.yml/runs?branch=$(git branch --show-current)&per_page=1" \
   --jq '.workflow_runs[0] | {status, conclusion, head_sha, html_url}'
 ```
 

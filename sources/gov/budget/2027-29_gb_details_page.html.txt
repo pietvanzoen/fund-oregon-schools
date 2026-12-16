@@ -75,6 +75,8 @@ Supplemental Information
 
 </das/Financial/Governorbudget/capital-budgeting-section.pdf> Capital Budgeting
 
+</das/Financial/Documents/2027-29-grb-bonded-projects.pdf> Bond Projects Included in the Governor's Budget
+
 </das/Financial/Governorbudget/revenue-section.pdf> Revenue
 
 </das/Financial/Governorbudget/expenditure-section.pdf> Expenditures

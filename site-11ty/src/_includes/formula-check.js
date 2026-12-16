@@ -1,6 +1,6 @@
 // The calculator's build check (#358): the formula module must reproduce ODE's printed grants. Hand-worked cases
 // are in site-11ty/test/ssf-formula.test.js.
-// It runs in archive.js, so a failure fails the site build.
+// It runs in _includes/archive/pages/tools.js, so a failure fails the site build.
 import { calculate } from "../assets/ssf-formula.js";
 
 const near = (a, b, tol, what) => {
@@ -16,7 +16,14 @@ export function checkFormula(model) {
   // Invariants on the real data, at a few changed weights: formula revenue still uses the whole pot, the
   // hold-harmless cost is never negative, the districts' changes add up to what the outside students and $0
   // districts give up (the page's balance line)
-  for (const w of [{ el: 1 }, { poverty: 0.5 }, { sped: 0.5 }, { pregnant_parenting: 0, el: 0.75 }]) {
+  for (const w of [
+    { el: 1 },
+    { poverty: 0.5 },
+    { sped: 0.5 },
+    { pregnant_parenting: 0, el: 0.75 },
+    { small: 2 },
+    { small: 0.5, sped: 1.2 },
+  ]) {
     const r = calculate(model, { ...model.weights, ...w });
     near(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${JSON.stringify(w)}`);
     const moved = r.rows.reduce((t, x) => t + x.change, 0);

@@ -11,7 +11,7 @@ Least new code that fully does the job; adapted from the ponytail rules
 (github.com/DietrichGebert/ponytail). Lazy about the solution, never about the scope.
 
 - **Before writing:** read the affected code and list everywhere the change must reach: callers, tests, the
-  workflows, the site build (`site-11ty/`, mainly `src/_data/archive.js`), the skills (each `SKILL.md` and fos-work-issue's `steps/`), the reviewer prompts, CLAUDE.md and
+  workflows, the site build (`site-11ty/`, mainly `src/_includes/archive/`), the skills (each `SKILL.md` and fos-work-issue's `steps/`), the reviewer prompts, CLAUDE.md and
   `.claude/rules/`, the nightly scheduled tasks' prompts (they call `tools/next_issue.py`; tell the maintainer), README, RUNBOOK,
   the entity diagram in `RESEARCH.md` ("The model": a new file type or relationship), and any record in `adr/`
   that the change touches or reverses.
@@ -36,10 +36,13 @@ Least new code that fully does the job; adapted from the ponytail rules
   `save_youtube.py`) test their pure helpers; the main flow stays untested. Derive scripts (`tools/derive_*.py`)
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
-  stays the regression check. Site code (`site-11ty/`) gets no tests, except a page script's functional core: logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) gets `node:test` cases in `site-11ty/test/` (no
-  dependencies; `make test` runs them), and its page script stays a thin shell that reads and writes the page
-  (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
+  stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) and the build's modules in `src/_includes/archive/`
+  get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
+  `site-11ty/` since the build's modules import the site's). A page script stays a thin
+  shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
+  shell is `load.js`, the only module that reads files, runs `git` or reads the clock; the build's modules are tested
+  (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
   npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
@@ -56,13 +59,13 @@ Least new code that fully does the job; adapted from the ponytail rules
   aren't touched (`adr/20261123-2131-csv-line-endings-via-gitattributes.md`)
 - `adr/YYYYMMDD-HHMM-<slug>.md` — architecture decision records, named by the UTC time they're created: context,
   decision, options weighed, when to revisit
-- Tools: `tools/search.py`, `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py` (`--measures` for the
-  review measures), `tools/check_sources.py`, `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
+- Tools: `tools/search.py` (scored by `tools/eval_search.py` on the frozen sets in `tools/tests/search_eval/`;
+  `tools/search_misses.py` collects the misses research PRs report), `tools/doc.py`, `tools/linkify.py`, `tools/check_citations.py`, `tools/check_sources.py`, `tools/fetch_sources.py`, `tools/ocr_pdfs.py`, `tools/save_youtube.py`, `tools/next_issue.py`, `tools/watch_sources.py` (with `watch/`: the feeds and the seen-list), `tools/hearing_prompt.py` (spelling hints for hearing transcripts), `tools/parse_ssf_districts.py` (the formula calculator's district data from ODE's estimate pages), `tools/parse_district_ids.py` (each district's NCES number and Census boundary, for a map), `tools/derive_<topic>.py`,
   `tools/tests/` (one `test_<tool>.py` per tool, `helpers.py`)
 - `Makefile` — the common commands (`make` lists them); CI's check job runs `make citations sources test derive-check`.
   Why: `adr/20261126-2010-makefile-for-common-commands.md`
 - Site: `site-11ty/` builds oregonedtrail.org with Eleventy (`make serve`);
-  every page but About (`website/about.md`) is generated from `analysis/` and `sources/` in `src/_data/archive.js`,
+  every page but About (`website/about.md`) is generated from `analysis/` and `sources/` by `src/_includes/archive/` (entry: `src/_data/archive.js`; module map in `site-11ty/README.md`),
   guides included (`/guides/`, `adr/20261128-0005-guides-built-from-topic-summaries.md`).
   Why Eleventy: `adr/20261124-0837-site-built-with-eleventy.md`
 - Citation chips (`Page.render`, `card.js`): each chip is only its icon, named by `aria-label`. A run of back-to-back

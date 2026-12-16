@@ -1,7 +1,7 @@
 # Site design: direction C, "Kitchen table"
 
 The maintainer picked direction C (Nov 23, 2026) from three drawn options. The mockups (exports from the design canvas; open
-them in a browser) and the screenshots are no longer in the tree: they're at [commit 2288eb1](https://github.com/pietvanzoen/fund-oregon-schools/tree/2288eb1/site-11ty/design), the last commit that has them
+them in a browser) and the screenshots are no longer in the tree: they're at [commit 2288eb1](https://github.com/pietvanzoen/oregon-ed-trail/tree/2288eb1/site-11ty/design), the last commit that has them
 (`direction-c/`, `chrome/`, `home/`, `search/`, `screenshots/`). This file is the spec; the mockups win where they show
 something this file doesn't.
 
@@ -58,7 +58,8 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   stack (several sources of different kinds), calc (our calculation or estimate), think (our analysis), topic,
   guide, question, term (glossary), person, chart, diagram (pages without a kind of their own, such as the
   timeline or What's new, keep the topic bookmark); the home page's four entry points decision, dollar,
-  share and school; calendar (coming-up date); up, down, diff and divide (calculator only, always with a signed
+  share and school; calendar (coming-up date); capitol (an act or vote of the Legislature), signed (an official's signed declaration
+  or order) and trigger (an economic trigger), first on the Education Stability Fund diagram; up, down, diff and divide (calculator only, always with a signed
   number and its word); search, chevron and close (controls).
 - **No icon marks a stance, a rating or a judgement**: no ticks, crosses, warning signs, stars, scales or targets,
   and never red and green. Direction arrows are blue (more) and orange (less).
@@ -66,6 +67,20 @@ white rounded square with a dotted trail in blue ending in a gold dot (see the m
   option kinds and status are label pills.
 - From here on, a new icon is added only for a meaning that recurs on three or more pages. The current drawings are placeholders
   for a commissioned set; swap the paths in `icons.js` and keep the names.
+
+Conditions (`.cond-*`, `kind: conditions`; `adr/20261212-0739-conditions-visuals.md`): groups with a solid 1px Muted border (radius 12),
+headed "All of these" or "At least one of these" and joined by "and"; cards Blue 2px border, `#e8f1fa` fill, Deep blue 14px labels
+(500), "or" between the cards of an "any" group, a Ground result box. Dashed borders mean `open` only. No icons: the label carries
+the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per seat, a 16px circle outlined in Muted, filled for the votes needed,
+10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
+label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
+
+Calendar (`.cal-*`, `kind: calendar`; `adr/20261215-0649-calendar-visuals.md`): lanes with a 132px name column and 1px Line
+borders, months across with Line gridlines. A one-day event is an 11px Deep blue diamond (white fill when tentative) with a
+13px label and a 12px Muted date under it; a span is a 26px Blue bar with white text; an expected span is a 12px hatched bar
+with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
+it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
+dated list (tentative and expected items get a dashed left edge).
 
 ## Link-preview cards
 
@@ -98,19 +113,19 @@ its data row.
 Inline analysis in a list of facts: a yellow highlight starting with **Our analysis:**. (STYLE.md: "our analysis", never a bare "we".)
 
 Menu and footer (`chrome/`): on phones the three nav links go behind a **Menu** button in the masthead (white tab
-with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Topics,
-Who decides, What's being decided, a divider, then **About this site**. Desktop keeps the three links inline, with no
+with an up chevron when open, `aria-expanded`, `aria-controls`), opening a white list under the masthead: Guides, Topics,
+Who decides, a divider, then **About this site**. Desktop keeps the nav links inline, with no
 About link. Without JavaScript the list stays open. The footer has a row of links (About this site, What's new,
 Contact: hello@oregonedtrail.org with the address shown as text, Research archive on GitHub), the one-line explainer
 with pills, and "Run by Oregon public school parents. Analysis licensed CC BY 4.0."
 
-Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, "Run by Oregon public school
-parents. About this site", a large search box); a **Coming up** banner for the next dated row of `timeline.md`;
-**Start here** as four cards from START.md's entry points, with line icons; **Key numbers for 2027-29** as tiles
-("$12.56 billion", unit smaller) with a source pill each, the "Analysis:" line as the yellow box, the funding chart and
-the other bullets as a list; **What's new** (latest three from `updates.csv`) beside **Read first** (first four, the
-rest behind "All eight"); **Look things up** cards for the Reference list. Text the layout needs goes in START.md,
-cited, never in the template.
+Home page (`home/`), built from `analysis/START.md`: a white top band (title, description, two buttons from START.md's
+paragraph of links, the first one blue; an image paragraph
+in START.md, `![alt](/assets/...)`, becomes an illustration to the right of the text, above it on phones); a
+**Coming up** banner for the next dated row of `timeline.md`; **Start with a guide**, a card per guide with its step
+count, reading time (200 words a minute), description and numbered steps; **Go deeper** as four cards from START.md's
+entry points, with line icons, and an All topics link; **What's new** (latest three from `updates.csv`). Search is in the masthead. Text the
+layout needs goes in START.md, cited, never in the template.
 
 Search (`search/`, #159): the GOV.UK pattern. A search icon button at the right of the masthead, after a thin divider
 (phones: next to Menu) opens a white panel under the masthead: "Search Oregon Ed Trail", a large field, a blue button
