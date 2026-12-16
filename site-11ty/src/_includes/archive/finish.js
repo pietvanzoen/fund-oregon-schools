@@ -10,6 +10,16 @@ import { pageIcon, pageMeta } from "./page.js";
 // List pages long enough to need the "On this page" box that topics and guides have
 const LIST_TOC = new Set(["sources", "timeline", "updates"]);
 
+// Related pages on a term's page, by kind: a page takes the first prefix its id starts with ("" takes the rest)
+const RELATED_KINDS = [
+  ["topic:", "Topics"],
+  ["guide:", "Guides"],
+  ["visual:", "Charts and diagrams"],
+  ["person:", "People"],
+  ["glossary:", "Terms"],
+  ["", "Other pages"],
+];
+
 // The topic file's sections as cards; ids stay the same, headings say what each one is
 
 const SECTIONS = {
@@ -109,14 +119,25 @@ export function finish(ctx, pages) {
     const walk = p.id.startsWith("guide:");
     if ((p.id.startsWith("topic:") || walk || LIST_TOC.has(p.id)) && heads.length > 1)
       p.aside += `<nav class="box side-box side-top" aria-labelledby="otp"><h2 class="side-title" id="otp">On this page</h2><ul class="side-list">${heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul></nav>`;
-    if (p.backlinks.length)
-      p.aside += `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2><ul class="side-list">${p.backlinks
-        .sort((a, b) => a.title.localeCompare(b.title))
-        .map(
-          (b) =>
-            `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(ctx, b.id))}<span>${esc(b.title)}</span></a></li>`,
-        )
-        .join("")}</ul></section>`;
+    if (p.backlinks.length) {
+      const ul = (bs) =>
+        `<ul class="side-list">${bs
+          .sort((a, b) => a.title.localeCompare(b.title))
+          .map(
+            (b) =>
+              `<li><a class="with-i" href="${b.url}" data-card="${b.id}">${icon(pageIcon(ctx, b.id))}<span>${esc(b.title)}</span></a></li>`,
+          )
+          .join("")}</ul>`;
+      // A term's page is often where a search lands, so its related pages are grouped, topics first
+      const kind = (b) => RELATED_KINDS.findIndex(([k]) => b.id.startsWith(k));
+      const list = p.id.startsWith("glossary:")
+        ? RELATED_KINDS.map(([, label], i) => [label, p.backlinks.filter((b) => kind(b) === i)])
+            .filter(([, bs]) => bs.length)
+            .map(([label, bs]) => `<h3 class="side-k">${label}</h3>${ul(bs)}`)
+            .join("")
+        : ul(p.backlinks);
+      p.aside += `<section class="box side-box" aria-labelledby="rel"><h2 class="side-title" id="rel">Related pages</h2>${list}</section>`;
+    }
     if (p.terms.size) {
       // after Related pages; past 10, the rest behind "See N more"
       const li = [...p.terms]

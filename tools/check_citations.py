@@ -227,10 +227,11 @@ def main():
                 errors.append(f"{where}: unknown video {path}")
 
     glossary_path = os.path.join(ANALYSIS, "glossary.csv")
-    glossary = set()
+    glossary, glossary_rows = set(), []
     if os.path.exists(glossary_path):
         with open(glossary_path, newline="", encoding="utf-8") as fh:
-            glossary = {r["term"] for r in csv.DictReader(fh)}
+            glossary_rows = list(csv.DictReader(fh))
+        glossary = {r["term"] for r in glossary_rows}
 
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
     topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
@@ -323,6 +324,10 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     check_people_and_positions(errors)
     check_mechanisms(topic_meta, glossary, errors)
+    for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
+            if t not in topic_meta:
+                errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
