@@ -178,6 +178,12 @@ th{font-weight:600}
 .side-list a{display:inline-block;padding:4px 0}
 .side-list a.with-i{display:flex;gap:8px;align-items:flex-start}.with-i .i{margin-top:.25em}
 @media(pointer:coarse){.side-list a,.list-link,.people-list a{display:inline-block;padding:10px 0}.topic-list li{padding-top:4px}}
+.side-k{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 0 2px}
+/* a term's page: the topic pages that explain it, under the definition */
+.readmore{margin-top:24px;border-left:4px solid var(--blue)}
+.rm-main a{font-size:19px;font-weight:600}
+.rm-d,.rm-g{color:var(--muted);font-size:16px}
+.rm-k{font-size:16px;margin:12px 0 4px}
 
 /* home */
 .home-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:8px;align-items:start}

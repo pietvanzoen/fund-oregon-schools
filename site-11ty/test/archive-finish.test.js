@@ -26,10 +26,13 @@ const page = (id, title, refs = []) => {
 const build = () => {
   const pages = [
     page("topic:a", "Topic A", ["topic:a", "topic:b", "visual:v"]),
-    page("topic:b", "Topic B", ["topic:b", "visual:v"]),
-    page("guide:g", "AAA guide", ["visual:v"]),
+    page("topic:b", "Topic B", ["topic:b", "visual:v", "glossary:t"]),
+    page("guide:g", "AAA guide", ["visual:v", "glossary:t"]),
     ...["v", "w", "x"].map((id) => page(`visual:${id}`, ctx.visuals[id].title)),
     page("visuals", "Charts and diagrams"),
+    page("glossary:t", "Term T"),
+    page("numbers", "The numbers", ["glossary:t"]),
+    page("person:p", "A person", ["glossary:t"]),
     Object.assign(page("retired", "Retired", ["topic:a"]), { noindex: true }),
   ];
   finish(ctx, pages);
@@ -65,4 +68,15 @@ describe("chart grouping", () => {
     assert.deepEqual(heads, ["On Topic B", "On Start here", "Not on a page yet"]));
   it("lists the unshown visual under Not on a page yet", () =>
     assert.ok(html.split("<h2>Not on a page yet</h2>")[1].includes('href="/visuals/x/"')));
+});
+
+describe("related pages on a term's page", () => {
+  const aside = build()["glossary:t"].aside;
+  it("groups them by kind, topics first, other pages last", () =>
+    assert.deepEqual(
+      [...aside.matchAll(/<h3 class="side-k">(.*?)<\/h3>/g)].map((m) => m[1]),
+      ["Topics", "Guides", "People", "Other pages"],
+    ));
+  it("puts each page under its kind", () =>
+    assert.match(aside, /People<\/h3><ul class="side-list"><li><a[^>]+href="\/person\/p\/"/));
 });
