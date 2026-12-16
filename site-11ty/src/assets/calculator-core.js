@@ -304,8 +304,8 @@ export function swarmSvg(points, boxWidth) {
   // still too tall: squeeze the stack, letting dots overlap
   const extent = Math.max(...placed.map((d) => Math.abs(d.cy)));
   if (extent > tallest) for (const d of placed) d.cy *= tallest / extent;
-  const top = Math.min(0, ...placed.map((d) => d.cy - d.r));
-  const bottom = Math.max(0, ...placed.map((d) => d.cy + d.r));
+  // the plot keeps one height whatever the weights, so the page doesn't jump while typing (the stack is fitted to it)
+  const [top, bottom] = [-tallest, tallest];
   const mid = T - top + 6;
   const base = mid + bottom + 8; // the axis line, under the lowest dot
   const H = base + 40;
@@ -317,6 +317,10 @@ export function swarmSvg(points, boxWidth) {
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
   const outside = points.filter(off).length;
   let g = text(4, 12, "Change, % of funding", "start");
+  // a light line at every 1% (5% or 10% once lines would sit closer than 4px), so a wider scale reads as wider
+  const step = [0.01, 0.05, 0.1].find((v) => (v * (width - L - R)) / (2 * lim) >= 4) ?? 0.1;
+  for (let k = Math.ceil(-lim / step - 1e-9); k * step <= lim + 1e-9; k++)
+    g += line(X(k * step), T - 8, X(k * step), base, "minor");
   for (const v of narrow ? [-lim, 0, lim] : [-lim, -lim / 2, 0, lim / 2, lim]) {
     g += line(X(v), T - 8, X(v), base, v ? "grid" : "zero");
     g += text(X(v), base + 16, pct(v, 1), v === -lim ? "start" : v === lim ? "end" : "middle");

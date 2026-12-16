@@ -427,6 +427,11 @@ describe("swarmSvg", () => {
     assert.equal(c[0], d[0]); // same value, same place along the axis
     assert.ok(Math.hypot(c[0] - d[0], c[1] - d[1]) >= c[2] + d[2]);
   });
+  it("draws a light line at every 1% of funding, so a wider scale shows more lines", () => {
+    const wide = swarmSvg([{ name: "A", x: 0, y: 0.04, admr: 9, change: 1 }], 600); // scale ±5%: −5% to +5%
+    assert.equal(wide.match(/class="minor"/g).length, 11);
+    assert.equal(svg.match(/class="minor"/g).length, 3); // scale ±1%
+  });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
   it("at current law, draws every dot at zero in a row with a prompt and no labels", () => {
     const law = swarmSvg(
