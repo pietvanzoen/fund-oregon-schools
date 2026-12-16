@@ -109,6 +109,11 @@ function update(shout = false) {
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);
+    // the side copy follows the form, except while it's the box being typed in
+    const d = $(`d-${k}`);
+    if (d !== document.activeElement) d.value = $(`w-${k}`).value;
+    setTone(d, w.tone);
+    d.toggleAttribute("aria-invalid", $(`w-${k}`).hasAttribute("aria-invalid"));
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
@@ -170,6 +175,13 @@ $("calc-rows").addEventListener("click", (e) => {
   $("calc-ex").value = a.dataset.ex;
   update();
 });
+// the side copy of the weights writes into the form, which stays the one source
+$("calc-dock").addEventListener("input", (e) => {
+  $(`w-${e.target.dataset.k}`).value = e.target.value;
+  update();
+});
+$("calc-dock").addEventListener("change", () => update(true));
+$("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   update(true);

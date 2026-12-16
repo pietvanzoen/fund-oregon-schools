@@ -215,7 +215,14 @@ The tables below show one district's students with extra weight, then work it th
       "tools/formula-calculator",
     ) +
     `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+  // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
+  const DOCK = [...FIELDS.map(([k, label]) => [k, label]), ["small", "Small school corrections"]];
+  const dock = DOCK.map(
+    ([k, label]) =>
+      `<p class="calc-dock-f"><label for="d-${k}">${label}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`,
+  ).join("");
   Object.assign(p, {
+    sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">Back to current law</button></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:
