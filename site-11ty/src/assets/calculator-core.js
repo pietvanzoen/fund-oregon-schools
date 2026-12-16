@@ -255,6 +255,10 @@ export function scatterPoints(rows, districts) {
 const tickStep = (span, most) =>
   [0.001, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5].find((s) => span / s <= most) ?? 1;
 
+// the chart's hover and tap note for one dot
+export const tipHtml = (p) =>
+  `<strong>${esc(p.name)}</strong><span>${signed(p.change)}, ${pct(p.y, 1)} of funding</span><span>Weighted students ${pct(p.x, 1)}</span>`;
+
 // points: scatterPoints(); rise: the state's rise in weighted students (where a district's change is $0); width: px
 export function scatterSvg(points, rise, boxWidth) {
   const width = Math.max(boxWidth, 280); // a hidden box measures 0
@@ -288,11 +292,12 @@ export function scatterSvg(points, rise, boxWidth) {
   );
   g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `State: ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there;
   // biggest districts first, so the small dots sit on top
-  g += [...points]
-    .sort((a, b) => b.admr - a.admr)
+  g += points
+    .map((p, i) => [p, i])
+    .sort(([a], [b]) => b.admr - a.admr)
     .map(
-      (p) =>
-        `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}"><title>${esc(p.name)}: ${pct(p.y, 1)}</title></circle>`,
+      ([p, i]) =>
+        `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}" data-i="${i}"/>`,
     )
     .join("");
   if (points.length) {

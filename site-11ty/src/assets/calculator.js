@@ -20,6 +20,7 @@ import {
   studentsHtml,
   summarize,
   sumNote,
+  tipHtml,
   usd,
   view,
   weightChips,
@@ -44,13 +45,50 @@ const setTone = (el, tone) => {
 };
 
 let last; // the latest results, so the chart can be redrawn at a new width without the rest of the page
+let points = [];
+let drawn;
 function drawChart() {
   const { r, s } = last;
-  $("calc-scatter").innerHTML =
-    s.up + s.down
-      ? scatterSvg(scatterPoints(r.rows, model.districts), model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
-      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>';
+  points = s.up + s.down ? scatterPoints(r.rows, model.districts) : [];
+  const html =
+    (points.length
+      ? scatterSvg(points, model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
+      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>') +
+    '<p class="calc-tip" hidden></p>';
+  // a tap on the chart blurs a weight box, which reruns update(): keep the open note when nothing changed
+  if (html !== drawn) $("calc-scatter").innerHTML = drawn = html;
 }
+// hover or tap: the note for the nearest dot within 16px, as small dots are hard to hit
+function showTip(e) {
+  const tip = $("calc-scatter").querySelector(".calc-tip");
+  const svg = $("calc-scatter").querySelector("svg");
+  if (!svg) return;
+  const box = svg.getBoundingClientRect();
+  const scale = box.width / svg.viewBox.baseVal.width;
+  let best;
+  let near = 16;
+  for (const c of svg.querySelectorAll("circle")) {
+    const d = Math.hypot(
+      box.left + c.cx.baseVal.value * scale - e.clientX,
+      box.top + c.cy.baseVal.value * scale - e.clientY,
+    );
+    if (d < Math.max(near, c.r.baseVal.value * scale)) [best, near] = [c, d];
+  }
+  for (const c of svg.querySelectorAll(".on")) c.classList.remove("on");
+  tip.hidden = !best;
+  if (!best) return;
+  best.classList.add("on");
+  tip.innerHTML = tipHtml(points[best.dataset.i]);
+  const at = $("calc-scatter").getBoundingClientRect();
+  const x = box.left + best.cx.baseVal.value * scale - at.left;
+  tip.style.left = `${Math.min(Math.max(x - tip.offsetWidth / 2, 0), at.width - tip.offsetWidth)}px`;
+  tip.style.top = `${box.top + best.cy.baseVal.value * scale - at.top - tip.offsetHeight - 12}px`;
+}
+$("calc-scatter").addEventListener("pointermove", showTip);
+$("calc-scatter").addEventListener("pointerdown", showTip);
+$("calc-scatter").addEventListener("pointerleave", (e) => {
+  if (e.pointerType === "mouse") showTip({ clientX: -1e4, clientY: -1e4 });
+});
 
 // shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
 function update(shout = false) {

@@ -21,6 +21,7 @@ import {
   studentsHtml,
   summarize,
   sumNote,
+  tipHtml,
   tone,
   usd,
   view,
@@ -398,6 +399,14 @@ describe("scatterPoints", () => {
   });
 });
 
+describe("tipHtml", () => {
+  it("names the district with its change, share of funding and rise in weighted students", () =>
+    assert.equal(
+      tipHtml({ name: "A & B", change: -1234.4, y: -0.0123, x: 0.031 }),
+      "<strong>A &#38; B</strong><span>−$1,234, −1.2% of funding</span><span>Weighted students +3.1%</span>",
+    ));
+});
+
 describe("scatterSvg", () => {
   const pts = [
     { name: "A & B", x: 0.1, y: 0.05, admr: 50, change: 10 },
@@ -406,7 +415,7 @@ describe("scatterSvg", () => {
   const svg = scatterSvg(pts, 0.05, 600);
   it("draws one named dot per district and the state's rise", () => {
     assert.equal(svg.match(/<circle/g).length, 2);
-    assert.ok(svg.includes("<title>A &#38; B: +5.0%</title>"));
+    assert.ok(svg.includes('data-i="0"') && svg.includes('data-i="1"'));
     assert.ok(svg.includes("State: +5.0%"));
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
