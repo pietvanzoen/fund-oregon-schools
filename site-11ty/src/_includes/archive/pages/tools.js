@@ -2,19 +2,17 @@
 import path from "node:path";
 
 import {
-  balance,
-  balanceHtml,
   exampleHtml,
   groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
+  outsideRow,
   rowHtml,
   SIZE_NAMES,
-  signed,
   sizeOf,
   studentsHtml,
-  summarize,
+  sumNote,
   usd,
   workedExample,
 } from "../../../assets/calculator-core.js";
@@ -68,7 +66,8 @@ export function toolPages(ctx, pages) {
     })),
   };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
-  const bal = balance(summarize(base));
+  const tableRows = [...base.rows, outsideRow(base, model.ratio)];
+  const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
   const trans = model.districts.reduce((s, d) => s + d.trans, 0);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
@@ -97,7 +96,7 @@ export function toolPages(ctx, pages) {
       ([k, label, who]) =>
         `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
     ).join("") + smallField;
-  const rows = [...base.rows]
+  const rows = [...tableRows]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(rowHtml)
     .join("");
@@ -106,7 +105,7 @@ export function toolPages(ctx, pages) {
   const unplaced = model.districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
   const groupTable = (id, caption, first, names, of) =>
-    `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th><th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">Total change</th><th scope="col">Median per ADMw</th></tr></thead><tbody id="${id}">${groupHtml(groups(base.rows, of, names))}</tbody></table></section>`;
+    `<h3 id="${id}-h">${caption}</h3><section class="scroll" tabindex="0" aria-labelledby="${id}-h"><table class="calc-groups" aria-labelledby="${id}-h"><thead><tr><th scope="col">${first}</th><th scope="col">Districts</th><th scope="col">Get more</th><th scope="col">Get less</th><th scope="col">No change</th><th scope="col">Total change</th><th scope="col">Change, % of funding</th></tr></thead><tbody id="${id}">${groupHtml(groups(base.rows, of, names))}</tbody></table></section>`;
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
@@ -126,17 +125,20 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>${icon("up", "i calc-i-up")}Increased funding</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-up">No district gets more</span>.</span></dd></div>` +
-    `<div><dt>${icon("down", "i calc-i-down")}Reduced funding</dt><dd><span id="calc-hold">$0</span><span class="calc-hint"><span id="calc-down">No district gets less</span>.</span></dd></div>` +
-    `<div><dt>${icon("diff", "i calc-i")}Difference</dt><dd><span id="calc-diff">${signed(bal.value)}</span><span class="calc-hint">Increased minus reduced.</span></dd></div>` +
-    `<div><dt>${icon("divide", "i calc-i")}Per weighted student</dt><dd><span id="calc-ratio">${usd(base.ratio * 4500)}</span><span id="calc-ratio-diff" class="calc-delta">Same as current law</span><span class="calc-hint">$4,500 times the funding ratio, <span id="calc-ratio-n">${base.ratio.toFixed(9)}</span>.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
-    `<div class="calc-notes"><div class="calc-where"><p><strong>Where the difference goes.</strong> Two groups share the total without showing a change in the table: students outside the district pages, who aren't in it, and districts with a $0 grant, whose local taxes cover a change in their formula amount until it passes them. What they lose, other districts gain, and the other way round.</p><div id="calc-balance">${balanceHtml(bal.items)}</div></div>` +
-    `<p><strong>Reduced funding</strong> is also a cost: if the state spent this much more, on top of the formula, no district would get less than the department's estimate.</p>` +
-    `<p><strong>Per weighted student</strong> spreads the money over every weighted student (<a href="#the-math">see The math</a>). Each district's amount also moves $25 for each year its teachers' average experience is above or below the state's. The department's: ${usd(model.ratio * 4500)} (${model.ratio.toFixed(9)}).</p>` +
-    `<p>Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.</p></div>` +
+    `<div><dt>Weights you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span><span class="calc-hint">Other weights stay at current law.</span></dd></div>` +
+    `<div><dt>${icon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
+    `<div><dt>${icon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
+    `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
+    `<div class="calc-notes">${p.render(
+      `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E}. The formula's total also counts local revenue, mostly property taxes.
+
+Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Counts include changes of $1 or more.`,
+      "tools/formula-calculator",
+    )}</div>` +
     `<h2>Who gains and loses</h2>` +
+    `<figure class="calc-fig"><figcaption><strong>Districts whose weighted student count rises more than the state's get more.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students. Up: its change as a share of its formula funding, the state grant plus local revenue. Across: how much your weights raise its weighted student count. The table further down lists every district.</span></figcaption><div id="calc-scatter"><p class="calc-hint">Change a weight above to see who gains and loses.</p></div></figure>` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Median per ADMw is the middle district's change per weighted student (with an even number of districts, the average of the middle two). Counts include changes of $1 or more.`,
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes of $1 or more.`,
       "tools/formula-calculator",
     ) +
     groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
@@ -157,6 +159,7 @@ The results are our own illustrative calculation, not department figures. Studen
     `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
     `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
+    `<p id="calc-sum" class="calc-hint calc-note">${sumNote(tableRows)}</p>` +
     p
       .render(
         `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints their local revenue equal to the formula amount, with a negative Revenue Adjustment for the rest; only these districts have one ${E}. By our reading, that adjustment is the amount above the formula, so the calculation adds it back: one of these districts gets a grant here only once its formula amount passes its full local revenue.`,
@@ -205,7 +208,7 @@ The tables below show one district's students with extra weight, then work it th
 - **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
 - **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
-- **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside the district pages stay at the department's count and get the new ratio too.
+- **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
 - **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
 - **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.

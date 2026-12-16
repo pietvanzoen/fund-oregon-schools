@@ -2,26 +2,29 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  balance,
-  balanceHtml,
   countText,
   exampleHtml,
   groupHtml,
   groups,
   localeOf,
   nextSort,
-  perStudentNote,
+  OUTSIDE_ID,
+  outsideRow,
   readWeights,
   rowHtml,
+  scatterPoints,
+  scatterSvg,
   shown,
   signed,
   sizeOf,
   spoken,
   studentsHtml,
   summarize,
+  sumNote,
   tone,
   usd,
   view,
+  weightChips,
   weightNote,
   workedExample,
 } from "../src/assets/calculator-core.js";
@@ -68,11 +71,11 @@ describe("sizeOf and localeOf", () => {
 
 describe("groups", () => {
   const rows = [
-    { change: 100, perWeighted: 10 },
-    { change: -50, perWeighted: -5 },
-    { change: 0.4, perWeighted: 0.1 },
-    { change: -20, perWeighted: -1 },
-    { change: 30, perWeighted: 3 },
+    { change: 100, odeTotal: 1000 },
+    { change: -50, odeTotal: 2000 },
+    { change: 0.4, odeTotal: 500 },
+    { change: -20, odeTotal: 1000 },
+    { change: 30, odeTotal: 1500 },
   ];
   const g = groups(rows, ["A", "A", "B", "A", "B"], ["A", "B", "C"]);
   it("keeps the order given and drops a group with no districts", () =>
@@ -80,21 +83,22 @@ describe("groups", () => {
       g.map((x) => x.name),
       ["A", "B"],
     ));
-  it("counts, totals and takes the median change per ADMw of each group", () => {
-    // A: +100, -50, -20 -> 1 gains, 2 lose, total +30; per ADMw 10, -5, -1 -> median -1
-    assert.deepEqual(g[0], { name: "A", n: 3, up: 1, down: 2, total: 30, median: -1 });
-    // B: +0.40 doesn't count as a gain ($1 or more); median of 0.1 and 3 is 1.55
+  it("counts, totals and takes the change as a share of the group's formula funding", () => {
+    // A: +100, -50, -20 -> 1 gains, 2 lose, none unchanged, total +30 of 4,000 = 0.75%
+    assert.deepEqual(g[0], { name: "A", n: 3, up: 1, down: 2, none: 0, total: 30, pct: 0.75 });
+    // B: +0.40 isn't a change ($1 or more), so 1 gains and 1 doesn't change; +30.4 of 2,000 = 1.52%
     assert.equal(g[1].up, 1);
     assert.equal(g[1].down, 0);
+    assert.equal(g[1].none, 1);
     assert.ok(Math.abs(g[1].total - 30.4) < 1e-9);
-    assert.ok(Math.abs(g[1].median - 1.55) < 1e-9);
+    assert.ok(Math.abs(g[1].pct - 1.52) < 1e-9);
   });
   it("renders a row per group, with the sign and colour on each change", () => {
     const html = groupHtml(g);
     assert.equal(html.match(/<tr/g).length, 2);
     assert.ok(
       html.startsWith(
-        '<tr><th scope="row">A</th><td>3</td><td>1</td><td>2</td><td class="calc-up">+$30</td><td class="calc-down">−$1</td></tr>',
+        '<tr><th scope="row">A</th><td>3</td><td>1</td><td>2</td><td>0</td><td class="calc-up">+$30</td><td class="calc-up">+0.75%</td></tr>',
       ),
     );
   });
@@ -107,17 +111,12 @@ describe("summarize", () => {
     assert.equal(s.gain, 101);
     assert.equal(s.loss, 50.4);
   });
-  it("counts only changes of $1 or more", () => {
+  it("counts only changes of $1 or more, and the rest as no change", () => {
     assert.equal(s.up, 1);
     assert.equal(s.down, 1);
+    assert.equal(s.none, 3);
   });
   it("carries the ratio", () => assert.equal(s.ratio, 2.5));
-  it("carries where the difference between the totals went, and what's left over", () => {
-    const b = summarize({ rows, holdHarmless: 50.4, ratio: 2.5, outsideTaken: 40, zeroTaken: 10 });
-    assert.equal(b.outside, 40);
-    assert.equal(b.zero, 10);
-    assert.ok(Math.abs(b.other - 0.6) < 1e-9);
-  });
 });
 
 describe("text", () => {
@@ -142,8 +141,8 @@ describe("text", () => {
   });
   it("speaks one summary", () => {
     assert.equal(
-      spoken({ gain: 1000, loss: 900, up: 2, down: 1, ratio: 2.586196751 }),
-      "Increased funding $1,000, 2 districts get more. Reduced funding $900, 1 district gets less. $11,638 per weighted student.",
+      spoken({ gain: 1000, loss: 900, up: 2, down: 1, none: 0 }, 400000),
+      "Money shifted $1,000, 0.25% of the total. Cost to hold every district harmless $900. 2 districts get more, 1 district gets less.",
     );
   });
 });
@@ -187,6 +186,23 @@ describe("nextSort", () => {
 });
 
 describe("rowHtml", () => {
+  it("shows the programs outside districts as a plain row with its note, not a link", () => {
+    const html = rowHtml({
+      id: OUTSIDE_ID,
+      name: "Programs outside districts",
+      county: "Statewide",
+      ode: 100,
+      grant: 90,
+      change: -10,
+      perWeighted: -1,
+      ext: 10,
+    });
+    assert.ok(
+      html.startsWith('<tr class="calc-outside"><th scope="row">Programs outside districts<span class="calc-hint">'),
+    );
+    assert.ok(!html.includes("data-ex"));
+    assert.ok(html.includes('<td class="calc-down">−$10</td>'));
+  });
   const row = { id: "7", name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
   it("escapes names, links each to its worked example and tints both change cells", () => {
     assert.equal(
@@ -259,14 +275,6 @@ describe("workedExample", () => {
   });
 });
 
-describe("perStudentNote", () => {
-  it("gives the change from current law, tinted", () => {
-    assert.deepEqual(perStudentNote(2.4735, 2.5862), { text: "−$507 from current law ($11,638)", tone: "calc-down" });
-    assert.equal(perStudentNote(2.6, 2.5862).tone, "calc-up");
-  });
-  it("says when it's current law", () => assert.equal(perStudentNote(2.5862, 2.5862).text, "Same as current law"));
-});
-
 describe("weightNote", () => {
   it("gives the change in weight and the weighted students it adds statewide", () => {
     assert.deepEqual(weightNote(1.45, 1, 66206), {
@@ -286,46 +294,6 @@ describe("weightNote", () => {
       weightNote(1.004, 1, 1000).text,
       "+0.004 from current law, adds about 4 weighted students to the 2026-27 count",
     );
-  });
-});
-
-describe("balance", () => {
-  const sum = (b) => b.items.reduce((t, x) => t + x.value, 0);
-  it("gives the difference and what each group outside the table gave up, from its side", () => {
-    const b = balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 });
-    assert.equal(b.value, 5000);
-    assert.deepEqual(
-      b.items.map((x) => [x.label, x.value]),
-      [
-        ["Students funded outside the district pages", -4000],
-        ["Districts with a $0 grant, whose local taxes cover the change", -1000],
-      ],
-    );
-  });
-  it("shows the groups gaining when the districts lose", () => {
-    const b = balance({ gain: 100, loss: 130, outside: -25, zero: -5 });
-    assert.equal(b.value, -30);
-    assert.deepEqual(
-      b.items.map((x) => x.value),
-      [25, 5],
-    );
-  });
-  it("adds a rounding line only when the shown dollars need one, so they always balance", () => {
-    for (const x of [
-      { gain: 54.55, loss: 36.36, outside: 18.18, zero: 0.01 },
-      { gain: 1000.5, loss: 2000.49, outside: -700.5, zero: -299.5 },
-      { gain: 106784526.92, loss: 103686067.92, outside: 2524370.58, zero: 574088.36 },
-    ]) {
-      const b = balance(x);
-      assert.equal(-sum(b), b.value);
-    }
-    assert.equal(balance({ gain: 54.55, loss: 36.36, outside: 18.18, zero: 0 }).items.at(-1).label, "Rounding");
-    assert.equal(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items.length, 2);
-  });
-  it("renders the list with signed dollars", () => {
-    const html = balanceHtml(balance({ gain: 6000, loss: 1000, outside: 4000, zero: 1000 }).items);
-    assert.ok(html.startsWith("<ul"));
-    assert.ok(html.includes("Students funded outside the district pages: −$4,000"));
   });
 });
 
@@ -359,4 +327,70 @@ describe("studentsHtml", () => {
   });
   it("adds the small school corrections' ADMw with their scale", () =>
     assert.ok(html.includes("<td>7.25</td><td>7.25</td><td>2.00</td></tr>")));
+});
+
+describe("outsideRow", () => {
+  // 100 weighted students at $4,500 a target unit: 450,000 target dollars; ratio 2.5 at the estimate, 2.4 now
+  const x = outsideRow({ outside: 450000, ratio: 2.4 }, 2.5);
+  it("funds the department's count at the estimate's ratio and at yours", () => {
+    assert.equal(x.ode, 1125000);
+    assert.ok(Math.abs(x.grant - 1080000) < 1e-6);
+    assert.ok(Math.abs(x.change + 45000) < 1e-6);
+  });
+  it("gives the change per weighted student and the same figures in both views", () => {
+    assert.ok(Math.abs(x.perWeighted + 450) < 1e-9);
+    assert.equal(x.odeTotal, x.ode);
+    assert.equal(x.total, x.grant);
+    assert.equal(x.id, OUTSIDE_ID);
+  });
+});
+
+describe("sumNote", () => {
+  it("says what the table's changes add up to and who covers it", () =>
+    assert.equal(
+      sumNote([{ change: 100 }, { change: -150.4 }]),
+      "The changes add up to −$50. Local taxes in the districts with a $0 grant cover that amount, so the formula's total stays the same.",
+    ));
+  it("says only $0 when they add up", () =>
+    assert.equal(sumNote([{ change: 0.2 }, { change: -0.1 }]), "The changes add up to $0."));
+});
+
+describe("weightChips", () => {
+  it("lists each weight that differs from current law", () =>
+    assert.equal(
+      weightChips({ ...LAW, poverty: 0.5, small: 2 }, LAW),
+      '<span class="calc-chip">Poverty: 0.25 → 0.50</span><span class="calc-chip">Small school corrections: 1.00 → 2.00</span>',
+    ));
+  it("says none at current law", () => assert.equal(weightChips(LAW, LAW), "None: current law"));
+});
+
+describe("scatterPoints", () => {
+  const rows = [
+    { id: "a", name: "A", ode: 100, change: 10, odeTotal: 200, admw: 110, ext: 100 },
+    { id: "b", name: "B", ode: 0, change: 0, odeTotal: 50, admw: 12, ext: 10 },
+  ];
+  const p = scatterPoints(rows, [
+    { id: "a", admr: 50 },
+    { id: "b", admr: 5 },
+  ]);
+  it("puts each district at its rise in weighted students and its change as a share of formula funding", () => {
+    assert.equal(p.length, 1);
+    assert.ok(Math.abs(p[0].x - 0.1) < 1e-12);
+    assert.ok(Math.abs(p[0].y - 0.05) < 1e-12);
+    assert.equal(p[0].admr, 50);
+  });
+});
+
+describe("scatterSvg", () => {
+  const pts = [
+    { name: "A & B", x: 0.1, y: 0.05, admr: 50, change: 10 },
+    { name: "C", x: 0, y: -0.02, admr: 500, change: -10 },
+  ];
+  const svg = scatterSvg(pts, 0.05, 600);
+  it("draws one named dot per district and the state's rise", () => {
+    assert.equal(svg.match(/<circle/g).length, 2);
+    assert.ok(svg.includes("<title>A &#38; B: +5.0%</title>"));
+    assert.ok(svg.includes("State: +5.0%"));
+  });
+  it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
 });

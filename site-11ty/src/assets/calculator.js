@@ -1,28 +1,28 @@
 // The formula calculator page's imperative shell (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. All logic worth testing lives in those two modules.
 import {
-  balance,
-  balanceHtml,
-  countText,
   exampleHtml,
   groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
   nextSort,
-  perStudentNote,
+  outsideRow,
   range,
   readWeights,
   rowHtml,
   SIZE_NAMES,
+  scatterPoints,
+  scatterSvg,
   shown,
-  signed,
   sizeOf,
   spoken,
   studentsHtml,
   summarize,
+  sumNote,
   usd,
   view,
+  weightChips,
   weightNote,
   workedExample,
 } from "./calculator-core.js";
@@ -61,11 +61,6 @@ function update(shout = false) {
   }
   const r = calculate(model, weights);
   const s = summarize(r);
-  $("calc-ratio").textContent = usd(r.ratio * 4500);
-  $("calc-ratio-n").textContent = r.ratio.toFixed(9);
-  const per = perStudentNote(r.ratio, law.ratio);
-  $("calc-ratio-diff").textContent = per.text;
-  setTone($("calc-ratio-diff"), per.tone);
   for (const k of KEYS) {
     const w = weightNote(weights[k], model.weights[k], students[k]);
     $(`w-${k}-diff`).textContent = w.text;
@@ -74,17 +69,20 @@ function update(shout = false) {
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
-  $("calc-hold").textContent = usd(s.loss);
+  $("calc-chips").innerHTML = weightChips(weights, model.weights);
   $("calc-gain").textContent = usd(s.gain);
-  $("calc-up").textContent = countText(s.up, "more");
-  $("calc-down").textContent = countText(s.down, "less");
-  const b = balance(s);
-  $("calc-diff").textContent = signed(b.value);
-  $("calc-balance").innerHTML = balanceHtml(b.items);
+  $("calc-gain-pct").textContent = `${((s.gain / model.pot) * 100).toFixed(2)}%`;
+  $("calc-hold").textContent = usd(s.loss);
+  $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
+  $("calc-none").textContent = s.none;
+  $("calc-scatter").innerHTML =
+    s.up + s.down
+      ? scatterSvg(scatterPoints(r.rows, model.districts), model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
+      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>';
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
-    $("calc-say").textContent = spoken(s);
+    $("calc-say").textContent = spoken(s, model.pot);
   }, 600);
   $("calc-by-size").innerHTML = groupHtml(groups(r.rows, bySize, SIZE_NAMES));
   $("calc-by-locale").innerHTML = groupHtml(groups(r.rows, byLocale, LOCALE_NAMES));
@@ -104,9 +102,11 @@ function update(shout = false) {
   );
   const query = $("calc-filter").value;
   const mode = document.querySelector('input[name="calc-view"]:checked').value;
-  const rows = shown(view(r.rows, mode), { query, ...sort });
+  const all = [...r.rows, outsideRow(r, model.ratio)];
+  const rows = shown(view(all, mode), { query, ...sort });
   $("calc-rows").innerHTML = rows.map(rowHtml).join("");
-  $("calc-shown").textContent = query.trim() ? `${rows.length} of ${r.rows.length} districts` : "";
+  $("calc-sum").textContent = sumNote(all);
+  $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
 
 for (const b of heads)
@@ -131,5 +131,11 @@ $("calc-rows").addEventListener("click", (e) => {
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   update(true);
+});
+// the chart is drawn to the box's width in pixels, so redraw when it changes
+let frame;
+addEventListener("resize", () => {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => update());
 });
 update(true); // a browser can restore changed weights on back or reload
