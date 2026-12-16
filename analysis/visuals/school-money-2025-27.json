@@ -1,8 +1,8 @@
 {
-  "id": "state-school-money-2025-27",
+  "id": "school-money-2025-27",
   "kind": "sankey",
-  "title": "State money for schools in 2025-27: most comes from the General Fund",
-  "description": "Cash flow diagram of 2025-27 state school money: the General Fund, lottery and taxes into the State School Fund and the Student Success Act accounts.",
+  "title": "School money in 2025-27: most comes from the General Fund and property taxes",
+  "description": "Cash flow diagram of 2025-27 school money: the General Fund, lottery, taxes and local revenue into the formula and the Student Success Act accounts.",
   "subtitle": "The 2025-27 budget as adopted by the Legislature; the State School Fund's split comes from the Department of Education's estimates. Band widths are to scale; the thinnest are drawn as hairlines.",
   "column": "amount_million",
   "unit": "$M",
@@ -48,6 +48,11 @@
       "col": 2
     },
     {
+      "id": "local",
+      "label": "Local revenue",
+      "col": 2
+    },
+    {
       "id": "sia",
       "label": "Student Investment Account",
       "col": 2
@@ -64,7 +69,7 @@
     },
     {
       "id": "formula",
-      "label": "Shared out by the formula",
+      "label": "Funding formula",
       "col": 3
     },
     {
@@ -133,11 +138,17 @@
       "from": "ssf",
       "to": "set-aside",
       "ref": "derived/formula/ssf_2025_27_outside_formula"
+    },
+    {
+      "from": "local",
+      "to": "formula",
+      "ref": "data/formula_revenue/lfo-2025-27-local"
     }
   ],
   "notes": [
     "The Corporate Activity Tax band is what reached the Fund for Student Success after the Department of Revenue's administrative costs and a reserve the fund keeps for cash flow [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8] [SRC:fiscal/oea/2026-12_forecast.pdf p.75].",
     "The Fund for Student Success band into the State School Fund includes the transfer for high-cost disability grants [SRC:fiscal/oea/2026-12_forecast.pdf p.75] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
-    "The split of the State School Fund between the formula and money set aside first, such as the reserve and grants paid before the formula, comes from the Department of Education's estimates for each year [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. The formula band includes the money it shares out to education service districts and the high-cost disability grants, which the estimates take out of the formula's revenue afterward [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]."
+    "The split of the State School Fund between the formula and money set aside first, such as the reserve and grants paid before the formula, comes from the Department of Education's estimates for each year [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. The formula band includes the money it shares out to education service districts and the high-cost disability grants, which the estimates take out of the formula's revenue afterward [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].",
+    "Local revenue is the net property taxes, Common School Fund, County School Fund and state timber money the formula counts alongside state money [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. It stays with each district and is subtracted from its State School Fund grant [SRC:legislature/ors/ors327.html]."
   ]
 }

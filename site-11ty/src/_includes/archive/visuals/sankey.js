@@ -75,9 +75,10 @@ export function sankeyHtml(ctx, v, here) {
     return `<path class="sk-link" d="M${r(x1)} ${r(y1)}C${r(mid)} ${r(y1)} ${r(mid)} ${r(y2)} ${r(x2)} ${r(y2)}" stroke-width="${r(w)}"/>`;
   });
   // The first column's labels sit left of their nodes, a node money passes through has its label above it (the
-  // columns are too close for a label beside it), and the rest sit right of their nodes; all on a halo
+  // columns are too close for a label beside it), and the rest, later sources included, sit right of their nodes;
+  // all on a halo
   const labels = nodes.map((x) => {
-    const through = x.col > 0 && links.some((l) => l.from === x.id),
+    const through = x.col > 0 && links.some((l) => l.from === x.id) && links.some((l) => l.to === x.id),
       cls = x.col === 0 ? " sk-left" : through ? " sk-mid" : "",
       tx = x.col === 0 ? x.x - 6 : through ? x.x + NW / 2 : x.x + NW + 6,
       ty = through ? x.y - 24 : x.y + x.h / 2 - 3;
