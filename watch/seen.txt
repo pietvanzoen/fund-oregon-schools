@@ -310,6 +310,7 @@ changed:reference/oregon-encyclopedia_measure-5.html@2026-12-08T03:39:16+00:00
 changed:reference/oregon-encyclopedia_measure-5.html@2026-12-15T11:33:28+00:00
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-10-million-in-infrastructure-funding-for-small-communities
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-announces-14-8-million-to-expand-oregons-industrial-site-readiness
+item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-jefferson-county-district-attorney
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-appoints-rob-frank-as-harney-county-judge
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-convenes-2026-tribal-state-government-to-government-summit
 item:https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/governor-kotek-orders-flags-lowered-in-honor-of-fire-chief-george-martin
@@ -437,6 +438,7 @@ item:https://www.oregonlegislature.gov/houserepublicans/Documents/2026-11-18--re
 item:https://www.oregonlegislature.gov/linthicumd/PressReleases/2026-12-1 Senate Republicans Elect Leadership Team Ahead of 2027 Legislative Session.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Central Oregon Senators Mourn Tragedy at Local Elementary School.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Legislative Committees This Week Explore Ways to Make Life Better for All Oregonians.pdf
+item:https://www.oregonlegislature.gov/senatedemocrats/Documents/On Jan. 1, Oregon Has New Tools for Affordability, Children’s Futures, and Corporate Accountability.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Democrats Envision a Better Future for Healthcare Access.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Get Set for More Progress on Job Growth, Affordable Housing, and Disability Justice.pdf
 item:https://www.oregonlegislature.gov/senatedemocrats/Documents/Oregon Senate Democrats Unite Around Leadership Team for 2027 Legislative Session.pdf
