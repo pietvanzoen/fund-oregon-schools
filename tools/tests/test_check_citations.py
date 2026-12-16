@@ -423,7 +423,9 @@ class CheckCitations(ArchiveTest):
         assert "bad-sankey.json: node m: in 15.0 but out 20.0" in out, out
         assert "bad-sankey.json: node y has no links" in out, out
         assert "no-unit.json: a sankey needs a column and the unit $M" in out, out
-        assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, out
+        assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, (
+            out
+        )
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
