@@ -92,13 +92,6 @@ export function glossaryPages(ctx, pages) {
       [...glossaryAll].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" })),
       (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
     );
-    // The line under a term (#414): its tooltip without the "ADM: average daily membership," the title already shows,
-    // else the start of its definition
-    const listLine = (g) => {
-      const cut = (x) => (termTitle(g) !== g.term ? stripName(g, x) : x);
-      const t = cut(g.tooltip) || cut(clip(plain(g.definition), 160));
-      return t[0].toUpperCase() + t.slice(1);
-    };
     const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
     const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
     glossaryPage.body =
@@ -119,7 +112,7 @@ export function glossaryPages(ctx, pages) {
             ]
               .map(
                 (g) =>
-                  `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a><p>${esc(listLine(g))}</p></li>`,
+                  `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a><p>${esc(g.tooltip)}</p></li>`,
               )
               .join("")}</ul><p class="to-top"><a href="#content">Back to top</a></p></section>`,
         )

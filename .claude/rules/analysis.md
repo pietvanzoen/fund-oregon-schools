@@ -133,9 +133,12 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     reported as "verify after fetch", not guessed. The session verifies each finding against the source before fixing
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
-    row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
-    showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
+    row (cited, like everything else). Every row gets a short plain-text `tooltip` that says what it is, drawn from its
+    definition, without opening with the term or full name its card and list title already show ("The student count the
+    formula is built on", not "ADM: average daily membership, …"; `check_citations.py` enforces both). It's the line under the
+    term on the Glossary page and in its preview card, shown on the
+    first use on each page of the acronym or its full name (a term of art in any case), which links to the term's page;
+    every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
     Office of Economic Analysis, so write out "Oregon Education Association".

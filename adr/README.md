@@ -113,3 +113,4 @@ The concrete signal that should reopen this.
 | [2026-12-15](20261215-0649-calendar-visuals.md) | Dated steps are a `calendar` visual: lanes of events across months in HTML, a dated list on phones |
 | [2026-12-15](20261215-1757-repo-renamed-oregon-ed-trail.md) | The repository is called oregon-ed-trail; the Claude plugin keeps the name fund-oregon-schools |
 | [2026-12-15](20261215-1836-glossary-pages-point-to-topics.md) | Glossary pages point readers to the topic pages that explain each term (`topics` column), with whole-sentence snippets |
+| [2026-12-16](20261216-1241-glossary-tooltip-every-row.md) | Every glossary row has a tooltip that doesn't repeat its name; `check_citations.py` enforces it |

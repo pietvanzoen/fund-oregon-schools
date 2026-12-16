@@ -325,6 +325,11 @@ def main():
     check_people_and_positions(errors)
     check_mechanisms(topic_meta, glossary, errors)
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        tip = (g.get("tooltip") or "").strip().lower()
+        if not tip:
+            errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
+        elif any(x and re.match(rf"{re.escape(x.lower())}\b", tip) for x in (g["term"], g.get("full_name"))):
+            errors.append(f"analysis/glossary.csv:{n}: tooltip repeats the term or full name its title shows (rule 11)")
         for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
             if t not in topic_meta:
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")

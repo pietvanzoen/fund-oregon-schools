@@ -175,6 +175,24 @@ class CheckCitations(ArchiveTest):
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
 
+    def test_glossary_tooltips(self):
+        # rule 11: every row has a tooltip, and it doesn't open with the term or full name its title already shows
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source\n"
+            "SSF,State School Fund,acronym,The main source of state money for schools,d,[NEWS:NEWS-1]\n"
+            "ADM,average daily membership,acronym,ADM: the student count,d,[NEWS:NEWS-1]\n"
+            'QEM,Quality Education Model,acronym,"quality education model, the estimate",d,[NEWS:NEWS-1]\n'
+            "biennium,,term,,d,[NEWS:NEWS-1]\n"
+            "kicker,,term,Kicker: a refund,d,[NEWS:NEWS-1]\n"
+            "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        for n in (3, 4, 6):
+            assert f"glossary.csv:{n}: tooltip repeats" in out, out
+        assert "glossary.csv:5: no tooltip" in out, out
+        assert "glossary.csv:2:" not in out and "glossary.csv:7:" not in out, out
+
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
         self.write(
