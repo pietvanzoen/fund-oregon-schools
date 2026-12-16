@@ -296,11 +296,12 @@ export function swarmSvg(points, boxWidth) {
   };
   let size = narrow ? 10 : 16;
   let placed = lay(size);
-  while (size > 3 && Math.max(...placed.map((d) => Math.abs(d.cy) + d.r)) > tallest) {
+  const smallest = size * 0.6; // shrinking further would erase the size differences, so past this the stack squeezes
+  while (size > smallest && Math.max(...placed.map((d) => Math.abs(d.cy) + d.r)) > tallest) {
     size *= 0.8;
     placed = lay(size);
   }
-  // still too tall with the smallest dots: squeeze the stack, letting dots overlap
+  // still too tall: squeeze the stack, letting dots overlap
   const extent = Math.max(...placed.map((d) => Math.abs(d.cy)));
   if (extent > tallest) for (const d of placed) d.cy *= tallest / extent;
   const top = Math.min(0, ...placed.map((d) => d.cy - d.r));
