@@ -111,3 +111,4 @@ date,text,page,pr,kind
 2026-12-15,"The home page now starts with the guides: two buttons into them, and a card for each guide with its steps and reading time. The topic cards are under Go deeper, and the Read first and Look things up lists are gone.",,461,site
 2026-12-15,"The guide to how the 2027-29 budget gets made now opens with a calendar of who acts when, from the revenue forecasts and the Governor's budget to the session, the state's estimates and districts' fiscal year.",guides/how-the-2027-29-budget-gets-made.md,462,site
 2026-12-15,"Each glossary page now points to the topic pages that explain the term, and its search result shows a whole-sentence definition.",glossary.csv,468,site
+2026-12-12,"A new page explains the formula's English learner and poverty weights, compares them with a 2025 cost study and other states, and estimates who would gain and lose if the poverty weight doubled.",topics/el-and-poverty-weights.md,427,research
