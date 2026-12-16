@@ -117,6 +117,7 @@ erDiagram
     POSITION }o--o| PROPOSAL : about
     PERSON ||--o{ QUOTE : said
     TOPIC }o--o{ GLOSSARY_TERM : uses
+    GLOSSARY_TERM }o--o{ TOPIC : "explained by (topics column)"
     TOPIC }o--o{ VISUAL : embeds
     GUIDE }o--|{ TOPIC : "places summaries of, in order"
     GUIDE }o--o{ VISUAL : embeds

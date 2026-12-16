@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-REPO = "repos/pietvanzoen/fund-oregon-schools"
+REPO = "repos/pietvanzoen/oregon-ed-trail"
 SKIP = {"needs-human", "needs-judgement", "manual", "in progress", "blocked"}
 QUEUE_RE = re.compile(r"^\s*\d+\.\s+#(\d+)\b", re.MULTILINE)
 

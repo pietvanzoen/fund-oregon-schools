@@ -108,4 +108,8 @@ The concrete signal that should reopen this.
 | [2026-12-12](20261212-2130-site-build-functional-core.md) | The site build is a tested functional core behind one I/O module, `load.js` |
 | [2026-12-13](20261213-2330-search-groups-by-document-and-windows-transcripts.md) | Search groups hits by document and indexes transcripts in runs of lines; doc.py opens transcripts |
 | [2026-12-13](20261213-2348-overview-and-part-topic-pages.md) | Topic pages are overview pages and part pages (`parent`, two levels); runs extend a page by default and explain each thing once |
+| [2026-12-14](20261214-1330-no-semantic-search-yet.md) | Semantic (embedding) search tested on the eval; not adopted until misses show wording gaps |
 | [2026-12-14](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) | Mechanisms, proposals and bills replace decisions and options |
+| [2026-12-15](20261215-0649-calendar-visuals.md) | Dated steps are a `calendar` visual: lanes of events across months in HTML, a dated list on phones |
+| [2026-12-15](20261215-1757-repo-renamed-oregon-ed-trail.md) | The repository is called oregon-ed-trail; the Claude plugin keeps the name fund-oregon-schools |
+| [2026-12-15](20261215-1836-glossary-pages-point-to-topics.md) | Glossary pages point readers to the topic pages that explain each term (`topics` column), with whole-sentence snippets |

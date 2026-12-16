@@ -27,7 +27,7 @@ export function checkFormula(model) {
     const r = calculate(model, { ...model.weights, ...w });
     near(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${JSON.stringify(w)}`);
     const moved = r.rows.reduce((t, x) => t + x.change, 0);
-    near(moved, r.outsideTaken + r.zeroTaken, 1, `the "What changes" balance at ${JSON.stringify(w)}`);
+    near(moved, r.outsideTaken + r.zeroTaken, 1, `the district table's sum at ${JSON.stringify(w)}`);
     if (r.holdHarmless < 0) throw new Error(`formula calculator: negative hold-harmless cost at ${JSON.stringify(w)}`);
   }
   return base;

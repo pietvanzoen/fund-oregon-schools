@@ -19,7 +19,7 @@ class Linkify(ArchiveTest):
         )
         path = self.write("analysis/notes.md", "About 1 (our sum [DER:t/n]).\n")
         r = self.run_tool("linkify.py", path)
-        link = "[DER:t/n](https://github.com/pietvanzoen/fund-oregon-schools/blob/main/analysis/derived/t.csv)"
+        link = "[DER:t/n](https://github.com/pietvanzoen/oregon-ed-trail/blob/main/analysis/derived/t.csv)"
         assert link in r.stdout, r.stdout
 
 

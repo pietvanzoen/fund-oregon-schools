@@ -158,6 +158,23 @@ class CheckCitations(ArchiveTest):
             "analysis/bills.csv: no session, title, sponsors, committee, status, status_date, mechanisms column" in out
         ), out
 
+    def test_glossary_topics(self):
+        # a term's `topics` (its Read more pages) are topic file names, `;`-separated
+        self.write(
+            "analysis/topics/t1.md",
+            "---\nsummary: >\n  About 4% of students. Most are small.\ndescription: D.\ngroup: How much\n---\n# t1\n\n"
+            "## Analysis\n\nText.\n\n## What the sources say\n\n- A fact [SRC:gov/test_page.html].\n\n## Derived figures\n",
+        )
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source,topics\n"
+            "SSF,State School Fund,acronym,t,d,[NEWS:NEWS-1],t1\nCSL,current service level,acronym,t,d,[NEWS:NEWS-1],t1; nope\n"
+            "ESF,Education Stability Fund,acronym,t,d,[NEWS:NEWS-1],\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
+        assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
+
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
         self.write(
@@ -782,6 +799,68 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", x_label=""))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
+
+    def test_visual_calendar(self):
+        # lanes of dated events read from rows (start, optional end, status, event); a rule line at one event
+        # (adr/20261215-0649-calendar-visuals.md)
+        self.write(
+            "analysis/data/c.csv",
+            "id,event,start,end,status,source\n"
+            "a,Forecast,2027-02-24,,tentative,[SRC:gov/test_page.html]\n"
+            "b,Session,2027-01-19,2027-06-27,set by law,[SRC:gov/test_page.html]\n"
+            "m,Votes,2027-06,,expected,[SRC:gov/test_page.html]\n"
+            "early,Too early,2026-01-05,,happened,[SRC:gov/test_page.html]\n"
+            "back,Backwards,2027-03-01,2027-02-01,set by law,[SRC:gov/test_page.html]\n"
+            "odd,Odd,2027-13-40,,maybe,[SRC:gov/test_page.html]\n"
+            "vague,Vague,2027-03,,set by law,[SRC:gov/test_page.html]\n"
+            "mixed,Mixed,2027-04-01,2027-05,expected,[SRC:gov/test_page.html]\n"
+            "law,Law months,2027-03,2027-04,set by law,[SRC:gov/test_page.html]\n"
+            "feb,Feb 31,2027-02-31,,set by law,[SRC:gov/test_page.html]\n",
+        )
+        ok = {
+            "id": "ok",
+            "kind": "calendar",
+            "title": "T",
+            "description": "D",
+            "from": "2027-01",
+            "to": "2027-07",
+            "lanes": [
+                {"label": "Forecasts", "events": ["data/c/a"]},
+                {"label": "Legislature", "events": ["data/c/b", "data/c/m"]},
+            ],
+            "rule": "data/c/a",
+            "notes": ["Tentative [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        lanes = [
+            {"label": "L" * 25, "events": ["data/c/early", "data/c/back", "data/c/gone"]},
+            {"label": "Other", "events": ["data/c/odd", "data/c/vague", "data/c/mixed", "data/c/law", "data/c/feb"]},
+        ]
+        visual(dict(ok, id="bad", lanes=lanes, rule="data/c/b", notes=["Uncited."]))
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 1, r.stdout
+        for msg in (
+            f"bad.json: lane '{'L' * 25}' needs a label of at most 24 characters",
+            "event data/c/early starts before 2027-01 or ends after 2027-07",
+            "event data/c/back ends before it starts",
+            "event data/c/gone isn't a data row",
+            "event data/c/odd: start must be YYYY-MM-DD or YYYY-MM",
+            "event data/c/odd: status must be one of",
+            "event data/c/vague: only an expected span may give months alone",
+            "event data/c/law: only an expected span may give months alone",
+            "event data/c/mixed: start and end need the same precision",
+            "event data/c/feb: 2027-02-31 isn't a real date",
+            "bad.json: rule data/c/b must be a one-day event in a lane",
+            "bad.json: note has no citation",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", lanes=[], to="2027"))
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a calendar needs `from` and `to` months (YYYY-MM), from before to" in r.stdout, r.stdout
+        assert "bad.json: a calendar has one to six lanes" in r.stdout, r.stdout
 
     def test_visual_pie(self):
         # groups inside, slices outside; slices add up to their group and groups to the total, within rounding

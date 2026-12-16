@@ -35,6 +35,9 @@ cells type no numbers ({data/...} refs fill them, `|<spec>` sets the display), a
 A conditions visual (a rule's conditions) has `groups` of mode all or any (an any group has at least 2 boxes), boxes and items
 with a label (no digits) and a citation or `open`, items only a label and a cite, `seats` refs that are whole numbers
 with needed at most total, an optional `note` (label and cite), an `icon` from icons.js, a total that is a data row with a chamber, and no notes.
+A calendar visual has `from` and `to` months and one to six lanes (labels of at most 24 characters) of events, each a data
+row with `event`, a `start` date (and an `end` for a span; only an `expected` span may give months alone) inside the range and a
+known `status`; its `rule` is one of its one-day events, and its notes are cited.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
@@ -43,6 +46,7 @@ A data file with an `id` column needs a unique id on every row.
 
 import argparse
 import csv
+import datetime
 import glob
 import json
 import os
@@ -72,6 +76,7 @@ from common import (
 SECTIONS = ["Analysis", "What the sources say", "Derived figures"]
 DER_COLS = ["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"]
 UPDATE_COLS = ["date", "text", "page", "pr", "kind"]
+CALENDAR_STATUSES = ("happened", "set by law", "tentative", "expected")  # how a calendar event is drawn
 UPDATE_KINDS = {
     "research",
     "correction",
@@ -222,10 +227,11 @@ def main():
                 errors.append(f"{where}: unknown video {path}")
 
     glossary_path = os.path.join(ANALYSIS, "glossary.csv")
-    glossary = set()
+    glossary, glossary_rows = set(), []
     if os.path.exists(glossary_path):
         with open(glossary_path, newline="", encoding="utf-8") as fh:
-            glossary = {r["term"] for r in csv.DictReader(fh)}
+            glossary_rows = list(csv.DictReader(fh))
+        glossary = {r["term"] for r in glossary_rows}
 
     data_rows, visuals, markers = {}, {}, []  # checked after the walk, once every data row is read
     topic_meta = {}  # topic id -> (path, front matter), for the overview and part check after the walk
@@ -318,6 +324,10 @@ def main():
             errors.append(f"{where}: no visual {v} (analysis/visuals/{v}.json)")
     check_people_and_positions(errors)
     check_mechanisms(topic_meta, glossary, errors)
+    for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
+            if t not in topic_meta:
+                errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
     if a.pr:
         check_pr_update(a.pr, a.base, errors, warnings, guide_steps)
 
@@ -777,8 +787,62 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         for gone in ("bars", "panels", "line", "annotation"):
             if gone in v:
                 errors.append(f"{rel}: a line chart has no `{gone}`; our figures go in the page's text")
+    elif v.get("kind") == "calendar":  # adr/20261215-0649-calendar-visuals.md
+        months = (v.get("from") or "", v.get("to") or "")
+        if not all(re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m) for m in months) or months[0] >= months[1]:
+            errors.append(f"{rel}: a calendar needs `from` and `to` months (YYYY-MM), from before to")
+        lanes = v.get("lanes") or []
+        if not 1 <= len(lanes) <= 6:
+            errors.append(f"{rel}: a calendar has one to six lanes (more don't read at 360px)")
+        days = []  # one-day events, which a rule can mark
+        for lane in lanes:
+            label = lane.get("label") or ""
+            if not label or len(label) > 24:
+                errors.append(f"{rel}: lane {label!r} needs a label of at most 24 characters (it sits beside the lane)")
+            if not lane.get("events"):
+                errors.append(f"{rel}: lane {label!r} has no events")
+            for ref in lane.get("events") or []:
+                row = data_rows.get(ref)
+                if row is None:
+                    errors.append(f"{rel}: event {ref} isn't a data row (data/<file>/<id>)")
+                    continue
+                start, end = (row.get("start") or "").strip(), (row.get("end") or "").strip()
+                dated = [d for d in (start, end) if d]
+                if not start or not all(
+                    re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?", d) for d in dated
+                ):
+                    errors.append(f"{rel}: event {ref}: start must be YYYY-MM-DD or YYYY-MM (end too, if it has one)")
+                    dated = []
+                if row.get("status") not in CALENDAR_STATUSES:
+                    errors.append(f"{rel}: event {ref}: status must be one of {', '.join(CALENDAR_STATUSES)}")
+                if not (row.get("event") or "").strip():
+                    errors.append(f"{rel}: event {ref} has no `event` text")
+                if dated and end and len(start) != len(end):
+                    errors.append(
+                        f"{rel}: event {ref}: start and end need the same precision (both days or both months)"
+                    )
+                    dated = []
+                if dated and len(start) == 7 and row.get("status") != "expected":
+                    errors.append(f"{rel}: event {ref}: only an expected span may give months alone; give full dates")
+                for d in dated if len(start) == 10 else []:
+                    try:
+                        datetime.date.fromisoformat(d)
+                    except ValueError:
+                        errors.append(f"{rel}: event {ref}: {d} isn't a real date")
+                        dated = []
+                if dated and end and end < start:
+                    errors.append(f"{rel}: event {ref} ends before it starts")
+                if dated and (start[:7] < months[0] or (end or start)[:7] > months[1]):
+                    errors.append(f"{rel}: event {ref} starts before {months[0]} or ends after {months[1]}")
+                if dated and not end and len(start) == 10:
+                    days.append(ref)
+        if v.get("rule") and v["rule"] not in days:
+            errors.append(
+                f"{rel}: rule {v['rule']} must be a one-day event in a lane (the dashed line across every lane)"
+            )
+        cited += [("note", n) for n in v.get("notes", [])]
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps or conditions")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions or calendar")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:

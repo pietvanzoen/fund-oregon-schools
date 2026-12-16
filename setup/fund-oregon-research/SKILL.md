@@ -1,25 +1,25 @@
 ---
 name: fund-oregon-research
-description: Answer questions about Oregon K-12 school funding (State School Fund, QEM gap, Gov. Kotek's record and budget, reserves, legislators) from the pietvanzoen/fund-oregon-schools archive, with citations.
+description: Answer questions about Oregon K-12 school funding (State School Fund, QEM gap, Gov. Kotek's record and budget, reserves, legislators) from the pietvanzoen/oregon-ed-trail archive, with citations.
 ---
 
 # Oregon Ed Trail archive
 
-Answers come from the public archive at https://github.com/pietvanzoen/fund-oregon-schools: Governor's budget documents and press releases, Legislature (OLIS) hearing documents and video, ODE and Quality Education Commission reports, revenue forecasts, district budgets, news metadata, and a cited analysis layer. This skill gets the archive into the workspace, then hands over to the archive's own instructions.
+Answers come from the public archive at https://github.com/pietvanzoen/oregon-ed-trail: Governor's budget documents and press releases, Legislature (OLIS) hearing documents and video, ODE and Quality Education Commission reports, revenue forecasts, district budgets, news metadata, and a cited analysis layer. This skill gets the archive into the workspace, then hands over to the archive's own instructions.
 
 ## 1. Get or update the archive
 
 Do this yourself; never ask the user to run commands.
 
-If the current directory, or `~/fund-oregon-schools`, is already a clone whose `git remote get-url origin` is pietvanzoen/fund-oregon-schools, `cd` there and run `git pull -q`.
+If the current directory, or `~/oregon-ed-trail`, is already a clone whose `git remote get-url origin` is pietvanzoen/oregon-ed-trail, `cd` there and run `git pull -q`.
 
 Otherwise:
 
 ```bash
-cd ~ && git clone -q --depth 1 https://github.com/pietvanzoen/fund-oregon-schools.git && cd fund-oregon-schools
+cd ~ && git clone -q --depth 1 https://github.com/pietvanzoen/oregon-ed-trail.git && cd oregon-ed-trail
 ```
 
-If commands can't run or github.com is unreachable, use the GitHub connector instead if it's connected: read the same files (below) from pietvanzoen/fund-oregon-schools through it. If neither works, say so plainly (the "Code execution and file creation" setting must be on, or the GitHub connector connected) and don't answer from memory instead.
+If commands can't run or github.com is unreachable, use the GitHub connector instead if it's connected: read the same files (below) from pietvanzoen/oregon-ed-trail through it. If neither works, say so plainly (the "Code execution and file creation" setting must be on, or the GitHub connector connected) and don't answer from memory instead.
 
 ## 2. Follow the archive's own instructions
 
@@ -42,7 +42,7 @@ For Portland Public Schools specifics (closures, the PPS budget), check the arch
 
 ## Suggesting a source
 
-If the user explicitly asks to suggest a document for the archive, and the GitHub connector is connected, open an issue on pietvanzoen/fund-oregon-schools with the document's title, link and why it matters, after showing the user the text and getting their OK. Never open pull requests or change files.
+If the user explicitly asks to suggest a document for the archive, and the GitHub connector is connected, open an issue on pietvanzoen/oregon-ed-trail with the document's title, link and why it matters, after showing the user the text and getting their OK. Never open pull requests or change files.
 
 ## Never
 

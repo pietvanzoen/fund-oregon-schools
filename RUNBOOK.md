@@ -145,7 +145,7 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
 ## Search misses
 Research PRs list queries that missed a page the agent then found another way (`fos-work-issue` steps/pr.md,
 item 8). Once a month, or after about 10 new misses, turn them into eval questions:
-1. `gh api 'repos/pietvanzoen/fund-oregon-schools/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json` (add
+1. `gh api 'repos/pietvanzoen/oregon-ed-trail/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json` (add
    `page=2` and so on for older PRs), then `python3 tools/search_misses.py /tmp/prs.json > /tmp/misses.csv`.
 2. A row with a `rank_now` is found now: skip it. For each row without one, read the gold page and add a row to
    `tools/tests/search_eval/questions.csv`: the next `q` id, the query as `question`, the answer the page states,

@@ -99,6 +99,11 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      The title states the takeaway, "all" and "any" show in the heading words (a dashed border means `open` only), colours
      are neutral and a seat grid shows a threshold (key "Votes needed (not any party's seats)"), never a party's seats. The sentence next to an
      embedded one states the rule with its citation. Why: `adr/20261212-0739-conditions-visuals.md`.
+     Dated steps are `kind: calendar`: `from` and `to` months, one to six `lanes` (a `label` of at most 24 characters and
+     `events`), each event a data row with `event`, `start`, an optional `end` and a `status` (`happened`, `set by law`,
+     `tentative`, `expected`; only an `expected` span may give months alone), and an optional `rule`, one of its one-day
+     events, drawn as a dashed line across every lane. Notes are cited. The list of events by date is the text version
+     and replaces the plot on phones. Why: `adr/20261215-0649-calendar-visuals.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
@@ -147,14 +152,15 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie` and `kind: line`, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line` and `kind: calendar` for dated steps, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to
 - `analysis/topics/<topic>.md` — topic files: `summary`, `description`, `group` (and `title` if the H1 is long; `parent` on a part page, `order` optionally on an overview page) in front matter, then the three sections; each is published on the website automatically
 - `analysis/guides/<slug>.md` — guides: `summary`, `description`, `topics` in front matter, then one section per
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
-- `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition
+- `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition, and `topics` (optional:
+  the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)
 - `analysis/START.md` (home page), `analysis/timeline.md`
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes

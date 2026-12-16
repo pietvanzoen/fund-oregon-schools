@@ -1,6 +1,6 @@
 ---
 name: fos-watch-triage
-description: Triage the open `watch-digest` issue in the fund-oregon-schools repo without the maintainer present — the new press releases, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
+description: Triage the open `watch-digest` issue in the oregon-ed-trail repo without the maintainer present — the new press releases, bills, hearings and changed archived documents the watch-sources Action found. Queues documents worth archiving on one sources PR that it never merges, opens issues for the rest, records each decision on the digest and closes it. Use in the weekly scheduled triage run, or when asked to "triage the watch digest".
 ---
 
 # Triage the watch digest
@@ -20,7 +20,7 @@ to answer a question.
 ## 0. Is there anything to do?
 
 ```bash
-gh api "repos/pietvanzoen/fund-oregon-schools/issues?labels=watch-digest&state=open" --jq '.[] | .number'
+gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=watch-digest&state=open" --jq '.[] | .number'
 ```
 
 None open: stop. Say "no open digest" and change nothing. Otherwise read the issue body and every comment (each
