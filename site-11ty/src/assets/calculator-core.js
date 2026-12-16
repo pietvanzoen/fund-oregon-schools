@@ -269,8 +269,8 @@ const share = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * (v
 export function scatterSvg(points, rise, boxWidth) {
   const width = Math.max(boxWidth, 280); // a hidden box measures 0
   const narrow = width < 500;
-  const H = narrow ? 230 : 280;
-  const [L, R, T, B] = [52, 10, 14, 40];
+  const H = narrow ? 246 : 296;
+  const [L, R, T, B] = [52, 10, 30, 40];
   // the scale snaps to a step, so it holds still while a weight changes a little, and fits 98% of districts: the
   // few tiny ones beyond sit on the edge, outlined (their true figures show on hover)
   const x0 = -snap(
@@ -312,8 +312,9 @@ export function scatterSvg(points, rise, boxWidth) {
   const text = (x, y, s, anchor = "middle", cls = "") =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
   const outside = points.filter(off).length;
+  // the y axis title sits above the axis, level, so it reads on a phone
+  let g = text(4, 12, "Change, % of funding", "start");
   const moved = points.some((p) => Math.abs(p.change) >= 1);
-  let g = "";
   for (const v of [lim, 0, -lim])
     g += line(L, Y(v), width - R, Y(v), v ? "grid" : "zero") + text(L - 6, Y(v) + 4, pct(v, 1), "end");
   const s = tickStep(xspan, narrow ? 3 : 6);

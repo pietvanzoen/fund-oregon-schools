@@ -417,6 +417,7 @@ describe("scatterSvg", () => {
     assert.equal(svg.match(/<circle/g).length, 2);
     assert.ok(svg.includes('data-i="0"') && svg.includes('data-i="1"'));
     assert.ok(svg.includes("State: +5.0%"));
+    assert.ok(svg.includes(">Change, % of funding<"));
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
   it("at current law, draws every dot at zero with a prompt and no labels", () => {
