@@ -7,7 +7,6 @@ import { conditionsHtml } from "./conditions.js";
 import { flowSteps, flowSvg } from "./flow.js";
 import { lineHtml } from "./line.js";
 import { pieHtml } from "./pie.js";
-import { sankeyHtml } from "./sankey.js";
 import {
   condBoxes,
   condSeatRows,
@@ -20,6 +19,7 @@ import {
   tagsIn,
   visualText,
 } from "./rows.js";
+import { sankeyHtml } from "./sankey.js";
 import { stepsHtml } from "./steps.js";
 
 // Every citation a visual rests on, in order, once
