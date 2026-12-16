@@ -43,6 +43,15 @@ const setTone = (el, tone) => {
   if (tone) el.classList.add(tone);
 };
 
+let last; // the latest results, so the chart can be redrawn at a new width without the rest of the page
+function drawChart() {
+  const { r, s } = last;
+  $("calc-scatter").innerHTML =
+    s.up + s.down
+      ? scatterSvg(scatterPoints(r.rows, model.districts), model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
+      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>';
+}
+
 // shout: show input errors (on change, not on every keystroke, so a half-typed "0." doesn't flash one)
 function update(shout = false) {
   const { weights, invalid } = readWeights(
@@ -75,10 +84,9 @@ function update(shout = false) {
   $("calc-hold").textContent = usd(s.loss);
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;
-  $("calc-scatter").innerHTML =
-    s.up + s.down
-      ? scatterSvg(scatterPoints(r.rows, model.districts), model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
-      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>';
+  $("calc-chips-hint").hidden = !(s.up + s.down);
+  last = { r, s };
+  drawChart();
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
@@ -132,10 +140,12 @@ $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
   update(true);
 });
-// the chart is drawn to the box's width in pixels, so redraw when it changes
-let frame;
-addEventListener("resize", () => {
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(() => update());
-});
 update(true); // a browser can restore changed weights on back or reload
+// the chart is drawn to the box's width in pixels, so redraw only it, and only when that width changes
+let drawnAt = $("calc-scatter").clientWidth;
+const chartSize = new ResizeObserver(() => {
+  if ($("calc-scatter").clientWidth === drawnAt) return;
+  drawnAt = $("calc-scatter").clientWidth;
+  drawChart();
+});
+chartSize.observe($("calc-scatter"));

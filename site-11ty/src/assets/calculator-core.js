@@ -31,7 +31,11 @@ export function summarize({ rows, holdHarmless, ratio }) {
 }
 
 // a share as a signed percent: 0.0075 -> "+0.75%"
-const pct = (v, digits) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(digits)}%`;
+// (the sign comes from the rounded figure, so nothing shows "−0.00%")
+const pct = (v, digits) => {
+  const r = Number((v * 100).toFixed(digits));
+  return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(digits)}%`;
+};
 
 // The weights that differ from current law, as chips
 const CHIP = {
@@ -60,7 +64,11 @@ export function shown(rows, { query, key, dir }) {
   const q = query.trim().toLowerCase();
   return rows
     .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
-    .sort((a, b) => dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]));
+    .sort(
+      (a, b) =>
+        (a.id === OUTSIDE_ID) - (b.id === OUTSIDE_ID) || // not a district, so it stays last
+        dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]),
+    );
 }
 
 // numbers sort largest first on the first click; a second click on the same column flips it
@@ -89,19 +97,21 @@ export function outsideRow({ outside, ratio }, odeRatio) {
   };
 }
 
-// under the table: what its changes add up to; the rest is what $0-grant districts' local taxes cover
+// under the table: what its changes add up to, which is the change in the $0-grant districts' formula amounts
+// (shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js)
 export function sumNote(rows) {
   const total = rows.reduce((t, x) => t + x.change, 0);
   if (Math.round(total) === 0) return "The changes add up to $0.";
-  return `The changes add up to ${signed(total)}. Local taxes in the districts with a $0 grant cover that amount, so the formula's total stays the same.`;
+  return total < 0
+    ? `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} more under the formula, and their own local taxes pay for it, so the formula's total stays the same.`
+    : `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} less under the formula, but a grant can't fall below $0, so the state's grants add up to ${usd(total)} more and the formula's total stays the same.`;
 }
 
-const OUTSIDE_NOTE =
-  '<span class="calc-hint">Weighted students the department funds outside any district, held at its count of ';
+const OUTSIDE_NOTE = '<span class="calc-hint">Held at the department\'s ';
 
 export const rowHtml = (x) =>
   x.id === OUTSIDE_ID
-    ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}${OUTSIDE_NOTE}${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })}</span></th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`
+    ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}${OUTSIDE_NOTE}${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`
     : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
@@ -246,7 +256,8 @@ const tickStep = (span, most) =>
   [0.001, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5].find((s) => span / s <= most) ?? 1;
 
 // points: scatterPoints(); rise: the state's rise in weighted students (where a district's change is $0); width: px
-export function scatterSvg(points, rise, width) {
+export function scatterSvg(points, rise, boxWidth) {
+  const width = Math.max(boxWidth, 280); // a hidden box measures 0
   const narrow = width < 500;
   const H = narrow ? 230 : 280;
   const [L, R, T, B] = [52, 10, 14, 40];
@@ -296,6 +307,6 @@ export function scatterSvg(points, rise, width) {
   }
   const up = points.filter((p) => p.change >= 1).length;
   const down = points.filter((p) => p.change <= -1).length;
-  const label = `One dot per district: ${up} get more and ${down} get less. Districts whose weighted student count rises more than the state's ${pct(rise, 1)} get more.`;
+  const label = `One dot per district with a grant: ${up} get more and ${down} get less. Districts whose weighted student count rises more than the state's ${pct(rise, 1)} get more.`;
   return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
 }

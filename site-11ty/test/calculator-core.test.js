@@ -159,6 +159,10 @@ describe("shown", () => {
       ["Adel SD 21", "Lake County SD 7"],
     );
   });
+  it("keeps the outside row last whatever the sort", () => {
+    const all = [...rows, { id: OUTSIDE_ID, name: "Programs outside districts", county: "Statewide", change: -20 }];
+    for (const dir of [1, -1]) assert.equal(shown(all, { query: "", key: "change", dir }).at(-1).id, OUTSIDE_ID);
+  });
   it("sorts text A to Z and numbers by value, either way", () => {
     assert.deepEqual(
       shown(rows, { query: "", key: "name", dir: 1 }).map((r) => r.name),
@@ -345,11 +349,24 @@ describe("outsideRow", () => {
   });
 });
 
+describe("groupHtml percent", () => {
+  it("shows a share that rounds to zero without a sign", () =>
+    assert.match(
+      groupHtml([{ name: "A", n: 1, up: 0, down: 0, none: 1, total: 0.4, pct: 0.00001 }]),
+      /<td>0\.00%<\/td><\/tr>$/,
+    ));
+});
+
 describe("sumNote", () => {
-  it("says what the table's changes add up to and who covers it", () =>
+  it("says $0-grant districts' local taxes pay for a fall", () =>
     assert.equal(
       sumNote([{ change: 100 }, { change: -150.4 }]),
-      "The changes add up to −$50. Local taxes in the districts with a $0 grant cover that amount, so the formula's total stays the same.",
+      "The changes add up to −$50. The districts with a $0 grant get $50 more under the formula, and their own local taxes pay for it, so the formula's total stays the same.",
+    ));
+  it("says state grants rise when $0-grant districts get less", () =>
+    assert.equal(
+      sumNote([{ change: 80 }, { change: -30 }]),
+      "The changes add up to +$50. The districts with a $0 grant get $50 less under the formula, but a grant can't fall below $0, so the state's grants add up to $50 more and the formula's total stays the same.",
     ));
   it("says only $0 when they add up", () =>
     assert.equal(sumNote([{ change: 0.2 }, { change: -0.1 }]), "The changes add up to $0."));
