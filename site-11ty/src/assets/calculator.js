@@ -13,13 +13,13 @@ import {
   rowHtml,
   SIZE_NAMES,
   scatterPoints,
-  scatterSvg,
   shown,
   sizeOf,
   spoken,
   studentsHtml,
   summarize,
   sumNote,
+  swarmSvg,
   tipHtml,
   usd,
   view,
@@ -50,7 +50,7 @@ let drawn;
 function drawChart() {
   const { r } = last;
   points = scatterPoints(r.rows, model.districts);
-  const html = `${scatterSvg(points, model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)}<p class="calc-tip" hidden></p>`;
+  const html = `${swarmSvg(points, $("calc-scatter").clientWidth)}<p class="calc-tip" hidden></p>`;
   // a tap on the chart blurs a weight box, which reruns update(): keep the open note when nothing changed
   if (html !== drawn) $("calc-scatter").innerHTML = drawn = html;
 }

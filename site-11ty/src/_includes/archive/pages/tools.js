@@ -134,7 +134,7 @@ Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math"
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
-    `<figure class="calc-fig"><figcaption><strong>Districts whose weighted student count grows faster than the state average get more.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students. Up: its change as a share of its formula funding, the state grant plus local revenue. Across: how much your weights change its weighted student count. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
+    `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     p.render(
       `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes of $1 or more.`,
       "tools/formula-calculator",

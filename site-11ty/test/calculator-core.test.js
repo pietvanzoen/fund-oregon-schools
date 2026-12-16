@@ -13,7 +13,6 @@ import {
   readWeights,
   rowHtml,
   scatterPoints,
-  scatterSvg,
   shown,
   signed,
   sizeOf,
@@ -21,6 +20,7 @@ import {
   studentsHtml,
   summarize,
   sumNote,
+  swarmSvg,
   tipHtml,
   tone,
   usd,
@@ -407,42 +407,50 @@ describe("tipHtml", () => {
     ));
 });
 
-describe("scatterSvg", () => {
+describe("swarmSvg", () => {
   const pts = [
-    { name: "A & B", x: 0.1, y: 0.05, admr: 50, change: 10 },
-    { name: "C", x: 0, y: -0.02, admr: 500, change: -10 },
+    { name: "A & B", x: 0.1, y: 0.005, admr: 50, change: 10 },
+    { name: "C", x: 0, y: -0.002, admr: 500, change: -10 },
+    { name: "D", x: 0, y: -0.002, admr: 400, change: -8 },
   ];
-  const svg = scatterSvg(pts, 0.05, 600);
-  it("draws one named dot per district and the state's rise", () => {
-    assert.equal(svg.match(/<circle/g).length, 2);
-    assert.ok(svg.includes('data-i="0"') && svg.includes('data-i="1"'));
-    assert.ok(svg.includes("State average +5.0%"));
+  const svg = swarmSvg(pts, 600);
+  const circles = (s) =>
+    [...s.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  it("draws one dot per district on one axis, the change as a share of funding", () => {
+    assert.equal(circles(svg).length, 3);
+    assert.ok(svg.includes('data-i="0"') && svg.includes('data-i="2"'));
     assert.ok(svg.includes(">Change, % of funding<"));
+    assert.ok(svg.includes(">+1.0%<") && svg.includes(">−1.0%<"));
+  });
+  it("stacks dots with the same value so none overlap", () => {
+    const [c, d] = circles(svg).sort((a, b) => b[2] - a[2]);
+    assert.equal(c[0], d[0]); // same value, same place along the axis
+    assert.ok(Math.hypot(c[0] - d[0], c[1] - d[1]) >= c[2] + d[2]);
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
-  it("at current law, draws every dot at zero with a prompt and no labels", () => {
-    const law = scatterSvg(
+  it("at current law, draws every dot at zero in a row with a prompt and no labels", () => {
+    const law = swarmSvg(
       [
         { name: "A", x: 0, y: 0, admr: 50, change: 0 },
         { name: "B", x: 0, y: 0, admr: 9, change: 0 },
       ],
-      0,
       600,
     );
-    assert.equal(law.match(/<circle/g).length, 2);
+    const [a, b] = circles(law);
+    assert.equal(a[1], b[1]);
     assert.ok(law.includes("Current law: no change."));
     assert.ok(!law.includes('class="lab"'));
   });
   it("snaps the scale to a step and pins outliers to the edge", () => {
-    // 59 districts within ±0.8% and one at +50%: the y scale snaps to ±1%, not ±50%
+    // 59 districts within ±0.8% and one at +50%: the scale snaps to ±1%, not ±50%
     const many = Array.from({ length: 59 }, (_, i) => ({
       name: `D${i}`,
-      x: 0.01,
+      x: 0,
       y: ((i % 9) - 4) * 0.002,
       admr: 10,
       change: 1,
     }));
-    const out = scatterSvg([...many, { name: "Tiny", x: 0.02, y: 0.5, admr: 5, change: 100 }], 0.01, 600);
+    const out = swarmSvg([...many, { name: "Tiny", x: 0, y: 0.5, admr: 5, change: 100 }], 600);
     assert.ok(out.includes(">+1.0%<") && !out.includes(">+50.0%<"));
     assert.equal(out.match(/class="out"/g).length, 1);
     assert.ok(out.includes("1 dot off the scale"));

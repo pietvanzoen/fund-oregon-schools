@@ -251,10 +251,6 @@ export function scatterPoints(rows, districts) {
     .map((x) => ({ name: x.name, change: x.change, admr: x.admr, x: x.admw / x.ext - 1, y: x.change / x.odeTotal }));
 }
 
-// the tick step (as a share) that gives at most `most` ticks across span
-const tickStep = (span, most) =>
-  [0.001, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5].find((s) => span / s <= most) ?? 1;
-
 // the chart's hover and tap note for one dot
 export const tipHtml = (p) =>
   `<strong>${esc(p.name)}</strong><span>${signed(p.change)}, ${pct(p.y, 1)} of funding</span><span>Weighted students ${pct(p.x, 1)}</span>`;
@@ -265,33 +261,15 @@ const snap = (v) => (v <= 0 ? 0 : (STEPS.find((s) => s >= v - 1e-12) ?? Math.cei
 // the value at fraction f of the way through the sorted list (0 for an empty one)
 const share = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * (values.length - 1))] ?? 0;
 
-// points: scatterPoints(); rise: the state's rise in weighted students (where a district's change is $0); width: px
-export function scatterSvg(points, rise, boxWidth) {
+// "Who gains and loses" chart: a beeswarm. Each district with a grant sits along one axis at its change as a share of
+// its formula funding, sized by resident students; dots that would overlap stack up and down.
+// points: scatterPoints(); width: the box's width in px
+export function swarmSvg(points, boxWidth) {
   const width = Math.max(boxWidth, 280); // a hidden box measures 0
   const narrow = width < 500;
-  const H = narrow ? 246 : 296;
-  const [L, R, T, B] = [52, 10, 30, 40];
+  const [L, R, T] = [12, 12, 46];
   // the scale snaps to a step, so it holds still while a weight changes a little, and fits 98% of districts: the
   // few tiny ones beyond sit on the edge, outlined (their true figures show on hover)
-  const x0 = -snap(
-    Math.max(
-      -rise,
-      -share(
-        points.map((p) => p.x),
-        0.02,
-      ),
-    ),
-  );
-  const x1 = snap(
-    Math.max(
-      rise,
-      share(
-        points.map((p) => p.x),
-        0.98,
-      ),
-    ),
-  );
-  const xspan = x1 - x0 || 0.01;
   const lim =
     snap(
       share(
@@ -299,12 +277,37 @@ export function scatterSvg(points, rise, boxWidth) {
         0.98,
       ),
     ) || 0.01;
-  const pin = (v, a, b) => Math.min(Math.max(v, a), b);
-  const off = (p) => p.x < x0 || p.x > x1 || Math.abs(p.y) > lim;
-  const X = (v) => L + ((pin(v, x0, x1) - x0) / xspan) * (width - L - R);
-  const Y = (v) => T + ((lim - pin(v, -lim, lim)) / (2 * lim)) * (H - T - B);
+  const off = (p) => Math.abs(p.y) > lim;
+  const X = (v) => L + ((Math.min(Math.max(v, -lim), lim) + lim) / (2 * lim)) * (width - L - R);
   const most = Math.max(1, ...points.map((p) => p.admr));
-  const r = (a) => Math.max(2.5, Math.sqrt(a / most) * (narrow ? 9 : 14));
+  const moved = points.some((p) => Math.abs(p.change) >= 1);
+  // biggest first, each at the nearest free height above or below the middle; at current law, one row at zero.
+  // When many districts share a value the stack grows tall, so the dots shrink until it fits.
+  const tallest = narrow ? 80 : 110;
+  const lay = (size) => {
+    const placed = [];
+    for (const [p, i] of points.map((p, i) => [p, i]).sort(([a], [b]) => b.admr - a.admr)) {
+      const at = { p, i, cx: X(p.y), r: Math.max(1.5, Math.sqrt(p.admr / most) * size), cy: 0 };
+      for (let k = 1; moved && placed.some((q) => Math.hypot(q.cx - at.cx, q.cy - at.cy) < q.r + at.r + 0.5); k++)
+        at.cy = Math.ceil(k / 2) * (k % 2 ? 1 : -1);
+      placed.push(at);
+    }
+    return placed;
+  };
+  let size = narrow ? 10 : 16;
+  let placed = lay(size);
+  while (size > 3 && Math.max(...placed.map((d) => Math.abs(d.cy) + d.r)) > tallest) {
+    size *= 0.8;
+    placed = lay(size);
+  }
+  // still too tall with the smallest dots: squeeze the stack, letting dots overlap
+  const extent = Math.max(...placed.map((d) => Math.abs(d.cy)));
+  if (extent > tallest) for (const d of placed) d.cy *= tallest / extent;
+  const top = Math.min(0, ...placed.map((d) => d.cy - d.r));
+  const bottom = Math.max(0, ...placed.map((d) => d.cy + d.r));
+  const mid = T - top + 6;
+  const base = mid + bottom + 8; // the axis line, under the lowest dot
+  const H = base + 40;
   const fill = (p) => (p.change >= 1 ? "var(--blue)" : p.change <= -1 ? "#b35900" : "var(--muted)");
   const short = (name) => esc(name.replace(/ (SD|School District).*$/, ""));
   const line = (xa, ya, xb, yb, cls) =>
@@ -312,54 +315,41 @@ export function scatterSvg(points, rise, boxWidth) {
   const text = (x, y, s, anchor = "middle", cls = "") =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
   const outside = points.filter(off).length;
-  // the y axis title sits above the axis, level, so it reads on a phone
   let g = text(4, 12, "Change, % of funding", "start");
-  const moved = points.some((p) => Math.abs(p.change) >= 1);
-  for (const v of [lim, 0, -lim])
-    g += line(L, Y(v), width - R, Y(v), v ? "grid" : "zero") + text(L - 6, Y(v) + 4, pct(v, 1), "end");
-  const s = tickStep(xspan, narrow ? 3 : 6);
-  for (let k = Math.ceil(x0 / s); k * s <= x1 + 1e-12; k++)
-    g += text(X(k * s), H - B + 16, pct(k * s, s < 0.01 ? 2 : 0), X(k * s) > width - R - 24 ? "end" : "middle");
-  g += text(
-    (L + width - R) / 2,
-    H - 4,
-    (narrow ? "Change in weighted students" : "Change in the district's weighted student count") +
-      (outside && !narrow ? ` · ${outside} dot${outside > 1 ? "s" : ""} off the scale, on the edge` : ""),
-  );
-  // a phone has no room beside the axis title: top left, where losers never sit
-  if (outside && narrow) g += text(L + 4, T + 10, `${outside} off the scale`, "start");
-  if (moved)
-    g +=
-      line(X(rise), T, X(rise), H - B, "state") +
-      text(X(rise) + 4, H - B - 6, `State average ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
-  // biggest districts first, so the small dots sit on top
-  g += points
-    .map((p, i) => [p, i])
-    .sort(([a], [b]) => b.admr - a.admr)
-    .map(
-      ([p, i]) =>
-        `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}"${off(p) ? ' class="out"' : ""} data-i="${i}"/>`,
-    )
-    .join("");
+  for (const v of narrow ? [-lim, 0, lim] : [-lim, -lim / 2, 0, lim / 2, lim]) {
+    g += line(X(v), T - 8, X(v), base, v ? "grid" : "zero");
+    g += text(X(v), base + 16, pct(v, 1), v === -lim ? "start" : v === lim ? "end" : "middle");
+  }
+  if (outside)
+    g += text(
+      (L + width - R) / 2,
+      H - 4,
+      `${outside} dot${outside > 1 ? "s" : ""} off the scale${narrow ? "" : ", on the edge"}`,
+    );
   if (!moved)
     g += text(
-      L + 8,
-      T + 14,
+      L + 4,
+      T,
       narrow ? "Current law: no change." : "Current law: no change. Change a weight above to move the dots.",
       "start",
     );
-  else {
-    const big = points.reduce((a, b) => (b.admr > a.admr ? b : a));
-    const hi = points.reduce((a, b) => (b.y > a.y ? b : a));
-    const lo = points.reduce((a, b) => (b.y < a.y ? b : a));
-    // a phone has no room for a third label beside the highest and lowest
-    if (!narrow) g += text(X(big.x), Y(big.y) + r(big.admr) + 13, short(big.name), "middle", "lab");
-    if (hi !== big) g += text(X(hi.x) - r(hi.admr) - 4, Y(hi.y) + 4, `${short(hi.name)} ${pct(hi.y, 1)}`, "end", "lab");
-    if (lo !== big)
-      g += text(X(lo.x) + r(lo.admr) + 4, Y(lo.y) + 4, `${short(lo.name)} ${pct(lo.y, 1)}`, "start", "lab");
+  g += placed
+    .map(
+      (d) =>
+        `<circle cx="${d.cx.toFixed(1)}" cy="${(mid + d.cy).toFixed(1)}" r="${d.r.toFixed(1)}" fill="${fill(d.p)}"${off(d.p) ? ' class="out"' : ""} data-i="${d.i}"/>`,
+    )
+    .join("");
+  if (moved && placed.length) {
+    // highest and lowest in the top corners, clear of the dots; the biggest district under its dot on a wide screen
+    const hi = placed.reduce((a, b) => (b.p.y > a.p.y ? b : a));
+    const lo = placed.reduce((a, b) => (b.p.y < a.p.y ? b : a));
+    g += text(width - R, 30, `${short(hi.p.name)} ${pct(hi.p.y, 1)}`, "end", "lab");
+    g += text(L, 30, `${short(lo.p.name)} ${pct(lo.p.y, 1)}`, "start", "lab");
+    const big = placed[0];
+    if (!narrow) g += text(big.cx, mid + big.cy + big.r + 13, short(big.p.name), "middle", "lab");
   }
   const up = points.filter((p) => p.change >= 1).length;
   const down = points.filter((p) => p.change <= -1).length;
-  const label = `One dot per district with a grant: ${up} get more and ${down} get less. Districts whose weighted student count grows faster than the state average, ${pct(rise, 1)}, get more.`;
+  const label = `One dot per district with a grant, placed by its change as a share of its funding: ${up} get more and ${down} get less.`;
   return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
 }
