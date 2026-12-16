@@ -432,6 +432,18 @@ describe("swarmSvg", () => {
     assert.equal(wide.match(/class="minor"/g).length, 11);
     assert.equal(svg.match(/class="minor"/g).length, 3); // scale ±1%
   });
+  it("never overlaps dots, even when many districts share one value", () => {
+    const pile = Array.from({ length: 150 }, (_, i) => ({
+      name: `D${i}`,
+      x: 0,
+      y: -0.01,
+      admr: 10 + i * 300,
+      change: -1,
+    }));
+    const all = circles(swarmSvg([...pile, { name: "Up", x: 0, y: 0.02, admr: 50, change: 5 }], 600));
+    for (const [i, a] of all.entries())
+      for (const b of all.slice(i + 1)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= a[2] + b[2] - 0.2);
+  });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
   it("at current law, draws every dot at zero in a row with a prompt and no labels", () => {
     const law = swarmSvg(

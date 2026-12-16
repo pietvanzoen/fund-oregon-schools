@@ -288,8 +288,14 @@ export function swarmSvg(points, boxWidth) {
     const placed = [];
     for (const [p, i] of points.map((p, i) => [p, i]).sort(([a], [b]) => b.admr - a.admr)) {
       const at = { p, i, cx: X(p.y), r: 2.5 + Math.sqrt(p.admr / most) * size, cy: 0 };
-      for (let k = 1; moved && placed.some((q) => Math.hypot(q.cx - at.cx, q.cy - at.cy) < q.r + at.r + 0.5); k++)
-        at.cy = Math.ceil(k / 2) * (k % 2 ? 1 : -1);
+      // each dot it could touch rules out a band of heights; take the free height nearest the middle
+      const bands = placed.flatMap((q) => {
+        const gap = q.r + at.r + 0.5;
+        const dx = Math.abs(q.cx - at.cx);
+        return dx < gap ? [[q.cy - Math.sqrt(gap ** 2 - dx ** 2), q.cy + Math.sqrt(gap ** 2 - dx ** 2)]] : [];
+      });
+      const free = (y) => bands.every(([lo, hi]) => y <= lo || y >= hi);
+      if (moved) at.cy = [0, ...bands.flat()].sort((a, b) => Math.abs(a) - Math.abs(b)).find(free) ?? 0;
       placed.push(at);
     }
     return placed;
@@ -297,16 +303,20 @@ export function swarmSvg(points, boxWidth) {
   // 2.5px plus a part that grows with resident students, so even the smallest districts differ in size
   let size = narrow ? 14 : 22;
   let placed = lay(size);
-  const smallest = size * 0.6; // shrinking further would erase the size differences, so past this the stack squeezes
-  while (size > smallest && Math.max(...placed.map((d) => Math.abs(d.cy) + d.r)) > tallest) {
-    size *= 0.8;
-    placed = lay(size);
-  }
-  // still too tall: squeeze the stack, letting dots overlap
-  const extent = Math.max(...placed.map((d) => Math.abs(d.cy)));
-  if (extent > tallest) for (const d of placed) d.cy *= tallest / extent;
-  // the plot keeps one height whatever the weights, so the page doesn't jump while typing (the stack is fitted to it)
-  const [top, bottom] = [-tallest, tallest];
+  // dots never overlap: a tall stack first shrinks the dots a little, then the plot grows; past twice its usual
+  // height the dots shrink further (to 2.5px at the least) before it grows again
+  const extent = () => Math.max(...placed.map((d) => Math.abs(d.cy) + d.r));
+  const shrink = (floor, limit) => {
+    while (size > floor && extent() > limit) {
+      size = Math.max(floor, size * 0.8);
+      placed = lay(size);
+    }
+  };
+  shrink(size * 0.6, tallest);
+  shrink(1, 2 * tallest);
+  // the plot keeps at least one height, so it doesn't jump while typing at ordinary weights
+  const half = Math.max(tallest, extent());
+  const [top, bottom] = [-half, half];
   const mid = T - top + 6;
   const base = mid + bottom + 8; // the axis line, under the lowest dot
   const H = base + 40;
