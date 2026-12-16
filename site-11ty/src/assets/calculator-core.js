@@ -287,14 +287,15 @@ export function swarmSvg(points, boxWidth) {
   const lay = (size) => {
     const placed = [];
     for (const [p, i] of points.map((p, i) => [p, i]).sort(([a], [b]) => b.admr - a.admr)) {
-      const at = { p, i, cx: X(p.y), r: Math.max(1.5, Math.sqrt(p.admr / most) * size), cy: 0 };
+      const at = { p, i, cx: X(p.y), r: 2.5 + Math.sqrt(p.admr / most) * size, cy: 0 };
       for (let k = 1; moved && placed.some((q) => Math.hypot(q.cx - at.cx, q.cy - at.cy) < q.r + at.r + 0.5); k++)
         at.cy = Math.ceil(k / 2) * (k % 2 ? 1 : -1);
       placed.push(at);
     }
     return placed;
   };
-  let size = narrow ? 10 : 16;
+  // 2.5px plus a part that grows with resident students, so even the smallest districts differ in size
+  let size = narrow ? 14 : 22;
   let placed = lay(size);
   const smallest = size * 0.6; // shrinking further would erase the size differences, so past this the stack squeezes
   while (size > smallest && Math.max(...placed.map((d) => Math.abs(d.cy) + d.r)) > tallest) {
