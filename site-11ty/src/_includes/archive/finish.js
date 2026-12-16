@@ -153,6 +153,7 @@ export function finish(ctx, pages) {
           : "") +
         `</section>`;
     }
+    if (p.sideEnd) p.aside += p.sideEnd; // a page's own last side box, such as the calculator's weights
     for (const b of p.backlinks)
       p.card(
         b.id,
