@@ -368,6 +368,61 @@ class CheckCitations(ArchiveTest):
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
 
+    def test_visual_sankey(self):
+        # a sankey: nodes in columns, links from a column to a later one, each a row; a middle node's ins match its outs
+        self.write(
+            "analysis/data/h.csv",
+            "id,amount_million,source\na,10.0,[SRC:gov/test_page.html]\nb,5.0,[SRC:gov/test_page.html]\n"
+            "c,15.1,[SRC:gov/test_page.html]\nd,20.0,[SRC:gov/test_page.html]\n",
+        )
+        ok = {
+            "id": "ok-sankey",
+            "kind": "sankey",
+            "title": "T",
+            "description": "D",
+            "column": "amount_million",
+            "unit": "$M",
+            "nodes": [
+                {"id": "a", "label": "A", "col": 0},
+                {"id": "b", "label": "B", "col": 0},
+                {"id": "m", "label": "M", "col": 1},
+                {"id": "z", "label": "Z", "col": 2},
+            ],
+            "links": [
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/c"},
+            ],
+            "notes": ["N [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad = dict(
+            ok,
+            id="bad-sankey",
+            nodes=ok["nodes"] + [{"id": "y", "label": "Y 2", "col": 2}],
+            links=[
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/d"},
+                {"from": "z", "to": "a", "ref": "data/h/a"},
+                {"from": "m", "to": "q", "ref": "data/h/zz"},
+            ],
+        )
+        visual(bad)
+        visual({k: x for k, x in dict(ok, id="no-unit").items() if k != "unit"})
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 7, out
+        assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
+        assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out
+        assert "bad-sankey.json: link m -> q: no node q" in out, out
+        assert "bad-sankey.json: link 'data/h/zz' doesn't point to a row with a number" in out, out
+        assert "bad-sankey.json: node m: in 15.0 but out 20.0" in out, out
+        assert "bad-sankey.json: node y has no links" in out, out
+        assert "no-unit.json: a sankey needs a column and a unit" in out, out
+
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels
         self.write("site-11ty/src/_includes/icons.js", "const I = {\n  capitol: '<path/>',\n};\n")

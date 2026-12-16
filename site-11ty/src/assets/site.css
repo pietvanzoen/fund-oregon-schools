@@ -364,6 +364,8 @@ table.viz-bars{display:block;width:100%;margin:0;border-spacing:0} /* table only
 .fs-group-name{font-size:14px;font-weight:600;fill:var(--muted);stroke:var(--ground);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
 .fs-box{fill:var(--white);stroke:var(--blue);stroke-width:2}.fs-box.open{stroke:var(--muted);stroke-dasharray:6 4}
 .fs-label{font-size:15px;font-weight:500;fill:var(--ink);text-anchor:middle}
+.sk-svg svg{display:block;width:100%;height:auto}.sk-link{fill:none;stroke:var(--deep);stroke-opacity:.28}.sk-node{fill:var(--deep)}.sk-label{font-size:14px;font-weight:600;fill:var(--ink);stroke:var(--ground);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.sk-left{text-anchor:end}.sk-mid{text-anchor:middle}.viz-line-table .sk-to{text-align:left}.sk-amount{font-weight:400}
+.sk-svg{margin:0 0 12px}.sk-svg svg{font-family:Lexend,system-ui,sans-serif}
 .fs-arrow{fill:none;stroke:var(--deep);stroke-width:2}.fs-arrow.open{stroke:var(--muted);stroke-dasharray:6 4}
 .fs-head{fill:var(--deep)}
 .chart-src{font-size:14px;color:var(--muted);margin:8px 0}

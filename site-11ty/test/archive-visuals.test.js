@@ -138,3 +138,49 @@ describe("calendar", () => {
     ]);
   });
 });
+
+describe("sankey", () => {
+  // two sources of $10M and $20M into M, which sends $30M on to Z: column totals are 30, 30 and 30
+  const v = {
+    id: "s",
+    kind: "sankey",
+    title: "Sankey",
+    column: "value",
+    unit: "$M",
+    nodes: [
+      { id: "a", label: "A", col: 0 },
+      { id: "b", label: "B", col: 0 },
+      { id: "m", label: "M", col: 1 },
+      { id: "z", label: "Z", col: 2 },
+    ],
+    links: [
+      { from: "a", to: "m", ref: "data/t/1" },
+      { from: "b", to: "m", ref: "data/t/2" },
+      { from: "m", to: "z", ref: "data/t/3" },
+    ],
+  };
+  const html = () => visualHtml(fixture(v), "s", true);
+  it("draws each link as wide as its amount, to one scale", () => {
+    const w = [...html().matchAll(/<path class="sk-link" d="[^"]+" stroke-width="([\d.]+)"/g)].map((m) => Number(m[1]));
+    assert.equal(w.length, 3);
+    assert.ok(Math.abs(w[1] - 2 * w[0]) < 0.01 && Math.abs(w[2] - 3 * w[0]) < 0.01, String(w));
+  });
+  it("sizes a node by the larger of what comes in and what goes out", () => {
+    const h = [...html().matchAll(/<rect class="sk-node" x="[\d.]+" y="[\d.]+" width="[\d.]+" height="([\d.]+)"/g)].map(
+      (m) => Number(m[1]),
+    );
+    assert.equal(h.length, 4);
+    assert.ok(Math.abs(h[2] - (h[0] + h[1])) < 0.01 && Math.abs(h[3] - h[2]) < 0.01, String(h));
+  });
+  it("labels each node with its amount", () => {
+    for (const t of [">A</tspan>", ">$10 million</tspan>", ">M</tspan>", ">$30 million</tspan>"])
+      assert.ok(html().includes(t), t);
+  });
+  it("lists every link in the text version", () => {
+    for (const t of [
+      '<th scope="row">A</th><td class="sk-to">M</td><td>$10.0 million</td>',
+      '<th scope="row">M</th><td class="sk-to">Z</td><td>$30.0 million</td>',
+    ])
+      assert.ok(html().includes(t), t);
+  });
+});
