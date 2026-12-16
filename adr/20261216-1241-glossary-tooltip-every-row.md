@@ -12,13 +12,15 @@ phrasings (EO).
 ## Decision
 Every row has a short `tooltip`, written from its definition, that doesn't open with its term or full name.
 `check_citations.py` fails a row with no tooltip or one that opens with either name (rule 11), and the glossary
-list shows the tooltip as written; the build's cut is gone.
+list shows the tooltip as written; the build's cut on the list is gone. The build's other
+fallbacks to the definition (cards, the search snippet from `20261215-1836-glossary-pages-point-to-topics.md`) stay,
+unused while the check holds.
 
 ## Options weighed
 - **Build only** (PR #415): no data change, but cards keep the repetition and the cut depends on phrasing.
 - **Data, checked in CI (chosen)**: one line per row written once and checked against its definition; costs a
   tooltip for each new term.
-- **Both**: the build fallback stays as a safety net; with the check it never runs, so it was deleted.
+- **Both**: the list's fallback and cut stay as a safety net; with the check they never run, so they were deleted.
 
 ## Revisit when
 Writing a tooltip for each new term becomes a chore that sessions skip or fill with the definition's first words.

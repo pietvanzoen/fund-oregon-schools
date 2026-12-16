@@ -185,10 +185,11 @@ class CheckCitations(ArchiveTest):
             'QEM,Quality Education Model,acronym,"quality education model, the estimate",d,[NEWS:NEWS-1]\n'
             "biennium,,term,,d,[NEWS:NEWS-1]\n"
             "kicker,,term,Kicker: a refund,d,[NEWS:NEWS-1]\n"
-            "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n",
+            "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n"
+            "Measure 5,Ballot Measure 5 (1990),term,Ballot Measure 5 (1990) cut taxes,d,[NEWS:NEWS-1]\n",
         )
         out = self.run_tool("check_citations.py").stdout
-        for n in (3, 4, 6):
+        for n in (3, 4, 6, 8):
             assert f"glossary.csv:{n}: tooltip repeats" in out, out
         assert "glossary.csv:5: no tooltip" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:7:" not in out, out
