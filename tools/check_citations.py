@@ -634,15 +634,6 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             for end in (a.get("from"), a.get("to")):
                 if end not in ids:
                     errors.append(f"{rel}: arrow {a.get('from')} -> {a.get('to')}: no box {end}")
-        amounts = [a for a in v.get("arrows", []) if a.get("amount")]  # adr/20261215-1119-flow-arrow-amounts.md
-        if amounts and (not v.get("column") or not v.get("unit")):
-            errors.append(f"{rel}: a flow with amounts needs a column and a unit")
-        for a in amounts:
-            for t in [a["amount"]] if isinstance(a["amount"], str) else a["amount"]:
-                for ref in VISUAL_REF.findall(t):
-                    value(ref.partition("|")[0], "arrow amount")
-                if re.search(r"\d", VISUAL_REF.sub("", t)):
-                    errors.append(f"{rel}: arrow {a['from']} -> {a['to']}: amount {t!r} types a number")
         for what, x in [("box", b) for b in boxes] + [("arrow", a) for a in v.get("arrows", [])]:
             if not x.get("label"):
                 errors.append(f"{rel}: a {what} has no label")

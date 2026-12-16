@@ -109,4 +109,3 @@ The concrete signal that should reopen this.
 | [2026-12-13](20261213-2330-search-groups-by-document-and-windows-transcripts.md) | Search groups hits by document and indexes transcripts in runs of lines; doc.py opens transcripts |
 | [2026-12-13](20261213-2348-overview-and-part-topic-pages.md) | Topic pages are overview pages and part pages (`parent`, two levels); runs extend a page by default and explain each thing once |
 | [2026-12-14](20261214-2307-mechanisms-proposals-bills-replace-decisions.md) | Mechanisms, proposals and bills replace decisions and options |
-| [2026-12-15](20261215-1119-flow-arrow-amounts.md) | Flow diagrams show amounts on arrows, filled from data rows; arrow widths stay fixed |
