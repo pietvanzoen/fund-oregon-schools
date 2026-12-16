@@ -329,7 +329,7 @@ export function scatterSvg(points, rise, boxWidth) {
   // a phone has no room beside the axis title: top left, where losers never sit
   if (outside && narrow) g += text(L + 4, T + 10, `${outside} off the scale`, "start");
   if (moved)
-    g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `State: ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
+    g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `Break-even: state ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
   // biggest districts first, so the small dots sit on top
   g += points
     .map((p, i) => [p, i])
