@@ -259,18 +259,50 @@ const tickStep = (span, most) =>
 export const tipHtml = (p) =>
   `<strong>${esc(p.name)}</strong><span>${signed(p.change)}, ${pct(p.y, 1)} of funding</span><span>Weighted students ${pct(p.x, 1)}</span>`;
 
+// the chart's scale steps, as shares; a value snaps up to the next one
+const STEPS = [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2];
+const snap = (v) => (v <= 0 ? 0 : (STEPS.find((s) => s >= v - 1e-12) ?? Math.ceil(v)));
+// the value at fraction f of the way through the sorted list (0 for an empty one)
+const share = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * (values.length - 1))] ?? 0;
+
 // points: scatterPoints(); rise: the state's rise in weighted students (where a district's change is $0); width: px
 export function scatterSvg(points, rise, boxWidth) {
   const width = Math.max(boxWidth, 280); // a hidden box measures 0
   const narrow = width < 500;
   const H = narrow ? 230 : 280;
   const [L, R, T, B] = [52, 10, 14, 40];
-  const xs = points.map((p) => p.x).concat(0, rise);
-  const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+  // the scale snaps to a step, so it holds still while a weight changes a little, and fits 98% of districts: the
+  // few tiny ones beyond sit on the edge, outlined (their true figures show on hover)
+  const x0 = -snap(
+    Math.max(
+      -rise,
+      -share(
+        points.map((p) => p.x),
+        0.02,
+      ),
+    ),
+  );
+  const x1 = snap(
+    Math.max(
+      rise,
+      share(
+        points.map((p) => p.x),
+        0.98,
+      ),
+    ),
+  );
   const xspan = x1 - x0 || 0.01;
-  const lim = Math.max(0.005, Math.ceil(Math.max(0, ...points.map((p) => Math.abs(p.y))) / 0.005) * 0.005);
-  const X = (v) => L + ((v - x0) / xspan) * (width - L - R);
-  const Y = (v) => T + ((lim - v) / (2 * lim)) * (H - T - B);
+  const lim =
+    snap(
+      share(
+        points.map((p) => Math.abs(p.y)),
+        0.98,
+      ),
+    ) || 0.01;
+  const pin = (v, a, b) => Math.min(Math.max(v, a), b);
+  const off = (p) => p.x < x0 || p.x > x1 || Math.abs(p.y) > lim;
+  const X = (v) => L + ((pin(v, x0, x1) - x0) / xspan) * (width - L - R);
+  const Y = (v) => T + ((lim - pin(v, -lim, lim)) / (2 * lim)) * (H - T - B);
   const most = Math.max(1, ...points.map((p) => p.admr));
   const r = (a) => Math.max(2.5, Math.sqrt(a / most) * (narrow ? 9 : 14));
   const fill = (p) => (p.change >= 1 ? "var(--blue)" : p.change <= -1 ? "#b35900" : "var(--muted)");
@@ -279,16 +311,18 @@ export function scatterSvg(points, rise, boxWidth) {
     `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" class="${cls}"/>`;
   const text = (x, y, s, anchor = "middle", cls = "") =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
+  const outside = points.filter(off).length;
   let g = "";
   for (const v of [lim, 0, -lim])
     g += line(L, Y(v), width - R, Y(v), v ? "grid" : "zero") + text(L - 6, Y(v) + 4, pct(v, 1), "end");
   const s = tickStep(xspan, narrow ? 3 : 6);
   for (let k = Math.ceil(x0 / s); k * s <= x1 + 1e-12; k++)
-    g += text(X(k * s), H - B + 16, pct(k * s, s < 0.01 ? 2 : 0));
+    g += text(X(k * s), H - B + 16, pct(k * s, s < 0.01 ? 2 : 0), X(k * s) > width - R - 24 ? "end" : "middle");
   g += text(
     (L + width - R) / 2,
     H - 4,
-    narrow ? "Rise in weighted students" : "Rise in the district's weighted student count",
+    (narrow ? "Rise in weighted students" : "Rise in the district's weighted student count") +
+      (outside ? ` · ${outside} dot${outside > 1 ? "s" : ""} off the scale${narrow ? "" : ", on the edge"}` : ""),
   );
   g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `State: ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there;
   // biggest districts first, so the small dots sit on top
@@ -297,7 +331,7 @@ export function scatterSvg(points, rise, boxWidth) {
     .sort(([a], [b]) => b.admr - a.admr)
     .map(
       ([p, i]) =>
-        `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}" data-i="${i}"/>`,
+        `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}"${off(p) ? ' class="out"' : ""} data-i="${i}"/>`,
     )
     .join("");
   if (points.length) {

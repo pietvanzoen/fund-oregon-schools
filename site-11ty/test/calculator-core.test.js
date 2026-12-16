@@ -419,4 +419,18 @@ describe("scatterSvg", () => {
     assert.ok(svg.includes("State: +5.0%"));
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
+  it("snaps the scale to a step and pins outliers to the edge", () => {
+    // 59 districts within ±0.8% and one at +50%: the y scale snaps to ±1%, not ±50%
+    const many = Array.from({ length: 59 }, (_, i) => ({
+      name: `D${i}`,
+      x: 0.01,
+      y: ((i % 9) - 4) * 0.002,
+      admr: 10,
+      change: 1,
+    }));
+    const out = scatterSvg([...many, { name: "Tiny", x: 0.02, y: 0.5, admr: 5, change: 100 }], 0.01, 600);
+    assert.ok(out.includes(">+1.0%<") && !out.includes(">+50.0%<"));
+    assert.equal(out.match(/class="out"/g).length, 1);
+    assert.ok(out.includes("1 dot off the scale"));
+  });
 });
