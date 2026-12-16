@@ -323,7 +323,7 @@ export function scatterSvg(points, rise, boxWidth) {
   g += text(
     (L + width - R) / 2,
     H - 4,
-    (narrow ? "Rise in weighted students" : "Rise in the district's weighted student count") +
+    (narrow ? "Change in weighted students" : "Change in the district's weighted student count") +
       (outside && !narrow ? ` · ${outside} dot${outside > 1 ? "s" : ""} off the scale, on the edge` : ""),
   );
   // a phone has no room beside the axis title: top left, where losers never sit
@@ -331,7 +331,7 @@ export function scatterSvg(points, rise, boxWidth) {
   if (moved)
     g +=
       line(X(rise), T, X(rise), H - B, "state") +
-      text(X(rise) + 4, H - B - 6, `Break-even: state ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
+      text(X(rise) + 4, H - B - 6, `State average ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
   // biggest districts first, so the small dots sit on top
   g += points
     .map((p, i) => [p, i])
@@ -360,6 +360,6 @@ export function scatterSvg(points, rise, boxWidth) {
   }
   const up = points.filter((p) => p.change >= 1).length;
   const down = points.filter((p) => p.change <= -1).length;
-  const label = `One dot per district with a grant: ${up} get more and ${down} get less. Districts whose weighted student count rises more than the state's ${pct(rise, 1)} get more.`;
+  const label = `One dot per district with a grant: ${up} get more and ${down} get less. Districts whose weighted student count grows faster than the state average, ${pct(rise, 1)}, get more.`;
   return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
 }
