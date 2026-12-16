@@ -39,7 +39,7 @@ A calendar visual has `from` and `to` months and one to six lanes (labels of at 
 row with `event`, a `start` date (and an `end` for a span; only an `expected` span may give months alone) inside the range and a
 known `status`; its `rule` is one of its one-day events, and its notes are cited.
 A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`, and links from a node to one in a later
-column, each a row with a number; a node with links in and out takes in what it sends out, give or take rounding.
+column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
@@ -844,8 +844,13 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             )
         cited += [("note", n) for n in v.get("notes", [])]
     elif v.get("kind") == "sankey":  # adr/20261216-2324-sankey-visuals.md
-        if not v.get("column") or not v.get("unit"):
-            errors.append(f"{rel}: a sankey needs a column and a unit")
+        if not v.get("column") or v.get("unit") != "$M":  # the site writes sankey amounts in millions and billions
+            errors.append(f"{rel}: a sankey needs a column and the unit $M")
+        if not v.get("nodes") or not v.get("links"):
+            errors.append(f"{rel}: a sankey needs nodes and links")
+        ids = [x.get("id") for x in v.get("nodes") or []]
+        for i in {i for i in ids if not i or ids.count(i) > 1}:
+            errors.append(f"{rel}: node id {i!r} is missing or used twice")
         nodes = {x.get("id"): x for x in v.get("nodes") or []}
         for x in nodes.values():
             if not x.get("label") or not isinstance(x.get("col"), int) or x["col"] < 0:
@@ -856,6 +861,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
         for ln in v.get("links") or []:
             a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")
             amount = value(ref, "link")
+            if ref.startswith("derived/"):
+                topic, _, did = ref[len("derived/") :].partition("/")
+                if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$M"):
+                    errors.append(f"{rel}: link {a} -> {b}: {ref} isn't in $M")
             if a not in nodes or b not in nodes:
                 errors.append(f"{rel}: link {a} -> {b}: no node {b if a in nodes else a}")
             elif nodes[a].get("col", 0) >= nodes[b].get("col", 0):
@@ -863,8 +872,9 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             elif amount is not None:  # a middle node's ins and outs are compared only over valid links
                 outs.setdefault(a, []).append(amount)
                 ins.setdefault(b, []).append(amount)
-        for i, x in nodes.items():
-            if i not in ins and i not in outs and not any(i in (ln.get("from"), ln.get("to")) for ln in v["links"]):
+        ends = {e for ln in v.get("links") or [] for e in (ln.get("from"), ln.get("to"))}
+        for i in nodes:
+            if i not in ends:
                 errors.append(f"{rel}: node {i} has no links")
             if i in ins and i in outs:  # each figure is rounded: allow half a unit of its last digit per figure
                 tol = sum(Decimal("0.5").scaleb(d.as_tuple().exponent) for d in ins[i] + outs[i])

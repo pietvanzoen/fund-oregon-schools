@@ -413,15 +413,17 @@ class CheckCitations(ArchiveTest):
         )
         visual(bad)
         visual({k: x for k, x in dict(ok, id="no-unit").items() if k != "unit"})
+        visual({k: x for k, x in dict(ok, id="no-links").items() if k != "links"})
         out = self.run_tool("check_citations.py").stdout
-        assert out.count("ERROR") == 7, out
+        assert out.count("ERROR") == 12, out
         assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
         assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out
         assert "bad-sankey.json: link m -> q: no node q" in out, out
         assert "bad-sankey.json: link 'data/h/zz' doesn't point to a row with a number" in out, out
         assert "bad-sankey.json: node m: in 15.0 but out 20.0" in out, out
         assert "bad-sankey.json: node y has no links" in out, out
-        assert "no-unit.json: a sankey needs a column and a unit" in out, out
+        assert "no-unit.json: a sankey needs a column and the unit $M" in out, out
+        assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, out
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels

@@ -31,6 +31,10 @@ state's main budget account, along with Lottery Funds, marijuana tax revenue and
 
 <!-- site: visual formula-revenue-2025-27 -->
 
+The cash flow diagram below follows the state's part through the State School Fund and the Fund for Student
+Success, the account that holds Corporate Activity Tax revenue, with each band drawn to scale
+[SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8] [SRC:fiscal/oea/2026-12_forecast.pdf p.75].
+
 <!-- site: visual state-school-money-2025-27 -->
 
 Formula revenue leaves out federal money and other money paid outside the formula. Counted against all operating

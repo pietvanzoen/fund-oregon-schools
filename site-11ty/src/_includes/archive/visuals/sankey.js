@@ -9,7 +9,7 @@ import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
 // The text version keeps one decimal of millions, as the budget tables print them
 const tableAmount = (n) => `$${thousands(n.toFixed(1))} million`;
 const amount = (n) =>
-  n >= 1000 ? `$${(n / 1000).toFixed(1)} billion` : `$${thousands(String(Number(n.toFixed(1))))} million`;
+  n >= 999.95 ? `$${(n / 1000).toFixed(1)} billion` : `$${thousands(String(Number(n.toFixed(1))))} million`;
 
 // shortcut: label widths aren't measured; a label longer than the right margin (about 30 characters) runs off the
 // picture, so keep node labels short or widen RW
@@ -42,7 +42,7 @@ export function sankeyHtml(ctx, v, here) {
       const first = links.find((l) => l.to === x.id);
       const want = first ? outAt[first.from][links.indexOf(first)] : TOP;
       x.x = colX(c);
-      x.y = Math.max(want ?? TOP, bottom + GAP);
+      x.y = Math.max(want, bottom + GAP);
       x.h = Math.max(x.n * k, MIN);
       bottom = x.y + x.h;
       let o = x.y; // where each outgoing band leaves, in file order
