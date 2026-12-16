@@ -59,4 +59,5 @@ These apply to every session. The rest are in `.claude/rules/` (above).
 13\. **Copilot review: agents never make a PR's third request.** Count every request on the PR, whoever made it.
    The `copilot-review` workflow makes the first. Before asking again (for example after pushing fixes), count the
    PR timeline's Copilot `review_requested` events and stop at two; see `fos-work-issue` `steps/pr.md`
-   ("Asking Copilot again"). Only the maintainer, by hand, asks past two. Each request spends one of pietbot's Copilot premium requests.
+   ("Asking Copilot again"). Only the maintainer, by hand, asks past two. Each request spends one of pietbot's
+   Copilot premium requests.
