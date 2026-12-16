@@ -290,7 +290,7 @@ export function swarmSvg(points, boxWidth) {
       const at = { p, i, cx: X(p.y), r: 2.5 + Math.sqrt(p.admr / most) * size, cy: 0 };
       // each dot it could touch rules out a band of heights; take the free height nearest the middle
       const bands = placed.flatMap((q) => {
-        const gap = q.r + at.r + 0.5;
+        const gap = q.r + at.r - 0.25 * Math.min(q.r, at.r);
         const dx = Math.abs(q.cx - at.cx);
         return dx < gap ? [[q.cy - Math.sqrt(gap ** 2 - dx ** 2), q.cy + Math.sqrt(gap ** 2 - dx ** 2)]] : [];
       });
@@ -313,7 +313,7 @@ export function swarmSvg(points, boxWidth) {
     }
   };
   shrink(size * 0.6, tallest);
-  shrink(1, 2 * tallest);
+  shrink(1, 1.5 * tallest);
   // the plot keeps at least one height, so it doesn't jump while typing at ordinary weights
   const half = Math.max(tallest, extent());
   const [top, bottom] = [-half, half];

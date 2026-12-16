@@ -422,17 +422,17 @@ describe("swarmSvg", () => {
     assert.ok(svg.includes(">Change, % of funding<"));
     assert.ok(svg.includes(">+1.0%<") && svg.includes(">−1.0%<"));
   });
-  it("stacks dots with the same value so none overlap", () => {
+  it("stacks dots with the same value so they barely overlap", () => {
     const [c, d] = circles(svg).sort((a, b) => b[2] - a[2]);
     assert.equal(c[0], d[0]); // same value, same place along the axis
-    assert.ok(Math.hypot(c[0] - d[0], c[1] - d[1]) >= c[2] + d[2]);
+    assert.ok(Math.hypot(c[0] - d[0], c[1] - d[1]) >= 0.75 * (c[2] + d[2]));
   });
   it("draws a light line at every 1% of funding, so a wider scale shows more lines", () => {
     const wide = swarmSvg([{ name: "A", x: 0, y: 0.04, admr: 9, change: 1 }], 600); // scale ±5%: −5% to +5%
     assert.equal(wide.match(/class="minor"/g).length, 11);
     assert.equal(svg.match(/class="minor"/g).length, 3); // scale ±1%
   });
-  it("never overlaps dots, even when many districts share one value", () => {
+  it("overlaps dots by at most a quarter of the smaller radius, even when many districts share one value", () => {
     const pile = Array.from({ length: 150 }, (_, i) => ({
       name: `D${i}`,
       x: 0,
@@ -442,7 +442,8 @@ describe("swarmSvg", () => {
     }));
     const all = circles(swarmSvg([...pile, { name: "Up", x: 0, y: 0.02, admr: 50, change: 5 }], 600));
     for (const [i, a] of all.entries())
-      for (const b of all.slice(i + 1)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= a[2] + b[2] - 0.2);
+      for (const b of all.slice(i + 1))
+        assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= a[2] + b[2] - 0.25 * Math.min(a[2], b[2]) - 0.2);
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
   it("at current law, draws every dot at zero in a row with a prompt and no labels", () => {
