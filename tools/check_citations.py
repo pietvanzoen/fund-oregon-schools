@@ -40,6 +40,7 @@ row with `event`, a `start` date (and an `end` for a span; only an `expected` sp
 known `status`; its `rule` is one of its one-day events, and its notes are cited.
 A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`, and links from a node to one in a later
 column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
+Optional `streams` (at most four, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
@@ -857,6 +858,12 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 errors.append(f"{rel}: node {x.get('id')} needs a label and a `col` (0 or more)")
             elif re.search(r"\d", x["label"]):  # its amount is filled from its links' rows
                 errors.append(f"{rel}: node {x['label']!r}: a label types a number")
+        streams = [s.get("id") for s in v.get("streams") or [] if s.get("label")]  # band colours: the site has four
+        if len(streams) != len(v.get("streams") or []) or len(streams) > 4:
+            errors.append(f"{rel}: sankey streams need an id and a label each, at most four")
+        for x in nodes.values():
+            if x.get("stream") is not None and x["stream"] not in streams:
+                errors.append(f"{rel}: node {x.get('id')}: stream {x['stream']!r} isn't in `streams`")
         ins, outs = {}, {}
         for ln in v.get("links") or []:
             a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")

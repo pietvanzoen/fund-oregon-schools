@@ -402,7 +402,8 @@ class CheckCitations(ArchiveTest):
         bad = dict(
             ok,
             id="bad-sankey",
-            nodes=ok["nodes"] + [{"id": "y", "label": "Y 2", "col": 2}],
+            nodes=ok["nodes"] + [{"id": "y", "label": "Y 2", "col": 2, "stream": "nope"}],
+            streams=[{"id": "s", "label": "S"}, {"id": "t"}],
             links=[
                 {"from": "a", "to": "m", "ref": "data/h/a"},
                 {"from": "b", "to": "m", "ref": "data/h/b"},
@@ -415,7 +416,9 @@ class CheckCitations(ArchiveTest):
         visual({k: x for k, x in dict(ok, id="no-unit").items() if k != "unit"})
         visual({k: x for k, x in dict(ok, id="no-links").items() if k != "links"})
         out = self.run_tool("check_citations.py").stdout
-        assert out.count("ERROR") == 12, out
+        assert out.count("ERROR") == 14, out
+        assert "bad-sankey.json: sankey streams need an id and a label each, at most four" in out, out
+        assert "bad-sankey.json: node y: stream 'nope' isn't in `streams`" in out, out
         assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
         assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out
         assert "bad-sankey.json: link m -> q: no node q" in out, out

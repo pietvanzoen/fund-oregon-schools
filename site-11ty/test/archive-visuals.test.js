@@ -183,4 +183,15 @@ describe("sankey", () => {
     ])
       assert.ok(html().includes(t), t);
   });
+  it("colours each band by its source node's stream and names the streams in a key", () => {
+    const streams = [
+      { id: "x", label: "Stream X" },
+      { id: "y", label: "Stream Y" },
+    ];
+    const nodes = v.nodes.map((n) => ({ ...n, stream: { a: "x", m: "y" }[n.id] }));
+    const out = visualHtml(fixture({ ...v, streams, nodes }), "s", true);
+    const cls = [...out.matchAll(/<path class="sk-link([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(cls, [" sk-s1", "", " sk-s2"]);
+    assert.ok(out.includes('<span class="viz-swatch sk-sw sk-s2" aria-hidden="true"></span>Stream Y'));
+  });
 });

@@ -63,6 +63,16 @@ export function sankeyHtml(ctx, v, here) {
   }
   const H = Math.max(...nodes.map((x) => x.y + x.h)) + TOP + 16;
   const r = (x) => +x.toFixed(2);
+  // A band takes the colour of the stream its source node is in (`streams`, in order: sk-s1 to sk-s4); the key names
+  // each colour, and the labels and text version name every source, so colour is a second cue
+  const streams = v.streams || [];
+  const sCls = (id) => {
+    const i = streams.findIndex((s) => s.id === byId[id].stream);
+    return i < 0 ? "" : ` sk-s${i + 1}`;
+  };
+  const key = streams.length
+    ? `<ul class="sk-key">${streams.map((s, i) => `<li><span class="viz-swatch sk-sw sk-s${i + 1}" aria-hidden="true"></span>${esc(s.label)}</li>`).join("")}</ul>`
+    : "";
   const bands = links.map((l, i) => {
     const s = byId[l.from],
       t = byId[l.to],
@@ -72,7 +82,7 @@ export function sankeyHtml(ctx, v, here) {
       y1 = outAt[s.id][i] + (l.n * k) / 2,
       y2 = inAt[t.id][i] + (l.n * k) / 2,
       mid = (x1 + x2) / 2;
-    return `<path class="sk-link" d="M${r(x1)} ${r(y1)}C${r(mid)} ${r(y1)} ${r(mid)} ${r(y2)} ${r(x2)} ${r(y2)}" stroke-width="${r(w)}"/>`;
+    return `<path class="sk-link${sCls(l.from)}" d="M${r(x1)} ${r(y1)}C${r(mid)} ${r(y1)} ${r(mid)} ${r(y2)} ${r(x2)} ${r(y2)}" stroke-width="${r(w)}"/>`;
   });
   // The first column's labels sit left of their nodes, a node money passes through has its label above it (the
   // columns are too close for a label beside it), and the rest, later sources included, sit right of their nodes;
@@ -99,6 +109,7 @@ export function sankeyHtml(ctx, v, here) {
   const notes = (v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t))));
   return (
     (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    key +
     `<div class="sk-svg"><svg viewBox="0 0 ${W} ${r(H)}" role="img" aria-label="${esc(v.title)}. The text version follows." focusable="false">` +
     bands.join("") +
     nodes.map((x) => `<rect class="sk-node" x="${r(x.x)}" y="${r(x.y)}" width="${NW}" height="${r(x.h)}"/>`).join("") +

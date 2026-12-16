@@ -12,7 +12,8 @@ with a later forecast leaves the Fund for Student Success $20 million off.
 ## Decision
 A new visual kind, `sankey`: nodes in columns and links that are each a data or derived row. The site draws it as one
 SVG at build time (no chart library): one scale for all bands, a hairline minimum, node labels with rounded amounts, and a
-table of every link as the text version. The checker requires a node that money passes through to take in what it
+table of every link as the text version. Bands can be coloured by stream (up to four, named in a key) so money from
+different sources stays apart where it meets. The checker requires a node that money passes through to take in what it
 sends out, within rounding. The first one, `school-money-2025-27`, uses the adopted 2025-27 budget, local revenue included (LFO's
 formula revenue table and the SB 5703 Fund for Student Success cash flow summary) and ODE's split of the State School
 Fund. The `dollar-to-school` diagram keeps fixed arrows and no amounts: it is the map of every path, local and federal

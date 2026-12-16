@@ -107,7 +107,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and `unit`, `nodes` (a `label`
      with no digits and a `col`, 0 for sources) and `links`, each a row from a node to one in a later column; band widths
      are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out,
-     so the figures that meet at a node come from one budget stage. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     so the figures that meet at a node come from one budget stage. Optional `streams` (up to four, id and label) colour
+     each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's

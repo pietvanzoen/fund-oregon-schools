@@ -6,51 +6,78 @@
   "subtitle": "The 2025-27 budget as adopted by the Legislature; the State School Fund's split comes from the Department of Education's estimates. Band widths are to scale; the thinnest are drawn as hairlines.",
   "column": "amount_million",
   "unit": "$M",
+  "streams": [
+    {
+      "id": "state",
+      "label": "General Fund and other state revenue"
+    },
+    {
+      "id": "ssa",
+      "label": "Corporate Activity Tax"
+    },
+    {
+      "id": "local",
+      "label": "Local revenue"
+    },
+    {
+      "id": "ssf",
+      "label": "State School Fund (all its sources)"
+    }
+  ],
   "nodes": [
     {
       "id": "gf",
       "label": "General Fund",
-      "col": 0
+      "col": 0,
+      "stream": "state"
     },
     {
       "id": "lottery",
       "label": "Lottery Funds",
-      "col": 0
+      "col": 0,
+      "stream": "state"
     },
     {
       "id": "marijuana",
       "label": "Marijuana tax",
-      "col": 0
+      "col": 0,
+      "stream": "state"
     },
     {
       "id": "timber",
       "label": "Timber revenues",
-      "col": 0
+      "col": 0,
+      "stream": "state"
     },
     {
       "id": "cat",
       "label": "Corporate Activity Tax",
-      "col": 0
+      "col": 0,
+      "stream": "ssa"
     },
     {
       "id": "balance",
       "label": "Balance carried over",
-      "col": 0
+      "col": 0,
+      "stream": "ssa"
     },
     {
       "id": "fss",
       "label": "Fund for Student Success",
-      "col": 1
+      "col": 1,
+      "stream": "ssa"
     },
     {
       "id": "ssf",
       "label": "State School Fund",
-      "col": 2
+      "col": 2,
+      "stream": "ssf"
     },
     {
       "id": "local",
       "label": "Local revenue",
-      "col": 2
+      "col": 2,
+      "stream": "local"
     },
     {
       "id": "sia",
