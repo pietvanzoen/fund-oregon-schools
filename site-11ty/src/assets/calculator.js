@@ -48,13 +48,9 @@ let last; // the latest results, so the chart can be redrawn at a new width with
 let points = [];
 let drawn;
 function drawChart() {
-  const { r, s } = last;
-  points = s.up + s.down ? scatterPoints(r.rows, model.districts) : [];
-  const html =
-    (points.length
-      ? scatterSvg(points, model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)
-      : '<p class="calc-hint">Change a weight above to see who gains and loses.</p>') +
-    '<p class="calc-tip" hidden></p>';
+  const { r } = last;
+  points = scatterPoints(r.rows, model.districts);
+  const html = `${scatterSvg(points, model.ratio / r.ratio - 1, $("calc-scatter").clientWidth)}<p class="calc-tip" hidden></p>`;
   // a tap on the chart blurs a weight box, which reruns update(): keep the open note when nothing changed
   if (html !== drawn) $("calc-scatter").innerHTML = drawn = html;
 }

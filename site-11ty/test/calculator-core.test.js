@@ -419,6 +419,19 @@ describe("scatterSvg", () => {
     assert.ok(svg.includes("State: +5.0%"));
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
+  it("at current law, draws every dot at zero with a prompt and no labels", () => {
+    const law = scatterSvg(
+      [
+        { name: "A", x: 0, y: 0, admr: 50, change: 0 },
+        { name: "B", x: 0, y: 0, admr: 9, change: 0 },
+      ],
+      0,
+      600,
+    );
+    assert.equal(law.match(/<circle/g).length, 2);
+    assert.ok(law.includes("Current law: no change."));
+    assert.ok(!law.includes('class="lab"'));
+  });
   it("snaps the scale to a step and pins outliers to the edge", () => {
     // 59 districts within ±0.8% and one at +50%: the y scale snaps to ±1%, not ±50%
     const many = Array.from({ length: 59 }, (_, i) => ({

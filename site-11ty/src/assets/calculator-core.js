@@ -312,6 +312,7 @@ export function scatterSvg(points, rise, boxWidth) {
   const text = (x, y, s, anchor = "middle", cls = "") =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
   const outside = points.filter(off).length;
+  const moved = points.some((p) => Math.abs(p.change) >= 1);
   let g = "";
   for (const v of [lim, 0, -lim])
     g += line(L, Y(v), width - R, Y(v), v ? "grid" : "zero") + text(L - 6, Y(v) + 4, pct(v, 1), "end");
@@ -326,7 +327,8 @@ export function scatterSvg(points, rise, boxWidth) {
   );
   // a phone has no room beside the axis title: top left, where losers never sit
   if (outside && narrow) g += text(L + 4, T + 10, `${outside} off the scale`, "start");
-  g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `State: ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there;
+  if (moved)
+    g += line(X(rise), T, X(rise), H - B, "state") + text(X(rise) + 4, H - B - 6, `State: ${pct(rise, 1)}`, "start"); // bottom right of the line: gainers sit above zero there
   // biggest districts first, so the small dots sit on top
   g += points
     .map((p, i) => [p, i])
@@ -336,7 +338,14 @@ export function scatterSvg(points, rise, boxWidth) {
         `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${r(p.admr).toFixed(1)}" fill="${fill(p)}"${off(p) ? ' class="out"' : ""} data-i="${i}"/>`,
     )
     .join("");
-  if (points.length) {
+  if (!moved)
+    g += text(
+      L + 8,
+      T + 14,
+      narrow ? "Current law: no change." : "Current law: no change. Change a weight above to move the dots.",
+      "start",
+    );
+  else {
     const big = points.reduce((a, b) => (b.admr > a.admr ? b : a));
     const hi = points.reduce((a, b) => (b.y > a.y ? b : a));
     const lo = points.reduce((a, b) => (b.y < a.y ? b : a));
