@@ -1,3 +1,4 @@
+// pattern: functional core
 import { SITE } from "./_includes/site.js";
 
 export const data = { permalink: "/robots.txt" };

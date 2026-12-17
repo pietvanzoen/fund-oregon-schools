@@ -1,3 +1,4 @@
+// pattern: functional core
 // The calendar visual.
 
 import { esc } from "../../../assets/html.js";

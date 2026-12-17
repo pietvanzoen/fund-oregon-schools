@@ -3,6 +3,10 @@ paths:
   - "tools/**"
   - "site-11ty/**"
   - ".github/**"
+  - "Makefile"
+  - "ruff.toml"
+  - ".gitattributes"
+  - "setup/**"
 ---
 # Rules for code: `tools/`, workflows, site build (moved from CLAUDE.md)
 
@@ -22,6 +26,22 @@ Least new code that fully does the job; adapted from the ponytail rules
   Standard-library modules are fine, `unittest` included.
 - **No unrequested extras:** no abstractions, wrappers, options, config or "for later" code. Deleting beats adding.
   Prefer extending an existing script over a new one.
+- **Functional core, imperative shell (site code, `site-11ty/`):** new or changed logic (parsing, money and count
+  arithmetic, decisions, text built from data) goes in functions that take data and return data. What touches the
+  outside world (files, `git`, the clock, environment variables, the DOM, `localStorage`) goes in a thin shell that
+  reads, calls the core and writes: the build's `load.js`, or a page script such as `masthead.js`. Tests target the
+  core. Python in `tools/` is left out for now. Why: `adr/20261217-1430-functional-core-for-site-code.md`.
+  - **The test:** could this function run with no files, network, environment, page or clock? Then it's core. The
+    shell passes in what the core would otherwise fetch: today's date, a file's text, a setting.
+  - **Every site file of runtime code says which it is** on its first line (tests and config files are exempt):
+    `pattern: functional core`, `imperative shell`, `core + shell` (one file, pure functions plus a shell that
+    holds no logic) or `mixed (needs refactoring): <the functions that mix>`. A new file is never `mixed`. Change a
+    file's logic and its label moves toward core: split the function you touch. `site-11ty/test/patterns.test.js`
+    checks the labels and that a file marked `functional core` uses no I/O.
+  - **Excuses that don't hold:** "it's only one file read" (pass the text in); "the date is needed" (pass the
+    date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
+    later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
+    the core and test it).
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
@@ -41,15 +61,18 @@ Least new code that fully does the job; adapted from the ponytail rules
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
-  shell is `load.js`, the only module that reads files, runs `git` or reads the clock; the build's modules are tested
+  shell is `load.js`, the only build module that reads files, runs `git` or reads the clock (`eleventy.config.js` checks the built site); the build's modules are tested
   (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
   npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
-  JS (`site-11ty/biome.json`), actionlint checks the workflows, and html-validate checks the built pages' markup and
+  JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
+  page or site script uses, actionlint checks the workflows, and html-validate checks the built pages' markup and
   accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
-  why in its config. Why: `adr/20261124-2226-linters-in-ci.md`.
+  why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
+- **Review:** a PR that changes code gets the two independent code reviewers before it opens (CLAUDE.md rule 14;
+  how: `fos-work-enhancement` step 5).
 - **Never cut:** the rules in CLAUDE.md and `.claude/rules/` about `sources/` (keep originals, provenance), citation and quote checks,
   secrets and access handling, accessibility of the site, or anything the maintainer asked for.
 - **PR description ends with** one or two lines: what was skipped or left unchecked, and any risk to know about.

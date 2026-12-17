@@ -21,6 +21,9 @@ Reviewers:
   diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title, order, labels,
   colour, agreement with the page. It runs in every round with the others; the rounds below treat it the same way.
 
+If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), also run the two code
+reviewers from `fos-work-enhancement` step 5 in round 1, and handle and rerun them as that step says.
+
 If you can't start fresh agents, don't skip the review and don't review your own work in their place.
 - **You're a background worker another session started** (background workers can't start agents): open the PR
   with "Reviewers pending: run by the session that started this one" at the top of its Review section, don't add
@@ -55,7 +58,7 @@ They report only. For each finding:
 
 ## The reviewers' smoke test
 
-The three text reviewers have a smoke test (the visuals reviewer has none yet): a fictional source and topic pages with planted errors and clean controls,
+The three text reviewers (fact-check, consistency-fairness, clarity) have a smoke test; the visuals and code reviewers have none yet. It uses a fictional source and topic pages with planted errors and clean controls,
 scored against an answer key. It lives in the maintainer's Claude Project "Oregon Ed Trail", under
 `claude/reviewer-smoke-test/`, not in this repo, because the reviewers read the repo. Rerun it after any change to
 the reviewer prompts, the rules they check against (`.claude/rules/`, `STYLE.md`) or the model they run on. Its

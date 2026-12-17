@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // Builds every page of the site from analysis/ and sources/, the same files the Python tools read.
 // Output: { pages: [{url, title, html, cards}], home }. Templates only wrap it in the layout.
 

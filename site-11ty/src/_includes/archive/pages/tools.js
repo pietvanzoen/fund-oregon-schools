@@ -1,3 +1,4 @@
+// pattern: functional core
 // The /tools/ pages: the formula calculator and the list.
 import path from "node:path";
 

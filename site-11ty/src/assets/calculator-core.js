@@ -1,3 +1,4 @@
+// pattern: functional core
 // The formula calculator's functional core (#358): turns inputs and ssf-formula.js results into what the page shows.
 // No DOM here; calculator.js reads the page, calls these and writes the results. Tested in test/calculator-core.test.js.
 

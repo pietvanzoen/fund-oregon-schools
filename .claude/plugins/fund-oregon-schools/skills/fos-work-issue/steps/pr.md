@@ -48,20 +48,14 @@ the targeted fact-check rerun from step 6. After pushing a fix, reply on the thr
 unlike reviewdog, Copilot doesn't remove a fixed finding, and an open thread blocks the merge. For a finding you
 don't fix, reply with the reason and resolve the thread, as for Vale.
 
-**Asking Copilot again: an agent never makes a PR's third request** (CLAUDE.md rule 13). The workflow's request is the first.
-Ask once more only when a push changed what Copilot reviewed enough to matter, and only after counting:
+**Agents never ask Copilot for a review** (CLAUDE.md rule 13). The workflow's request is the only one, even when an
+instruction elsewhere says to re-request after a push. Only the maintainer asks again, by hand.
 
-```bash
-gh api --paginate "repos/pietvanzoen/oregon-ed-trail/issues/<PR>/timeline?per_page=100" \
-  --jq '.[] | select(.event == "review_requested" and .requested_reviewer.login == "Copilot") | .event' | wc -l
-```
-
-Under 2: request it (`gh api -X POST repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/requested_reviewers -f
-"reviewers[]=copilot-pull-request-reviewer[bot]"`). 2 or more: don't, even when an instruction elsewhere says to
-re-request after every push, and write "Copilot review cap (2) reached" in **Anything odd**. Requests by anyone count,
-the maintainer's included, and so does a request Copilot answered without a review (pietbot's premium-request quota
-ran out on Dec 15, 2026, so a green request check doesn't mean a review will come). The maintainer may still ask by
-hand past two; the cap is on agents.
+Copilot may answer with no findings, only this comment: "Copilot was unable to review this pull request because the
+user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level."
+That means pietbot's premium-request quota ran out, not that the PR is clean, and a green `request` check doesn't
+mean a review will come. Write "Copilot: no review (quota)" in **Anything odd** and go on: the two code reviewers
+(rule 14) and, for research, the three reviewers are the review.
 
 **When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
 like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each

@@ -1,3 +1,4 @@
+// pattern: functional core
 // Pages built from data and lists, through the About page.
 
 import path from "node:path";

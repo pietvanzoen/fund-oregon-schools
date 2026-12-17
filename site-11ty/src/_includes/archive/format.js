@@ -1,3 +1,4 @@
+// pattern: functional core
 // Text and number formatters: AP dates, slugs, clipping, dollars.
 
 export const plain = (s) =>
