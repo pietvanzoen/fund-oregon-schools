@@ -798,6 +798,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
         if len(cols) > 4:
             errors.append(f"{rel}: a line chart has at most four table columns")
+        if v.get("table_group") is not None and not cols:
+            errors.append(f"{rel}: a table_group needs table_columns (it heads them)")
+        if len(str(v.get("table_group") or "")) > 40:
+            errors.append(f"{rel}: a table_group label is at most 40 characters")
         units = set()
         for what, s in [("series", s) for s in series] + [("table column", c) for c in cols]:
             label, points = s.get("label") or "", s.get("points") or []

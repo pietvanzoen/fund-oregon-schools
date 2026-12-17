@@ -63,16 +63,20 @@ it("lists table columns in the text version without drawing them", () => {
     x: ["2024", "2025", "2026"],
     series: [{ label: "L", points: ["data/t/1", "data/t/2", "data/t/2"] }],
     table_columns: [{ label: "T", points: [null, "data/t/3", "data/t/1"], gap: "None in 2024." }],
+    table_group: "Parts of L",
   };
   const html = visualHtml(fixture(v), "l", true);
   // one path, scaled to the drawn line's 20 (the table column's 30 doesn't stretch the scale)
   assert.equal(html.match(/<path /g).length, 1);
   assert.match(html, /Gridlines every \$5 million/);
-  assert.match(html, /<th scope="col">L<\/th><th scope="col">T<\/th>/);
-  assert.match(html, /<th scope="row">2024<\/th><td>10<\/td><td>no figure<\/td>/);
+  assert.match(html, /<th scope="col" class="viz-line-gl">L<\/th><th scope="col">T<\/th>/);
+  assert.match(html, /<th scope="row">2024<\/th><td class="viz-line-gl">10<\/td><td>no figure<\/td>/);
   assert.match(html, /Figures in \$ million\./); // the one unit covers the table columns too
   assert.match(html, /The columns after L are in this table only, not drawn\./);
   assert.match(html, /<li>T: None in 2024\.<\/li>/);
+  // a header row groups the table columns under their own label (#301)
+  assert.match(html, /<colgroup span="2"><\/colgroup><colgroup span="1"><\/colgroup>/);
+  assert.match(html, /<tr><td colspan="2"><\/td><th scope="colgroup">Parts of L<\/th><\/tr>/);
 });
 
 it("says whether a conditions group needs all or any of its boxes", () => {

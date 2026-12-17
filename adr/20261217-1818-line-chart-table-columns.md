@@ -10,7 +10,8 @@ then they appeared nowhere for years before 2024-25.
 ## Decision
 A line visual may have `table_columns`: at most four, each shaped like a series (`label`, optional `column`, `points`,
 a cited `gap` for a `null`, at least one point). They are added to the text version's table after the series, with a
-note saying they aren't drawn, and don't set the scale. Line and Sankey tables sit in a focusable `section` that
+note saying they aren't drawn, and don't set the scale. An optional `table_group` label heads them in a header row
+(the maintainer found the table unclear about which line they make up). Line and Sankey tables sit in a focusable `section` that
 scrolls sideways, so a keyboard can reach a wide table on a phone.
 
 ## Options weighed

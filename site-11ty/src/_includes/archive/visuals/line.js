@@ -136,6 +136,8 @@ export function lineHtml(ctx, v, here) {
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
   const named = rows.flat().find(Boolean).unit !== "$";
   const unitWords = (u) => ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
+  // the last drawn column keeps space before the line that starts the grouped columns
+  const gl = (j) => (v.table_group && j === rows.length - 1 ? ' class="viz-line-gl"' : "");
   const cell = (r) => (named ? plainNum(r.value) : money(r));
   const table =
     (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
@@ -143,12 +145,18 @@ export function lineHtml(ctx, v, here) {
       ? `<p class="viz-pie-note">The columns after ${esc(v.series.at(-1).label)} are in this table only, not drawn.</p>`
       : "") +
     // a wide table scrolls sideways; the region can take focus so a keyboard can scroll it
-    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
-    `${[...v.series, ...cols].map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption>` +
+    // an optional label over the table columns, saying what they have in common (#301)
+    (v.table_group
+      ? `<colgroup span="${v.series.length + 1}"></colgroup><colgroup span="${cols.length}"></colgroup><thead>` +
+        `<tr><td colspan="${v.series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${esc(v.table_group)}</th></tr>`
+      : "<thead>") +
+    `<tr><th scope="col">${esc(v.x_label)}</th>` +
+    `${[...v.series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
         (x, i) =>
-          `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
+          `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs, j) => `<td${gl(j)}>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
       )
       .join("") +
     `</tbody></table></section>`;

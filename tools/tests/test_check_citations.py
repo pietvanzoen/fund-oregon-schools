@@ -864,6 +864,7 @@ class CheckCitations(ArchiveTest):
                     "gap": "No 1 [SRC:gov/test_page.html].",
                 }
             ],
+            "table_group": "Parts of L",
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
@@ -899,6 +900,13 @@ class CheckCitations(ArchiveTest):
             "table column 'W' has a gap (null point) and needs a `gap` note",
             f"table column '{'S' * 25}' has 2 points for 3 x labels",
             "table column 'E' needs at least 1 point",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", table_columns=[], table_group="G" * 41))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a table_group needs table_columns",
+            "bad.json: a table_group label is at most 40 characters",
         ):
             assert msg in r.stdout, (msg, r.stdout)
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
