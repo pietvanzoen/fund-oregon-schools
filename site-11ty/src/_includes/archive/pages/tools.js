@@ -121,7 +121,7 @@ export function toolPages(ctx, pages) {
   const sort = (key, label) => `<button type="button" class="calc-sort" data-sort="${key}">${label}</button>`;
   p.body =
     p.render(
-      `This calculator changes the extra weight the State School Fund formula gives some students and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
+      `This calculator changes the extra weight the State School Fund formula gives some students, or its cap on special education students, and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
 
 The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
@@ -223,7 +223,7 @@ The tables below show one district's students with extra weight, then work it th
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight, and any special education students a higher cap counts, to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
-- **Check.** With current law's weights, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
+- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
 - **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
 - **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}); each district's locale: [\`${IDS}\`](${BLOB}${IDS}).
 `,

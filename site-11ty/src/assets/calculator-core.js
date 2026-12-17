@@ -210,6 +210,15 @@ export const studentsHtml = (d, weights, cap = LAW_CAP) =>
     })
     .join("");
 
+// Each group's 2026-27 students statewide (keys: the groups), special education counted at the cap
+export const studentCounts = (districts, keys, cap = LAW_CAP) =>
+  Object.fromEntries(
+    keys.map((k) => [
+      k,
+      districts.reduce((t, d) => t + (k === "sped" ? countedSped(d, "cur", cap) : d.counts.cur[k]), 0),
+    ]),
+  );
+
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 export function capNote(districts, cap) {
   const added = districts.reduce((t, d) => t + countedSped(d, "cur", cap) - d.counts.cur.sped, 0);

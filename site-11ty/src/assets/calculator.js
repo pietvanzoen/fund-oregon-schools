@@ -19,6 +19,7 @@ import {
   shown,
   sizeOf,
   spoken,
+  studentCounts,
   studentsHtml,
   summarize,
   sumNote,
@@ -39,7 +40,6 @@ let sort = { key: "name", dir: 1 };
 let said;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = calculate(model, model.weights);
-const students = Object.fromEntries(KEYS.map((k) => [k, model.districts.reduce((t, d) => t + d.counts.cur[k], 0)]));
 const bySize = model.districts.map((d) => sizeOf(d.admr));
 const byLocale = model.districts.map((d) => localeOf(d.locale));
 const setTone = (el, tone) => {
@@ -114,9 +114,9 @@ function update(shout = false) {
   setTone($("w-cap"), c.tone);
   if ($("d-cap") !== document.activeElement) $("d-cap").value = $("w-cap").value;
   setTone($("d-cap"), c.tone);
+  const students = studentCounts(model.districts, KEYS, cap);
   for (const k of KEYS) {
-    // the special education weight applies to the students counted at the cap
-    const w = weightNote(weights[k], model.weights[k], students[k] + (k === "sped" ? c.added : 0));
+    const w = weightNote(weights[k], model.weights[k], students[k]);
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);

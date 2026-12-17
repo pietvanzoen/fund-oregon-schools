@@ -20,6 +20,7 @@ import {
   signed,
   sizeOf,
   spoken,
+  studentCounts,
   studentsHtml,
   summarize,
   sumNote,
@@ -352,6 +353,20 @@ describe("readCap", () => {
   it("writes a cap back as the box's value", () => {
     assert.equal(capValue(0.11), "11");
     assert.equal(capValue(Infinity), "none");
+  });
+});
+
+describe("studentCounts", () => {
+  // A: 30 children, 11 counted, 4 learners; B: 5 of 5, 6 learners. At 20%, A counts 20: 25 in special education
+  const districts = [
+    { counts: { cur: { sped: 11, el: 4 } }, iep: { cur: { child: 30, capped: 11 } } },
+    { counts: { cur: { sped: 5, el: 6 } }, iep: { cur: { child: 5, capped: 5 } } },
+  ];
+  it("adds each group's 2026-27 students statewide", () =>
+    assert.deepEqual(studentCounts(districts, ["el"]), { el: 10 }));
+  it("counts special education students at the cap", () => {
+    assert.deepEqual(studentCounts(districts, ["sped", "el"], 0.2), { sped: 25, el: 10 });
+    assert.equal(studentCounts(districts, ["sped"]).sped, 16);
   });
 });
 
