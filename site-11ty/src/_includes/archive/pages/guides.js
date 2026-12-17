@@ -1,3 +1,4 @@
+// pattern: functional core
 // The guide pages and the /guides/ list.
 
 import { esc } from "../../../assets/html.js";

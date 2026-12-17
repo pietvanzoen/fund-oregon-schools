@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: core + shell
 """Write analysis/data/district_ids.csv: for each district on ODE's Nov. 16, 2026 State School Fund pages, its NCES
 district ID and its Census TIGER/Line 2026 boundary, so a map (#385) can join boundaries to ODE's district pages.
 

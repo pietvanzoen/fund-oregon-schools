@@ -1,3 +1,4 @@
+// pattern: mixed (needs refactoring): show(), run()
 import { esc } from "./html.js";
 
 // Search results from Pagefind's index, in the site's own markup. Every result loads at once (the index is

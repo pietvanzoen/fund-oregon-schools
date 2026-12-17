@@ -1,3 +1,4 @@
+// pattern: mixed (needs refactoring): the input handler
 // Sources: filter the list by its text. Without JavaScript the box stays hidden and every item shows
 (() => {
   const box = document.querySelector(".list-filter");

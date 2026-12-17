@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // Fails when site.css has a selector that no built page and no site script uses (run after `npx eleventy`).
 import { PurgeCSS } from "purgecss";
 

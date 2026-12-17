@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: mixed (needs refactoring): main(), score()
 """Measure how well tools/search.py finds the archived page that answers a query.
 
     python3 tools/eval_search.py                      # the table

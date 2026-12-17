@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: mixed (needs refactoring): find(), main()
 """Print a page of an archived document, or grep it with page numbers.
 
 python3 tools/doc.py qec/2026_qem_report            # list matching files and page counts

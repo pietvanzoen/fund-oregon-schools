@@ -1,3 +1,4 @@
+// pattern: functional core
 // The pie visual.
 
 import { esc } from "../../../assets/html.js";

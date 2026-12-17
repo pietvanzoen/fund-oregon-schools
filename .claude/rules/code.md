@@ -31,8 +31,19 @@ Least new code that fully does the job; adapted from the ponytail rules
   network, `git`, the clock, environment variables, `argv`, stdout, the DOM, `localStorage`) goes in a thin shell
   that reads, calls the core and writes. Shells: a tool's `main()` and the small I/O helpers it calls (as in
   `next_issue.py`), the site build's `load.js` and `eleventy.config.js`, and page scripts such as `calculator.js`.
-  Tests target the core. Older code that mixes the two (`check_citations.py`, some sums in `calculator.js`) moves
-  when a change touches that logic, not before. Why: `adr/20261217-1430-functional-core-for-all-code.md`.
+  Tests target the core. Why: `adr/20261217-1430-functional-core-for-all-code.md`.
+  - **The test:** could this function run with no files, network, environment, page or clock? Then it's core. The
+    shell passes in what the core would otherwise fetch: today's date, a file's text, a setting.
+  - **Every file says which it is** on its first line (after a `#!` line): `pattern: functional core`,
+    `imperative shell`, `core + shell` (one file, pure functions plus a shell that holds no logic) or
+    `mixed (needs refactoring): <the functions that mix>`. A new file is never `mixed`. Change a file's logic and
+    its label moves toward core: split the function you touch. Tests check the labels
+    (`tools/tests/test_every_tool_has_a_test.py`, `site-11ty/test/patterns.test.js`) and that a site file marked
+    `functional core` uses no I/O.
+  - **Excuses that don't hold:** "it's only one file read" (pass the text in); "the date is needed" (pass the
+    date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
+    later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
+    the core and test it).
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: core + shell
 """Print the next issue a run should work: the first free one in the Research queue (fos-work-issue step 1).
 
     python3 tools/next_issue.py                 # prints the number; prints nothing and exits 1 if nothing is free

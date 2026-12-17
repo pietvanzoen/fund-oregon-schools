@@ -1,3 +1,4 @@
+// pattern: functional core
 // After every page exists: backlinks, the charts-and-diagrams list, and each page's layout fields.
 
 import { esc, scrollTables } from "../../assets/html.js";

@@ -1,3 +1,4 @@
+// pattern: functional core
 // The calculator's build check (#358): the formula module must reproduce ODE's printed grants. Hand-worked cases
 // are in site-11ty/test/ssf-formula.test.js.
 // It runs in _includes/archive/pages/tools.js, so a failure fails the site build.

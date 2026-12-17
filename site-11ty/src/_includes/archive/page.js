@@ -1,3 +1,4 @@
+// pattern: functional core
 // Page: the model every page is built on, its Markdown rendering and the helpers that go with it.
 
 import path from "node:path";

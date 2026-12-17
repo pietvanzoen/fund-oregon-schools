@@ -1,3 +1,4 @@
+// pattern: functional core
 // The home page, from analysis/START.md.
 
 import { esc, scrollTables } from "../../../assets/html.js";

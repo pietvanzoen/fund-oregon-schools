@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: mixed (needs refactoring): build(), stale()
 """Full-text search over sources, news records, analysis and quotes (SQLite FTS5, stdlib only).
 
     python3 tools/search.py "How much did the 2025-27 budget give the State School Fund?"

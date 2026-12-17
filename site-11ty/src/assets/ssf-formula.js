@@ -1,3 +1,4 @@
+// pattern: functional core
 // The State School Fund formula's first stage at a fixed total (ORS 327.013, 327.011), for the formula calculator
 // (#358). The page imports it to recalculate, and the site build imports it to check it against ODE's printed grants.
 // Each step below is one line of the formula; the names follow "The math" on the calculator page.

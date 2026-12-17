@@ -1,3 +1,4 @@
+// pattern: functional core
 // The archive as the build reads it: load()'s files, indexed for lookups. Pure; build() calls it with load()'s result.
 
 export function index(archive) {

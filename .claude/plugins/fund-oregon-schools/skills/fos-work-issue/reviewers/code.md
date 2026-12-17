@@ -30,8 +30,9 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
 ## Check
 
 1. **Functional core, imperative shell** (`code.md`). Flag logic the change adds to a shell and I/O it adds to a
-   core. Name the function to move and where it should go. Code that predates the rule isn't a finding unless the
-   change adds to it.
+   core. Name the function to move and where it should go. Check each changed file's `pattern:` label on line 1
+   still tells the truth; a new file is never `mixed`. Code that predates the rule isn't a finding unless the change
+   adds to it.
 2. **Tests** (`code.md` "Tests"). Logic with branches, loops, parsing or money figures has a test of the core, with
    expected values worked out by hand from a small fixture, not copied from output. A bug fix has a test that fails
    without the fix. A new `tools/<tool>.py` has `tools/tests/test_<tool>.py`.

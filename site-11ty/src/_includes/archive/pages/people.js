@@ -1,3 +1,4 @@
+// pattern: functional core
 // The person pages and the Who decides page.
 
 import { esc, STACK } from "../../../assets/html.js";

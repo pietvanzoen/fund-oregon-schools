@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // One link-preview card (og:image) per page; layout.js points each page's og:image at it
 import { cardPath, renderCard } from "./_includes/og-card.js";
 

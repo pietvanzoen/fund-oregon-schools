@@ -1,3 +1,4 @@
+// pattern: functional core
 // Citation chip cards: one per [SRC:...], [VID:...], [NEWS:...], [PPSARCH:...] or [DER:...] tag.
 
 import path from "node:path";

@@ -1,3 +1,4 @@
+// pattern: functional core
 // The search page: the form and empty containers; assets/search.js fills them from Pagefind's index
 
 import { icon } from "./_includes/icons.js";

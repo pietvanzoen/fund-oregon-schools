@@ -1,3 +1,4 @@
+// pattern: functional core
 // The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
 // registry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 

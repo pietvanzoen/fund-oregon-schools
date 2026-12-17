@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pattern: core + shell
 """Write analysis/data/ssf_districts_2026-27.csv, one row per school district, from the text of ODE's archived
 Nov. 16, 2026 State School Fund estimate pages and ADMw breakout. The formula calculator page reads it (#358).
 

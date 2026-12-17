@@ -1,3 +1,4 @@
+# pattern: core + shell
 """Shared helpers for the oregon-ed-trail tools (stdlib only)."""
 
 import csv
