@@ -13,8 +13,8 @@ its checks. The new code reviewer (`20261217-1406-two-code-reviewers-on-every-co
 `code.md` states the rule for all code. New or changed logic goes in functions that take data and return data,
 and I/O goes in a thin shell. Older code moves only when a change touches that logic. Every file names its pattern
 on its first line (functional core, imperative shell, core + shell, or mixed with the functions that mix), and
-tests check the labels and that a site file marked functional core uses no I/O. On Dec 17, 23 files were labelled
-mixed: the derive scripts, the larger tools, `eleventy.config.js` and four page scripts. The labelling idea, the
+tests check the labels and that a site file marked functional core uses no I/O. On Dec 17, 25 files were labelled
+mixed: the derive scripts, the larger tools, `eleventy.config.js`, `og.11ty.js` and four page scripts. The labelling idea, the
 one-question test and the list of excuses come from the ed3dai `howto-functional-vs-imperative` skill and the import
 check from athola's `architecture-paradigm-functional-core` skill; the wording here is our own.
 

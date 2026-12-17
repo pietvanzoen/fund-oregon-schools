@@ -13,14 +13,17 @@ class EveryToolHasATest(unittest.TestCase):
         assert not missing, f"no tools/tests/test_<tool>.py for: {', '.join(missing)} (.claude/rules/code.md, Tests)"
 
     def test_pattern_headers(self):
-        # each tool names its pattern in its first two lines (.claude/rules/code.md, Functional core)
-        pattern = re.compile(r"# pattern: (functional core|imperative shell|core \+ shell|mixed \(needs refactoring\))")
+        # each tool names its pattern on its first line, or its second after #! (.claude/rules/code.md)
+        pattern = re.compile(
+            r"# pattern: (functional core|imperative shell|core \+ shell|mixed \(needs refactoring\): \S)"
+        )
         missing = []
         for f in sorted(os.listdir(TOOLS)):
             if f.endswith(".py"):
                 with open(os.path.join(TOOLS, f)) as fh:
-                    head = [fh.readline(), fh.readline()]
-                if not any(pattern.match(line) for line in head):
+                    first = fh.readline()
+                    line = fh.readline() if first.startswith("#!") else first
+                if not pattern.match(line):
                     missing.append(f)
         assert not missing, f"no '# pattern: ...' line at the top of: {', '.join(missing)}"
 

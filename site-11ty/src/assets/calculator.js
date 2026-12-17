@@ -1,4 +1,4 @@
-// pattern: mixed (needs refactoring): showTip(), update()
+// pattern: mixed (needs refactoring): showTip(), update(), the students total
 // The formula calculator page (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. Most logic lives in those modules; showTip() and update() still do some sums.
 import {

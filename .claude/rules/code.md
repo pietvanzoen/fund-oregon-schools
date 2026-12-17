@@ -30,11 +30,12 @@ Least new code that fully does the job; adapted from the ponytail rules
   built from data) goes in functions that take data and return data. What touches the outside world (files, the
   network, `git`, the clock, environment variables, `argv`, stdout, the DOM, `localStorage`) goes in a thin shell
   that reads, calls the core and writes. Shells: a tool's `main()` and the small I/O helpers it calls (as in
-  `next_issue.py`), the site build's `load.js` and `eleventy.config.js`, and page scripts such as `calculator.js`.
+  `next_issue.py`), the site build's `load.js`, and page scripts such as `masthead.js`.
   Tests target the core. Why: `adr/20261217-1430-functional-core-for-all-code.md`.
   - **The test:** could this function run with no files, network, environment, page or clock? Then it's core. The
     shell passes in what the core would otherwise fetch: today's date, a file's text, a setting.
-  - **Every file says which it is** on its first line (after a `#!` line): `pattern: functional core`,
+  - **Every file of runtime code says which it is** on its first line (after a `#!` line; tests and config files
+    are exempt): `pattern: functional core`,
     `imperative shell`, `core + shell` (one file, pure functions plus a shell that holds no logic) or
     `mixed (needs refactoring): <the functions that mix>`. A new file is never `mixed`. Change a file's logic and
     its label moves toward core: split the function you touch. Tests check the labels
