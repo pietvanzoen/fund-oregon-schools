@@ -43,7 +43,11 @@ jobs:
       - name: Validate built HTML (html-validate)
         working-directory: site-11ty
         run: npx html-validate _site
-      - name: Lint and format site code (Biome)
+      - name: Unused CSS (PurgeCSS)
+        if: ${{ !cancelled() }}
+        working-directory: site-11ty
+        run: node unused-css.js
+      - name: Lint and format site JS, lint site CSS (Biome)
         if: ${{ !cancelled() }}  # report alongside a failed build or HTML check, not instead of them
         working-directory: site-11ty
         run: npx biome ci

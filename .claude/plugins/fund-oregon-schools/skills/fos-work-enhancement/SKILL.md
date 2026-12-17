@@ -1,6 +1,6 @@
 ---
 name: fos-work-enhancement
-description: Work an enhancement issue in the oregon-ed-trail repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
+description: Work an enhancement issue in the oregon-ed-trail repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and two independent code reviewers, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
 ---
 
 # Work an enhancement issue
@@ -54,20 +54,34 @@ one, and add its row to the table there.
 Run what CI runs, and fix failures in the code, not the rule:
 - `make check`, and `make derive` if you touched data or a derive script (commit `analysis/derived/`).
 - `ruff check tools/ && ruff format --check tools/` if you touched `tools/`.
-- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && npx biome ci`.
+- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci`.
 
-For a change readers see, look at each changed page with Playwright at desktop (1280 px) and phone (390 px) widths,
+For a new or changed visual, go through the checks in `fos-work-issue/reviewers/visuals.md` yourself on the
+rendered pages before the review. For a change readers see, look at each changed page with Playwright at desktop (1280 px) and phone (390 px) widths,
 built from `main` and from your branch, and check it reads and works (keyboard focus, no overflow). If
 `/mnt/project-files/` exists, save the screenshots to `/mnt/project-files/nightly/issue-<n>/` and name them in the
 PR; otherwise list the pages and what to look at.
 
 ## 5. Independent review
 
-Start one reviewer agent on this session's model with a fresh context. Give it the issue number, the branch name and
-`.claude/rules/code.md`, not your conclusions. Ask it to read the diff against `main` and report, each with file and
-line: correctness bugs, broken rules from `CLAUDE.md` or `.claude/rules/`, accessibility problems on changed pages,
-places the change should reach but doesn't, and code that could be deleted. Fix the real findings; for each one you
-don't fix, note why. If the fixes were more than small, run a fresh reviewer once more on the new diff.
+Push the branch and note the base commit (`git merge-base origin/main HEAD`). Then run both reviewers; they report
+only.
+
+- **Bugs:** run Claude Code's built-in `/code-review high <base>..HEAD` in this session, on the branch. It runs in
+  its own subagent and follows `CLAUDE.md` and the root `REVIEW.md`. Don't pass `max`, `ultra` or `--comment`
+  unless the maintainer asks.
+- **Repo rules:** start a fresh agent (not a fork: it mustn't see your reasoning) with the prompt in
+  `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/code.md`, filled in with the branch, the
+  issue number and the base commit, and nothing else.
+
+Fix the real findings; for each one you don't fix, note why. If the fixes were more than small, run both once more,
+with the commit the first round reviewed as the base. If you can't run them, follow `fos-work-issue`
+`steps/review.md`.
+
+A new or changed visual also gets the visuals reviewer, started beside the code reviewers as a fresh agent: the prompt
+in `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/visuals.md`, filled in with the branch, the
+issue number and the base commit (`git merge-base origin/main HEAD`), and nothing else. Handle its findings the same
+way; rerun it once after more than small fixes to the visual.
 
 ## 6. Open the PR
 

@@ -1,3 +1,4 @@
+// pattern: functional core
 // The visual pages and the shell of the /visuals/ list (finish.js fills its body).
 
 import { citeCard } from "../cite.js";

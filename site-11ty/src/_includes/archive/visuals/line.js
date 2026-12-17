@@ -1,3 +1,4 @@
+// pattern: functional core
 // The line visual.
 
 import { esc } from "../../../assets/html.js";

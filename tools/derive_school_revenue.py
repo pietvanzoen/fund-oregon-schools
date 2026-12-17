@@ -85,6 +85,19 @@ out.append(
     )
 )
 
+out.append(
+    (
+        "federal_grants_2025_27",
+        round(rev["sb5515-2025-27-federal-grants"] + rev["sb5515-2025-27-federal-usda"], 1),
+        "$M",
+        "derived",
+        "Federal grants budgeted through the Department of Education to schools and other local programs, 2025-27 as adopted",
+        "federal funds limit for grants + nonlimited USDA federal funds for grants",
+        f"{DATA}: sb5515-2025-27-federal-grants, sb5515-2025-27-federal-usda",
+        "spending authority, not receipts; the USDA part has no limit and is the budget's estimate",
+    )
+)
+
 with open(os.path.join(ROOT, "analysis", TITLE_I), newline="", encoding="utf-8") as f:
     title_i = sum(int(r["allocation_revised_feb_2026"]) for r in csv.DictReader(f))
 out.append(

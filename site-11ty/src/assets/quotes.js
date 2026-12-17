@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // What they've said: filter the quote cards by person. Without JavaScript the filter stays hidden and every quote shows
 (() => {
   var filter = document.querySelector(".quote-filter");

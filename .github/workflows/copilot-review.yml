@@ -1,6 +1,7 @@
 # Asks Copilot to review a PR once, when it changes code or a topic page or guide. GitHub's automatic Copilot review
 # (a ruleset option) can't be limited by path, so this workflow's paths filter does it. Other content-only PRs
 # (data and derived CSVs, sources/, reader docs) never start it.
+# This is the only request: agents never ask again, only the maintainer by hand (CLAUDE.md rule 13).
 name: copilot-review
 on:
   pull_request:

@@ -1,3 +1,4 @@
+// pattern: functional core
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
 import { index } from "./data.js";

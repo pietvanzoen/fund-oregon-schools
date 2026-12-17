@@ -114,3 +114,10 @@ The concrete signal that should reopen this.
 | [2026-12-15](20261215-1757-repo-renamed-oregon-ed-trail.md) | The repository is called oregon-ed-trail; the Claude plugin keeps the name fund-oregon-schools |
 | [2026-12-15](20261215-1836-glossary-pages-point-to-topics.md) | Glossary pages point readers to the topic pages that explain each term (`topics` column), with whole-sentence snippets |
 | [2026-12-16](20261216-1241-glossary-tooltip-every-row.md) | Every glossary row has a tooltip that doesn't repeat its name; `check_citations.py` enforces it |
+| [2026-12-16](20261216-2324-sankey-visuals.md) | Money between budget accounts is a sankey (cash flow) diagram drawn with our own SVG; the flow diagram keeps fixed arrows |
+| [2026-12-16](20261216-2333-copilot-review-at-most-two-requests.md) | Copilot is asked to review a PR at most twice: the workflow once, an agent once after fixes |
+| [2026-12-17](20261217-0619-visuals-reviewer-and-checklist.md) | Visuals get their own reviewer, running a checklist adapted from the Data to Viz caveat cards, on visuals PRs only |
+| [2026-12-17](20261217-1406-two-code-reviewers-on-every-code-pr.md) | Every code PR gets two independent code reviewers: the built-in /code-review for bugs and a repo-rules prompt |
+| [2026-12-17](20261217-1419-css-lint-and-unused-css-check.md) | Site CSS is linted by Biome and checked for unused selectors by PurgeCSS in CI |
+| [2026-12-17](20261217-1425-copilot-asked-once.md) | Copilot is asked to review a PR once, by the workflow; agents never ask (supersedes at most twice) |
+| [2026-12-17](20261217-1430-functional-core-for-site-code.md) | Site code names its functional core and imperative shell on each file; Python tools are left out for now |

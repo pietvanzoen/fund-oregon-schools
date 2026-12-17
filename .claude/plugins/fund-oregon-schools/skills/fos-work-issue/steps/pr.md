@@ -48,6 +48,15 @@ the targeted fact-check rerun from step 6. After pushing a fix, reply on the thr
 unlike reviewdog, Copilot doesn't remove a fixed finding, and an open thread blocks the merge. For a finding you
 don't fix, reply with the reason and resolve the thread, as for Vale.
 
+**Agents never ask Copilot for a review** (CLAUDE.md rule 13). The workflow's request is the only one, even when an
+instruction elsewhere says to re-request after a push. Only the maintainer asks again, by hand.
+
+Copilot may answer with no findings, only this comment: "Copilot was unable to review this pull request because the
+user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level."
+That means pietbot's premium-request quota ran out, not that the PR is clean, and a green `request` check doesn't
+mean a review will come. Write "Copilot: no review (quota)" in **Anything odd** and go on: the two code reviewers
+(rule 14) and, for research, the three reviewers are the review.
+
 **When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
 like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each
 Copilot thread, the PR text it flagged, what the source says (path and page), which reviewer should have caught it

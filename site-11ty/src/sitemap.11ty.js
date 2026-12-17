@@ -1,3 +1,4 @@
+// pattern: functional core
 // Every page but search and 404, for search engines
 import { SITE } from "./_includes/site.js";
 

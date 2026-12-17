@@ -20,6 +20,8 @@ ode-2025-26-idea-611-net,2025-26,611 net,x,8.0,,x
 ode-2025-26-idea-619-net,2025-26,619 net,x,0.3,,x
 usda-fy2025-school-lunch-cash,FY 2025,lunch,x,4.12,,x
 usda-fy2025-school-breakfast-cash,FY 2025,breakfast,x,1.04,,x
+sb5515-2025-27-federal-grants,2025-27,grants,x,7.26,,x
+sb5515-2025-27-federal-usda,2025-27,usda,x,2.5,,x
 """
 
 TITLE_I = """id,district,allocation_revised_feb_2026,source
@@ -59,6 +61,7 @@ class DeriveSchoolRevenue(ArchiveTest):
             "idea_2025_26_total_m": 10.8,  # 10.25 + 0.5 = 10.75, rounded
             "idea_2025_26_net_districts_m": 8.3,  # 8.0 + 0.3
             "child_nutrition_fy2025_total_m": 5.2,  # 4.12 + 1.04 = 5.16, rounded
+            "federal_grants_2025_27": 9.8,  # 7.26 + 2.5 = 9.76, rounded
         }, got
 
 

@@ -34,8 +34,8 @@ lint: ## Ruff on tools/ (CI pins its version in lint.yml; needs ruff installed)
 	ruff check
 	ruff format --check
 
-site: ## Build the site into site-11ty/_site
-	cd site-11ty && npm ci && npx eleventy
+site: ## Build the site into site-11ty/_site and check it for unused CSS
+	cd site-11ty && npm ci && npx eleventy && node unused-css.js
 
 serve: ## Build and serve the site at http://localhost:8080
 	cd site-11ty && npm ci && npx eleventy --serve

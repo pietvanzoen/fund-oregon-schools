@@ -46,15 +46,40 @@ class CheckCitations(ArchiveTest):
     def test_people_and_positions(self):
         # people.csv area must be on the member page it cites (zero-width spaces ignored; no page, no check);
         # a position's actor is a people.csv id or an organization's name, with a known venue and a date
-        for m in ("doe", "roe"):
+        # any cited member page may hold the area (election results live there too); district labels in text
+        # ("D-District 22 (N/NE Portland)") must match a people.csv row or a member page cited on the line
+        pages = {
+            "doe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "roe": "Democrat - District 22 - N/NE\u200b Portland\n",
+            "results": "State Representative, District 27: results\n",
+            "lc": "Republican - District 5 - Lincoln City\n",
+        }
+        for m, txt in pages.items():
             self.write(f"sources/legislature/members/{m}.html", "x")
-            self.write(f"sources/legislature/members/{m}.html.txt", "Democrat - District 22 - N/NE\u200b Portland\n")
+            self.write(f"sources/legislature/members/{m}.html.txt", txt)
+        res, doe = "[SRC:legislature/members/results.html]", "[SRC:legislature/members/doe.html]"
         self.write(
             "analysis/people/people.csv",
-            "id,name,area,source\nkotek,Tina Kotek,Statewide,[NEWS:NEWS-1]\n"
-            "doe,Jane Doe,N/NE Portland,[SRC:legislature/members/doe.html]\n"
-            "roe,Ray Roe,North and Northeast Portland,[SRC:legislature/members/roe.html]\n",
+            "id,name,party,district,area,source\nkotek,Tina Kotek,,,Statewide,[NEWS:NEWS-1]\n"
+            f"doe,Jane Doe,D,22,N/NE Portland,{doe}\n"
+            "roe,Ray Roe,D,22,North and Northeast Portland,[SRC:legislature/members/roe.html]\n"
+            f"poe,Pat Poe,D,27,N/NE Portland,{res} {doe}\n"
+            f"zoe,Zed Zoe,D,27,Nowhere,{res} {doe}\n"
+            "moe,Mo Moe,R,9,Hood & Sandy,[NEWS:NEWS-1]\n",
         )
+        paras = [
+            "Sen. Jane Doe, D-District 22 (N/NE Portland), spoke.",  # 1
+            "Sen. Al Low, R-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 3
+            "Rep. Mo Moe, R-District 9 (Hood and Sandy), voted.",  # 5
+            "Sen. Jane Doe, D-District 22 (Southeast Portland), spoke.",  # 7
+            "Rep. Ed Eby, R-District 9 (Lincoln City), voted.",  # 9
+            "Sen. Jane Doe, D-District 22 (North and Northeast Portland), spoke.",  # 11
+            "Sen. Al Low, R-District 99 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 13
+            "Sen. Al Low, R-District 5 (Lincoln), sponsored it [SRC:legislature/members/lc.html].",  # 15
+            "Sen. Al Low, D-District 5 (Lincoln City), sponsored it [SRC:legislature/members/lc.html].",  # 17
+            "Sen. Jane Doe, D-District 22\n(SE Portland), spoke.",  # 19: wrapped
+        ]
+        self.write("analysis/notes.md", "\n\n".join(paras))
         self.write(
             "analysis/positions.csv",
             "actor,date,stance,source,venue\nkotek,2026-11,s,[NEWS:NEWS-1],remarks\n"
@@ -69,8 +94,17 @@ class CheckCitations(ArchiveTest):
             "positions.csv:4: venue must be one of",
             "positions.csv:5: venue must be one of",
             "people.csv:4: area 'North and Northeast Portland' isn't on legislature/members/roe.html",
+            "people.csv:6: area 'Nowhere' isn't on legislature/members/results.html or legislature/members/doe.html",
+            "analysis/notes.md:7: district label 'D-District 22 (Southeast Portland)'",
+            "analysis/notes.md:9: district label 'R-District 9 (Lincoln City)'",
+            "analysis/notes.md:13: district label 'R-District 99 (Lincoln City)'",  # the page is District 5's
+            "analysis/notes.md:15: district label 'R-District 5 (Lincoln)'",  # part of the page's label
+            "analysis/notes.md:17: district label 'D-District 5 (Lincoln City)'",  # the page's member is a Republican
+            "analysis/notes.md:19: district label 'D-District 22 (SE Portland)'",
         ):
             assert msg in out, (msg, out)
+        assert "people.csv:5" not in out and "notes.md:1:" not in out and "notes.md:3:" not in out, out
+        assert "notes.md:5:" not in out and "notes.md:11:" not in out, out  # "&" and compass words (STYLE.md, Names)
         assert "Portland Public Schools" not in out, out  # an organization's name is a valid actor
         assert "positions.csv:2: venue" not in out and "positions.csv:3: venue" not in out, out
         assert "people.csv:2" not in out and "people.csv:3" not in out, out
@@ -386,6 +420,68 @@ class CheckCitations(ArchiveTest):
         assert "bar 'derived/z/q'" in out, out
         assert "bad-flow.json: arrow a -> nope: no box nope" in out and "unknown NEWS id NEWS-9" in out, out
         assert "bad-flow.json: arrow 'y' has no citation" in out and "renamed.json: id must be 'renamed'" in out, out
+
+    def test_visual_sankey(self):
+        # a sankey: nodes in columns, links from a column to a later one, each a row; a middle node's ins match its outs
+        self.write(
+            "analysis/data/h.csv",
+            "id,amount_million,source\na,10.0,[SRC:gov/test_page.html]\nb,5.0,[SRC:gov/test_page.html]\n"
+            "c,15.1,[SRC:gov/test_page.html]\nd,20.0,[SRC:gov/test_page.html]\n",
+        )
+        ok = {
+            "id": "ok-sankey",
+            "kind": "sankey",
+            "title": "T",
+            "description": "D",
+            "column": "amount_million",
+            "unit": "$M",
+            "nodes": [
+                {"id": "a", "label": "A", "col": 0},
+                {"id": "b", "label": "B", "col": 0},
+                {"id": "m", "label": "M", "col": 1},
+                {"id": "z", "label": "Z", "col": 2},
+            ],
+            "links": [
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/c"},
+            ],
+            "notes": ["N [SRC:gov/test_page.html]."],
+        }
+        visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
+        visual(ok)
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0 and "0 errors" in r.stdout, r.stdout
+        bad = dict(
+            ok,
+            id="bad-sankey",
+            nodes=ok["nodes"] + [{"id": "y", "label": "Y 2", "col": 2, "stream": "nope"}],
+            streams=[{"id": "s", "label": "S"}, {"id": "t"}],
+            links=[
+                {"from": "a", "to": "m", "ref": "data/h/a"},
+                {"from": "b", "to": "m", "ref": "data/h/b"},
+                {"from": "m", "to": "z", "ref": "data/h/d"},
+                {"from": "z", "to": "a", "ref": "data/h/a"},
+                {"from": "m", "to": "q", "ref": "data/h/zz"},
+            ],
+        )
+        visual(bad)
+        visual({k: x for k, x in dict(ok, id="no-unit").items() if k != "unit"})
+        visual({k: x for k, x in dict(ok, id="no-links").items() if k != "links"})
+        out = self.run_tool("check_citations.py").stdout
+        assert out.count("ERROR") == 14, out
+        assert "bad-sankey.json: sankey streams need an id and a label each, at most five" in out, out
+        assert "bad-sankey.json: node y: stream 'nope' isn't in `streams`" in out, out
+        assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
+        assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out
+        assert "bad-sankey.json: link m -> q: no node q" in out, out
+        assert "bad-sankey.json: link 'data/h/zz' doesn't point to a row with a number" in out, out
+        assert "bad-sankey.json: node m: in 15.0 but out 20.0" in out, out
+        assert "bad-sankey.json: node y has no links" in out, out
+        assert "no-unit.json: a sankey needs a column and the unit $M" in out, out
+        assert "no-links.json: a sankey needs nodes and links" in out and "no-links.json: node z has no links" in out, (
+            out
+        )
 
     def test_conditions_visuals(self):
         # a conditions visual: all/any groups of cited boxes, optional items and seats, a result; no digits in labels

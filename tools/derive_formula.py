@@ -87,6 +87,16 @@ out = [
         ODE_NOTE,
     ),
     (
+        "ode_2025_27_state",
+        round(ode_state, 1),
+        "$M",
+        "derived",
+        "State School Fund money paid out through the formula, 2025-26 plus 2026-27 (ODE estimates)",
+        "sum of the two years",
+        ODE_IN,
+        ODE_NOTE,
+    ),
+    (
         "ssf_2025_27_outside_formula",
         round(v["lfo-2025-27-state"] - ode_state, 1),
         "$M",

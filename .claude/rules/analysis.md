@@ -104,6 +104,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `tentative`, `expected`; only an `expected` span may give months alone), and an optional `rule`, one of its one-day
      events, drawn as a dashed line across every lane. Notes are cited. The list of events by date is the text version
      and replaces the plot on phones. Why: `adr/20261215-0649-calendar-visuals.md`.
+     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and `unit`, `nodes` (a `label`
+     with no digits and a `col`, 0 for sources) and `links`, each a row from a node to one in a later column; band widths
+     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out,
+     so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
+     each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
+     `fos-work-issue/reviewers/visuals.md`; a visuals reviewer runs the same checks. Why: `adr/20261217-0619-visuals-reviewer-and-checklist.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
@@ -155,7 +162,7 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/people/people.csv` — everyone with a role in the budget (`id` used by proposals and positions)
 - `analysis/data/*.csv` — SSF history, QEM gap, forecasts, reserves: values copied from sources only (or same-row sums, above)
 - `analysis/derived/<topic>.csv` — every value we calculated, written by `tools/derive_<topic>.py` (never by hand)
-- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line` and `kind: calendar` for dated steps, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
+- `analysis/visuals/<id>.json` — charts (`kind: bars`, `kind: pie`, `kind: line`, `kind: calendar` for dated steps and `kind: sankey` for money between accounts, drawn with the site's own CSS) and diagrams (`kind: flow`; `kind: steps` for a worked example; `kind: conditions` for a rule's all/any conditions): each
   has its own page at `/visuals/<id>/` with a generated text version, its notes and its sources (all listed at
   `/visuals/`); `id` columns in
   `analysis/data/*.csv` exist for the rows visuals point to

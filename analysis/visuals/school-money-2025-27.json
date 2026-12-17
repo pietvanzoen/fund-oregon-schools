@@ -1,0 +1,202 @@
+{
+  "id": "school-money-2025-27",
+  "kind": "sankey",
+  "title": "School money in 2025-27: most comes from the General Fund and property taxes",
+  "description": "Cash flow diagram of 2025-27 school money: state taxes, lottery and local revenue into the formula, the Student Success Act accounts and federal grants.",
+  "subtitle": "The 2025-27 budget as adopted by the Legislature; the State School Fund's split comes from the Department of Education's estimates. Band widths are to scale; the thinnest are drawn as hairlines.",
+  "column": "amount_million",
+  "unit": "$M",
+  "streams": [
+    {
+      "id": "state",
+      "label": "General Fund and other state revenue"
+    },
+    {
+      "id": "ssa",
+      "label": "Corporate Activity Tax"
+    },
+    {
+      "id": "local",
+      "label": "Local revenue"
+    },
+    {
+      "id": "federal",
+      "label": "Federal money"
+    },
+    {
+      "id": "ssf",
+      "label": "State School Fund (all its sources)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gf",
+      "label": "General Fund",
+      "col": 0,
+      "stream": "state"
+    },
+    {
+      "id": "lottery",
+      "label": "Lottery Funds",
+      "col": 0,
+      "stream": "state"
+    },
+    {
+      "id": "marijuana",
+      "label": "Marijuana tax",
+      "col": 0,
+      "stream": "state"
+    },
+    {
+      "id": "timber",
+      "label": "Timber revenues",
+      "col": 0,
+      "stream": "state"
+    },
+    {
+      "id": "cat",
+      "label": "Corporate Activity Tax",
+      "col": 0,
+      "stream": "ssa"
+    },
+    {
+      "id": "balance",
+      "label": "Balance carried over",
+      "col": 0,
+      "stream": "ssa"
+    },
+    {
+      "id": "federal",
+      "label": "Federal money",
+      "col": 0,
+      "stream": "federal"
+    },
+    {
+      "id": "fss",
+      "label": "Fund for Student Success",
+      "col": 1,
+      "stream": "ssa"
+    },
+    {
+      "id": "ssf",
+      "label": "State School Fund",
+      "col": 2,
+      "stream": "ssf"
+    },
+    {
+      "id": "local",
+      "label": "Local revenue",
+      "col": 2,
+      "stream": "local"
+    },
+    {
+      "id": "sia",
+      "label": "Student Investment Account",
+      "col": 2
+    },
+    {
+      "id": "seia",
+      "label": "Statewide Education Initiatives",
+      "col": 2
+    },
+    {
+      "id": "ela",
+      "label": "Early Learning Account",
+      "col": 2
+    },
+    {
+      "id": "federal-grants",
+      "label": "Federal grants",
+      "col": 2
+    },
+    {
+      "id": "formula",
+      "label": "Funding formula",
+      "col": 3
+    },
+    {
+      "id": "set-aside",
+      "label": "Set aside before the formula",
+      "col": 3
+    }
+  ],
+  "links": [
+    {
+      "from": "gf",
+      "to": "ssf",
+      "ref": "data/formula_revenue/lfo-2025-27-general-fund"
+    },
+    {
+      "from": "lottery",
+      "to": "ssf",
+      "ref": "data/formula_revenue/lfo-2025-27-lottery"
+    },
+    {
+      "from": "marijuana",
+      "to": "ssf",
+      "ref": "data/formula_revenue/lfo-2025-27-marijuana-taxes"
+    },
+    {
+      "from": "timber",
+      "to": "ssf",
+      "ref": "data/formula_revenue/lfo-2025-27-timber-revenues"
+    },
+    {
+      "from": "cat",
+      "to": "fss",
+      "ref": "data/school_revenue/lfo-2025-27-fss-cat-revenue"
+    },
+    {
+      "from": "balance",
+      "to": "fss",
+      "ref": "data/school_revenue/lfo-2025-27-fss-beginning-balance"
+    },
+    {
+      "from": "fss",
+      "to": "ssf",
+      "ref": "data/formula_revenue/lfo-2025-27-fund-for-student-success"
+    },
+    {
+      "from": "fss",
+      "to": "sia",
+      "ref": "data/school_revenue/lfo-2025-27-fss-sia"
+    },
+    {
+      "from": "fss",
+      "to": "seia",
+      "ref": "data/school_revenue/lfo-2025-27-fss-seia"
+    },
+    {
+      "from": "fss",
+      "to": "ela",
+      "ref": "data/school_revenue/lfo-2025-27-fss-ela"
+    },
+    {
+      "from": "ssf",
+      "to": "formula",
+      "ref": "derived/formula/ode_2025_27_state"
+    },
+    {
+      "from": "ssf",
+      "to": "set-aside",
+      "ref": "derived/formula/ssf_2025_27_outside_formula"
+    },
+    {
+      "from": "local",
+      "to": "formula",
+      "ref": "data/formula_revenue/lfo-2025-27-local"
+    },
+    {
+      "from": "federal",
+      "to": "federal-grants",
+      "ref": "derived/school_revenue/federal_grants_2025_27"
+    }
+  ],
+  "notes": [
+    "The Corporate Activity Tax band is what reached the Fund for Student Success after the Department of Revenue's administrative costs and a reserve the fund keeps for cash flow [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8] [SRC:fiscal/oea/2026-12_forecast.pdf p.75].",
+    "The Fund for Student Success band into the State School Fund includes the transfer for high-cost disability grants [SRC:fiscal/oea/2026-12_forecast.pdf p.75] [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22].",
+    "The split of the State School Fund between the formula and money set aside first, such as the reserve and grants paid before the formula, comes from the Department of Education's estimates for each year [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]. The formula band includes the money it shares out to education service districts and the high-cost disability grants, which the estimates take out of the formula's revenue afterward [SRC:ode/ssf/2025-26_ssf-estimates_2026-05-01.pdf p.1] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1].",
+    "Local revenue is the net property taxes, Common School Fund, County School Fund and state timber money the formula counts alongside state money [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22]. It stays with each district and is subtracted from its State School Fund grant [SRC:legislature/ors/ors327.html].",
+    "Federal money is the Department of Education's 2025-27 budget for federal grants that go mostly to local education programs, such as Title I, special education and school meals: a spending limit for most grants plus the estimate for school meal money from the U.S. Department of Agriculture, which has no limit [SRC:legislature/bills/2025R1_SB5515_enrolled.pdf p.2] [SRC:legislature/bills/2025R1_SB5515_enrolled.pdf p.3] [SRC:legislature/bills/2025R1_SB5515_budget-report.pdf p.6]. It is what the department may spend, not what arrives; it leaves out the department's own operations, and federal money the formula counts as local revenue, such as federal forest fees, is in the local revenue band [SRC:legislature/ors/ors327.html] [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]."
+  ]
+}

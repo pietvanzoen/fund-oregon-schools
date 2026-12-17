@@ -1,3 +1,4 @@
+// pattern: functional core
 // GitHub Pages serves /404.html for any path with no page; links stay absolute so they work from any depth
 import { layout } from "./_includes/layout.js";
 
