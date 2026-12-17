@@ -3,14 +3,16 @@
 // No DOM here; calculator.js reads the page, calls these and writes the results. Tested in test/calculator-core.test.js.
 
 import { esc } from "./html.js";
-import { countedSped, LAW_CAP } from "./ssf-formula.js";
+import { countedSped, LAW_CAP, spedCount, sum } from "./ssf-formula.js";
 
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
 export const usd = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
-export const signed = (v) => (Math.round(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
+// a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
+export const direction = (v) => (Math.round(Math.abs(v)) === 0 ? 0 : Math.sign(v));
+export const signed = (v) => (direction(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
 // colour repeats the sign, never replaces it: blue for a gain, orange for a loss
-export const tone = (v) => (v >= 1 ? ' class="calc-up"' : v <= -1 ? ' class="calc-down"' : "");
+export const tone = (v) => (direction(v) > 0 ? ' class="calc-up"' : direction(v) < 0 ? ' class="calc-down"' : "");
 
 // each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
 export const range = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
@@ -23,12 +25,16 @@ export function readWeights(values, law) {
   return { weights, invalid };
 }
 
-// result: calculate()'s output; the counts take changes of $1 or more, the dollar totals every change
+// how many changes go up and down, as shown
+const ups = (list) => list.filter((x) => direction(x.change) > 0).length;
+const downs = (list) => list.filter((x) => direction(x.change) < 0).length;
+
+// result: calculate()'s output; the counts take changes that show as $1 or more, the dollar totals every change
 export function summarize({ rows, holdHarmless, ratio }) {
   // money shifted = what every district gaining money gains
   const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
-  const up = rows.filter((x) => x.change >= 1).length;
-  const down = rows.filter((x) => x.change <= -1).length;
+  const up = ups(rows);
+  const down = downs(rows);
   return { gain, loss: holdHarmless, up, down, none: rows.length - up - down, ratio };
 }
 
@@ -106,22 +112,29 @@ export function outsideRow({ outside, ratio }, odeRatio) {
   };
 }
 
-// under the table: what its changes add up to, which is the change in the $0-grant districts' formula amounts
-// (shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js)
-export function sumNote(rows) {
+// under the table: what its changes add up to, which is the change in the $0-grant districts' formula amounts less
+// any grants they now get (calculate()'s zeroFormula and zeroGrants)
+// shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js
+export function sumNote(rows, { zeroFormula, zeroGrants }) {
   const total = rows.reduce((t, x) => t + x.change, 0);
-  if (Math.round(total) === 0) return "The changes add up to $0.";
-  return total < 0
-    ? `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} more under the formula, and their own local taxes pay for it, so the formula's total stays the same.`
-    : `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} less under the formula, but a grant can't fall below $0, so the state's grants add up to ${usd(total)} more and the formula's total stays the same.`;
+  const sums = `The changes add up to ${signed(total)}.`;
+  if (direction(total) === 0) return sums;
+  // some start to get a grant: what their local taxes cover moves by the formula change less the new grants
+  if (direction(zeroGrants) !== 0) {
+    const local = zeroFormula - zeroGrants;
+    return `${sums} The districts with a $0 grant get ${usd(zeroFormula)} ${zeroFormula < 0 ? "less" : "more"} under the formula in all, and ${usd(zeroGrants)} in new state grants, so their own local taxes cover ${usd(local)} ${local < 0 ? "less" : "more"} and the formula's total stays the same.`;
+  }
+  return zeroFormula < 0
+    ? `${sums} The districts with a $0 grant get ${usd(zeroFormula)} less under the formula, but a grant can't fall below $0, so the state's grants add up to ${usd(zeroFormula)} more and the formula's total stays the same.`
+    : `${sums} The districts with a $0 grant get ${usd(zeroFormula)} more under the formula, and their own local taxes pay for it, so the formula's total stays the same.`;
 }
 
 const OUTSIDE_NOTE = '<span class="calc-hint">Held at the department\'s ';
 
 export const rowHtml = (x) =>
   x.id === OUTSIDE_ID
-    ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}${OUTSIDE_NOTE}${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`
-    : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
+    ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}${OUTSIDE_NOTE}${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.perWeighted)}>${signed(x.perWeighted)}</td></tr>`
+    : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.perWeighted)}>${signed(x.perWeighted)}</td></tr>`;
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -220,6 +233,11 @@ export const studentCounts = (districts, keys, cap = LAW_CAP) =>
     ]),
   );
 
+// The cap paragraph's other reading: students a cap adds to the 2026-27 count statewide if the students the
+// department approved above 11% count on top of it rather than toward it
+export const onTopAdded = (districts, cap) =>
+  sum(districts, ({ iep: { cur } }) => spedCount(cur.child, cur.capped, cur.capped, cap) - cur.capped);
+
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 export function capNote(districts, cap) {
   const added = districts.reduce((t, d) => t + countedSped(d, "cur", cap) - d.counts.cur.sped, 0);
@@ -250,8 +268,8 @@ export function groups(rows, groupOf, names) {
   return names
     .map((name) => {
       const g = rows.filter((_, i) => groupOf[i] === name);
-      const up = g.filter((x) => x.change >= 1).length;
-      const down = g.filter((x) => x.change <= -1).length;
+      const up = ups(g);
+      const down = downs(g);
       const total = g.reduce((t, x) => t + x.change, 0);
       // the change as a share of the group's formula funding (state grant plus local revenue), in percent
       const funding = g.reduce((t, x) => t + x.odeTotal, 0);
@@ -314,7 +332,7 @@ export function swarmSvg(points, boxWidth) {
   const off = (p) => Math.abs(p.y) > lim;
   const X = (v) => L + ((Math.min(Math.max(v, -lim), lim) + lim) / (2 * lim)) * (width - L - R);
   const most = Math.max(1, ...points.map((p) => p.admr));
-  const moved = points.some((p) => Math.abs(p.change) >= 1);
+  const moved = points.some((p) => direction(p.change) !== 0);
   // biggest first, each at the nearest free height above or below the middle; at current law, one row at zero.
   // When many districts share a value the stack grows tall, so the dots shrink until it fits.
   const tallest = narrow ? 80 : 110;
@@ -354,7 +372,7 @@ export function swarmSvg(points, boxWidth) {
   const mid = T - top + 6;
   const base = mid + bottom + 8; // the axis line, under the lowest dot
   const H = base + 40;
-  const fill = (p) => (p.change >= 1 ? "var(--blue)" : p.change <= -1 ? "#b35900" : "var(--muted)");
+  const fill = (p) => (direction(p.change) > 0 ? "var(--blue)" : direction(p.change) < 0 ? "#b35900" : "var(--muted)");
   const short = (name) => esc(name.replace(/ (SD|School District).*$/, ""));
   const line = (xa, ya, xb, yb, cls) =>
     `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" class="${cls}"/>`;
@@ -398,8 +416,8 @@ export function swarmSvg(points, boxWidth) {
     const big = placed[0];
     if (!narrow) g += text(big.cx, mid + big.cy + big.r + 13, short(big.p.name), "middle", "lab");
   }
-  const up = points.filter((p) => p.change >= 1).length;
-  const down = points.filter((p) => p.change <= -1).length;
+  const up = ups(points);
+  const down = downs(points);
   const label = `One dot per district with a grant, placed by its change as a share of its funding: ${up} get more and ${down} get less.`;
   return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
 }

@@ -3,12 +3,14 @@
 import path from "node:path";
 
 import {
+  capNote,
   capValue,
   exampleHtml,
   groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
+  onTopAdded,
   outsideRow,
   rowHtml,
   SIZE_NAMES,
@@ -106,6 +108,12 @@ export function toolPages(ctx, pages) {
     .map(([v, label]) => `<option value="${v}"${v === capValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
     .join("");
   const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
+  // the cap paragraph's estimates for a 12% cap: students counted, the two years' cost at the 2026-27 amount per
+  // weighted student ($4,500 times the funding ratio), and the students counted if approved ones sat on top of it
+  const toward = capNote(model.districts, 0.12).added;
+  const towardCost = toward * 4500 * base.ratio * 2;
+  const onTop = onTopAdded(model.districts, 0.12);
+  const about = (v) => Math.round(v).toLocaleString("en-US");
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
   const field = ([k, label, who]) =>
     `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
@@ -145,13 +153,13 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
-Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Money shifted and the cost to hold every district harmless differ by what Programs outside districts and the districts with a $0 grant gain or lose (see the sentence under the district table). Counts include changes of $1 or more.`,
+Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Money shifted and the cost to hold every district harmless differ by what Programs outside districts and the districts with a $0 grant gain or lose (see the sentence under the district table). Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
     `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes of $1 or more.`,
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     ) +
     groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
@@ -172,7 +180,7 @@ Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math"
     `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
     `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
-    `<p id="calc-sum" class="calc-hint calc-note">${sumNote(tableRows)}</p>` +
+    `<p id="calc-sum" class="calc-hint calc-note">${sumNote(tableRows, base)}</p>` +
     p
       .render(
         `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints their local revenue equal to the formula amount, with a negative Revenue Adjustment for the rest; only these districts have one ${E}. By our reading, that adjustment is the amount above the formula, so the calculation adds it back: one of these districts gets a grant here only once its formula amount passes its full local revenue.`,
@@ -219,7 +227,7 @@ The tables below show one district's students with extra weight, then work it th
       `## How it works
 
 - **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
-- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, never past the child count. The department prints one approved amount above 11%, the same in both years ${B}. By our reading, those students count toward a higher cap, not on top of it, so a district keeps its approved amount only where that is the larger count. The Governor's 2027-29 budget gives $27.0 million to raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, counting toward the cap adds about 970 students in 2026-27, roughly $23 million over two years at the 2026-27 amount per weighted student, close to that figure; counting on top of it would add about 4,950, roughly five times as much. House Bill 2953 (2025) as introduced would have removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
+- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, rounded to hundredths of a student as the department rounds, never past the child count. Four 2025-26 counts aren't exactly 11%: Crook County, Double O, Drewsey and South Harney ${B25}; the calculation scales them the same way. The department prints one approved amount above 11%, the same in both years ${B}. By our reading, those students count toward a higher cap, not on top of it, so a district keeps its approved amount only where that is the larger count. The Governor's 2027-29 budget gives $27.0 million to raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, counting toward the cap adds about ${about(toward)} students in 2026-27, about $${(towardCost / 1e6).toFixed(1)} million over two years at the 2026-27 amount per weighted student, close to that figure; counting on top of it would add about ${about(onTop)}. House Bill 2953 (2025) as introduced would have removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
 - **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight, and any special education students a higher cap counts, to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.

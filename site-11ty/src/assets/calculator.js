@@ -165,7 +165,7 @@ function update(shout = false) {
   const all = [...r.rows, outsideRow(r, model.ratio)];
   const rows = shown(view(all, mode), { query, ...sort });
   $("calc-rows").innerHTML = rows.map(rowHtml).join("");
-  $("calc-sum").textContent = sumNote(all);
+  $("calc-sum").textContent = sumNote(all, r);
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
 
