@@ -93,6 +93,8 @@ scrambled, or text below a `--- OCR of this page` line (machine OCR of a picture
     sizes the cited source gives. A `calendar` visual (dated steps): each event row's `start`, `end` and `status`
     against its cited page (a date a source calls tentative is `tentative`, a time frame a source bases on a past
     session is `expected`, a deadline in law is `set by law`), and each event sits in the lane of the body that acts.
+    A `sankey` visual (money between accounts): each link's row against its cited page, each node's label named by a
+    source, and the rows that meet at a node from one budget stage (an adopted figure beside a later forecast is an error).
     Notes are checked like any sentence. Read the generated text version (the
     site build writes it from the file; `cd site-11ty && npm ci && npx eleventy`, then `_site/visuals/<id>/`) and
     report anything in it that misstates the file.

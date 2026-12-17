@@ -38,6 +38,9 @@ with needed at most total, an optional `note` (label and cite), an `icon` from i
 A calendar visual has `from` and `to` months and one to six lanes (labels of at most 24 characters) of events, each a data
 row with `event`, a `start` date (and an `end` for a span; only an `expected` span may give months alone) inside the range and a
 known `status`; its `rule` is one of its one-day events, and its notes are cited.
+A sankey has a `column` and a `unit`, nodes with a label (no digits) and a `col`, and links from a node to one in a later
+column, each a row with a number in $M; a node with links in and out takes in what it sends out, give or take rounding.
+Optional `streams` (at most five, each an id and a label) colour the bands by their source node's `stream`.
 A data file with an `id` column needs a unique id on every row.
 
     python3 tools/check_citations.py --pr 64 --base origin/main  # also: a PR that changes reader-facing files
@@ -841,8 +844,54 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 f"{rel}: rule {v['rule']} must be a one-day event in a lane (the dashed line across every lane)"
             )
         cited += [("note", n) for n in v.get("notes", [])]
+    elif v.get("kind") == "sankey":  # adr/20261216-2324-sankey-visuals.md
+        if not v.get("column") or v.get("unit") != "$M":  # the site writes sankey amounts in millions and billions
+            errors.append(f"{rel}: a sankey needs a column and the unit $M")
+        if not v.get("nodes") or not v.get("links"):
+            errors.append(f"{rel}: a sankey needs nodes and links")
+        ids = [x.get("id") for x in v.get("nodes") or []]
+        for i in {i for i in ids if not i or ids.count(i) > 1}:
+            errors.append(f"{rel}: node id {i!r} is missing or used twice")
+        nodes = {x.get("id"): x for x in v.get("nodes") or []}
+        for x in nodes.values():
+            if not x.get("label") or not isinstance(x.get("col"), int) or x["col"] < 0:
+                errors.append(f"{rel}: node {x.get('id')} needs a label and a `col` (0 or more)")
+            elif re.search(r"\d", x["label"]):  # its amount is filled from its links' rows
+                errors.append(f"{rel}: node {x['label']!r}: a label types a number")
+        streams = [s.get("id") for s in v.get("streams") or [] if s.get("label")]  # band colours: the site has five
+        if len(streams) != len(v.get("streams") or []) or len(streams) > 5:
+            errors.append(f"{rel}: sankey streams need an id and a label each, at most five")
+        for x in nodes.values():
+            if x.get("stream") is not None and x["stream"] not in streams:
+                errors.append(f"{rel}: node {x.get('id')}: stream {x['stream']!r} isn't in `streams`")
+        ins, outs = {}, {}
+        for ln in v.get("links") or []:
+            a, b, ref = ln.get("from"), ln.get("to"), ln.get("ref", "")
+            amount = value(ref, "link")
+            if ref.startswith("derived/"):
+                topic, _, did = ref[len("derived/") :].partition("/")
+                if (derived.get(topic, {}).get(did) or {}).get("unit") not in (None, "$M"):
+                    errors.append(f"{rel}: link {a} -> {b}: {ref} isn't in $M")
+            if a not in nodes or b not in nodes:
+                errors.append(f"{rel}: link {a} -> {b}: no node {b if a in nodes else a}")
+            elif nodes[a].get("col", 0) >= nodes[b].get("col", 0):
+                errors.append(f"{rel}: link {a} -> {b}: a link goes to a later column")
+            elif amount is not None:  # a middle node's ins and outs are compared only over valid links
+                outs.setdefault(a, []).append(amount)
+                ins.setdefault(b, []).append(amount)
+        ends = {e for ln in v.get("links") or [] for e in (ln.get("from"), ln.get("to"))}
+        for i in nodes:
+            if i not in ends:
+                errors.append(f"{rel}: node {i} has no links")
+            if i in ins and i in outs:  # each figure is rounded: allow half a unit of its last digit per figure
+                tol = sum(Decimal("0.5").scaleb(d.as_tuple().exponent) for d in ins[i] + outs[i])
+                if abs(sum(ins[i]) - sum(outs[i])) > tol:
+                    errors.append(f"{rel}: node {i}: in {sum(ins[i])} but out {sum(outs[i])}")
+        for n in v.get("notes", []):
+            refs_in(n)
+        cited += [("note", n) for n in v.get("notes", [])]
     else:
-        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions or calendar")
+        errors.append(f"{rel}: kind must be bars, pie, line, flow, steps, conditions, calendar or sankey")
     for what, text in cited:
         tags = TAG_RE.findall(text or "")
         if not tags:

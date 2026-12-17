@@ -19,6 +19,7 @@ import {
   tagsIn,
   visualText,
 } from "./rows.js";
+import { sankeyHtml } from "./sankey.js";
 import { stepsHtml } from "./steps.js";
 
 // Every citation a visual rests on, in order, once
@@ -48,6 +49,7 @@ export const visualTags = (ctx, v) => [
       ...condBoxes(v).flatMap((b) => [b.cite || "", ...condSeatRows(ctx, v, b).map((r) => r.cite)]),
       ...condBoxes(v).flatMap((b) => [...(b.items || []), ...(b.note ? [b.note] : [])].map((i) => i.cite || "")),
       v.result?.cite || "",
+      ...(v.kind === "sankey" ? v.links.map((l) => rowOf(ctx, v, l.ref).cite) : []),
       ...(v.kind === "calendar" ? v.lanes.flatMap((l) => l.events.map((ref) => ctx.dataRows[ref]?.source || "")) : []),
       ...(v.steps || []).flatMap((st) => [
         st.cite,
@@ -83,6 +85,7 @@ export function visualHtml(ctx, id, here) {
     steps: (v) => stepsHtml(ctx, v, here),
     conditions: (v) => conditionsHtml(ctx, v, here),
     calendar: (v) => calendarHtml(ctx, v, here),
+    sankey: (v) => sankeyHtml(ctx, v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
   const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");

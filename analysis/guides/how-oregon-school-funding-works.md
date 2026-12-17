@@ -29,7 +29,13 @@ formula subtracts each district's local revenue from the amount it works out for
 state's main budget account, along with Lottery Funds, marijuana tax revenue and Corporate Activity Tax revenue
 [SRC:legislature/olis/2025R1/293759_ssf-budget-review.pdf p.1].
 
-<!-- site: visual formula-revenue-2025-27 -->
+The cash flow diagram below draws that money to scale: state and local money into the formula, and Corporate
+Activity Tax revenue through the Fund for Student Success to its accounts
+[SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8] [SRC:fiscal/oea/2026-12_forecast.pdf p.75].
+Beside them it shows the federal grants budgeted through the Department of Education
+[SRC:legislature/bills/2025R1_SB5515_budget-report.pdf p.6].
+
+<!-- site: visual school-money-2025-27 -->
 
 Formula revenue leaves out federal money and other money paid outside the formula. Counted against all operating
 revenue of school districts and education service districts, the state paid 59.4%, local sources 31.4%, federal
