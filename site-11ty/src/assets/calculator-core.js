@@ -2,7 +2,7 @@
 // No DOM here; calculator.js reads the page, calls these and writes the results. Tested in test/calculator-core.test.js.
 
 import { esc } from "./html.js";
-import { LAW_CAP, spedCount } from "./ssf-formula.js";
+import { countedSped, LAW_CAP } from "./ssf-formula.js";
 
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
@@ -39,6 +39,7 @@ const pct = (v, digits) => {
 };
 
 // The special education cap box: a percent of ADMr, or "none"
+export const capValue = (cap) => (cap === Infinity ? "none" : String(Math.round(cap * 100)));
 export const readCap = (value) => (value === "none" ? Infinity : Number(value) / 100);
 const capText = (cap) => (cap === Infinity ? "No cap" : `${Math.round(cap * 100)}%`);
 
@@ -196,24 +197,22 @@ export const LABELS = {
 };
 
 // One district's students with extra weight, both years, and the weights in use
-// Special education students counted at a cap, for one district and year
-const counted = (d, y, cap) =>
-  d.iep ? spedCount(d.iep[y].child, d.iep[y].capped, d.counts[y].sped, cap) : d.counts[y].sped;
-
 export const studentsHtml = (d, weights, cap = LAW_CAP) =>
   Object.entries(LABELS)
     .map(([k, label]) => {
       const [cur, prior] =
-        k === "sped" ? [counted(d, "cur", cap), counted(d, "prior", cap)] : [d.counts.cur[k], d.counts.prior[k]];
+        k === "sped"
+          ? [countedSped(d, "cur", cap), countedSped(d, "prior", cap)]
+          : [d.counts.cur[k], d.counts.prior[k]];
       const row = `<tr><th scope="row">${label}</th><td>${cur.toFixed(2)}</td><td>${prior.toFixed(2)}</td><td>${weightText(weights[k])}</td></tr>`;
       if (k !== "sped" || !d.iep) return row;
-      return `${row}<tr><th scope="row">Special education, before the cap</th><td>${d.iep.cur.child.toFixed(2)}</td><td>${d.iep.prior.child.toFixed(2)}</td><td>${cap === Infinity ? "No cap" : `Cap ${capText(cap)}`}</td></tr>`;
+      return `${row}<tr><th scope="row">Special education, before the cap</th><td>${d.iep.cur.child.toFixed(2)}</td><td>${d.iep.prior.child.toFixed(2)}</td><td></td></tr>`;
     })
     .join("");
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 export function capNote(districts, cap) {
-  const added = districts.reduce((t, d) => t + counted(d, "cur", cap) - d.counts.cur.sped, 0);
+  const added = districts.reduce((t, d) => t + countedSped(d, "cur", cap) - d.counts.cur.sped, 0);
   if (Math.round(added) === 0) return { text: "", tone: "", added };
   return {
     text: `Counts ${Math.round(added).toLocaleString("en-US")} more students in special education in 2026-27`,

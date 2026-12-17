@@ -10,6 +10,7 @@ import {
   nextSort,
   outsideRow,
   range,
+  capValue,
   readCap,
   readWeights,
   rowHtml,
@@ -29,7 +30,7 @@ import {
   weightNote,
   workedExample,
 } from "./calculator-core.js";
-import { calculate, KEYS } from "./ssf-formula.js";
+import { calculate, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 const model = JSON.parse(document.getElementById("calc-data").textContent);
 const $ = (id) => document.getElementById(id);
@@ -195,7 +196,7 @@ $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
-  $("w-cap").value = "11";
+  $("w-cap").value = capValue(LAW_CAP);
   update(true);
 });
 update(true); // a browser can restore changed weights on back or reload

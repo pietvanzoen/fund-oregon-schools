@@ -15,10 +15,18 @@ export const LAW_CAP = 0.11;
 //   the students ODE approved above 11%
 //   counted = the larger of ODE's count and the child count up to the new cap, so approved students count toward it
 // A capped count below the child count is 11% of ADMr, so the new cap is that × cap ÷ 11%, rounded as ODE rounds
+// shortcut: approved students counting toward a higher cap, not on top of it, is our reading (ODE prints one fixed
+// 2024-25 amount for both years); revisit if ODE or a bill says how waivers work at another cap
 export function spedCount(child, capped, sped, cap) {
-  const upToCap = capped < child ? Math.min(child, Math.round((capped * cap * 100) / LAW_CAP) / 100) : child;
-  return Math.max(sped, upToCap);
+  const scaled = cap === Infinity ? child : Math.round((capped * cap * 100) / LAW_CAP) / 100;
+  return Math.max(sped, capped < child ? Math.min(child, scaled) : child);
 }
+
+// A district's special education students counted at a cap, for "cur" or "prior" (ODE's count without iep data)
+export const countedSped = (district, y, cap) => {
+  const iep = district.iep?.[y];
+  return iep ? spedCount(iep.child, iep.capped, district.counts[y].sped, cap) : district.counts[y].sped;
+};
 
 // ADMw added to one year's count when the weights (and the special education students counted) change:
 //   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
@@ -30,11 +38,7 @@ export function addedAdmw(students, odeWeights, newWeights, sped = students.sped
 // It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
 // figure also holds charter school blocks the two years' ADMw leave out).
 export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
-  const added = (y) => {
-    const iep = district.iep?.[y];
-    const students = district.counts[y];
-    return addedAdmw(students, odeWeights, newWeights, iep && spedCount(iep.child, iep.capped, students.sped, cap));
-  };
+  const added = (y) => addedAdmw(district.counts[y], odeWeights, newWeights, countedSped(district, y, cap));
   const admwThisYear = district.cur + added("cur");
   const admwLastYear = district.prior + added("prior");
   return district.ext + Math.max(admwThisYear, admwLastYear) - Math.max(district.cur, district.prior);

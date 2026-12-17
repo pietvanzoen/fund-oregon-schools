@@ -206,6 +206,8 @@ describe("spedCount", () => {
   it("keeps students approved above 11% when the new cap counts fewer", () =>
     // 12% of 1,000 is 120, all 120 children, but ODE approved 15 above the 110: 125 stays
     assert.equal(spedCount(120, 110, 125, 0.12), 125));
+  it("counts every child with no cap, even where ODE counted none", () =>
+    assert.equal(spedCount(3, 0, 0, Infinity), 3));
   it("leaves a district under the cap as it is", () => assert.equal(spedCount(80, 80, 80, Infinity), 80));
   it("rounds the new cap to hundredths, as ODE prints it", () =>
     // 0.62 is 11% of 5.61 ADMr (rounded); 0.62 x 12 / 11 = 0.6764, so 0.68

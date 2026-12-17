@@ -136,7 +136,8 @@ def rows(breakout_text, estimates_text, prior_text):
     b, e = breakout(breakout_text), estimates(estimates_text)
     cur, prior = child_counts(breakout_text), child_counts(prior_text)
     if not b.keys() == e.keys() == prior.keys():
-        raise ValueError(f"districts in only one report: {sorted((b.keys() | prior.keys()) ^ e.keys())}")
+        every = b.keys() | e.keys() | prior.keys()
+        raise ValueError(f"districts missing from a report: {sorted(every - (b.keys() & e.keys() & prior.keys()))}")
     out = []
     for did in sorted(e, key=lambda d: (e[d][1]["county"], e[d][1]["district"])):
         (bp, sums), (ep, est) = b[did], e[did]

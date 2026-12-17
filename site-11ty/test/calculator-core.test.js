@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   capNote,
+  capValue,
   countText,
   exampleHtml,
   groupHtml,
@@ -340,14 +341,18 @@ describe("studentsHtml", () => {
     const out = studentsHtml(capped, LAW, 0.2);
     assert.equal(out.match(/<tr/g).length, 6);
     assert.ok(out.includes('<th scope="row">Special education</th><td>19.09</td><td>11.00</td><td>1.00</td>'));
-    assert.ok(out.includes("<td>30.00</td><td>11.00</td><td>Cap 20%</td></tr>"));
-    assert.ok(studentsHtml(capped, LAW, Infinity).includes("<td>No cap</td>"));
+    assert.ok(out.includes("<td>30.00</td><td>11.00</td><td></td></tr>"));
+    assert.ok(studentsHtml(capped, LAW, Infinity).includes("<td>30.00</td><td>11.00</td><td>1.00</td>"));
   });
 });
 
 describe("readCap", () => {
   it("reads a percent as a share of ADMr", () => assert.equal(readCap("12"), 0.12));
   it("reads no cap as Infinity", () => assert.equal(readCap("none"), Infinity));
+  it("writes a cap back as the box's value", () => {
+    assert.equal(capValue(0.11), "11");
+    assert.equal(capValue(Infinity), "none");
+  });
 });
 
 describe("capNote", () => {
