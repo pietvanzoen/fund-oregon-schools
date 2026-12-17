@@ -1,7 +1,7 @@
 {
   "id": "sia-spending-by-category",
   "kind": "line",
-  "title": "Student Investment Account spending on reduced class size grew less than all its spending from 2021-22 to 2024-25, and well-rounded education grew most",
+  "title": "From 2021-22 to 2024-25, Student Investment Account spending rose most on well-rounded education and less on reduced class size than on health and safety",
   "description": "Line chart: Student Investment Account spending by school year, 2021-22 to 2024-25, in its three largest categories and all others.",
   "unit": "$",
   "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation.",
@@ -52,6 +52,13 @@
         "derived/sia/other_categories_2023_24",
         "derived/sia/other_categories_2024_25"
       ]
+    }
+  ],
+  "markers": [
+    {
+      "x": "2023-24",
+      "label": "Uncategorized spending added",
+      "note": "The department's chart of spending by category includes uncategorized spending from 2023-24 [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19]; the 2021-22 and 2022-23 charts have no such category [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]. It is part of the \"All other categories\" line."
     }
   ],
   "notes": [
