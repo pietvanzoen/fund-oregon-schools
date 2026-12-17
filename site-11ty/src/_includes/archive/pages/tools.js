@@ -43,7 +43,7 @@ export function formulaModel(tables) {
     pregnant_parenting: n(r, `pregnant_parenting_${y}`),
     small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
   });
-  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, Number(r.nces_locale)]));
+  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, n(r, "nces_locale")]));
   return {
     pot: state.district_pot,
     ratio: state.funding_ratio,
@@ -75,7 +75,7 @@ export function formulaModel(tables) {
       },
       admr: n(r, "admr_2026_27"),
       locale: locale[r.id],
-      // ODE's printed figures only the build checks (formula-check.js); left out of the page
+      // ODE's printed figures only the build checks (formula-check.js); left out of the page, as is transportation
       check: {
         admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
         postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
@@ -246,7 +246,7 @@ The tables below show one district's students with extra weight, then work it th
 `,
       "tools/formula-calculator",
     ) +
-    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "check" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "check" || k === "transportation" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
   const DOCK = [...FIELDS.map(([k, label]) => [k, label]), ["small", "Small school corrections"]];
   const dockField = ([k, label]) =>
