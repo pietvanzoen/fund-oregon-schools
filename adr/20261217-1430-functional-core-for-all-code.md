@@ -1,6 +1,6 @@
 # Functional core, imperative shell for all code, not only the site
 
-Status: accepted (2026-12-17, PR #TBD)
+Status: accepted (2026-12-17, PR #480)
 
 ## Context
 The site already splits logic from I/O: page scripts over tested cores

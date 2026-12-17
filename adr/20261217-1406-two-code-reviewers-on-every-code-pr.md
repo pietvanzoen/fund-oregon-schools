@@ -1,6 +1,6 @@
 # Every code PR gets two independent code reviewers: the built-in /code-review and a repo-rules prompt
 
-Status: accepted (2026-12-17, PR #TBD)
+Status: accepted (2026-12-17, PR #480)
 
 ## Context
 Enhancement PRs got one fresh reviewer agent, with its prompt inline in `fos-work-enhancement`. PRs opened from
