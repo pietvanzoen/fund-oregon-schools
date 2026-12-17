@@ -1,6 +1,6 @@
 # Copilot is asked to review a PR at most twice
 
-Status: accepted (2026-12-16, PR #473)
+Status: superseded by [20261217-1425-copilot-asked-once.md](20261217-1425-copilot-asked-once.md)
 
 ## Context
 `20261206-1344-copilot-review-on-topic-pages-too.md` keeps the workflow at one request per PR. Agent sessions

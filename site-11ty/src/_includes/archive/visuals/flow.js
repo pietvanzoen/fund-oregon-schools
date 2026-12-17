@@ -1,3 +1,4 @@
+// pattern: functional core
 // The flow diagram.
 
 import { esc } from "../../../assets/html.js";

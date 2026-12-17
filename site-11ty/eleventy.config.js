@@ -1,3 +1,4 @@
+// pattern: mixed (needs refactoring): the eleventy.after handler
 import fs from "node:fs";
 import path from "node:path";
 import * as pagefind from "pagefind";

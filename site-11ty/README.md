@@ -34,7 +34,9 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
 - Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
 - `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
 - The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.
-- CI also runs Biome on the JS (`npx biome check --write` fixes most of it locally) and html-validate on `_site/`
-  (`npx html-validate _site` after a build). Why: `adr/20261124-2226-linters-in-ci.md`.
+- CI also runs Biome on the JS and CSS (`npx biome check --write` fixes most of it locally), html-validate on `_site/`
+  (`npx html-validate _site` after a build) and `node unused-css.js` after a build, which fails on a selector in
+  `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
+  `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
-  `markdown-it` and `pagefind` (`package.json`).
+  `markdown-it`, `pagefind` and `purgecss` (`package.json`).

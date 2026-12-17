@@ -26,8 +26,8 @@ archive's emails and records requests.
 - **Working a research issue end to end:** follow `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/SKILL.md` (queue → fetch on the
   issue branch → analysis → three independent reviewers, four when a visual changes → PR; the maintainer merges).
 - **Working an enhancement issue** (site, tools, workflows, process and visuals; the Enhancements and Visuals queues): follow
-  `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → one
-  independent code reviewer → PR; the maintainer merges).
+  `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → two
+  independent code reviewers → PR; the maintainer merges).
 - **What to research and how it's organized:** `RESEARCH.md`: the mechanisms (each with a baseline), the proposals and
   bills that would change them, dated positions, and how a question becomes a research issue; the checks an issue
   passes before it's labelled `next`; staying neutral; how to write so the analysis gets used.
@@ -56,8 +56,11 @@ These apply to every session. The rest are in `.claude/rules/` (above).
 9\. Run `make check` before committing analysis changes (`make` lists every command), and after changing data or a
    derive script, run `make derive` and commit `analysis/derived/`. CI runs the check, reruns the scripts and
    fails if `analysis/derived/` changes.
-13\. **Copilot review: agents never make a PR's third request.** Count every request on the PR, whoever made it.
-   The `copilot-review` workflow makes the first. Before asking again (for example after pushing fixes), count the
-   PR timeline's Copilot `review_requested` events and stop at two; see `fos-work-issue` `steps/pr.md`
-   ("Asking Copilot again"). Only the maintainer, by hand, asks past two. Each request spends one of pietbot's
-   Copilot premium requests.
+13\. **Copilot review: agents never ask for one.** The `copilot-review` workflow makes the PR's only request; only the
+   maintainer asks again, by hand. Each request spends one of pietbot's Copilot premium requests, and when they run
+   out Copilot answers with an "insufficient remaining quota" comment instead of a review. See `fos-work-issue`
+   `steps/pr.md` ("Agents never ask Copilot").
+14\. **Every PR that changes code gets two independent code reviewers before it opens**, whatever skill or thread
+   made it. Code means `tools/`, `site-11ty/` (not its `.md` files), `.github/workflows/`, `Makefile`, `ruff.toml`,
+   `.gitattributes` and `setup/`. How: `fos-work-enhancement` step 5. Copilot, when its quota allows, is an extra
+   pass, not the review.

@@ -1,3 +1,4 @@
+// pattern: core + shell
 // Link-preview cards (og:image): one 1200x630 PNG per page, drawn at build time with Satori (layout to SVG) and
 // resvg (SVG to PNG). Why: adr/20261210-2213-link-preview-cards-at-build-time.md. Colours and type follow
 // site-11ty/design/README.md; swap MARK_SVG and the styles here when the commissioned logo mark arrives.

@@ -1,3 +1,4 @@
+// pattern: functional core
 // The bars visual.
 
 import { esc } from "../../../assets/html.js";

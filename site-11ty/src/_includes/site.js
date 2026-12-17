@@ -1,3 +1,4 @@
+// pattern: functional core
 // The site's and the repo's addresses and the tagline, shared by the build.
 
 export const SITE = "https://oregonedtrail.org";

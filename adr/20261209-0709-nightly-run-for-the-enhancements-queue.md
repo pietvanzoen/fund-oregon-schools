@@ -1,6 +1,6 @@
 # One of the two nightly runs works the Enhancements queue
 
-Status: accepted (2026-12-09, PR #384)
+Status: accepted (2026-12-09, PR #384). The one code reviewer is superseded by [20261217-1406-two-code-reviewers-on-every-code-pr.md](20261217-1406-two-code-reviewers-on-every-code-pr.md)
 
 ## Context
 Two scheduled runs a night worked the Research queue (1:40 a.m. and 4:37 a.m. Pacific), and nobody worked the

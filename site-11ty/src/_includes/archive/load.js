@@ -1,3 +1,4 @@
+// pattern: imperative shell
 // The build's shell: the only module that reads files, runs git or reads the clock
 // (adr/20261212-2130-site-build-functional-core.md). Everything else works on what load() returns.
 import { execFileSync } from "node:child_process";

@@ -1,3 +1,4 @@
+// pattern: functional core
 // What the visual renderers share: row lookups, filled text, figures and flow/condition helpers.
 
 import { esc } from "../../../assets/html.js";
