@@ -109,6 +109,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out,
      so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
      each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
+     Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
+     `fos-work-issue/reviewers/visuals.md`; a visuals reviewer runs the same checks. Why: `adr/20261217-0619-visuals-reviewer-and-checklist.md`.
    - Guides walk through topics in order: one `##` section per step, written in our own words and cited like any
      analysis, each step linking the topic page it's built from. `topics` lists those topics in step order. A guide
      adds no claims its citations don't support and embeds visuals by id. `check_citations.py` warns when a step's
