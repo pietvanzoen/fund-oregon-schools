@@ -1,6 +1,6 @@
 # Visuals get their own reviewer, with a checklist adapted from the Data to Viz caveats
 
-Status: accepted (2026-12-17, PR #N)
+Status: accepted (2026-12-17, PR #478)
 
 ## Context
 Visuals are becoming a larger part of the site. Rule 4 fixes each kind's shape, but nothing checks whether a chart
