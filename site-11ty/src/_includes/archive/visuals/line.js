@@ -57,7 +57,7 @@ export function lineHtml(ctx, v, here) {
     )
     .join("");
   // Labels pushed apart so none overlap. The plot has a fixed height, so positions are in px.
-  // shortcut: a label's height is estimated (about 12 characters a line of the end column, plus a line for its value)
+  // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
   const spread = (items, gap) => {
     items.sort((a, b) => a.y - b.y);
     const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;

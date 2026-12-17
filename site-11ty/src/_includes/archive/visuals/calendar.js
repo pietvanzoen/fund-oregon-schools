@@ -12,7 +12,7 @@ import { notesBlock, vizLinks } from "./rows.js";
 // which is also the text version
 const STATUS = { happened: "done", "set by law": "law", tentative: "tentative", expected: "expected" };
 const ROW_H = 40; // px per row of a lane
-// shortcut: label widths are estimated, not measured: 1.1% of the plot at its narrowest (about 6.5px of 588px) a character
+// shortcut: label widths are estimated (1.1% of the narrowest plot a character), until a label overlaps; then measure
 const CHAR = 1.1;
 
 const ms = (y, m, d = 1) => Date.UTC(y, m - 1, d);

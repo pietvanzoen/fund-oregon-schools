@@ -40,11 +40,14 @@ const MONTH = [
   "November",
   "December",
 ];
-// `end` is the last day ("04") or, for a range that may cross months, its month and day ("09-02")
+// `end` is the last day ("04") or, for a range that may cross months, its month and day ("09-02"); an end month
+// before the start month is in the next year
 export const apDate = (iso, end) => {
   const [y, m, d] = iso.split("-").map(Number);
   const [em, ed] = end?.includes("-") ? end.split("-").map(Number) : [m, Number(end)];
-  return `${AP_MONTH[m - 1]} ${d}${end ? `-${em === m ? "" : `${AP_MONTH[em - 1]} `}${ed}` : ""}, ${y}`;
+  if (!end) return `${AP_MONTH[m - 1]} ${d}, ${y}`;
+  if (em < m) return `${AP_MONTH[m - 1]} ${d}, ${y}-${AP_MONTH[em - 1]} ${ed}, ${y + 1}`;
+  return `${AP_MONTH[m - 1]} ${d}-${em === m ? "" : `${AP_MONTH[em - 1]} `}${ed}, ${y}`;
 };
 export const apMonth = (iso) => {
   const [y, m] = iso.split("-").map(Number);
@@ -89,7 +92,7 @@ export const barMoney = (r, step = false) =>
     ? minus(`$${thousands((Number(r.value) / 1e6).toFixed(step ? 0 : 1))} million`)
     : money(r);
 // A chart's value axis from 0: a step of 1, 2 or 5 times a power of ten, at most `lines` steps, ending on a step.
-// shortcut: bars and lines start at 0, so a negative value has nowhere to go and stops the build
+// shortcut: bars and lines start at 0 and a negative value stops the build, until a chart needs values below 0
 export function niceScale(values, lines, file) {
   const bad = values.find((x) => x < 0);
   if (bad !== undefined) throw new Error(`${file}: ${bad} is below 0, and the chart starts at 0`);
@@ -101,4 +104,4 @@ export function niceScale(values, lines, file) {
   return { step, top: Number((Math.ceil(max / step) * step).toPrecision(12)) };
 }
 // Today's date where the Legislature sits, so a build after 4 p.m. Pacific doesn't move an event to "past" a day early
-export const todayIn = (now, tz = "America/Los_Angeles") => now.toLocaleDateString("en-CA", { timeZone: tz });
+export const todayIn = (now) => now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });

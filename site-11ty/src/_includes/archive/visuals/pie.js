@@ -17,8 +17,7 @@ const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 export function pieHtml(ctx, v, here) {
   const file = `analysis/visuals/${v.id}.json`;
   const val = (ref) => Number(rowOf(ctx, v, ref).value);
-  // a group's slices add up to it within rounding (as make check allows: half a unit of the group's last digit for
-  // each figure), so scaling each ring to its own sum below only closes a rounding gap
+  // slices match their group within rounding (as check_citations.py's adds_up), so scaling a ring closes only that gap
   for (const g of v.groups) {
     const sum = g.slices.reduce((a, x) => a + val(x.ref), 0);
     const tol = (g.slices.length + 1) * halfUnit(rowOf(ctx, v, g.ref).value);
@@ -56,7 +55,7 @@ export function pieHtml(ctx, v, here) {
   const pct = (x) => {
     if (!x.share) return "";
     const n = Number(rowOf(ctx, v, x.share).value);
-    return n || !val(x.ref ?? x) ? `${n}%` : "&lt;0.1%";
+    return n || !val(x.ref) ? `${n}%` : "&lt;0.1%";
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
   const row = (cls, col, label, x) =>

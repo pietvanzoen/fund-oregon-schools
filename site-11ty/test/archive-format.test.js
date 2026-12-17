@@ -22,6 +22,7 @@ describe("dates in AP style", () => {
     assert.equal(apDate("2026-03-02", "04"), "March 2-4, 2026");
     assert.equal(apDate("2026-03-02", "03-04"), "March 2-4, 2026");
     assert.equal(apDate("2026-08-30", "09-02"), "Aug. 30-Sept. 2, 2026");
+    assert.equal(apDate("2026-12-30", "01-02"), "Dec. 30, 2026-Jan. 2, 2027");
   });
   it("spells out a month on its own", () => assert.equal(apMonth("2026-08-15"), "August 2026"));
 });

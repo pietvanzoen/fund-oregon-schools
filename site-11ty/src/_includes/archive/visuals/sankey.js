@@ -6,7 +6,7 @@ import { esc } from "../../../assets/html.js";
 import { thousands } from "../format.js";
 import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
-// shortcut: amounts are written as $M only (a row in another unit stops the build)
+// shortcut: amounts are $M only (another unit stops the build), until a sankey needs another unit
 // $1 billion and up in billions ($9.9 billion), the rest in millions to one decimal at most ($43.6 million)
 // The text version keeps one decimal of millions, as the budget tables print them
 const tableAmount = (n) => `$${thousands(n.toFixed(1))} million`;

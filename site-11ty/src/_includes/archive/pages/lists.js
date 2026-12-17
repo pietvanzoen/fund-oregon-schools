@@ -154,7 +154,7 @@ ${mdTable(
     const rows = text.match(/^\| \d{4}-.*\|$/gm);
     const block = rows.join("\n");
     if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
-    // shortcut: month-only dates ("2026-08") count as past once that month starts
+    // shortcut: a month-only date ("2026-08") counts as past once its month starts, until one needs to show all month
     const ahead = rows.filter((r) => r.slice(2, 12) >= today);
     const past = rows.filter((r) => !ahead.includes(r)).reverse();
     const nice = (r) =>

@@ -258,6 +258,17 @@ describe("retired pages", () => {
     assert.ok(pages.find((x) => x.id === "questions").body.includes("label%3Aresearch")));
 });
 
+describe("timeline", () => {
+  it("keeps the end month of a range across months", () => {
+    const pages = [];
+    listPages(
+      { ...base, timeline: "| Date | Event | Source |\n|---|---|---|\n| 2027-01-30 to 02-02 | Session | note |" },
+      pages,
+    );
+    assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
+  });
+});
+
 describe("What's new", () => {
   const ctx = {
     ...base,
