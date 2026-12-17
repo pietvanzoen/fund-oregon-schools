@@ -1,3 +1,4 @@
+// pattern: functional core
 // Line icons (24 grid, stroke 2, currentColor), drawn once per page as a sprite and used by id.
 // One meaning per icon: the list and its rules are in design/README.md, "Icons"
 const I = {

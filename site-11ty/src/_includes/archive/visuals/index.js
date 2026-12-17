@@ -1,3 +1,4 @@
+// pattern: functional core
 // Every citation a visual rests on, and the dispatcher to each visual's renderer.
 
 import { esc } from "../../../assets/html.js";

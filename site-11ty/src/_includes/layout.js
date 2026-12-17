@@ -1,3 +1,4 @@
+// pattern: functional core
 import { esc } from "../assets/html.js";
 import { icon, SPRITE } from "./icons.js";
 import { CARD, cardPath, MARK_SVG } from "./og-card.js";

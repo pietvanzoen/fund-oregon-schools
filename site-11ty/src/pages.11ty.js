@@ -1,3 +1,4 @@
+// pattern: functional core
 // One output page per entry in archive.pages (everything but the home, search and 404 pages)
 import { layout } from "./_includes/layout.js";
 

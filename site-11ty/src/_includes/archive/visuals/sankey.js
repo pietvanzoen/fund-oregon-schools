@@ -1,3 +1,4 @@
+// pattern: functional core
 // The sankey (adr/20261216-2324-sankey-visuals.md): money flowing between nodes in columns, each band as wide as its
 // amount on one scale, so the picture shows sizes; the text version lists every link.
 

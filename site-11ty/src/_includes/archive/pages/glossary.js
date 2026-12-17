@@ -1,3 +1,4 @@
+// pattern: functional core
 // The glossary: a page for each term and the list of them.
 
 import { esc } from "../../../assets/html.js";

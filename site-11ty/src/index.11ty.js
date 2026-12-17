@@ -1,3 +1,4 @@
+// pattern: functional core
 // The home page, built from analysis/START.md in _includes/archive/pages/home.js
 import { layout } from "./_includes/layout.js";
 

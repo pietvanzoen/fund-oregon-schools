@@ -1,3 +1,4 @@
+// pattern: functional core
 // The topic pages and the /topics/ list.
 
 import { esc } from "../../../assets/html.js";

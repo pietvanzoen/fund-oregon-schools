@@ -1,3 +1,4 @@
+// pattern: mixed (needs refactoring): show(), place(), the print block
 // One preview card for every [data-card] element: hover or focus shows it with a mouse,
 // the first tap shows it on touch screens (the card's Open link or a second tap follows the link).
 {
