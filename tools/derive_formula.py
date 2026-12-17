@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/formula.csv: our sums and shares of the money the school funding formula shares out
 (state and local), for topics/formula.md, and the steps of the worked example in visuals/formula-worked-example."""
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/measures_5_and_50.csv for topics/measures-5-and-50.md: the per-student local option limit
 by year, and sums and a share for the Local Option Equalization Grant.
 

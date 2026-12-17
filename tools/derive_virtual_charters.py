@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/virtual_charters.csv: our sums, shares and estimates for topics/virtual-charters.md."""
 
 import csv

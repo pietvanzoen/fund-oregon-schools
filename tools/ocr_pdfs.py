@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: core + shell
 """OCR the pages of archived PDFs that pdftotext got little text from, writing <file>.pdf.ocr.txt.
 
     python3 tools/ocr_pdfs.py

@@ -26,21 +26,18 @@ Least new code that fully does the job; adapted from the ponytail rules
   Standard-library modules are fine, `unittest` included.
 - **No unrequested extras:** no abstractions, wrappers, options, config or "for later" code. Deleting beats adding.
   Prefer extending an existing script over a new one.
-- **Functional core, imperative shell:** new or changed logic (parsing, money and count arithmetic, decisions, text
-  built from data) goes in functions that take data and return data. What touches the outside world (files, the
-  network, `git`, the clock, environment variables, `argv`, stdout, the DOM, `localStorage`) goes in a thin shell
-  that reads, calls the core and writes. Shells: a tool's `main()` and the small I/O helpers it calls (as in
-  `next_issue.py`), the site build's `load.js`, and page scripts such as `masthead.js`.
-  Tests target the core. Why: `adr/20261217-1430-functional-core-for-all-code.md`.
+- **Functional core, imperative shell (site code, `site-11ty/`):** new or changed logic (parsing, money and count
+  arithmetic, decisions, text built from data) goes in functions that take data and return data. What touches the
+  outside world (files, `git`, the clock, environment variables, the DOM, `localStorage`) goes in a thin shell that
+  reads, calls the core and writes: the build's `load.js`, or a page script such as `masthead.js`. Tests target the
+  core. Python in `tools/` is left out for now. Why: `adr/20261217-1430-functional-core-for-site-code.md`.
   - **The test:** could this function run with no files, network, environment, page or clock? Then it's core. The
     shell passes in what the core would otherwise fetch: today's date, a file's text, a setting.
-  - **Every file of runtime code says which it is** on its first line (after a `#!` line; tests and config files
-    are exempt): `pattern: functional core`,
-    `imperative shell`, `core + shell` (one file, pure functions plus a shell that holds no logic) or
-    `mixed (needs refactoring): <the functions that mix>`. A new file is never `mixed`. Change a file's logic and
-    its label moves toward core: split the function you touch. Tests check the labels
-    (`tools/tests/test_every_tool_has_a_test.py`, `site-11ty/test/patterns.test.js`) and that a site file marked
-    `functional core` uses no I/O.
+  - **Every site file of runtime code says which it is** on its first line (tests and config files are exempt):
+    `pattern: functional core`, `imperative shell`, `core + shell` (one file, pure functions plus a shell that
+    holds no logic) or `mixed (needs refactoring): <the functions that mix>`. A new file is never `mixed`. Change a
+    file's logic and its label moves toward core: split the function you touch. `site-11ty/test/patterns.test.js`
+    checks the labels and that a file marked `functional core` uses no I/O.
   - **Excuses that don't hold:** "it's only one file read" (pass the text in); "the date is needed" (pass the
     date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
     later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to

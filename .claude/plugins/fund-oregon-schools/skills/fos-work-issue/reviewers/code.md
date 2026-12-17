@@ -29,7 +29,7 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
 
 ## Check
 
-1. **Functional core, imperative shell** (`code.md`). Flag logic the change adds to a shell and I/O it adds to a
+1. **Functional core, imperative shell** (`code.md`; site code only, not `tools/`). Flag logic the change adds to a shell and I/O it adds to a
    core. Name the function to move and where it should go. Check each changed file's `pattern:` label on line 1
    still tells the truth; a new file is never `mixed`. Code that predates the rule isn't a finding unless the change
    adds to it.
@@ -65,7 +65,7 @@ Read: <n> files, <rules and ADRs read>
 
 | # | Severity | Where | Check | Finding | Suggested change |
 |---|---|---|---|---|---|
-| 1 | must | tools/example.py:88 | 1 core/shell | new total computed inside `main()` | move to a function that takes rows and returns the total; test it |
+| 1 | must | site-11ty/src/assets/example.js:88 | 1 core/shell | new total computed in the page script | move to the page's core module and test it |
 
 Tool checks: <pass / failures>
 ```

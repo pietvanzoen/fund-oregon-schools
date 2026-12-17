@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/school_revenue.csv: our shares for topics/school-revenue.md."""
 
 import csv

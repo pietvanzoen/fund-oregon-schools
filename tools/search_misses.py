@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): main()
 """List the search misses research PRs reported, and whether search finds those pages now.
 
     gh api 'repos/pietvanzoen/oregon-ed-trail/pulls?state=closed&per_page=100&page=1' > /tmp/prs.json

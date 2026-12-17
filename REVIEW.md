@@ -12,7 +12,7 @@ A finding is Important when the change:
 - breaks the site build or CI;
 - lets a check (`make check`, `check_citations.py`) pass something it should fail;
 - exposes a secret in a workflow;
-- adds untested logic to a shell, against `code.md`'s functional core and imperative shell rule.
+- adds untested logic to a site shell, against `code.md`'s functional core and imperative shell rule.
 
 ## Do not report
 

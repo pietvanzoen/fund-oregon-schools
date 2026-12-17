@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): main(), check_mechanisms(), check_guide(), check_pr_update(), cited_text()
 """Check that every citation tag in analysis/ resolves, and that data files are well formed.
 
     python3 tools/check_citations.py            # errors fail (exit 1); pending sources are warnings

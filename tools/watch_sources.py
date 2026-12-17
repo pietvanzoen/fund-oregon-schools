@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): main(), changed_docs()
 """Find new school-funding items on watched feeds and archived documents whose text changed; write a digest.
 
     python3 tools/watch_sources.py --out digest.md

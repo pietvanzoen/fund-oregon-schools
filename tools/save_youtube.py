@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: core + shell
 """Save a YouTube recording's audio under sources/ with a manifest line, and write its machine transcript.
 
 The maintainer runs this on an Apple Silicon Mac: the fetch-sources bot and cloud sandboxes can't reach YouTube.

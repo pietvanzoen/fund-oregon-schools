@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: core + shell
 """Print a Markdown file with citation tags turned into links (the tag text is kept).
 
     python3 tools/linkify.py analysis/topics/reserves.md           # to stdout

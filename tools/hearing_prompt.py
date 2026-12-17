@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: core + shell
 """Spelling hints for a hearing's machine transcript: the names of people likely to speak, and terms it gets wrong.
 
     python3 tools/hearing_prompt.py legislature/video/2026-12-01_house-education.mp3

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/grb_2027_29.csv: our comparisons of the 2027-29 Governor's Budget State School Fund
 amount with the comparison set (topics/grb-2027-29.md)."""
 

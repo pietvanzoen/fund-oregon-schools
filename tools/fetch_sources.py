@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): main(), download()
 """Download queued sources into sources/, record provenance, extract text. Never overwrites.
 
     python3 tools/fetch_sources.py            # fetch queue rows whose file doesn't exist yet

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): main()
 """Check sources/_queue.csv rows and archived files against the conventions in .claude/rules/sources.md.
 
     python3 tools/check_sources.py      # errors fail (exit 1); warnings are printed for a reviewer to judge

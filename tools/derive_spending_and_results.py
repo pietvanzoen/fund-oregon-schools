@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/spending_and_results.csv: our checks of the "spending rose, results fell" claims for
 topics/spending-and-results.md (Census per-pupil spending, CPI-U, ODE staff counts)."""
 

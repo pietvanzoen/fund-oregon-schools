@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# pattern: mixed (needs refactoring): reads, sums and writes at module level
 """Write analysis/derived/sb141.csv: the average yearly gain each SB 141 statewide target needs, for topics/sb141-accountability.md."""
 
 import csv
