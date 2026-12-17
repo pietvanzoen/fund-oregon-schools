@@ -62,6 +62,11 @@ export function toolPages(ctx, pages) {
       adj: n(r, "revenue_adjustment"),
       ssf: n(r, "ssf_grant"),
       counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
+      // the child count before the special education cap, and the department's count at 11% (#396)
+      iep: {
+        cur: { child: n(r, "sped_child_count_2026_27"), capped: n(r, "sped_2026_27") },
+        prior: { child: n(r, "sped_child_count_2025_26"), capped: n(r, "sped_2025_26") },
+      },
       admr: n(r, "admr_2026_27"),
       locale: locale[r.id],
     })),
@@ -73,6 +78,7 @@ export function toolPages(ctx, pages) {
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
   const ORS = "[SRC:legislature/ors/ors327.html]";
+  const B25 = "[SRC:ode/ssf/2025-26_admw-breakout_2026-05-01.pdf p.1]";
   const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
   const FIELDS = [
     ["sped", "Special education", "each student in special education"],
@@ -92,11 +98,17 @@ export function toolPages(ctx, pages) {
   );
   const smallAdmw = model.districts.reduce((t, d) => t + d.counts.cur.small, 0);
   const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(smallAdmw).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
-  const form =
-    FIELDS.map(
-      ([k, label, who]) =>
-        `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`,
-    ).join("") + smallField;
+  // the special education cap, from 11% to 20% or none (#396)
+  const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
+    .map(([v, label]) => `<option value="${v}"${v === "11" ? " selected" : ""}>${label}</option>`)
+    .join("");
+  const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
+  const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education, plus any the department approved above 11%. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
+  const field = ([k, label, who]) =>
+    `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+  // the cap sits next to the special education weight
+  const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
+
   const rows = shown(tableRows, { query: "", key: "name", dir: 1 }).map(rowHtml).join("");
   const bySize = model.districts.map((d) => sizeOf(d.admr));
   const byLocale = model.districts.map((d) => localeOf(d.locale));
@@ -109,17 +121,17 @@ export function toolPages(ctx, pages) {
     p.render(
       `This calculator changes the extra weight the State School Fund formula gives some students and shows how each school district's 2026-27 grant would change, with the total the state shares out held where it is ${ORS}. It starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}.
 
-The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights change.`,
+The results are our own illustrative calculation, not department figures. Student counts stay as the department counted them; only the weights and the special education cap change.`,
       "tools/formula-calculator",
     ) +
     `<h2>Weights to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
-      `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% limit, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
+      `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
 
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
 - **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator has a separate box that scales them.
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
-- **The 11% special education limit and the 2.0 limit on a student's combined extra weight** ${ORS}: limits, not weights, and not modelled here.`,
+- **The 2.0 limit on a student's combined extra weight** ${ORS}: a limit, not a weight, and the department publishes no student-level counts to model it with.`,
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
@@ -204,6 +216,7 @@ The tables below show one district's students with extra weight, then work it th
       `## How it works
 
 - **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
+- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. A capped count is 11% of ADMr, charter schools included, so the calculation scales it to the cap you pick, never past the child count. By our reading, students the department approved above 11% count toward a higher cap, not on top of it: on top of it, a district with no cap would get more students counted than it has in special education. A district keeps its approved count where that is larger. The Governor's 2027-29 budget would raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2], and LC 1002, a draft bill for the 2027 session, would remove it [SRC:legislature/olis/2025I1/318680_lc1002-special-education-grants.pdf p.6].
 - **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
@@ -217,16 +230,16 @@ The tables below show one district's students with extra weight, then work it th
     `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
   const DOCK = [...FIELDS.map(([k, label]) => [k, label]), ["small", "Small school corrections"]];
-  const dock = DOCK.map(
-    ([k, label]) =>
-      `<p class="calc-dock-f"><label for="d-${k}">${label}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`,
-  ).join("");
+  const dockField = ([k, label]) =>
+    `<p class="calc-dock-f"><label for="d-${k}">${label}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
+  const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
+  const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
     sideEnd: `<section class="box side-box calc-dock" aria-labelledby="dock-h"><h2 class="side-title" id="dock-h">Change weights</h2><div id="calc-dock">${dock}</div><p class="calc-dock-f"><button type="button" id="calc-dock-reset" class="btn btn-2">Back to current law</button></p></section>`,
     sourceFile: [DATA, STATE, IDS, "site-11ty/src/assets/ssf-formula.js"],
     seo: "Oregon school funding formula calculator",
     description:
-      "Change the State School Fund formula's student weights and see each Oregon school district's 2026-27 grant, at the same total.",
+      "Change the State School Fund formula's student weights or special education cap and see each Oregon school district's 2026-27 grant, at the same total.",
     boxes: true,
     wide: true,
     crumbs: [

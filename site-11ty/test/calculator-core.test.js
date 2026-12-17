@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  capNote,
   countText,
   exampleHtml,
   groupHtml,
@@ -10,6 +11,7 @@ import {
   nextSort,
   OUTSIDE_ID,
   outsideRow,
+  readCap,
   readWeights,
   rowHtml,
   scatterPoints,
@@ -332,6 +334,35 @@ describe("studentsHtml", () => {
   });
   it("adds the small school corrections' ADMw with their scale", () =>
     assert.ok(html.includes("<td>7.25</td><td>7.25</td><td>2.00</td></tr>")));
+  it("counts special education students at the cap and shows the child count before it", () => {
+    // this year 10.5 counted of 30 children, 10.5 being 11% of ADMr: 20% counts 10.5 x 20 / 11 = 19.09
+    const capped = { ...d, iep: { cur: { child: 30, capped: 10.5 }, prior: { child: 11, capped: 11 } } };
+    const out = studentsHtml(capped, LAW, 0.2);
+    assert.equal(out.match(/<tr/g).length, 6);
+    assert.ok(out.includes('<th scope="row">Special education</th><td>19.09</td><td>11.00</td><td>1.00</td>'));
+    assert.ok(out.includes("<td>30.00</td><td>11.00</td><td>Cap 20%</td></tr>"));
+    assert.ok(studentsHtml(capped, LAW, Infinity).includes("<td>No cap</td>"));
+  });
+});
+
+describe("readCap", () => {
+  it("reads a percent as a share of ADMr", () => assert.equal(readCap("12"), 0.12));
+  it("reads no cap as Infinity", () => assert.equal(readCap("none"), Infinity));
+});
+
+describe("capNote", () => {
+  // A: 30 children, 11 counted; B: 5 counted of 5. At 20%: A counts 20, so 9 more statewide
+  const districts = [
+    { counts: { cur: { sped: 11 } }, iep: { cur: { child: 30, capped: 11 } } },
+    { counts: { cur: { sped: 5 } }, iep: { cur: { child: 5, capped: 5 } } },
+  ];
+  it("says how many more students the cap counts statewide", () =>
+    assert.deepEqual(capNote(districts, 0.2), {
+      text: "Counts 9 more students in special education in 2026-27",
+      tone: "calc-up",
+      added: 9,
+    }));
+  it("says nothing at current law", () => assert.deepEqual(capNote(districts, 0.11), { text: "", tone: "", added: 0 }));
 });
 
 describe("outsideRow", () => {
@@ -380,6 +411,11 @@ describe("weightChips", () => {
       '<span class="calc-chip">Poverty: 0.25 → 0.50</span><span class="calc-chip">Small school corrections: 1.00 → 2.00</span>',
     ));
   it("says none at current law", () => assert.equal(weightChips(LAW, LAW), "None: current law"));
+  it("lists a changed special education cap", () => {
+    assert.equal(weightChips(LAW, LAW, 0.12), '<span class="calc-chip">Special education cap: 11% → 12%</span>');
+    assert.ok(weightChips(LAW, LAW, Infinity).includes("11% → No cap"));
+    assert.equal(weightChips(LAW, LAW, 0.11), "None: current law");
+  });
 });
 
 describe("scatterPoints", () => {

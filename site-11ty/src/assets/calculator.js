@@ -1,6 +1,7 @@
 // The formula calculator page's imperative shell (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. All logic worth testing lives in those two modules.
 import {
+  capNote,
   exampleHtml,
   groupHtml,
   groups,
@@ -9,6 +10,7 @@ import {
   nextSort,
   outsideRow,
   range,
+  readCap,
   readWeights,
   rowHtml,
   SIZE_NAMES,
@@ -102,10 +104,18 @@ function update(shout = false) {
         `Enter a number from ${range(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
     }
   }
-  const r = calculate(model, weights);
+  const cap = readCap($("w-cap").value);
+  const r = calculate(model, weights, cap);
   const s = summarize(r);
+  const c = capNote(model.districts, cap);
+  $("w-cap-diff").textContent = c.text;
+  setTone($("w-cap-diff"), c.tone);
+  setTone($("w-cap"), c.tone);
+  if ($("d-cap") !== document.activeElement) $("d-cap").value = $("w-cap").value;
+  setTone($("d-cap"), c.tone);
   for (const k of KEYS) {
-    const w = weightNote(weights[k], model.weights[k], students[k]);
+    // the special education weight applies to the students counted at the cap
+    const w = weightNote(weights[k], model.weights[k], students[k] + (k === "sped" ? c.added : 0));
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);
@@ -117,7 +127,7 @@ function update(shout = false) {
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
-  $("calc-chips").innerHTML = weightChips(weights, model.weights);
+  $("calc-chips").innerHTML = weightChips(weights, model.weights, cap);
   $("calc-gain").textContent = usd(s.gain);
   $("calc-gain-pct").textContent = `${((s.gain / model.pot) * 100).toFixed(2)}%`;
   $("calc-hold").textContent = usd(s.loss);
@@ -137,6 +147,7 @@ function update(shout = false) {
   $("calc-ex-students").innerHTML = studentsHtml(
     model.districts.find((d) => d.id === id),
     weights,
+    cap,
   );
   $("calc-ex-rows").innerHTML = exampleHtml(
     workedExample(
@@ -184,6 +195,7 @@ $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
+  $("w-cap").value = "11";
   update(true);
 });
 update(true); // a browser can restore changed weights on back or reload

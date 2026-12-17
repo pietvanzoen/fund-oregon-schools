@@ -7,18 +7,36 @@ export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 
 export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
 
-// ADMw added to one year's count when the weights change:
-//   added ADMw = for each group, its students × (new weight − ODE's weight)
-export function addedAdmw(students, odeWeights, newWeights) {
-  return sum(KEYS, (k) => students[k] * (newWeights[k] - odeWeights[k]));
+// The cap on special education students the formula weights: 11% of a district's ADMr (ORS 327.013)
+export const LAW_CAP = 0.11;
+
+// Special education students counted at a cap (#396), for one district and year:
+//   child: the child count before the cap; capped: ODE's count, the child count up to 11% of ADMr; sped: capped plus
+//   the students ODE approved above 11%
+//   counted = the larger of ODE's count and the child count up to the new cap, so approved students count toward it
+// A capped count below the child count is 11% of ADMr, so the new cap is that × cap ÷ 11%, rounded as ODE rounds
+export function spedCount(child, capped, sped, cap) {
+  const upToCap = capped < child ? Math.min(child, Math.round((capped * cap * 100) / LAW_CAP) / 100) : child;
+  return Math.max(sped, upToCap);
+}
+
+// ADMw added to one year's count when the weights (and the special education students counted) change:
+//   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
+export function addedAdmw(students, odeWeights, newWeights, sped = students.sped) {
+  return sum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - students[k] * odeWeights[k]);
 }
 
 // Extended ADMw = the larger of this year's ADMw and last year's.
 // It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
 // figure also holds charter school blocks the two years' ADMw leave out).
-export function extendedAdmw(district, odeWeights, newWeights) {
-  const admwThisYear = district.cur + addedAdmw(district.counts.cur, odeWeights, newWeights);
-  const admwLastYear = district.prior + addedAdmw(district.counts.prior, odeWeights, newWeights);
+export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
+  const added = (y) => {
+    const iep = district.iep?.[y];
+    const students = district.counts[y];
+    return addedAdmw(students, odeWeights, newWeights, iep && spedCount(iep.child, iep.capped, students.sped, cap));
+  };
+  const admwThisYear = district.cur + added("cur");
+  const admwLastYear = district.prior + added("prior");
   return district.ext + Math.max(admwThisYear, admwLastYear) - Math.max(district.cur, district.prior);
 }
 
@@ -51,9 +69,10 @@ export function districtGrant(district, extAdmw, fundingRatio) {
 
 // model: { pot, ratio, weights, districts }, with ODE's total, funding ratio and weights; each district carries ODE's
 // printed extended ADMw (ext), both years' ADMw (cur, prior), its students per weight (counts.cur, counts.prior),
-// target per ADMw, transportation grant (trans), local revenue, Revenue Adjustment (adj) and printed grant (ssf).
-// newWeights: the weights to try.
-export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights) {
+// target per ADMw, transportation grant (trans), local revenue, Revenue Adjustment (adj) and printed grant (ssf),
+// and for each year its special education child count and ODE's count at the cap (iep.cur, iep.prior).
+// newWeights: the weights to try; cap: the special education cap to try, a share of ADMr (Infinity: no cap).
+export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights, cap = LAW_CAP) {
   // Money for General Purpose Grants = the formula's total − transportation grants
   const transportation = sum(districts, (d) => d.trans);
   const forGeneralPurpose = pot - transportation;
@@ -63,7 +82,7 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   const outside = forGeneralPurpose / odeRatio - sum(districts, (d) => d.target * d.ext);
 
   // Funding ratio = money for General Purpose Grants ÷ every weighted student at its target per ADMw
-  const extAdmw = districts.map((d) => extendedAdmw(d, odeWeights, newWeights));
+  const extAdmw = districts.map((d) => extendedAdmw(d, odeWeights, newWeights, cap));
   const weighted = sum(districts, (d, i) => d.target * extAdmw[i]) + outside;
   const fundingRatio = forGeneralPurpose / weighted;
 
