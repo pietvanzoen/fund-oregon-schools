@@ -80,3 +80,42 @@ describe("related pages on a term's page", () => {
   it("puts each page under its kind", () =>
     assert.match(aside, /People<\/h3><ul class="side-list"><li><a[^>]+href="\/person\/p\/"/));
 });
+
+describe("finish: terms on this page", () => {
+  const ctx = { entities: {}, topicOrder: [], start: "", gitDate: () => "", visuals: {} };
+  const term = (t) => ({ term: t, kind: "term", definition: "A term.", tooltip: "A term." });
+  // a page with n terms, named "Term A", "Term B" and so on (alphabetical, so the order they sit in is the order they list)
+  const aside = (n, names) => {
+    const p = new Page(ctx, "numbers", "/numbers/", "Numbers");
+    p.body = "<h1>Numbers</h1><p>text</p>";
+    p.sourceFile = "f.md";
+    for (const t of names || Array.from({ length: n }, (_, i) => `Term ${String.fromCharCode(65 + i)}`))
+      p.terms.add(term(t));
+    const all = new Page(ctx, "visuals", "/visuals/", "Charts and diagrams");
+    all.body = "";
+    all.sourceFile = "f.md";
+    finish(ctx, [p, all]);
+    return p.aside;
+  };
+  const items = (html) => [...html.matchAll(/<li><a href="\/glossary\/([\w-]+)\//g)].map((m) => m[1]);
+
+  it("lists ten terms with no 'See more' box", () => {
+    const a = aside(10);
+    assert.equal(items(a).length, 10);
+    assert.ok(!a.includes("read-more"));
+  });
+  it("lists the first ten of eleven terms and puts the eleventh behind 'See 1 more'", () => {
+    const a = aside(11);
+    const [shown, more] = a.split('<details class="read-more">');
+    assert.deepEqual(
+      items(shown),
+      "abcdefghij".split("").map((c) => `term-${c}`),
+    );
+    assert.ok(more.startsWith("<summary>See 1 more</summary>"));
+    assert.deepEqual(items(more), ["term-k"]);
+  });
+  it("counts what is hidden past ten", () => assert.ok(aside(13).includes("<summary>See 3 more</summary>")));
+  it("sorts terms alphabetically without regard to case", () =>
+    assert.deepEqual(items(aside(0, ["banana", "Apple", "cherry"])), ["apple", "banana", "cherry"]));
+  it("adds no box for a page with no terms", () => assert.ok(!aside(0).includes("Terms on this page")));
+});

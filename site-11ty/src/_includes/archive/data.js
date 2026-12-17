@@ -1,5 +1,6 @@
 // pattern: functional core
 // The archive as the build reads it: load()'s files, indexed for lookups. Pure; build() calls it with load()'s result.
+// Also the git log's parsing and newest-date choice, for "Last updated" (load.js runs git).
 
 export function index(archive) {
   const { queue, topics, guides } = archive;

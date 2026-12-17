@@ -1,7 +1,7 @@
 // Page rendering (src/_includes/archive/page.js): citation chips, first-mention links, [[links]], analysis boxes.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { markAnalysis, Page, pageMeta } from "../src/_includes/archive/page.js";
+import { markAnalysis, numberTiles, Page, pageMeta } from "../src/_includes/archive/page.js";
 
 const ctx = {
   srcInfo: {
@@ -104,4 +104,135 @@ describe("pageMeta", () => {
   });
   it("leaves the date out when git has none", () =>
     assert.ok(pageMeta(ctx, ["z.md"]).startsWith("<p>Source on GitHub")));
+});
+
+describe("linkMentions", () => {
+  const entities = {
+    "term:QEM gap": { kind: "Term", url: "/glossary/qem-gap/", term: "QEM gap", ci: true, lines: [] },
+    "term:QEM": {
+      kind: "Abbreviation",
+      url: "/glossary/qem/",
+      term: "QEM",
+      full: "Quality Education Model",
+      lines: [],
+    },
+    "person:ann": { kind: "Person", url: "/people/ann/", name: "Ann Lee", lines: [] },
+  };
+  const gl = (w, url, id) => `<a class="gl" href="${url}" data-card="${id}">${w}</a>`;
+  const qemGap = (w = "QEM gap") => gl(w, "/glossary/qem-gap/", "term:QEM gap");
+  const qem = (w = "QEM") => gl(w, "/glossary/qem/", "term:QEM");
+  const ann = (w = "Ann Lee") => `<a href="/people/ann/" data-card="person:ann">${w}</a>`;
+  const fresh = (termRes = []) => new Page({ entities, termRes }, "topic:x", "/topics/x/", "X");
+
+  it("links the longest name first when names overlap, and each only once per page", () =>
+    assert.equal(
+      fresh().linkMentions("<p>The QEM gap is big, and the QEM is a model. QEM gap again.</p>"),
+      `<p>The ${qemGap()} is big, and the ${qem()} is a model. QEM gap again.</p>`,
+    ));
+  it("links a term of art in any case, with the text as written", () =>
+    assert.equal(fresh().linkMentions("<p>The qem GAP.</p>"), `<p>The ${qemGap("qem GAP")}.</p>`));
+  it("links an abbreviation's full name to the abbreviation, in any case", () =>
+    assert.equal(
+      fresh().linkMentions("<p>the quality education model</p>"),
+      `<p>the ${qem("quality education model")}</p>`,
+    ));
+  it("matches a name or an abbreviation only in its own case", () =>
+    assert.equal(fresh().linkMentions("<p>ann lee and qem</p>"), "<p>ann lee and qem</p>"));
+  it("doesn't match inside a longer word or a hyphenated one", () =>
+    assert.equal(
+      fresh().linkMentions("<p>QEMs and pre-QEM and QEM-based</p>"),
+      "<p>QEMs and pre-QEM and QEM-based</p>",
+    ));
+  it("keeps the first mention across calls on one page", () => {
+    const p = fresh();
+    assert.equal(p.linkMentions("<p>Ann Lee</p>"), `<p>${ann()}</p>`);
+    assert.equal(p.linkMentions("<p>Ann Lee</p>"), "<p>Ann Lee</p>");
+  });
+  it("skips text inside <abbr>, links, code and headings", () => {
+    const html = '<abbr>QEM</abbr> <a href="/elsewhere/">QEM</a> <code>QEM</code> <h2>QEM</h2>';
+    assert.equal(fresh().linkMentions(html), html);
+  });
+  it("skips text inside an aria-hidden element, nested tags of the same name included, then links after it", () => {
+    const html = '<div aria-hidden="true"><div>QEM</div> QEM</div> QEM';
+    assert.equal(fresh().linkMentions(html), `<div aria-hidden="true"><div>QEM</div> QEM</div> ${qem()}`);
+  });
+  it("resumes linking after an aria-hidden span with a child tag closes", () => {
+    const html = '<p><span aria-hidden="true">QEM <b>x</b> QEM</span> and QEM</p>';
+    assert.equal(fresh().linkMentions(html), `<p><span aria-hidden="true">QEM <b>x</b> QEM</span> and ${qem()}</p>`);
+  });
+  it("adds a card to a link already on the page, keeping its anchor, and counts it as the first mention", () => {
+    const p = fresh();
+    const out = p.linkMentions('<p><a href="/people/ann/#roles">her</a> and Ann Lee</p>');
+    assert.equal(out, '<p><a href="/people/ann/#roles" data-card="person:ann">her</a> and Ann Lee</p>');
+    assert.ok(p.refs.has("person:ann"));
+    assert.equal(p.cards["person:ann"], entities["person:ann"]);
+  });
+  it("leaves a link to a page that isn't an entity alone", () =>
+    assert.equal(fresh().linkMentions('<a href="/nowhere/">x</a>'), '<a href="/nowhere/">x</a>'));
+  it("notes a glossary term on the page only where it appears in linkable text", () => {
+    const g = { term: "QEM" };
+    const hidden = fresh([[g, [/QEM/]]]);
+    hidden.linkMentions("<abbr>QEM</abbr>");
+    assert.equal(hidden.terms.size, 0);
+    const shown = fresh([[g, [/QEM/]]]);
+    shown.linkMentions("<p>QEM</p>");
+    assert.ok(shown.terms.has(g));
+    assert.ok(shown.refs.has("glossary:qem"));
+  });
+  it("doesn't list a term on its own page", () => {
+    const g = { term: "QEM" };
+    const p = new Page({ entities, termRes: [[g, [/QEM/]]] }, "glossary:qem", "/glossary/qem/", "QEM");
+    p.linkMentions("<p>QEM</p>");
+    assert.equal(p.terms.size, 0);
+  });
+});
+
+describe("numberTiles", () => {
+  const section = (...rows) =>
+    `## Derived figures\n\n| Figure | Value | Source |\n|---|---|---|\n${rows.join("\n")}\n\n## Next\n\nText.\n`;
+  const row = (label, value, tag = "[DER:gap/a]") => `| ${label} | ${value} | ${tag} |`;
+
+  it("turns up to four short rows with a derived tag into tiles, keeping the text around them", () => {
+    const text = section(row("**Gap**", "$5 million"), row("Total", "12%", "[DER:gap/b]"));
+    assert.equal(
+      numberTiles(text),
+      '## Derived figures\n\n<ul class="tiles">' +
+        '<li class="tile"><span class="tile-value">$5 million</span><span class="vh">: </span><span class="tile-label"><strong>Gap</strong></span> [DER:gap/a]</li>' +
+        '<li class="tile"><span class="tile-value">12%</span><span class="vh">: </span><span class="tile-label">Total</span> [DER:gap/b]</li>' +
+        "</ul>\n\n## Next\n\nText.\n",
+    );
+  });
+  it("still makes tiles at four rows and a value of sixteen characters", () => {
+    // "$1,234,567,890.1" is 16 characters
+    const text = section(row("A", "$1,234,567,890.1"), row("B", "1"), row("C", "2"), row("D", "3"));
+    assert.equal(numberTiles(text).match(/class="tile"/g).length, 4);
+  });
+  it("leaves the table at five rows", () => {
+    const text = section(row("A", "1"), row("B", "2"), row("C", "3"), row("D", "4"), row("E", "5"));
+    assert.equal(numberTiles(text), text);
+  });
+  it("leaves the table when a value is seventeen characters long", () => {
+    const text = section(row("A", "$1,234,567,890.12"));
+    assert.equal(numberTiles(text), text);
+  });
+  it("leaves the table when a row has no derived tag or no value", () => {
+    const untagged = section(row("A", "1", "[SRC:a.pdf p.1]"));
+    assert.equal(numberTiles(untagged), untagged);
+    const empty = section(row("A", ""));
+    assert.equal(numberTiles(empty), empty);
+  });
+  it("leaves the table when there is no Value column after the first", () => {
+    const noValue = "## Derived figures\n\n| Figure | Amount | Source |\n|---|---|---|\n| A | 1 | [DER:a/b] |\n";
+    assert.equal(numberTiles(noValue), noValue);
+    const first = "## Derived figures\n\n| Value | Figure | Source |\n|---|---|---|\n| 1 | A | [DER:a/b] |\n";
+    assert.equal(numberTiles(first), first);
+  });
+  it("leaves a section with a header and no rows, and a text with no such section", () => {
+    const empty = "## Derived figures\n\n| Figure | Value | Source |\n|---|---|---|\n";
+    assert.equal(numberTiles(empty), empty);
+    assert.equal(
+      numberTiles("## Other\n\n| A | Value |\n|---|---|\n| x | 1 |\n"),
+      "## Other\n\n| A | Value |\n|---|---|\n| x | 1 |\n",
+    );
+  });
 });

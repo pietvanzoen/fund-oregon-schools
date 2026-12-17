@@ -13,7 +13,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `/decisions/`, `/questions/` and `/promises/`.
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
   `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
-  the clock; `data.js` (`index`) indexes what it returns and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
+  the clock; `data.js` (`index`) indexes what it returns (and `parseGitLog`/`newestDate` turn its git log into dates) and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and

@@ -25,7 +25,8 @@ const list = (dir, ext) =>
 // file name -> parsed file, for every file in a folder
 const each = (dir, ext, parse) => Object.fromEntries(list(dir, ext).map((f) => [f, parse(`${dir}/${f}`)]));
 
-// git log's changed paths, newest commit first, from one git call (CI checks out full history); parseGitLog reads it. --no-renames lists both sides of a move, as a path-limited git log matches.
+// One git call for every file's date (CI checks out full history). --no-renames lists both sides of a move, as a
+// path-limited git log matches.
 // shortcut: merge commits list no files, so on a branch with merges (a PR's merge ref) a date can differ from
 // `git log -1 -- <file>`; main's history is linear, so the deployed site matches. Revisit if main gets merge commits.
 function gitLog() {
