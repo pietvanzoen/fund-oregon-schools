@@ -57,7 +57,8 @@ Least new code that fully does the job; adapted from the ponytail rules
   npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
-  JS (`site-11ty/biome.json`), actionlint checks the workflows, and html-validate checks the built pages' markup and
+  JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
+  page or site script uses, actionlint checks the workflows, and html-validate checks the built pages' markup and
   accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.

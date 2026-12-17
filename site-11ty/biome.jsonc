@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["src/**/*.js", "src/**/*.css", "test/**/*.js", "eleventy.config.js", "unused-css.js"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  // site.css keeps one rule per line, grouped by component; the formatter would spread it over thousands of lines
+  "css": { "formatter": { "enabled": false } },
+  "linter": {
+    "rules": {
+      "style": {
+        // fires on most component blocks (a later, less specific selector for another element); order is by component
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        // the few !important rules are deliberate: print hiding, [hidden] in the card, table total rows
+        "noImportantStyles": "off"
+      }
+    }
+  }
+}

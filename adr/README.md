@@ -118,3 +118,4 @@ The concrete signal that should reopen this.
 | [2026-12-17](20261217-0619-visuals-reviewer-and-checklist.md) | Visuals get their own reviewer, running a checklist adapted from the Data to Viz caveat cards, on visuals PRs only |
 | [2026-12-17](20261217-1406-two-code-reviewers-on-every-code-pr.md) | Every code PR gets two independent code reviewers: the built-in /code-review for bugs and a repo-rules prompt |
 | [2026-12-17](20261217-1430-functional-core-for-all-code.md) | Functional core, imperative shell applies to all new and changed code, tools included |
+| [2026-12-17](20261217-1419-css-lint-and-unused-css-check.md) | Site CSS is linted by Biome and checked for unused selectors by PurgeCSS in CI |
