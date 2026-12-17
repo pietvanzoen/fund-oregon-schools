@@ -24,7 +24,7 @@ archive's emails and records requests.
 - **The watch digest** (the `watch-digest` issue the `watch-sources` Action fills): follow
   `.claude/plugins/fund-oregon-schools/skills/fos-watch-triage/SKILL.md`. It runs weekly as a scheduled session and never merges.
 - **Working a research issue end to end:** follow `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/SKILL.md` (queue → fetch on the
-  issue branch → analysis → three independent reviewers → PR; the maintainer merges).
+  issue branch → analysis → three independent reviewers, four when a visual changes → PR; the maintainer merges).
 - **Working an enhancement issue** (site, tools, workflows, process and visuals; the Enhancements and Visuals queues): follow
   `.claude/plugins/fund-oregon-schools/skills/fos-work-enhancement/SKILL.md` (ready check → build → checks → two
   independent code reviewers → PR; the maintainer merges).

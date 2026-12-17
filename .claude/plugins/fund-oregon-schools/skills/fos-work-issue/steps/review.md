@@ -2,7 +2,7 @@
 
 ## 6. Independent review
 
-Start **all three** reviewers at the same time as fresh agents (not forks: they mustn't see your reasoning). Give each
+Start **all three** reviewers (four when a visual changed) at the same time as fresh agents (not forks: they mustn't see your reasoning). Give each
 one only:
 
 - the prompt in `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/<name>.md`, filled in with the branch name, the issue
@@ -17,6 +17,9 @@ Reviewers:
   privacy
 - `clarity.md` — how the changed reader-facing text reads: paraphrase test against the source, weight and tense,
   scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`)
+- `visuals.md`, **only when the branch adds or changes a file in `analysis/visuals/`** — the rendered chart or
+  diagram at desktop and phone widths: right kind for the question, honest scale, takeaway title, order, labels,
+  colour, agreement with the page. It runs in every round with the others; the rounds below treat it the same way.
 
 If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), also run the two code
 reviewers from `fos-work-enhancement` step 5 in round 1, and handle and rerun them as that step says.
@@ -25,12 +28,12 @@ If you can't start fresh agents, don't skip the review and don't review your own
 - **You're a background worker another session started** (background workers can't start agents): open the PR
   with "Reviewers pending: run by the session that started this one" at the top of its Review section, don't add
   `needs-human` for that alone, and put the branch, issue number and base commit in your final report. That
-  session fills in the reviewer prompts as above, runs all the reviewers on your branch, handles the findings
+  session fills in the reviewer prompts as above, runs the reviewers on your branch, handles the findings
   as below and updates the PR. So a session that hands an issue to a background worker plans to run its reviewers.
 - **No session started you** (a scheduled run without the tool): say "reviewers not run" at the top of the
   Review section and add `needs-human`.
 
-The PR doesn't merge until all the reviews have run.
+The PR doesn't merge until every review has run.
 
 They report only. For each finding:
 
@@ -40,7 +43,7 @@ They report only. For each finding:
    without it), settle it with the source, e.g. cite the page that states it, rather than dropping the claim (a
    November 2025 report named as a committee's was flagged as inference; the fix was a citation to its cover page).
 3. Reviews run in up to three rounds, so no substantive fix goes out checked only by you:
-   - **Round 1:** all three reviewers, on all of the branch's changes (above).
+   - **Round 1:** every reviewer above, on all of the branch's changes.
    - **Round 2:** after substantive fixes (a changed claim, figure, citation or framing; not typo-level), rerun only
      the reviewers whose findings led to those fixes, each limited to the lines changed since its last review
      (list their file:line and the commit in the prompt). A reviewer whose findings needed no substantive fix
@@ -55,7 +58,7 @@ They report only. For each finding:
 
 ## The reviewers' smoke test
 
-The three research reviewers (fact-check, consistency-fairness, clarity) have a smoke test: a fictional source and topic pages with planted errors and clean controls,
+The three text reviewers (fact-check, consistency-fairness, clarity) have a smoke test; the visuals and code reviewers have none yet. It uses a fictional source and topic pages with planted errors and clean controls,
 scored against an answer key. It lives in the maintainer's Claude Project "Oregon Ed Trail", under
 `claude/reviewer-smoke-test/`, not in this repo, because the reviewers read the repo. Rerun it after any change to
 the reviewer prompts, the rules they check against (`.claude/rules/`, `STYLE.md`) or the model they run on. Its
