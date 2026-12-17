@@ -115,3 +115,4 @@ The concrete signal that should reopen this.
 | [2026-12-15](20261215-1836-glossary-pages-point-to-topics.md) | Glossary pages point readers to the topic pages that explain each term (`topics` column), with whole-sentence snippets |
 | [2026-12-16](20261216-2324-sankey-visuals.md) | Money between budget accounts is a sankey (cash flow) diagram drawn with our own SVG; the flow diagram keeps fixed arrows |
 | [2026-12-16](20261216-2333-copilot-review-at-most-two-requests.md) | Copilot is asked to review a PR at most twice: the workflow once, an agent once after fixes |
+| [2026-12-17](20261217-0619-visuals-reviewer-and-checklist.md) | Visuals get their own reviewer, running a checklist adapted from the Data to Viz caveat cards, on visuals PRs only |

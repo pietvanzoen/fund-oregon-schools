@@ -56,7 +56,8 @@ Run what CI runs, and fix failures in the code, not the rule:
 - `ruff check tools/ && ruff format --check tools/` if you touched `tools/`.
 - Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && npx biome ci`.
 
-For a change readers see, look at each changed page with Playwright at desktop (1280 px) and phone (390 px) widths,
+For a new or changed visual, go through the checks in `fos-work-issue/reviewers/visuals.md` yourself on the
+rendered pages before the review. For a change readers see, look at each changed page with Playwright at desktop (1280 px) and phone (390 px) widths,
 built from `main` and from your branch, and check it reads and works (keyboard focus, no overflow). If
 `/mnt/project-files/` exists, save the screenshots to `/mnt/project-files/nightly/issue-<n>/` and name them in the
 PR; otherwise list the pages and what to look at.
@@ -68,6 +69,11 @@ Start one reviewer agent on this session's model with a fresh context. Give it t
 line: correctness bugs, broken rules from `CLAUDE.md` or `.claude/rules/`, accessibility problems on changed pages,
 places the change should reach but doesn't, and code that could be deleted. Fix the real findings; for each one you
 don't fix, note why. If the fixes were more than small, run a fresh reviewer once more on the new diff.
+
+A new or changed visual also gets the visuals reviewer, started beside the code reviewer as a fresh agent: the prompt
+in `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/visuals.md`, filled in with the branch, the
+issue number and the base commit (`git merge-base origin/main HEAD`), and nothing else. Handle its findings the same
+way; rerun it once after more than small fixes to the visual.
 
 ## 6. Open the PR
 
