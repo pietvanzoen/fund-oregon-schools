@@ -282,6 +282,11 @@ describe("home", () => {
       () => buildHome({ ...base, start: "# T\n\nIntro.\n\n- x Alpha, no arrow\n" }),
       /analysis\/START\.md: entry point "x Alpha, no arrow"/,
     ));
+  it("throws, naming START.md, on an entry point to a file with no page", () =>
+    assert.throws(
+      () => buildHome({ ...base, start: "# T\n\nIntro.\n\n- x **A:** a → `nope.md`\n" }),
+      /analysis\/START\.md: entry point nope\.md has no page/,
+    ));
   const START = ["# Home title", "", "Intro.", "", "- x **Alpha:** the first → `topics/a.md`", ""].join("\n");
   const ctx = (timeline) => ({
     ...base,

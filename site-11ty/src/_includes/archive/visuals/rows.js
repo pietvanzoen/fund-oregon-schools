@@ -14,7 +14,7 @@ export function rowOf(ctx, v, ref, column = v.column) {
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
   const col = der ? "value" : column;
   // a missing column or a figure such as "~9.9" would draw a bar of size NaN with no error
-  if (!/^-?\d+(\.\d+)?$/.test(r[col]))
+  if (!String(r[col] ?? "").trim() || !Number.isFinite(Number(r[col])))
     throw new Error(`analysis/visuals/${v.id}.json: ${ref}: ${col} "${r[col]}" isn't a number`);
   return der
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }

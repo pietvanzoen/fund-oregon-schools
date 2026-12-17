@@ -206,6 +206,10 @@ describe("bad chart data", () => {
       /analysis\/visuals\/b\.json: data\/t\/x: value "~9\.9" isn't a number/,
     );
   });
+  it("accepts a value with spaces around it, as Number() reads it", () => {
+    const v = bars({ label: "A", ref: "data/t/p" });
+    assert.ok(visualHtml(withRows(v, { "data/t/p": row("p", " 12.5") }), "b", true).includes("12.5"));
+  });
   it("throws on a missing column", () => {
     const v = { ...bars({ label: "A", ref: "data/t/1" }), column: "amount" };
     assert.throws(() => visualHtml(fixture(v), "b", true), /b\.json: data\/t\/1: amount "undefined" isn't a number/);
@@ -226,14 +230,19 @@ describe("bad chart data", () => {
       { from: "m", to: "z", ref: links },
     ],
   });
-  it("throws when a sankey node's flows in and out differ by more than $0.5 million", () => {
-    // M takes in 30 and sends on 20
+  it("throws when a sankey node's flows in and out differ by more than their rounding", () => {
+    // M takes in 30 and sends on 20; two whole figures allow 0.5 + 0.5 = 1
     assert.throws(() => visualHtml(fixture(sk("data/t/2")), "s", true), /s\.json: node m takes in 30 but sends on 20/);
   });
-  it("accepts a sankey node whose flows differ by rounding", () => {
-    // M takes in 30 and sends on 30.4
-    const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.4") });
-    assert.ok(visualHtml(f, "s", true).includes(">$30.4 million</tspan>"));
+  it("allows half a unit of each figure's last digit", () => {
+    // in "30", out "30.5": 0.5 + 0.05 = 0.55 allowed, a gap of 0.5 passes; out "31": 0.5 + 0.5 = 1, a gap of 1 passes
+    for (const n of ["30.5", "31"]) {
+      const f = withRows(sk("data/t/r"), { "data/t/r": row("r", n) });
+      assert.ok(visualHtml(f, "s", true).includes(`>$${n} million</tspan>`), n);
+    }
+    // out "30.6": 0.55 allowed, a gap of 0.6 fails
+    const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.6") });
+    assert.throws(() => visualHtml(f, "s", true), /node m takes in 30 but sends on 30\.6/);
   });
   it("throws on a sankey row in a unit other than $M", () => {
     const f = withRows(sk("data/t/d"), { "data/t/d": { ...row("d", "30"), unit: "$" } });

@@ -147,6 +147,11 @@ describe("duplicate ids", () => {
     ));
   it("throws on two news records with one id", () =>
     assert.throws(dup({ news: [{ id: "n1" }, { id: "n1" }] }), /sources\/news\/index\.jsonl: two rows with id n1/));
+  it("takes an id that names an Object method like any other", () =>
+    assert.equal(
+      index({ ...archive, data: { "t.csv": [{ id: "constructor" }] } }).dataRows["data/t/constructor"].id,
+      "constructor",
+    ));
   it("throws on two visuals with one id", () =>
-    assert.throws(dup({ visuals: [{ id: "v" }, { id: "v" }] }), /analysis\/visuals: two visuals with id v/));
+    assert.throws(dup({ visuals: [{ id: "v" }, { id: "v" }] }), /analysis\/visuals: two files with id v/));
 });

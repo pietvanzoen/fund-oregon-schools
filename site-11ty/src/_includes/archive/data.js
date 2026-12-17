@@ -5,7 +5,7 @@
 const byId = (rows, file, what = "rows") => {
   const out = {};
   for (const r of rows) {
-    if (r.id in out) throw new Error(`${file}: two ${what} with id ${r.id}`);
+    if (Object.hasOwn(out, r.id)) throw new Error(`${file}: two ${what} with id ${r.id}`);
     out[r.id] = r;
   }
   return out;
@@ -48,6 +48,6 @@ export function index(archive) {
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,
-    visuals: byId(archive.visuals, "analysis/visuals", "visuals"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
+    visuals: byId(archive.visuals, "analysis/visuals", "files"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
   };
 }

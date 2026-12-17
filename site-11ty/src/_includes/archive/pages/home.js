@@ -70,7 +70,7 @@ export function buildHome(ctx) {
         b.match(/^\S+\s+\*\*(.+?):\*\*\s*(.+?)\s*→\s*`([^`]+)`/) ||
         err(`entry point "${b}" isn't **Name:** text → \`file\``);
       const ent = FILE_ENTITY[ref] && entities[FILE_ENTITY[ref]];
-      const url = ent ? ent.url : LINKS[ref][1];
+      const url = ent ? ent.url : (LINKS[ref] || err(`entry point ${ref} has no page`))[1];
       if (ent) p.card(FILE_ENTITY[ref], ent);
       return `<li class="start-card"><a href="${url}"${ent ? ` data-card="${FILE_ENTITY[ref]}"` : ""}>${icon(START_ICONS[i] || "topic", "i start-icon")}${esc(name)}</a><p>${inline(cap(desc))}</p></li>`;
     });

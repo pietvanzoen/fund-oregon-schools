@@ -27,15 +27,15 @@ export function sankeyHtml(ctx, v, here) {
     const r = rowOf(ctx, v, l.ref);
     if (r.unit !== "$M")
       throw new Error(`analysis/visuals/${v.id}.json: ${l.ref} is in ${r.unit}, but a sankey draws $M only`);
-    return { ...l, n: Number(r.value) };
+    return { ...l, n: Number(r.value), half: 0.5 / 10 ** (String(r.value).split(".")[1] || "").length };
   });
   const cols = Math.max(...v.nodes.map((x) => x.col)) + 1;
   const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
-  // A middle node passes on what it takes in; budget tables round each row to $0.1 million, so a few rows can be off by
-  // a few tenths, never by half a million
+  // A middle node passes on what it takes in, to within half a unit of each figure's last digit (as make check allows)
   for (const x of v.nodes) {
     const [i, o] = [sum(x.id, "to"), sum(x.id, "from")];
-    if (i && o && Math.abs(i - o) > 0.5)
+    const tol = links.filter((l) => l.from === x.id || l.to === x.id).reduce((a, l) => a + l.half, 0);
+    if (i && o && Math.abs(i - o) > tol + 1e-9)
       throw new Error(`analysis/visuals/${v.id}.json: node ${x.id} takes in ${i} but sends on ${o}`);
   }
   const nodes = v.nodes.map((x) => ({ ...x, n: Math.max(sum(x.id, "from"), sum(x.id, "to")) }));
