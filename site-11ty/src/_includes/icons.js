@@ -28,8 +28,6 @@ const I = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   up: '<path d="M12 20V4M5 11l7-7 7 7"/>',
   down: '<path d="M12 4v16M5 13l7 7 7-7"/>',
-  diff: '<path d="M12 4v10M7 9h10M7 19h10"/>',
-  divide: '<path d="M5 12h14"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/>',
   // ESF draw diagram (adr/20261212-0739-conditions-visuals.md): an act of the Legislature, an official's signed
   // declaration or order, an economic trigger (a trend falling through a threshold; not `down`, which means less)
   capitol: '<path d="M3 21h18M4 21v-6h16v6M8 15v-4h8v4M9.5 11V6h5v5M12 6V2.5M7.5 18v3M12 18v3M16.5 18v3"/>',

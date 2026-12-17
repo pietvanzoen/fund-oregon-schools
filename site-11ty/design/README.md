@@ -1,7 +1,7 @@
 # Site design: direction C, "Kitchen table"
 
 The maintainer picked direction C (Nov 23, 2026) from three drawn options. The mockups (exports from the design canvas; open
-them in a browser) and the screenshots are no longer in the tree: they're at [commit 2288eb1](https://github.com/pietvanzoen/fund-oregon-schools/tree/2288eb1/site-11ty/design), the last commit that has them
+them in a browser) and the screenshots are no longer in the tree: they're at [commit 2288eb1](https://github.com/pietvanzoen/oregon-ed-trail/tree/2288eb1/site-11ty/design), the last commit that has them
 (`direction-c/`, `chrome/`, `home/`, `search/`, `screenshots/`). This file is the spec; the mockups win where they show
 something this file doesn't.
 
@@ -75,6 +75,19 @@ the meaning. The seat figure is plain HTML and CSS, not icons: one `<span>` per 
 10 columns with a 2px gap in every chamber so the Senate reads as half the House; the grid is one `role="img"` with a generated
 label and the seats are `aria-hidden`. Slate, never Blue or a party colour; the key says "Votes needed (not any party's seats)".
 
+Calendar (`.cal-*`, `kind: calendar`; `adr/20261215-0649-calendar-visuals.md`): lanes with a 132px name column and 1px Line
+borders, months across with Line gridlines. A one-day event is an 11px Deep blue diamond (white fill when tentative) with a
+13px label and a 12px Muted date under it; a span is a 26px Blue bar with white text; an expected span is a 12px hatched bar
+with a dashed Muted border and its label under it. The `rule` is a 2px dashed Ink line; labels sit on a white ground so
+it never runs through text. A key under the plot names the shapes. Below 720px of figure width the plot gives way to the
+dated list (tentative and expected items get a dashed left edge).
+
+Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
+opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.
+With `streams`, each band takes its source node's stream colour at 38% opacity, in order Deep blue, `#7a3f9d`,
+`#8a5a00`, `#c05600` and Muted (no green or red), and a key above the plot names them; the labels and the text version name every
+source, so colour is a second cue.
+
 ## Link-preview cards
 
 Every indexable page names a 1200x630 PNG in `og:image`, drawn at build time by `src/_includes/og-card.js`
@@ -93,6 +106,12 @@ as tiles when there are at most 4 rows with short values, otherwise a plain tabl
 page", "Related pages" (backlinks, each with its kind's icon, see Icons) and "Terms on this page" (every `glossary.csv` row the page uses, each linking
 to its term page with a preview card; past 10, the rest behind "See N more") cards; on phones, "On this page" goes
 above the article and the other two below it. A topic without a `summary` shows no In short card.
+
+Term page (`/glossary/<slug>/`, often where a search lands): title, the cited definition, then a **Read more** card
+(`.readmore`, blue left border): the term's main topic page (the first of its `glossary.csv` `topics`) with that
+page's description, the others under "Also explained in", and a line pointing to a guide (the one that walks through
+the main topic, else the first). Its "Related pages" card is grouped by kind under small uppercase labels (`.side-k`):
+Topics, Guides, Charts and diagrams, People, Terms, Other pages.
 
 Person page: back link, name, a white summary card built from `people.csv` (office and district, party, area, the
 2027 role with a "2027" tag), then the profile. People get no prose summary: their card stays factual. Without a

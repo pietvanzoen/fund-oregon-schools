@@ -49,6 +49,7 @@ class DeriveFormula(ArchiveTest):
             "ode_2025_27_local_bn": 0.54,  # (250 + 290) / 1000
             "ode_2025_27_total_bn": 1.59,  # (750 + 840) / 1000
             "ode_2025_27_state_share": 66.0,  # 1050 / 1590 = 66.04%
+            "ode_2025_27_state": 1050.0,  # 500 + 550, in $M
             "ssf_2025_27_outside_formula": 50.0,  # 1100 - 1050
             "lfo_minus_ode_2025_27_local": 10.0,  # 550 - 540
             "gb_2027_29_total_est_bn": 2.0,  # (1400 + 600) / 1000

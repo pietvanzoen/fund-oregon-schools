@@ -22,55 +22,53 @@ export function readWeights(values, law) {
 }
 
 // result: calculate()'s output; the counts take changes of $1 or more, the dollar totals every change
-// outside, zero: what students outside the district pages and $0-grant districts gave up; other: the rest of the gap
-export function summarize({ rows, holdHarmless, ratio, outsideTaken = 0, zeroTaken = 0 }) {
-  // increased funding = what every district gaining money gains
+export function summarize({ rows, holdHarmless, ratio }) {
+  // money shifted = what every district gaining money gains
   const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
-  return {
-    gain,
-    loss: holdHarmless,
-    up: rows.filter((x) => x.change >= 1).length,
-    down: rows.filter((x) => x.change <= -1).length,
-    ratio,
-    outside: outsideTaken,
-    zero: zeroTaken,
-    other: gain - holdHarmless - outsideTaken - zeroTaken,
-  };
+  const up = rows.filter((x) => x.change >= 1).length;
+  const down = rows.filter((x) => x.change <= -1).length;
+  return { gain, loss: holdHarmless, up, down, none: rows.length - up - down, ratio };
 }
 
-// the dollars usd() shows, with the sign kept
-const shownUsd = (v) => Math.sign(v) * Math.round(Math.abs(v));
+// a share as a signed percent: 0.0075 -> "+0.75%"
+// (the sign comes from the rounded figure, so nothing shows "−0.00%")
+const pct = (v, digits) => {
+  const r = Number((v * 100).toFixed(digits));
+  return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(digits)}%`;
+};
 
-// Where the gap between the two totals goes: each group outside the table gains or loses what the districts don't,
-// in the dollars the page shows, so the lines always add up to the difference (a Rounding line takes up the rest,
-// with any grant that stops at $0)
-export function balance({ gain, loss, outside, zero }) {
-  // difference = increased funding − reduced funding
-  const difference = shownUsd(gain) - shownUsd(loss);
-  const items = [
-    { label: "Students funded outside the district pages", value: -shownUsd(outside) },
-    { label: "Districts with a $0 grant, whose local taxes cover the change", value: -shownUsd(zero) },
-  ];
-  // the lines add up to −difference; rounding = what's left
-  const rounding = -difference - items.reduce((t, x) => t + x.value, 0);
-  if (rounding !== 0) items.push({ label: "Rounding", value: rounding });
-  return { value: difference, items };
+// The weights that differ from current law, as chips
+const CHIP = {
+  sped: "Special education",
+  el: "English learners",
+  poverty: "Poverty",
+  pregnant_parenting: "Pregnant and parenting",
+  small: "Small school corrections",
+};
+export function weightChips(weights, law) {
+  const changed = Object.keys(law).filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9);
+  if (!changed.length) return "None: current law";
+  return changed
+    .map((k) => `<span class="calc-chip">${CHIP[k]}: ${weightText(law[k])} → ${weightText(weights[k])}</span>`)
+    .join("");
 }
-
-export const balanceHtml = (items) =>
-  `<ul class="calc-balance">${items.map((x) => `<li>${esc(x.label)}: ${signed(x.value)}</li>`).join("")}</ul>`;
 
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 
-export const spoken = (s) =>
-  `Increased funding ${usd(s.gain)}, ${countText(s.up, "more")}. Reduced funding ${usd(s.loss)}, ${countText(s.down, "less")}. ${usd(s.ratio * 4500)} per weighted student.`;
+// pot: the formula's total
+export const spoken = (s, pot) =>
+  `Money shifted ${usd(s.gain)}, ${(Math.abs(s.gain / pot) * 100).toFixed(2)}% of the total. Cost to hold every district harmless ${usd(s.loss)}. ${countText(s.up, "more")}, ${countText(s.down, "less").replace(/^No/, "no")}.`;
 
 // the table's rows after the filter and sort
 export function shown(rows, { query, key, dir }) {
   const q = query.trim().toLowerCase();
   return rows
     .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
-    .sort((a, b) => dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]));
+    .sort(
+      (a, b) =>
+        (a.id === OUTSIDE_ID) - (b.id === OUTSIDE_ID) || // not a district, so it stays last
+        dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]),
+    );
 }
 
 // numbers sort largest first on the first click; a second click on the same column flips it
@@ -79,8 +77,42 @@ export function nextSort({ key, dir }, clicked) {
   return { key: clicked, dir: clicked === "name" || clicked === "county" ? 1 : -1 };
 }
 
+// The weighted students the department funds outside any district (calculate()'s outside, in target dollars at
+// $4,500 each), as one more row: their count is held, so only the ratio moves their money
+export const OUTSIDE_ID = "outside";
+export function outsideRow({ outside, ratio }, odeRatio) {
+  const ode = outside * odeRatio;
+  const grant = outside * ratio;
+  return {
+    id: OUTSIDE_ID,
+    name: "Programs outside districts",
+    county: "Statewide",
+    ode,
+    grant,
+    change: grant - ode,
+    perWeighted: 4500 * (ratio - odeRatio),
+    ext: outside / 4500,
+    odeTotal: ode,
+    total: grant,
+  };
+}
+
+// under the table: what its changes add up to, which is the change in the $0-grant districts' formula amounts
+// (shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js)
+export function sumNote(rows) {
+  const total = rows.reduce((t, x) => t + x.change, 0);
+  if (Math.round(total) === 0) return "The changes add up to $0.";
+  return total < 0
+    ? `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} more under the formula, and their own local taxes pay for it, so the formula's total stays the same.`
+    : `The changes add up to ${signed(total)}. The districts with a $0 grant get ${usd(total)} less under the formula, but a grant can't fall below $0, so the state's grants add up to ${usd(total)} more and the formula's total stays the same.`;
+}
+
+const OUTSIDE_NOTE = '<span class="calc-hint">Held at the department\'s ';
+
 export const rowHtml = (x) =>
-  `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
+  x.id === OUTSIDE_ID
+    ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}${OUTSIDE_NOTE}${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`
+    : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th><td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.change)}>${signed(x.perWeighted)}</td></tr>`;
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -125,13 +157,6 @@ export const exampleHtml = (steps) =>
 const weightText = (v) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? v.toFixed(2) : String(+v.toFixed(6)));
 
 const toneClass = (v) => (v > 0 ? "calc-up" : v < 0 ? "calc-down" : "");
-
-// The per-weighted-student dollars against current law's
-export function perStudentNote(ratio, lawRatio) {
-  const diff = Math.round(ratio * 4500) - Math.round(lawRatio * 4500);
-  if (diff === 0) return { text: "Same as current law", tone: "" };
-  return { text: `${signed(diff)} from current law (${usd(lawRatio * 4500)})`, tone: toneClass(diff) };
-}
 
 // A weight against current law's, and the weighted students the change adds statewide (students: the 2026-27 count)
 export function weightNote(weight, law, students) {
@@ -186,24 +211,24 @@ export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
 // NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
 export const localeOf = (code) => LOCALE_NAMES[Math.floor(code / 10) - 1];
 
-const median = (list) => {
-  const s = [...list].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
-
 // rows: calculate()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
 export function groups(rows, groupOf, names) {
   return names
     .map((name) => {
       const g = rows.filter((_, i) => groupOf[i] === name);
+      const up = g.filter((x) => x.change >= 1).length;
+      const down = g.filter((x) => x.change <= -1).length;
+      const total = g.reduce((t, x) => t + x.change, 0);
+      // the change as a share of the group's formula funding (state grant plus local revenue), in percent
+      const funding = g.reduce((t, x) => t + x.odeTotal, 0);
       return {
         name,
         n: g.length,
-        up: g.filter((x) => x.change >= 1).length,
-        down: g.filter((x) => x.change <= -1).length,
-        total: g.reduce((t, x) => t + x.change, 0),
-        median: g.length ? median(g.map((x) => x.perWeighted)) : 0,
+        up,
+        down,
+        none: g.length - up - down,
+        total,
+        pct: funding ? (total / funding) * 100 : 0,
       };
     })
     .filter((x) => x.n);
@@ -213,6 +238,134 @@ export const groupHtml = (list) =>
   list
     .map(
       (x) =>
-        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td${tone(x.total)}>${signed(x.total)}</td><td${tone(x.median)}>${signed(x.median)}</td></tr>`,
+        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${tone(x.total)}>${signed(x.total)}</td><td${tone(x.total)}>${pct(x.pct / 100, 2)}</td></tr>`,
     )
     .join("");
+
+// "Who gains and loses" chart: each district with a grant, at its rise in weighted students (x) and its change as a
+// share of its formula funding (y); a $0-grant district doesn't move until its grant starts, so it's left out
+export function scatterPoints(rows, districts) {
+  return rows
+    .map((x, i) => ({ ...x, admr: districts[i].admr }))
+    .filter((x) => x.ode > 0)
+    .map((x) => ({ name: x.name, change: x.change, admr: x.admr, x: x.admw / x.ext - 1, y: x.change / x.odeTotal }));
+}
+
+// the chart's hover and tap note for one dot
+export const tipHtml = (p) =>
+  `<strong>${esc(p.name)}</strong><span>${signed(p.change)}, ${pct(p.y, 1)} of funding</span><span>Weighted students ${pct(p.x, 1)}</span>`;
+
+// the chart's scale steps, as shares; a value snaps up to the next one
+const STEPS = [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2];
+const snap = (v) => (v <= 0 ? 0 : (STEPS.find((s) => s >= v - 1e-12) ?? Math.ceil(v)));
+// the value at fraction f of the way through the sorted list (0 for an empty one)
+const share = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * (values.length - 1))] ?? 0;
+
+// "Who gains and loses" chart: a beeswarm. Each district with a grant sits along one axis at its change as a share of
+// its formula funding, sized by resident students; dots that would overlap stack up and down.
+// points: scatterPoints(); width: the box's width in px
+export function swarmSvg(points, boxWidth) {
+  const width = Math.max(boxWidth, 280); // a hidden box measures 0
+  const narrow = width < 500;
+  const [L, R, T] = [12, 12, 46];
+  // the scale snaps to a step, so it holds still while a weight changes a little, and fits 98% of districts: the
+  // few tiny ones beyond sit on the edge, outlined (their true figures show on hover)
+  const lim =
+    snap(
+      share(
+        points.map((p) => Math.abs(p.y)),
+        0.98,
+      ),
+    ) || 0.01;
+  const off = (p) => Math.abs(p.y) > lim;
+  const X = (v) => L + ((Math.min(Math.max(v, -lim), lim) + lim) / (2 * lim)) * (width - L - R);
+  const most = Math.max(1, ...points.map((p) => p.admr));
+  const moved = points.some((p) => Math.abs(p.change) >= 1);
+  // biggest first, each at the nearest free height above or below the middle; at current law, one row at zero.
+  // When many districts share a value the stack grows tall, so the dots shrink until it fits.
+  const tallest = narrow ? 80 : 110;
+  const lay = (size) => {
+    const placed = [];
+    for (const [p, i] of points.map((p, i) => [p, i]).sort(([a], [b]) => b.admr - a.admr)) {
+      const at = { p, i, cx: X(p.y), r: 2.5 + Math.sqrt(p.admr / most) * size, cy: 0 };
+      // each dot it could touch rules out a band of heights; take the free height nearest the middle
+      const bands = placed.flatMap((q) => {
+        const gap = q.r + at.r - 0.25 * Math.min(q.r, at.r);
+        const dx = Math.abs(q.cx - at.cx);
+        return dx < gap ? [[q.cy - Math.sqrt(gap ** 2 - dx ** 2), q.cy + Math.sqrt(gap ** 2 - dx ** 2)]] : [];
+      });
+      const free = (y) => bands.every(([lo, hi]) => y <= lo || y >= hi);
+      if (moved) at.cy = [0, ...bands.flat()].sort((a, b) => Math.abs(a) - Math.abs(b)).find(free) ?? 0;
+      placed.push(at);
+    }
+    return placed;
+  };
+  // 2.5px plus a part that grows with resident students, so even the smallest districts differ in size
+  let size = narrow ? 14 : 22;
+  let placed = lay(size);
+  // dots never overlap: a tall stack first shrinks the dots a little, then the plot grows; past twice its usual
+  // height the dots shrink further (to 2.5px at the least) before it grows again
+  const extent = () => Math.max(...placed.map((d) => Math.abs(d.cy) + d.r));
+  const shrink = (floor, limit) => {
+    while (size > floor && extent() > limit) {
+      size = Math.max(floor, size * 0.8);
+      placed = lay(size);
+    }
+  };
+  shrink(size * 0.6, tallest);
+  shrink(1, 1.5 * tallest);
+  // the plot keeps at least one height, so it doesn't jump while typing at ordinary weights
+  const half = Math.max(tallest, extent());
+  const [top, bottom] = [-half, half];
+  const mid = T - top + 6;
+  const base = mid + bottom + 8; // the axis line, under the lowest dot
+  const H = base + 40;
+  const fill = (p) => (p.change >= 1 ? "var(--blue)" : p.change <= -1 ? "#b35900" : "var(--muted)");
+  const short = (name) => esc(name.replace(/ (SD|School District).*$/, ""));
+  const line = (xa, ya, xb, yb, cls) =>
+    `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" class="${cls}"/>`;
+  const text = (x, y, s, anchor = "middle", cls = "") =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
+  const outside = points.filter(off).length;
+  let g = text(4, 12, "Change, % of funding", "start");
+  // a light line at every 1% (5% or 10% once lines would sit closer than 4px), so a wider scale reads as wider
+  const step = [0.01, 0.05, 0.1].find((v) => (v * (width - L - R)) / (2 * lim) >= 4) ?? 0.1;
+  for (let k = Math.ceil(-lim / step - 1e-9); k * step <= lim + 1e-9; k++)
+    g += line(X(k * step), T - 8, X(k * step), base, "minor");
+  for (const v of narrow ? [-lim, 0, lim] : [-lim, -lim / 2, 0, lim / 2, lim]) {
+    g += line(X(v), T - 8, X(v), base, v ? "grid" : "zero");
+    g += text(X(v), base + 16, pct(v, 1), v === -lim ? "start" : v === lim ? "end" : "middle");
+  }
+  if (outside)
+    g += text(
+      (L + width - R) / 2,
+      H - 4,
+      `${outside} dot${outside > 1 ? "s" : ""} off the scale${narrow ? "" : ", on the edge"}`,
+    );
+  if (!moved)
+    g += text(
+      L + 4,
+      T,
+      narrow ? "Current law: no change." : "Current law: no change. Change a weight above to move the dots.",
+      "start",
+    );
+  g += placed
+    .map(
+      (d) =>
+        `<circle cx="${d.cx.toFixed(1)}" cy="${(mid + d.cy).toFixed(1)}" r="${d.r.toFixed(1)}" fill="${fill(d.p)}"${off(d.p) ? ' class="out"' : ""} data-i="${d.i}"/>`,
+    )
+    .join("");
+  if (moved && placed.length) {
+    // highest and lowest in the top corners, clear of the dots; the biggest district under its dot on a wide screen
+    const hi = placed.reduce((a, b) => (b.p.y > a.p.y ? b : a));
+    const lo = placed.reduce((a, b) => (b.p.y < a.p.y ? b : a));
+    g += text(width - R, 30, `${short(hi.p.name)} ${pct(hi.p.y, 1)}`, "end", "lab");
+    g += text(L, 30, `${short(lo.p.name)} ${pct(lo.p.y, 1)}`, "start", "lab");
+    const big = placed[0];
+    if (!narrow) g += text(big.cx, mid + big.cy + big.r + 13, short(big.p.name), "middle", "lab");
+  }
+  const up = points.filter((p) => p.change >= 1).length;
+  const down = points.filter((p) => p.change <= -1).length;
+  const label = `One dot per district with a grant, placed by its change as a share of its funding: ${up} get more and ${down} get less.`;
+  return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+}

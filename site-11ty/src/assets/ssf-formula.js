@@ -74,7 +74,8 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   // Hold-harmless cost = what every district losing money loses
   const holdHarmless = sum(rows, (x) => Math.max(0, x.ode - x.grant));
 
-  // What the shares outside the table give up (negative: take more), so the districts' changes add up: their sum is
+  // What the shares outside the districts with a grant give up (negative: take more); formula-check.js uses them to
+  // check the page's sums. The districts' changes add up to
   // outsideTaken + zeroTaken, less any grant that stops at $0 and the baseline's rounding to ODE's printed grants
   //   outside students: their count × (ODE's funding ratio − the new one)
   const outsideTaken = outside * (odeRatio - fundingRatio);

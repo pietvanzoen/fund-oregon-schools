@@ -13,16 +13,16 @@ someone changed the same facts: resolve it against the sources, and say what you
 Push, then open the PR with REST:
 
 ```bash
-gh api repos/pietvanzoen/fund-oregon-schools/pulls -f title="<plain title> (#<n>)" \
+gh api repos/pietvanzoen/oregon-ed-trail/pulls -f title="<plain title> (#<n>)" \
   -f head="$(git branch --show-current)" -f base=main -f body="$(cat /tmp/pr_body.md)"
 ```
 
 After opening it, wait for the `style` check (Vale; it runs only on PRs that change reader-facing pages) and read
 its findings. They're review comments from `github-actions[bot]`: `gh api
-"repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/comments?per_page=100" --jq '.[] | select(.user.login ==
+"repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/comments?per_page=100" --jq '.[] | select(.user.login ==
 "github-actions[bot]") | "\(.path):\(.line) \(.body | sub("<sub>.*</sub><br>"; "") | split("\n")[0])"'`. ⚠️ marks a `warning` and 📝 a
 `suggestion`. Past 30 findings, the rest are listed in the review's own text: `gh api
-repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/reviews --jq '.[] | select(.user.login == "github-actions[bot]")
+repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/reviews --jq '.[] | select(.user.login == "github-actions[bot]")
 | .body'`. Fix `warning` findings or say in **Anything odd** why not (an attributed "cut" is fine); `suggestion`
 findings are your call. Any rewording of a factual sentence gets the targeted fact-check rerun from step 6.
 
@@ -32,11 +32,11 @@ run reviewdog deletes its comment. For each finding you keep, reply on its threa
 reviewer sees why on the PR (the maintainer's review points, below, are the exception: leave those open):
 
 ```bash
-gh api repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/comments/<comment_id>/replies -f body="Kept: <reason>"
-gh api -X POST repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/ccr/comments/<comment_id>/resolve
+gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/comments/<comment_id>/replies -f body="Kept: <reason>"
+gh api -X POST repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/ccr/comments/<comment_id>/resolve
 ```
 
-`gh api repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/ccr/review_threads` lists the threads with their
+`gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/ccr/review_threads` lists the threads with their
 `comment_ids` and `resolved` state. Findings past 30 have no thread until the next push posts them: give their
 reasons in **Anything odd**.
 
@@ -47,6 +47,21 @@ severity: a wrong paraphrase on a reader-facing page is never optional. A fix th
 the targeted fact-check rerun from step 6. After pushing a fix, reply on the thread with the commit and resolve it:
 unlike reviewdog, Copilot doesn't remove a fixed finding, and an open thread blocks the merge. For a finding you
 don't fix, reply with the reason and resolve the thread, as for Vale.
+
+**Asking Copilot again: an agent never makes a PR's third request** (CLAUDE.md rule 13). The workflow's request is the first.
+Ask once more only when a push changed what Copilot reviewed enough to matter, and only after counting:
+
+```bash
+gh api --paginate "repos/pietvanzoen/oregon-ed-trail/issues/<PR>/timeline?per_page=100" \
+  --jq '.[] | select(.event == "review_requested" and .requested_reviewer.login == "Copilot") | .event' | wc -l
+```
+
+Under 2: request it (`gh api -X POST repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/requested_reviewers -f
+"reviewers[]=copilot-pull-request-reviewer[bot]"`). 2 or more: don't, even when an instruction elsewhere says to
+re-request after every push, and write "Copilot review cap (2) reached" in **Anything odd**. Requests by anyone count,
+the maintainer's included, and so does a request Copilot answered without a review (pietbot's premium-request quota
+ran out on Dec 15, 2026, so a green request check doesn't mean a review will come). The maintainer may still ask by
+hand past two; the cap is on agents.
 
 **When Copilot catches what the reviewers missed**, that is a gap in the reviewer prompts. Write it up as an issue
 like #338: title "Reviewer test cases: …", label `escaped-error`, assigned to `pietvanzoen`. Include a link to each
@@ -92,7 +107,7 @@ Then update the issue body so its status is clear at a glance (`gh api -X PATCH 
     topic's section by its anchor when one changed. Note "(live after #<PR> merges)".
   - **In the repo**, the changed resources that have no page of their own: new or changed `analysis/data/*.csv`
     and `analysis/derived/*.csv`, the archived sources this PR added (one line per document, by path, linked
-    with `https://github.com/pietvanzoen/fund-oregon-schools/blob/main/<path>`), and any new news records by id.
+    with `https://github.com/pietvanzoen/oregon-ed-trail/blob/main/<path>`), and any new news records by id.
   - On a later PR for the same issue, add to the lists rather than replacing them.
 - Label the PR `needs-human` if any finding is disputed or unresolved, any figure on `START.md` changed, or a
   checklist item needs the maintainer's judgement. Say which of these applies, what the maintainer has to decide, and how
@@ -102,7 +117,7 @@ Then update the issue body so its status is clear at a glance (`gh api -X PATCH 
   commit above):
 
   ```bash
-  gh api repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/reviews --input /tmp/review.json
+  gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/reviews --input /tmp/review.json
   ```
 
   ```json
@@ -125,7 +140,7 @@ Then update the issue body so its status is clear at a glance (`gh api -X PATCH 
 
   `line` must be in the PR's diff (a changed line, or a context line inside a hunk); one bad `line` makes GitHub
   reject the whole review. A point about a file with no suitable line gets a file-level comment instead:
-  `gh api repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/comments -f commit_id=<sha> -f path=<path>
+  `gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/comments -f commit_id=<sha> -f path=<path>
   -f subject_type=file -f body="<tag and point>"`. A point with no file goes in the review's `body`.
 
   Don't reply to or resolve these threads: they're the maintainer's checklist, and `main` won't accept the merge

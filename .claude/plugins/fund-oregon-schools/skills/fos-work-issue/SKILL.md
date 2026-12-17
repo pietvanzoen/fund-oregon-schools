@@ -1,6 +1,6 @@
 ---
 name: fos-work-issue
-description: Work a research issue in the fund-oregon-schools repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
+description: Work a research issue in the oregon-ed-trail repo end to end — find and queue the documents, get them fetched on the issue branch, write the cited analysis, run the three independent reviewers, and open a PR for the maintainer to merge. Use when asked to "work on issue #N", "tackle the next issue", or by the scheduled run that picks up issues labelled `auto`.
 ---
 
 # Work a research issue
@@ -13,7 +13,7 @@ Follow `CLAUDE.md` and `.claude/rules/` throughout (citation formats, quote rule
 work and the review gate; where they differ, `CLAUDE.md` and the rules win.
 
 **Check before touching an issue.** Before changing any issue (labels, a comment, its body, closing it), look for
-an open PR that closes it (`gh api "repos/pietvanzoen/fund-oregon-schools/pulls?state=open"`, bodies containing
+an open PR that closes it (`gh api "repos/pietvanzoen/oregon-ed-trail/pulls?state=open"`, bodies containing
 `Closes #<n>`) and for a `claude/issue-<n>-*` branch (`git ls-remote --heads origin "claude/issue-<n>-*"`) other
 than your own. If either exists, another session owns the issue: leave it alone and say so in your report (a run
 once labelled #97 `needs-human` while another run's PR #108 for it was open).
@@ -21,7 +21,7 @@ once labelled #97 `needs-human` while another run's PR #108 for it was open).
 ## 0. Get access first
 
 Before any `git` or `gh` command, attach the repo with write access: call `add_repo` with owner `pietvanzoen`,
-repo `fund-oregon-schools`, access `push`, and clone where it tells you to. The repo is public, so a plain clone
+repo `oregon-ed-trail`, access `push`, and clone where it tells you to. The repo is public, so a plain clone
 works without this, but every `gh api` call and every push is then refused (HTTP 403, "GitHub access to this
 repository is not enabled for this session"). If there's no `add_repo` tool, check the GitHub connector can
 read the issue before going further; if neither works, stop and say so.
@@ -37,7 +37,7 @@ read the issue before going further; if neither works, stop and say so.
 - If nothing in the queue qualifies, stop: say so in one line and pick nothing. Never fall back to issues that
   aren't in the queue, and never edit the queue's order (only the maintainer does).
 - Mark it as yours before starting: add the `in progress` label
-  (`gh api repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels -f "labels[]=in progress"`). It stays on while
+  (`gh api repos/pietvanzoen/oregon-ed-trail/issues/<n>/labels -f "labels[]=in progress"`). It stays on while
   the PR is open; the issue closes on merge through `Closes #<n>`.
 - If most of its checklist needs a document that doesn't exist yet (the Governor's budget before Dec. 1, the next
   forecast, a session's adopted budget), don't start it: comment with the document and when it's expected, add a
@@ -47,7 +47,7 @@ read the issue before going further; if neither works, stop and say so.
   page behind a login for most of its checklist, or asks for a code change rather than research (that is
   `fos-work-enhancement`'s job, from the Enhancements queue). Add
   `needs-human`, remove `in progress`
-  (`gh api -X DELETE "repos/pietvanzoen/fund-oregon-schools/issues/<n>/labels/in%20progress"`) and pick nothing
+  (`gh api -X DELETE "repos/pietvanzoen/oregon-ed-trail/issues/<n>/labels/in%20progress"`) and pick nothing
   else in that run.
 
 **Check the scope before starting.** The issue must be finishable in one targeted PR: one question, or a
@@ -61,7 +61,7 @@ Moving items that need the maintainer or can't be done here into their own issue
 closes the issue. Follow-up issues you create follow the same one-PR scope.
 
 GitHub access: GraphQL isn't available from these sessions. Use `gh api` with REST routes
-(`repos/pietvanzoen/fund-oregon-schools/...`) or the GitHub connector tools.
+(`repos/pietvanzoen/oregon-ed-trail/...`) or the GitHub connector tools.
 
 ## 2. Get oriented
 

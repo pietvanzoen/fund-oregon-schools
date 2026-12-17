@@ -1,6 +1,6 @@
 ---
 name: fos-lead
-description: Triage a lead for the fund-oregon-schools archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, merges the ones that pass, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
+description: Triage a lead for the oregon-ed-trail archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, merges the ones that pass, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
 ---
 
 # Triage a lead
@@ -14,7 +14,7 @@ The maintainer is in the session. Ask them when a call is theirs; don't run this
 
 ## 0. Get the archive and orient
 
-Work in a clone of pietvanzoen/fund-oregon-schools on the latest `main` (`fos-research` step 0). Read `CLAUDE.md`, `.claude/rules/sources.md`,
+Work in a clone of pietvanzoen/oregon-ed-trail on the latest `main` (`fos-research` step 0). Read `CLAUDE.md`, `.claude/rules/sources.md`,
 `RESEARCH.md` (the model, the `next` checks, staying neutral) and `analysis/mechanisms.csv`.
 
 ## 1. List what the lead contains
@@ -49,7 +49,7 @@ who pointed at it (`CLAUDE.md` rule 7).
 ```bash
 git add sources/_queue.csv && git commit -m "sources: queue <n> document(s): <slug>"
 git -c push.negotiate=true push -u origin HEAD
-gh api repos/pietvanzoen/fund-oregon-schools/pulls -f title="Sources: <plain description>" \
+gh api repos/pietvanzoen/oregon-ed-trail/pulls -f title="Sources: <plain description>" \
   -f head="$(git branch --show-current)" -f base=main -f body="Vetting in progress."
 ```
 
@@ -94,11 +94,11 @@ Merge only when every document in the PR is a pass (by you, or by the maintainer
 1. Update the PR body: for each document, its path, what it is in one line, `Topic:`, the verdict and reason; then
    the dropped ones with their reasons; then one or two lines on what was left unchecked.
 2. Check the PR touches nothing outside `sources/`
-   (`gh api repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/files --jq '.[].filename'`). If it does, stop and ask.
+   (`gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/files --jq '.[].filename'`). If it does, stop and ask.
 3. Wait for `check` and `build` to pass, remove `needs-judgement` if you added it, then squash-merge:
 
 ```bash
-gh api -X PUT repos/pietvanzoen/fund-oregon-schools/pulls/<PR>/merge -f merge_method=squash
+gh api -X PUT repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/merge -f merge_method=squash
 ```
 
 The fetch on `main` that follows finds every row already archived and commits nothing. If the merge is refused,
@@ -106,7 +106,7 @@ tell the maintainer and leave the PR open.
 
 ## 5. Draft the issues
 
-Search open issues first (`gh api "search/issues?q=repo:pietvanzoen/fund-oregon-schools+is:issue+is:open+<terms>"`)
+Search open issues first (`gh api "search/issues?q=repo:pietvanzoen/oregon-ed-trail+is:issue+is:open+<terms>"`)
 and add to an existing issue rather than opening a duplicate.
 
 - **Document not out yet**: title says what to archive and analyse; body has `Waits for: <document>, expected <date>`

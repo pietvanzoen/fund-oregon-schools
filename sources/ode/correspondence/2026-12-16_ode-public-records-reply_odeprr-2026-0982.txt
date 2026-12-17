@@ -1,0 +1,78 @@
+From: ODE Public Records Request <ODE.PublicRecordsRequest@ode.oregon.gov>
+Cc: ODE Public Records Request <ODE.PublicRecordsRequest@ode.oregon.gov>
+Subject: ODE Public Records Request #ODEPRR-2026-0982
+Date: Wednesday, 16 December 2026 11:38
+Attachment: Poverty data for ODEPRR_2026_0982 as of 12.14.26.xlsx
+
+Hello,
+
+In accordance with ORS 192.329(2), this is to complete our response to your public records request for the following records:
+
+"Hello,
+I'm a parent in Portland researching how the State School Fund formula shares money between districts. I'd like to request the following public records under ORS 192.
+
+1. Direct certification. For each school district, for each school year from 2018-19 through 2025-26: the number of enrolled students, the number of directly certified students, and the direct certification rate as ODE uses it in its own reporting. District level is what I need; school level would be welcome if ODE keeps it the same way.
+2. Direct certification compared with SAIPE. The district-level comparison of direct certification and the SAIPE poverty count used in the State School Fund that ODE prepared for the Governor's Racial Justice Council Education Committee meeting of December 10, 2025. The published slides show a top-10 table ("What if we use Direct Certification for weighting?"); I'm asking for the full table behind it, for all districts.
+3. Local revenue before the cap. For the 2026-27 State School Fund estimates of November 16, 2026, each district's local revenue counted under ORS 327.011 before it is limited to the district's formula revenue, by revenue line if ODE keeps it that way. Most important are the five districts with a $0 grant (Jewell SD 8, Arlington SD 3, Malheur County SD 51, Neah-Kah-Nie SD 56 and Nestucca Valley SD 101J), but all districts would be welcome.
+4. The 2.0 combined-weight cap. For 2025-26 and 2026-27, by district if available and otherwise statewide: the number of students whose extra weight was limited by the 2.0 cap in ORS 327.013(1)(c)(C), and the total ADMw removed by it.
+
+Existing spreadsheets or CSV exports are ideal. I'm asking only for district totals, not records about individual students."
+
+We have addressed each prompt of this request below:
+
+1. Direct certification. For each school district, for each school year from 2018-19 through 2025-26: the number of enrolled students, the number of directly certified students, and the direct certification rate as ODE uses it in its own reporting. District level is what I need; school level would be welcome if ODE keeps it the same way.
+   * State, district and school-level data can be found by clicking on the Student Data button on the page referenced in the prior link or clicking here <https://www.oregon.gov/ode/transparency/Pages/default.aspx#Student> and scrolling to the Enrollment and Demographics section.
+      * Click on the plus sign, which will expand a list of data sets where the items of interest will be Spring Membership for years after 2023. That is the first-year Students Experiencing Poverty (SEP) data, which is the State Board of Education’s definition and uses Direct Certification data, became available. Definitions for what is included in SEP data can be found here <https://www.oregon.gov/ode/schools-and-districts/reportcards/reportcards/Documents/aag_studentgroups.pdf>.
+      * Once the Spring Membership data document is open, scroll to the right in either the State-level, Districts, or Schools tabs to find the SEP data.
+2. Direct certification compared with SAIPE. The district-level comparison of direct certification and the SAIPE poverty count used in the State School Fund that ODE prepared for the Governor's Racial Justice Council Education Committee meeting of December 10, 2025. The published slides show a top-10 table ("What if we use Direct Certification for weighting?"); I'm asking for the full table behind it, for all districts.
+   * We have records relating to the State School Fund, which uses the federal Small Area Income Poverty Estimate (SAIPE) data. Here is a list of what is included with SAIPE:
+      * SAIPE modeling combines survey data, administrative records, and population estimates from federal agencies to produce annual income and poverty estimates for states, counties, and school districts. [1 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>, 2 <https://eduspend.org/atlas/datasets/saipe>, 3 <https://www.irp.wisc.edu/resources/what-are-good-sources-of-demographic-and-socioeconomic-information-for-states-counties-and-cities-2/>]
+   * Survey & Census Sources
+      * American Community Survey (ACS): Provides single-year income and poverty survey estimates used as direct inputs and benchmarks in the models.
+      * Current Population Survey Annual Social and Economic Supplement (CPS ASEC): Supplies additional income and poverty survey estimates.
+      * Decennial Census: Offers baseline household survey and demographic data. [1 <https://www.ncbi.nlm.nih.gov/books/NBK539670/>, 2 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>, 3 <https://www.irp.wisc.edu/resources/what-are-good-sources-of-demographic-and-socioeconomic-information-for-states-counties-and-cities-2/>]
+   * Administrative & Program Records
+      * Federal Income Tax Returns (IRS / Statistics of Income): Provides Form-1040 variables—such as exemption counts (total, poor, age, child, and under-65) and mean/median adjusted gross income (AGI)—excluding zero-exemption and estate returns. [1 <https://www.census.gov/data/datasets/time-series/demo/saipe/model-tables.html>, 2 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>]
+      * Supplemental Nutrition Assistance Program (SNAP): Supplies recipient counts (monthly for states; July counts raked to state averages for counties and D.C.). [1 <https://www.census.gov/data/datasets/time-series/demo/saipe/model-tables.html>, 2 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>]
+      * Supplemental Security Income (SSI): Provides benefit recipient estimates used as model covariates. [1 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>, 2 <https://www.ncbi.nlm.nih.gov/books/NBK539670/>]
+      * Bureau of Economic Analysis (BEA): Contributes personal income estimates. [1 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>]
+   * Population & Universe Data
+      * U.S. Census Bureau Population Estimates Program (PEP): Provides population estimates and denominators used for poverty rates and geographic alignment. [1 <https://www.ers.usda.gov/data-products/county-level-data-sets/documentation>, 2 <https://www.census.gov/programs-surveys/saipe/guidance/model-input-data.html>, 3 <https://www.irp.wisc.edu/resources/what-are-good-sources-of-demographic-and-socioeconomic-information-for-states-counties-and-cities-2/>]
+      * Poverty Universe Data: Tracks persons with determinable poverty status (which differs from total population estimates and is unadjusted for subsequent updates). [1 <https://www.census.gov/data/datasets/time-series/demo/saipe/model-tables.html>]
+   * Of interest, SAIPE uses the 100% Federal Poverty Level definition, where the SEP data uses a higher rate, which is at lease 130%+, hence the reason SEP counts are higher. How we translate SAIPE data into the State School Fund, which accounts for all school-age children in a school district, can be found in 581-023-0102 <https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=145518>.
+   * Here is a link to the Poverty Transparency reporting for the State School Fund <https://www.oregon.gov/ode/schools-and-districts/grants/Pages/K-12-School-Funding-Information.aspx>.
+      * Scroll to the “Poverty Transparency Reports” section and click on the plus sign
+   * The requestor can click on any of the links of interest to review the data
+   * Attached is a snapshot of the data, where you will see the ebb and flow of funding for all districts statewide and not just the ten districts referenced in the PowerPoint presentation.
+3. Local revenue before the cap. For the 2026-27 State School Fund estimates of November 16, 2026, each district's local revenue counted under ORS 327.011 before it is limited to the district's formula revenue, by revenue line if ODE keeps it that way. Most important are the five districts with a $0 grant (Jewell SD 8, Arlington SD 3, Malheur County SD 51, Neah-Kah-Nie SD 56 and Nestucca Valley SD 101J), but all districts would be welcome.
+   * The requested records can be found on our website here <https://www.oregon.gov/ode/schools-and-districts/grants/Pages/School-District-and-ESD-payment-Statements.aspx>. This is the State School Fund estimates.
+      * Scroll to the section labeled “SSF School District Estimates” and click on the plus sign to expand the list
+      * Scroll to the year of interest and click on the links with “District Estimates” in the title
+      * Scroll to the district of interest, or use Cntrl + F to search, where for example Jewell SD is on page 22 of 198
+      * In the upper-left section of the estimate includes the Local Revenue data, which identifies Property Taxes, Common School Fund, County School Fund, etc. The “Excess Local Revenue” (the amount that isn’t included in the SSF Formula) is identified in the line item labeled “Revenue Adjustments”
+      * If you total the Revenue Adjustments amounts for the districts that have Excess Local Revenue and add that to the “District Local Revenue” line item in the Assumptions page (page 1), this will be the total amount of unadjusted Local Revenue statewide.
+4. The 2.0 combined-weight cap. For 2025-26 and 2026-27, by district if available and otherwise statewide: the number of students whose extra weight was limited by the 2.0 cap in ORS 327.013(1)(c)(C), and the total ADMw removed by it.
+   * We do not possess these records. There aren’t any students that exceed this cap, as it is not mathematically possible based on current weights and definitions.
+
+This request is now closed.
+
+Thank you,
+
+ODE Public Records Team
+Office of the Director
+
+----------------------------------------------------------------------
+
+From: ODE Public Records Request <ODE.PublicRecordsRequest@ode.oregon.gov>
+Cc: ODE Public Records Request <ODE.PublicRecordsRequest@ode.oregon.gov>
+Subject: Re: ODE Public Records Request #ODEPRR-2026-0982
+Date: Wednesday, 16 December 2026 14:18
+
+Hello,
+
+Linked here via OneDrive [link left out], you will find the full version of the excel sheet for prompt #2.
+
+Thank you,
+
+ODE Public Records Team
+Office of the Director

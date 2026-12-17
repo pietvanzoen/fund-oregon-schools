@@ -33,7 +33,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import MANIFEST, MEDIA, SOURCES, manifest_by_path, read_queue
 
-UA = "Mozilla/5.0 (compatible; fund-oregon-schools-archiver; +https://github.com/pietvanzoen/fund-oregon-schools)"
+UA = "Mozilla/5.0 (compatible; oregon-ed-trail-archiver; +https://github.com/pietvanzoen/oregon-ed-trail)"
 VERSIONS_LOG = os.path.join(SOURCES, "_versions_log.csv")
 
 

@@ -1,6 +1,6 @@
 ---
 name: fos-work-enhancement
-description: Work an enhancement issue in the fund-oregon-schools repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
+description: Work an enhancement issue in the oregon-ed-trail repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
 ---
 
 # Work an enhancement issue

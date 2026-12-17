@@ -56,3 +56,8 @@ These apply to every session. The rest are in `.claude/rules/` (above).
 9\. Run `make check` before committing analysis changes (`make` lists every command), and after changing data or a
    derive script, run `make derive` and commit `analysis/derived/`. CI runs the check, reruns the scripts and
    fails if `analysis/derived/` changes.
+13\. **Copilot review: agents never make a PR's third request.** Count every request on the PR, whoever made it.
+   The `copilot-review` workflow makes the first. Before asking again (for example after pushing fixes), count the
+   PR timeline's Copilot `review_requested` events and stop at two; see `fos-work-issue` `steps/pr.md`
+   ("Asking Copilot again"). Only the maintainer, by hand, asks past two. Each request spends one of pietbot's
+   Copilot premium requests.

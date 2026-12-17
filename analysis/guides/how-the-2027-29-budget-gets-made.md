@@ -19,6 +19,8 @@ between the Governor's proposal (step 2) and the 2027 session (step 3)
 forecast to the money districts receive, in five steps, and says who acts at each one and by when. The Governor's proposed
 amount is on [The Governor's recommended budget for 2027-29](topics/grb-2027-29.md).
 
+<!-- site: visual budget-calendar-2027 -->
+
 ## 1. Revenue forecasts set what there is to spend {#revenue-forecasts}
 
 The Department of Administrative Services' Office of Economic Analysis forecasts state revenue every three months
