@@ -15,8 +15,7 @@ export const LAW_CAP = 0.11;
 //   child: the child count before the cap; capped: ODE's count, the child count up to 11% of ADMr; sped: capped plus
 //   the students ODE approved above 11%
 //   counted = the larger of ODE's count and the child count up to the new cap, so approved students count toward it
-// A capped count below the child count is 11% of ADMr (four 2025-26 counts aren't exactly), so the new cap is that ×
-// cap ÷ 11%, rounded to hundredths as ODE rounds
+// A capped count below the child count is 11% of ADMr (four 2025-26 aren't exactly): scale it, to hundredths as ODE does
 // shortcut: approved students counting toward a higher cap, not on top of it, is our reading (ODE prints one fixed
 // 2024-25 amount for both years); revisit if ODE or a bill says how waivers work at another cap
 export function spedCount(child, capped, sped, cap) {
@@ -104,8 +103,7 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   // outsideTaken + zeroTaken, less any grant that stops at $0 and the baseline's rounding to ODE's printed grants
   //   outside students: their count × (ODE's funding ratio − the new one)
   const outsideTaken = outside * (odeRatio - fundingRatio);
-  //   $0-grant districts: the change in their formula amount (General Purpose Grant), less any grant they now get;
-  //   the rest is what their local taxes cover
+  //   $0-grant districts: their new grants less their formula change; local taxes cover the rest
   const zero = (value) => sum(districts, (d, i) => (d.ssf > 0 ? 0 : value(d, rows[i])));
   const zeroFormula = zero((d, x) => d.target * (x.admw * fundingRatio - d.ext * odeRatio));
   const zeroGrants = zero((_d, x) => x.grant);

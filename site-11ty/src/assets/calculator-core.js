@@ -112,8 +112,7 @@ export function outsideRow({ outside, ratio }, odeRatio) {
   };
 }
 
-// under the table: what its changes add up to, which is the change in the $0-grant districts' formula amounts less
-// any grants they now get (calculate()'s zeroFormula and zeroGrants)
+// under the table: what its changes add up to, the $0-grant districts' formula change less their new grants
 // shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js
 export function sumNote(rows, { zeroFormula, zeroGrants }) {
   const total = rows.reduce((t, x) => t + x.change, 0);
@@ -233,10 +232,15 @@ export const studentCounts = (districts, keys, cap = LAW_CAP) =>
     ]),
   );
 
-// The cap paragraph's other reading: students a cap adds to the 2026-27 count statewide if the students the
-// department approved above 11% count on top of it rather than toward it
+// Students a cap adds in 2026-27 if approved students count on top of it, not toward it (the cap paragraph)
 export const onTopAdded = (districts, cap) =>
-  sum(districts, ({ iep: { cur } }) => spedCount(cur.child, cur.capped, cur.capped, cap) - cur.capped);
+  sum(districts, ({ iep: { cur }, counts }) => {
+    const sped = counts.cur.sped;
+    const counted = spedCount(cur.child, cur.capped, cur.capped, cap) + sped - cur.capped;
+    return Math.max(sped, Math.min(cur.child, counted)) - sped;
+  });
+// Two years of added students at the 2026-27 amount per weighted student, $4,500 times the funding ratio
+export const capCost = (added, ratio) => added * 4500 * ratio * 2;
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 export function capNote(districts, cap) {

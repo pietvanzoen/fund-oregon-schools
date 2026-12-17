@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  capCost,
   capNote,
   capValue,
   countText,
@@ -456,6 +457,12 @@ describe("sumNote", () => {
       sumNote([{ change: 80 }, { change: -30 }], { zeroFormula: -50, zeroGrants: 0 }),
       "The changes add up to +$50. The districts with a $0 grant get $50 less under the formula, but a grant can't fall below $0, so the state's grants add up to $50 more and the formula's total stays the same.",
     ));
+  it("splits a fall when a $0-grant district still starts to get a grant", () =>
+    // one's formula amount falls 300, another's rises 100 and it gets a 100 grant: -200 in all, so local covers 300 less and the changes add up to +300
+    assert.equal(
+      sumNote([{ change: 400 }, { change: -100 }], { zeroFormula: -200, zeroGrants: 100 }),
+      "The changes add up to +$300. The districts with a $0 grant get $200 less under the formula in all, and $100 in new state grants, so their own local taxes cover $300 less and the formula's total stays the same.",
+    ));
   it("says only $0 when they add up", () =>
     assert.equal(
       sumNote([{ change: 0.2 }, { change: -0.1 }], { zeroFormula: 0, zeroGrants: 0 }),
@@ -473,6 +480,12 @@ describe("onTopAdded", () => {
   it("adds the students a cap counts, with the approved ones on top", () =>
     assert.equal(onTopAdded(districts, 0.2), 9));
   it("counts toward the cap in capNote: 20 in all, 7 more", () => assert.equal(capNote(districts, 0.2).added, 7));
+  it("never counts past the child count", () =>
+    // no cap: A's 30 children plus 2 approved would be 32, so it stops at 30, 17 more; B stays at 5
+    assert.equal(onTopAdded(districts, Infinity), 17));
+  it("costs the added students for two years at $4,500 times the ratio", () =>
+    // 7 x 4,500 x 2.5 x 2 = 157,500
+    assert.equal(capCost(7, 2.5), 157500));
 });
 
 describe("weightChips", () => {
