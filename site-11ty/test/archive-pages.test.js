@@ -10,10 +10,13 @@ const base = {
   srcInfo: {},
   news: {},
   derived: {},
-  dataRows: {},
-  // the numbers page shows two charts; empty bars are the smallest thing visualHtml draws
+  dataRows: { "data/x/1": { id: "1", value: "1", unit: "$M", source: "" } },
+  // the numbers page shows two charts; one bar is the smallest thing visualHtml draws
   visuals: Object.fromEntries(
-    ["funding-2027-29", "ssf-history"].map((id) => [id, { id, kind: "bars", title: id, column: "value", bars: [] }]),
+    ["funding-2027-29", "ssf-history"].map((id) => [
+      id,
+      { id, kind: "bars", title: id, column: "value", bars: [{ label: "A", ref: "data/x/1" }] },
+    ]),
   ),
   FILE_ENTITY: {},
   termRes: [],
@@ -304,6 +307,11 @@ describe("home", () => {
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
   });
+  it("keeps the end month of a range across months", () =>
+    assert.match(
+      buildHome(ctx(rows(["2027-01-30 to 02-02", "Session"]))).html,
+      /<strong>Jan\. 30-Feb\. 2, 2027:<\/strong>/,
+    ));
   it("leaves Coming up out when every row is past", () =>
     assert.ok(!buildHome(ctx(rows(["2026-12-10", "Past"]))).html.includes("Coming up")));
   const guide = {

@@ -2,18 +2,18 @@
 // The bars visual.
 
 import { esc } from "../../../assets/html.js";
-import { barMoney, money } from "../format.js";
+import { barMoney, money, niceScale } from "../format.js";
 import { barRow, fill, notesBlock, rowOf, vizLinks } from "./rows.js";
 
 // Bars as a table drawn with our own CSS, from $0 (adr/20261202-2144-simpler-bar-charts.md). Each label says what kind of
 // figure its bar is, so colour is never the only cue. Under it, one section is both the notes and the text version:
 // each bar's label, value and note (a stacked bar's parts are listed under it), then the chart's notes; collapsed where the chart is embedded, open on its own page.
 export function barsHtml(ctx, v, here) {
-  const max = Math.max(...v.bars.map((b) => Number(barRow(ctx, v, b).value)));
-  // gridlines: a step of 1, 2 or 5 times a power of ten, at most nine lines, the scale ending on one
-  const mag = 10 ** Math.floor(Math.log10(max / 9));
-  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 9);
-  const top = Math.ceil(max / step) * step;
+  const { step, top } = niceScale(
+    v.bars.map((b) => Number(barRow(ctx, v, b).value)),
+    9,
+    `analysis/visuals/${v.id}.json`,
+  );
   const sw = (style) => `<span class="viz-swatch viz-swatch--${style}" aria-hidden="true"></span>`;
   const row = (b) => {
     const r = barRow(ctx, v, b);

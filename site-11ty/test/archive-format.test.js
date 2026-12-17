@@ -7,17 +7,21 @@ import {
   barMoney,
   clip,
   money,
+  niceScale,
   plain,
   plainNum,
   slug,
   termSlug,
   thousands,
+  todayIn,
 } from "../src/_includes/archive/format.js";
 
 describe("dates in AP style", () => {
   it("abbreviates long months and keeps short ones", () => {
     assert.equal(apDate("2026-09-05"), "Sept. 5, 2026");
     assert.equal(apDate("2026-03-02", "04"), "March 2-4, 2026");
+    assert.equal(apDate("2026-03-02", "03-04"), "March 2-4, 2026");
+    assert.equal(apDate("2026-08-30", "09-02"), "Aug. 30-Sept. 2, 2026");
   });
   it("spells out a month on its own", () => assert.equal(apMonth("2026-08-15"), "August 2026"));
 });
@@ -49,4 +53,37 @@ describe("numbers", () => {
     assert.equal(barMoney({ value: "999999", unit: "$" }), "$999,999");
   });
   it("keeps a value's own decimals", () => assert.equal(plainNum("1234.50"), "1,234.50"));
+  it("puts thousands separators in millions on a bar", () =>
+    assert.equal(barMoney({ value: "1500000000", unit: "$" }), "$1,500.0 million"));
+  it("writes a negative figure with a minus sign before the $", () => {
+    assert.equal(money({ value: "-2.5", unit: "$M" }), "−$2.5 million");
+    assert.equal(barMoney({ value: "-2500000", unit: "$" }), "−$2.5 million");
+    assert.equal(money({ value: "-2.5", unit: "%" }), "−2.5%");
+  });
+});
+
+describe("niceScale", () => {
+  // a step of 1, 2 or 5 times a power of ten, at most `lines` steps, the scale ending on a step
+  it("picks the smallest round step that fits", () => {
+    // 9 lines over 870: 870 / 9 = 96.7, so a step of 100 and a top of 900
+    assert.deepEqual(niceScale([870, 10], 9, "x"), { step: 100, top: 900 });
+    // 5 lines over 31: 6.2, so a step of 10 and a top of 40
+    assert.deepEqual(niceScale([31], 5, "x"), { step: 10, top: 40 });
+  });
+  it("keeps a tiny step a round number", () =>
+    // 9 lines over 0.0004: 0.0000444, so a step of 0.00005 and a top of 0.0004 (8 steps)
+    assert.deepEqual(niceScale([0.0004], 9, "x"), { step: 0.00005, top: 0.0004 }));
+  it("throws, naming the visual, on no data, all zeros or a negative value", () => {
+    assert.throws(() => niceScale([], 9, "analysis/visuals/v.json"), /v\.json: no value above 0 to scale/);
+    assert.throws(() => niceScale([0, 0], 9, "analysis/visuals/v.json"), /v\.json: no value above 0 to scale/);
+    assert.throws(() => niceScale([5, -1], 9, "analysis/visuals/v.json"), /v\.json: -1 is below 0/);
+  });
+});
+
+describe("todayIn", () => {
+  it("takes the date in Pacific time, not UTC", () => {
+    // 1 a.m. UTC on Dec. 18 is 5 p.m. on Dec. 17 in Portland
+    assert.equal(todayIn(new Date("2026-12-18T01:00:00Z")), "2026-12-17");
+    assert.equal(todayIn(new Date("2026-12-18T09:00:00Z")), "2026-12-18");
+  });
 });
