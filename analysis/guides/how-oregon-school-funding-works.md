@@ -32,6 +32,8 @@ state's main budget account, along with Lottery Funds, marijuana tax revenue and
 The cash flow diagram below draws that money to scale: state and local money into the formula, and Corporate
 Activity Tax revenue through the Fund for Student Success to its accounts
 [SRC:legislature/olis/2025I1/310959_jpea-adequacy-report.pdf p.22] [SRC:legislature/olis/2026R1/315811_sb5703-revenue-allocations.pdf p.8] [SRC:fiscal/oea/2026-12_forecast.pdf p.75].
+Beside them it shows the federal grants budgeted through the Department of Education
+[SRC:legislature/bills/2025R1_SB5515_budget-report.pdf p.6].
 
 <!-- site: visual school-money-2025-27 -->
 

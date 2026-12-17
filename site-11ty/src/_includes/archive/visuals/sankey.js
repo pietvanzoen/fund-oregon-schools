@@ -19,7 +19,7 @@ export function sankeyHtml(ctx, v, here) {
     RW = 220, // room for the last column's labels
     NW = 12,
     GAP = 40, // between nodes in a column: two label lines fit
-    PLOT = 440,
+    PLOT = 480,
     TOP = 44, // room for a label above a node at the top
     MIN = 1; // a band too thin to see is drawn this wide
   const links = v.links.map((l) => ({ ...l, n: Number(rowOf(ctx, v, l.ref).value) }));
@@ -63,7 +63,7 @@ export function sankeyHtml(ctx, v, here) {
   }
   const H = Math.max(...nodes.map((x) => x.y + x.h)) + TOP + 16;
   const r = (x) => +x.toFixed(2);
-  // A band takes the colour of the stream its source node is in (`streams`, in order: sk-s1 to sk-s4); the key names
+  // A band takes the colour of the stream its source node is in (`streams`, in order: sk-s1 to sk-s5); the key names
   // each colour, and the labels and text version name every source, so colour is a second cue
   const streams = v.streams || [];
   const sCls = (id) => {

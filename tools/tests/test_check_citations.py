@@ -417,7 +417,7 @@ class CheckCitations(ArchiveTest):
         visual({k: x for k, x in dict(ok, id="no-links").items() if k != "links"})
         out = self.run_tool("check_citations.py").stdout
         assert out.count("ERROR") == 14, out
-        assert "bad-sankey.json: sankey streams need an id and a label each, at most four" in out, out
+        assert "bad-sankey.json: sankey streams need an id and a label each, at most five" in out, out
         assert "bad-sankey.json: node y: stream 'nope' isn't in `streams`" in out, out
         assert "bad-sankey.json: node 'Y 2': a label types a number" in out, out
         assert "bad-sankey.json: link z -> a: a link goes to a later column" in out, out

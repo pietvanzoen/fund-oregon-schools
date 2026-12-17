@@ -85,7 +85,7 @@ dated list (tentative and expected items get a dashed left edge).
 Sankey (`.sk-*`, `kind: sankey`; `adr/20261216-2324-sankey-visuals.md`): Deep blue 12px nodes, bands in Deep blue at 28%
 opacity, widths to one scale with a 1px minimum; 14px labels (600) with the amount (400) under them, on a Ground halo.
 With `streams`, each band takes its source node's stream colour at 38% opacity, in order Deep blue, `#7a3f9d`,
-`#8a5a00` and Muted (no green or red), and a key above the plot names them; the labels and the text version name every
+`#8a5a00`, `#c05600` and Muted (no green or red), and a key above the plot names them; the labels and the text version name every
 source, so colour is a second cue.
 
 ## Link-preview cards
