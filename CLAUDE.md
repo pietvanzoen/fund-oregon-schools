@@ -62,7 +62,6 @@ These apply to every session. The rest are in `.claude/rules/` (above).
    ("Asking Copilot again"). Only the maintainer, by hand, asks past two. Each request spends one of pietbot's
    Copilot premium requests.
 14\. **Every PR that changes code gets two independent code reviewers before it opens**, whatever skill or thread
-   made it: Claude Code's built-in `/code-review` for bugs and the repo's `reviewers/code.md` prompt for this
-   repo's rules (functional core and imperative shell, tests, reach, size). Code means `tools/`, `site-11ty/`
-   (not its `.md` files), `.github/workflows/`, `Makefile`, `ruff.toml`, `.gitattributes` and `setup/`. How:
-   `fos-work-enhancement` step 5. Copilot, when its quota allows, is an extra pass, not the review.
+   made it. Code means `tools/`, `site-11ty/` (not its `.md` files), `.github/workflows/`, `Makefile`, `ruff.toml`,
+   `.gitattributes` and `setup/`. How: `fos-work-enhancement` step 5. Copilot, when its quota allows, is an extra
+   pass, not the review.

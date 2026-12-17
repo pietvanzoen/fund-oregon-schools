@@ -3,6 +3,10 @@ paths:
   - "tools/**"
   - "site-11ty/**"
   - ".github/**"
+  - "Makefile"
+  - "ruff.toml"
+  - ".gitattributes"
+  - "setup/**"
 ---
 # Rules for code: `tools/`, workflows, site build (moved from CLAUDE.md)
 
@@ -22,13 +26,13 @@ Least new code that fully does the job; adapted from the ponytail rules
   Standard-library modules are fine, `unittest` included.
 - **No unrequested extras:** no abstractions, wrappers, options, config or "for later" code. Deleting beats adding.
   Prefer extending an existing script over a new one.
-- **Functional core, imperative shell:** logic (parsing, money and count arithmetic, decisions, text built from
-  data) goes in functions that take data and return data. Everything that touches the outside world (files, the
+- **Functional core, imperative shell:** new or changed logic (parsing, money and count arithmetic, decisions, text
+  built from data) goes in functions that take data and return data. What touches the outside world (files, the
   network, `git`, the clock, environment variables, `argv`, stdout, the DOM, `localStorage`) goes in a thin shell
-  that reads, calls the core and writes: a tool's `main()`, the site build's `load.js`, a page script such as
-  `calculator.js` over `calculator-core.js`. Tests target the core; the shell stays too thin to need one. When a
-  change adds logic to a shell, move it into the core first. Why: `adr/20261210-0004-node-tests-for-site-functional-cores.md`,
-  `adr/20261212-2130-site-build-functional-core.md`.
+  that reads, calls the core and writes. Shells: a tool's `main()` and the small I/O helpers it calls (as in
+  `next_issue.py`), the site build's `load.js` and `eleventy.config.js`, and page scripts such as `calculator.js`.
+  Tests target the core. Older code that mixes the two (`check_citations.py`, some sums in `calculator.js`) moves
+  when a change touches that logic, not before. Why: `adr/20261217-1430-functional-core-for-all-code.md`.
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
@@ -48,7 +52,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
-  shell is `load.js`, the only module that reads files, runs `git` or reads the clock; the build's modules are tested
+  shell is `load.js`, the only build module that reads files, runs `git` or reads the clock (`eleventy.config.js` checks the built site); the build's modules are tested
   (`adr/20261212-2130-site-build-functional-core.md`). The rest of the site is covered by CI's site build (`cd site-11ty && npm ci &&
   npx eleventy`), failing on a broken internal link, an unknown `[[id]]` or an indexable page with no meta
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.

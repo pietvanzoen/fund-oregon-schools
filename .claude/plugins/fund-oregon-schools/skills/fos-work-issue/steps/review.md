@@ -18,19 +18,19 @@ Reviewers:
 - `clarity.md` — how the changed reader-facing text reads: paraphrase test against the source, weight and tense,
   scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`)
 
-If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), start the two code
-reviewers from `fos-work-enhancement` step 5 in the same round, and handle their findings the same way.
+If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), also run the two code
+reviewers from `fos-work-enhancement` step 5 in round 1, and handle and rerun them as that step says.
 
 If you can't start fresh agents, don't skip the review and don't review your own work in their place.
 - **You're a background worker another session started** (background workers can't start agents): open the PR
   with "Reviewers pending: run by the session that started this one" at the top of its Review section, don't add
   `needs-human` for that alone, and put the branch, issue number and base commit in your final report. That
-  session fills in the reviewer prompts as above, runs the three reviewers on your branch, handles the findings
+  session fills in the reviewer prompts as above, runs all the reviewers on your branch, handles the findings
   as below and updates the PR. So a session that hands an issue to a background worker plans to run its reviewers.
 - **No session started you** (a scheduled run without the tool): say "reviewers not run" at the top of the
   Review section and add `needs-human`.
 
-The PR doesn't merge until all three reviews have run.
+The PR doesn't merge until all the reviews have run.
 
 They report only. For each finding:
 
@@ -55,7 +55,7 @@ They report only. For each finding:
 
 ## The reviewers' smoke test
 
-The three reviewers have a smoke test: a fictional source and topic pages with planted errors and clean controls,
+The three research reviewers (fact-check, consistency-fairness, clarity) have a smoke test: a fictional source and topic pages with planted errors and clean controls,
 scored against an answer key. It lives in the maintainer's Claude Project "Oregon Ed Trail", under
 `claude/reviewer-smoke-test/`, not in this repo, because the reviewers read the repo. Rerun it after any change to
 the reviewer prompts, the rules they check against (`.claude/rules/`, `STYLE.md`) or the model they run on. Its

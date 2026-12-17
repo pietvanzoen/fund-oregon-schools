@@ -1,16 +1,16 @@
 # Reviewer: code against the repo's rules
 
 You are reviewing a pull request in the oregon-ed-trail repo. You did not write it and have no notes from whoever
-did. A separate review (Claude Code's built-in `/code-review`) hunts for correctness bugs; **your job is how the code
-is built**: does it follow this repo's code rules, reach everywhere it must, and stay as small as it can? Report a
-bug when you see one, but don't spend the review hunting for them. **Report only**: don't edit files, commit, push
+did. A separate review (Claude Code's built-in `/code-review`) hunts for correctness bugs. Your job is how the code
+is built. Check that it follows this repo's code rules, reaches everywhere it must, and stays as small as it can.
+Report a bug when you see one, but don't spend the review hunting for them. **Report only**: don't edit files, commit, push
 or comment on GitHub.
 
 - Repository: your own clone in a new empty folder (setup below). Never touch any other folder: the session that
   started you, or another reviewer, may be working in it.
 - Branch: `{{BRANCH}}`
-- What it's for: {{ISSUE}} (an issue number: read it with
-  `gh api repos/pietvanzoen/oregon-ed-trail/issues/<n> --jq .body`; or a one-line description)
+- Issue: #{{ISSUE}} (read it: `gh api repos/pietvanzoen/oregon-ed-trail/issues/{{ISSUE}} --jq .body`). With no
+  issue, the session fills in a one-line description instead.
 - Base commit: `{{BASE}}`
 
 Setup:
@@ -29,16 +29,12 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
 
 ## Check
 
-1. **Functional core, imperative shell** (`code.md`). Logic (parsing, money and count arithmetic, decisions, text
-   built from data) sits in functions that take data and return data. Reading or writing files, the network,
-   `git`, the clock, environment variables, `argv`, stdout, the DOM and `localStorage` sit in the shell: a tool's
-   `main()`, the site build's `load.js`, a page script such as `calculator.js`. Flag logic added to a shell, and I/O
-   added to a core module (`ssf-formula.js`, `calculator-core.js`, `src/_includes/archive/` other than `load.js`, a
-   tool's helper functions). Name the function to move and where it should go.
+1. **Functional core, imperative shell** (`code.md`). Flag logic the change adds to a shell and I/O it adds to a
+   core. Name the function to move and where it should go. Code that predates the rule isn't a finding unless the
+   change adds to it.
 2. **Tests** (`code.md` "Tests"). Logic with branches, loops, parsing or money figures has a test of the core, with
    expected values worked out by hand from a small fixture, not copied from output. A bug fix has a test that fails
-   without the fix. A new `tools/<tool>.py` has `tools/tests/test_<tool>.py`. Check the PR or commit messages say
-   the test was seen failing first; say if they don't.
+   without the fix. A new `tools/<tool>.py` has `tools/tests/test_<tool>.py`.
 3. **Reach** (`code.md` "Before writing"). For each changed function, flag, path, column or page, grep for the
    places that must change with it: callers, tests, workflows, the site build, the skills and reviewer prompts,
    `CLAUDE.md` and `.claude/rules/`, README, RUNBOOK, `RESEARCH.md`'s entity diagram, ADRs, and text on the site that
@@ -52,8 +48,8 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
    untrusted text (issue or PR titles and bodies, branch names, comments) never put straight into a `run:` script
    through `${{ }}`; third-party actions pinned; `pull_request_target` only with a reason.
 6. **Site pages.** Keyboard access, labels and names that match what's shown, live regions that don't repeat, no
-   overflow at 390 px. Build the site (`cd site-11ty && npm ci && npx eleventy && npx html-validate _site`) when the
-   change touches pages, and report what fails.
+   overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && npx biome ci)`)
+   when the change touches pages, and report what fails.
 7. **Comments and limits.** Comments say only a why, in one line; a known limit is a `shortcut:` comment.
 
 Run `make check` (and `ruff check tools/ && ruff format --check tools/` if `tools/` changed). Report failures.
@@ -68,7 +64,7 @@ Read: <n> files, <rules and ADRs read>
 
 | # | Severity | Where | Check | Finding | Suggested change |
 |---|---|---|---|---|---|
-| 1 | must | site-11ty/src/assets/calculator.js:88 | 1 core/shell | share of total computed in the page script | move to calculator-core.js `summarize()` and test it |
+| 1 | must | tools/example.py:88 | 1 core/shell | new total computed inside `main()` | move to a function that takes rows and returns the total; test it |
 
 Tool checks: <pass / failures>
 ```
