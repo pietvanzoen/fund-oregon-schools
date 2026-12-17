@@ -1,6 +1,6 @@
 ---
 name: fos-work-enhancement
-description: Work an enhancement issue in the oregon-ed-trail repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and one independent code reviewer, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
+description: Work an enhancement issue in the oregon-ed-trail repo end to end (site, tools, workflows, style or process changes from the Enhancements queue, or charts and diagrams from the Visuals queue): check it's ready to build, build it under the code rules, run the checks and two independent code reviewers, and open a PR for the maintainer to merge. Use when asked to "work on enhancement #N", "take the next enhancement", "take the next visual", or by the scheduled runs that work the Enhancements and Visuals queues.
 ---
 
 # Work an enhancement issue
@@ -63,11 +63,20 @@ PR; otherwise list the pages and what to look at.
 
 ## 5. Independent review
 
-Start one reviewer agent on this session's model with a fresh context. Give it the issue number, the branch name and
-`.claude/rules/code.md`, not your conclusions. Ask it to read the diff against `main` and report, each with file and
-line: correctness bugs, broken rules from `CLAUDE.md` or `.claude/rules/`, accessibility problems on changed pages,
-places the change should reach but doesn't, and code that could be deleted. Fix the real findings; for each one you
-don't fix, note why. If the fixes were more than small, run a fresh reviewer once more on the new diff.
+Push the branch, then start two fresh agents at the same time (not forks: they mustn't see your reasoning). Give
+each only what's below, not your notes or conclusions. Base commit: `git merge-base origin/main HEAD`.
+
+- **Bugs:** "In a new clone of pietvanzoen/oregon-ed-trail (`d=$(mktemp -d) && git clone -q <url> "$d"`), check
+  out branch `<branch>` and run `/code-review high <base>..HEAD`. Return its findings as it gives them; don't fix
+  anything." This is Claude Code's built-in review: correctness bugs, with `CLAUDE.md` and the root `REVIEW.md`
+  as rules. Don't pass `max`, `ultra` or `--comment` unless the maintainer asks.
+- **Repo rules:** the prompt in `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/reviewers/code.md`,
+  filled in with the branch, the issue number and the base commit: functional core and imperative shell, tests,
+  places the change must reach, code that could be deleted, workflows, accessibility.
+
+Fix the real findings; for each one you don't fix, note why. If the fixes were more than small, run both reviewers
+once more on the commits since. If you can't start agents, follow `fos-work-issue` `steps/review.md` (a background
+worker hands the reviews to the session that started it; otherwise say "reviewers not run" and add `needs-human`).
 
 ## 6. Open the PR
 

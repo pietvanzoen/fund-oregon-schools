@@ -18,6 +18,9 @@ Reviewers:
 - `clarity.md` — how the changed reader-facing text reads: paraphrase test against the source, weight and tense,
   scale and baseline for numbers, answer first, clear references, house style (`STYLE.md`)
 
+If the branch also changes code (a derive script, a tool, the site; `CLAUDE.md` rule 14), start the two code
+reviewers from `fos-work-enhancement` step 5 in the same round, and handle their findings the same way.
+
 If you can't start fresh agents, don't skip the review and don't review your own work in their place.
 - **You're a background worker another session started** (background workers can't start agents): open the PR
   with "Reviewers pending: run by the session that started this one" at the top of its Review section, don't add

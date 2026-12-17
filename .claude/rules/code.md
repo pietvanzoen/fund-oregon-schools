@@ -22,6 +22,13 @@ Least new code that fully does the job; adapted from the ponytail rules
   Standard-library modules are fine, `unittest` included.
 - **No unrequested extras:** no abstractions, wrappers, options, config or "for later" code. Deleting beats adding.
   Prefer extending an existing script over a new one.
+- **Functional core, imperative shell:** logic (parsing, money and count arithmetic, decisions, text built from
+  data) goes in functions that take data and return data. Everything that touches the outside world (files, the
+  network, `git`, the clock, environment variables, `argv`, stdout, the DOM, `localStorage`) goes in a thin shell
+  that reads, calls the core and writes: a tool's `main()`, the site build's `load.js`, a page script such as
+  `calculator.js` over `calculator-core.js`. Tests target the core; the shell stays too thin to need one. When a
+  change adds logic to a shell, move it into the core first. Why: `adr/20261210-0004-node-tests-for-site-functional-cores.md`,
+  `adr/20261212-2130-site-build-functional-core.md`.
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
@@ -50,6 +57,8 @@ Least new code that fully does the job; adapted from the ponytail rules
   accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
+- **Review:** a PR that changes code gets the two independent code reviewers before it opens (CLAUDE.md rule 14;
+  how: `fos-work-enhancement` step 5).
 - **Never cut:** the rules in CLAUDE.md and `.claude/rules/` about `sources/` (keep originals, provenance), citation and quote checks,
   secrets and access handling, accessibility of the site, or anything the maintainer asked for.
 - **PR description ends with** one or two lines: what was skipped or left unchecked, and any risk to know about.
