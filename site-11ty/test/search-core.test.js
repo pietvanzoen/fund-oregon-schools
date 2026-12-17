@@ -7,6 +7,7 @@ describe("knownKind", () => {
   const kinds = ["", "Guide", "Topic"];
   it("keeps a kind that has a filter", () => assert.equal(knownKind("Topic", kinds), "Topic"));
   it("drops an unknown kind, so the search runs over all kinds", () => assert.equal(knownKind("Foo", kinds), ""));
+  it("keeps all kinds (the All pill)", () => assert.equal(knownKind("", kinds), ""));
   it("treats a missing kind as all", () => assert.equal(knownKind(null, kinds), ""));
 });
 
