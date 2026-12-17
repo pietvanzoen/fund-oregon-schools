@@ -891,12 +891,14 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
-        visual(dict(ok, id="bad", table_columns=[no_gap_note, short] * 3))  # six table columns
+        empty = {"label": "E", "points": [None, None, None], "gap": "None [SRC:gov/test_page.html]."}
+        visual(dict(ok, id="bad", table_columns=[no_gap_note, short, empty] * 2))  # six table columns
         r = self.run_tool("check_citations.py")
         for msg in (
             "bad.json: a line chart has at most four table columns",
             "table column 'W' has a gap (null point) and needs a `gap` note",
             f"table column '{'S' * 25}' has 2 points for 3 x labels",
+            "table column 'E' needs at least 1 point",
         ):
             assert msg in r.stdout, (msg, r.stdout)
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
@@ -909,6 +911,12 @@ class CheckCitations(ArchiveTest):
             f"marker '{'M' * 29}' note has no citation",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        bare = {"label": "T", "points": ["data/y/a", "data/y/a", "data/y/b"]}  # no column, and the visual has none
+        visual(
+            dict(ok, id="bad", column=None, series=[dict(s, column="v") for s in ok["series"]], table_columns=[bare])
+        )
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
         visual(dict(ok, id="bad", x_label=""))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout

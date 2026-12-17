@@ -785,26 +785,33 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
-        if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
+        cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
+        if (
+            not v.get("unit")
+            or not v.get("x_label")
+            or not all(s.get("column") or v.get("column") for s in series + cols)
+        ):
             errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
         if len(x) < 3 or len(set(x)) != len(x):
             errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
         if not 1 <= len(series) <= 4:
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
-        cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
         if len(cols) > 4:
-            errors.append(f"{rel}: a line chart has at most four table columns (the table must fit a phone)")
+            errors.append(f"{rel}: a line chart has at most four table columns")
         units = set()
         for what, s in [("series", s) for s in series] + [("table column", c) for c in cols]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(
-                    f"{rel}: {what} {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                    f"{rel}: {what} {label!r} needs a label of at most 24 characters"
+                    + (" (it sits beside the line)" if what == "series" else "")
                 )
             if len(points) != len(x):
                 errors.append(f"{rel}: {what} {label!r} has {len(points)} points for {len(x)} x labels")
             if what == "series" and sum(p is not None for p in points) < 2:
                 errors.append(f"{rel}: series {label!r} needs at least 2 points")
+            if what != "series" and not any(points):
+                errors.append(f"{rel}: table column {label!r} needs at least 1 point")
             for p in points:
                 if p is not None:
                     value(p, "point", s.get("column"))

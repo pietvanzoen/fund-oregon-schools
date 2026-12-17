@@ -139,7 +139,11 @@ export function lineHtml(ctx, v, here) {
   const cell = (r) => (named ? plainNum(r.value) : money(r));
   const table =
     (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
-    `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
+    (cols.length
+      ? `<p class="viz-pie-note">The columns after ${esc(v.series.at(-1).label)} are in this table only, not drawn.</p>`
+      : "") +
+    // a wide table scrolls sideways; the region can take focus so a keyboard can scroll it
+    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
     `${[...v.series, ...cols].map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
@@ -147,7 +151,7 @@ export function lineHtml(ctx, v, here) {
           `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
       )
       .join("") +
-    `</tbody></table>`;
+    `</tbody></table></section>`;
   // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
   // its own above the plot so labels never cover a line or each other; the text version lists each with its note
   const marks = (v.markers || []).map((m, k) => ({ ...m, k, at: X(v.x.indexOf(m.x)) }));
