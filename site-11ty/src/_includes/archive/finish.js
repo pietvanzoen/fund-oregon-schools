@@ -96,6 +96,7 @@ export function finish(ctx, pages) {
     if (p.id.startsWith("topic:")) {
       // The paragraph before the first section is a note for maintainers (decision, open issues, data files): it goes to the foot
       const i = p.html.indexOf("<h2 ");
+      if (i < 0) throw new Error(`${p.sourceFile}: no ## section`);
       p.note = p.html
         .slice(0, i)
         .trim()

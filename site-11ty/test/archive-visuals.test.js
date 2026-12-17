@@ -195,3 +195,85 @@ describe("sankey", () => {
     assert.ok(out.includes('<span class="viz-swatch sk-sw sk-s2" aria-hidden="true"></span>Stream Y'));
   });
 });
+
+// Bad chart data fails the build with an error naming the file and row (#488)
+describe("bad chart data", () => {
+  const withRows = (v, rows) => ({ ...fixture(v), dataRows: { ...fixture(v).dataRows, ...rows } });
+  it("throws on a chart value that isn't a number, naming the visual and row", () => {
+    const v = bars({ label: "A", ref: "data/t/1" }, { label: "X", ref: "data/t/x" });
+    assert.throws(
+      () => visualHtml(withRows(v, { "data/t/x": row("x", "~9.9") }), "b", true),
+      /analysis\/visuals\/b\.json: data\/t\/x: value "~9\.9" isn't a number/,
+    );
+  });
+  it("throws on a missing column", () => {
+    const v = { ...bars({ label: "A", ref: "data/t/1" }), column: "amount" };
+    assert.throws(() => visualHtml(fixture(v), "b", true), /b\.json: data\/t\/1: amount "undefined" isn't a number/);
+  });
+  const sk = (links, unit = "$M") => ({
+    id: "s",
+    kind: "sankey",
+    title: "S",
+    column: "value",
+    unit,
+    nodes: [
+      { id: "a", label: "A", col: 0 },
+      { id: "m", label: "M", col: 1 },
+      { id: "z", label: "Z", col: 2 },
+    ],
+    links: [
+      { from: "a", to: "m", ref: "data/t/3" },
+      { from: "m", to: "z", ref: links },
+    ],
+  });
+  it("throws when a sankey node's flows in and out differ by more than $0.5 million", () => {
+    // M takes in 30 and sends on 20
+    assert.throws(() => visualHtml(fixture(sk("data/t/2")), "s", true), /s\.json: node m takes in 30 but sends on 20/);
+  });
+  it("accepts a sankey node whose flows differ by rounding", () => {
+    // M takes in 30 and sends on 30.4
+    const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.4") });
+    assert.ok(visualHtml(f, "s", true).includes(">$30.4 million</tspan>"));
+  });
+  it("throws on a sankey row in a unit other than $M", () => {
+    const f = withRows(sk("data/t/d"), { "data/t/d": { ...row("d", "30"), unit: "$" } });
+    assert.throws(() => visualHtml(f, "s", true), /s\.json: data\/t\/d is in \$, but a sankey draws \$M only/);
+  });
+  it("throws on a flow arrow to a box that doesn't exist", () => {
+    const v = {
+      id: "f",
+      kind: "flow",
+      title: "F",
+      columns: 1,
+      rows: [{ groups: [{ name: "G", boxes: [{ id: "a", label: "A" }] }] }],
+      arrows: [{ from: "a", to: "nope", label: "x" }],
+    };
+    assert.throws(() => visualHtml(fixture(v), "f", true), /f\.json: an arrow goes from a to nope, which isn't a box/);
+  });
+});
+
+describe("calendar dates", () => {
+  it("labels a month-only span by its months", () => {
+    const f = {
+      dataRows: {
+        "data/c/m": { id: "m", event: "Votes", start: "2027-02", end: "2027-03", status: "set by law", source: "" },
+      },
+      derived: {},
+      entities: {},
+      FILE_ENTITY: {},
+      visuals: {
+        k: {
+          id: "k",
+          kind: "calendar",
+          title: "Cal",
+          from: "2027-01",
+          to: "2027-03",
+          lanes: [{ label: "L", events: ["data/c/m"] }],
+        },
+      },
+    };
+    const html = visualHtml(f, "k", true);
+    assert.ok(html.includes("Votes, February to March"), html.match(/Votes[^<]*/)?.[0]);
+    assert.ok(!html.includes("undefined"));
+  });
+});

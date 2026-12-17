@@ -11,6 +11,9 @@ import { Page, pageMeta } from "../page.js";
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
+const err = (what) => {
+  throw new Error(`analysis/START.md: ${what}`);
+};
 export function buildHome(ctx) {
   const { start, timeline, today, updates, entities, FILE_ENTITY } = ctx;
   const p = new Page(ctx, "home", "/", "");
@@ -19,7 +22,7 @@ export function buildHome(ctx) {
       .render(t, "START.md")
       .trim()
       .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
-  const [, title] = start.match(/^# (.+)$/m);
+  const [, title] = start.match(/^# (.+)$/m) || err("no # title");
   p.title = title.trim();
 
   // Top band: the paragraphs between the title and the first list (the masthead already shows the tagline)
@@ -63,7 +66,9 @@ export function buildHome(ctx) {
     .slice(1, 5)
     .map((b) => b.split("\n\n")[0].replace(/\n\s+/g, " ").trim())
     .map((b, i) => {
-      const [, name, desc, ref] = b.match(/^\S+\s+\*\*(.+?):\*\*\s*(.+?)\s*→\s*`([^`]+)`/);
+      const [, name, desc, ref] =
+        b.match(/^\S+\s+\*\*(.+?):\*\*\s*(.+?)\s*→\s*`([^`]+)`/) ||
+        err(`entry point "${b}" isn't **Name:** text → \`file\``);
       const ent = FILE_ENTITY[ref] && entities[FILE_ENTITY[ref]];
       const url = ent ? ent.url : LINKS[ref][1];
       if (ent) p.card(FILE_ENTITY[ref], ent);

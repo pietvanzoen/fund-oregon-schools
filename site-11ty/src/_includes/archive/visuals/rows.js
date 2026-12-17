@@ -12,6 +12,10 @@ export function rowOf(ctx, v, ref, column = v.column) {
   const der = ref.startsWith("derived/");
   const r = der ? ctx.derived[ref.slice(8)] : ctx.dataRows[ref];
   if (!r) throw new Error(`analysis/visuals/${v.id}.json: no row ${ref}`);
+  const col = der ? "value" : column;
+  // a missing column or a figure such as "~9.9" would draw a bar of size NaN with no error
+  if (!/^-?\d+(\.\d+)?$/.test(r[col]))
+    throw new Error(`analysis/visuals/${v.id}.json: ${ref}: ${col} "${r[col]}" isn't a number`);
   return der
     ? { value: r.value, unit: r.unit, kind: r.kind, cite: `[DER:${ref.slice(8)}]` }
     : { value: r[column], unit: r.unit || v.unit, cite: r.source }; // a steps visual's rows carry their own unit

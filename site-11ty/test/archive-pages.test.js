@@ -275,6 +275,13 @@ describe("What's new", () => {
 });
 
 describe("home", () => {
+  it("throws, naming START.md, when it has no # title", () =>
+    assert.throws(() => buildHome({ ...base, start: "No title" }), /analysis\/START\.md: no # title/));
+  it("throws, naming START.md and the line, on an entry point that isn't **Name:** text → `file`", () =>
+    assert.throws(
+      () => buildHome({ ...base, start: "# T\n\nIntro.\n\n- x Alpha, no arrow\n" }),
+      /analysis\/START\.md: entry point "x Alpha, no arrow"/,
+    ));
   const START = ["# Home title", "", "Intro.", "", "- x **Alpha:** the first → `topics/a.md`", ""].join("\n");
   const ctx = (timeline) => ({
     ...base,

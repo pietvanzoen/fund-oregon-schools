@@ -1,12 +1,22 @@
 // pattern: functional core
 // The archive as the build reads it: load()'s files, indexed for lookups. Pure; build() calls it with load()'s result.
 
+// One id per row: two rows with one id would silently keep the last, which can put the wrong figure on a chart
+const byId = (rows, file, what = "rows") => {
+  const out = {};
+  for (const r of rows) {
+    if (r.id in out) throw new Error(`${file}: two ${what} with id ${r.id}`);
+    out[r.id] = r;
+  }
+  return out;
+};
+
 export function index(archive) {
   const { queue, topics, guides } = archive;
   const manifest = Object.fromEntries(archive.manifest.map((r) => [r.path, r]));
   const derived = {};
   for (const [f, rows] of Object.entries(archive.derived))
-    for (const r of rows) derived[`${f.slice(0, -4)}/${r.id}`] = r;
+    for (const [id, r] of Object.entries(byId(rows, `analysis/derived/${f}`))) derived[`${f.slice(0, -4)}/${id}`] = r;
   const srcInfo = {};
   for (const r of queue) srcInfo[r.path.trim()] = { title: r.title, date: r.date, url: r.url };
   for (const [p, r] of Object.entries(manifest))
@@ -20,18 +30,24 @@ export function index(archive) {
   const tables = archive.data; // analysis/data: "<file>.csv" -> rows
   const dataRows = {}; // "data/<file>/<id>" -> row, for data files with an id column
   for (const [f, rows] of Object.entries(tables))
-    for (const r of rows) if (r.id) dataRows[`data/${f.slice(0, -4)}/${r.id}`] = r;
+    for (const [id, r] of Object.entries(
+      byId(
+        rows.filter((r) => r.id),
+        `analysis/data/${f}`,
+      ),
+    ))
+      dataRows[`data/${f.slice(0, -4)}/${id}`] = r;
   return {
     ...archive,
     glossaryAll: archive.glossary,
     tables,
     manifest,
-    news: Object.fromEntries(archive.news.map((r) => [r.id, r])),
+    news: byId(archive.news, "sources/news/index.jsonl"),
     derived,
     srcInfo,
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,
-    visuals: Object.fromEntries(archive.visuals.map((v) => [v.id, v])), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
+    visuals: byId(archive.visuals, "analysis/visuals", "visuals"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
   };
 }
