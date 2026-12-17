@@ -2,6 +2,7 @@
 // and writes the results back. All logic worth testing lives in those two modules.
 import {
   capNote,
+  capValue,
   exampleHtml,
   groupHtml,
   groups,
@@ -10,7 +11,6 @@ import {
   nextSort,
   outsideRow,
   range,
-  capValue,
   readCap,
   readWeights,
   rowHtml,
