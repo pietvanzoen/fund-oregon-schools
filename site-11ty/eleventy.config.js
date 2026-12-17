@@ -13,12 +13,12 @@ import {
 
 // PREVIEW=1 writes relative links (dir/index.html) so the build works from any folder, e.g. a hosted preview
 const PREVIEW = process.env.PREVIEW === "1";
-// Every file under dir, as paths relative to it
+// Every file under dir, as /-separated paths relative to it (site-checks.js resolves links with posix paths)
 const filesIn = (dir) =>
   fs
     .readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((f) => f.isFile())
-    .map((f) => path.relative(dir, path.join(f.parentPath, f.name)));
+    .map((f) => path.relative(dir, path.join(f.parentPath, f.name)).split(path.sep).join("/"));
 // false for a page not written (cards outside CI)
 const isHtml = (page) => String(page.outputPath).endsWith(".html");
 
@@ -26,7 +26,7 @@ export default function (cfg) {
   cfg.addPassthroughCopy("src/assets");
   cfg.addPassthroughCopy("src/CNAME"); // records the domain; an Actions deploy takes it from the repo's Pages settings
 
-  // "mailto:" stays literal for the link check below. shortcut: the address stays plain in the repo's README and
+  // The contact address as entities (site-checks.js); "mailto:" stays literal for the link check below. shortcut: the address stays plain in the repo's README and
   // LICENSE-content.md on GitHub; move to a contact form only if Fastmail's spam filter and Screener stop coping.
   cfg.addTransform("encode-contact", function (html) {
     return isHtml(this.page) ? encodeContact(html, CONTACT) : html;

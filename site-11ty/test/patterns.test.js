@@ -7,7 +7,8 @@ import { test } from "node:test";
 const PATTERN = /^\/\/ pattern: (functional core|imperative shell|core \+ shell|mixed \(needs refactoring\): \S)/;
 // what a functional core must not use: files, subprocesses, the environment, the page, the clock. shortcut: a text
 // match on the file's own text, so it can't tell code from a string (narrow enough that prose and inline <script>
-// strings pass); upgrade if one slips. The import test below covers what a core reaches through other site files.
+// strings pass); upgrade if one slips. The import test below covers what a core reaches through other site files
+// (static `from "./…"` imports only: no core uses a bare `import "./x.js"` or `import()`).
 const IO =
   /node:fs|node:child_process|from "fs"|\bfetch\(|Math\.random\(|\bprocess\.(env|argv|exit|cwd)\b|\bdocument\.(getElement|querySelector|addEventListener|body\b|createElement)|\bwindow\.|localStorage|Date\.now\(|new Date\(\)/;
 

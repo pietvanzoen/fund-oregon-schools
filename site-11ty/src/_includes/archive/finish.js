@@ -189,7 +189,7 @@ export function finish(ctx, pages) {
       { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
         p.id.split(":")[0]
       ] || "";
-    // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
+    // The kind named on the page's link-preview card (og-layout.js); lists and one-off pages show none
     p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
   }
 }

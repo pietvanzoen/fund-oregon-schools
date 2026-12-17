@@ -7,12 +7,12 @@ import { CONTACT, NOINDEX, RESEARCH_ISSUES, SITE, TAGLINE } from "./site.js";
 const MARK = MARK_SVG.replace("<svg ", '<svg class="mark" aria-hidden="true" ');
 
 // The <title>: only the home title carries the domain (the address people pass on); elsewhere the name reads better aloud
-export const pageTitle = (url, name) =>
+const pageTitle = (url, name) =>
   url === "/" ? "OregonEdTrail.org: following the money behind Oregon's schools" : `${name} · Oregon Ed Trail`;
 
 // Description, robots, canonical and link-preview tags. A noindex page gets no preview card. The home page also names
 // the site for Google's site-name display (WebSite structured data)
-export function metaTags({ url, name, description, noindex }) {
+function metaTags({ url, name, description, noindex }) {
   const desc = esc(description);
   const card = url && !noindex;
   return [
