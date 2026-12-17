@@ -6,7 +6,7 @@ Status: accepted (2026-12-17, PR #480)
 Enhancement PRs got one fresh reviewer agent, with its prompt inline in `fos-work-enhancement`. PRs opened from
 other threads got none: #423 changed a workflow with no reviewer. Research PRs that change a derive script got only
 the fact-checker. Copilot's review runs out of pietbot's premium-request quota (no review on #464), and it is
-capped at two requests per PR (`20261216-2333-copilot-review-at-most-two-requests.md`).
+asked once per PR (`20261217-1425-copilot-asked-once.md`).
 
 On Dec 17 the built-in `/code-review high` was run on the first commit of #470, #475 and #464, before their
 reviewer fixes. It found about half of the reviewer's findings on #470 and #475, and all three of #464's. It also

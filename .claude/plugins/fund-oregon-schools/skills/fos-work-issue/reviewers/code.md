@@ -41,14 +41,14 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
    describes what the code does (a "How it works" section, a hint, a chart caption). Name each place that wasn't
    updated.
 4. **Size.** Code that could be deleted or replaced by something already in `tools/common.py`, the site's shared
-   modules or the standard library; options, wrappers or config nobody asked for; dead CSS, icons or branches.
+   modules or the standard library; options, wrappers or config nobody asked for; dead icons or branches (`unused-css.js` catches unused CSS selectors).
    `tools/` stays stdlib-only; a new dependency, service, account or secret needs the maintainer's decision on the
    issue.
 5. **Workflows** (`.github/workflows/`). Least `permissions:`; secrets passed only to the steps that need them;
    untrusted text (issue or PR titles and bodies, branch names, comments) never put straight into a `run:` script
    through `${{ }}`; third-party actions pinned; `pull_request_target` only with a reason.
 6. **Site pages.** Keyboard access, labels and names that match what's shown, live regions that don't repeat, no
-   overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && npx biome ci)`)
+   overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci)`)
    when the change touches pages, and report what fails.
 7. **Comments and limits.** Comments say only a why, in one line; a known limit is a `shortcut:` comment.
 

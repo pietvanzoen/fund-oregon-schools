@@ -8,8 +8,14 @@ const [result] = await new PurgeCSS().purge({
   safelist: {
     // h4: Markdown in analysis/ can produce it though no page does yet
     standard: ["h4"],
-    // style names that a visual's YAML may pick (bars.js builds them from `style`), used or not
-    greedy: [/^viz-(swatch|seg|row)--/],
+    // class names the visuals build from data (a style, a kind, a series or part number), used today or not
+    greedy: [
+      /^viz-(swatch|seg|row)--/, // bars.js: `style`
+      /^viz-(bars|calendar|conditions|flow|line|pie|sankey|steps)$/, // index.js: `kind`
+      /^viz-line-s\d$/, // line.js: series number
+      /^steps-(final|result)$/, // steps.js: row `style`
+      /^steps-seg--\d$/, // steps.js: part number
+    ],
   },
   rejected: true,
 });

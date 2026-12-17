@@ -60,7 +60,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
   page or site script uses, actionlint checks the workflows, and html-validate checks the built pages' markup and
   accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
-  why in its config. Why: `adr/20261124-2226-linters-in-ci.md`.
+  why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
 - **Review:** a PR that changes code gets the two independent code reviewers before it opens (CLAUDE.md rule 14;
   how: `fos-work-enhancement` step 5).
