@@ -855,6 +855,15 @@ class CheckCitations(ArchiveTest):
             ],
             "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
             "markers": [{"x": "2", "label": "Law takes effect", "note": "In 2 [SRC:gov/test_page.html]."}],
+            # columns in the text version only, checked like series (#301)
+            "table_columns": [
+                {
+                    "label": "T",
+                    "column": "w",
+                    "points": [None, "data/y/a", "data/y/b"],
+                    "gap": "No 1 [SRC:gov/test_page.html].",
+                }
+            ],
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
@@ -882,6 +891,14 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        visual(dict(ok, id="bad", table_columns=[no_gap_note, short] * 3))  # six table columns
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a line chart has at most four table columns",
+            "table column 'W' has a gap (null point) and needs a `gap` note",
+            f"table column '{'S' * 25}' has 2 points for 3 x labels",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
         visual(dict(ok, id="bad", markers=[nowhere] * 4))
         r = self.run_tool("check_citations.py")

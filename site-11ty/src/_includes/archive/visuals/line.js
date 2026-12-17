@@ -14,6 +14,8 @@ const LINE_H = 240; // the plot's height in px, at every width
 export function lineHtml(ctx, v, here) {
   const n = v.x.length;
   const rows = v.series.map((s) => lineRows(ctx, v, s));
+  const cols = v.table_columns || []; // listed in the table only, not drawn (#301)
+  const colRows = cols.map((s) => lineRows(ctx, v, s));
   const max = Math.max(
     ...rows
       .flat()
@@ -138,11 +140,11 @@ export function lineHtml(ctx, v, here) {
   const table =
     (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
     `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
-    `${v.series.map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    `${[...v.series, ...cols].map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
         (x, i) =>
-          `<tr><th scope="row">${esc(x)}</th>${rows.map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
+          `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
       )
       .join("") +
     `</tbody></table>`;
@@ -161,7 +163,9 @@ export function lineHtml(ctx, v, here) {
   const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
   const notes = [
     ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(ctx, esc(fill(ctx, v, m.note)))}`),
-    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
+    ...[...v.series, ...cols]
+      .filter((s) => s.gap)
+      .map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
     ...(v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");

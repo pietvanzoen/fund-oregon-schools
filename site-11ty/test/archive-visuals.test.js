@@ -53,6 +53,25 @@ it("breaks a line at a null point", () => {
   assert.match(visualHtml(fixture(v), "l", true), /<path class="viz-line-s1" d="M0\.0 666\.7M1000\.0 0\.0"\/>/);
 });
 
+it("lists table columns in the text version without drawing them", () => {
+  const v = {
+    id: "l",
+    kind: "line",
+    title: "Line",
+    column: "value",
+    unit: "$M",
+    x: ["2024", "2025", "2026"],
+    series: [{ label: "L", points: ["data/t/1", "data/t/2", "data/t/2"] }],
+    table_columns: [{ label: "T", points: [null, "data/t/3", "data/t/1"] }],
+  };
+  const html = visualHtml(fixture(v), "l", true);
+  // one path, scaled to the drawn line's 20 (the table column's 30 doesn't stretch the scale)
+  assert.equal(html.match(/<path /g).length, 1);
+  assert.match(html, /Gridlines every \$5 million/);
+  assert.match(html, /<th scope="col">L<\/th><th scope="col">T<\/th>/);
+  assert.match(html, /<th scope="row">2024<\/th><td>10<\/td><td>no figure<\/td>/);
+});
+
 it("says whether a conditions group needs all or any of its boxes", () => {
   const v = {
     id: "c",

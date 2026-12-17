@@ -4,7 +4,7 @@
   "title": "From 2021-22 to 2024-25, Student Investment Account spending rose most on well-rounded education and less on reduced class size than on health and safety",
   "description": "Line chart: Student Investment Account spending by school year, 2021-22 to 2024-25, in its three largest categories and all others.",
   "unit": "$",
-  "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation. All other categories: more instructional time, community engagement, administration and uncategorized.",
+  "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation. All other categories: more instructional time, community engagement, administration and uncategorized, each listed in the table under the chart.",
   "x_label": "School year",
   "x": [
     "2021-22",
@@ -52,6 +52,49 @@
         "derived/sia/other_categories_2023_24",
         "derived/sia/other_categories_2024_25"
       ]
+    }
+  ],
+  "table_columns": [
+    {
+      "label": "More instructional time",
+      "column": "instructional_time",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Community engagement",
+      "column": "community_engagement",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Administration",
+      "column": "administration",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Uncategorized",
+      "column": "uncategorized",
+      "points": [
+        null,
+        null,
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ],
+      "gap": "the 2021-22 and 2022-23 charts of spending by category have no uncategorized spending [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]."
     }
   ],
   "markers": [

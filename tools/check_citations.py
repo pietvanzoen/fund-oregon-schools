@@ -791,16 +791,19 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
             errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
         if not 1 <= len(series) <= 4:
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
+        if len(cols) > 4:
+            errors.append(f"{rel}: a line chart has at most four table columns (the table must fit a phone)")
         units = set()
-        for s in series:
+        for what, s in [("series", s) for s in series] + [("table column", c) for c in cols]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(
-                    f"{rel}: series {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                    f"{rel}: {what} {label!r} needs a label of at most 24 characters (it sits beside the line)"
                 )
             if len(points) != len(x):
-                errors.append(f"{rel}: series {label!r} has {len(points)} points for {len(x)} x labels")
-            if sum(p is not None for p in points) < 2:
+                errors.append(f"{rel}: {what} {label!r} has {len(points)} points for {len(x)} x labels")
+            if what == "series" and sum(p is not None for p in points) < 2:
                 errors.append(f"{rel}: series {label!r} needs at least 2 points")
             for p in points:
                 if p is not None:
@@ -809,10 +812,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     topic, _, did = p[len("derived/") :].partition("/")
                     units.add((derived.get(topic, {}).get(did) or {}).get("unit"))
             if None in points and not s.get("gap"):
-                errors.append(f"{rel}: series {label!r} has a gap (null point) and needs a `gap` note saying why")
+                errors.append(f"{rel}: {what} {label!r} has a gap (null point) and needs a `gap` note saying why")
             if s.get("gap"):
                 refs_in(s["gap"])
-                cited.append((f"series {label!r} gap", s["gap"]))
+                cited.append((f"{what} {label!r} gap", s["gap"]))
         if len(units) > 1:
             errors.append(
                 f"{rel}: derived points mix units ({', '.join(sorted(map(str, units)))}); one chart, one unit"
