@@ -7,7 +7,11 @@ counts both (the larger of the two years' totals). A block-year whose printed AD
 (Crook County SD's charter lists 2025-26 students but prints 0 ADMw).
 
 Local revenue is the capped figure ODE prints; revenue_adjustment is the Revenue Adjustments line in it, which is
-non-zero only where ODE caps a $0-grant district's local revenue at its formula revenue (#395)."""
+non-zero only where ODE caps a $0-grant district's local revenue at its formula revenue (#395).
+
+The special education child counts are the number each block prints before "IEP Students capped at 11%", summed
+over the district's blocks (a charter's is always 0). It is that block's own year, so the 2025-26 count comes from
+the 2025-26 breakout (#396)."""
 
 import csv
 import os
@@ -17,6 +21,7 @@ from common import ROOT
 
 ESTIMATES = "ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf"
 BREAKOUT = "ode/ssf/2026-27_admw-breakout_2026-11-16.pdf"
+PRIOR = "ode/ssf/2025-26_admw-breakout_2026-05-01.pdf"
 OUT = "analysis/data/ssf_districts_2026-27.csv"
 STATEWIDE = "analysis/data/ssf_statewide_2026-27.csv"
 # The breakout's ten lines per block, in its order, with the weight it prints for each
@@ -37,6 +42,7 @@ YEARS = ("2026_27", "2025_26")
 COLUMNS = (
     ["id", "district", "county"]
     + [f"{c}_{y}" for c in CATEGORIES for y in YEARS]
+    + [f"sped_child_count_{y}" for y in YEARS]
     + ["admw_2026_27", "admw_2025_26", "extended_admw", "target_per_admw", "general_purpose_grant"]
     + ["transportation_grant", "local_revenue", "revenue_adjustment", "ssf_grant", "source"]
 )
@@ -44,6 +50,7 @@ BLOCK = re.compile(r": (?:District total extended ADMw for funding calculations|
 LINE = re.compile(r"(-?[\d,]+\.\d+) X ?(-?\d+\.\d+)")
 TOTAL = re.compile(r"(\d{4})-\d{4} ADMw\s+(-?[\d,]+\.\d+)")
 NUM = r"\(?-?\$?[\d,]+\.?\d*\)?"
+CHILD = re.compile(r"([\d,]+(?:\.\d+)?) IEP Students capped")
 
 
 def num(s):
@@ -77,6 +84,15 @@ def breakout(text):
                     sums[f"{CATEGORIES[n]}_{y}"] += num(count)
         out[did] = (page, sums)
     return out
+
+
+def child_counts(text):
+    """{id: (page, child count)} from an ADMw breakout's text: every block's count before the cap, added."""
+    parts = re.split(r"District ID: (\d+)", text)
+    return {
+        parts[i]: ("".join(parts[:i]).count("\f") + 1, sum(num(c) for c in CHILD.findall(parts[i + 1])))
+        for i in range(1, len(parts), 2)
+    }
 
 
 def estimates(text):
@@ -116,10 +132,12 @@ def estimates(text):
     return out
 
 
-def rows(breakout_text, estimates_text):
+def rows(breakout_text, estimates_text, prior_text):
     b, e = breakout(breakout_text), estimates(estimates_text)
-    if b.keys() != e.keys():
-        raise ValueError(f"districts in only one report: {sorted(b.keys() ^ e.keys())}")
+    cur, prior = child_counts(breakout_text), child_counts(prior_text)
+    if not b.keys() == e.keys() == prior.keys():
+        every = b.keys() | e.keys() | prior.keys()
+        raise ValueError(f"districts missing from a report: {sorted(every - (b.keys() & e.keys() & prior.keys()))}")
     out = []
     for did in sorted(e, key=lambda d: (e[d][1]["county"], e[d][1]["district"])):
         (bp, sums), (ep, est) = b[did], e[did]
@@ -128,8 +146,10 @@ def rows(breakout_text, estimates_text):
                 "id": did,
                 **{k: v for k, v in est.items() if k in ("district", "county")},
                 **{k: f"{v:.2f}" for k, v in sums.items()},
+                "sped_child_count_2026_27": f"{cur[did][1]:.2f}",
+                "sped_child_count_2025_26": f"{prior[did][1]:.2f}",
                 **{k: v for k, v in est.items() if k not in ("district", "county")},
-                "source": f"[SRC:{ESTIMATES} p.{ep}] [SRC:{BREAKOUT} p.{bp}]",
+                "source": f"[SRC:{ESTIMATES} p.{ep}] [SRC:{BREAKOUT} p.{bp}] [SRC:{PRIOR} p.{prior[did][0]}]",
             }
         )
     return [{c: r[c] for c in COLUMNS} for r in out]
@@ -137,7 +157,7 @@ def rows(breakout_text, estimates_text):
 
 def read_reports():
     return tuple(
-        open(os.path.join(ROOT, "sources", f"{p}.txt"), encoding="utf-8").read() for p in (BREAKOUT, ESTIMATES)
+        open(os.path.join(ROOT, "sources", f"{p}.txt"), encoding="utf-8").read() for p in (BREAKOUT, ESTIMATES, PRIOR)
     )
 
 

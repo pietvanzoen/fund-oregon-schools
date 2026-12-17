@@ -1,7 +1,9 @@
-// pattern: mixed (needs refactoring): showTip(), update(), the students total
+// pattern: mixed (needs refactoring): showTip(), update()
 // The formula calculator page (#358): reads the page, runs ssf-formula.js and calculator-core.js,
 // and writes the results back. Most logic lives in those modules; showTip() and update() still do some sums.
 import {
+  capNote,
+  capValue,
   exampleHtml,
   groupHtml,
   groups,
@@ -10,6 +12,7 @@ import {
   nextSort,
   outsideRow,
   range,
+  readCap,
   readWeights,
   rowHtml,
   SIZE_NAMES,
@@ -17,6 +20,7 @@ import {
   shown,
   sizeOf,
   spoken,
+  studentCounts,
   studentsHtml,
   summarize,
   sumNote,
@@ -28,7 +32,7 @@ import {
   weightNote,
   workedExample,
 } from "./calculator-core.js";
-import { calculate, KEYS } from "./ssf-formula.js";
+import { calculate, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 const model = JSON.parse(document.getElementById("calc-data").textContent);
 const $ = (id) => document.getElementById(id);
@@ -37,7 +41,6 @@ let sort = { key: "name", dir: 1 };
 let said;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = calculate(model, model.weights);
-const students = Object.fromEntries(KEYS.map((k) => [k, model.districts.reduce((t, d) => t + d.counts.cur[k], 0)]));
 const bySize = model.districts.map((d) => sizeOf(d.admr));
 const byLocale = model.districts.map((d) => localeOf(d.locale));
 const setTone = (el, tone) => {
@@ -103,8 +106,16 @@ function update(shout = false) {
         `Enter a number from ${range(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
     }
   }
-  const r = calculate(model, weights);
+  const cap = readCap($("w-cap").value);
+  const r = calculate(model, weights, cap);
   const s = summarize(r);
+  const c = capNote(model.districts, cap);
+  $("w-cap-diff").textContent = c.text;
+  setTone($("w-cap-diff"), c.tone);
+  setTone($("w-cap"), c.tone);
+  if ($("d-cap") !== document.activeElement) $("d-cap").value = $("w-cap").value;
+  setTone($("d-cap"), c.tone);
+  const students = studentCounts(model.districts, KEYS, cap);
   for (const k of KEYS) {
     const w = weightNote(weights[k], model.weights[k], students[k]);
     $(`w-${k}-diff`).textContent = w.text;
@@ -118,7 +129,7 @@ function update(shout = false) {
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
   $("calc-base").textContent = usd(r.weighted);
-  $("calc-chips").innerHTML = weightChips(weights, model.weights);
+  $("calc-chips").innerHTML = weightChips(weights, model.weights, cap);
   $("calc-gain").textContent = usd(s.gain);
   $("calc-gain-pct").textContent = `${((s.gain / model.pot) * 100).toFixed(2)}%`;
   $("calc-hold").textContent = usd(s.loss);
@@ -138,6 +149,7 @@ function update(shout = false) {
   $("calc-ex-students").innerHTML = studentsHtml(
     model.districts.find((d) => d.id === id),
     weights,
+    cap,
   );
   $("calc-ex-rows").innerHTML = exampleHtml(
     workedExample(
@@ -185,6 +197,7 @@ $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
+  $("w-cap").value = capValue(LAW_CAP);
   update(true);
 });
 update(true); // a browser can restore changed weights on back or reload

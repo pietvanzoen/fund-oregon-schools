@@ -2,7 +2,7 @@
 // (src/_includes/formula-check.js) still checks the real data against ODE's printed grants.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { addedAdmw, calculate, districtGrant, extendedAdmw, sum } from "../src/assets/ssf-formula.js";
+import { addedAdmw, calculate, districtGrant, extendedAdmw, spedCount, sum } from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0 };
@@ -189,5 +189,74 @@ describe("districtGrant", () => {
     const row = districtGrant(d("I", 5000, 8, 8, 8, 0, 0, 2000, 40000, 0, -5000), 10, 0.9);
     near(row.grant, 2000);
     near(row.odeTotal, 45000);
+  });
+});
+
+describe("spedCount", () => {
+  // child: the child count before the cap; capped: ODE's count at 11% of ADMr; sped: capped plus ODE's approved
+  // students above 11% (the waiver)
+  it("gives back ODE's count at 11%", () => assert.equal(spedCount(150, 110, 115, 0.11), 115));
+  it("counts a district over the cap up to the new share of its ADMr", () =>
+    // 110 is 11% of 1,000 ADMr, so 12% is 120; with the 5 approved above 11%, 115 -> 120 (the waiver counts toward it)
+    assert.equal(spedCount(150, 110, 115, 0.12), 120));
+  it("never counts more than the child count", () => {
+    assert.equal(spedCount(150, 110, 115, 0.2), 150); // 20% would be 200
+    assert.equal(spedCount(150, 110, 115, Infinity), 150); // no cap
+  });
+  it("keeps students approved above 11% when the new cap counts fewer", () =>
+    // 12% of 1,000 is 120, all 120 children, but ODE approved 15 above the 110: 125 stays
+    assert.equal(spedCount(120, 110, 125, 0.12), 125));
+  it("counts every child with no cap, even where ODE counted none", () =>
+    assert.equal(spedCount(3, 0, 0, Infinity), 3));
+  it("leaves a district under the cap as it is", () => assert.equal(spedCount(80, 80, 80, Infinity), 80));
+  it("rounds the new cap to hundredths, as ODE prints it", () =>
+    // 0.62 is 11% of 5.61 ADMr (rounded); 0.62 x 12 / 11 = 0.6764, so 0.68
+    assert.equal(spedCount(2, 0.62, 0.62, 0.12), 0.68));
+});
+
+describe("extendedAdmw with a special education cap", () => {
+  // ADMw 100 this year, 110 last year, ODE prints 112. This year 40 children, 22 counted (11% of 200 ADMr);
+  // last year all 20 counted
+  const district = {
+    ...d("X", 4500, 112, 100, 110, 0, 0, 0, 0, 0),
+    counts: { cur: { ...zero, sped: 22 }, prior: { ...zero, sped: 20 } },
+    iep: { cur: { child: 40, capped: 22 }, prior: { child: 20, capped: 20 } },
+  };
+  it("gives back ODE's printed figure at 11%", () => assert.equal(extendedAdmw(district, LAW, LAW, 0.11), 112));
+  it("adds the students a higher cap counts", () =>
+    // 20% of 200 is 40: 18 more this year, 118 beats last year's 110, so 112 + 118 - 110 = 120
+    near(extendedAdmw(district, LAW, LAW, 0.2), 120));
+  it("weighs them at the special education weight you set", () =>
+    // 40 x 0.5 = 20 in place of 22 x 1: this year 98, last year 20 x 0.5 less, 100, so 112 + 100 - 110 = 102
+    near(extendedAdmw(district, LAW, { ...LAW, sped: 0.5 }, 0.2), 102));
+});
+
+describe("calculate with a special education cap", () => {
+  // A: 30 children, 11 counted (11% of 100 ADMr); B: none. Both ext 100 at target 1,000, ratio 1, no local revenue.
+  // At 20%, A counts 20: ext 109, so the ratio is 200,000 / 209,000 = 200/209. A: 109,000 x 200/209 = 104,306.22;
+  // B: 100,000 x 200/209 = 95,693.78, which is what holding every district harmless costs: 4,306.22.
+  const sped = (child, capped) => ({
+    counts: { cur: { ...zero, sped: capped }, prior: { ...zero, sped: capped } },
+    iep: { cur: { child, capped }, prior: { child, capped } },
+  });
+  const model = {
+    pot: 200000,
+    ratio: 1,
+    weights: LAW,
+    districts: [
+      { ...d("A", 1000, 100, 100, 100, 0, 0, 0, 0, 100000), ...sped(30, 11) },
+      { ...d("B", 1000, 100, 100, 100, 0, 0, 0, 0, 100000), ...sped(0, 0) },
+    ],
+  };
+  it("is current law at 11%, the default", () => {
+    near(calculate(model, LAW).ratio, 1, 1e-12);
+    near(calculate(model, LAW, 0.11).rows[0].grant, 100000);
+  });
+  const run = calculate(model, LAW, 0.2);
+  it("spreads the same total over the added students", () => near(run.ratio, 200 / 209, 1e-12));
+  it("pays each district its new grant", () => {
+    near(run.rows[0].grant, 104306.22);
+    near(run.rows[1].grant, 95693.78);
+    near(run.holdHarmless, 4306.22);
   });
 });
