@@ -4,7 +4,7 @@
   "title": "From 2021-22 to 2024-25, Student Investment Account spending rose most on well-rounded education and less on reduced class size than on health and safety",
   "description": "Line chart: Student Investment Account spending by school year, 2021-22 to 2024-25, in its three largest categories and all others.",
   "unit": "$",
-  "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation.",
+  "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation. All other categories: more instructional time, community engagement, administration and uncategorized.",
   "x_label": "School year",
   "x": [
     "2021-22",
