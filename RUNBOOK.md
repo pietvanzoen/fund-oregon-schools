@@ -65,19 +65,23 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
 `analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.
 
 - **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
-  names funding, a budget, the formula, the Quality Education Model, reserves, a forecast or the Department of
-  Education (a budget too, in the Education Subcommittee), or its bill is in `analysis/bills.csv`. Check each call
-  against the agenda before merging: delete the marker to make a row key, or write `(minor: <your reason>)` to make
-  one minor. Later runs keep a row that's key on `main` key, and keep your own minor reason.
-- **Corrections:** each run rewrites the rows it wrote that are dated that day or later, and drops a meeting that
-  was cancelled or moved, so an edit to a row's text lasts only until the meeting. Rows written by hand (any other
-  wording) and earlier rows aren't touched. A revised agenda is re-fetched by the weekly refresh on `main`. The run rebuilds the branch from
-  `main`, so merge (or edit and merge) the PR before the next Monday; edits left on the branch are replaced.
+  names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
+  budget (except in the full Ways and Means committee, which hears every agency's budget), or its bill is in
+  `analysis/bills.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
+  write `(minor: <your reason>)`, with no parentheses in the reason, to make one minor. Later runs keep a row that's
+  key on `main` key, and keep your own minor reason.
+- **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas) that
+  are dated that day or later, and drops a meeting that was cancelled or moved. A meeting gets a row once its agenda
+  lists items. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool
+  neither rewrites it nor drops it if the meeting is cancelled. The run rebuilds the branch from `main`, so merge
+  (or edit and merge) the PR before the next Monday; edits left on the branch are replaced. A revised agenda is
+  re-fetched by the weekly refresh on `main`.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.
 - **Feed:** the site builds `/timeline.ics` from key rows dated today or later.
-- **A red run** at the PR step means Actions can't open PRs in this repository (Settings > Actions > General >
-  "Allow GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand.
+- **A red run:** at the PR step, Actions can't open PRs in this repository (Settings > Actions > General > "Allow
+  GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand. At the
+  last step, an agenda failed to download: it stays queued (cited as pending on the PR) and the next run retries it.
 
 ## Things the fetcher can't do
 - **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that

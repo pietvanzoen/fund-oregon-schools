@@ -6,11 +6,13 @@
 Reads the Legislature's OData API for meetings from today on of the committees in COMMITTEES, and the revenue
 committees' forecast meetings (REVENUE), with their agenda items. Queues each scheduled meeting's agenda PDF in
 sources/_queue.csv (the olis-calendar Action then fetches it) and writes a timeline row per meeting, cited to its
-agenda. A row is key when an agenda item's title matches KEY_RE (BUDGET_RE too in the Education Subcommittee) or its
-bill is in analysis/bills.csv; otherwise it ends with MINOR. Rows this tool wrote (OWN_RE) dated today or later are
-replaced, or removed when the meeting is cancelled or gone. The maintainer's call stands: a row that was key stays
-key, and one marked minor with another reason keeps it. Earlier rows and rows written by hand aren't touched. Runs weekly in the olis-calendar GitHub Action, which opens a PR
-(adr/20261218-1246-olis-calendar-action.md).
+agenda; a meeting with no items yet gets no row. A row is key when an item's title matches KEY_RE (or BUDGET_RE,
+outside the full Ways and Means committee) or its bill is in analysis/bills.csv; otherwise it ends with MINOR. Rows
+this tool wrote (OWN_RE) dated today or later are replaced, or removed when the meeting is cancelled or gone. The
+maintainer's call stands: a row that was key stays key, one marked minor with another reason keeps it, and a row
+edited out of OWN_RE's form is left alone (no second row for its meeting). Earlier rows and rows written by hand
+aren't touched. Runs weekly in the olis-calendar GitHub Action, which opens a PR (adr/20261218-1246-olis-calendar-
+action.md).
 """
 
 import argparse
@@ -43,14 +45,13 @@ KEY_RE = re.compile(
     r"Department of Education",
     re.IGNORECASE,
 )
-BUDGET_RE = re.compile(
-    r"\bbudget", re.IGNORECASE
-)  # key in the Education Subcommittee only: Ways and Means hears every agency
+# key everywhere but the full Ways and Means committee, which hears every agency's budget
+BUDGET_RE = re.compile(r"\bbudget", re.IGNORECASE)
 FORECAST_RE = re.compile(r"forecast", re.IGNORECASE)
 SKIP_RE = re.compile(
-    r"^(invited (speakers|testimony) only|note:|language access|for information about language access|deleted:)",
-    re.IGNORECASE,
+    r"^(invited (speakers|testimony) only|note:|language access|for information about language access)", re.IGNORECASE
 )
+DELETED_RE = re.compile(r"^deleted:", re.IGNORECASE)
 AGENDA_RE = re.compile(r"\[SRC:legislature/olis/\w+/agenda_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.pdf\]")
 _NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
 # a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas
@@ -79,6 +80,8 @@ def item_text(it):
     if it.get("MeetingType") == "Tag Line":
         return None
     first = re.sub(r"<[^>]+>", "", (it.get("Comments") or "").strip().split("\n")[0]).strip()
+    if DELETED_RE.match(first):
+        return None
     if SKIP_RE.match(first):
         first = ""
     first = re.sub(r"\s*-\s*ADDED$", "", first).replace("|", "/").replace("[", "(").replace("]", ")")
@@ -104,6 +107,8 @@ def meeting_rows(meetings, items, bills):
         if m["MeetingStatus"] != "Scheduled":
             continue
         its = by_meeting.get(_key(m), [])
+        if not its:  # no items: the agenda isn't posted yet
+            continue
         if m["CommitteeCode"] in REVENUE:
             if not any(FORECAST_RE.search(it.get("Comments") or "") for it in its):
                 continue
@@ -123,12 +128,12 @@ def meeting_rows(meetings, items, bills):
                     key = (
                         key
                         or bool(KEY_RE.search(t))
-                        or (m["CommitteeCode"] == "JWMED" and bool(BUDGET_RE.search(t)))
+                        or (m["CommitteeCode"] != "JWM" and bool(BUDGET_RE.search(t)))
                         or (bool(it.get("MeasurePrefix")) and bill in bills)
                     )
         names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
         verb = "meet" if len(group) > 1 else "meets"
-        event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'agenda not posted yet'}"
+        event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'no items listed'}"
         cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _ in group)
         rows.append((when, f"| {when[:10]} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
     return [r for _, r in sorted(rows)]
@@ -161,7 +166,11 @@ def merge(timeline, rows, today):
         if call != " " + MINOR:
             calls.update(dict.fromkeys(AGENDA_RE.findall(r), call))
     out = [r for r in old if r not in mine]
+    # a row the maintainer edited out of the tool's form is theirs: no second row for its meeting
+    theirs = {c for r in out if r[2:12] >= today for c in AGENDA_RE.findall(r)}
     for r in rows:
+        if theirs & set(AGENDA_RE.findall(r)):
+            continue
         call = next((calls[c] for c in AGENDA_RE.findall(r) if c in calls), None)
         if call is not None:
             r = CALL_RE.sub("", r).replace(" | [SRC:", f"{call} | [SRC:", 1)

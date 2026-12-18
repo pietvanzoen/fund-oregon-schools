@@ -21,11 +21,11 @@ feed of key rows, and a new weekly Action that opens a PR.
   and Revenue committees' forecast meetings (one row for their joint meeting). Each row is cited to the meeting's
   agenda PDF, queued and archived as `legislature/olis/<session>/agenda_<code>_<YYYY-MM-DD-HHMM>.pdf`. A row is key
   when an item's title names funding, the formula, the Quality Education Model, reserves, a forecast or the
-  Department of Education (or a budget, in the Education Subcommittee only, since the full committee hears every
-  agency's budget), or its bill is in `analysis/bills.csv`. Rows the tool wrote (`<committee> meets, <time>: ...`,
+  Department of Education, or a budget (except in the full committee, which hears every agency's budget), or its
+  bill is in `analysis/bills.csv`. A meeting gets a row once its agenda lists items. Rows the tool wrote (`<committee> meets, <time>: ...`,
   cited only to agendas) that are dated today or later are rewritten each run and dropped when the meeting is
-  cancelled or gone. The maintainer's call stands: a row that was key stays key, and one marked minor with their own
-  reason keeps it.
+  cancelled or gone. The maintainer's call stands: a row that was key stays key, one marked minor with their own
+  reason keeps it, and a row they reworded or cited further is theirs and left alone.
 - **Action:** `olis-calendar` runs Mondays after the weekly refresh, pushes the bot's own branch `calendar/olis`
   (rebuilt from main each run) with the deploy key and opens or updates one PR labelled `needs-human` and
   `no-update`. A PR opened with `GITHUB_TOKEN` starts no workflows, so the Action starts `check` on the branch by

@@ -57,6 +57,7 @@ class Helpers(unittest.TestCase):
         assert item_text(item("SFR", "2027-02-02T08:00", "Note:  Meeting with the House Revenue Committee")) is None
         assert item_text(item("SED", "2027-02-02T08:00", "", mtype="Tag Line")) is None
         assert item_text(item("SED", "2027-02-02T08:00", "DELETED: Teacher pay\n")) is None
+        assert item_text(item("JWM", "2027-02-02T08:00", "Deleted: HB 2953\n", "Public Hearing", "HB", 2953)) is None
         assert item_text(item("SED", "2027-02-02T08:00", "Costs | [draft] - ADDED\n")) == "Costs / (draft)"
         assert (
             item_text(item("JWMED", "2027-02-02T13:00", "Department of Education\n", "Public Hearing", "SB", 5516))
@@ -121,15 +122,23 @@ class Rows(unittest.TestCase):
         assert MINOR not in rows[2]
 
     def test_no_items_yet(self):
-        rows = meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set())
-        assert rows == [
-            f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: agenda not posted yet {MINOR} | {SED} |"
-        ]
+        # no agenda items: the agenda isn't posted, so no row (and nothing to queue) until it is
+        assert meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set()) == []
+
+    def test_key_words(self):
+        # whole words: "underfunded" and "reserved" don't make a row key; "budget" does except in full Ways and Means
+        titles = {"SED": "Underfunded mandates", "HED": "Reserved seating", "JWMED": "K-12 budget", "JWM": "Budget"}
+        ms = [meeting(c, f"2027-02-0{i + 2}T08:00") for i, c in enumerate(titles)]
+        its = [item(c, f"2027-02-0{i + 2}T08:00", t) for i, (c, t) in enumerate(titles.items())]
+        assert [MINOR in r for r in meeting_rows(ms, its, set())] == [True, True, False, True]
+        its[1] = item("HED", "2027-02-03T08:00", "Governor's Recommended Budget: K-12 overview")
+        assert MINOR not in meeting_rows(ms, its, set())[1]
 
     def test_queue_rows(self):
         m = meeting("SED", "2027-02-02T08:00")
         ms = [m, meeting("HED", "2027-02-03T15:00", status="Cancelled"), meeting("HREV", "2027-02-03T08:00")]
-        rows = queue_rows(ms, meeting_rows(ms, [], set()), {"other.pdf"})
+        its = [item(x["CommitteeCode"], x["MeetingDate"][:16], "<b>Topic</b>") for x in ms]
+        rows = queue_rows(ms, meeting_rows(ms, its, set()), {"other.pdf"})
         # only agendas a row cites: not the cancelled meeting, nor a revenue meeting with no forecast
         assert rows == [
             [
@@ -142,7 +151,9 @@ class Rows(unittest.TestCase):
             ]
         ]
         assert (
-            queue_rows([m], meeting_rows([m], [], set()), {"legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf"})
+            queue_rows(
+                [m], meeting_rows([m], its[:1], set()), {"legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf"}
+            )
             == []
         )
 
@@ -183,6 +194,14 @@ class Merge(unittest.TestCase):
         )
         assert f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: School funding {own} | {SED} |" in out
         assert hand in out
+
+    def test_merge_leaves_an_edited_row_alone(self):
+        # a tool row the maintainer reworded or cited further is theirs: kept as is, and no second row is added
+        old = f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        edited = f"| 2027-02-02 | SED hears media literacy | {SED} [SRC:gov/x.pdf] |"
+        new = [f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |"]
+        out = merge(TIMELINE.replace(old, edited), new, "2027-01-25")
+        assert edited in out and "Fresh" not in out
 
     def test_merge_drops_gone_meetings(self):
         # a meeting no longer scheduled (cancelled or moved) loses its row; hand-written rows stay
