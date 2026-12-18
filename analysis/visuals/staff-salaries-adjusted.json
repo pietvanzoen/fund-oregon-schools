@@ -4,7 +4,7 @@
   "title": "After inflation, average salaries dropped in 2021-22 and were back near their 2015-16 level by 2025-26",
   "description": "Line chart: Oregon's average salaries for superintendents, principals, assistant principals and teachers, 2015-16 to 2025-26, in 2012-13 dollars.",
   "unit": "$",
-  "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in 2012-13 dollars: our adjustment with the West Region consumer price index.",
+  "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in 2012-13 dollars: our adjustment with the West Region consumer price index. The scale differs from the chart before inflation.",
   "x_label": "School year",
   "x": [
     "2015-16",
@@ -90,8 +90,8 @@
     }
   ],
   "notes": [
-    "The salaries are the Department of Education's averages, not adjusted for inflation, from its report cards, the same figures as the chart before inflation [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. We adjusted them to 2012-13 dollars with the consumer price index for the West region, all items, the index the department names [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:reference/fred/cuur0400sa0.txt], averaged over each school year from July to June [DER:staff_salaries/adj_teachers_2025_26].",
-    "The department prints its own adjusted figures for three years. Ours are higher by {derived/staff_salaries/gap_vs_ode_2015_16} in 2015-16, {derived/staff_salaries/gap_vs_ode_2019_20} in 2019-20 and {derived/staff_salaries/gap_vs_ode_2025_26} in 2025-26 [DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20] [DER:staff_salaries/gap_vs_ode_2025_26]; the department doesn't say how it averages the index over a school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Both show the same direction for each category from 2015-16 to 2025-26.",
+    "The salaries are the Department of Education's averages from its report cards, the figures in the chart of salaries not adjusted for inflation [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:ode/accountability/2018_statewide-report-card_2017-18.pdf p.22] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]; it starts in 2015-16, as that chart does. Our adjustment puts them in 2012-13 dollars with the consumer price index for the West region, all items, the index the department names [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:reference/fred/cuur0400sa0.txt], averaged over each school year from July to June [DER:staff_salaries/adj_teachers_2025_26].",
+    "The department prints its own adjusted figures for three years. Ours are higher by {derived/staff_salaries/gap_vs_ode_2015_16} in 2015-16, {derived/staff_salaries/gap_vs_ode_2019_20} in 2019-20 and {derived/staff_salaries/gap_vs_ode_2025_26} in 2025-26 [DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20] [DER:staff_salaries/gap_vs_ode_2025_26]; the department doesn't say how it applies the index, and the ways of averaging it tried for this chart don't close the gap [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Both show the same direction for each category from 2015-16 to 2025-26.",
     "The index has no value for October 2025 [SRC:reference/fred/cuur0400sa0.txt], so the 2025-26 average uses the other 11 months [DER:staff_salaries/adj_teachers_2025_26]."
   ]
 }
