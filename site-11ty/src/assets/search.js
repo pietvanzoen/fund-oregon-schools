@@ -1,5 +1,5 @@
-// pattern: mixed (needs refactoring): show(), run()
-import { esc } from "./html.js";
+// pattern: imperative shell
+import { countByKind, filterDocs, knownKind, resultHtml, statusText } from "./search-core.js";
 
 // Search results from Pagefind's index, in the site's own markup. Every result loads at once (the index is
 // small), so the filter counts and switching filters need no new search.
@@ -7,10 +7,9 @@ import { esc } from "./html.js";
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const query = (params.get("q") || "").trim();
-  let kind = params.get("kind") || "";
-  const ICON = { Guide: "guide", Topic: "topic", Person: "person", Term: "term" };
-  // Pagefind's excerpt is escaped text with <mark> around matches; keep only the marks
-  const excerpt = (html) => html.replace(/<(?!\/?mark>)[^>]*>/g, "");
+  const links = [...$("search-filters").querySelectorAll("a")];
+  const kinds = links.map((a) => a.dataset.kind);
+  let kind = knownKind(params.get("kind"), kinds);
   // The hosted preview serves files, not folders, so its links end in index.html (see eleventy.config.js)
   const preview = location.pathname.endsWith("/index.html");
   const root = new URL("../", location.href);
@@ -20,7 +19,8 @@ import { esc } from "./html.js";
   if (query) {
     document.querySelector("h1").textContent = `Search results for "${query}"`;
     document.title = `Search results for "${query}" · Oregon Ed Trail`;
-    run().catch(() => {
+    run().catch((e) => {
+      console.error(e);
       $("search-status").textContent = "Search isn't working right now. Try again later.";
     });
   }
@@ -31,10 +31,10 @@ import { esc } from "./html.js";
     await pagefind.init();
     const found = await pagefind.search(query);
     const all = await Promise.all(found.results.map((r) => r.data()));
-    const links = [...$("search-filters").querySelectorAll("a")];
+    const counts = countByKind(all, kinds);
     for (const a of links) {
       const k = a.dataset.kind;
-      a.querySelector(".count").textContent = all.filter((d) => !k || d.filters.kind?.[0] === k).length;
+      a.querySelector(".count").textContent = counts[k];
       const p = new URLSearchParams({ q: query });
       if (k) p.set("kind", k);
       a.href = `${location.pathname}?${p}`;
@@ -42,34 +42,20 @@ import { esc } from "./html.js";
         e.preventDefault();
         kind = k;
         history.replaceState(null, "", a.href);
-        show(all, links);
+        show(all);
       });
     }
     $("search-filters").hidden = false;
-    show(all, links);
+    show(all);
   }
 
-  function show(all, links) {
+  function show(all) {
     for (const a of links)
       a.dataset.kind === kind ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
-    const list = all.filter((d) => !kind || d.filters.kind?.[0] === kind);
-    const label = links
-      .find((a) => a.dataset.kind === kind)
-      ?.firstChild.textContent.trim()
-      .toLowerCase();
-    const n = list.length;
-    $("search-status").textContent =
-      `${n} ${n === 1 ? "result" : "results"} for "${query}"${kind ? ` in ${label}` : ""}`;
-    $("search-none").hidden = n > 0;
-    $("search-results").innerHTML = list
-      .map((d) => {
-        const k = d.filters.kind?.[0] || "Page";
-        const line = d.meta.line ? esc(d.meta.line) : excerpt(d.excerpt);
-        return (
-          `<li class="box result"><p class="result-kind"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-${ICON[k] || "topic"}"/></svg>${esc(k)}</p>` +
-          `<h2><a href="${esc(href(d.url))}">${esc(d.meta.title)}</a></h2><p class="result-line${d.meta.line ? " muted" : ""}">${line}</p></li>`
-        );
-      })
-      .join("");
+    const list = filterDocs(all, kind);
+    const label = kind ? links.find((a) => a.dataset.kind === kind).firstChild.textContent.trim() : "";
+    $("search-status").textContent = statusText(list.length, query, label);
+    $("search-none").hidden = list.length > 0;
+    $("search-results").innerHTML = list.map((d) => resultHtml(d, href(d.url))).join("");
   }
 }

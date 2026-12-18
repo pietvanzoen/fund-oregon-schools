@@ -80,3 +80,15 @@ describe("related pages on a term's page", () => {
   it("puts each page under its kind", () =>
     assert.match(aside, /People<\/h3><ul class="side-list"><li><a[^>]+href="\/person\/p\/"/));
 });
+
+describe("a topic with no sections", () => {
+  it("throws, naming the topic file", () => {
+    const p = page("topic:a", "Topic A");
+    p.body = "<h1>Topic A</h1><p>no sections</p>";
+    p.sourceFile = "analysis/topics/a.md";
+    assert.throws(
+      () => finish({ ...ctx, visuals: {} }, [p, page("visuals", "Charts and diagrams")]),
+      /analysis\/topics\/a\.md: no ## section/,
+    );
+  });
+});

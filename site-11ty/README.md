@@ -17,13 +17,13 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`. `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
-- The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js`), then Pagefind indexes
+- The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   topic, person and glossary pages for search.
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check

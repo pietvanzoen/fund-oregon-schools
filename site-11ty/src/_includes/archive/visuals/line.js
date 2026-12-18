@@ -2,7 +2,7 @@
 // The line visual.
 
 import { esc } from "../../../assets/html.js";
-import { barMoney, money, plainNum } from "../format.js";
+import { barMoney, money, niceScale, plainNum } from "../format.js";
 import { fill, lineRows, notesBlock, vizLinks } from "./rows.js";
 
 // Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
@@ -17,16 +17,14 @@ export function lineHtml(ctx, v, here) {
   const rows = v.series.map((s) => lineRows(ctx, v, s));
   const cols = v.table_columns || []; // listed in the table only, not drawn (#301)
   const colRows = cols.map((s) => lineRows(ctx, v, s));
-  const max = Math.max(
-    ...rows
+  const { step, top } = niceScale(
+    rows
       .flat()
       .filter(Boolean)
       .map((r) => Number(r.value)),
+    5,
+    `analysis/visuals/${v.id}.json`,
   );
-  // gridlines: a step of 1, 2 or 5 times a power of ten, at most six lines, the scale ending on one
-  const mag = 10 ** Math.floor(Math.log10(max / 5));
-  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= max / 5);
-  const top = Math.ceil(max / step) * step;
   const X = (i) => (n === 1 ? 0 : (i / (n - 1)) * 100);
   const Y = (r) => (1 - Number(r.value) / top) * 100;
   const xLabel = (x) => esc(x).replace(/(\d)-(\d)/g, "$1‑$2");
@@ -60,8 +58,8 @@ export function lineHtml(ctx, v, here) {
         .join(""),
     )
     .join("");
-  // Labels pushed apart so none overlap. The plot has a fixed height, so positions are in px; a label's height is
-  // estimated from its words (about 12 characters fit a line of the end column) plus a line for its value
+  // Labels pushed apart so none overlap. The plot has a fixed height, so positions are in px.
+  // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
   const spread = (items, gap) => {
     items.sort((a, b) => a.y - b.y);
     const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;

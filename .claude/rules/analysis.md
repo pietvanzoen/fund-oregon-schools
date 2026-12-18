@@ -104,9 +104,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `tentative`, `expected`; only an `expected` span may give months alone), and an optional `rule`, one of its one-day
      events, drawn as a dashed line across every lane. Notes are cited. The list of events by date is the text version
      and replaces the plot on phones. Why: `adr/20261215-0649-calendar-visuals.md`.
-     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and `unit`, `nodes` (a `label`
+     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and the unit `$M` (every row too), `nodes` (a `label`
      with no digits and a `col`, 0 for sources) and `links`, each a row from a node to one in a later column; band widths
-     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out,
+     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out (to within half a unit of each figure's last digit),
      so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
      each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
      Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in
@@ -140,9 +140,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     reported as "verify after fetch", not guessed. The session verifies each finding against the source before fixing
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
-    row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
-    showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
+    row (cited, like everything else). Every row gets a short plain-text `tooltip` that says what it is, drawn from its
+    definition (a short form's, like GRB, from its full-name row), without opening with the term or full name its card and list title already show ("The student count the
+    formula is built on", not "ADM: average daily membership, …"; short enough that "Full name (ACRONYM): " and it fit the 160-character search snippet; `check_citations.py`
+    enforces all three). It's the line under the
+    term on the Glossary page and in its preview card, shown on the
+    first use on each page of the acronym or its full name (a term of art matched in any case), which links to the term's page;
+    every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
     Office of Economic Analysis, so write out "Oregon Education Association".

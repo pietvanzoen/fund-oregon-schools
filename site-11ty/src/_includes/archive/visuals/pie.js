@@ -3,7 +3,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { plainNum } from "../format.js";
-import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
+import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
 // A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
 // local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
@@ -15,10 +15,18 @@ const PIE = [
 ];
 const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
 export function pieHtml(ctx, v, here) {
+  const file = `analysis/visuals/${v.id}.json`;
   const val = (ref) => Number(rowOf(ctx, v, ref).value);
-  // each ring is scaled to its own sum, so a rounding gap between the slices and their group doesn't open a hole
+  // slices match their group within rounding (as check_citations.py's adds_up), so scaling a ring closes only that gap
+  for (const g of v.groups) {
+    const sum = g.slices.reduce((a, x) => a + val(x.ref), 0);
+    const tol = (g.slices.length + 1) * halfUnit(rowOf(ctx, v, g.ref).value);
+    if (Math.abs(sum - val(g.ref)) > tol + 1e-9)
+      throw new Error(`${file}: group ${g.ref}: its slices add up to ${sum}, not ${val(g.ref)}`);
+  }
   const ring = (items) => {
     const sum = items.reduce((a, x) => a + x.n, 0);
+    if (!(sum > 0)) throw new Error(`${file}: a ring adds up to ${sum}`);
     let at = 0;
     return items.map((x) => {
       const from = (at / sum) * 360;
@@ -47,7 +55,7 @@ export function pieHtml(ctx, v, here) {
   const pct = (x) => {
     if (!x.share) return "";
     const n = Number(rowOf(ctx, v, x.share).value);
-    return n ? `${n}%` : "&lt;0.1%";
+    return n || !val(x.ref) ? `${n}%` : "&lt;0.1%";
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
   const row = (cls, col, label, x) =>

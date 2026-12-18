@@ -61,7 +61,7 @@ export function build(archive) {
       noindex: !!p.noindex,
       seo: p.seo || "",
       wide: !!p.wide,
-      script: p.script || "",
+      module: p.module || "",
       crumbs: p.crumbs
         ? p.crumbs
         : p.id.startsWith("topic:")

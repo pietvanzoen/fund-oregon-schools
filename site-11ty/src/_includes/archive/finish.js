@@ -2,6 +2,7 @@
 // After every page exists: backlinks, the charts-and-diagrams list, and each page's layout fields.
 
 import { esc, scrollTables } from "../../assets/html.js";
+import { pageKind } from "../../assets/search-core.js";
 import { icon } from "../icons.js";
 import { REPO } from "../site.js";
 import { termCard, termTitle } from "./entities.js";
@@ -96,6 +97,7 @@ export function finish(ctx, pages) {
     if (p.id.startsWith("topic:")) {
       // The paragraph before the first section is a note for maintainers (decision, open issues, data files): it goes to the foot
       const i = p.html.indexOf("<h2 ");
+      if (i < 0) throw new Error(`${p.sourceFile}: no ## section`);
       p.note = p.html
         .slice(0, i)
         .trim()
@@ -185,11 +187,8 @@ export function finish(ctx, pages) {
           : walk
             ? ["Guides", "/guides/"]
             : null;
-    p.kind =
-      { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
-        p.id.split(":")[0]
-      ] || "";
-    // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
+    p.kind = pageKind(p.id);
+    // The kind named on the page's link-preview card (og-layout.js); lists and one-off pages show none
     p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
   }
 }
