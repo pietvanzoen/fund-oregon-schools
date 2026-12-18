@@ -1,7 +1,9 @@
 // pattern: functional core
-// The formula calculator's method page (/tools/formula-calculator/method/): its coverage check for the column list,
-// the Changes list from What's new, and the page's text. tools.js passes in the figures and source tags; the text is
-// Markdown for Page.render. Tested in test/calculator-method.test.js.
+// The formula calculator's method page (/tools/formula-calculator/method/): its text, from the figures tools.js passes
+// in, as Markdown for Page.render. Tested in test/calculator-method.test.js. Why: adr/20261218-0650-calculator-column-descriptions-in-the-build.md
+import { cents } from "../../../assets/calculator-view.js";
+import { STACK } from "../../../assets/html.js";
+import { LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { apDate } from "../format.js";
 
 // Problems with the column descriptions, as messages. notes: file -> { column: description }; headers: file -> its
@@ -28,30 +30,64 @@ export function calculatorChanges(updates) {
     .map(([r]) => r);
 }
 
-const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 // One district's grant worked by hand: extended ADMw × dollars per weighted student × funding ratio, plus
 // transportation, less local revenue
 export function exampleSentence(d, ratio) {
   const ext = d.ext.toLocaleString("en-US", { maximumFractionDigits: 4 });
-  return `${d.name} at current law works out as ${ext} × ${cents(d.target)} × ${ratio} = ${cents(d.gpg)}, plus ${cents(d.trans)}, less ${cents(d.local)}, = ${cents(d.ssf)}.`;
+  return `${d.name} at current law works out as extended ADMw ${ext} × target ${cents(d.target)} × funding ratio ${ratio} = General Purpose Grant ${cents(d.gpg)}, plus transportation ${cents(d.trans)}, less local revenue ${cents(d.local)}, = grant ${cents(d.ssf)}.`;
 }
 
 // Bullets of the update rows, each with its date and, where it has one, its pull request
 export const changesList = (rows, repo) =>
   rows.map((r) => `- **${apDate(r.date)}:** ${r.text}${r.pr ? ` · [#${r.pr}](${repo}/pull/${r.pr})` : ""}`).join("\n");
 
-const stack = "<!-- stack -->";
 // A Markdown table of rows of cells
 const md = (head, rows) =>
   `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}`;
 
 // One column list: a heading, what the file is and its columns. Tables stack on a phone.
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+// a small count as a word, a larger one as digits
+export const countWord = (n) => WORDS[n] ?? String(n);
+
+// The capped special education counts that are 11% of ADMr to hundredths, as the readings table says. A capped count is
+// one below the child count; a year's ADMr is d.check.admr. Returns how many there are, how many match and the rest.
+/** @param {{name: string, check: {admr: Record<"cur"|"prior", number>}, iep: Record<"cur"|"prior", {child: number, capped: number}>}[]} districts */
+export function scaledCountCheck(districts) {
+  const LABEL = { cur: "2026-27", prior: "2025-26" };
+  let total = 0;
+  const odd = [];
+  for (const d of districts)
+    for (const y of /** @type {const} */ (["cur", "prior"])) {
+      const { child, capped } = d.iep[y];
+      if (capped >= child) continue;
+      total++;
+      if (Math.abs(capped - Math.round(d.check.admr[y] * LAW_CAP * 100) / 100) > 1e-9)
+        odd.push({ name: d.name, year: LABEL[y] });
+    }
+  return { total, matches: total - odd.length, odd };
+}
+
+// The weighted students funded outside any district, two ways: worked back from the department's funding ratio
+// (outside, in dollars at $4,500 each, as calculate() gives it), and the statewide ADMw less the districts' extended
+// ADMw. gap: how far the second moves the funding ratio at current law.
+/** @param {{pot: number, ratio: number, districts: {target: number, ext: number, trans: number}[]}} model @param {number} outside @param {number} statewide */
+export function outsideCheck(model, outside, statewide) {
+  const forGrants = model.pot - sum(model.districts, (d) => d.trans);
+  const inDistricts = sum(model.districts, (d) => d.target * d.ext);
+  const summed = statewide - sum(model.districts, (d) => d.ext);
+  return {
+    fromRatio: outside / 4500,
+    summed,
+    gap: Math.abs(model.ratio - forGrants / (inDistricts + summed * 4500)),
+  };
+}
+
 export function columnsMarkdown(files, notes) {
   return files
     .map(
       ({ file, title, about }) =>
-        `### ${title}\n\n${about}\n\n<div class="method-cols">\n\n${stack}\n${md(
+        `### ${title}\n\n${about}\n\n<div class="method-table">\n\n${STACK}\n${md(
           ["Column", "Meaning"],
           Object.entries(notes[file]).map(([c, text]) => [`\`${c}\``, text]),
         )}\n\n</div>`,
@@ -69,7 +105,7 @@ export function stepsMarkdown(f) {
     [
       "1. Special education counted, each year",
       "`sped_counted_cur`, `_prior`",
-      "`MAX(sped_dept, IF(capped < child, MIN(child, ROUND(capped × cap ÷ 0.11, 2)), child))`. With no cap, `child`.",
+      "`MAX(sped_dept, IF(capped < child, MIN(child, ROUND(capped × cap ÷ 0.11, 2)), child))`. With no cap, `MAX(sped_dept, child)`.",
     ],
     [
       "2. Weighted students added, each year",
@@ -90,7 +126,7 @@ export function stepsMarkdown(f) {
     [
       "5b. Funding ratio",
       "`ratio`",
-      "`(formula_total − transportation_total) ÷ (SUM(weighted_at_target) + outside_at_target)`, where `weighted_at_target = target × ext_new`",
+      "`(formula_total − transportation_total) ÷ SUM(weighted_at_target)`, summed over every row, the outside row included, where `weighted_at_target = target × ext_new`",
     ],
     ["6. General Purpose Grant", "`gpg`", "`ext_new × target × ratio`"],
     [
@@ -101,23 +137,23 @@ export function stepsMarkdown(f) {
     ["8. Grant", "`grant`", "`MAX(0, grant_before_floor)`"],
     ["Change", "`change`", "`grant − grant_dept`"],
   ];
-  return `A grant takes eight steps, from the department's student counts to the grant. Each row of the table names the step's column in the CSV and gives its formula as a spreadsheet writes it.
+  return `A grant takes eight numbered steps, from the department's student counts to the grant. Each row of the table names the step's column in the CSV and gives its formula as a spreadsheet writes it.
 
-<div class="method-steps">
+<div class="method-table">
 
-${stack}
+${STACK}
 ${md(["Step", "Column", "Formula"], steps)}
 
 </div>
 
 Four terms in the formulas need a word.
 
-- **\`sped_dept\`** is the special education count the department prints for a year, including students it approved above the cap ${f.B} ${f.B25}.
+- **\`sped_dept\`** is the department's count at the cap plus the students it approved above the cap, two lines it prints for each year ${f.B} ${f.B25}.
 - **\`capped\`** is the department's count for the year at the cap ${f.B} ${f.B25}.
 - **\`child\`** is the count of students in special education before the cap ${f.B} ${f.B25}.
-- **\`cap\`** is the cap you pick, as a share of a district's resident students (ADMr). The law gives the special education weight only up to 11% of them, unless the department approves more ${f.ORS}.
+- **\`cap\`** is the cap you pick, as a share of a district's resident students (ADMr). The law gives the special education weight only up to 11% of a district's students (ADM), unless the department approves more ${f.ORS}. The department applies the 11% to ADMr ${f.B}.
 
-The groups in step 2 are the ones the formula weighs. It counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children, which the law weighs together ${f.ORS}. The department also adds 1.0 for students in pregnant and parenting programs ${f.W} ${f.B}.
+The groups in step 2 are the ones the calculator lets you change. The formula counts each student once, then gives extra weight to some: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children, which the law weighs together ${f.ORS}. The department also adds 1.0 for students in pregnant and parenting programs ${f.W} ${f.B}.
 
 The small school corrections are a fifth group. The law adds a set number of weighted students for each remote small elementary school and small high school ${f.ORS}, and the department prints each district's amount for both years ${f.B}. The calculation counts the two together at a weight equal to the scale, so 1 is current law.
 
@@ -125,39 +161,42 @@ For each district, the calculation adds each group's change to both years' weigh
 
 The money the department shares among districts, ${f.pot}, stays the same ${f.E1}. So when weights rise, the funding ratio falls until grants again use up that money ${f.ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too, which is why the district table shows them as one row, Programs outside districts.
 
-A district's General Purpose Grant is its weighted students times $4,500 plus $25 for each year its teachers' average experience is above the state's (less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${f.ORS} ${f.EP13}.
-
-At current law, student counts give back each printed ADMw to within 0.02, and the calculation gives back each printed General Purpose Grant and grant to within $1. The small gaps come from the department's rounding of each weighted line.
+A district's General Purpose Grant is its weighted students times its target per ADMw ($4,500 plus $25 for each year its teachers' average experience is above the state's, less for each year below), times the funding ratio. Its grant is that plus its transportation grant, minus its local revenue, and never less than $0 ${f.ORS} ${f.EP13}.
 
 ${f.example} ${f.EP13}`;
 }
 
+/**
+ * @param {{E1: string, EP2: string, EALL: string, B: string, B25: string, ORS: string, GB: string, HB: string, zero: string,
+ *   toward: number, onTop: number, cost: string, outsideStudents: string, outsideSummed: string, ratioGap: string,
+ *   scaled: {matches: number, total: number}, oddWord: string, oddYears: string, oddNames: string, roundingCost: string}} f
+ */
 export function readingsMarkdown(f) {
   const rows = [
     [
       "Programs outside districts are held at the department's count; only the ratio moves their money",
-      `The district pages don't list them. The printed ratio ${f.EP2} leaves about 5,087.5 weighted students at $4,500. Our sum from the estimates' first page (665,340 statewide ADMw ${f.E1} less the districts') gives 5,087.74`,
-      "The ratio moves in its sixth decimal",
+      `The district pages don't list them. Working back from the printed ratio ${f.EP2} leaves about ${f.outsideStudents} weighted students funded outside any district, at $4,500 each. Subtracting the districts' extended ADMw from the 665,340 statewide ADMw ${f.E1} gives ${f.outsideSummed}`,
+      `The ratio moves by about ${f.ratioGap} at current law, in its seventh decimal place`,
     ],
     [
-      "A $0-grant district's local revenue is counted before the department's cap",
-      `Only the ${f.zero} $0-grant districts have a negative Revenue Adjustment ${f.E1}. By our reading it is local revenue above their formula amount`,
+      "The department caps a $0-grant district's local revenue at its formula amount, by our reading; the calculation counts it before the cap",
+      `By our count, only the ${f.zero} $0-grant districts have a negative Revenue Adjustment, which by our reading is their local revenue above the formula amount`,
       "Those districts start getting a grant at a different point",
     ],
     [
       "The scaled special education count is rounded to hundredths",
-      `The capped count is 11% of ADMr rounded to hundredths in 329 of 333 capped counts across both years ${f.B} ${f.B25}`,
-      "Up to $54 a district at current weights and caps of 12% to 20%; more at a higher special education weight",
+      `By our tally, the capped count is 11% of ADMr rounded to hundredths in ${f.scaled.matches} of ${f.scaled.total} capped counts across both years`,
+      `Up to about ${f.roundingCost} a district at current weights and caps of 12% to 20%; more at a higher special education weight`,
     ],
     [
       "Approved students count toward a higher cap, not on top of it",
-      `The department prints one approved amount, the same in both years ${f.B}`,
+      `The department prints one approved amount for each district, the same in both years ${f.B}`,
       "A higher cap counts more students; the paragraph after this table gives both counts",
     ],
     [
-      "Four 2025-26 capped counts that aren't 11% are scaled the same way",
-      `Crook County, Double O, Drewsey and South Harney ${f.B25}`,
-      "Those districts' 2025-26 counts at another cap",
+      `${f.oddWord[0].toUpperCase()}${f.oddWord.slice(1)} capped counts that aren't 11% of ADMr are scaled the same way`,
+      `By our tally, they are ${f.oddYears} counts for ${f.oddNames}`,
+      "Those districts' counts at another cap",
     ],
     [
       "Extended ADMw changes only by the change in the larger year",
@@ -167,16 +206,19 @@ export function readingsMarkdown(f) {
   ];
   return `The department's pages leave six choices open. Each row of the table gives the reading the calculation makes, the reason for it and what moves if it is wrong.
 
-${stack}
+${STACK}
 ${md(["Choice", "Why", "What changes if it's wrong"], rows)}
 
-The Governor's 2027-29 budget gives $27.0 million to raise the special education cap to 12% ${f.GB}. At that cap, counting approved students toward the cap adds about ${Math.round(f.toward).toLocaleString("en-US")} students in 2026-27, which is about ${f.cost} over two years at the 2026-27 amount per weighted student, close to the Governor's figure, by our estimate. Counting them on top of the cap would add about ${Math.round(f.onTop).toLocaleString("en-US")} students. House Bill 2953 (2025) as introduced would have removed the cap ${f.HB}.
+The Governor's recommended 2027-29 budget would provide $27.0 million to raise the special education cap to 12% ${f.GB}. At that cap, counting approved students toward the cap adds about ${Math.round(f.toward).toLocaleString("en-US")} students in 2026-27, which is about ${f.cost} over two years at the 2026-27 amount per weighted student, by our estimate. Counting them on top of the cap would add about ${Math.round(f.onTop).toLocaleString("en-US")} students. House Bill 2953 (2025) as introduced would have removed the cap ${f.HB}.
 
-The department prints each district's special education child count before the cap and the count it weights, in both years ${f.B} ${f.B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, rounded to hundredths of a student as the department rounds, never past the child count. A district keeps its approved amount only where that is the larger count.`;
+The department prints each district's special education child count before the cap and the count it weights, in both years ${f.B} ${f.B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, rounded to hundredths of a student as the department rounds, never past the child count. At a higher cap, a district's count is the larger of its approved amount and its scaled count.`;
 }
 
-export const CHECKED = `The calculation was checked three ways.
+// shortcut: the second-calculation figures ($76, 21 settings, 10 districts) are frozen from the unpublished Dec 17,
+// 2026 check; rewrite them if the check is rerun
+/** @param {{districts: number, gap: string}} f */
+export const checkedMarkdown = (f) => `The calculation was checked three ways.
 
-- **Against the department.** At current law, every district's General Purpose Grant and grant come back within $1 of the printed figures, and student counts give back the printed ADMw in both years within 0.02. The site's build fails if they don't. The actual largest gap is $0.009.
-- **Against a second calculation.** It was written without reading the formula's code, from an earlier version of the page, the law, the department's pages and the data files. The two agree within 1 cent for all 197 districts at 21 settings. At four settings with a cap of 12% to 20%, they differed by up to $76, all of it because the second calculation didn't round step 1. It isn't published.
+- **Against the department.** At current law, every district's General Purpose Grant and grant come back within $1 of the printed figures, and student counts give back the printed ADMw in both years within 0.02. The site's build fails if they don't. The actual largest gap is ${f.gap}. The small gaps come from the department's rounding of each weighted line.
+- **Against a second calculation.** It was written without reading the formula's code, from an earlier version of the page, the law, the department's pages and the data files. The two agree within 1 cent for all ${f.districts} districts at 21 settings. At four settings with a cap of 12% to 20%, they differed by up to $76, all of it because the second calculation didn't round step 1. It isn't published.
 - **On every change.** Tests recheck 10 districts at four settings against the second calculation, and at a 12% cap against this calculation's earlier results, on a frozen copy of the data.`;

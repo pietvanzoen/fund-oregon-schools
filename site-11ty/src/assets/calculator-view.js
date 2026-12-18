@@ -127,7 +127,7 @@ export function rowHtml(x) {
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 // a signed count of weighted students: "+ 20.4000", "− 40.0000", and "0.0000" for none
 const n4signed = (v) => (Math.round(Math.abs(v) * 1e4) === 0 ? n4(0) : `${v > 0 ? "+" : "−"} ${n4(v)}`);
-const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // The department's figure for a step and the page it prints it on, as the Department column shows it: the figure, then
 // a link to the document's page (no link if the page's documents aren't given)

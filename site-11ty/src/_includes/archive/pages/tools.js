@@ -16,6 +16,7 @@ import {
 } from "../../../assets/calculator-results.js";
 import {
   capNote,
+  cents,
   exampleHtml,
   groupHtml,
   LABELS,
@@ -36,13 +37,16 @@ import { formatAmount, reEscape } from "../format.js";
 import { Page } from "../page.js";
 import { COLUMN_NOTES } from "./calculator-columns.js";
 import {
-  CHECKED,
   calculatorChanges,
   changesList,
+  checkedMarkdown,
   columnProblems,
   columnsMarkdown,
+  countWord,
   exampleSentence,
+  outsideCheck,
   readingsMarkdown,
+  scaledCountCheck,
   stepsMarkdown,
 } from "./calculator-method.js";
 
@@ -56,6 +60,12 @@ const DOCS = {
   prior: "ode/ssf/2025-26_admw-breakout_2026-05-01.pdf",
 };
 const URL_PATH = "/tools/formula-calculator/";
+// The statewide ADMw on the estimates' first page, which the data files don't hold
+// shortcut: typed from p.1 of the Nov. 16 estimate, so a new estimate needs it changed here; move it to ssf_statewide_2026-27.csv then
+const STATEWIDE_ADMW = 665340;
+// shortcut: frozen from a one-off run on Dec. 18, 2026 with the special education count's rounding to hundredths off,
+// caps 12% to 20% in steps of 1%, current weights: the most a district's grant moves (North Clackamas SD 12 at 14%)
+const ROUNDING_COST = "$57";
 const METHOD_URL = `${URL_PATH}method/`;
 // a blank or missing cell is NaN, not 0, so checkFormula catches it
 const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]));
@@ -188,7 +198,7 @@ The results are our own illustrative calculation, not department figures. Studen
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
 - **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator has a separate box that scales them.
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
-- **The 2.0 limit on a student's combined extra weight** ${ORS}: a limit, not a weight, and the department publishes no student-level counts to model it with.`,
+- **The 2.0 limit on a student's combined extra weight:** a limit, not a weight. It doesn't count the weights for poverty, foster care and neglected and delinquent children, or for small schools ${ORS}. The department publishes no student-level counts to model it with.`,
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
@@ -276,14 +286,13 @@ The tables below show one district's students with extra weight, then work it th
     p.render(
       `## Method and data
 
-The calculation starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}. It reworks the formula's first stage, which turns each district's students into weighted students and shares a fixed sum of money over them ${ORS}, at the weights and special education cap you pick. The money the department shares among districts, ${usd(model.pot)}, stays where it is ${E}. At current law, the calculation gives back every printed General Purpose Grant and grant to within $1.
+The calculation starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}. It reworks the part of the formula that shares the total among districts by weighted students ${ORS}, at the weights and special education cap you pick. The money the department shares among districts, ${usd(model.pot)}, stays where it is ${E}. At current law, the calculation gives back every printed General Purpose Grant and grant to within $1.
 
 ### What it leaves out
 
 The results leave out the following, so they are not forecasts of any district's payment.
 
-- **The 2.0 limit on a student's combined extra weight** ${ORS}. The department publishes no student-level counts to model it with.
-- **The other weights and limits** under "Why only these weights?" above.
+- **The weights and limits** listed under "Why only these weights?" above, including the 2.0 limit on a student's combined extra weight.
 - **Grants to education service districts and high-cost disability grants** ${E}.
 - **Any change in enrollment.**
 - **Final payments.** These figures are November estimates, not final payments ${E}.
@@ -322,9 +331,15 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   const problems = columnProblems(COLUMN_NOTES, headers);
   if (problems.length)
     throw new Error(`formula calculator: column descriptions (calculator-columns.js):\n  ${problems.join("\n  ")}`);
-  const dollars = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const ex = model.districts.find((d) => d.id === EXAMPLE);
   const zeroDistricts = base.rows.filter((r) => r.ode <= 0).length;
+  // the readings table says only $0-grant districts have a negative Revenue Adjustment: stop the build if the data stops saying it
+  const negative = model.districts.filter((d) => (d.adj ?? 0) < 0);
+  if (negative.length !== zeroDistricts || negative.some((d) => d.ssf > 0))
+    throw new Error("formula calculator: the readings say only $0-grant districts have a negative Revenue Adjustment");
+  const outsideSums = outsideCheck(model, base.outside, STATEWIDE_ADMW);
+  const scaled = scaledCountCheck(model.districts);
+  const odd = scaled.odd;
   const tag = (doc, page) => `[SRC:${doc}${page ? ` p.${page}` : ""}]`;
   const f = {
     E1: E,
@@ -338,13 +353,25 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
     GB: "[SRC:gov/budget/2027-29_gb_education.pdf p.2]",
     HB: "[SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1]",
     pot: usd(model.pot),
-    outside: dollars(base.outside),
+    outside: cents(base.outside),
     example: exampleSentence(ex, model.ratio),
-    zero:
-      ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][zeroDistricts] ?? zeroDistricts,
+    zero: countWord(zeroDistricts),
     toward,
     onTop,
     cost: `$${(capCost(toward, base.ratio) / 1e6).toFixed(1)} million`,
+    districts: model.districts.length,
+    gap: `$${Math.max(...base.rows.map((r) => Math.abs(r.grant - r.ode))).toFixed(3)}`,
+    outsideStudents: outsideSums.fromRatio.toLocaleString("en-US", { maximumFractionDigits: 1 }),
+    outsideSummed: outsideSums.summed.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+    ratioGap: outsideSums.gap.toFixed(7),
+    scaled,
+    oddWord: countWord(odd.length),
+    oddYears: [...new Set(odd.map((o) => o.year))].join(" and "),
+    oddNames: odd
+      .map((o) => o.name)
+      .join(", ")
+      .replace(/, ([^,]*)$/, " and $1"),
+    roundingCost: ROUNDING_COST,
   };
   const FILES = [
     {
@@ -382,7 +409,7 @@ ${readingsMarkdown(f)}
 
 ## How the calculation was checked
 
-${CHECKED}
+${checkedMarkdown(f)}
 
 ## Data
 
