@@ -117,8 +117,8 @@ function quotesPage(ctx, pages) {
 }
 
 // Timeline: upcoming rows first (soonest first), then past rows (newest first), split at build time
-function timelinePage({ timeline, today }, listPage) {
-  const text = timeline;
+// timeline.md with its one table split into "Coming up" (today on) and "What's happened" (newest first)
+export function timelineMd(text, today) {
   const rows = text.match(/^\| \d{4}-.*\|$/gm);
   const block = rows.join("\n");
   if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
@@ -134,7 +134,11 @@ function timelinePage({ timeline, today }, listPage) {
   const out =
     (ahead.length ? `## Coming up\n\n${head}${ahead.map(nice).join("\n")}\n\n` : "") +
     `## What's happened\n\n${head}${past.map(nice).join("\n")}`;
-  listPage("timeline", "/timeline/", "Timeline", text.replace(head + block, out), ["analysis/timeline.md"], {
+  return text.replace(head + block, out);
+}
+
+function timelinePage({ timeline, today }, listPage) {
+  listPage("timeline", "/timeline/", "Timeline", timelineMd(timeline, today), ["analysis/timeline.md"], {
     seo: "Oregon K-12 funding timeline",
     wide: true,
     description:

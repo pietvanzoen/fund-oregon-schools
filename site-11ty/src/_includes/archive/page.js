@@ -14,8 +14,8 @@ import { visualHtml } from "./visuals/index.js";
 const md = markdownIt({ html: true });
 
 // One citation chip for a run of back-to-back tags; pages of one document share an entry
-function citeRun(page, run) {
-  const { ctx } = page;
+function citeRun(self, run) {
+  const { ctx } = self;
   const { srcInfo } = ctx;
   const entries = [];
   for (const [tag] of run.matchAll(TAG_RE)) {
@@ -39,11 +39,11 @@ function citeRun(page, run) {
     });
   });
   const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
-  if (cards.length === 1) return page.chip(id, cards[0]);
+  if (cards.length === 1) return self.chip(id, cards[0]);
   const same = cards.every((c) => c.cls === cards[0].cls);
   // Our own figures say which kind they are, so a sum and an estimate with similar titles stay apart
   for (const c of cards) if (c.cls === "der") c.title = `${c.chip === "estimate" ? "Estimate" : "Sum"}: ${c.title}`;
-  return page.chip(id, {
+  return self.chip(id, {
     kind: `${cards.length} sources`,
     title: "",
     lines: [],
