@@ -90,7 +90,7 @@ source, so colour is a second cue.
 
 ## Link-preview cards
 
-Every indexable page names a 1200x630 PNG in `og:image`, drawn at build time by `src/_includes/og-card.js`
+Every indexable page names a 1200x630 PNG in `og:image`, laid out in `src/_includes/og-layout.js` and drawn at build time by `src/_includes/og-card.js`
 (`adr/20261210-2213-link-preview-cards-at-build-time.md`). Home: the mark, site name, tagline and the home description
 on Blue. Other pages: a Blue masthead bar (mark, name, tagline), the page's kind as a pill (Topic, Guide, Chart,
 Diagram, Term, Person, Tool), the title in Ink at 64, 54 or 46px by length (three lines at most), and the page's
