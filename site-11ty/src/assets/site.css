@@ -52,8 +52,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:640px){.search-panel form{padding-block:20px 24px}.search-label{font-size:19px;margin-bottom:10px}.search-hint{font-size:14px;margin-top:10px}}
 @media(max-width:640px){.masthead-row{padding-block:12px 4px;--edge:16px}.mark{width:32px;height:32px}.brand{gap:10px}.brand-name{font-size:20px}.brand-tag{font-size:13px}
   .topnav ul{gap:0 20px;font-size:15px}}
-/* phones and narrow tablets with JavaScript: the nav goes behind the Menu button, as a white list under the masthead.
-   880px is the widest the masthead wraps onto two rows with every nav item showing. */
+/* up to 880px, where the full nav no longer fits on one row: with JavaScript it goes behind the Menu button, as a white list under the masthead */
 @media(max-width:880px){
   .js .masthead-row{flex-wrap:wrap;align-items:stretch;padding-block:0;gap:0 8px}
   .js .brand{padding-block:12px;flex:1 1 0}
