@@ -2,17 +2,17 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { NOINDEX, SITE } from "../src/_includes/site.js";
 import {
-  brokenAnchors,
-  brokenLinks,
   encodeContact,
-  metaProblems,
+  findBrokenAnchors,
+  findBrokenLinks,
+  findMetaProblems,
   patchPagefindJs,
-  relativeLinks,
+  toRelativeLinks,
 } from "../src/_includes/site-checks.js";
 
 const files = new Set(["index.html", "topics/index.html", "topics/a/index.html", "assets/site.css", "og/index.png"]);
 
-test("brokenLinks: resolves root and relative links, skips outside links and #hashes", () => {
+test("findBrokenLinks: resolves root and relative links, skips outside links and #hashes", () => {
   const html = [
     '<a href="/topics/">',
     '<a href="/topics/a/#x">',
@@ -26,46 +26,46 @@ test("brokenLinks: resolves root and relative links, skips outside links and #ha
     '<a href="/missing/">',
     '<a href="b.html">',
   ].join("");
-  assert.deepEqual(brokenLinks([{ path: "topics/index.html", html }], files, { cards: false }), [
+  assert.deepEqual(findBrokenLinks([{ path: "topics/index.html", html }], files, { cards: false }), [
     "topics/index.html -> /missing/",
     "topics/index.html -> b.html",
   ]);
 });
 
-test("brokenLinks: checks og:image only when cards are drawn, by its path under SITE", () => {
+test("findBrokenLinks: checks og:image only when cards are drawn, by its path under SITE", () => {
   const html = `<meta property="og:image" content="${SITE}/og/topics.png"><meta property="og:image" content="${SITE}/og/index.png">`;
   const pages = [{ path: "index.html", html }];
-  assert.deepEqual(brokenLinks(pages, files, { cards: false }), []);
+  assert.deepEqual(findBrokenLinks(pages, files, { cards: false }), []);
   // only the first og:image loses SITE, as there is one per page; the second stays a full address and is skipped
-  assert.deepEqual(brokenLinks(pages, files, { cards: true }), ["index.html -> /og/topics.png"]);
+  assert.deepEqual(findBrokenLinks(pages, files, { cards: true }), ["index.html -> /og/topics.png"]);
 });
 
-test("metaProblems: none when every indexable page has its own title and description", () => {
+test("findMetaProblems: none when every indexable page has its own title and description", () => {
   const page = (path, t, d) => ({ path, html: `<title>${t}</title><meta name="description" content="${d}">` });
-  assert.deepEqual(metaProblems([page("a.html", "A", "about a"), page("b.html", "B", "about b")]), []);
+  assert.deepEqual(findMetaProblems([page("a.html", "A", "about a"), page("b.html", "B", "about b")]), []);
 });
 
-test("metaProblems: a page with no description, and a title two pages share; noindex pages skipped", () => {
+test("findMetaProblems: a page with no description, and a title two pages share; noindex pages skipped", () => {
   const pages = [
     { path: "a.html", html: '<title>Same</title><meta name="description" content="about a">' },
     { path: "b.html", html: "<title>Same</title>" },
     { path: "c.html", html: `<title>Same</title>${NOINDEX}` },
   ];
-  assert.deepEqual(metaProblems(pages), [
+  assert.deepEqual(findMetaProblems(pages), [
     "Pages with no meta description:\n  b.html",
     'Titles or descriptions used on more than one page:\n  "Same": a.html, b.html',
   ]);
 });
 
-test("relativeLinks: root links climb to the site root and name index.html", () => {
+test("toRelativeLinks: root links climb to the site root and name index.html", () => {
   const html = '<a href="/">h</a><a href="/topics/#x">t</a><img src="/assets/a.png"><a href="//cdn.example.org/">c</a>';
   assert.equal(
-    relativeLinks(html, "/topics/a/"),
+    toRelativeLinks(html, "/topics/a/"),
     '<a href="../../index.html">h</a><a href="../../topics/index.html#x">t</a><img src="../../assets/a.png"><a href="//cdn.example.org/">c</a>',
   );
   // a file URL sits at its folder's depth; the home page links from ./
-  assert.equal(relativeLinks('<form action="/search/">', "/404.html"), '<form action="./search/index.html">');
-  assert.equal(relativeLinks('<a href="/about/">', "/"), '<a href="./about/index.html">');
+  assert.equal(toRelativeLinks('<form action="/search/">', "/404.html"), '<form action="./search/index.html">');
+  assert.equal(toRelativeLinks('<a href="/about/">', "/"), '<a href="./about/index.html">');
 });
 
 test("patchPagefindJs: renames the data file paths to .wasm, and fails when there are none", () => {
@@ -83,7 +83,7 @@ test("encodeContact: writes each character of the address as an entity, mailto: 
   );
 });
 
-test("brokenAnchors: a #fragment must be an id on the page it points to, on this page or another", () => {
+test("findBrokenAnchors: a #fragment must be an id on the page it points to, on this page or another", () => {
   const pages = [
     {
       path: "tools/a/index.html",
@@ -102,7 +102,7 @@ test("brokenAnchors: a #fragment must be an id on the page it points to, on this
     },
     { path: "tools/b/index.html", html: '<h3 id="there">t</h3>' },
   ];
-  assert.deepEqual(brokenAnchors(pages), [
+  assert.deepEqual(findBrokenAnchors(pages), [
     "tools/a/index.html -> #gone",
     "tools/a/index.html -> /tools/b/#nowhere",
     "tools/a/index.html -> ../b/#nope",

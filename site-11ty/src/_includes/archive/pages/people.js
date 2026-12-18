@@ -1,13 +1,13 @@
 // pattern: functional core
 // The person pages and the Who decides page.
 
-import { esc, STACK } from "../../../assets/html.js";
-import { clip } from "../format.js";
-import { Page, table } from "../page.js";
+import { escapeHtml, STACK } from "../../../assets/html.js";
+import { truncate } from "../format.js";
+import { Page, renderTable } from "../page.js";
 
 const PARTY = { D: "Democrat", R: "Republican", I: "Independent" };
 
-export function peoplePages(ctx, pages) {
+export function buildPeoplePages(ctx, pages) {
   const { mechanisms, people, positions, profiles, proposals, entities } = ctx;
   // Mechanism ids as the names of the topic pages they link to ("Changes:" / "On:" in a table)
   const mechLinks = (ids) =>
@@ -16,7 +16,7 @@ export function peoplePages(ctx, pages) {
       .filter(Boolean)
       .map((id) => {
         const m = mechanisms.find((r) => r.id === id);
-        return m ? `<a href="/topics/${esc(m.page)}/">${esc(m.name)}</a>` : esc(id);
+        return m ? `<a href="/topics/${escapeHtml(m.page)}/">${escapeHtml(m.name)}</a>` : escapeHtml(id);
       })
       .join(", ");
   for (const person of people) {
@@ -35,16 +35,22 @@ export function peoplePages(ctx, pages) {
     if (pos.length)
       gen +=
         `\n\n## Positions\n\n${STACK}\n` +
-        table(
+        renderTable(
           ["On", "Date", "Position", "Venue", "Source"],
-          pos.map((r) => [mechLinks(r.mechanisms), esc(r.date), esc(r.stance), r.venue, r.source]),
+          pos.map((r) => [mechLinks(r.mechanisms), escapeHtml(r.date), escapeHtml(r.stance), r.venue, r.source]),
         );
     if (props.length)
       gen +=
         `\n\n## Proposals\n\n${STACK}\n` +
-        table(
+        renderTable(
           ["Changes", "Date", "Proposal", "Amount", "Source"],
-          props.map((r) => [mechLinks(r.mechanisms), esc(r.date), esc(r.proposal), esc(r.amount), r.source]),
+          props.map((r) => [
+            mechLinks(r.mechanisms),
+            escapeHtml(r.date),
+            escapeHtml(r.proposal),
+            escapeHtml(r.amount),
+            r.source,
+          ]),
         );
     p.body = p.render(
       [h1, "", "<!--summary-->", ...rest].join("\n") +
@@ -61,16 +67,18 @@ export function peoplePages(ctx, pages) {
       .join(" · ");
     const cites = p.render(r.source, "people/people.csv").replace(/^<p>|<\/p>\n?$/g, "");
     p.personCard =
-      `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${esc(office)}</p>${r.area ? `<p>${esc(r.area)}</p>` : ""}` +
-      (r.role_2027 ? `<p><span class="year">2027</span><span class="vh">: </span> ${esc(r.role_2027)}</p>` : "") +
-      `<p class="pc-more">${[r.role_2025_26 && `2025-26: ${esc(r.role_2025_26)}`, r.official_page && `<a href="${esc(r.official_page)}">Official page</a>`].filter(Boolean).join(" · ")}</p>` +
+      `<section class="box person-card" aria-label="Office and role"><p class="pc-office">${escapeHtml(office)}</p>${r.area ? `<p>${escapeHtml(r.area)}</p>` : ""}` +
+      (r.role_2027
+        ? `<p><span class="year">2027</span><span class="vh">: </span> ${escapeHtml(r.role_2027)}</p>`
+        : "") +
+      `<p class="pc-more">${[r.role_2025_26 && `2025-26: ${escapeHtml(r.role_2025_26)}`, r.official_page && `<a href="${escapeHtml(r.official_page)}">Official page</a>`].filter(Boolean).join(" · ")}</p>` +
       `<p class="pc-src">Sources: ${cites}</p></section>`;
     p.line = [office, r.area].filter(Boolean).join(" · ");
     Object.assign(p, {
       seo: fm.title?.trim(),
       description:
         fm.description?.trim() ||
-        clip(
+        truncate(
           (
             `${e.title} (${[PARTY[r.party], r.district && `${r.office.split(" ")[0]} District ${r.district}`, r.area].filter(Boolean).join(", ") || r.office}): ` +
             `${r.role_2025_26 || r.role_2027}. Their part in Oregon's school budget, cited.`
@@ -94,14 +102,16 @@ The Governor proposes a budget; the Legislature's Ways and Means committee write
 people with a role in Oregon's school budget, with their stances and proposals on their pages.`,
       "who-decides.md",
     ) +
-    table(
+    renderTable(
       ["Name", "Office", "Area", "Role 2025-26", "Role 2027"],
       people.map((r) => [
-        `<a href="/people/${r.id}/" data-card="person:${r.id}">${esc(r.name)}</a>`,
-        esc([r.office, r.district && `District ${r.district}`, r.party && `(${r.party})`].filter(Boolean).join(" ")),
-        esc(r.area),
-        esc(r.role_2025_26),
-        esc(r.role_2027),
+        `<a href="/people/${r.id}/" data-card="person:${r.id}">${escapeHtml(r.name)}</a>`,
+        escapeHtml(
+          [r.office, r.district && `District ${r.district}`, r.party && `(${r.party})`].filter(Boolean).join(" "),
+        ),
+        escapeHtml(r.area),
+        escapeHtml(r.role_2025_26),
+        escapeHtml(r.role_2027),
       ]),
     );
   people.forEach((r) => {

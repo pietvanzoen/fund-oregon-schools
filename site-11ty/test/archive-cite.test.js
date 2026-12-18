@@ -1,7 +1,7 @@
 // Citation chip cards (src/_includes/archive/cite.js), on a small fixture archive with hand-worked results.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { citeCard, shortTitle } from "../src/_includes/archive/cite.js";
+import { buildCiteCard, formatShortTitle } from "../src/_includes/archive/cite.js";
 import { BLOB } from "../src/_includes/site.js";
 
 const ctx = {
@@ -20,47 +20,48 @@ const ctx = {
 
 describe("SRC", () => {
   it("links a PDF page and names it in the chip", () => {
-    const c = citeCard(ctx, "SRC", "a/report.pdf p.7");
+    const c = buildCiteCard(ctx, "SRC", "a/report.pdf p.7");
     assert.equal(c.url, "https://x.gov/report.pdf#page=7");
     assert.equal(c.chip, "Report, p.7");
   });
   it("adds no #page to a non-PDF", () =>
-    assert.equal(citeCard(ctx, "SRC", "a/page.html p.3").url, "https://x.gov/page"));
+    assert.equal(buildCiteCard(ctx, "SRC", "a/page.html p.3").url, "https://x.gov/page"));
   it("falls back to the archived copy on GitHub for an unknown path", () => {
-    const c = citeCard(ctx, "SRC", "z/none.pdf");
+    const c = buildCiteCard(ctx, "SRC", "z/none.pdf");
     assert.equal(c.url, `${BLOB}sources/z/none.pdf`);
     assert.equal(c.title, "none.pdf");
   });
 });
 
 it("names a NEWS chip for the outlet before any slash", () =>
-  assert.equal(citeCard(ctx, "NEWS", "n1").chip, "The Oregonian"));
+  assert.equal(buildCiteCard(ctx, "NEWS", "n1").chip, "The Oregonian"));
 
 describe("DER", () => {
   it("calls an estimate an estimate", () => {
-    const c = citeCard(ctx, "DER", "d/b");
+    const c = buildCiteCard(ctx, "DER", "d/b");
     assert.deepEqual([c.kind, c.chip], ["Our estimate", "estimate"]);
   });
   it("calls anything else a calculation", () => {
-    const c = citeCard(ctx, "DER", "d/a");
+    const c = buildCiteCard(ctx, "DER", "d/a");
     assert.deepEqual([c.kind, c.chip], ["Our calculation", "sum"]);
   });
 });
 
 describe("VID", () => {
   it("opens YouTube at the cited second: 1:02:03 is 3723", () =>
-    assert.equal(citeCard(ctx, "VID", "v/hearing@1:02:03").url, "https://www.youtube.com/watch?v=abc&t=3723"));
+    assert.equal(buildCiteCard(ctx, "VID", "v/hearing@1:02:03").url, "https://www.youtube.com/watch?v=abc&t=3723"));
   it("gives another player no time", () =>
-    assert.equal(citeCard(ctx, "VID", "v/other@1:02:03").url, "https://vimeo.com/1"));
+    assert.equal(buildCiteCard(ctx, "VID", "v/other@1:02:03").url, "https://vimeo.com/1"));
 });
 
-describe("shortTitle", () => {
-  it("cuts at ' ('", () => assert.equal(shortTitle("Budget report (final)"), "Budget report"));
+describe("formatShortTitle", () => {
+  it("cuts at ' ('", () => assert.equal(formatShortTitle("Budget report (final)"), "Budget report"));
   it("cuts at ': ' when the head is 8 characters or more", () =>
-    assert.equal(shortTitle("Long enough: and a subtitle"), "Long enough"));
-  it("keeps a short head's subtitle", () => assert.equal(shortTitle("Short: and a subtitle"), "Short: and a subtitle"));
+    assert.equal(formatShortTitle("Long enough: and a subtitle"), "Long enough"));
+  it("keeps a short head's subtitle", () =>
+    assert.equal(formatShortTitle("Short: and a subtitle"), "Short: and a subtitle"));
   it("cuts at 48 characters on a word", () => {
     // ten "abcde" words are 59 characters; the first 46 end inside the 8th word, so that word is dropped, leaving seven
-    assert.equal(shortTitle("abcde ".repeat(10).trim()), `${"abcde ".repeat(7).trim()}…`);
+    assert.equal(formatShortTitle("abcde ".repeat(10).trim()), `${"abcde ".repeat(7).trim()}…`);
   });
 });

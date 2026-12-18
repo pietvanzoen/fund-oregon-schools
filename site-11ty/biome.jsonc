@@ -13,8 +13,52 @@
       },
       "complexity": {
         // the few !important rules are deliberate: print hiding, [hidden] in the card, table total rows
-        "noImportantStyles": "off"
+        "noImportantStyles": "off",
+        // limits set at today's worst function so nothing grows past it; lower each when that function is split,
+        // never raise it (.claude/rules/code.md, "Function size"). Biome's defaults, the target: 15, 4 and 50
+        "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 42 } },
+        "useMaxParams": { "level": "error", "options": { "max": 7 } },
+        "noExcessiveLinesPerFunction": { "level": "error", "options": { "maxLines": 237, "skipBlankLines": true } }
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      // module-level functions start with a verb from the list in .claude/rules/code.md ("Names")
+      "includes": ["src/**/*.js", "eleventy.config.js", "unused-css.js"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useNamingConvention": {
+              "level": "error",
+              "options": {
+                "conventions": [
+                  {
+                    "selector": { "kind": "function", "scope": "global" },
+                    "match": "(?:add|build|can|check|compute|count|draw|encode|escape|filter|find|format|get|has|hide|is|load|parse|patch|read|render|set|show|sort|strip|throw|to|truncate|update|write)(?:[A-Z][A-Za-z0-9]*)?"
+                  },
+                  // object keys mirror CSV columns and ODE's field names (snake_case)
+                  { "selector": { "kind": "objectLiteralMember" }, "match": ".*" },
+                  { "selector": { "kind": "const" }, "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // tests: describe blocks run long and fixture helpers are named for what they make
+      "includes": ["test/**/*.js"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off",
+            "useMaxParams": "off",
+            "noExcessiveLinesPerFunction": "off"
+          }
+        }
+      }
+    }
+  ]
 }

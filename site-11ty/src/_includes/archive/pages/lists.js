@@ -2,15 +2,15 @@
 // Pages built from data and lists, through the About page.
 
 import path from "node:path";
-import { esc } from "../../../assets/html.js";
-import { icon } from "../../icons.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { renderIcon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
-import { apDate, apMonth } from "../format.js";
+import { formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
 
 // A Markdown table; cells may hold Markdown and citation tags
-const mdTable = (head, rows) =>
-  [
+function renderMarkdownTable(head, rows) {
+  return [
     `| ${head.join(" | ")} |`,
     `|${"---|".repeat(head.length)}`,
     ...rows.map(
@@ -24,9 +24,10 @@ const mdTable = (head, rows) =>
           .join(" | ")} |`,
     ),
   ].join("\n");
+}
 
 // The numbers: both charts, reserves, and every figure in the data files
-function numbersPage({ tables }, listPage) {
+function buildNumbersPage({ tables }, listPage) {
   const ssf = tables["ssf_history.csv"];
   const nice = (s) => s.replace(/_/g, " ");
   const text = `The state's own Quality Education Commission prices what Oregon schools need. These charts use its 2026 report.
@@ -51,14 +52,14 @@ More: \`topics/reserves.md\`.
 
 ### Quality Education Model estimates
 
-${mdTable(
+${renderMarkdownTable(
   ["Budget", "Report", "Measure", "$ billion", "Note", "Source"],
   tables["qem_gap.csv"].map((r) => [r.biennium, r.report, nice(r.measure), r.amount_billion, r.note, r.source]),
 )}
 
 ### State School Fund history
 
-${mdTable(
+${renderMarkdownTable(
   ["Budget", "Stage", "$ billion", "Note", "Source"],
   ssf.map((r) => [r.biennium, nice(r.stage), r.amount_billion || "—", r.note, r.source]),
 )}
@@ -80,24 +81,29 @@ ${mdTable(
 }
 
 // What they've said: every quote, with a filter by person
-function quotesPage(ctx, pages) {
+function buildQuotesPage(ctx, pages) {
   const { entities, people, quotes } = ctx;
   const who = [...new Set(quotes.map((q) => q.person))];
   const p = new Page(ctx, "quotes", "/quotes/", "What they've said");
   const cards = quotes.map((q) => {
     const person = people.find((r) => r.name === q.person);
-    const more = person ? ` · <a href="/people/${person.id}/">More on ${esc(q.person.split(" ").at(-1))}</a>` : "";
+    const more = person
+      ? ` · <a href="/people/${person.id}/">More on ${escapeHtml(q.person.split(" ").at(-1))}</a>`
+      : "";
     const cite = p.render(q.cite, "people/quotes_all.jsonl").replace(/^<p>|<\/p>\n?$/g, "");
     return (
-      `<li class="box quote-card" data-person="${esc(q.person)}"><blockquote>“${esc(q.quote)}”</blockquote>` +
-      `<p class="who"><strong>${esc(q.person)}</strong>, ${esc(q.role || "")} · ${esc(q.date)}</p><p class="context">${esc(q.context || "")} ${cite}${more}</p></li>`
+      `<li class="box quote-card" data-person="${escapeHtml(q.person)}"><blockquote>“${escapeHtml(q.quote)}”</blockquote>` +
+      `<p class="who"><strong>${escapeHtml(q.person)}</strong>, ${escapeHtml(q.role || "")} · ${escapeHtml(q.date)}</p><p class="context">${escapeHtml(q.context || "")} ${cite}${more}</p></li>`
     );
   });
   p.body =
     `<p>Exact words from the officials who set Oregon's school funding and its rules: the Governor, the legislators who write the school budget, and state education leaders. Each has its source. Pick a person to filter.</p>` +
     `<div class="filters quote-filter" role="group" aria-label="Filter quotes by person" hidden><ul><li><button type="button" data-person="" aria-pressed="true">Everyone</button></li>` +
     who
-      .map((w) => `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`)
+      .map(
+        (w) =>
+          `<li><button type="button" data-person="${escapeHtml(w)}" aria-pressed="false">${escapeHtml(w)}</button></li>`,
+      )
       .join("") +
     `</ul><p class="list-filter-n" aria-live="polite"></p></div>` +
     `<ul class="quotes">${cards.join("")}</ul>`;
@@ -118,7 +124,7 @@ function quotesPage(ctx, pages) {
 
 // Timeline: upcoming rows first (soonest first), then past rows (newest first), split at build time
 // timeline.md with its one table split into "Coming up" (today on) and "What's happened" (newest first)
-export function timelineMd(text, today) {
+export function renderTimelineMarkdown(text, today) {
   const rows = text.match(/^\| \d{4}-.*\|$/gm);
   const block = rows.join("\n");
   if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
@@ -128,7 +134,7 @@ export function timelineMd(text, today) {
   const nice = (r) =>
     r.replace(
       /^\| (\d{4}-\d{2})(?:-(\d{2}))?(?: to (\d{2}-\d{2}))? \|/,
-      (_, ym, d, end) => `| ${d ? apDate(`${ym}-${d}`, end) : apMonth(ym)} |`,
+      (_, ym, d, end) => `| ${d ? formatApDate(`${ym}-${d}`, end) : formatApMonth(ym)} |`,
     );
   const head = "| Date | Event | Source |\n|---|---|---|\n";
   const out =
@@ -137,8 +143,8 @@ export function timelineMd(text, today) {
   return text.replace(head + block, out);
 }
 
-function timelinePage({ timeline, today }, listPage) {
-  listPage("timeline", "/timeline/", "Timeline", timelineMd(timeline, today), ["analysis/timeline.md"], {
+function buildTimelinePage({ timeline, today }, listPage) {
+  listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
     seo: "Oregon K-12 funding timeline",
     wide: true,
     description:
@@ -147,7 +153,7 @@ function timelinePage({ timeline, today }, listPage) {
 }
 
 // Sources: every archived document by publisher, then the news records
-function sourcesPage(ctx, pages) {
+function buildSourcesPage(ctx, pages) {
   const { manifest, news, srcInfo } = ctx;
   const SECTION_NAMES = {
     gov: "Governor's office",
@@ -169,7 +175,7 @@ function sourcesPage(ctx, pages) {
   // Newest first within each publisher; a document with no date goes last
   const date = (p) => srcInfo[p]?.date || ""; // the queue date wins: it corrects the manifest's
   const newest = (a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b);
-  const when = (d) => (d.length === 10 ? apDate(d) : d.length === 7 ? apMonth(d) : d);
+  const when = (d) => (d.length === 10 ? formatApDate(d) : d.length === 7 ? formatApMonth(d) : d);
   const html = [
     `<p>Every document the analysis cites, by publisher: dated ones newest first, then the rest. <strong>Original</strong> opens the publisher's copy; <strong>Archived copy</strong> is the version saved in this repository, kept in case the original changes or disappears.</p>`,
     `<p class="list-filter" hidden><label for="list-filter">Filter documents and news</label><input id="list-filter" type="search" autocomplete="off" aria-describedby="list-filter-n"><span id="list-filter-n" class="list-filter-n" aria-live="polite"></span></p>`,
@@ -177,12 +183,12 @@ function sourcesPage(ctx, pages) {
   for (const top of Object.keys(groups).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) {
     const name = SECTION_NAMES[top] || top;
     html.push(
-      `<h2>${esc(name)}</h2><ul class="source-list">${groups[top]
+      `<h2>${escapeHtml(name)}</h2><ul class="source-list">${groups[top]
         .sort(newest)
         .map((p) => {
           const r = manifest[p];
           return li(
-            `<strong>${esc(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${when(date(p))}` : ""} · <a href="${esc(r.final_url || r.url)}">Original</a> · <a href="${esc(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${esc(p)}</span>`,
+            `<strong>${escapeHtml(srcInfo[p]?.title || path.basename(p))}</strong>${date(p) ? ` · ${when(date(p))}` : ""} · <a href="${escapeHtml(r.final_url || r.url)}">Original</a> · <a href="${escapeHtml(r.stored_at || `${BLOB}sources/${p}`)}">Archived copy</a> <span class="muted">${escapeHtml(p)}</span>`,
           );
         })
         .join("")}</ul>`,
@@ -195,7 +201,7 @@ function sourcesPage(ctx, pages) {
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .map((r) =>
         li(
-          `<strong><a href="${esc(r.url)}">${esc(r.title || r.id)}</a></strong> · ${esc(r.outlet || "")}, ${when(r.date || "")}<br>${esc(r.summary || "")}`,
+          `<strong><a href="${escapeHtml(r.url)}">${escapeHtml(r.title || r.id)}</a></strong> · ${escapeHtml(r.outlet || "")}, ${when(r.date || "")}<br>${escapeHtml(r.summary || "")}`,
         ),
       )
       .join("")}</ul>`,
@@ -217,13 +223,13 @@ function sourcesPage(ctx, pages) {
 }
 
 // What's new: updates.csv, newest first (same date: the later row first)
-function updatesPage({ updates }, listPage) {
+function buildUpdatesPage({ updates }, listPage) {
   const updatesSorted = updates
     .map((r, i) => [r, i])
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1])
     .map(([r]) => r);
   const updateItem = (r) =>
-    `- **${apDate(r.date)}:** ${r.text}${r.page ? ` → \`${r.page}\`` : ""}${r.pr ? ` · [#${r.pr}](${REPO}/pull/${r.pr})` : ""}`;
+    `- **${formatApDate(r.date)}:** ${r.text}${r.page ? ` → \`${r.page}\`` : ""}${r.pr ? ` · [#${r.pr}](${REPO}/pull/${r.pr})` : ""}`;
   listPage(
     "updates",
     "/updates/",
@@ -232,7 +238,7 @@ function updatesPage({ updates }, listPage) {
       Object.entries(
         Object.groupBy(
           updatesSorted.filter((r) => r.kind !== "site"),
-          (r) => apMonth(r.date),
+          (r) => formatApMonth(r.date),
         ),
       )
         .map(([month, rows]) => `## ${month}\n\n${rows.map(updateItem).join("\n")}`)
@@ -253,7 +259,7 @@ function updatesPage({ updates }, listPage) {
 }
 
 // About this site: hand-written, the only page that may say "we" (STYLE.md)
-function aboutPage({ about }, listPage) {
+function buildAboutPage({ about }, listPage) {
   const { data, content } = about;
   const p = listPage("about", "/about/", data.title || "About this site", content, ["website/about.md"], {
     boxes: false,
@@ -262,11 +268,11 @@ function aboutPage({ about }, listPage) {
   });
   // The sample pills in the text get the same icons as real ones
   const ICON = { src: "doc", news: "news", der: "calc", pps: "archive", vid: "video" };
-  p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${icon(ICON[k] || "doc")}`);
+  p.body = p.body.replace(/<span class="cite cite-(\w+)">/g, (m, k) => `${m}${renderIcon(ICON[k] || "doc")}`);
 }
 
 // Retired pages: noindex stubs say where the content went (adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md)
-function retiredPages(listPage) {
+function buildRetiredPages(listPage) {
   const ADR = "adr/20261214-2307-mechanisms-proposals-bills-replace-decisions.md";
   const stub = (id, title, text) => {
     const p = listPage(id, `/${id}/`, title, `This page has been retired. ${text}`, [ADR], { boxes: false });
@@ -289,7 +295,7 @@ function retiredPages(listPage) {
   );
 }
 
-export function listPages(ctx, pages) {
+export function buildListPages(ctx, pages) {
   // One generated page: Markdown through the same rendering as topics, sections as cards
   function listPage(id, url, title, text, files, { seo, description, boxes = true, wide = false, srcFile } = {}) {
     const p = new Page(ctx, id, url, title);
@@ -299,11 +305,11 @@ export function listPages(ctx, pages) {
     pages.push(p);
     return p;
   }
-  retiredPages(listPage);
-  numbersPage(ctx, listPage);
-  quotesPage(ctx, pages);
-  timelinePage(ctx, listPage);
-  sourcesPage(ctx, pages);
-  updatesPage(ctx, listPage);
-  aboutPage(ctx, listPage);
+  buildRetiredPages(listPage);
+  buildNumbersPage(ctx, listPage);
+  buildQuotesPage(ctx, pages);
+  buildTimelinePage(ctx, listPage);
+  buildSourcesPage(ctx, pages);
+  buildUpdatesPage(ctx, listPage);
+  buildAboutPage(ctx, listPage);
 }

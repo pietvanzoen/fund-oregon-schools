@@ -1,55 +1,70 @@
 // pattern: functional core
-// What the formula calculator shows about calculate()'s results (#358, #484): reads the inputs, and sums, groups and
-// lays out the results; the formula itself is calculate() in ssf-formula.js. Data in, data out, no text or HTML.
+// What the formula calculator shows about computeResults()'s results (#358, #484): reads the inputs, and sums, groups and
+// lays out the results; the formula itself is computeResults() in ssf-formula.js. Data in, data out, no text or HTML.
 // calculator-view.js formats them; calculator.js reads the page, calls both and writes the results. Tested in test/calculator-core.test.js.
 
 /** @typedef {import("./ssf-formula.js").Row} Row */
 /** @typedef {import("./ssf-formula.js").District} District */
-import { BASE_TARGET, countedSped, LAW_CAP, spedCount, sum } from "./ssf-formula.js";
+import { BASE_TARGET, computeSum, countDistrictSped, countSped, LAW_CAP } from "./ssf-formula.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
-export const direction = (v) => (Math.round(Math.abs(v)) === 0 ? 0 : Math.sign(v));
+export function getDirection(v) {
+  return Math.round(Math.abs(v)) === 0 ? 0 : Math.sign(v);
+}
 
 // how many changes go up and down, as shown
-export const moves = (list) => ({
-  up: list.filter((x) => direction(x.change) > 0).length,
-  down: list.filter((x) => direction(x.change) < 0).length,
-});
+export function countMoves(list) {
+  return {
+    up: list.filter((x) => getDirection(x.change) > 0).length,
+    down: list.filter((x) => getDirection(x.change) < 0).length,
+  };
+}
 
 // the changes added up
-export const changeTotal = (rows) => sum(rows, (x) => x.change);
-// how much more of their formula amounts the $0-grant districts' local taxes cover (calculate()'s zero* figures)
-export const localCovers = ({ zeroFormula, zeroGrants }) => zeroFormula - zeroGrants;
+export function computeChangeTotal(rows) {
+  return computeSum(rows, (x) => x.change);
+}
+// how much more of their formula amounts the $0-grant districts' local taxes cover (computeResults()'s zero* figures)
+export function computeLocalCovers({ zeroFormula, zeroGrants }) {
+  return zeroFormula - zeroGrants;
+}
 
 // each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
-export const weightBounds = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
+export function getWeightBounds(k) {
+  return k === "small" ? [0.5, 2] : [0, 3];
+}
 
 // values: each box's number (NaN when empty); a box outside its range keeps current law's weight and is named
 export function readWeights(values, law) {
-  const ok = (k) => Number.isFinite(values[k]) && values[k] >= weightBounds(k)[0] && values[k] <= weightBounds(k)[1];
+  const ok = (k) =>
+    Number.isFinite(values[k]) && values[k] >= getWeightBounds(k)[0] && values[k] <= getWeightBounds(k)[1];
   const invalid = Object.keys(law).filter((k) => !ok(k));
   const weights = Object.fromEntries(Object.keys(law).map((k) => [k, invalid.includes(k) ? law[k] : values[k]]));
   return { weights, invalid };
 }
 
-// result: calculate()'s output; pot: the formula's total. The counts take changes that show as $1 or more, the
+// result: computeResults()'s output; pot: the formula's total. The counts take changes that show as $1 or more, the
 // dollar totals every change
 /** @param {{rows: Row[], holdHarmless: number, ratio?: number}} result @param {number} pot */
-export function summarize({ rows, holdHarmless, ratio }, pot) {
+export function computeSummary({ rows, holdHarmless, ratio }, pot) {
   // money shifted = what every district gaining money gains
   const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
-  const { up, down } = moves(rows);
+  const { up, down } = countMoves(rows);
   return { gain, share: gain / pot, loss: holdHarmless, up, down, none: rows.length - up - down, ratio };
 }
 
 // The special education cap box: a percent of ADMr, or "none"
-export const capValue = (cap) => (cap === Infinity ? "none" : String(Math.round(cap * 100)));
-export const readCap = (value) => (value === "none" ? Infinity : Number(value) / 100);
+export function formatCapValue(cap) {
+  return cap === Infinity ? "none" : String(Math.round(cap * 100));
+}
+export function readCap(value) {
+  return value === "none" ? Infinity : Number(value) / 100;
+}
 
-// The weighted students the department funds outside any district (calculate()'s outside, in target dollars at
+// The weighted students the department funds outside any district (computeResults()'s outside, in target dollars at
 // $4,500 each), as one more row: their count is held, so only the ratio moves their money
 export const OUTSIDE_ID = "outside";
-export function outsideRow({ outside, ratio }, odeRatio) {
+export function buildOutsideRow({ outside, ratio }, odeRatio) {
   const ode = outside * odeRatio;
   const grant = outside * ratio;
   return {
@@ -68,7 +83,7 @@ export function outsideRow({ outside, ratio }, odeRatio) {
 
 // A weight against current law's: the change, and the weighted students it adds statewide (students: the 2026-27
 // count), both 0 at current law
-export function weightChange(weight, law, students) {
+export function computeWeightChange(weight, law, students) {
   const delta = weight - law;
   if (Math.abs(delta) < 1e-9) return { delta: 0, added: 0 };
   return { delta, added: Math.abs(delta) * students };
@@ -76,24 +91,33 @@ export function weightChange(weight, law, students) {
 
 // Each group's 2026-27 students statewide (keys: the groups), special education counted at the cap
 /** @type {(districts: District[], keys: string[], cap?: number) => Record<string, number>} */
-export const studentCounts = (districts, keys, cap = LAW_CAP) =>
-  Object.fromEntries(
-    keys.map((k) => [k, sum(districts, (d) => (k === "sped" ? countedSped(d, "cur", cap) : d.counts.cur[k]))]),
+export function countStudents(districts, keys, cap = LAW_CAP) {
+  return Object.fromEntries(
+    keys.map((k) => [
+      k,
+      computeSum(districts, (d) => (k === "sped" ? countDistrictSped(d, "cur", cap) : d.counts.cur[k])),
+    ]),
   );
+}
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 /** @type {(districts: District[], cap: number) => number} */
-export const capAdded = (districts, cap) => sum(districts, (d) => countedSped(d, "cur", cap) - d.counts.cur.sped);
+export function computeCapAdded(districts, cap) {
+  return computeSum(districts, (d) => countDistrictSped(d, "cur", cap) - d.counts.cur.sped);
+}
 
 // Students a cap adds in 2026-27 if approved students count on top of it, not toward it (the cap paragraph)
-export const onTopAdded = (districts, cap) =>
-  sum(districts, ({ iep: { cur }, counts }) => {
+export function computeOnTopAdded(districts, cap) {
+  return computeSum(districts, ({ iep: { cur }, counts }) => {
     const sped = counts.cur.sped;
-    const counted = spedCount(cur.child, cur.capped, cur.capped, cap) + sped - cur.capped;
+    const counted = countSped(cur.child, cur.capped, cur.capped, cap) + sped - cur.capped;
     return Math.max(sped, Math.min(cur.child, counted)) - sped;
   });
+}
 // Two years of added students at the 2026-27 amount per weighted student, $4,500 times the funding ratio
-export const capCost = (added, ratio) => added * BASE_TARGET * ratio * 2;
+export function computeCapCost(added, ratio) {
+  return added * BASE_TARGET * ratio * 2;
+}
 
 // "Who gains and loses": districts by size (ADMr, 2026-27) and by NCES locale type
 const SIZES = [
@@ -105,21 +129,25 @@ const SIZES = [
 ];
 export const SIZE_NAMES = SIZES.map(([, name]) => name);
 // a NaN admr matches no size, so it throws
-export const sizeOf = (admr) => /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
+export function getSizeGroup(admr) {
+  return /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
+}
 export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
 // NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
-export const localeOf = (code) => LOCALE_NAMES[Math.floor(code / 10) - 1];
+export function getLocaleName(code) {
+  return LOCALE_NAMES[Math.floor(code / 10) - 1];
+}
 
-// rows: calculate()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
+// rows: computeResults()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
 /** @param {Row[]} rows @param {(string | undefined)[]} groupOf @param {string[]} names */
-export function groups(rows, groupOf, names) {
+export function buildGroups(rows, groupOf, names) {
   return names
     .map((name) => {
       const g = rows.filter((_, i) => groupOf[i] === name);
-      const { up, down } = moves(g);
-      const total = changeTotal(g);
+      const { up, down } = countMoves(g);
+      const total = computeChangeTotal(g);
       // the change as a share of the group's formula funding (state grant plus local revenue), in percent
-      const funding = sum(g, (x) => x.odeTotal);
+      const funding = computeSum(g, (x) => x.odeTotal);
       return {
         name,
         n: g.length,
@@ -136,7 +164,7 @@ export function groups(rows, groupOf, names) {
 // "Who gains and loses" chart: each district with a grant, at its rise in weighted students (x) and its change as a
 // share of its formula funding (y); a $0-grant district doesn't move until its grant starts, so it's left out
 /** @param {Row[]} rows @param {District[]} districts */
-export function scatterPoints(rows, districts) {
+export function buildScatterPoints(rows, districts) {
   return rows
     .map((x, i) => ({ ...x, admr: districts[i].admr.cur }))
     .filter((x) => x.ode > 0)
@@ -145,22 +173,26 @@ export function scatterPoints(rows, districts) {
 
 // the chart's scale steps, as shares; a value snaps up to the next one
 const STEPS = [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2];
-const snap = (v) => (v <= 0 ? 0 : (STEPS.find((s) => s >= v - 1e-12) ?? Math.ceil(v)));
+function toStep(v) {
+  return v <= 0 ? 0 : (STEPS.find((s) => s >= v - 1e-12) ?? Math.ceil(v));
+}
 // the value at fraction f of the way through the sorted list (0 for an empty one)
-const share = (values, f) => [...values].sort((a, b) => a - b)[Math.floor(f * (values.length - 1))] ?? 0;
+function computeQuantile(values, f) {
+  return [...values].sort((a, b) => a - b)[Math.floor(f * (values.length - 1))] ?? 0;
+}
 
 // "Who gains and loses" chart's layout, a beeswarm: each district with a grant sits along one axis at its change as
 // a share of its formula funding, sized by resident students; dots that would overlap stack up and down.
-// points: scatterPoints(); boxWidth: the box's width in px. calculator-view.js's swarmSvg() draws it.
-export function swarmLayout(points, boxWidth) {
+// points: buildScatterPoints(); boxWidth: the box's width in px. calculator-view.js's renderSwarm() draws it.
+export function buildSwarmLayout(points, boxWidth) {
   const width = Math.max(boxWidth, 280); // a hidden box measures 0
   const narrow = width < 500;
   const [L, R, T] = [12, 12, 46];
   // the scale snaps to a step, so it holds still while a weight changes a little, and fits 98% of districts: the
   // few tiny ones beyond sit on the edge, outlined (their true figures show on hover)
   const lim =
-    snap(
-      share(
+    toStep(
+      computeQuantile(
         points.map((p) => Math.abs(p.y)),
         0.98,
       ),
@@ -168,7 +200,7 @@ export function swarmLayout(points, boxWidth) {
   const off = (p) => Math.abs(p.y) > lim;
   const X = (v) => L + ((Math.min(Math.max(v, -lim), lim) + lim) / (2 * lim)) * (width - L - R);
   const most = Math.max(1, ...points.map((p) => p.admr));
-  const moved = points.some((p) => direction(p.change) !== 0);
+  const moved = points.some((p) => getDirection(p.change) !== 0);
   // biggest first, each at the nearest free height above or below the middle; at current law, one row at zero.
   // When many districts share a value the stack grows tall, so the dots shrink until it fits.
   const tallest = narrow ? 80 : 110;
@@ -231,13 +263,13 @@ export function swarmLayout(points, boxWidth) {
     hi,
     lo,
     outside: points.filter(off).length,
-    ...moves(points),
+    ...countMoves(points),
   };
 }
 
 // The dot nearest a pointer, within near px or the dot's own radius, as small dots are hard to hit; dots: each
 // circle's centre and radius in page px. Returns the dot's position in the list, or -1.
-export function nearestDot(dots, x, y, near = 16) {
+export function findNearestDot(dots, x, y, near = 16) {
   let best = -1;
   let gap = near;
   for (const [i, c] of dots.entries()) {

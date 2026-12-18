@@ -1,42 +1,42 @@
 // pattern: functional core
 // Builds the site data in today's push order: every page, then the layout pass, the home page and nav.
 
-import { index } from "./data.js";
-import { registry } from "./entities.js";
-import { finish } from "./finish.js";
-import { glossaryPages } from "./pages/glossary.js";
-import { guidePages } from "./pages/guides.js";
+import { buildIndex } from "./data.js";
+import { buildRegistry } from "./entities.js";
+import { updatePages } from "./finish.js";
+import { buildGlossaryPages } from "./pages/glossary.js";
+import { buildGuidePages } from "./pages/guides.js";
 import { buildHome } from "./pages/home.js";
-import { listPages } from "./pages/lists.js";
-import { peoplePages } from "./pages/people.js";
-import { toolPages } from "./pages/tools.js";
-import { topicPages, topicsListPage } from "./pages/topics.js";
-import { visualPages } from "./pages/visuals.js";
+import { buildListPages } from "./pages/lists.js";
+import { buildPeoplePages } from "./pages/people.js";
+import { buildToolPages } from "./pages/tools.js";
+import { buildTopicPages, buildTopicsListPage } from "./pages/topics.js";
+import { buildVisualPages } from "./pages/visuals.js";
 
 // Each pushes its pages, in the order the site lists them
 export const BUILDERS = [
-  topicPages,
-  peoplePages,
-  glossaryPages,
-  visualPages,
-  toolPages,
-  guidePages,
-  topicsListPage,
-  listPages,
+  buildTopicPages,
+  buildPeoplePages,
+  buildGlossaryPages,
+  buildVisualPages,
+  buildToolPages,
+  buildGuidePages,
+  buildTopicsListPage,
+  buildListPages,
 ];
 
 // The indexed archive and its registry: what every module takes
-export function context(archive) {
-  const ctx = index(archive);
-  return Object.assign(ctx, registry(ctx));
+export function buildContext(archive) {
+  const ctx = buildIndex(archive);
+  return Object.assign(ctx, buildRegistry(ctx));
 }
 
 export function build(archive) {
-  const ctx = context(archive);
+  const ctx = buildContext(archive);
   const { entities, people, profiles, topicFiles } = ctx;
   const pages = [];
   for (const b of BUILDERS) b(ctx, pages);
-  finish(ctx, pages);
+  updatePages(ctx, pages);
 
   const home = buildHome(ctx);
 

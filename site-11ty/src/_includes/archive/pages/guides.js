@@ -1,10 +1,10 @@
 // pattern: functional core
 // The guide pages and the /guides/ list.
 
-import { esc } from "../../../assets/html.js";
+import { escapeHtml } from "../../../assets/html.js";
 import { Page } from "../page.js";
 
-export function guidePages(ctx, pages) {
+export function buildGuidePages(ctx, pages) {
   const { guideFiles, entities } = ctx;
   for (const f of guideFiles) {
     const e = entities[`guide:${f.slice(0, -3)}`];
@@ -29,7 +29,7 @@ export function guidePages(ctx, pages) {
       .map((f) => {
         const id = p.card(`guide:${f.slice(0, -3)}`, entities[`guide:${f.slice(0, -3)}`]);
         const e = entities[id];
-        return `<li><a class="list-link" href="${e.url}" data-card="${id}">${esc(e.title)}</a><p>${esc(e.description)}</p></li>`;
+        return `<li><a class="list-link" href="${e.url}" data-card="${id}">${escapeHtml(e.title)}</a><p>${escapeHtml(e.description)}</p></li>`;
       })
       .join("")}</ul>`;
     Object.assign(p, {

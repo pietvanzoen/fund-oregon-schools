@@ -7,18 +7,24 @@ import { TAGLINE } from "./site.js";
 export const CARD = { width: 1200, height: 630 };
 
 // The card's path for a page URL: / -> /og/index.png, /topics/formula/ -> /og/topics/formula.png
-export const cardPath = (url) => `/og${url === "/" ? "/index" : url.replace(/\/$/, "")}.png`;
+export function toCardPath(url) {
+  return `/og${url === "/" ? "/index" : url.replace(/\/$/, "")}.png`;
+}
 
 // The site's one picture: a dotted trail on a white tile, ending in a gold marker (layout.js puts it in the masthead)
 export const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M8 30 C 16 30, 14 16, 22 18 S 29 11, 32 10" fill="none" stroke="#005eb8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="32" cy="10" r="4" fill="#ffb81c"/></svg>`;
 const MARK = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString("base64")}`;
 
 const h = (type, style, ...children) => ({ type, props: { style: { display: "flex", ...style }, children } });
-const mark = (size) => ({ type: "img", props: { src: MARK, width: size, height: size } });
-export const address = (url) => `oregonedtrail.org${url === "/" ? "" : url.replace(/\/$/, "")}`;
+function buildMark(size) {
+  return { type: "img", props: { src: MARK, width: size, height: size } };
+}
+export function formatAddress(url) {
+  return `oregonedtrail.org${url === "/" ? "" : url.replace(/\/$/, "")}`;
+}
 
 // The home page: the site name and what it is, on the masthead blue
-function homeCard(description) {
+function buildHomeCard(description) {
   return h(
     "div",
     {
@@ -32,7 +38,7 @@ function homeCard(description) {
     h(
       "div",
       { alignItems: "center", gap: 32 },
-      mark(96),
+      buildMark(96),
       h("div", { fontSize: 72, fontWeight: 700 }, "Oregon Ed Trail"),
     ),
     h("div", { fontSize: 44, fontWeight: 600, lineHeight: 1.25, marginTop: 56 }, TAGLINE),
@@ -42,18 +48,20 @@ function homeCard(description) {
 }
 
 // A page card's title size in px: long titles get a smaller size, then are cut at three lines
-export const titleSize = (title) => (title.length <= 50 ? 64 : title.length <= 90 ? 54 : 46);
+export function computeTitleSize(title) {
+  return title.length <= 50 ? 64 : title.length <= 90 ? 54 : 46;
+}
 
 // Any other page: masthead bar, the page's kind as a pill, its title, its address
-function pageCard({ url, title, kind }) {
-  const size = titleSize(title);
+function buildPageCard({ url, title, kind }) {
+  const size = computeTitleSize(title);
   return h(
     "div",
     { width: "100%", height: "100%", flexDirection: "column", background: "#f0f4f5", color: "#212b32" },
     h(
       "div",
       { alignItems: "center", gap: 22, background: "#005eb8", color: "#fff", padding: "0 64px", height: 150 },
-      mark(72),
+      buildMark(72),
       h(
         "div",
         { flexDirection: "column" },
@@ -88,9 +96,11 @@ function pageCard({ url, title, kind }) {
         title,
       ),
     ),
-    h("div", { marginTop: "auto", padding: "0 64px 44px", fontSize: 24, color: "#4c6272" }, address(url)),
+    h("div", { marginTop: "auto", padding: "0 64px 44px", fontSize: 24, color: "#4c6272" }, formatAddress(url)),
   );
 }
 
 // The element tree Satori draws for a card
-export const cardTree = (page) => (page.url === "/" ? homeCard(page.description) : pageCard(page));
+export function buildCardTree(page) {
+  return page.url === "/" ? buildHomeCard(page.description) : buildPageCard(page);
+}

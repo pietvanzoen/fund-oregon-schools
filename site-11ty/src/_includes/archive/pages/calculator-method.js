@@ -1,14 +1,14 @@
 // pattern: functional core
 // The formula calculator's method page (/tools/formula-calculator/method/): its text, from the figures tools.js passes
 // in, as Markdown for Page.render. Tested in test/calculator-method.test.js. Why: adr/20261218-0650-calculator-column-descriptions-in-the-build.md
-import { cents } from "../../../assets/calculator-view.js";
+import { formatCents } from "../../../assets/calculator-view.js";
 import { STACK } from "../../../assets/html.js";
-import { LAW_CAP, sum } from "../../../assets/ssf-formula.js";
-import { apDate } from "../format.js";
+import { computeSum, LAW_CAP } from "../../../assets/ssf-formula.js";
+import { formatApDate } from "../format.js";
 
 // Problems with the column descriptions, as messages. notes: file -> { column: description }; headers: file -> its
 // columns. A header with no description fails the build, and so does a description with no header (a renamed column).
-export function columnProblems(notes, headers) {
+export function findColumnProblems(notes, headers) {
   const problems = [];
   for (const [file, cols] of Object.entries(headers)) {
     for (const c of cols) if (!notes[file]?.[c]) problems.push(`${file}: column ${c} has no description`);
@@ -22,7 +22,7 @@ export function columnProblems(notes, headers) {
 
 // The rows of What's new that name the formula calculator, newest first (a later row first on the same date, as the
 // What's new page orders them). A match on the text, not the page or PR columns, which most of these rows leave empty.
-export function calculatorChanges(updates) {
+export function filterCalculatorChanges(updates) {
   return updates
     .map((r, i) => [r, i])
     .filter(([r]) => /formula calculator/i.test(r.text))
@@ -32,28 +32,34 @@ export function calculatorChanges(updates) {
 
 // One district's grant worked by hand: extended ADMw × dollars per weighted student × funding ratio, plus
 // transportation, less local revenue
-export function exampleSentence(d, ratio) {
+export function formatExampleSentence(d, ratio) {
   const ext = d.ext.toLocaleString("en-US", { maximumFractionDigits: 4 });
-  return `${d.name} at current law works out as extended ADMw ${ext} × target ${cents(d.target)} × funding ratio ${ratio} = General Purpose Grant ${cents(d.gpg)}, plus transportation ${cents(d.trans)}, less local revenue ${cents(d.local)}, = grant ${cents(d.ssf)}.`;
+  return `${d.name} at current law works out as extended ADMw ${ext} × target ${formatCents(d.target)} × funding ratio ${ratio} = General Purpose Grant ${formatCents(d.gpg)}, plus transportation ${formatCents(d.trans)}, less local revenue ${formatCents(d.local)}, = grant ${formatCents(d.ssf)}.`;
 }
 
 // Bullets of the update rows, each with its date and, where it has one, its pull request
-export const changesList = (rows, repo) =>
-  rows.map((r) => `- **${apDate(r.date)}:** ${r.text}${r.pr ? ` · [#${r.pr}](${repo}/pull/${r.pr})` : ""}`).join("\n");
+export function renderChangesList(rows, repo) {
+  return rows
+    .map((r) => `- **${formatApDate(r.date)}:** ${r.text}${r.pr ? ` · [#${r.pr}](${repo}/pull/${r.pr})` : ""}`)
+    .join("\n");
+}
 
 // A Markdown table of rows of cells
-const md = (head, rows) =>
-  `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}`;
+function renderMarkdownTable(head, rows) {
+  return `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}`;
+}
 
 // One column list: a heading, what the file is and its columns. Tables stack on a phone.
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 // a small count as a word, a larger one as digits
-export const countWord = (n) => WORDS[n] ?? String(n);
+export function countWord(n) {
+  return WORDS[n] ?? String(n);
+}
 
 // The capped special education counts that are 11% of ADMr to hundredths, as the readings table says. A capped count is
 // one below the child count; a year's ADMr is d.admr. Returns how many there are, how many match and the rest.
 /** @param {{name: string, admr: Record<"cur"|"prior", number>, iep: Record<"cur"|"prior", {child: number, capped: number}>}[]} districts */
-export function scaledCountCheck(districts) {
+export function checkScaledCounts(districts) {
   const LABEL = { cur: "2026-27", prior: "2025-26" };
   let total = 0;
   const odd = [];
@@ -69,13 +75,13 @@ export function scaledCountCheck(districts) {
 }
 
 // The weighted students funded outside any district, two ways: worked back from the department's funding ratio
-// (outside, in dollars at $4,500 each, as calculate() gives it), and the statewide ADMw less the districts' extended
+// (outside, in dollars at $4,500 each, as computeResults() gives it), and the statewide ADMw less the districts' extended
 // ADMw. gap: how far the second moves the funding ratio at current law.
 /** @param {{pot: number, ratio: number, districts: {target: number, ext: number, trans: number}[]}} model @param {number} outside @param {number} statewide */
-export function outsideCheck(model, outside, statewide) {
-  const forGrants = model.pot - sum(model.districts, (d) => d.trans);
-  const inDistricts = sum(model.districts, (d) => d.target * d.ext);
-  const summed = statewide - sum(model.districts, (d) => d.ext);
+export function checkOutside(model, outside, statewide) {
+  const forGrants = model.pot - computeSum(model.districts, (d) => d.trans);
+  const inDistricts = computeSum(model.districts, (d) => d.target * d.ext);
+  const summed = statewide - computeSum(model.districts, (d) => d.ext);
   return {
     fromRatio: outside / 4500,
     summed,
@@ -83,11 +89,11 @@ export function outsideCheck(model, outside, statewide) {
   };
 }
 
-export function columnsMarkdown(files, notes) {
+export function renderColumnsMarkdown(files, notes) {
   return files
     .map(
       ({ file, title, about }) =>
-        `### ${title}\n\n${about}\n\n<div class="method-table">\n\n${STACK}\n${md(
+        `### ${title}\n\n${about}\n\n<div class="method-table">\n\n${STACK}\n${renderMarkdownTable(
           ["Column", "Meaning"],
           Object.entries(notes[file]).map(([c, text]) => [`\`${c}\``, text]),
         )}\n\n</div>`,
@@ -100,7 +106,7 @@ export function columnsMarkdown(files, notes) {
  * @param {{E1: string, EP2: string, EP13: string, EALL: string, B: string, B25: string, ORS: string, W: string, GB: string, HB: string,
  *   pot: string, outside: string, example: string, zero: string, toward: number, onTop: number, cost: string}} f
  */
-export function stepsMarkdown(f) {
+export function renderStepsMarkdown(f) {
   const steps = [
     [
       "1. Special education counted, each year",
@@ -142,7 +148,7 @@ export function stepsMarkdown(f) {
 <div class="method-table">
 
 ${STACK}
-${md(["Step", "Column", "Formula"], steps)}
+${renderMarkdownTable(["Step", "Column", "Formula"], steps)}
 
 </div>
 
@@ -173,7 +179,7 @@ ${f.example} ${f.EP13}`;
  *   toward: number, onTop: number, cost: string, outsideStudents: string, outsideSummed: string, ratioGap: string,
  *   scaled: {matches: number, total: number}, oddWord: string, oddNames: string, roundingCost: string}} f
  */
-export function readingsMarkdown(f) {
+export function renderReadingsMarkdown(f) {
   const rows = [
     [
       "Programs outside districts are held at the department's count; only the ratio moves their money",
@@ -214,7 +220,7 @@ export function readingsMarkdown(f) {
   return `The department's pages leave these choices open. Each row of the table gives the reading the calculation makes, the reason for it and what moves if it is wrong.
 
 ${STACK}
-${md(["Choice", "Why", "What changes if it's wrong"], rows)}
+${renderMarkdownTable(["Choice", "Why", "What changes if it's wrong"], rows)}
 
 The Governor's recommended 2027-29 budget would provide $27.0 million to raise the special education cap to 12% ${f.GB}. At that cap, counting approved students toward the cap adds about ${Math.round(f.toward).toLocaleString("en-US")} students in 2026-27, which is about ${f.cost} over two years at the 2026-27 amount per weighted student, by our estimate. Counting them on top of the cap would add about ${Math.round(f.onTop).toLocaleString("en-US")} students. House Bill 2953 (2025) as introduced would have removed the cap ${f.HB}.
 
@@ -224,8 +230,10 @@ The department prints each district's special education child count before the c
 // shortcut: the second-calculation figures ($76, 21 settings, 10 districts) are frozen from the unpublished Dec 17,
 // 2026 check; rewrite them if the check is rerun
 /** @param {{districts: number, gap: string}} f */
-export const checkedMarkdown = (f) => `The calculation was checked three ways.
+export function renderCheckedMarkdown(f) {
+  return `The calculation was checked three ways.
 
 - **Against the department.** At current law, every district's General Purpose Grant and grant come back within $1 of the printed figures, and student counts give back the printed ADMw in both years within 0.02. The site's build fails if they don't. The actual largest gap is ${f.gap}. The small gaps come from the department's rounding of each weighted line.
 - **Against a second calculation.** It was written without reading the formula's code, from an earlier version of the page, the law, the department's pages and the data files. The two agree within 1 cent for all ${f.districts} districts at 21 settings. At four settings with a cap of 12% to 20%, they differed by up to $76, all of it because the second calculation didn't round step 1. It isn't published.
 - **On every change.** Tests recheck 10 districts at four settings against the second calculation, and at a 12% cap against this calculation's earlier results, on a frozen copy of the data.`;
+}

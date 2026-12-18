@@ -3,7 +3,7 @@
 
 // A pie ring: each item's start and end angle in degrees, the ring scaled to its own sum (a rounding gap between the
 // slices and their group would otherwise open a hole)
-export function ringAngles(values, file) {
+export function computeRingAngles(values, file) {
   const sum = values.reduce((a, n) => a + n, 0);
   if (!(sum > 0)) throw new Error(`${file}: a ring adds up to ${sum}`);
   let at = 0;
@@ -17,7 +17,7 @@ export function ringAngles(values, file) {
 // A line chart's x label at index i of n: the first and last sit flush with the plot's edges; at most about 11 show at
 // any width (every stride-th, none crowding the first or last); up to two between show at article width ("" here,
 // "minor" hides at article width); first and last only on a phone. Every point keeps its tick
-export function xTick(i, n) {
+export function getTickClass(i, n) {
   const stride = Math.ceil((n - 1) / 12);
   const every = stride * Math.ceil((n - 1) / 3 / stride);
   if (i === 0) return "first";
@@ -27,7 +27,7 @@ export function xTick(i, n) {
 }
 
 // Labels pushed apart so none overlap and none pass `max`: each item has a y and, unless `gap` is given, a height h
-export function spread(items, max, gap) {
+export function computeSpread(items, max, gap) {
   const out = items.map((x) => ({ ...x })).sort((a, b) => a.y - b.y);
   const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
   for (let i = 1; i < out.length; i++) out[i].y = Math.max(out[i].y, out[i - 1].y + d(out[i - 1], out[i]));
@@ -37,7 +37,7 @@ export function spread(items, max, gap) {
 }
 
 // How many lines a series name takes at the line's end, about 12 characters a line
-export function wrappedLines(t) {
+export function countWrappedLines(t) {
   let lines = 1;
   let len = 0;
   for (const w of t.split(" ")) {
@@ -50,15 +50,15 @@ export function wrappedLines(t) {
 // A line chart's end and start labels in px (ys: each series' points as % from the top, null for a gap); a start
 // label is left out where it would cover another line's first point.
 // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
-export function lineLabels(ys, names, height) {
+export function computeLineLabels(ys, names, height) {
   const px = (j, i) => (ys[j][i] / 100) * height;
   const ends = ys.map((s) => s.findLastIndex((y) => y !== null));
   const firsts = ys.map((s) => s.findIndex((y) => y !== null));
-  const endLabels = spread(
-    ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (wrappedLines(names[j]) + 1) * 16 })),
+  const endLabels = computeSpread(
+    ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (countWrappedLines(names[j]) + 1) * 16 })),
     height,
   );
-  const startLabels = spread(
+  const startLabels = computeSpread(
     ys.map((_, j) => ({ j, i: firsts[j], y: px(j, firsts[j]) })),
     height,
     17,
@@ -80,7 +80,7 @@ export const SANKEY = {
   TOP: 44, // room for a label above a node at the top
   MIN: 1, // a band too thin to see is drawn this wide
 };
-export function sankeyLayout(nodeSpecs, links) {
+export function buildSankeyLayout(nodeSpecs, links) {
   const { W, LW, RW, NW, GAP, PLOT, TOP, MIN } = SANKEY;
   const cols = Math.max(...nodeSpecs.map((x) => x.col)) + 1;
   const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);

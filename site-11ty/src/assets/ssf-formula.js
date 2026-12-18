@@ -9,13 +9,15 @@ export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 // Post-graduate scholars' weight (ORS 327.013): ODE's, fixed, so not a box on the page
 export const POSTGRAD = -0.25;
 
-export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
+export function computeSum(list, value) {
+  return list.reduce((total, x, i) => total + value(x, i), 0);
+}
 
 // The amount per weighted student before the teacher experience adjustment (ORS 327.013)
 export const BASE_TARGET = 4500;
 
 /**
- * The calculator's model, built from analysis/data by the site build (pages/tools.js formulaModel()).
+ * The calculator's model, built from analysis/data by the site build (pages/tools.js buildFormulaModel()).
  * @typedef {object} Model
  * @property {number} pot the formula's total for districts, 2026-27
  * @property {number} ratio ODE's funding ratio
@@ -51,7 +53,7 @@ export const BASE_TARGET = 4500;
  *   education child count before the cap, and ODE's count at 11%
  */
 /**
- * One district's result at the weights tried (districtGrant()).
+ * One district's result at the weights tried (computeDistrictGrant()).
  * @typedef {object} Row
  * @property {string} id
  * @property {string} name
@@ -81,23 +83,23 @@ export const LAW_CAP = 0.11;
 // shortcut: approved students counting toward a higher cap, not on top of it, is our reading (ODE prints one fixed
 // 2024-25 amount for both years); revisit if ODE or a bill says how waivers work at another cap
 /** @param {number} child @param {number} capped @param {number} sped @param {number} cap @returns {number} */
-export function spedCount(child, capped, sped, cap) {
+export function countSped(child, capped, sped, cap) {
   const scaled = cap === Infinity ? child : Math.round((capped * cap * 100) / LAW_CAP) / 100;
   return Math.max(sped, capped < child ? Math.min(child, scaled) : child);
 }
 
 // A district's special education students counted at a cap, for "cur" or "prior" (ODE's count without iep data)
 /** @type {(district: District, y: "cur" | "prior", cap: number) => number} */
-export const countedSped = (district, y, cap) => {
+export function countDistrictSped(district, y, cap) {
   const iep = district.iep?.[y];
-  return iep ? spedCount(iep.child, iep.capped, district.counts[y].sped, cap) : district.counts[y].sped;
-};
+  return iep ? countSped(iep.child, iep.capped, district.counts[y].sped, cap) : district.counts[y].sped;
+}
 
 // ADMw added to one year's count when the weights (and the special education students counted) change:
 //   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
 /** @param {Record<string, number>} students @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [sped] */
-export function addedAdmw(students, odeWeights, newWeights, sped = students.sped) {
-  return sum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - students[k] * odeWeights[k]);
+export function computeAddedAdmw(students, odeWeights, newWeights, sped = students.sped) {
+  return computeSum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - students[k] * odeWeights[k]);
 }
 
 // Extended ADMw = the larger of this year's ADMw and last year's.
@@ -112,10 +114,10 @@ export function addedAdmw(students, odeWeights, newWeights, sped = students.sped
  * @property {number} ext extended ADMw at the weights tried
  */
 /** @param {District} district @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [cap] @returns {Parts} */
-export function extendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
+export function computeExtendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
   const year = (y) => {
-    const spedCounted = countedSped(district, y, cap);
-    const added = addedAdmw(district.counts[y], odeWeights, newWeights, spedCounted);
+    const spedCounted = countDistrictSped(district, y, cap);
+    const added = computeAddedAdmw(district.counts[y], odeWeights, newWeights, spedCounted);
     return { spedCounted, added, admwNew: district[y] + added };
   };
   const [cur, prior] = [year("cur"), year("prior")];
@@ -133,17 +135,20 @@ export function extendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
 // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
 // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
 /** @param {District} district */
-export const localBeforeCap = (district) => district.local - (district.adj ?? 0);
+export function computeLocalBeforeCap(district) {
+  return district.local - (district.adj ?? 0);
+}
 // the grant before it stops at $0: General Purpose Grant + transportation grant − local revenue
 /** @param {District} district @param {number} generalPurposeGrant */
-export const uncappedGrant = (district, generalPurposeGrant) =>
-  generalPurposeGrant + district.trans - localBeforeCap(district);
+export function computeUncappedGrant(district, generalPurposeGrant) {
+  return generalPurposeGrant + district.trans - computeLocalBeforeCap(district);
+}
 
 /** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Omit<Row, "spedCounted" | "added" | "admwNew">} */
-export function districtGrant(district, extAdmw, fundingRatio) {
+export function computeDistrictGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
-  const localRevenue = localBeforeCap(district);
-  const grant = Math.max(0, uncappedGrant(district, generalPurposeGrant));
+  const localRevenue = computeLocalBeforeCap(district);
+  const grant = Math.max(0, computeUncappedGrant(district, generalPurposeGrant));
   const odeGrant = district.ssf;
   return {
     id: district.id,
@@ -168,31 +173,31 @@ export function districtGrant(district, extAdmw, fundingRatio) {
  * @param {Record<string, number>} newWeights the weights to try, by KEYS
  * @param {number} [cap] the special education cap to try, a share of ADMr (Infinity: no cap)
  */
-export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights, cap = LAW_CAP) {
+export function computeResults({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights, cap = LAW_CAP) {
   // Money for General Purpose Grants = the formula's total − transportation grants
-  const transportation = sum(districts, (d) => d.trans);
+  const transportation = computeSum(districts, (d) => d.trans);
   const forGeneralPurpose = pot - transportation;
 
   // ODE's ratio also funds weighted students outside the district pages (#367): their count is held, not their dollars
   //   outside = money for General Purpose Grants ÷ ODE's funding ratio − the districts' target per ADMw × extended ADMw
   // (in target dollars: their weighted students × their target per ADMw, so ÷ BASE_TARGET is about their count)
-  const outside = forGeneralPurpose / odeRatio - sum(districts, (d) => d.target * d.ext);
+  const outside = forGeneralPurpose / odeRatio - computeSum(districts, (d) => d.target * d.ext);
 
   // Funding ratio = money for General Purpose Grants ÷ every weighted student at its target per ADMw
-  const parts = districts.map((d) => extendedParts(d, odeWeights, newWeights, cap));
+  const parts = districts.map((d) => computeExtendedParts(d, odeWeights, newWeights, cap));
   const extAdmw = parts.map((p) => p.ext);
-  const weighted = sum(districts, (d, i) => d.target * extAdmw[i]) + outside;
+  const weighted = computeSum(districts, (d, i) => d.target * extAdmw[i]) + outside;
   const fundingRatio = forGeneralPurpose / weighted;
 
   const rows = districts.map((d, i) => {
     const { spedCounted, added, admwNew } = parts[i];
-    return { ...districtGrant(d, extAdmw[i], fundingRatio), spedCounted, added, admwNew };
+    return { ...computeDistrictGrant(d, extAdmw[i], fundingRatio), spedCounted, added, admwNew };
   });
 
   // Formula revenue = General Purpose Grants + transportation grants
-  const formulaRevenue = sum(rows, (x, i) => x.gpg + districts[i].trans);
+  const formulaRevenue = computeSum(rows, (x, i) => x.gpg + districts[i].trans);
   // Hold-harmless cost = what every district losing money loses
-  const holdHarmless = sum(rows, (x) => Math.max(0, x.ode - x.grant));
+  const holdHarmless = computeSum(rows, (x) => Math.max(0, x.ode - x.grant));
 
   // What the shares outside the districts with a grant give up (negative: take more); formula-check.js uses them to
   // check the page's sums. The districts' changes add up to
@@ -200,7 +205,7 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   //   outside students: their count × (ODE's funding ratio − the new one)
   const outsideTaken = outside * (odeRatio - fundingRatio);
   //   $0-grant districts: their new grants less their formula change; local taxes cover the rest
-  const zero = (value) => sum(districts, (d, i) => (d.ssf > 0 ? 0 : value(d, rows[i])));
+  const zero = (value) => computeSum(districts, (d, i) => (d.ssf > 0 ? 0 : value(d, rows[i])));
   const zeroFormula = zero((d, x) => d.target * (x.admw * fundingRatio - d.ext * odeRatio));
   const zeroGrants = zero((_d, x) => x.grant);
   const zeroTaken = zeroGrants - zeroFormula;

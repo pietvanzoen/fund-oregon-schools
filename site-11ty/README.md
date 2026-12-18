@@ -13,7 +13,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `/decisions/`, `/questions/` and `/promises/`.
 - `src/_includes/archive/` holds the build's modules (outside `_data/`, where every `.js` file becomes a data key):
   `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
-  the clock; `data.js` (`index`) indexes what it returns (and `parseGitLog`/`newestDate` turn its git log into dates) and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers (one `formatAmount` for money) and holds `TAG_RE` and `reEscape`, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
+  the clock; `data.js` (`buildIndex`) indexes what it returns (and `parseGitLog`/`findNewestDate` turn its git log into dates) and `entities.js` (`buildRegistry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers (one `formatAmount` for money) and holds `TAG_RE` and `escapeRegex`, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
   of visual (`visuals/layout.js` places the marks and labels as plain numbers; the renderers turn them into markup), `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order. A page builder that needs a file that isn't a page (the calculator's CSV) pushes `{ path, text }` onto `ctx.files` (set up in `data.js`, passed on by `build.js`), and `src/files.11ty.js` writes each one (`adr/20261218-0636-build-written-files.md`).
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
@@ -24,14 +24,14 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   page without a description; `make test` runs it (after `npm ci`).
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
-- The build fails on a broken internal link, a link to a `#section` its page doesn't have (`brokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
+- The build fails on a broken internal link, a link to a `#section` its page doesn't have (`findBrokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   topic, person and glossary pages for search.
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
   total, or a model number is missing (`test/formula-check.test.js`; golden cases in `test/golden-cases.test.js`).
   What the page shows comes from `src/assets/calculator-results.js` (input checks, and totals, groups and the chart's
-  layout from `calculate()`'s results: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
+  layout from `computeResults()`'s results: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
   those, and the table's filter, sort and columns); `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
   `adr/20261210-0004-node-tests-for-site-functional-cores.md`). The method page
@@ -58,7 +58,7 @@ There are two kinds of new weight:
 1. **One the law already has and the department's ADMw breakout prints, but the page doesn't edit**: post-graduate
    scholars at −0.25, or poverty split from foster care and neglected and delinquent. The data exists; the work is plumbing.
    Post-graduate scholars are a fixed term today (`POSTGRAD` in `ssf-formula.js`, added outside `KEYS` in
-   `formula-check.js` and `admwFromCounts`): making them editable means moving them into `KEYS` and removing that term,
+   `formula-check.js` and `computeAdmwFromCounts`): making them editable means moving them into `KEYS` and removing that term,
    or they are counted twice.
 2. **A new category a bill proposes**, such as a count the department doesn't print. Open a research issue for the
    data first (sources, maybe a records request: `RESEARCH.md`, `RUNBOOK.md`), and do the plumbing last.
@@ -66,12 +66,12 @@ There are two kinds of new weight:
 Where a key `k` must reach, in order:
 
 1. `tools/parse_ssf_districts.py`: the data columns (`CATEGORIES`), then rerun it to rewrite the data file; a weight's own value goes in `ssf_statewide_2026-27.csv`.
-2. `src/_includes/archive/pages/tools.js`: `formulaModel` (`counts()` and `weights`), and `FIELDS` for the page's weight box.
+2. `src/_includes/archive/pages/tools.js`: `buildFormulaModel` (`counts()` and `weights`), and `FIELDS` for the page's weight box.
 3. `src/assets/ssf-formula.js`: `KEYS` (everything else in the math reads it).
 4. `src/assets/calculator-view.js`: `LABELS` (the name in chips, the students table and the box).
 5. `src/_includes/archive/pages/calculator-columns.js`: `BY`, `GROUP` and `COUNTED`, the CSV's column descriptions.
 6. `src/assets/calculator-csv.js`: `SHORT` if the file name needs a short form; the columns come from `KEYS`.
-7. `src/assets/calculator-results.js`: `weightBounds` if the weight's range isn't 0 to 3 (a negative weight needs a
+7. `src/assets/calculator-results.js`: `getWeightBounds` if the weight's range isn't 0 to 3 (a negative weight needs a
    negative lower bound); the page's boxes and `readWeights` take their range from it.
 
 The test can't check these: the method page's step text (`calculator-method.js`), the worked example's and students

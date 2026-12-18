@@ -43,5 +43,6 @@ export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-
       `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`,
   )
   .join("")}</svg>`;
-export const icon = (k, cls = "i") =>
-  `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${k}"/></svg>`;
+export function renderIcon(k, cls = "i") {
+  return `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${k}"/></svg>`;
+}

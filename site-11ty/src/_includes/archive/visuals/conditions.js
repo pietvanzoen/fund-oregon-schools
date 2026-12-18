@@ -1,30 +1,30 @@
 // pattern: functional core
 // The conditions visual.
 
-import { esc } from "../../../assets/html.js";
-import { icon } from "../../icons.js";
-import { condSeatLine, condSeatRows, condSeats, notesBlock, visualText } from "./rows.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { renderIcon } from "../../icons.js";
+import { computeSeats, formatSeatLine, getSeatRows, renderNotesBlock, renderVisualText } from "./rows.js";
 
 // A rule's conditions (adr/20261212-0739-conditions-visuals.md): groups of cards, each group "All of these" or "At least one of
 // these", joined by "and"; cards of an "any" group are joined by "or". A box may list items ("One of:"), add a cited note and draw a seat grid
 // from two rows: seats needed out of seats total, one plain element per seat. The joining words are real text
 
-export function conditionsHtml(ctx, v, here) {
+export function renderConditions(ctx, v, here) {
   const cite = (x) => (here && x.cite ? ` ${x.cite}` : "");
   const card = (b) => {
-    const s = b.seats && condSeats(ctx, v, b);
+    const s = b.seats && computeSeats(ctx, v, b);
     const seatCites =
       b.seats && here
-        ? ` ${condSeatRows(ctx, v, b)
+        ? ` ${getSeatRows(ctx, v, b)
             .map((r) => r.cite)
             .join(" ")}`
         : "";
     return (
-      `<div class="cond-card${b.open ? " open" : ""}"><p class="cond-label">${b.icon ? icon(b.icon, "i cond-i") : ""}${esc(b.label)}${cite(b)}</p>` +
-      (b.open ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>` : "") +
+      `<div class="cond-card${b.open ? " open" : ""}"><p class="cond-label">${b.icon ? renderIcon(b.icon, "i cond-i") : ""}${escapeHtml(b.label)}${cite(b)}</p>` +
+      (b.open ? `<p class="flow-open">Not yet confirmed: ${escapeHtml(b.open)}</p>` : "") +
       (s
-        ? `<p class="cond-n">${esc(condSeatLine(s))}${seatCites}</p>` +
-          `<div class="cond-seats" role="img" aria-label="${s.needed} of ${s.total} ${esc(s.chamber)} members needed, if every seat is filled">` +
+        ? `<p class="cond-n">${escapeHtml(formatSeatLine(s))}${seatCites}</p>` +
+          `<div class="cond-seats" role="img" aria-label="${s.needed} of ${s.total} ${escapeHtml(s.chamber)} members needed, if every seat is filled">` +
           Array.from(
             { length: s.total },
             (_, i) => `<span class="cond-seat${i < s.needed ? " on" : ""}" aria-hidden="true"></span>`,
@@ -32,9 +32,9 @@ export function conditionsHtml(ctx, v, here) {
           `</div>`
         : "") +
       (b.items
-        ? `<p class="cond-one">One of:</p><ul class="cond-items">${b.items.map((i) => `<li${i.open ? ' class="open"' : ""}>${esc(i.label)}${i.open ? ` <span class="flow-open">Not yet confirmed: ${esc(i.open)}</span>` : cite(i)}</li>`).join("")}</ul>`
+        ? `<p class="cond-one">One of:</p><ul class="cond-items">${b.items.map((i) => `<li${i.open ? ' class="open"' : ""}>${escapeHtml(i.label)}${i.open ? ` <span class="flow-open">Not yet confirmed: ${escapeHtml(i.open)}</span>` : cite(i)}</li>`).join("")}</ul>`
         : "") +
-      (b.note ? `<p class="cond-note">${esc(b.note.label)}${cite(b.note)}</p>` : "") +
+      (b.note ? `<p class="cond-note">${escapeHtml(b.note.label)}${cite(b.note)}</p>` : "") +
       `</div>`
     );
   };
@@ -49,12 +49,12 @@ export function conditionsHtml(ctx, v, here) {
         `<div class="cond-cards">${g.boxes.map(card).join(g.mode === "any" ? `<p class="cond-join">or</p>` : "")}</div>${key(g)}</div>`,
     )
     .join(`<p class="cond-join cond-and">and</p>`);
-  const text = visualText(ctx, v);
+  const text = renderVisualText(ctx, v);
   return (
     groups +
     (v.result
-      ? `<p class="cond-arrow"><span aria-hidden="true">\u2193</span><span class="vh">Then</span></p><div class="cond-result${v.result.open ? " open" : ""}"><p class="cond-label">${v.result.icon ? icon(v.result.icon, "i cond-i") : ""}${esc(v.result.label)}${cite(v.result)}</p>${v.result.open ? `<p class="flow-open">Not yet confirmed: ${esc(v.result.open)}</p>` : ""}</div>`
+      ? `<p class="cond-arrow"><span aria-hidden="true">\u2193</span><span class="vh">Then</span></p><div class="cond-result${v.result.open ? " open" : ""}"><p class="cond-label">${v.result.icon ? renderIcon(v.result.icon, "i cond-i") : ""}${escapeHtml(v.result.label)}${cite(v.result)}</p>${v.result.open ? `<p class="flow-open">Not yet confirmed: ${escapeHtml(v.result.open)}</p>` : ""}</div>`
       : "") +
-    notesBlock(here, "Text version", text)
+    renderNotesBlock(here, "Text version", text)
   );
 }

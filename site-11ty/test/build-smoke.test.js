@@ -3,12 +3,12 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
-import { BUILDERS, build, context } from "../src/_includes/archive/build.js";
+import { BUILDERS, build, buildContext } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
-import { visualHtml } from "../src/_includes/archive/visuals/index.js";
+import { renderVisual } from "../src/_includes/archive/visuals/index.js";
 
 const archive = load();
-const ctx = context(archive);
+const ctx = buildContext(archive);
 
 const fails = (items, run) =>
   items.flatMap((x) => {
@@ -39,7 +39,7 @@ it("runs every page builder", () => {
 
 it("draws every visual, on its own page and embedded", () => {
   assert.deepEqual(
-    fails(Object.keys(ctx.visuals), (id) => visualHtml(ctx, id, true) + visualHtml(ctx, id, false)),
+    fails(Object.keys(ctx.visuals), (id) => renderVisual(ctx, id, true) + renderVisual(ctx, id, false)),
     [],
   );
 });
