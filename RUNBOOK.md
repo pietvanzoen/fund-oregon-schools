@@ -32,7 +32,8 @@ After `fos-lead` vets every document on a sources PR it adds the `vetted` label.
 `sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
 gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
 fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
-labelling removes the label. The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
+labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
+The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
 Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings → Environments → new environment
 `source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
