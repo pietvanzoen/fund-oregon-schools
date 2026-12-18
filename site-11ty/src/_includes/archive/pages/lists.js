@@ -131,7 +131,7 @@ ${mdTable(
       who
         .map((w) => `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`)
         .join("") +
-      `</ul></div>` +
+      `</ul><p class="list-filter-n" aria-live="polite"></p></div>` +
       `<ul class="quotes">${cards.join("")}</ul>`;
     for (const r of people)
       if (quotes.some((q) => q.person === r.name)) {
@@ -141,7 +141,7 @@ ${mdTable(
     Object.assign(p, {
       sourceFile: ["analysis/people/quotes_all.jsonl"],
       seo: "What officials have said about Oregon school funding",
-      script: "quotes",
+      module: "quotes",
       description:
         "Verbatim, dated and cited statements on K-12 funding from Gov. Tina Kotek, the legislators who write the school budget and state education leaders.",
     });
@@ -154,11 +154,12 @@ ${mdTable(
     const rows = text.match(/^\| \d{4}-.*\|$/gm);
     const block = rows.join("\n");
     if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
-    const ahead = rows.filter((r) => r.slice(2, 12) >= today); // month-only dates ("2026-08") count as past once that month starts
+    // shortcut: a month-only date ("2026-08") counts as past once its month starts, until one needs to show all month
+    const ahead = rows.filter((r) => r.slice(2, 12) >= today);
     const past = rows.filter((r) => !ahead.includes(r)).reverse();
     const nice = (r) =>
       r.replace(
-        /^\| (\d{4}-\d{2})(?:-(\d{2}))?(?: to \d{2}-(\d{2}))? \|/,
+        /^\| (\d{4}-\d{2})(?:-(\d{2}))?(?: to (\d{2}-\d{2}))? \|/,
         (_, ym, d, end) => `| ${d ? apDate(`${ym}-${d}`, end) : apMonth(ym)} |`,
       );
     const head = "| Date | Event | Source |\n|---|---|---|\n";
@@ -235,7 +236,7 @@ ${mdTable(
       sourceFile: ["sources/_manifest.jsonl", "sources/news/index.jsonl"],
       boxes: true,
       seo: "Primary sources",
-      script: "list-filter",
+      module: "list-filter",
       description:
         "Every document in the Oregon K-12 funding archive: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
     });

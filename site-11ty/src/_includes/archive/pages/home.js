@@ -51,7 +51,7 @@ export function buildHome(ctx) {
     `</div>${art ? `<div class="hero-art">${inline(art)}</div>` : ""}</div></section>`;
 
   // Coming up: the next dated row of timeline.md, as on the live site
-  const next = [...timeline.matchAll(/^\| (\d{4}-\d{2}-\d{2})(?: to \d{2}-(\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm)].find(
+  const next = [...timeline.matchAll(/^\| (\d{4}-\d{2}-\d{2})(?: to (\d{2}-\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm)].find(
     (m) => m[1] >= today,
   );
   const coming = next

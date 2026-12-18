@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { calDate } from "../src/_includes/archive/visuals/calendar.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
-import { notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
+import { figure, notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
 const row = (id, value) => ({ id, value, unit: "$M", source: `[SRC:t.pdf p.${id}]` });
 const fixture = (...vs) => ({
@@ -284,5 +284,84 @@ describe("calendar dates", () => {
     const html = visualHtml(f, "k", true);
     assert.ok(html.includes("Votes, February to March"), html.match(/Votes[^<]*/)?.[0]);
     assert.ok(!html.includes("undefined"));
+  });
+});
+
+describe("figure", () => {
+  it("drops the minus sign from a figure that rounds to zero", () => {
+    assert.equal(figure({ value: "-0.001", unit: "$" }, "2"), "$0.00");
+    assert.equal(figure({ value: "-41.75", unit: "$" }, "2"), "−$41.75");
+  });
+});
+
+describe("pie", () => {
+  const f = (vals, shares = { sa: "60.0", sb: "50.0" }) => ({
+    dataRows: Object.fromEntries(Object.entries(vals).map(([id, val]) => [`data/p/${id}`, row(id, val)])),
+    derived: Object.fromEntries(Object.entries(shares).map(([id, val]) => [`p/${id}`, { id, value: val, unit: "%" }])),
+    entities: {},
+    FILE_ENTITY: {},
+    visuals: {
+      p: {
+        id: "p",
+        kind: "pie",
+        title: "P",
+        column: "value",
+        unit: "million",
+        total: "data/p/t",
+        groups: [
+          {
+            ref: "data/p/g",
+            label: "G",
+            slices: [
+              { ref: "data/p/a", label: "A", share: "derived/p/sa" },
+              { ref: "data/p/b", label: "B", share: "derived/p/sb" },
+            ],
+          },
+        ],
+      },
+    },
+  });
+  it("throws when a group's slices don't add up to it, past rounding", () =>
+    // slices 6 + 5 = 11 against a group of 10: three whole figures allow 1.5, the gap is 1, so this passes;
+    // 7 + 5 = 12 is a gap of 2 and fails
+    assert.throws(
+      () => visualHtml(f({ t: "10", g: "10", a: "7", b: "5" }), "p", true),
+      /p\.json: group data\/p\/g: its slices add up to 12, not 10/,
+    ));
+  it("accepts slices off by rounding", () =>
+    assert.ok(visualHtml(f({ t: "10", g: "10", a: "6", b: "5" }), "p", true).includes("conic-gradient")));
+  it("throws on a ring with nothing in it", () =>
+    assert.throws(() => visualHtml(f({ t: "0", g: "0", a: "0", b: "0" }), "p", true), /p\.json: a ring adds up to 0/));
+  it("shows a share of 0.0 as <0.1% only when the slice isn't 0", () => {
+    const html = visualHtml(f({ t: "1000", g: "1000", a: "1000", b: "0.2" }, { sa: "100.0", sb: "0.0" }), "p", true);
+    assert.ok(html.includes("<td>0.2</td><td>&lt;0.1%</td>"), html);
+    const zero = visualHtml(f({ t: "1000", g: "1000", a: "1000", b: "0" }, { sa: "100.0", sb: "0.0" }), "p", true);
+    assert.ok(zero.includes("<td>0</td><td>0%</td>"), zero);
+  });
+});
+
+describe("chart scales", () => {
+  const line = (pts) => ({
+    ...fixture({
+      id: "l",
+      kind: "line",
+      title: "L",
+      column: "value",
+      unit: "$M",
+      x_label: "Year",
+      x: pts.map((_, i) => String(2020 + i)),
+      series: [{ label: "S", points: pts }],
+    }),
+    dataRows: { "data/t/0": row("0", "0"), "data/t/1": row("1", "10") },
+  });
+  it("throws, naming the visual, on a line with no values", () =>
+    assert.throws(
+      () => visualHtml(line([null, null]), "l", true),
+      /analysis\/visuals\/l\.json: no value above 0 to scale/,
+    ));
+  it("throws, naming the visual, on bars that are all 0", () => {
+    const v = bars({ label: "A", ref: "data/t/0" });
+    const ctx = { ...fixture(v), dataRows: { "data/t/0": row("0", "0") } };
+    assert.throws(() => visualHtml(ctx, "b", true), /analysis\/visuals\/b\.json: no value above 0 to scale/);
   });
 });
