@@ -63,7 +63,7 @@ follow its citation to the page before stating what the source says.
 | What could change, and what is on the table? | `analysis/mechanisms.csv` (each baseline), `proposals.csv`, `bills.csv`, then the mechanism's topic page |
 | What's still open? | the open issues labelled `research` (`gh api "repos/pietvanzoen/oregon-ed-trail/issues?labels=research&state=open"`), or the footer's "Research in progress" link |
 | PPS specifics (closures, PPS budget) | `sources/districts/pps/` first; for what isn't archived yet, the PPS archive (`anthropic-skills:pps-research` / timaelliott/save-our-schools): queue the original from PPS's URL rather than citing `[PPSARCH:...]` |
-| What's coming up? | `analysis/timeline.md` |
+| What's coming up? | `analysis/timeline.md` (rows ending "(minor: ...)" are committee meetings with no K-12 funding item) |
 
 ## 4. Answering
 - Lead with the strongest few cited facts when the answer feeds something we're writing (call scripts, emails,

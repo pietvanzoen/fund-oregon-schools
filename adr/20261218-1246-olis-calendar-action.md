@@ -20,13 +20,17 @@ feed of key rows, and a new weekly Action that opens a PR.
   Education Subcommittee and the Senate and House Education committees, plus the House Revenue and Senate Finance
   and Revenue committees' forecast meetings (one row for their joint meeting). Each row is cited to the meeting's
   agenda PDF, queued and archived as `legislature/olis/<session>/agenda_<code>_<YYYY-MM-DD-HHMM>.pdf`. A row is key
-  when an item's title names funding, a budget, the formula, the Quality Education Model, reserves, a forecast or
-  the Department of Education, or its bill is in `analysis/bills.csv`. Rows the tool wrote that are dated today or
-  later are rewritten each run and dropped when the meeting is cancelled or gone; a row that was key stays key.
+  when an item's title names funding, the formula, the Quality Education Model, reserves, a forecast or the
+  Department of Education (or a budget, in the Education Subcommittee only, since the full committee hears every
+  agency's budget), or its bill is in `analysis/bills.csv`. Rows the tool wrote (`<committee> meets, <time>: ...`,
+  cited only to agendas) that are dated today or later are rewritten each run and dropped when the meeting is
+  cancelled or gone. The maintainer's call stands: a row that was key stays key, and one marked minor with their own
+  reason keeps it.
 - **Action:** `olis-calendar` runs Mondays after the weekly refresh, pushes the bot's own branch `calendar/olis`
   (rebuilt from main each run) with the deploy key and opens or updates one PR labelled `needs-human` and
   `no-update`. A PR opened with `GITHUB_TOKEN` starts no workflows, so the Action starts `check` on the branch by
-  `workflow_dispatch`.
+  `workflow_dispatch`, and builds the site itself, since the site build and linters don't run on that PR. An agenda
+  that fails to download stays queued (cited as pending) and the PR still opens; the run then goes red.
 
 ## Options weighed
 - **Rows in timeline.md (chosen by the maintainer)** over a separate `calendar.csv` and page: Coming up picks rows up

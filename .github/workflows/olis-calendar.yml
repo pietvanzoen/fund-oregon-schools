@@ -25,7 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BRANCH: calendar/olis
-      GH_TOKEN: ${{ github.token }}
     steps:
       # The deploy key pushes the branch (adr/20261121-1525-fetch-bot-pushes-with-deploy-key.md).
       - uses: actions/checkout@v4
@@ -35,28 +34,48 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Write the timeline rows and queue the agendas
         run: python3 tools/olis_calendar.py
+      # An agenda that fails to download stays queued; check_citations lists it as pending and the PR still opens.
       - name: Archive the agendas
+        id: fetch
+        continue-on-error: true
         run: python3 tools/fetch_sources.py --only legislature/olis/
       - name: Check citations
         run: python3 tools/check_citations.py
+      # The bot's PR gets only `check` (dispatched below), so build the site here to catch a broken row before review.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site-11ty/package-lock.json
+      - name: Build the site
+        working-directory: site-11ty
+        run: npm ci && npx eleventy
       - name: Push the branch and open or update the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- analysis/timeline.md; then echo "timeline unchanged"; exit 0; fi
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq '.[0].number // empty')
+          # unchanged and no PR open: nothing to do; with a PR open, push main's rows so it drops last week's
+          if git diff --quiet -- analysis/timeline.md && [ -z "$n" ]; then echo "timeline unchanged"; exit 0; fi
           git config user.name "olis-calendar bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -B "$BRANCH"
           git add analysis/timeline.md sources
-          git commit -q -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
+          git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
           # The branch is the bot's own: each run rebuilds it from main, so an open PR shows this week's rows.
           git push -q --force origin "$BRANCH"
-          n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq '.[0].number // empty')
           if [ -z "$n" ]; then
             body="Weekly rows from the olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
 
-          Check each row's key or minor call against its agenda, edit the branch if needed, and merge before next Monday: the next run rebuilds this branch from main. A row that's key on main stays key in later runs. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
+          Check each row's key or minor call against its agenda, edit the branch if needed, and merge before next Monday: the next run rebuilds this branch from main. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
             n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
               -f title="Timeline: upcoming committee meetings from OLIS" -f body="$body" --jq .number)
             gh api --silent "repos/${GITHUB_REPOSITORY}/issues/${n}/labels" -f "labels[]=needs-human" -f "labels[]=no-update"
           fi
           echo "PR #${n}"
           gh workflow run check.yml --ref "$BRANCH"
+      - name: Fail if an agenda didn't download
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::Some agendas failed to download (listed in the Archive step log). They stay queued; the next run retries them."
+          exit 1

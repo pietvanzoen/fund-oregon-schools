@@ -66,10 +66,12 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
 
 - **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
   names funding, a budget, the formula, the Quality Education Model, reserves, a forecast or the Department of
-  Education, or its bill is in `analysis/bills.csv`. Check each call against the agenda before merging: delete the
-  marker to make a row key, or add it to make one minor. A row that's key on `main` stays key in later runs.
+  Education (a budget too, in the Education Subcommittee), or its bill is in `analysis/bills.csv`. Check each call
+  against the agenda before merging: delete the marker to make a row key, or write `(minor: <your reason>)` to make
+  one minor. Later runs keep a row that's key on `main` key, and keep your own minor reason.
 - **Corrections:** each run rewrites the rows it wrote that are dated that day or later, and drops a meeting that
-  was cancelled or moved. Rows written by hand and earlier rows aren't touched. The run rebuilds the branch from
+  was cancelled or moved, so an edit to a row's text lasts only until the meeting. Rows written by hand (any other
+  wording) and earlier rows aren't touched. A revised agenda is re-fetched by the weekly refresh on `main`. The run rebuilds the branch from
   `main`, so merge (or edit and merge) the PR before the next Monday; edits left on the branch are replaced.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.

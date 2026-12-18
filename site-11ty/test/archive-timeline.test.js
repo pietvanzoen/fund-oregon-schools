@@ -48,3 +48,11 @@ describe("icsFeed", () => {
     assert.ok(lines.some((l) => l.startsWith(" ")));
   });
 });
+
+describe("icsFeed ids", () => {
+  it("keeps an event's id when its text changes, and tells rows with different citations apart", () => {
+    const uid = (row) => icsFeed(timelineRows(row), "2027-01-01").match(/UID:(.+)/)[1];
+    assert.equal(uid("| 2027-02-01 | Old text | [SRC:a.pdf] |"), uid("| 2027-02-01 | New text | [SRC:a.pdf] |"));
+    assert.notEqual(uid("| 2027-02-01 | X | [SRC:a.pdf] |"), uid("| 2027-02-01 | X | [SRC:b.pdf] |"));
+  });
+});

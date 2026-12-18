@@ -102,6 +102,24 @@ class Rows(unittest.TestCase):
             ),
         ]
 
+    def test_bill_behind_boilerplate_and_budget_words(self):
+        # a bill item whose first line is boilerplate still links its bill and is checked against bills.csv;
+        # "budget" makes a row key only in the Education Subcommittee (the full committee hears every agency's budget)
+        items = [
+            item("JWM", "2027-02-05T09:00", "<u>Invited testimony only</u>\nODE", "Public Hearing", "HB", 2953),
+            item("JWM", "2027-02-06T09:00", "Department of Corrections budget\n", "Work Session", "SB", 5504),
+            item("JWMED", "2027-02-07T13:00", "Higher Education Coordinating Commission budget\n"),
+        ]
+        ms = [
+            meeting("JWM", "2027-02-05T09:00"),
+            meeting("JWM", "2027-02-06T09:00"),
+            meeting("JWMED", "2027-02-07T13:00"),
+        ]
+        rows = meeting_rows(ms, items, {"2027R1-HB2953"})
+        assert "public hearing on [HB 2953](" in rows[0] and MINOR not in rows[0]
+        assert MINOR in rows[1]
+        assert MINOR not in rows[2]
+
     def test_no_items_yet(self):
         rows = meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set())
         assert rows == [
@@ -149,6 +167,22 @@ class Merge(unittest.TestCase):
             "| 2027-02-24 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
             "\nAfter the table.\n"
         )
+
+    def test_merge_keeps_the_maintainers_calls_and_hand_rows(self):
+        # a row the maintainer made minor with their own reason stays minor, with that reason, whatever the tool says;
+        # a hand-written row citing an agenda (not in the tool's "<committee> meets, ..." form) is never touched
+        own = "(minor: a briefing only)"
+        hand = "| 2027-02-04 | Hand-written note on a hearing | [SRC:legislature/olis/2027R1/agenda_jwm_2027-02-04-0900.pdf] |"
+        text = TIMELINE.replace(f"Stale {MINOR}", f"Stale {own}").replace(
+            "| 2027-02-24 | Revenue", f"{hand}\n| 2027-02-24 | Revenue"
+        )
+        out = merge(
+            text,
+            [f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"],
+            "2027-01-25",
+        )
+        assert f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: School funding {own} | {SED} |" in out
+        assert hand in out
 
     def test_merge_drops_gone_meetings(self):
         # a meeting no longer scheduled (cancelled or moved) loses its row; hand-written rows stay

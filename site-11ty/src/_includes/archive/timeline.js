@@ -34,6 +34,12 @@ const fold = (line) => {
   }
   return [...out, cur].join("\r\n ");
 };
+// FNV-1a: a short, stable id from a row's citations
+const fnv = (s) => {
+  let h = 0x811c9dc5;
+  for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
+  return h.toString(16);
+};
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
 const dayAfter = (iso) => new Date(Date.UTC(...iso.split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))) + 864e5);
 
@@ -45,7 +51,7 @@ export function icsFeed(rows, today) {
     .filter((r) => !r.reason && r.date.length === 10 && r.date >= today)
     .map((r) => {
       // from the date and the citations, so a corrected event keeps its id and calendar apps update it
-      let uid = `${r.date}-${r.source.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}`.slice(0, 80);
+      let uid = `${r.date}-${fnv(r.source)}`;
       while (uids.has(uid)) uid += "-2";
       uids.add(uid);
       const [y, m] = r.date.split("-").map(Number);
