@@ -50,8 +50,11 @@ describe("three districts, English learner weight 0.5 to 1", () => {
   });
   it("prices holding every district harmless", () => near(run.holdHarmless, 68010.08));
   it("says what the $0 district's formula amount gives up, so the changes add to $0", () => {
-    // no outside students here (3,700,000 / 2 = 1,850,000 = the districts' target x ext); A's formula amount falls
+    // no outside students here (3,700,000 / 2 = 1,850,000 = the districts' target x ext); A's formula amount rises
+    // from 4,500 x 100 x 2 = 900,000 to 4,500 x 110 x 740/397 = 922,670.03, all of it covered by local taxes
     near(run.outsideTaken, 0);
+    near(run.zeroFormula, 22670.03);
+    near(run.zeroGrants, 0);
     near(
       run.zeroTaken,
       run.rows.reduce((t, x) => t + x.change, 0),
@@ -107,6 +110,11 @@ describe("a $0 district whose formula amount passes its local revenue before ODE
     { ...LAW, el: 1 },
   );
   it("gets a grant for the difference", () => near(run.rows[0].grant, 1000));
+  it("splits its formula change into the new grant and what local taxes cover", () => {
+    // 10 -> 15 ADMw at a ratio of 20,000 / 25,000 = 0.8: 10,000 -> 12,000, of which 1,000 is a grant
+    near(run.zeroFormula, 2000);
+    near(run.zeroGrants, 1000);
+  });
   it("counts only the rest of its change as covered by local taxes", () => {
     near(run.zeroTaken, -1000);
     near(
