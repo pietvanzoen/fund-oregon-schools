@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { calDate } from "../src/_includes/archive/visuals/calendar.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
-import { notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
+import { figure, notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
 const row = (id, value) => ({ id, value, unit: "$M", source: `[SRC:t.pdf p.${id}]` });
 const fixture = (...vs) => ({
@@ -193,5 +193,175 @@ describe("sankey", () => {
     const cls = [...out.matchAll(/<path class="sk-link([^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(cls, [" sk-s1", "", " sk-s2"]);
     assert.ok(out.includes('<span class="viz-swatch sk-sw sk-s2" aria-hidden="true"></span>Stream Y'));
+  });
+});
+
+// Bad chart data fails the build with an error naming the file and row (#488)
+describe("bad chart data", () => {
+  const withRows = (v, rows) => ({ ...fixture(v), dataRows: { ...fixture(v).dataRows, ...rows } });
+  it("throws on a chart value that isn't a number, naming the visual and row", () => {
+    const v = bars({ label: "A", ref: "data/t/1" }, { label: "X", ref: "data/t/x" });
+    assert.throws(
+      () => visualHtml(withRows(v, { "data/t/x": row("x", "~9.9") }), "b", true),
+      /analysis\/visuals\/b\.json: data\/t\/x: value "~9\.9" isn't a number/,
+    );
+  });
+  it("accepts a value with spaces around it, as Number() reads it", () => {
+    const v = bars({ label: "A", ref: "data/t/p" });
+    assert.ok(visualHtml(withRows(v, { "data/t/p": row("p", " 12.5") }), "b", true).includes("12.5"));
+  });
+  it("throws on a missing column", () => {
+    const v = { ...bars({ label: "A", ref: "data/t/1" }), column: "amount" };
+    assert.throws(() => visualHtml(fixture(v), "b", true), /b\.json: data\/t\/1: amount "undefined" isn't a number/);
+  });
+  const sk = (links, unit = "$M") => ({
+    id: "s",
+    kind: "sankey",
+    title: "S",
+    column: "value",
+    unit,
+    nodes: [
+      { id: "a", label: "A", col: 0 },
+      { id: "m", label: "M", col: 1 },
+      { id: "z", label: "Z", col: 2 },
+    ],
+    links: [
+      { from: "a", to: "m", ref: "data/t/3" },
+      { from: "m", to: "z", ref: links },
+    ],
+  });
+  it("throws when a sankey node's flows in and out differ by more than their rounding", () => {
+    // M takes in 30 and sends on 20; two whole figures allow 0.5 + 0.5 = 1
+    assert.throws(() => visualHtml(fixture(sk("data/t/2")), "s", true), /s\.json: node m takes in 30 but sends on 20/);
+  });
+  it("allows half a unit of each figure's last digit", () => {
+    // in "30", out "30.5": 0.5 + 0.05 = 0.55 allowed, a gap of 0.5 passes; out "31": 0.5 + 0.5 = 1, a gap of 1 passes
+    for (const n of ["30.5", "31"]) {
+      const f = withRows(sk("data/t/r"), { "data/t/r": row("r", n) });
+      assert.ok(visualHtml(f, "s", true).includes(`>$${n} million</tspan>`), n);
+    }
+    // out "30.6": 0.55 allowed, a gap of 0.6 fails
+    const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.6") });
+    assert.throws(() => visualHtml(f, "s", true), /node m takes in 30 but sends on 30\.6/);
+  });
+  it("throws on a sankey row in a unit other than $M", () => {
+    const f = withRows(sk("data/t/d"), { "data/t/d": { ...row("d", "30"), unit: "$" } });
+    assert.throws(() => visualHtml(f, "s", true), /s\.json: data\/t\/d is in \$, but a sankey draws \$M only/);
+  });
+  it("throws on a flow arrow to a box that doesn't exist", () => {
+    const v = {
+      id: "f",
+      kind: "flow",
+      title: "F",
+      columns: 1,
+      rows: [{ groups: [{ name: "G", boxes: [{ id: "a", label: "A" }] }] }],
+      arrows: [{ from: "a", to: "nope", label: "x" }],
+    };
+    assert.throws(() => visualHtml(fixture(v), "f", true), /f\.json: an arrow goes from a to nope, which isn't a box/);
+  });
+});
+
+describe("calendar dates", () => {
+  it("labels a month-only span by its months", () => {
+    const f = {
+      dataRows: {
+        "data/c/m": { id: "m", event: "Votes", start: "2027-02", end: "2027-03", status: "set by law", source: "" },
+      },
+      derived: {},
+      entities: {},
+      FILE_ENTITY: {},
+      visuals: {
+        k: {
+          id: "k",
+          kind: "calendar",
+          title: "Cal",
+          from: "2027-01",
+          to: "2027-03",
+          lanes: [{ label: "L", events: ["data/c/m"] }],
+        },
+      },
+    };
+    const html = visualHtml(f, "k", true);
+    assert.ok(html.includes("Votes, February to March"), html.match(/Votes[^<]*/)?.[0]);
+    assert.ok(!html.includes("undefined"));
+  });
+});
+
+describe("figure", () => {
+  it("drops the minus sign from a figure that rounds to zero", () => {
+    assert.equal(figure({ value: "-0.001", unit: "$" }, "2"), "$0.00");
+    assert.equal(figure({ value: "-41.75", unit: "$" }, "2"), "−$41.75");
+  });
+});
+
+describe("pie", () => {
+  const f = (vals, shares = { sa: "60.0", sb: "50.0" }) => ({
+    dataRows: Object.fromEntries(Object.entries(vals).map(([id, val]) => [`data/p/${id}`, row(id, val)])),
+    derived: Object.fromEntries(Object.entries(shares).map(([id, val]) => [`p/${id}`, { id, value: val, unit: "%" }])),
+    entities: {},
+    FILE_ENTITY: {},
+    visuals: {
+      p: {
+        id: "p",
+        kind: "pie",
+        title: "P",
+        column: "value",
+        unit: "million",
+        total: "data/p/t",
+        groups: [
+          {
+            ref: "data/p/g",
+            label: "G",
+            slices: [
+              { ref: "data/p/a", label: "A", share: "derived/p/sa" },
+              { ref: "data/p/b", label: "B", share: "derived/p/sb" },
+            ],
+          },
+        ],
+      },
+    },
+  });
+  it("throws when a group's slices don't add up to it, past rounding", () =>
+    // slices 6 + 5 = 11 against a group of 10: three whole figures allow 1.5, the gap is 1, so this passes;
+    // 7 + 5 = 12 is a gap of 2 and fails
+    assert.throws(
+      () => visualHtml(f({ t: "10", g: "10", a: "7", b: "5" }), "p", true),
+      /p\.json: group data\/p\/g: its slices add up to 12, not 10/,
+    ));
+  it("accepts slices off by rounding", () =>
+    assert.ok(visualHtml(f({ t: "10", g: "10", a: "6", b: "5" }), "p", true).includes("conic-gradient")));
+  it("throws on a ring with nothing in it", () =>
+    assert.throws(() => visualHtml(f({ t: "0", g: "0", a: "0", b: "0" }), "p", true), /p\.json: a ring adds up to 0/));
+  it("shows a share of 0.0 as <0.1% only when the slice isn't 0", () => {
+    const html = visualHtml(f({ t: "1000", g: "1000", a: "1000", b: "0.2" }, { sa: "100.0", sb: "0.0" }), "p", true);
+    assert.ok(html.includes("<td>0.2</td><td>&lt;0.1%</td>"), html);
+    const zero = visualHtml(f({ t: "1000", g: "1000", a: "1000", b: "0" }, { sa: "100.0", sb: "0.0" }), "p", true);
+    assert.ok(zero.includes("<td>0</td><td>0%</td>"), zero);
+  });
+});
+
+describe("chart scales", () => {
+  const line = (pts) => ({
+    ...fixture({
+      id: "l",
+      kind: "line",
+      title: "L",
+      column: "value",
+      unit: "$M",
+      x_label: "Year",
+      x: pts.map((_, i) => String(2020 + i)),
+      series: [{ label: "S", points: pts }],
+    }),
+    dataRows: { "data/t/0": row("0", "0"), "data/t/1": row("1", "10") },
+  });
+  it("throws, naming the visual, on a line with no values", () =>
+    assert.throws(
+      () => visualHtml(line([null, null]), "l", true),
+      /analysis\/visuals\/l\.json: no value above 0 to scale/,
+    ));
+  it("throws, naming the visual, on bars that are all 0", () => {
+    const v = bars({ label: "A", ref: "data/t/0" });
+    const ctx = { ...fixture(v), dataRows: { "data/t/0": row("0", "0") } };
+    assert.throws(() => visualHtml(ctx, "b", true), /analysis\/visuals\/b\.json: no value above 0 to scale/);
   });
 });

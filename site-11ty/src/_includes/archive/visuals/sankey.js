@@ -4,8 +4,9 @@
 
 import { esc } from "../../../assets/html.js";
 import { thousands } from "../format.js";
-import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
+import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
+// shortcut: amounts are $M only (another unit stops the build), until a sankey needs another unit
 // $1 billion and up in billions ($9.9 billion), the rest in millions to one decimal at most ($43.6 million)
 // The text version keeps one decimal of millions, as the budget tables print them
 const tableAmount = (n) => `$${thousands(n.toFixed(1))} million`;
@@ -23,9 +24,21 @@ export function sankeyHtml(ctx, v, here) {
     PLOT = 480,
     TOP = 44, // room for a label above a node at the top
     MIN = 1; // a band too thin to see is drawn this wide
-  const links = v.links.map((l) => ({ ...l, n: Number(rowOf(ctx, v, l.ref).value) }));
+  const links = v.links.map((l) => {
+    const r = rowOf(ctx, v, l.ref);
+    if (r.unit !== "$M")
+      throw new Error(`analysis/visuals/${v.id}.json: ${l.ref} is in ${r.unit}, but a sankey draws $M only`);
+    return { ...l, n: Number(r.value), half: halfUnit(r.value) };
+  });
   const cols = Math.max(...v.nodes.map((x) => x.col)) + 1;
   const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
+  // A middle node passes on what it takes in, to within half a unit of each figure's last digit (as make check allows)
+  for (const x of v.nodes) {
+    const [i, o] = [sum(x.id, "to"), sum(x.id, "from")];
+    const tol = links.filter((l) => l.from === x.id || l.to === x.id).reduce((a, l) => a + l.half, 0);
+    if (i && o && Math.abs(i - o) > tol + 1e-9)
+      throw new Error(`analysis/visuals/${v.id}.json: node ${x.id} takes in ${i} but sends on ${o}`);
+  }
   const nodes = v.nodes.map((x) => ({ ...x, n: Math.max(sum(x.id, "from"), sum(x.id, "to")) }));
   const byId = Object.fromEntries(nodes.map((x) => [x.id, x]));
   const inCol = (c) => nodes.filter((x) => x.col === c);

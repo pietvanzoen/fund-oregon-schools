@@ -1,5 +1,6 @@
 // pattern: mixed (needs refactoring): show(), run()
 import { esc } from "./html.js";
+import { knownKind, statusText } from "./search-core.js";
 
 // Search results from Pagefind's index, in the site's own markup. Every result loads at once (the index is
 // small), so the filter counts and switching filters need no new search.
@@ -7,7 +8,11 @@ import { esc } from "./html.js";
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const query = (params.get("q") || "").trim();
-  let kind = params.get("kind") || "";
+  const links = [...$("search-filters").querySelectorAll("a")];
+  let kind = knownKind(
+    params.get("kind"),
+    links.map((a) => a.dataset.kind),
+  );
   const ICON = { Guide: "guide", Topic: "topic", Person: "person", Term: "term" };
   // Pagefind's excerpt is escaped text with <mark> around matches; keep only the marks
   const excerpt = (html) => html.replace(/<(?!\/?mark>)[^>]*>/g, "");
@@ -20,7 +25,8 @@ import { esc } from "./html.js";
   if (query) {
     document.querySelector("h1").textContent = `Search results for "${query}"`;
     document.title = `Search results for "${query}" · Oregon Ed Trail`;
-    run().catch(() => {
+    run().catch((e) => {
+      console.error(e);
       $("search-status").textContent = "Search isn't working right now. Try again later.";
     });
   }
@@ -31,7 +37,6 @@ import { esc } from "./html.js";
     await pagefind.init();
     const found = await pagefind.search(query);
     const all = await Promise.all(found.results.map((r) => r.data()));
-    const links = [...$("search-filters").querySelectorAll("a")];
     for (const a of links) {
       const k = a.dataset.kind;
       a.querySelector(".count").textContent = all.filter((d) => !k || d.filters.kind?.[0] === k).length;
@@ -53,14 +58,9 @@ import { esc } from "./html.js";
     for (const a of links)
       a.dataset.kind === kind ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     const list = all.filter((d) => !kind || d.filters.kind?.[0] === kind);
-    const label = links
-      .find((a) => a.dataset.kind === kind)
-      ?.firstChild.textContent.trim()
-      .toLowerCase();
-    const n = list.length;
-    $("search-status").textContent =
-      `${n} ${n === 1 ? "result" : "results"} for "${query}"${kind ? ` in ${label}` : ""}`;
-    $("search-none").hidden = n > 0;
+    const label = kind ? links.find((a) => a.dataset.kind === kind).firstChild.textContent.trim() : "";
+    $("search-status").textContent = statusText(list.length, query, label);
+    $("search-none").hidden = list.length > 0;
     $("search-results").innerHTML = list
       .map((d) => {
         const k = d.filters.kind?.[0] || "Page";

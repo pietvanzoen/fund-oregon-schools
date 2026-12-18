@@ -104,9 +104,9 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      `tentative`, `expected`; only an `expected` span may give months alone), and an optional `rule`, one of its one-day
      events, drawn as a dashed line across every lane. Notes are cited. The list of events by date is the text version
      and replaces the plot on phones. Why: `adr/20261215-0649-calendar-visuals.md`.
-     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and `unit`, `nodes` (a `label`
+     Money moving between budget accounts is `kind: sankey` (a cash flow diagram): a `column` and the unit `$M` (every row too), `nodes` (a `label`
      with no digits and a `col`, 0 for sources) and `links`, each a row from a node to one in a later column; band widths
-     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out,
+     are to one scale (the thinnest drawn as hairlines) and a node that money passes through takes in what it sends out (to within half a unit of each figure's last digit),
      so the figures that meet at a node come from one budget stage. Optional `streams` (up to five, id and label) colour
      each band by its source node's `stream`, named in a key. The table of links is the text version. Why: `adr/20261216-2324-sankey-visuals.md`.
      Before review, check a new or changed visual, rendered at desktop and phone widths, against the checklist in

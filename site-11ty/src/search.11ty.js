@@ -34,7 +34,7 @@ export function render() {
     title: "Search",
     crumbs: [["Home", "/"]],
     body,
-    search: "page",
+    module: "search",
     cards: {},
     noindex: true,
   });
