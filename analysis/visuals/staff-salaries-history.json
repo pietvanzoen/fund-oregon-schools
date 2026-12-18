@@ -1,0 +1,98 @@
+{
+  "id": "staff-salaries-history",
+  "kind": "line",
+  "title": "Average salaries of superintendents, principals, assistant principals and teachers rose every year from 2015-16 to 2025-26, before inflation",
+  "description": "Line chart: Oregon's average salaries for superintendents, principals, assistant principals and teachers, 2015-16 to 2025-26, before inflation.",
+  "unit": "$",
+  "subtitle": "Statewide average salary in each school year, in dollars of that year; not adjusted for inflation.",
+  "x_label": "School year",
+  "x": [
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "series": [
+    {
+      "label": "Superintendents",
+      "column": "superintendents",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Principals",
+      "column": "principals",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Assistant principals",
+      "column": "assistant_principals",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    },
+    {
+      "label": "Teachers",
+      "column": "teachers",
+      "points": [
+        "data/staff_salaries/salaries-2015-16",
+        "data/staff_salaries/salaries-2016-17",
+        "data/staff_salaries/salaries-2017-18",
+        "data/staff_salaries/salaries-2018-19",
+        "data/staff_salaries/salaries-2019-20",
+        "data/staff_salaries/salaries-2020-21",
+        "data/staff_salaries/salaries-2021-22",
+        "data/staff_salaries/salaries-2022-23",
+        "data/staff_salaries/salaries-2023-24",
+        "data/staff_salaries/salaries-2024-25",
+        "data/staff_salaries/salaries-2025-26"
+      ]
+    }
+  ],
+  "notes": [
+    "The Oregon Department of Education reports these averages from its Staff Position Data Collection [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. Its report cards draw them as charts, and no card prints the figures for all eleven years; each year here is from the latest card that prints it: the 2025-26 card for 2015-16, 2019-20 and 2025-26 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21], the 2017-18 card for 2016-17 and 2017-18 [SRC:ode/accountability/2018_statewide-report-card_2017-18.pdf p.22], the 2024-25 card for 2018-19 and 2024-25 [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21], and each other year's own card [SRC:ode/accountability/2021_statewide-report-card_2020-21.pdf p.21] [SRC:ode/accountability/2022_statewide-report-card_2021-22.pdf p.21] [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.22] [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.21].",
+    "The 2018-19 report card printed a higher superintendent average for 2018-19 than the 2023-24 and 2024-25 cards do [SRC:ode/accountability/2019_statewide-report-card_2018-19.pdf p.21] [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.21] [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. The chart uses the later figure.",
+    "The 2016-17 report card says its teacher figure for that year \"may include additional extra duty pay and thus not be perfectly comparable to previous years\" [SRC:ode/accountability/2017_statewide-report-card_2016-17.pdf p.16].",
+    "Adjusted for inflation, in 2012-13 dollars, the department's 2025-26 card shows superintendents' and teachers' averages a little higher in 2025-26 than in 2015-16 and principals' and assistant principals' a little lower; the page's text gives the figures [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]."
+  ]
+}

@@ -121,6 +121,15 @@ rather than the standard inflation factors state agencies use (below). From
 [DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct]. Part of the support-staff rise came from districts
 reporting contract workers more fully (below).
 
+Average pay rose too, before inflation, and about kept pace with it. From 2015-16 to 2025-26 the Department of
+Education's statewide average teacher salary went from $60,359 to $86,327, and the superintendent average from
+$129,318 to $189,258 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. In 2012-13 dollars, the department's own inflation adjustment, the teacher average went
+from $56,995 to $57,227 and the superintendent average from $122,111 to $125,460, while principals' and assistant
+principals' averages fell slightly [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. These are averages per person, so they don't show what a district's payroll
+costs: that depends on how many people it employs as well.
+
+<!-- site: visual staff-salaries-history -->
+
 ### One district: Portland Public Schools
 
 In a Sept. 1, 2026, presentation, Portland Public Schools projects its pension costs, its PERS rate plus payments on
@@ -311,6 +320,15 @@ budget gap comes from pensions, health care or pay.
   and 81,223.3 in all in 2023-24 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.18]. "Support
   staff went up significantly in 2022-23 because of improved systems to report contracted employees"
   [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.19].
+- Average salaries, not adjusted for inflation: teachers $60,359 in 2015-16 and $86,327 in 2025-26; superintendents
+  $129,318 and $189,258; principals $103,609 and $146,777; assistant principals $97,090 and $135,026
+  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. In 2012-13 dollars (adjusted with the West Region consumer price index): teachers
+  $56,995 and $57,227; superintendents $122,111 and $125,460; principals $97,834 and $97,299; assistant principals
+  $91,679 and $89,510 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. The department: "After
+  accounting for inflation, the average salary of superintendents and teachers has grown slightly over the past
+  decade, while salaries of assistant principals and principals have slightly declined"
+  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. The years between are in
+  `data/staff_salaries.csv`, each from the latest report card that prints it.
 - The Department of Education: "Staff salaries increased at about the rate of inflation during the 2010s, but health
   care benefits and pension costs have also greatly increased"
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25].
