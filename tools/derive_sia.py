@@ -17,7 +17,13 @@ val = lambda y, k: int(rows[y][k])
 years = sorted(rows)
 spent = sum(val(y, "spent") for y in years)
 alloc = sum(val(y, "allocated") for y in years)
-big3 = lambda y: val(y, "health_safety") + val(y, "well_rounded") + val(y, "reduced_class_size")
+BIG3 = {
+    "health_safety": "health and safety",
+    "well_rounded": "well-rounded education",
+    "reduced_class_size": "reduced class size",
+}
+big3 = lambda y: sum(val(y, k) for k in BIG3)
+OTHER = ("instructional_time", "community_engagement", "administration", "uncategorized")
 
 out = [
     (
@@ -61,6 +67,34 @@ out = [
         "",
     ),
 ]
+for k, name in BIG3.items():
+    out.append(
+        (
+            f"{k}_growth_2021_22_to_2024_25",
+            round(100 * (val("2024-25", k) / val("2021-22", k) - 1), 1),
+            "%",
+            "derived",
+            f"Change in yearly SIA spending on {name}, 2021-22 to 2024-25 (not adjusted for inflation)",
+            f"{k} 2024-25 / {k} 2021-22 - 1",
+            DATA,
+            "",
+        )
+    )
+# the line chart's fourth line (#301); 2020-21 gives these categories only as a range, so it has no row
+for y in years:
+    if rows[y]["instructional_time"]:
+        out.append(
+            (
+                f"other_categories_{y.replace('-', '_')}",
+                sum(val(y, k) for k in OTHER[:3]) + int(rows[y]["uncategorized"] or 0),
+                "$",
+                "derived",
+                f"SIA spending in {y} outside health and safety, well-rounded education and reduced class size",
+                "instructional_time + community_engagement + administration + uncategorized (blank uncategorized = 0)",
+                DATA,
+                "the 2021-22 and 2022-23 reports list no uncategorized spending",
+            )
+        )
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "value", "unit", "kind", "label", "method", "inputs", "assumptions"])

@@ -15,6 +15,8 @@ const LINE_H = 240; // the plot's height in px, at every width
 export function lineHtml(ctx, v, here) {
   const n = v.x.length;
   const rows = v.series.map((s) => lineRows(ctx, v, s));
+  const cols = v.table_columns || []; // listed in the table only, not drawn (#301)
+  const colRows = cols.map((s) => lineRows(ctx, v, s));
   const { step, top } = niceScale(
     rows
       .flat()
@@ -133,18 +135,30 @@ export function lineHtml(ctx, v, here) {
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
   const named = rows.flat().find(Boolean).unit !== "$";
   const unitWords = (u) => ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
+  // the last drawn column keeps space before the line that starts the grouped columns
+  const gl = (j) => (v.table_group && j === rows.length - 1 ? ' class="viz-line-gl"' : "");
   const cell = (r) => (named ? plainNum(r.value) : money(r));
   const table =
     (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
-    `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">${esc(v.x_label)}</th>` +
-    `${v.series.map((s) => `<th scope="col">${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    (cols.length
+      ? `<p class="viz-pie-note">The columns after ${esc(v.series.at(-1).label)} are in this table only, not drawn.</p>`
+      : "") +
+    // a wide table scrolls sideways; the region can take focus so a keyboard can scroll it
+    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption>` +
+    // an optional label over the table columns, saying what they have in common (#301)
+    (v.table_group
+      ? `<colgroup span="${v.series.length + 1}"></colgroup><colgroup span="${cols.length}"></colgroup><thead>` +
+        `<tr><td colspan="${v.series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${esc(v.table_group)}</th></tr>`
+      : "<thead>") +
+    `<tr><th scope="col">${esc(v.x_label)}</th>` +
+    `${[...v.series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
         (x, i) =>
-          `<tr><th scope="row">${esc(x)}</th>${rows.map((rs) => `<td>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
+          `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs, j) => `<td${gl(j)}>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
       )
       .join("") +
-    `</tbody></table>`;
+    `</tbody></table></section>`;
   // Event markers (adr/20261206-2223-line-chart-event-markers.md): a dashed line at an x label, its label in a row of
   // its own above the plot so labels never cover a line or each other; the text version lists each with its note
   const marks = (v.markers || []).map((m, k) => ({ ...m, k, at: X(v.x.indexOf(m.x)) }));
@@ -160,7 +174,9 @@ export function lineHtml(ctx, v, here) {
   const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
   const notes = [
     ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(ctx, esc(fill(ctx, v, m.note)))}`),
-    ...v.series.filter((s) => s.gap).map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
+    ...[...v.series, ...cols]
+      .filter((s) => s.gap)
+      .map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
     ...(v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");

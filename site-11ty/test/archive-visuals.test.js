@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { calDate } from "../src/_includes/archive/visuals/calendar.js";
-import { visualHtml } from "../src/_includes/archive/visuals/index.js";
+import { visualHtml, visualTags } from "../src/_includes/archive/visuals/index.js";
 import { figure, notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
 const row = (id, value) => ({ id, value, unit: "$M", source: `[SRC:t.pdf p.${id}]` });
@@ -51,6 +51,36 @@ it("breaks a line at a null point", () => {
   };
   // gridlines every 10 up to 30: 10 sits 2/3 down the plot, 30 at the top; x runs 0 to 1000
   assert.match(visualHtml(fixture(v), "l", true), /<path class="viz-line-s1" d="M0\.0 666\.7M1000\.0 0\.0"\/>/);
+});
+
+it("lists table columns in the text version without drawing them", () => {
+  const v = {
+    id: "l",
+    kind: "line",
+    title: "Line",
+    column: "value",
+    unit: "$M",
+    x: ["2024", "2025", "2026"],
+    series: [{ label: "L", points: ["data/t/1", "data/t/2", "data/t/2"] }],
+    table_columns: [{ label: "T", points: [null, "data/t/3", "data/t/1"], gap: "None in 2024." }],
+    table_group: "Parts of L",
+  };
+  const html = visualHtml(fixture(v), "l", true);
+  // one path, scaled to the drawn line's 20 (the table column's 30 doesn't stretch the scale)
+  assert.equal(html.match(/<path /g).length, 1);
+  assert.match(html, /Gridlines every \$5 million/);
+  assert.match(html, /<th scope="col" class="viz-line-gl">L<\/th><th scope="col">T<\/th>/);
+  assert.match(html, /<th scope="row">2024<\/th><td class="viz-line-gl">10<\/td><td>no figure<\/td>/);
+  assert.match(html, /Figures in \$ million\./); // the one unit covers the table columns too
+  assert.match(html, /The columns after L are in this table only, not drawn\./);
+  assert.match(html, /<li>T: None in 2024\.<\/li>/);
+  // the table sits in a focusable region a keyboard can scroll, and its columns' cites reach the sources list
+  assert.match(html, /<section class="viz-line-scroll" aria-label="Line: table" tabindex="0"><table/);
+  const tags = visualTags(fixture(v), v);
+  assert.ok(tags.includes("[SRC:t.pdf p.3]"), tags); // p.3 is only in the table column
+  // a header row groups the table columns under their own label (#301)
+  assert.match(html, /<colgroup span="2"><\/colgroup><colgroup span="1"><\/colgroup>/);
+  assert.match(html, /<tr><td colspan="2"><\/td><th scope="colgroup">Parts of L<\/th><\/tr>/);
 });
 
 it("says whether a conditions group needs all or any of its boxes", () => {
@@ -239,6 +269,7 @@ describe("bad chart data", () => {
     for (const n of ["30.5", "31"]) {
       const f = withRows(sk("data/t/r"), { "data/t/r": row("r", n) });
       assert.ok(visualHtml(f, "s", true).includes(`>$${n} million</tspan>`), n);
+      assert.match(visualHtml(f, "s", true), /<section class="viz-line-scroll" aria-label="S: table" tabindex="0">/);
     }
     // out "30.6": 0.55 allowed, a gap of 0.6 fails
     const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.6") });

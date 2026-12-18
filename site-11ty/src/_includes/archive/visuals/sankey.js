@@ -112,14 +112,14 @@ export function sankeyHtml(ctx, v, here) {
     );
   });
   const table =
-    `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Amount</th></tr></thead><tbody>` +
+    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Amount</th></tr></thead><tbody>` +
     links
       .map(
         (l) =>
           `<tr><th scope="row">${esc(byId[l.from].label)}</th><td class="sk-to">${esc(byId[l.to].label)}</td><td>${esc(tableAmount(l.n))}</td></tr>`,
       )
       .join("") +
-    `</tbody></table>`;
+    `</tbody></table></section>`;
   const notes = (v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t))));
   return (
     (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
