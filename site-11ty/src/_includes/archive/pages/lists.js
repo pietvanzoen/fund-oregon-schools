@@ -131,7 +131,7 @@ ${mdTable(
       who
         .map((w) => `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`)
         .join("") +
-      `</ul></div>` +
+      `</ul><p class="list-filter-n" aria-live="polite"></p></div>` +
       `<ul class="quotes">${cards.join("")}</ul>`;
     for (const r of people)
       if (quotes.some((q) => q.person === r.name)) {

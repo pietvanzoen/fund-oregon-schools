@@ -17,7 +17,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules; `search.js` takes its filter check and status sentence from `src/assets/search-core.js`, tested in `test/search-core.test.js`). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`. `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).

@@ -109,9 +109,9 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
   <p class="card-also"><a id="card-also" href="#" hidden></a></p>
 </div>
 <script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
-<script src="/assets/card.js"></script>
+<script type="module" src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
-${search === "page" ? '<script type="module" src="/assets/search.js"></script>' : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
+${search === "page" ? '<script type="module" src="/assets/search.js"></script>' : ""}${script ? `<script type="module" src="/assets/${script}.js"></script>` : ""}
 </body>
 </html>`;
 }

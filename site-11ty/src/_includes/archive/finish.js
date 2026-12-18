@@ -2,6 +2,7 @@
 // After every page exists: backlinks, the charts-and-diagrams list, and each page's layout fields.
 
 import { esc, scrollTables } from "../../assets/html.js";
+import { pageKind } from "../../assets/search-core.js";
 import { icon } from "../icons.js";
 import { REPO } from "../site.js";
 import { termCard, termTitle } from "./entities.js";
@@ -185,10 +186,7 @@ export function finish(ctx, pages) {
           : walk
             ? ["Guides", "/guides/"]
             : null;
-    p.kind =
-      { topic: "Topic", guide: "Guide", person: "Person", glossary: p.id.includes(":") ? "Term" : "" }[
-        p.id.split(":")[0]
-      ] || "";
+    p.kind = pageKind(p.id);
     // The kind named on the page's link-preview card (og-card.js); lists and one-off pages show none
     p.cardKind = p.id.startsWith("tool:") ? "Tool" : entities[p.id]?.kind || p.kind;
   }
