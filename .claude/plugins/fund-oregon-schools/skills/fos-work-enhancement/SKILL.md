@@ -54,7 +54,7 @@ one, and add its row to the table there.
 Run what CI runs, and fix failures in the code, not the rule:
 - `make check`, and `make derive` if you touched data or a derive script (commit `analysis/derived/`).
 - `ruff check tools/ && ruff format --check tools/` if you touched `tools/`.
-- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci`.
+- Site changes: `cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci && npx tsc -p jsconfig.json`.
 
 For a new or changed visual, go through the checks in `fos-work-issue/reviewers/visuals.md` yourself on the
 rendered pages before the review. For a change readers see, look at each changed page with Playwright at desktop (1280 px) and phone (390 px) widths,

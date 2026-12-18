@@ -39,7 +39,13 @@ export const BASE_TARGET = 4500;
  * @property {{cur: Record<string, number>, prior: Record<string, number>}} counts students per weight, each year
  * @property {{cur: {child: number, capped: number}, prior: {child: number, capped: number}}} [iep] special
  *   education child count before the cap, and ODE's count at 11%
- * @property {object} [check] ODE's printed ADMr, post-graduate counts and General Purpose Grant (build check only)
+ * @property {Check} [check] ODE's printed figures only the build checks (left out of the page)
+ */
+/**
+ * @typedef {object} Check
+ * @property {{cur: number, prior: number}} admr resident students, each year
+ * @property {{cur: number, prior: number}} postgrad post-graduate scholars, each year
+ * @property {number} gpg ODE's General Purpose Grant
  */
 /**
  * One district's result at the weights tried (districtGrant()).
@@ -68,12 +74,14 @@ export const LAW_CAP = 0.11;
 // A capped count below the child count is 11% of ADMr (four 2025-26 aren't exactly): scale it, to hundredths as ODE does
 // shortcut: approved students counting toward a higher cap, not on top of it, is our reading (ODE prints one fixed
 // 2024-25 amount for both years); revisit if ODE or a bill says how waivers work at another cap
+/** @param {number} child @param {number} capped @param {number} sped @param {number} cap @returns {number} */
 export function spedCount(child, capped, sped, cap) {
   const scaled = cap === Infinity ? child : Math.round((capped * cap * 100) / LAW_CAP) / 100;
   return Math.max(sped, capped < child ? Math.min(child, scaled) : child);
 }
 
 // A district's special education students counted at a cap, for "cur" or "prior" (ODE's count without iep data)
+/** @type {(district: District, y: "cur" | "prior", cap: number) => number} */
 export const countedSped = (district, y, cap) => {
   const iep = district.iep?.[y];
   return iep ? spedCount(iep.child, iep.capped, district.counts[y].sped, cap) : district.counts[y].sped;
@@ -81,6 +89,7 @@ export const countedSped = (district, y, cap) => {
 
 // ADMw added to one year's count when the weights (and the special education students counted) change:
 //   added ADMw = for each group, its students × new weight − its students as ODE counted them × ODE's weight
+/** @param {Record<string, number>} students @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [sped] */
 export function addedAdmw(students, odeWeights, newWeights, sped = students.sped) {
   return sum(KEYS, (k) => (k === "sped" ? sped : students[k]) * newWeights[k] - students[k] * odeWeights[k]);
 }
@@ -88,6 +97,7 @@ export function addedAdmw(students, odeWeights, newWeights, sped = students.sped
 // Extended ADMw = the larger of this year's ADMw and last year's.
 // It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
 // figure also holds charter school blocks the two years' ADMw leave out).
+/** @param {District} district @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [cap] */
 export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
   const added = (y) => addedAdmw(district.counts[y], odeWeights, newWeights, countedSped(district, y, cap));
   const admwThisYear = district.cur + added("cur");
@@ -100,11 +110,14 @@ export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
 //   grant = General Purpose Grant + transportation grant − local revenue, never less than $0
 // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
 // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
+/** @param {District} district */
 export const localBeforeCap = (district) => district.local - (district.adj ?? 0);
 // the grant before it stops at $0: General Purpose Grant + transportation grant − local revenue
+/** @param {District} district @param {number} generalPurposeGrant */
 export const uncappedGrant = (district, generalPurposeGrant) =>
   generalPurposeGrant + district.trans - localBeforeCap(district);
 
+/** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Row} */
 export function districtGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
   const localRevenue = localBeforeCap(district);

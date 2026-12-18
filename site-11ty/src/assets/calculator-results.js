@@ -3,6 +3,8 @@
 // lays out the results; the formula itself is calculate() in ssf-formula.js. Data in, data out, no text or HTML.
 // calculator-view.js formats them; calculator.js reads the page, calls both and writes the results. Tested in test/calculator-core.test.js.
 
+/** @typedef {import("./ssf-formula.js").Row} Row */
+/** @typedef {import("./ssf-formula.js").District} District */
 import { BASE_TARGET, countedSped, LAW_CAP, spedCount, sum } from "./ssf-formula.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
@@ -32,6 +34,7 @@ export function readWeights(values, law) {
 
 // result: calculate()'s output; pot: the formula's total. The counts take changes that show as $1 or more, the
 // dollar totals every change
+/** @param {{rows: Row[], holdHarmless: number, ratio?: number}} result @param {number} pot */
 export function summarize({ rows, holdHarmless, ratio }, pot) {
   // money shifted = what every district gaining money gains
   const gain = rows.reduce((t, x) => t + Math.max(0, x.change), 0);
@@ -72,12 +75,14 @@ export function weightChange(weight, law, students) {
 }
 
 // Each group's 2026-27 students statewide (keys: the groups), special education counted at the cap
+/** @type {(districts: District[], keys: string[], cap?: number) => Record<string, number>} */
 export const studentCounts = (districts, keys, cap = LAW_CAP) =>
   Object.fromEntries(
     keys.map((k) => [k, sum(districts, (d) => (k === "sped" ? countedSped(d, "cur", cap) : d.counts.cur[k]))]),
   );
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
+/** @type {(districts: District[], cap: number) => number} */
 export const capAdded = (districts, cap) => sum(districts, (d) => countedSped(d, "cur", cap) - d.counts.cur.sped);
 
 // Students a cap adds in 2026-27 if approved students count on top of it, not toward it (the cap paragraph)
@@ -99,12 +104,14 @@ const SIZES = [
   [Infinity, "20,000 or more"],
 ];
 export const SIZE_NAMES = SIZES.map(([, name]) => name);
-export const sizeOf = (admr) => SIZES.find(([max]) => admr < max)[1];
+// a NaN admr matches no size, so it throws
+export const sizeOf = (admr) => /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
 export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
 // NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
 export const localeOf = (code) => LOCALE_NAMES[Math.floor(code / 10) - 1];
 
 // rows: calculate()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
+/** @param {Row[]} rows @param {(string | undefined)[]} groupOf @param {string[]} names */
 export function groups(rows, groupOf, names) {
   return names
     .map((name) => {
@@ -128,6 +135,7 @@ export function groups(rows, groupOf, names) {
 
 // "Who gains and loses" chart: each district with a grant, at its rise in weighted students (x) and its change as a
 // share of its formula funding (y); a $0-grant district doesn't move until its grant starts, so it's left out
+/** @param {Row[]} rows @param {District[]} districts */
 export function scatterPoints(rows, districts) {
   return rows
     .map((x, i) => ({ ...x, admr: districts[i].admr }))

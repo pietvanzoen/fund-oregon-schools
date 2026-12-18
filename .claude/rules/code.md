@@ -67,8 +67,9 @@ Least new code that fully does the job; adapted from the ponytail rules
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
-  page or site script uses, actionlint checks the workflows, and html-validate checks the built pages' markup and
-  accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
+  page or site script uses, actionlint checks the workflows, html-validate checks the built pages' markup and
+  accessibility (`site-11ty/.htmlvalidate.mjs`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
+  JSDoc types (`adr/20261218-0435-type-check-calculator-with-checkjs.md`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
 - **Review:** a PR that changes code gets the two independent code reviewers before it opens (CLAUDE.md rule 14;

@@ -4,6 +4,8 @@
 // for display, and the formula view's change from ODE. calculator.js writes it to the page. Tested in
 // test/calculator-core.test.js.
 
+/** @typedef {import("./ssf-formula.js").Row} Row */
+/** @typedef {import("./ssf-formula.js").District} District */
 import {
   capAdded,
   changeTotal,
@@ -121,12 +123,13 @@ const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, m
 
 // "The math"'s live worked example: one district (d, from the page's model), its calculate() row at your weights (x,
 // at ratio) and at current law (law, at lawRatio), side by side
+/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio */
 export function workedExample(d, x, ratio, law, lawRatio) {
   const local = localBeforeCap(d);
   const grant = { label: "State School Fund grant", law: usd(law.grant), value: usd(x.grant), total: true };
   if (uncappedGrant(d, x.gpg) < 0) grant.note = "The grant is never less than $0.";
   const less = { label: "Less its local revenue", law: `− ${usd(local)}`, value: `− ${usd(local)}` };
-  if (d.adj < 0) {
+  if ((d.adj ?? 0) < 0) {
     less.label = "Less its local revenue, before the department's cap";
     less.note = '<a href="#calc-zero">See the note under the table</a>.';
   }
@@ -167,6 +170,7 @@ export function weightNote(weight, law, students) {
 }
 
 // One district's students with extra weight, both years, and the weights in use
+/** @type {(d: District, weights: Record<string, number>, cap?: number) => string} */
 export const studentsHtml = (d, weights, cap = LAW_CAP) =>
   Object.entries(LABELS)
     .map(([k, label]) => {
@@ -181,6 +185,7 @@ export const studentsHtml = (d, weights, cap = LAW_CAP) =>
     .join("");
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
+/** @param {District[]} districts @param {number} cap */
 export function capNote(districts, cap) {
   const added = capAdded(districts, cap);
   if (Math.round(added) === 0) return { text: "", tone: "", added };
