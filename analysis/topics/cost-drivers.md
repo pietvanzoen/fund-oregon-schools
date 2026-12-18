@@ -144,11 +144,12 @@ same index, the teacher average went from $57,457 in 2020-21 [DER:staff_salaries
 principal average from $98,282 [DER:staff_salaries/adj_principals_2020_21] to $93,913
 [DER:staff_salaries/adj_principals_2021_22] and the assistant principal average from $92,086
 [DER:staff_salaries/adj_assistant_principals_2020_21] to $86,983
-[DER:staff_salaries/adj_assistant_principals_2021_22]. Our figures run 1.1% to 2.2% above the department's adjusted
-figures for 2015-16, 2019-20 and 2025-26 [DER:staff_salaries/gap_vs_ode_2015_16]
-[DER:staff_salaries/gap_vs_ode_2019_20]. The department doesn't say how it applies the index, and the ways of
-averaging it tried for this page don't close the gap. For each category, ours and the department's show the same
-direction from 2015-16 to 2025-26.
+[DER:staff_salaries/adj_assistant_principals_2021_22].
+
+Our figures run 1.1% to 2.2% above the department's adjusted figures for 2015-16, 2019-20 and 2025-26
+[DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20]. The department doesn't say how it
+applies the index, and the ways of averaging it tried for this page don't close the gap. For each category, ours and
+the department's show the same direction from 2015-16 to 2025-26.
 
 <!-- site: visual staff-salaries-adjusted -->
 
