@@ -7,7 +7,7 @@ const CUR = { cur: "2026-27", prior: "2025-26" };
 // one entry per school year: name + a key of the map ("_2026_27", or "_cur") and the text with {year} filled in
 const perYear = (years, name, text) =>
   Object.fromEntries(Object.entries(years).map(([k, label]) => [`${name}_${k}`, text.replace("{year}", label)]));
-const BY = ["sped", "el", "poverty", "pregnant_parenting", "small"];
+export const BY = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 // what each department count is for, in "Students the department counted in {year} for ..."
 const COUNTED = {
   el: "Students the department counted in {year} for English learners.",

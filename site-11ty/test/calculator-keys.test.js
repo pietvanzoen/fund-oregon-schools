@@ -1,13 +1,15 @@
 // A new weight must reach every place the calculator keeps one. Every check below is derived from KEYS
-// (src/assets/ssf-formula.js), so adding a key makes a failure name the place that doesn't have it yet.
+// (src/assets/ssf-formula.js) or compares a hand list with it, so adding a key makes a failure name the place that
+// doesn't have it yet (the CSV check guards against a hand list replacing KEYS there).
 // The checklist is in README.md, "Changing the formula calculator". Runs on the real data in analysis/data.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
-import { COLUMN_NOTES } from "../src/_includes/archive/pages/calculator-columns.js";
-import { formulaModel } from "../src/_includes/archive/pages/tools.js";
+import { BY, COLUMN_NOTES } from "../src/_includes/archive/pages/calculator-columns.js";
+import { FIELDS, formulaModel } from "../src/_includes/archive/pages/tools.js";
 import { csvFile } from "../src/assets/calculator-csv.js";
+import { weightBounds } from "../src/assets/calculator-results.js";
 import { LABELS, studentsHtml } from "../src/assets/calculator-view.js";
 import { KEYS, LAW_CAP } from "../src/assets/ssf-formula.js";
 
@@ -21,8 +23,6 @@ const tables = {
 };
 const model = formulaModel(tables);
 const YEARS = ["cur", "prior"];
-// the keys a list in a source file names, for the two lists that can only be read from the file's text
-const listIn = (src, re) => [...src.match(re)[1].matchAll(/"(\w+)"/g)].map((m) => m[1]);
 
 describe("every weight key reaches every place", () => {
   it("LABELS names each key and nothing else", () => {
@@ -84,16 +84,23 @@ describe("every weight key reaches every place", () => {
     for (const k of KEYS) assert.ok(html.includes(`>${LABELS[k]}`), `calculator-view.js studentsHtml: a row for ${k}`);
   });
 
-  // The next two read source text because the lists are inside the build's modules; each is a hand list, so it must equal KEYS.
   it("calculator-columns.js BY lists the keys", () => {
-    const by = listIn(text("../src/_includes/archive/pages/calculator-columns.js"), /const BY = \[(.*?)\]/);
-    assert.deepEqual([...by].sort(), [...KEYS].sort(), "calculator-columns.js BY");
+    assert.deepEqual([...BY].sort(), [...KEYS].sort(), "calculator-columns.js BY");
   });
 
   it("the page has a weight box for each key", () => {
-    // tools.js FIELDS holds every key's box but small, which has its own box (smallField)
-    const src = text("../src/_includes/archive/pages/tools.js");
-    const fields = [...src.matchAll(/^\s+\["(\w+)", "each /gm)].map((m) => m[1]);
-    assert.deepEqual([...fields, "small"].sort(), [...KEYS].sort(), "tools.js FIELDS (and smallField)");
+    // small has its own box (smallField), so FIELDS holds every other key
+    assert.deepEqual([...FIELDS.map(([k]) => k), "small"].sort(), [...KEYS].sort(), "tools.js FIELDS (and smallField)");
+  });
+
+  it("each key has bounds its boxes and readWeights use", () => {
+    for (const k of KEYS) {
+      const [lo, hi] = weightBounds(k);
+      assert.ok(lo < hi, `calculator-results.js weightBounds(${k})`);
+      assert.ok(
+        model.weights[k] >= lo && model.weights[k] <= hi,
+        `current law's ${k} weight inside weightBounds(${k})`,
+      );
+    }
   });
 });

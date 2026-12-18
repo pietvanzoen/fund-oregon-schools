@@ -13,6 +13,7 @@ import {
   SIZE_NAMES,
   sizeOf,
   studentCounts,
+  weightBounds,
 } from "../../../assets/calculator-results.js";
 import {
   capNote,
@@ -73,6 +74,14 @@ const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].ma
 
 // The page each of a district's three source documents prints it on, from its source column (NaN if one is missing)
 const pageIn = (source, doc) => Number(source.match(new RegExp(`\\[SRC:${reEscape(doc)} p\\.(\\d+)\\]`))?.[1]);
+
+// Each weight's box but small's (its own box scales set amounts): its key and who gets the weight; the names are LABELS
+export const FIELDS = [
+  ["sped", "each student in special education"],
+  ["el", "each student in an English learner program"],
+  ["poverty", "each student in poverty, in foster care or in a facility for neglected and delinquent children"],
+  ["pregnant_parenting", "each student in a pregnant and parenting program"],
+];
 
 // The calculator's model from analysis/data's tables (file name -> rows); the page embeds it, golden-cases.test.js uses it
 export function formulaModel(tables) {
@@ -149,15 +158,8 @@ export function toolPages(ctx, pages) {
   const ORS = "[SRC:legislature/ors/ors327.html]";
   const B25 = "[SRC:ode/ssf/2025-26_admw-breakout_2026-05-01.pdf p.1]";
   const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
-  // each weight's box: its key and who gets the weight; the names are LABELS
-  const FIELDS = [
-    ["sped", "each student in special education"],
-    ["el", "each student in an English learner program"],
-    ["poverty", "each student in poverty, in foster care or in a facility for neglected and delinquent children"],
-    ["pregnant_parenting", "each student in a pregnant and parenting program"],
-  ];
   const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
-  const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
+  const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="${weightBounds("small")[0]}" max="${weightBounds("small")[1]}" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
   const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
     .map(([v, label]) => `<option value="${v}"${v === capValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
@@ -168,7 +170,7 @@ export function toolPages(ctx, pages) {
   const onTop = onTopAdded(model.districts, 0.12);
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
   const field = ([k, who]) =>
-    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(students[k]).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="${weightBounds(k)[0]}" max="${weightBounds(k)[1]}" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(students[k]).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
   // the cap sits next to the special education weight
   const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
 
@@ -301,7 +303,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
   const DOCK = [...FIELDS.map(([k]) => k), "small"];
   const dockField = (k) =>
-    `<p class="calc-dock-f"><label for="d-${k}">${LABELS[k]}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
+    `<p class="calc-dock-f"><label for="d-${k}">${LABELS[k]}</label><input id="d-${k}" data-k="${k}" type="number" min="${weightBounds(k)[0]}" max="${weightBounds(k)[1]}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {
