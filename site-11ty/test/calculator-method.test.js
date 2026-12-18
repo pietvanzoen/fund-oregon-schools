@@ -107,7 +107,7 @@ describe("checkScaledCounts", () => {
 describe("renderStepsMarkdown", () => {
   const tag = new Proxy({}, { get: (_t, k) => `[${String(k)}]` });
   const text = renderStepsMarkdown({ ...tag, toward: 0, onTop: 0 });
-  const row = (label) => text.split("\n").find((l) => l.includes(label));
+  const row = (label) => text.split("\n").find((line) => line.includes(label));
   it("keeps the larger of the department's count and the child count when there is no cap (Scappoose SD 1J: 476.3 and 409)", () => {
     assert.match(row("1. Special education counted"), /With no cap, `MAX\(sped_dept, child\)`/);
     assert.equal(Math.max(476.3, 409), 476.3);

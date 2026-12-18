@@ -20,7 +20,7 @@ The list in #513 grew by seven verbs while renaming, each for a job no listed ve
 `add` (puts items onto an object in place: `addBacklinks`), `escape` (`escapeHtml`, `escapeRegex`), `encode`
 (`encodeContact`, entity-encodes an address), `strip` (removes a part of a string: `stripTermName`), `truncate`
 (cuts text to a length), `patch` (edits a third-party file's text: `patchPagefindJs`) and `throw` (a helper that
-only throws: `throwStartError`). `to` covers conversions to display text or another type as well as parsing.
+only throws: `throwStartError`). `to` covers conversions to display text or another type; `parse` keeps text to a value.
 
 ## Options weighed
 - **A fixed verb list, checked by Biome (chosen):** CI rejects an off-list name; costs about 240 renames once and
