@@ -24,13 +24,12 @@ import os
 import re
 import sys
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
 import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, manifest_by_path, read_queue, text_path
-from fetch_sources import UA, VERSIONS_LOG, _describe, download
+from fetch_sources import VERSIONS_LOG, _describe, download
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
 SEEN = os.path.join(ROOT, "watch", "seen.txt")
@@ -122,8 +121,7 @@ def hearing_items(data, today):
     return out
 
 
-# The key Invintus's public player loader (player.invintus.com/loader.js) sends for every embed, the Legislature's
-# player included; the Legislature has no public key (help desk, Dec 17, 2026). adr/20261218-1506-hearing-audio-via-invintus-api.md
+# Key from Invintus's public player.invintus.com/loader.js; the Legislature has none (adr/20261218-1506-hearing-audio-via-invintus-api.md)
 INVINTUS_API = "https://api.v3.invintus.com/v2/Event/getDetailed"
 INVINTUS_HEADERS = {"authorization": "embedder", "wsc-api-key": "7WhiEBzijpritypp8bqcU7pfU9uicDR"}
 PLAYER_RE = re.compile(rb"mediaplayer/?\?clientID=(\d+)&(?:amp;)?eventID=(\d+)")
@@ -135,25 +133,38 @@ def player_ids(page):
     return (m[1].decode(), m[2].decode()) if m else None
 
 
+class NoRecording(Exception):
+    pass
+
+
 def audio_link(data):
-    """The MP3 download link in an Invintus getDetailed response, or None (not posted yet, or an error)."""
-    return ((json.loads(data).get("data") or {}).get("downloadLinks") or {}).get("audioDownloadURI")
+    """The MP3 download link in an Invintus getDetailed response, or None if it isn't posted yet.
+    Raises NoRecording with Invintus's message when the response is an error (a blocked key)."""
+    d = json.loads(data)
+    if (d.get("errors") or {}).get("hasError"):
+        raise NoRecording(f"Invintus: {d['errors'].get('message')}")
+    return ((d.get("data") or {}).get("downloadLinks") or {}).get("audioDownloadURI")
+
+
+def hearing_line(title, link, mp3=None, player=None, why=None):
+    """A hearing's digest line: its MP3 link and player, or why the lookup failed."""
+    found = f"MP3: {mp3} (player: {player})" if mp3 else f"MP3 link not found ({why}): copy it from the player"
+    return f"- [{title}]({link}): agenda and Recording Log. {found}"
 
 
 def recording(materials_url):
     """(MP3 link, player URL) for a hearing: one request to its Meeting Materials page, one to Invintus.
-    Raises ValueError when either has none."""
+    Raises NoRecording when either has none."""
     page, _, _ = download(materials_url)
     ids = player_ids(page)
     if not ids:
-        raise ValueError("no video player on the Meeting Materials page")
+        raise NoRecording("no video player on the Meeting Materials page")
     player = f"https://olis.oregonlegislature.gov/liz/mediaplayer/?clientID={ids[0]}&eventID={ids[1]}"
     body = json.dumps({"clientID": ids[0], "eventID": ids[1], "showDownloadLinks": True}).encode()
-    headers = {"User-Agent": UA, "Content-Type": "application/json", **INVINTUS_HEADERS}
-    with urllib.request.urlopen(urllib.request.Request(INVINTUS_API, body, headers), timeout=60) as r:
-        mp3 = audio_link(r.read())
+    data, _, _ = download(INVINTUS_API, body, {"Content-Type": "application/json", **INVINTUS_HEADERS})
+    mp3 = audio_link(data)
     if not mp3:
-        raise ValueError("the player has no download link yet")
+        raise NoRecording("the player has no download link yet")
     return mp3, player
 
 
@@ -240,14 +251,12 @@ def main():
                 continue
             link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
             if feed["kind"] == "hearings":
-                # shortcut: a recording not posted by the next morning isn't looked up again; copy it from the player
+                # shortcut: a lookup that fails (not posted yet, or after retries) isn't tried again; copy it from the player
                 try:
-                    mp3, player = recording(url)
-                    found = f"MP3: {mp3} (player: {player})"
+                    hearings.append(hearing_line(title, link, *recording(url)))
                 except Exception as e:  # noqa: BLE001
-                    why = str(e) if isinstance(e, ValueError) else _describe(e)
-                    found = f"MP3 link not found ({why}): copy it from the player"
-                hearings.append(f"- [{title}]({link}): agenda and Recording Log. {found}")
+                    why = str(e) if isinstance(e, NoRecording) else _describe(e)
+                    hearings.append(hearing_line(title, link, why=why))
             elif hits := keywords(f"{title} {desc}"):
                 who = desc or feed["name"]
                 line = f"- [{title or url}]({link}): {who.rstrip('.')}. Matched: {', '.join(hits)}"

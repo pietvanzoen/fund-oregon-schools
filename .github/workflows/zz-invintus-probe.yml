@@ -1,0 +1,19 @@
+name: zz-invintus-probe
+# TEMPORARY: run the new lookup on a runner; removed before the PR.
+on:
+  push:
+    branches: ["claude/project-thread-07nlrm"]
+    paths: [".github/workflows/zz-invintus-probe.yml", "tools/watch_sources.py"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd tools && python3 -c "
+          from watch_sources import recording
+          print(recording('https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-12-01-08-30/MeetingMaterials'))
+          print(recording('https://olis.oregonlegislature.gov/liz/2025I1/Committees/JWMED/2026-01-14-11-30/MeetingMaterials'))
+          "

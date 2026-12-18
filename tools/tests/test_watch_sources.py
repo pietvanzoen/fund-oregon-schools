@@ -3,8 +3,10 @@ import unittest
 
 from helpers import PAGE, ArchiveTest
 from watch_sources import (
+    NoRecording,
     audio_link,
     hearing_items,
+    hearing_line,
     keywords,
     link_items,
     measure_items,
@@ -82,9 +84,16 @@ class Helpers(unittest.TestCase):
         data = b'{"errors": {"hasError": false}, "data": {"downloadLinks": {"audioDownloadURI": "https://m.x/ab_audio.mp3", "videoDownloadURI": "https://m.x/ab.mp4"}}}'
         assert audio_link(data) == "https://m.x/ab_audio.mp3"
         assert audio_link(b'{"errors": {"hasError": false}, "data": {"title": "not posted yet"}}') is None
-        assert (
+        with self.assertRaisesRegex(NoRecording, "Invintus: API key authentication failed"):
             audio_link(b'{"errors": {"hasError": true, "message": "API key authentication failed"}, "data": null}')
-            is None
+
+    def test_hearing_line(self):
+        assert hearing_line("HED hearing", "https://o.x/MM", "https://m.x/a.mp3", "https://o.x/player") == (
+            "- [HED hearing](https://o.x/MM): agenda and Recording Log. MP3: https://m.x/a.mp3 (player: https://o.x/player)"
+        )
+        assert hearing_line("HED hearing", "https://o.x/MM", why="HTTP 503 Service Unavailable") == (
+            "- [HED hearing](https://o.x/MM): agenda and Recording Log. "
+            "MP3 link not found (HTTP 503 Service Unavailable): copy it from the player"
         )
 
     def test_measure_items(self):
