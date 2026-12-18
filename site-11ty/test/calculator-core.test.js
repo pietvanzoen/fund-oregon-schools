@@ -435,6 +435,14 @@ describe("groupHtml percent", () => {
       groupHtml([{ name: "A", n: 1, up: 0, down: 0, none: 1, total: 0.4, pct: 0.00001 }]),
       /<td>0\.00%<\/td><\/tr>$/,
     ));
+  it("colours the percent from its own rounded value, not the dollar change (#504)", () => {
+    const html = groupHtml([{ name: "A", n: 1, up: 1, down: 0, none: 0, total: 5000, pct: 0.004 }]);
+    assert.match(html, /<td class="calc-up">\+\$5,000<\/td><td>0\.00%<\/td><\/tr>$/);
+    assert.match(
+      groupHtml([{ name: "B", n: 1, up: 0, down: 1, none: 0, total: -5000, pct: -0.006 }]),
+      /<td class="calc-down">−0\.01%<\/td><\/tr>$/,
+    );
+  });
 });
 
 describe("sumNote", () => {

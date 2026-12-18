@@ -28,9 +28,15 @@ const toneClass = (v) => (v > 0 ? "calc-up" : v < 0 ? "calc-down" : "");
 
 // a share as a signed percent: 0.0075 -> "+0.75%"
 // (the sign comes from the rounded figure, so nothing shows "−0.00%")
+const pctRounded = (v, digits) => Number((v * 100).toFixed(digits));
 const pct = (v, digits) => {
-  const r = Number((v * 100).toFixed(digits));
+  const r = pctRounded(v, digits);
   return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(digits)}%`;
+};
+// a percent cell's colour, from the figure as printed: "0.00%" stays uncoloured whatever the dollar change
+const pctTone = (v, digits) => {
+  const r = pctRounded(v, digits);
+  return r > 0 ? ' class="calc-up"' : r < 0 ? ' class="calc-down"' : "";
 };
 // money shifted as a share of the formula's total: 0.0123 -> "1.23%"
 export const shareText = (v) => `${(Math.abs(v) * 100).toFixed(2)}%`;
@@ -200,7 +206,7 @@ export const groupHtml = (list) =>
   list
     .map(
       (x) =>
-        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${tone(x.total)}>${signed(x.total)}</td><td${tone(x.total)}>${pct(x.pct / 100, 2)}</td></tr>`,
+        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${tone(x.total)}>${signed(x.total)}</td><td${pctTone(x.pct / 100, 2)}>${pct(x.pct / 100, 2)}</td></tr>`,
     )
     .join("");
 
