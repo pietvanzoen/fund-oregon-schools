@@ -121,13 +121,15 @@ rather than the standard inflation factors state agencies use (below). From
 [DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct]. Part of the support-staff rise came from districts
 reporting contract workers more fully (below).
 
-Average salaries rose every year from 2015-16 to 2025-26, not counting inflation (chart below), and about kept pace
-with inflation. Adjusted with the West Region consumer price index, in 2012-13 dollars, the Department of Education's
-statewide teacher average went from $56,995 to $57,227 and the superintendent average from $122,111 to $125,460, while
-principals' and assistant principals' averages fell slightly [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Whether the change after inflation is a small rise
-or a small fall depends on the years compared: over the department's previous ten-year window, 2014-15 to 2024-25,
-the teacher average went from $57,358 to $55,886 in 2012-13 dollars [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. These are average salaries, without
-benefits, so they don't show what a district's staff cost in all. That also depends on how many people it employs.
+Average salaries about kept pace with inflation from 2015-16 to 2025-26. Adjusted with the West Region consumer price
+index, in 2012-13 dollars, the Department of Education's statewide teacher average went from $56,995 to $57,227 and
+the superintendent average from $122,111 to $125,460, while principals' and assistant principals' averages fell
+slightly [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. For teachers, whether the change after
+inflation is a small rise or a small fall depends on the years compared: over the department's previous 10-year
+window, 2014-15 to 2024-25, the teacher average went from $57,358 to $55,886 in 2012-13 dollars
+[SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. These are average salaries; the department
+reports benefits and pension costs apart from them [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf
+p.25], so they don't show what a district's staff cost in all. That also depends on how many people it employs.
 
 <!-- site: visual staff-salaries-history -->
 
