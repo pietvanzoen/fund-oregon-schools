@@ -13,7 +13,7 @@ import {
   SIZE_NAMES,
   sizeOf,
   studentCounts,
-} from "../../../assets/calculator-numbers.js";
+} from "../../../assets/calculator-results.js";
 import {
   capNote,
   exampleHtml,

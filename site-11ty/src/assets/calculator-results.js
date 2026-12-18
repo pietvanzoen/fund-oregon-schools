@@ -1,6 +1,7 @@
 // pattern: functional core
-// The formula calculator's numbers (#358, #484): data in, data out, no text or HTML. calculator-view.js formats them;
-// calculator.js reads the page, calls both and writes the results. Tested in test/calculator-core.test.js.
+// What the formula calculator shows about calculate()'s results (#358, #484): reads the inputs, and sums, groups and
+// lays out the results; the formula itself is calculate() in ssf-formula.js. Data in, data out, no text or HTML.
+// calculator-view.js formats them; calculator.js reads the page, calls both and writes the results. Tested in test/calculator-core.test.js.
 
 import { BASE_TARGET, countedSped, LAW_CAP, spedCount, sum } from "./ssf-formula.js";
 

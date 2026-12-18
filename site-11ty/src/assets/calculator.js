@@ -1,5 +1,5 @@
 // pattern: imperative shell
-// The formula calculator page (#358): reads the page, runs ssf-formula.js, calculator-numbers.js and
+// The formula calculator page (#358): reads the page, runs ssf-formula.js, calculator-results.js and
 // calculator-view.js, and writes the results back.
 import {
   capValue,
@@ -16,7 +16,7 @@ import {
   studentCounts,
   summarize,
   weightBounds,
-} from "./calculator-numbers.js";
+} from "./calculator-results.js";
 import {
   capNote,
   exampleHtml,

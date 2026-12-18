@@ -1,5 +1,5 @@
 // pattern: functional core
-// The formula calculator's text, HTML and table state (#358, #484): formats what calculator-numbers.js and
+// The formula calculator's text, HTML and table state (#358, #484): formats what calculator-results.js and
 // ssf-formula.js return, and filters, sorts and picks the table's columns. Its only arithmetic is rounding and signs
 // for display, and the formula view's change from ODE. calculator.js writes it to the page. Tested in
 // test/calculator-core.test.js.
@@ -12,7 +12,7 @@ import {
   OUTSIDE_ID,
   swarmLayout,
   weightChange,
-} from "./calculator-numbers.js";
+} from "./calculator-results.js";
 import { esc } from "./html.js";
 import { countedSped, LAW_CAP, localBeforeCap, uncappedGrant } from "./ssf-formula.js";
 

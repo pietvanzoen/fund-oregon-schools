@@ -18,7 +18,7 @@ import {
   studentCounts,
   summarize,
   swarmLayout,
-} from "../src/assets/calculator-numbers.js";
+} from "../src/assets/calculator-results.js";
 import {
   capNote,
   countText,
