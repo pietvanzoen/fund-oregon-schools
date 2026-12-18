@@ -198,7 +198,8 @@ Contents: [Voice](#voice) · [Structure](#structure) · [Weight and certainty](#
   billions to two decimals ($12.61 billion); where a figure leads a page, add the source's exact figure once in
   brackets ($12.61 billion ($12,606.0 million)). "What the sources say", tables and derived rows keep the source's
   precision, and a derived figure shown in billions gets its own row in billions. A chart label uses the same unit as
-  the text beside it. A table may put the unit in its column header ("$ billion").
+  the text beside it. A table may put the unit in its column header ("$ billion"). A negative amount takes a minus
+  sign (−, U+2212, not a hyphen) before the dollar sign: −$2.5 million, as the site's build prints it.
 - **Numbers:** one through nine in words, 10 and up in figures; figures for ages, percentages and money.
 - **Percent:** 4.2%. Percentage points: "3 percentage points", not "3%".
 - **Dates:** Dec. 1, 2026; March 2026 (months with a day are abbreviated: Jan., Feb., Aug., Sept., Oct., Nov.,
