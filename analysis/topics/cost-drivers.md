@@ -127,9 +127,11 @@ the superintendent average from $122,111 to $125,460, while principals' and assi
 slightly [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. For teachers, whether the change after
 inflation is a small rise or a small fall depends on the years compared. Over the department's previous 10-year
 window, 2014-15 to 2024-25, the teacher average went from $57,358 to $55,886 in 2012-13 dollars
-[SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21]. These are average salaries; the department
-reports benefits and pension costs apart from them [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf
-p.25], so they don't show what a district's staff cost in all. That also depends on how many people it employs.
+[SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21].
+
+These are average salaries; the department reports benefits and pension costs apart from them
+[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they don't show what a district's staff cost
+in all. That also depends on how many people it employs.
 
 <!-- site: visual staff-salaries-history -->
 
