@@ -135,6 +135,16 @@ in all. That also depends on how many people it employs.
 
 <!-- site: visual staff-salaries-history -->
 
+Our own adjustment for every year, with the same index, shows the years between. All four averages dropped in 2021-22,
+when prices rose faster than pay: the teacher average went from $57,457 in 2020-21
+[DER:staff_salaries/adj_teachers_2020_21] to $55,085 [DER:staff_salaries/adj_teachers_2021_22] and was lowest in
+2022-23 at $53,331 [DER:staff_salaries/adj_teachers_2022_23], before rising to $58,139 in 2025-26
+[DER:staff_salaries/adj_teachers_2025_26]. Our figures run 1.1% to 2.2% above the three the department prints
+[DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20], because the department doesn't say
+how it averages the index over a school year; the direction is the same.
+
+<!-- site: visual staff-salaries-adjusted -->
+
 ### One district: Portland Public Schools
 
 In a Sept. 1, 2026, presentation, Portland Public Schools projects its pension costs, its PERS rate plus payments on
@@ -408,3 +418,9 @@ Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 bi
 | Rise in Portland Public Schools' projected pension obligation, 2026-27 to 2027-28 (from the district's projections) | 9.24 percentage points | [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts] |
 | Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20, not adjusted for inflation | 19.6% | [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct] |
 | OEBB third-round 2026-27 renewal above the 3.4% adopted increase | 9.0 percentage points | [DER:cost_drivers/oebb_board_reduction_pts] |
+| Average teacher salary in 2020-21, in 2012-13 dollars (our adjustment with the West Region consumer price index) | $57,457 | [DER:staff_salaries/adj_teachers_2020_21] |
+| Average teacher salary in 2021-22, in 2012-13 dollars (our adjustment) | $55,085 | [DER:staff_salaries/adj_teachers_2021_22] |
+| Average teacher salary in 2022-23, in 2012-13 dollars (our adjustment) | $53,331 | [DER:staff_salaries/adj_teachers_2022_23] |
+| Average teacher salary in 2025-26, in 2012-13 dollars (our adjustment; October 2025 has no index value) | $58,139 | [DER:staff_salaries/adj_teachers_2025_26] |
+| Our adjusted 2015-16 teacher average above the department's printed figure | 1.1% | [DER:staff_salaries/gap_vs_ode_2015_16] |
+| Our adjusted 2019-20 teacher average above the department's printed figure | 2.2% | [DER:staff_salaries/gap_vs_ode_2019_20] |

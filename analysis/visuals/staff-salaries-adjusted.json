@@ -1,0 +1,97 @@
+{
+  "id": "staff-salaries-adjusted",
+  "kind": "line",
+  "title": "After inflation, average salaries dropped in 2021-22 and were back near their 2015-16 level by 2025-26",
+  "description": "Line chart: Oregon's average salaries for superintendents, principals, assistant principals and teachers, 2015-16 to 2025-26, in 2012-13 dollars.",
+  "unit": "$",
+  "subtitle": "Statewide average salary of superintendents, principals, assistant principals and teachers in each school year, in 2012-13 dollars: our adjustment with the West Region consumer price index.",
+  "x_label": "School year",
+  "x": [
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "series": [
+    {
+      "label": "Superintendents",
+      "column": "value",
+      "points": [
+        "derived/staff_salaries/adj_superintendents_2015_16",
+        "derived/staff_salaries/adj_superintendents_2016_17",
+        "derived/staff_salaries/adj_superintendents_2017_18",
+        "derived/staff_salaries/adj_superintendents_2018_19",
+        "derived/staff_salaries/adj_superintendents_2019_20",
+        "derived/staff_salaries/adj_superintendents_2020_21",
+        "derived/staff_salaries/adj_superintendents_2021_22",
+        "derived/staff_salaries/adj_superintendents_2022_23",
+        "derived/staff_salaries/adj_superintendents_2023_24",
+        "derived/staff_salaries/adj_superintendents_2024_25",
+        "derived/staff_salaries/adj_superintendents_2025_26"
+      ]
+    },
+    {
+      "label": "Principals",
+      "column": "value",
+      "points": [
+        "derived/staff_salaries/adj_principals_2015_16",
+        "derived/staff_salaries/adj_principals_2016_17",
+        "derived/staff_salaries/adj_principals_2017_18",
+        "derived/staff_salaries/adj_principals_2018_19",
+        "derived/staff_salaries/adj_principals_2019_20",
+        "derived/staff_salaries/adj_principals_2020_21",
+        "derived/staff_salaries/adj_principals_2021_22",
+        "derived/staff_salaries/adj_principals_2022_23",
+        "derived/staff_salaries/adj_principals_2023_24",
+        "derived/staff_salaries/adj_principals_2024_25",
+        "derived/staff_salaries/adj_principals_2025_26"
+      ]
+    },
+    {
+      "label": "Assistant principals",
+      "column": "value",
+      "points": [
+        "derived/staff_salaries/adj_assistant_principals_2015_16",
+        "derived/staff_salaries/adj_assistant_principals_2016_17",
+        "derived/staff_salaries/adj_assistant_principals_2017_18",
+        "derived/staff_salaries/adj_assistant_principals_2018_19",
+        "derived/staff_salaries/adj_assistant_principals_2019_20",
+        "derived/staff_salaries/adj_assistant_principals_2020_21",
+        "derived/staff_salaries/adj_assistant_principals_2021_22",
+        "derived/staff_salaries/adj_assistant_principals_2022_23",
+        "derived/staff_salaries/adj_assistant_principals_2023_24",
+        "derived/staff_salaries/adj_assistant_principals_2024_25",
+        "derived/staff_salaries/adj_assistant_principals_2025_26"
+      ]
+    },
+    {
+      "label": "Teachers",
+      "column": "value",
+      "points": [
+        "derived/staff_salaries/adj_teachers_2015_16",
+        "derived/staff_salaries/adj_teachers_2016_17",
+        "derived/staff_salaries/adj_teachers_2017_18",
+        "derived/staff_salaries/adj_teachers_2018_19",
+        "derived/staff_salaries/adj_teachers_2019_20",
+        "derived/staff_salaries/adj_teachers_2020_21",
+        "derived/staff_salaries/adj_teachers_2021_22",
+        "derived/staff_salaries/adj_teachers_2022_23",
+        "derived/staff_salaries/adj_teachers_2023_24",
+        "derived/staff_salaries/adj_teachers_2024_25",
+        "derived/staff_salaries/adj_teachers_2025_26"
+      ]
+    }
+  ],
+  "notes": [
+    "The salaries are the Department of Education's averages, not adjusted for inflation, from its report cards, the same figures as the chart before inflation [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. We adjusted them to 2012-13 dollars with the consumer price index for the West region, all items, the index the department names [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21] [SRC:reference/fred/cuur0400sa0.txt], averaged over each school year from July to June [DER:staff_salaries/adj_teachers_2025_26].",
+    "The department prints its own adjusted figures for three years. Ours are higher by {derived/staff_salaries/gap_vs_ode_2015_16} in 2015-16, {derived/staff_salaries/gap_vs_ode_2019_20} in 2019-20 and {derived/staff_salaries/gap_vs_ode_2025_26} in 2025-26 [DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20] [DER:staff_salaries/gap_vs_ode_2025_26]; the department doesn't say how it averages the index over a school year [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. Both show the same direction for each category from 2015-16 to 2025-26.",
+    "The index has no value for October 2025 [SRC:reference/fred/cuur0400sa0.txt], so the 2025-26 average uses the other 11 months [DER:staff_salaries/adj_teachers_2025_26]."
+  ]
+}
