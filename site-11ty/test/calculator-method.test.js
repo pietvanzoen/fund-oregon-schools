@@ -9,6 +9,7 @@ import {
   columnsMarkdown,
   exampleSentence,
   outsideCheck,
+  readingsMarkdown,
   scaledCountCheck,
   stepsMarkdown,
 } from "../src/_includes/archive/pages/calculator-method.js";
@@ -135,4 +136,30 @@ describe("outsideCheck", () => {
     assert.equal(r.summed, 25);
     assert.ok(Math.abs(r.gap - 0.0444444444) < 1e-9);
   });
+});
+
+it("readings: lists each odd district once with its years, and drops the row when there is none", () => {
+  const f = {
+    E1: "",
+    EP2: "",
+    EALL: "",
+    B: "",
+    B25: "",
+    ORS: "",
+    GB: "",
+    HB: "",
+    zero: "five",
+    toward: 1,
+    onTop: 2,
+    cost: "$1.0 million",
+    outsideStudents: "1",
+    outsideSummed: "1",
+    ratioGap: "0",
+    scaled: { matches: 1, total: 2 },
+    roundingCost: "$57",
+  };
+  const withOdd = readingsMarkdown({ ...f, oddWord: "one", oddNames: "Crook County SD (2025-26 and 2026-27)" });
+  assert.match(withOdd, /Crook County SD \(2025-26 and 2026-27\)/);
+  const none = readingsMarkdown({ ...f, oddWord: "no", oddNames: "" });
+  assert.doesNotMatch(none, /aren't 11% of ADMr are scaled/);
 });

@@ -366,9 +366,9 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
     ratioGap: outsideSums.gap.toFixed(7),
     scaled,
     oddWord: countWord(odd.length),
-    oddYears: [...new Set(odd.map((o) => o.year))].join(" and "),
-    oddNames: odd
-      .map((o) => o.name)
+    // each odd district once, with its years: "Crook County SD (2025-26), ... and South Harney SD 33 (2025-26)"
+    oddNames: [...Map.groupBy(odd, (o) => o.name)]
+      .map(([name, list]) => `${name} (${list.map((o) => o.year).join(" and ")})`)
       .join(", ")
       .replace(/, ([^,]*)$/, " and $1"),
     roundingCost: ROUNDING_COST,

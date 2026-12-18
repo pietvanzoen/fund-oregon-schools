@@ -169,7 +169,7 @@ ${f.example} ${f.EP13}`;
 /**
  * @param {{E1: string, EP2: string, EALL: string, B: string, B25: string, ORS: string, GB: string, HB: string, zero: string,
  *   toward: number, onTop: number, cost: string, outsideStudents: string, outsideSummed: string, ratioGap: string,
- *   scaled: {matches: number, total: number}, oddWord: string, oddYears: string, oddNames: string, roundingCost: string}} f
+ *   scaled: {matches: number, total: number}, oddWord: string, oddNames: string, roundingCost: string}} f
  */
 export function readingsMarkdown(f) {
   const rows = [
@@ -194,17 +194,22 @@ export function readingsMarkdown(f) {
       "A higher cap counts more students; the paragraph after this table gives both counts",
     ],
     [
-      `${f.oddWord[0].toUpperCase()}${f.oddWord.slice(1)} capped counts that aren't 11% of ADMr are scaled the same way`,
-      `By our tally, they are ${f.oddYears} counts for ${f.oddNames}`,
-      "Those districts' counts at another cap",
-    ],
-    [
       "Extended ADMw changes only by the change in the larger year",
       `The department prints extended ADMw to four decimals and each year's ADMw to two ${f.EALL} ${f.B}`,
       "Nothing at current law; at other weights, districts whose extended figure includes charter school students",
     ],
+    // a later estimate may have no capped count off 11%: then there's nothing to say
+    ...(f.oddNames
+      ? [
+          [
+            `${f.oddWord[0].toUpperCase()}${f.oddWord.slice(1)} capped counts that aren't 11% of ADMr are scaled the same way`,
+            `By our tally, they are the counts for ${f.oddNames}`,
+            "Those districts' counts at another cap",
+          ],
+        ]
+      : []),
   ];
-  return `The department's pages leave six choices open. Each row of the table gives the reading the calculation makes, the reason for it and what moves if it is wrong.
+  return `The department's pages leave these choices open. Each row of the table gives the reading the calculation makes, the reason for it and what moves if it is wrong.
 
 ${STACK}
 ${md(["Choice", "Why", "What changes if it's wrong"], rows)}
