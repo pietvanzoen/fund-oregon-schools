@@ -1,6 +1,6 @@
 # A vetted, add-only sources PR is approved and merged by a workflow
 
-Status: accepted (2026-12-18, PR #TBD)
+Status: accepted (2026-12-18, PR #518)
 
 ## Context
 `fos-lead` vets every document on a sources PR and was meant to merge it itself, but the `main` ruleset needs one
