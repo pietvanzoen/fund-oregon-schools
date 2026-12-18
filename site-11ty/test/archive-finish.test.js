@@ -1,7 +1,7 @@
 // The layout pass (src/_includes/archive/finish.js): backlinks and the charts-and-diagrams list, on a six-page fixture.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { finish } from "../src/_includes/archive/finish.js";
+import { backLink, finish } from "../src/_includes/archive/finish.js";
 import { Page } from "../src/_includes/archive/page.js";
 
 // topic:b comes before topic:a in the topic list, though "Topic A" sorts first by title
@@ -129,5 +129,17 @@ describe("a topic with no sections", () => {
       () => finish({ ...ctx, visuals: {} }, [p, page("visuals", "Charts and diagrams")]),
       /analysis\/topics\/a\.md: no ## section/,
     );
+  });
+});
+
+describe("backLink", () => {
+  it("names the list a page belongs to", () => {
+    assert.deepEqual(backLink({ id: "person:x" }, false), ["Who decides", "/who-decides/"]);
+    assert.deepEqual(backLink({ id: "glossary:x" }, false), ["Glossary", "/glossary/"]);
+    assert.deepEqual(backLink({ id: "visual:x" }, false), ["Charts and diagrams", "/visuals/"]);
+    assert.deepEqual(backLink({ id: "guide:x" }, true), ["Guides", "/guides/"]);
+  });
+  it("has none for other pages", () => {
+    assert.equal(backLink({ id: "topic:x" }, false), null);
   });
 });
