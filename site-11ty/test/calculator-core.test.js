@@ -257,12 +257,45 @@ describe("rowHtml", () => {
 });
 
 describe("workedExample", () => {
-  const F = { ext: 10, target: 1000, trans: 500, local: 4000, ssf: 6000 };
-  const LAWROW = { admw: 10, gpg: 9500, grant: 6000 };
-  const steps = workedExample(F, { admw: 10.5, gpg: 8400, grant: 4900, change: -1100 }, 0.8, LAWROW, 0.95);
-  it("walks from ADMw to the grant at current law and at your weights, one operation a row", () => {
+  const F = {
+    ext: 10,
+    target: 1000,
+    trans: 500,
+    local: 4000,
+    ssf: 6000,
+    gpg: 9500,
+    cur: 9,
+    prior: 8.5,
+    counts: { cur: { sped: 2 }, prior: { sped: 1.5 } },
+    pages: { est: 13, cur: 15, prior: 16 },
+  };
+  const PARTS = { spedCounted: { cur: 2, prior: 1.5 }, added: { cur: 0, prior: 0 }, admwNew: { cur: 9, prior: 8.5 } };
+  const LAWROW = { admw: 10, gpg: 9500, grant: 6000, ...PARTS };
+  const NEW = {
+    spedCounted: { cur: 3, prior: 1.5 },
+    added: { cur: 1.5, prior: 0.25 },
+    admwNew: { cur: 10.5, prior: 8.75 },
+  };
+  const row = { admw: 10.5, gpg: 8400, grant: 4900, change: -1100, ...NEW };
+  const DOCS = { est: "https://x.test/est.pdf", cur: "https://x.test/cur.pdf", prior: "https://x.test/prior.pdf" };
+  const steps = workedExample(F, row, 0.8, LAWROW, 0.95);
+  const by = (list, label) => list.find((x) => x.label === label);
+  it("starts from the student counts: special education counted, weighted students added, ADMw, each year", () => {
     assert.deepEqual(
-      steps.map((x) => [x.law, x.value]),
+      steps.slice(0, 6).map((x) => [x.label, x.name, x.law, x.value]),
+      [
+        ["Special education students counted, 2026-27", "sped_counted_cur", "2.00", "3.00"],
+        ["Special education students counted, 2025-26", "sped_counted_prior", "1.50", "1.50"],
+        ["Weighted students added, 2026-27", "added_cur", "0.0000", "1.5000"],
+        ["Weighted students added, 2025-26", "added_prior", "0.0000", "0.2500"],
+        ["ADMw, 2026-27", "admw_cur_new", "9.0000", "10.5000"],
+        ["ADMw, 2025-26", "admw_prior_new", "8.5000", "8.7500"],
+      ],
+    );
+  });
+  it("then walks from extended ADMw to the grant at current law and at your weights, one operation a row", () => {
+    assert.deepEqual(
+      steps.slice(6).map((x) => [x.law, x.value]),
       [
         ["10.0000", "10.5000"],
         ["× $1,000.00", "× $1,000.00"],
@@ -275,40 +308,73 @@ describe("workedExample", () => {
       ],
     );
   });
+  it("names each step's column in the CSV", () => {
+    assert.deepEqual(
+      steps.slice(6).map((x) => x.name),
+      ["ext_new", "target", "ratio", "gpg", "transportation", "local_before_cap", "grant", "change"],
+    );
+  });
   it("marks the subtotals, the grant and the change", () => {
     assert.deepEqual(
       steps.filter((x) => x.total).map((x) => x.value),
       ["10.5000", "$8,400", "$4,900", "−$1,100"],
     );
   });
+  it("shows the department's printed figure where it prints one, with its page", () => {
+    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    const dept = (label) => by(withDocs, label).dept;
+    assert.match(
+      dept("Special education students counted, 2026-27"),
+      /^2\.00<a [^>]*href="https:\/\/x\.test\/cur\.pdf#page=15"[^>]*>p\.15<\/a>$/,
+    );
+    assert.match(dept("ADMw, 2025-26"), /^8\.50<a [^>]*href="https:\/\/x\.test\/prior\.pdf#page=16"[^>]*>p\.16<\/a>$/);
+    assert.match(dept("Extended ADMw"), /^10\.0000<a [^>]*href="https:\/\/x\.test\/est\.pdf#page=13"/);
+    assert.match(dept("General Purpose Grant"), /^\$9,500<a [^>]*#page=13/);
+    assert.match(dept("State School Fund grant"), /^\$6,000<a [^>]*#page=13/);
+    assert.match(dept("Plus its transportation grant"), /^\+ \$500</);
+    assert.match(dept("Less its local revenue"), /^− \$4,000</);
+    assert.match(dept("Times the funding ratio"), /^× 0\.950000000</);
+  });
+  it("leaves the department's column empty for what it doesn't print, and has no link without the documents", () => {
+    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    for (const label of ["Weighted students added, 2026-27", "Weighted students added, 2025-26", "Change"])
+      assert.equal(by(withDocs, label).dept, "");
+    assert.equal(by(steps, "General Purpose Grant").dept, "$9,500");
+  });
+  it("says the 2025-26 ADMw can be 0.01 off the printed total", () =>
+    assert.match(by(steps, "ADMw, 2025-26").note, /0\.01 off the department's printed total in 19 districts/));
   it("says when the grant would be below $0", () => {
     const low = workedExample(
       { ...F, local: 9000 },
-      { admw: 10, gpg: 8000, grant: 0, change: -6000 },
+      { ...row, admw: 10, gpg: 8000, grant: 0, change: -6000 },
       0.8,
       LAWROW,
       0.95,
     );
-    assert.match(low[6].note, /never less than \$0/);
+    assert.match(by(low, "State School Fund grant").note, /never less than \$0/);
+    assert.equal(by(low, "State School Fund grant").name, "grant_before_floor, then grant");
   });
   it("uses a capped district's local revenue before the department's cap, and says so", () => {
     const zero = workedExample(
       { ...F, ssf: 0, adj: -500 },
-      { admw: 10, gpg: 8000, grant: 4000, change: 4000 },
+      { ...row, admw: 10, gpg: 8000, grant: 4000, change: 4000 },
       0.8,
       LAWROW,
       0.95,
     );
-    assert.equal(zero[5].value, "− $4,500");
-    assert.match(zero[5].label, /before the department's cap/);
-    assert.match(zero[5].note, /calc-zero/);
+    const less = zero.find((x) => /^Less its local revenue/.test(x.label));
+    assert.equal(less.value, "− $4,500");
+    assert.match(less.label, /before the department's cap/);
+    assert.match(less.note, /calc-zero/);
   });
-  it("has no note otherwise", () => assert.equal(steps[6].note, undefined));
-  it("renders a row per step with both columns, the change tinted", () => {
-    const html = exampleHtml(steps);
-    assert.equal(html.match(/<tr/g).length, 8);
-    assert.ok(html.includes('<td></td><td class="calc-down">−$1,100</td>'));
+  it("has no note on the grant otherwise", () => assert.equal(by(steps, "State School Fund grant").note, undefined));
+  it("renders a row per step with all columns, the change tinted, the column name under the label", () => {
+    const html = exampleHtml(workedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
+    assert.equal(html.match(/<tr/g).length, 14);
+    assert.ok(html.includes('<td></td><td class="calc-down">−$1,100</td><td class="calc-dept"></td>'));
     assert.ok(html.includes("<td>× 0.950000000</td><td>× 0.800000000</td>"));
+    assert.ok(html.includes('<span class="calc-hint"><code>sped_counted_cur</code></span>'));
+    assert.ok(html.includes('<td class="calc-dept">$6,000<a '));
   });
 });
 

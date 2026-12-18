@@ -2,7 +2,15 @@
 // (src/_includes/formula-check.js) still checks the real data against ODE's printed grants.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { addedAdmw, calculate, districtGrant, extendedAdmw, spedCount, sum } from "../src/assets/ssf-formula.js";
+import {
+  addedAdmw,
+  calculate,
+  districtGrant,
+  extendedAdmw,
+  extendedParts,
+  spedCount,
+  sum,
+} from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0 };
@@ -266,5 +274,40 @@ describe("calculate with a special education cap", () => {
     near(run.rows[0].grant, 104306.22);
     near(run.rows[1].grant, 95693.78);
     near(run.holdHarmless, 4306.22);
+  });
+});
+
+describe("extendedParts", () => {
+  // the steps extendedAdmw() works through, one per year: special education counted, ADMw added, each year's new ADMw
+  const district = (elThisYear, elLastYear) => d("X", 4500, 112, 100, 110, elThisYear, elLastYear, 0, 0, 0);
+  it("gives each year's added ADMw and new ADMw, and the same extended ADMw", () => {
+    // 40 learners this year at +0.5: 20 added, 100 + 20 = 120; none last year: 110. 112 + 120 - 110 = 122
+    const p = extendedParts(district(40, 0), LAW, { ...LAW, el: 1 });
+    near(p.added.cur, 20);
+    near(p.added.prior, 0);
+    near(p.admwNew.cur, 120);
+    near(p.admwNew.prior, 110);
+    near(p.ext, 122);
+    assert.equal(p.ext, extendedAdmw(district(40, 0), LAW, { ...LAW, el: 1 }));
+  });
+  it("counts special education at the cap, by year", () => {
+    // this year 40 children, 22 counted (11% of 200); last year 20 of 20. At 20%: 40 this year (18 added), 20 last year
+    const x = {
+      ...district(0, 0),
+      counts: { cur: { ...zero, sped: 22 }, prior: { ...zero, sped: 20 } },
+      iep: { cur: { child: 40, capped: 22 }, prior: { child: 20, capped: 20 } },
+    };
+    const p = extendedParts(x, LAW, LAW, 0.2);
+    assert.deepEqual(p.spedCounted, { cur: 40, prior: 20 });
+    near(p.added.cur, 18);
+    near(p.added.prior, 0);
+    near(p.admwNew.cur, 118);
+    near(p.ext, 120);
+  });
+  it("is on every row calculate() returns", () => {
+    const run = calculate({ pot: 1000, ratio: 1, weights: LAW, districts: [district(40, 0)] }, { ...LAW, el: 1 });
+    near(run.rows[0].added.cur, 20);
+    near(run.rows[0].admwNew.cur, 120);
+    assert.deepEqual(run.rows[0].spedCounted, { cur: 0, prior: 0 });
   });
 });
