@@ -12,13 +12,11 @@ jobs:
     steps:
       - run: |
           UA='Mozilla/5.0 (compatible; oregon-ed-trail-archiver; +https://github.com/pietvanzoen/oregon-ed-trail)'
-          mkdir p && cd p
-          curl -sS -A "$UA" https://player.invintus.com/loader.js -o loader.js; wc -c loader.js
-          head -c 3000 loader.js; echo
-          grep -oE 'https?://[A-Za-z0-9./_-]+' loader.js | sort -u | head -50
-          for u in $(grep -oE 'https?://[A-Za-z0-9./_-]+\.js' loader.js | sort -u | head -10); do
-            echo "=== $u"; curl -sS -A "$UA" "$u" -o x.js; wc -c x.js
-            grep -oE '.{0,150}(getDetailed|apiKey|api_key|wsc-api-key|Authorization|x-api-key).{0,150}' x.js | head -20
-            grep -oE 'https?://[A-Za-z0-9./_-]*invintus[A-Za-z0-9./_-]*' x.js | sort -u | head -20
-          done
-          grep -oE '.{0,150}(getDetailed|apiKey|api_key|wsc-api-key|Authorization|x-api-key).{0,150}' loader.js | head -20
+          curl -sS -A "$UA" https://player.invintus.com/loader.js | tail -c 2700
+          echo; echo ===== getDetailed
+          curl -sS -A "$UA" -X POST https://api.v3.invintus.com/v2/Event/getDetailed \
+            -H 'Content-Type: application/json' -H 'wsc-api-key: 7WhiEBzijpritypp8bqcU7pfU9uicDR' \
+            -H 'authorization: 7WhiEBzijpritypp8bqcU7pfU9uicDR' \
+            -d '{"clientID":"4879615486","eventID":"2026121007","showStreams":true}' -o d.json -w '%{http_code}\n'
+          python3 -c "import json;d=json.load(open('d.json'));print(json.dumps(d,indent=1)[:6000])"
+          grep -oE '"[^"]*"\s*:\s*"[^"]*\.mp3[^"]*"' d.json
