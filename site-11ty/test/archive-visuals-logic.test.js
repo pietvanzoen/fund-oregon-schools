@@ -73,17 +73,20 @@ describe("pie", () => {
       outer.endsWith("var(--white) 162.00deg 162.40deg, var(--pie-slate-2) 0 359.60deg, var(--white) 0 360.00deg)"),
     );
   });
-  it("scales each ring to its own sum, so groups that sum to less than the slices still close the circle", () => {
-    // State 25 and Local 70 sum to 95, not 100: State ends at 25/95 of 360 = 94.7368 degrees
-    const h = html(pie(), { ...spec, b: "70" });
+  it("scales each ring to its own sum, so a group off its slices by rounding still closes the circle", () => {
+    // Local 74 against slices of 75 is within rounding (3 values x half a unit = 1.5). State 25 and Local 74 sum to 99:
+    // State ends at 25/99 of 360 = 90.9091 degrees
+    const h = html(pie(), { ...spec, b: "74" });
     const inner = gradients(h)[1];
     assert.ok(
       inner.startsWith(
-        "conic-gradient(var(--white) 0.00deg 0.40deg, var(--pie-blue-in) 0 94.34deg, var(--white) 0 94.74deg",
+        "conic-gradient(var(--white) 0.00deg 0.40deg, var(--pie-blue-in) 0 90.51deg, var(--white) 0 90.91deg",
       ),
     );
     assert.ok(inner.endsWith("var(--white) 0 360.00deg)"));
   });
+  it("fails on a group its slices miss by more than rounding", () =>
+    assert.throws(() => html(pie(), { ...spec, b: "70" }), /group data\/t\/b: its slices add up to 75, not 70/));
   it("shrinks the gap to a quarter of a slice too thin for 0.4 degrees", () => {
     // 2 of 1000 is 0.72 degrees, so the gap is 0.72 / 4 = 0.18
     const v = pie({

@@ -209,6 +209,29 @@ class CheckCitations(ArchiveTest):
         assert "glossary.csv:3: topic nope isn't a topic (analysis/topics/nope.md)" in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:4:" not in out, out
 
+    def test_glossary_tooltips(self):
+        # rule 11: every row has a tooltip, and it doesn't open with the term or full name its title already shows
+        self.write(
+            "analysis/glossary.csv",
+            "term,full_name,kind,tooltip,definition,source\n"
+            "SSF,State School Fund,acronym,The main source of state money for schools,d,[NEWS:NEWS-1]\n"
+            "ADM,average daily membership,acronym,ADM: the student count,d,[NEWS:NEWS-1]\n"
+            'QEM,Quality Education Model,acronym,"quality education model, the estimate",d,[NEWS:NEWS-1]\n'
+            "biennium,,term,,d,[NEWS:NEWS-1]\n"
+            "kicker,,term,Kicker: a refund,d,[NEWS:NEWS-1]\n"
+            "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n"
+            "Measure 5,Ballot Measure 5 (1990),term,Ballot Measure 5 (1990) cut taxes,d,[NEWS:NEWS-1]\n"
+            f"ESF,Education Stability Fund,acronym,{'x' * 128},d,[NEWS:NEWS-1]\n"
+            f"OEA,Office of Economic Analysis,acronym,{'x' * 124},d,[NEWS:NEWS-1]\n",
+        )
+        out = self.run_tool("check_citations.py").stdout
+        for n in (3, 4, 6, 8):
+            assert f"glossary.csv:{n}: tooltip repeats" in out, out
+        assert "glossary.csv:5: no tooltip" in out, out
+        # the search snippet is "Education Stability Fund (ESF): " (32) + tooltip + "." in 160: 128 x's is one too many
+        assert "glossary.csv:9: tooltip too long" in out and "glossary.csv:10:" not in out, out
+        assert "glossary.csv:2:" not in out and "glossary.csv:7:" not in out, out
+
     def test_glossary(self):
         # rule 11: unknown abbreviations warn; glossary terms, "(XYZ)" and tags don't
         self.write(
@@ -855,6 +878,16 @@ class CheckCitations(ArchiveTest):
             ],
             "notes": ["{data/y/b:w} in 3 [SRC:gov/test_page.html]."],
             "markers": [{"x": "2", "label": "Law takes effect", "note": "In 2 [SRC:gov/test_page.html]."}],
+            # columns in the text version only, checked like series (#301)
+            "table_columns": [
+                {
+                    "label": "T",
+                    "column": "w",
+                    "points": [None, "data/y/a", "data/y/b"],
+                    "gap": "No 1 [SRC:gov/test_page.html].",
+                }
+            ],
+            "table_group": "Parts of L",
         }
         visual = lambda v: self.write(f"analysis/visuals/{v['id']}.json", json.dumps(v))
         visual(ok)
@@ -882,6 +915,23 @@ class CheckCitations(ArchiveTest):
         visual(dict(ok, id="bad", series=ok["series"] * 3))  # six series
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line chart has one to four series" in r.stdout, r.stdout
+        empty = {"label": "E", "points": [None, None, None], "gap": "None [SRC:gov/test_page.html]."}
+        visual(dict(ok, id="bad", table_columns=[no_gap_note, short, empty] * 2))  # six table columns
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a line chart has at most four table columns",
+            "table column 'W' has a gap (null point) and needs a `gap` note",
+            f"table column '{'S' * 25}' has 2 points for 3 x labels",
+            "table column 'E' needs at least 1 point",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
+        visual(dict(ok, id="bad", table_columns=[], table_group="G" * 41))
+        r = self.run_tool("check_citations.py")
+        for msg in (
+            "bad.json: a table_group needs table_columns",
+            "bad.json: a table_group label is at most 40 characters",
+        ):
+            assert msg in r.stdout, (msg, r.stdout)
         nowhere = {"x": "9", "label": "M" * 29, "note": "Uncited."}
         visual(dict(ok, id="bad", markers=[nowhere] * 4))
         r = self.run_tool("check_citations.py")
@@ -892,6 +942,12 @@ class CheckCitations(ArchiveTest):
             f"marker '{'M' * 29}' note has no citation",
         ):
             assert msg in r.stdout, (msg, r.stdout)
+        bare = {"label": "T", "points": ["data/y/a", "data/y/a", "data/y/b"]}  # no column, and the visual has none
+        visual(
+            dict(ok, id="bad", column=None, series=[dict(s, column="v") for s in ok["series"]], table_columns=[bare])
+        )
+        r = self.run_tool("check_citations.py")
+        assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout
         visual(dict(ok, id="bad", x_label=""))
         r = self.run_tool("check_citations.py")
         assert "bad.json: a line visual needs a unit, an x_label, and a column" in r.stdout, r.stdout

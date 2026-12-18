@@ -51,6 +51,11 @@ jobs:
         if: ${{ !cancelled() }}  # report alongside a failed build or HTML check, not instead of them
         working-directory: site-11ty
         run: npx biome ci
+      # JSDoc types in the calculator's cores (jsconfig.json; adr/20261218-0435-type-check-calculator-with-checkjs.md)
+      - name: Type-check the calculator (tsc --checkJs)
+        if: ${{ !cancelled() }}
+        working-directory: site-11ty
+        run: npx tsc -p jsconfig.json
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

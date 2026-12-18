@@ -3,36 +3,46 @@
 import path from "node:path";
 
 import {
+  capCost,
   capValue,
-  exampleHtml,
-  groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
+  onTopAdded,
   outsideRow,
-  rowHtml,
   SIZE_NAMES,
-  shown,
   sizeOf,
+  studentCounts,
+} from "../../../assets/calculator-results.js";
+import {
+  capNote,
+  exampleHtml,
+  groupHtml,
+  LABELS,
+  rowHtml,
+  shown,
   studentsHtml,
   sumNote,
   usd,
   workedExample,
-} from "../../../assets/calculator-core.js";
+} from "../../../assets/calculator-view.js";
 import { esc } from "../../../assets/html.js";
-import { LAW_CAP } from "../../../assets/ssf-formula.js";
+import { KEYS, LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
 import { Page } from "../page.js";
 
-export function toolPages(ctx, pages) {
-  const { tables } = ctx;
-  // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
-  const DATA = "analysis/data/ssf_districts_2026-27.csv";
-  const STATE = "analysis/data/ssf_statewide_2026-27.csv";
-  const state = Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, Number(r.value)]));
-  const n = (r, k) => Number(r[k]);
+const DATA = "analysis/data/ssf_districts_2026-27.csv";
+const STATE = "analysis/data/ssf_statewide_2026-27.csv";
+const IDS = "analysis/data/district_ids.csv";
+// a blank or missing cell is NaN, not 0, so checkFormula catches it
+const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]));
+const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, n(r, "value")]));
+
+// The calculator's model from analysis/data's tables (file name -> rows); the page embeds it, golden-cases.test.js uses it
+export function formulaModel(tables) {
+  const state = statewide(tables);
   const counts = (r, y) => ({
     sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
     el: n(r, `el_${y}`),
@@ -40,11 +50,11 @@ export function toolPages(ctx, pages) {
     pregnant_parenting: n(r, `pregnant_parenting_${y}`),
     small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
   });
-  const IDS = "analysis/data/district_ids.csv";
-  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, Number(r.nces_locale)]));
-  const model = {
+  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, n(r, "nces_locale")]));
+  return {
     pot: state.district_pot,
     ratio: state.funding_ratio,
+    transportation: state.transportation_total,
     weights: {
       sped: state.weight_sped,
       el: state.weight_el,
@@ -72,26 +82,37 @@ export function toolPages(ctx, pages) {
       },
       admr: n(r, "admr_2026_27"),
       locale: locale[r.id],
+      // ODE's printed figures only the build checks (formula-check.js); left out of the page, as is transportation
+      check: {
+        admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
+        postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
+        gpg: n(r, "general_purpose_grant"),
+      },
     })),
   };
+}
+
+export function toolPages(ctx, pages) {
+  const { tables } = ctx;
+  // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
+  const state = statewide(tables);
+  const model = formulaModel(tables);
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const tableRows = [...base.rows, outsideRow(base, model.ratio)];
   const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
-  const trans = model.districts.reduce((s, d) => s + d.trans, 0);
+  const trans = sum(model.districts, (d) => d.trans);
+  const students = studentCounts(model.districts, KEYS);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
   const ORS = "[SRC:legislature/ors/ors327.html]";
   const B25 = "[SRC:ode/ssf/2025-26_admw-breakout_2026-05-01.pdf p.1]";
   const EXAMPLE = "1925"; // Molalla River SD 35, the district formula-worked-example uses
+  // each weight's box: its key and who gets the weight; the names are LABELS
   const FIELDS = [
-    ["sped", "Special education", "each student in special education"],
-    ["el", "English learners", "each student in an English learner program"],
-    [
-      "poverty",
-      "Poverty",
-      "each student in poverty, in foster care or in a facility for neglected and delinquent children",
-    ],
-    ["pregnant_parenting", "Pregnant and parenting", "each student in a pregnant and parenting program"],
+    ["sped", "each student in special education"],
+    ["el", "each student in an English learner program"],
+    ["poverty", "each student in poverty, in foster care or in a facility for neglected and delinquent children"],
+    ["pregnant_parenting", "each student in a pregnant and parenting program"],
   ];
   const p = new Page(
     ctx,
@@ -99,16 +120,18 @@ export function toolPages(ctx, pages) {
     "/tools/formula-calculator/",
     "State School Fund formula calculator",
   );
-  const smallAdmw = model.districts.reduce((t, d) => t + d.counts.cur.small, 0);
-  const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(smallAdmw).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
+  const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
   const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
     .map(([v, label]) => `<option value="${v}"${v === capValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
     .join("");
   const overCap = model.districts.filter((d) => d.iep.cur.child > d.counts.cur.sped).length;
+  // the cap paragraph's estimates, at the 12% the Governor's budget pays for
+  const toward = capNote(model.districts, 0.12).added;
+  const onTop = onTopAdded(model.districts, 0.12);
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
-  const field = ([k, label, who]) =>
-    `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+  const field = ([k, who]) =>
+    `<div class="calc-field"><label for="w-${k}">${LABELS[k]}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(students[k]).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
   // the cap sits next to the special education weight
   const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
 
@@ -145,13 +168,13 @@ The results are our own illustrative calculation, not department figures. Studen
     `<div class="calc-notes">${p.render(
       `**One school year.** These figures are for 2026-27, the second year of the 2025-27 budget. The Legislature sets the State School Fund for two years: ${billions(state.ssf_2025_27)} for school districts and education service districts in 2025-27, split 49/51 between the years, so ${billions(state.ssf_2026_27)} in 2026-27 ${E} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.2]. The formula's total also counts local revenue, mostly property taxes.
 
-Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Money shifted and the cost to hold every district harmless differ by what Programs outside districts and the districts with a $0 grant gain or lose (see the sentence under the district table). Counts include changes of $1 or more.`,
+Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math">see The math</a>), so money added to some districts comes out of others. Money shifted and the cost to hold every district harmless differ by what Programs outside districts and the districts with a $0 grant gain or lose (see the sentence under the district table). Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     )}</div>` +
     `<h2>Who gains and loses</h2>` +
     `<figure class="calc-fig"><figcaption><strong>Each district's change, as a share of its funding.</strong><span class="calc-hint">One dot per district with a grant, sized by resident students; dots stack where they would overlap. Funding is the state grant plus local revenue. Blue gets more and orange less: a district gets more when your weights raise its weighted student count faster than the state average. The table further down lists every district.</span></figcaption><div id="calc-scatter"></div></figure>` +
     p.render(
-      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes of $1 or more.`,
+      `Each district's change, added up by kind of district: by size, in resident students (ADMr) in 2026-27 ${B}, and by the locale type the National Center for Education Statistics gives each district [SRC:reference/nces/2024-25_edge-geocode-public-lea.zip]. Change, % of funding is the group's total change as a share of its formula funding, the state grant plus local revenue. Counts include changes that round to $1 or more.`,
       "tools/formula-calculator",
     ) +
     groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
@@ -172,7 +195,7 @@ Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math"
     `<fieldset id="calc-view" class="calc-view"><legend>Show</legend><label><input type="radio" name="calc-view" value="grant" checked> State grant</label><label><input type="radio" name="calc-view" value="formula"> State plus local revenue</label></fieldset>` +
     `<p class="calc-filter"><label for="calc-filter">Filter by district or county</label><input id="calc-filter" type="search" autocomplete="off" aria-describedby="calc-shown"><span id="calc-shown" class="calc-hint" aria-live="polite"></span></p>` +
     `<section class="scroll" tabindex="0" aria-label="District table"><table class="calc-table"><thead><tr><th scope="col" aria-sort="ascending">${sort("name", "District")}</th><th scope="col">${sort("county", "County")}</th><th scope="col">${sort("ode", "2026-27 estimate")}</th><th scope="col">${sort("grant", "Your weights")}</th><th scope="col">${sort("change", "Change")}</th><th scope="col">${sort("perWeighted", "Per ADMw")}</th></tr></thead><tbody id="calc-rows">${rows}</tbody></table></section>` +
-    `<p id="calc-sum" class="calc-hint calc-note">${sumNote(tableRows)}</p>` +
+    `<p id="calc-sum" class="calc-hint calc-note">${sumNote(tableRows, base)}</p>` +
     p
       .render(
         `\\* **$0 grant.** The department's estimate counts at least as much local revenue, mostly property taxes, as each of these ${base.rows.filter((r) => r.ode <= 0).length} districts' formula amount, so the state pays them nothing ${E}. It prints their local revenue equal to the formula amount, with a negative Revenue Adjustment for the rest; only these districts have one ${E}. By our reading, that adjustment is the amount above the formula, so the calculation adds it back: one of these districts gets a grant here only once its formula amount passes its full local revenue.`,
@@ -219,22 +242,22 @@ The tables below show one district's students with extra weight, then work it th
       `## How it works
 
 - **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
-- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, never past the child count. The department prints one approved amount above 11%, the same in both years ${B}. By our reading, those students count toward a higher cap, not on top of it, so a district keeps its approved amount only where that is the larger count. The Governor's 2027-29 budget gives $27.0 million to raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, counting toward the cap adds about 970 students in 2026-27, roughly $23 million over two years at the 2026-27 amount per weighted student, close to that figure; counting on top of it would add about 4,950, roughly five times as much. House Bill 2953 (2025) as introduced would have removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
+- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, rounded to hundredths of a student as the department rounds, never past the child count. Four 2025-26 counts aren't exactly 11%: Crook County, Double O, Drewsey and South Harney ${B25}; the calculation scales them the same way. The department prints one approved amount above 11%, the same in both years ${B}. By our reading, those students count toward a higher cap, not on top of it, so a district keeps its approved amount only where that is the larger count. The Governor's 2027-29 budget gives $27.0 million to raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, counting toward the cap adds about ${Math.round(toward).toLocaleString("en-US")} students in 2026-27, about $${(capCost(toward, base.ratio) / 1e6).toFixed(1)} million over two years at the 2026-27 amount per weighted student, close to that figure; counting on top of it would add about ${Math.round(onTop).toLocaleString("en-US")}. House Bill 2953 (2025) as introduced would have removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
 - **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight, and any special education students a higher cap counts, to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
-- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
+- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed General Purpose Grant and grant to within $1, and each district's student counts give back its printed ADMw in both years; the site's build fails if they don't.
 - **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
 - **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}); each district's locale: [\`${IDS}\`](${BLOB}${IDS}).
 `,
       "tools/formula-calculator",
     ) +
-    `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "check" || k === "transportation" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
-  const DOCK = [...FIELDS.map(([k, label]) => [k, label]), ["small", "Small school corrections"]];
-  const dockField = ([k, label]) =>
-    `<p class="calc-dock-f"><label for="d-${k}">${label}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
+  const DOCK = [...FIELDS.map(([k]) => k), "small"];
+  const dockField = (k) =>
+    `<p class="calc-dock-f"><label for="d-${k}">${LABELS[k]}</label><input id="d-${k}" data-k="${k}" type="number" min="${k === "small" ? 0.5 : 0}" max="${k === "small" ? 2 : 3}" step="${k === "small" ? 0.1 : 0.05}" value="${model.weights[k]}" inputmode="decimal"></p>`;
   const capDock = `<p class="calc-dock-f"><label for="d-cap">Special education cap</label><select id="d-cap" data-k="cap">${capOptions}</select></p>`;
   const dock = dockField(DOCK[0]) + capDock + DOCK.slice(1).map(dockField).join("");
   Object.assign(p, {

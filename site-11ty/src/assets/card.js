@@ -1,4 +1,6 @@
-// pattern: mixed (needs refactoring): show(), place(), the print block
+// pattern: imperative shell
+import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js";
+
 // One preview card for every [data-card] element: hover or focus shows it with a mouse,
 // the first tap shows it on touch screens (the card's Open link or a second tap follows the link).
 {
@@ -19,56 +21,52 @@
     Object.assign(document.createElement("span"), { className: "vh", textContent: " (opens in a new tab)" });
   let timer = null;
 
+  const el_ = (tag, props, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids);
+    return e;
+  };
+  const ext = (href, ...kids) => el_("a", { href, target: "_blank", rel: "noopener" }, ...kids, newTab());
+  const parts = (ps) => ps.map((p) => (p.url ? ext(p.url, p.text) : p.text));
+
   function show(el) {
     const c = data[el.dataset.card];
     if (!c) return;
     clearTimeout(timer);
     owner = el;
-    $("card-kind").textContent = c.kind;
-    $("card-icon").setAttribute("href", `#i-${c.icon || "doc"}`);
-    $("card-title").textContent = c.title;
-    $("card-title").hidden = !c.title;
-    const el_ = (tag, props, ...kids) => {
-      const e = Object.assign(document.createElement(tag), props);
-      e.append(...kids);
-      return e;
-    };
-    const ext = (href, ...kids) => el_("a", { href, target: "_blank", rel: "noopener" }, ...kids, newTab());
-    // Several pages of one document: one link per page
-    const pageLinks = (pages) =>
-      el_(
-        "p",
-        { className: "card-pages" },
-        ...pages.flatMap((p, i) => [i ? ", " : "Open ", ext(p.url, `page ${p.page}`)]),
-      );
-    // A chip for several sources: each one listed, with its own link
-    const items = (c.items || []).map((it) =>
-      el_(
-        "div",
-        { className: "card-item" },
-        el_("p", { className: "card-item-title" }, it.url ? ext(it.url, it.title) : it.title),
-        ...it.lines.filter(Boolean).map((l) => el_("p", { textContent: l })),
-        ...(it.pages ? [pageLinks(it.pages)] : []),
+    const v = cardView(c, el);
+    $("card-kind").textContent = v.kind;
+    $("card-icon").setAttribute("href", `#i-${v.icon}`);
+    $("card-title").textContent = v.title;
+    $("card-title").hidden = !v.title;
+    $("card-lines").replaceChildren(
+      ...v.blocks.map((b) =>
+        b.item
+          ? el_(
+              "div",
+              { className: "card-item" },
+              el_("p", { className: "card-item-title" }, b.item.url ? ext(b.item.url, b.item.title) : b.item.title),
+              ...b.item.lines.map((l) => el_("p", { textContent: l })),
+              ...(b.item.pages ? [el_("p", { className: "card-pages" }, ...parts(b.item.pages))] : []),
+            )
+          : b.pages
+            ? el_("p", { className: "card-pages" }, ...parts(b.pages))
+            : el_("p", { textContent: b.text }),
       ),
     );
-    $("card-lines").replaceChildren(
-      ...c.lines.map((l) => el_("p", { textContent: l })),
-      ...(c.pages ? [pageLinks(c.pages)] : []),
-      ...items,
-    );
     const open = $("card-open");
-    open.hidden = !c.url;
-    if (c.url) {
-      open.href = !c.external && el.tagName === "A" ? el.href : c.url; // the link's own href, already right for this page
-      open.replaceChildren(c.external ? "Open document" : "Open page", ...(c.external ? [newTab()] : []));
-      open.target = c.external ? "_blank" : "";
-      open.rel = c.external ? "noopener" : "";
+    open.hidden = !v.open;
+    if (v.open) {
+      open.href = v.open.href;
+      open.replaceChildren(v.open.label, ...(v.open.external ? [newTab()] : []));
+      open.target = v.open.external ? "_blank" : "";
+      open.rel = v.open.external ? "noopener" : "";
     }
     const also = $("card-also");
-    also.hidden = !c.also;
-    if (c.also) {
-      also.href = c.also.url;
-      also.replaceChildren(c.also.label, newTab());
+    also.hidden = !v.also;
+    if (v.also) {
+      also.href = v.also.url;
+      also.replaceChildren(v.also.label, newTab());
       also.target = "_blank";
       also.rel = "noopener";
     }
@@ -79,19 +77,16 @@
   }
 
   function place(el) {
-    if (touch.matches || innerWidth < 600) {
-      card.classList.add("sheet");
-      card.style.left = card.style.top = "";
-      return;
-    }
-    card.classList.remove("sheet");
-    const r = el.getBoundingClientRect();
-    const w = card.offsetWidth,
-      h = card.offsetHeight;
-    const left = Math.max(8, Math.min(r.left, innerWidth - w - 8));
-    const below = r.bottom + 8 + h < innerHeight;
-    card.style.left = `${left + scrollX}px`;
-    card.style.top = `${(below ? r.bottom + 8 : r.top - h - 8) + scrollY}px`;
+    card.classList.remove("sheet"); // measured at its floating size
+    const at = cardPosition(
+      el.getBoundingClientRect(),
+      { width: card.offsetWidth, height: card.offsetHeight },
+      { width: innerWidth, height: innerHeight, scrollX, scrollY },
+      touch.matches,
+    );
+    card.classList.toggle("sheet", !at);
+    card.style.left = at ? `${at.left}px` : "";
+    card.style.top = at ? `${at.top}px` : "";
   }
 
   function hide(now) {
@@ -161,26 +156,20 @@
 // Print: number the citation chips and list their sources at the end, since chips are icons a reader can't open on paper
 {
   const data = JSON.parse(document.getElementById("cards").textContent);
-  const nums = new Map();
-  const list = [];
-  for (const el of document.querySelectorAll("main .cite")) {
-    const c = data[el.dataset.card];
-    if (!c) continue;
-    if (!nums.has(c)) nums.set(c, list.push(c));
-    el.append(Object.assign(document.createElement("span"), { className: "cite-num", textContent: nums.get(c) }));
-  }
+  const chips = [...document.querySelectorAll("main .cite")];
+  const { nums, list } = numberCards(
+    chips.map((el) => el.dataset.card),
+    data,
+  );
+  chips.forEach((el, i) => {
+    if (nums[i])
+      el.append(Object.assign(document.createElement("span"), { className: "cite-num", textContent: nums[i] }));
+  });
   const entry = (li, c) => {
-    li.append(Object.assign(document.createElement("strong"), { textContent: c.title || c.kind }));
-    const line = c.lines?.find(Boolean);
-    if (line) li.append(` · ${line}`);
-    const url = c.url || c.pages?.[0]?.url;
-    if (url)
-      li.append(
-        Object.assign(document.createElement("span"), {
-          className: "u",
-          textContent: new URL(url, location.href).href,
-        }),
-      );
+    const e = printEntry(c, location.href);
+    li.append(Object.assign(document.createElement("strong"), { textContent: e.title }));
+    if (e.line) li.append(` · ${e.line}`);
+    if (e.url) li.append(Object.assign(document.createElement("span"), { className: "u", textContent: e.url }));
   };
   if (list.length) {
     const ol = document.createElement("ol");

@@ -1,0 +1,114 @@
+{
+  "id": "sia-spending-by-category",
+  "kind": "line",
+  "title": "From 2021-22 to 2024-25, Student Investment Account spending rose most on well-rounded education and less on reduced class size than on health and safety",
+  "description": "Line chart: Student Investment Account spending by school year, 2021-22 to 2024-25, in its three largest categories and all others.",
+  "unit": "$",
+  "subtitle": "Dollars spent each school year, as reported by districts and other grant recipients; not adjusted for inflation. All other categories: more instructional time, community engagement, administration and uncategorized, each listed in the table under the chart.",
+  "x_label": "School year",
+  "x": [
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25"
+  ],
+  "series": [
+    {
+      "label": "Health and safety",
+      "column": "health_safety",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Well-rounded education",
+      "column": "well_rounded",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Reduced class size",
+      "column": "reduced_class_size",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "All other categories",
+      "column": "value",
+      "points": [
+        "derived/sia/other_categories_2021_22",
+        "derived/sia/other_categories_2022_23",
+        "derived/sia/other_categories_2023_24",
+        "derived/sia/other_categories_2024_25"
+      ]
+    }
+  ],
+  "table_columns": [
+    {
+      "label": "More instructional time",
+      "column": "instructional_time",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Community engagement",
+      "column": "community_engagement",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Administration",
+      "column": "administration",
+      "points": [
+        "data/sia_spending/sia-2021-22",
+        "data/sia_spending/sia-2022-23",
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ]
+    },
+    {
+      "label": "Uncategorized",
+      "column": "uncategorized",
+      "points": [
+        null,
+        null,
+        "data/sia_spending/sia-2023-24",
+        "data/sia_spending/sia-2024-25"
+      ],
+      "gap": "the 2021-22 and 2022-23 charts of spending by category have no uncategorized spending [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]."
+    }
+  ],
+  "table_group": "Parts of All other categories",
+  "markers": [
+    {
+      "x": "2023-24",
+      "label": "Uncategorized spending added",
+      "note": "The department's chart of spending by category includes uncategorized spending from 2023-24 [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19]; the 2021-22 and 2022-23 charts have no such category [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.17] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.23]. It is part of the \"All other categories\" line."
+    }
+  ],
+  "notes": [
+    "School districts and other grant recipients reported this spending to the Oregon Department of Education in the department's six categories: the law's four allowed uses (health and safety, well-rounded education, reduced class size and more instructional time) [SRC:legislature/ors/ors327.html] plus community engagement and administration [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23]. Each year's figures are as the department extracted them for that year's report [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16] [SRC:ode/sia/2024-01_sia-legislative-report.pdf p.22] [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].",
+    "\"All other categories\" is our sum of more instructional time, community engagement, administration and, in 2023-24 and 2024-25, spending the department could not categorize [DER:sia/other_categories_2024_25] [SRC:ode/sia/2025-01_sia-legislative-report.pdf p.19] [SRC:ode/sia/2026-01_sia-legislative-report.pdf p.23].",
+    "From 2021-22 to 2024-25, yearly spending rose {derived/sia/health_safety_growth_2021_22_to_2024_25} on health and safety, {derived/sia/well_rounded_growth_2021_22_to_2024_25} on well-rounded education and {derived/sia/reduced_class_size_growth_2021_22_to_2024_25} on reduced class size, against {derived/sia/spent_growth_2021_22_to_2024_25} for all spending [DER:sia/health_safety_growth_2021_22_to_2024_25] [DER:sia/well_rounded_growth_2021_22_to_2024_25] [DER:sia/reduced_class_size_growth_2021_22_to_2024_25] [DER:sia/spent_growth_2021_22_to_2024_25].",
+    "The chart starts in 2021-22: for 2020-21, the account's first year, the department gives only the three largest categories and the rest as a range [SRC:ode/sia/2022-01_sia-legislative-report.pdf p.13]. The 2021-22 figures were extracted when 249 of 262 grantees had reported [SRC:ode/sia/2023-01_sia-legislative-report.pdf p.16]."
+  ]
+}

@@ -35,6 +35,8 @@ counselors (source below).
 
 <!-- site: visual sia-spending-2024-25 -->
 
+<!-- site: visual sia-spending-by-category -->
+
 ### What the results can and can't show
 
 The archive can say less about results than about spending, for three reasons:

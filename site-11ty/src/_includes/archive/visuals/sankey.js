@@ -4,8 +4,9 @@
 
 import { esc } from "../../../assets/html.js";
 import { thousands } from "../format.js";
-import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
+import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
+// shortcut: amounts are $M only (another unit stops the build), until a sankey needs another unit
 // $1 billion and up in billions ($9.9 billion), the rest in millions to one decimal at most ($43.6 million)
 // The text version keeps one decimal of millions, as the budget tables print them
 const tableAmount = (n) => `$${thousands(n.toFixed(1))} million`;
@@ -27,7 +28,7 @@ export function sankeyHtml(ctx, v, here) {
     const r = rowOf(ctx, v, l.ref);
     if (r.unit !== "$M")
       throw new Error(`analysis/visuals/${v.id}.json: ${l.ref} is in ${r.unit}, but a sankey draws $M only`);
-    return { ...l, n: Number(r.value), half: 0.5 / 10 ** (String(r.value).split(".")[1] || "").length };
+    return { ...l, n: Number(r.value), half: halfUnit(r.value) };
   });
   const cols = Math.max(...v.nodes.map((x) => x.col)) + 1;
   const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
@@ -111,14 +112,14 @@ export function sankeyHtml(ctx, v, here) {
     );
   });
   const table =
-    `<table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Amount</th></tr></thead><tbody>` +
+    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Amount</th></tr></thead><tbody>` +
     links
       .map(
         (l) =>
           `<tr><th scope="row">${esc(byId[l.from].label)}</th><td class="sk-to">${esc(byId[l.to].label)}</td><td>${esc(tableAmount(l.n))}</td></tr>`,
       )
       .join("") +
-    `</tbody></table>`;
+    `</tbody></table></section>`;
   const notes = (v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t))));
   return (
     (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +

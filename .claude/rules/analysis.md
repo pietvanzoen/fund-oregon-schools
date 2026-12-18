@@ -87,10 +87,10 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
      charts, so a shared part style never implies they're the same money. Why: `adr/20261204-0600-stacked-bar-parts.md`.
      A trend over time is a line chart (`kind: line`): `x` labels (at least 3), an `x_label`, and one to four `series`,
      each a `label` (at most 24 characters, shown at the line's end) and one `points` entry per x label, a row or `null`
-     where the source has no usable figure; a series with a `null` needs a cited `gap` note. The axis starts at $0. An optional
+     where the source has no usable figure; a series with a `null` needs a cited `gap` note. An optional `table_columns` list (at most four, each shaped like a series) adds columns to the text version's table without drawing them, for the parts of a line that sums several rows; an optional `table_group` (at most 40 characters) heads them. The axis starts at $0. An optional
      `markers` list (at most three) marks dated events: each an `x` label, a `label` of at most 28 characters and a cited
      `note`; the site draws a dashed line there and lists the markers in the text version. Under
-     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`, `adr/20261206-2223-line-chart-event-markers.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
+     it, a table of every value is the text version, then the gap notes and chart notes. Why: `adr/20261205-1430-line-charts.md`, `adr/20261206-2223-line-chart-event-markers.md`, `adr/20261217-1818-line-chart-table-columns.md`. A worked example is `kind: steps`: numbered steps, each an equation, the example's calculation table (one labelled operation per row, `result` and `final` rows in bold, `pending` with why a figure is missing) and cited notes, plus an optional reference `table` collapsed under the steps; figures are `{data/...}` refs in the row's own `unit`, with `|<spec>` for display (`|4` decimals, `|M2` millions, `|#` no unit), and labels and cells type no digits. Why: `adr/20261205-0547-worked-example-steps-from-data-rows.md`.
      A rule's conditions are `kind: conditions`: `groups` in file order, joined by "and", each `mode: all` ("All of these")
      or `mode: any` ("At least one of these", at least 2 boxes, joined by "or"); a box has a `label` and a `cite` or
      `open`, and may hold `items` (at least 2, each a `label` and a `cite` or `open`, shown as "One of:"), a cited `note` (one line under the card's label and items), an `icon` from `icons.js` and `seats` (a
@@ -140,9 +140,13 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
     reported as "verify after fetch", not guessed. The session verifies each finding against the source before fixing
     it, and the PR description says what the fact-check found and what changed.
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
-    row (cited, like everything else). Acronyms get a short plain-text `tooltip`, shown in a preview card on the
-    first use on each page of the acronym or its full name, which links to the term's page (a term of art gets the same, its card
-    showing its tooltip or the start of its definition); every row gets its own page under Glossary, and every page that uses it lists it
+    row (cited, like everything else). Every row gets a short plain-text `tooltip` that says what it is, drawn from its
+    definition (a short form's, like GRB, from its full-name row), without opening with the term or full name its card and list title already show ("The student count the
+    formula is built on", not "ADM: average daily membership, …"; short enough that "Full name (ACRONYM): " and it fit the 160-character search snippet; `check_citations.py`
+    enforces all three). It's the line under the
+    term on the Glossary page and in its preview card, shown on the
+    first use on each page of the acronym or its full name (a term of art matched in any case), which links to the term's page;
+    every row gets its own page under Glossary, and every page that uses it lists it
     under "Terms on this page". A word this site gives its own meaning (baseline, benchmark, proposal) is `kind: label`:
     listed and linked from "Terms on this page", but not linked in running text. Don't use one abbreviation for two things: OEA is the
     Office of Economic Analysis, so write out "Oregon Education Association".

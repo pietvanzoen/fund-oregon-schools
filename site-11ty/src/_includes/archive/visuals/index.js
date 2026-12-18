@@ -31,7 +31,7 @@ export const visualTags = (ctx, v) => [
         [...(b.ref ? [b] : []), ...(b.parts || [])].map((x) => rowOf(ctx, v, x.ref, x.column ?? b.column).cite),
       ),
       ...(v.bars || []).map((b) => b.note || ""),
-      ...(v.series || []).flatMap((x) => [
+      ...[...(v.series || []), ...(v.table_columns || [])].flatMap((x) => [
         ...lineRows(ctx, v, x)
           .filter(Boolean)
           .map((r) => r.cite),

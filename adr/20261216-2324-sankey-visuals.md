@@ -1,6 +1,6 @@
 # Money between budget accounts is a sankey (cash flow) diagram drawn with our own SVG
 
-Status: accepted (2026-12-16, PR #463)
+Status: accepted (2026-12-16, PR #463) Its table scrolls in a focusable region: [20261217-1818-line-chart-table-columns.md](20261217-1818-line-chart-table-columns.md).
 
 ## Context
 #416 asked how much state money moves along each path to schools. A first build put amounts on the

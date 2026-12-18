@@ -49,7 +49,7 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
    untrusted text (issue or PR titles and bodies, branch names, comments) never put straight into a `run:` script
    through `${{ }}`; third-party actions pinned; `pull_request_target` only with a reason.
 6. **Site pages.** Keyboard access, labels and names that match what's shown, live regions that don't repeat, no
-   overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci)`)
+   overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci && npx tsc -p jsconfig.json)`)
    when the change touches pages, and report what fails.
 7. **Comments and limits.** Comments say only a why, in one line; a known limit is a `shortcut:` comment.
 

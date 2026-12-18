@@ -334,6 +334,14 @@ def main():
     check_people_and_positions(errors, labels)
     check_mechanisms(topic_meta, glossary, errors)
     for n, g in enumerate(glossary_rows, 2):  # a term's Read more pages
+        tip = (g.get("tooltip") or "").strip().lower()
+        if not tip:
+            errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
+        elif any(x and re.match(rf"{re.escape(x.lower())}(?!\w)", tip) for x in (g["term"], g.get("full_name"))):
+            errors.append(f"analysis/glossary.csv:{n}: tooltip repeats the term or full name its title shows (rule 11)")
+        name = f"{g['full_name']} ({g['term']})" if g.get("kind") == "acronym" and g.get("full_name") else g["term"]
+        if len(name) + len(tip) + 3 > DESC_MAX:  # the search snippet is "<name>: <tooltip>." (STYLE.md)
+            errors.append(f"analysis/glossary.csv:{n}: tooltip too long for its search snippet ({DESC_MAX} characters)")
         for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
             if t not in topic_meta:
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")
@@ -785,23 +793,37 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                 cited.append((f"{what} {x.get('label')!r}", x.get("cite", "")))
     elif v.get("kind") == "line":  # adr/20261205-1430-line-charts.md
         x, series = v.get("x") or [], v.get("series") or []
-        if not v.get("unit") or not v.get("x_label") or not all(s.get("column") or v.get("column") for s in series):
+        cols = v.get("table_columns") or []  # values listed in the text version only, not drawn (#301)
+        if (
+            not v.get("unit")
+            or not v.get("x_label")
+            or not all(s.get("column") or v.get("column") for s in series + cols)
+        ):
             errors.append(f"{rel}: a line visual needs a unit, an x_label, and a column (its own, or on each series)")
         if len(x) < 3 or len(set(x)) != len(x):
             errors.append(f"{rel}: a line visual needs at least 3 x labels, none repeated")
         if not 1 <= len(series) <= 4:
             errors.append(f"{rel}: a line chart has one to four series (more don't read at 360px)")
+        if len(cols) > 4:
+            errors.append(f"{rel}: a line chart has at most four table columns")
+        if v.get("table_group") is not None and not cols:
+            errors.append(f"{rel}: a table_group needs table_columns (it heads them)")
+        if len(str(v.get("table_group") or "")) > 40:
+            errors.append(f"{rel}: a table_group label is at most 40 characters")
         units = set()
-        for s in series:
+        for what, s in [("series", s) for s in series] + [("table column", c) for c in cols]:
             label, points = s.get("label") or "", s.get("points") or []
             if not label or len(label) > 24:
                 errors.append(
-                    f"{rel}: series {label!r} needs a label of at most 24 characters (it sits beside the line)"
+                    f"{rel}: {what} {label!r} needs a label of at most 24 characters"
+                    + (" (it sits beside the line)" if what == "series" else "")
                 )
             if len(points) != len(x):
-                errors.append(f"{rel}: series {label!r} has {len(points)} points for {len(x)} x labels")
-            if sum(p is not None for p in points) < 2:
+                errors.append(f"{rel}: {what} {label!r} has {len(points)} points for {len(x)} x labels")
+            if what == "series" and sum(p is not None for p in points) < 2:
                 errors.append(f"{rel}: series {label!r} needs at least 2 points")
+            if what != "series" and not any(points):
+                errors.append(f"{rel}: table column {label!r} needs at least 1 point")
             for p in points:
                 if p is not None:
                     value(p, "point", s.get("column"))
@@ -809,10 +831,10 @@ def check_visual(rel, name, v, data_rows, derived, check_tag, errors):
                     topic, _, did = p[len("derived/") :].partition("/")
                     units.add((derived.get(topic, {}).get(did) or {}).get("unit"))
             if None in points and not s.get("gap"):
-                errors.append(f"{rel}: series {label!r} has a gap (null point) and needs a `gap` note saying why")
+                errors.append(f"{rel}: {what} {label!r} has a gap (null point) and needs a `gap` note saying why")
             if s.get("gap"):
                 refs_in(s["gap"])
-                cited.append((f"series {label!r} gap", s["gap"]))
+                cited.append((f"{what} {label!r} gap", s["gap"]))
         if len(units) > 1:
             errors.append(
                 f"{rel}: derived points mix units ({', '.join(sorted(map(str, units)))}); one chart, one unit"

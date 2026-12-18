@@ -7,6 +7,7 @@ import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
 import { newestDate, parseGitLog } from "./data.js";
+import { todayIn } from "./format.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../..");
 
@@ -71,6 +72,6 @@ export function load() {
     timeline: read("analysis/timeline.md"),
     // Date of the last commit touching any of these files or folders, for "Last updated"
     gitDate: (files) => newestDate(log, files),
-    today: new Date().toISOString().slice(0, 10),
+    today: todayIn(new Date()),
   };
 }

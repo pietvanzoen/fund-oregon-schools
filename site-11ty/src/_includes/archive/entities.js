@@ -134,7 +134,7 @@ export function registry({ people, topics, topicFiles, guides, guideFiles, gloss
       description: data.description?.trim(),
     };
   }
-  // Each row links to its term page on first use (a term of art in any case, its card showing the start of its definition).
+  // Each row links to its term page on first use (a term of art in any case, its card showing its tooltip).
   // A label, a word this site gives its own meaning, gets no link in running text but still lists in Terms on this page.
   for (const g of glossaryAll.filter((g) => g.kind !== "label"))
     entities[`term:${g.term}`] =
