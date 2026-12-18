@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { glossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
-import { listPages } from "../src/_includes/archive/pages/lists.js";
+import { listPages, timelineMd } from "../src/_includes/archive/pages/lists.js";
 import { peoplePages } from "../src/_includes/archive/pages/people.js";
 
 const base = {
@@ -364,4 +364,16 @@ describe("home", () => {
     assert.match(hero, /class="hero has-art"/);
     assert.ok(!withGuide(START).hero.includes("has-art"));
   });
+});
+
+describe("timelineMd", () => {
+  const head = "| Date | Event | Source |\n|---|---|---|\n";
+  const text = `# T\n\n${head}| 2026-08 | A | s |\n| 2026-11-16 | B | s |\n| 2026-12-01 to 12-05 | C | s |\n\nEnd\n`;
+  it("splits rows at today, puts past rows newest first and writes AP dates", () =>
+    assert.equal(
+      timelineMd(text, "2026-12-01"),
+      `# T\n\n## Coming up\n\n${head}| Dec. 1-5, 2026 | C | s |\n\n## What's happened\n\n${head}| Nov. 16, 2026 | B | s |\n| August 2026 | A | s |\n\nEnd\n`,
+    ));
+  it("leaves out Coming up when nothing is ahead", () =>
+    assert.ok(!timelineMd(text, "2027-01-01").includes("Coming up")));
 });

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { index, newestDate, parseGitLog } from "../src/_includes/archive/data.js";
-import { registry } from "../src/_includes/archive/entities.js";
+import { orderTopics, registry } from "../src/_includes/archive/entities.js";
 
 const archive = {
   queue: [
@@ -180,4 +180,25 @@ describe("duplicate ids", () => {
     ));
   it("throws on two visuals with one id", () =>
     assert.throws(dup({ visuals: [{ id: "v" }, { id: "v" }] }), /analysis\/visuals: two files with id v/));
+});
+
+describe("orderTopics", () => {
+  // "How much": B (order 1), A (no order), then C (order 2) with its part P; "How it's shared": D
+  const e = (title, group, order = "", parent = "") => ({ title, group, order, parent });
+  const entities = {
+    "topic:a": e("A", "How much"),
+    "topic:b": e("The B", "How much", 1),
+    "topic:c": e("C", "How much", 2),
+    "topic:p": e("P", "How much", "", "topic:c"),
+    "topic:d": e("D", "How it's shared"),
+  };
+  it("lists by group, then order, then title, with each part after its parent", () => {
+    assert.deepEqual(orderTopics(entities, ["a.md", "b.md", "c.md", "p.md", "d.md"]), [
+      "topic:b",
+      "topic:c",
+      "topic:p",
+      "topic:a",
+      "topic:d",
+    ]);
+  });
 });

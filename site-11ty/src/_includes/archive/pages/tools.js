@@ -32,7 +32,7 @@ import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB, SITE } from "../../site.js";
 import { citeCard } from "../cite.js";
-import { reEscape } from "../format.js";
+import { formatAmount, reEscape } from "../format.js";
 import { Page } from "../page.js";
 
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
@@ -123,7 +123,7 @@ export function toolPages(ctx, pages) {
   // the current-law CSV, written beside the page by the build (src/files.11ty.js) so the link works without JavaScript
   const current = csvFile(model, model.weights, LAW_CAP);
   ctx.files.push({ path: `${URL_PATH}${current.name}`, text: current.text });
-  const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
+  const billions = (v) => formatAmount((v / 1e9).toFixed(2), "$B");
   const trans = sum(model.districts, (d) => d.trans);
   const students = studentCounts(model.districts, KEYS);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
