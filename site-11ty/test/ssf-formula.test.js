@@ -2,7 +2,7 @@
 // (src/_includes/formula-check.js) still checks the real data against ODE's printed grants.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { addedAdmw, calculate, districtGrant, extendedAdmw, spedCount, sum } from "../src/assets/ssf-formula.js";
+import { addedAdmw, calculate, districtGrant, extendedParts, spedCount, sum } from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
 const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0 };
@@ -161,20 +161,20 @@ describe("addedAdmw", () => {
   it("is 0 at ODE's own weights", () => assert.equal(addedAdmw(students, LAW, LAW), 0));
 });
 
-describe("extendedAdmw", () => {
+describe("extended ADMw", () => {
   // ADMw 100 this year, 110 last year; ODE prints 112 (2 from a charter school block outside the two years' ADMw)
   const district = (elThisYear, elLastYear) => d("X", 4500, 112, 100, 110, elThisYear, elLastYear, 0, 0, 0);
   it("gives back ODE's printed figure at ODE's weights", () =>
-    assert.equal(extendedAdmw(district(40, 0), LAW, LAW), 112));
+    assert.equal(extendedParts(district(40, 0), LAW, LAW).ext, 112));
   it("moves with this year when this year becomes the larger", () =>
     // 40 learners at +0.5: this year 120 beats last year's 110, so 112 + 120 - 110 = 122
-    near(extendedAdmw(district(40, 0), LAW, { ...LAW, el: 1 }), 122));
+    near(extendedParts(district(40, 0), LAW, { ...LAW, el: 1 }).ext, 122));
   it("stays with last year while last year is still the larger", () =>
     // 10 learners at +0.5: this year 105, last year 110, so 112 + 110 - 110 = 112
-    near(extendedAdmw(district(10, 0), LAW, { ...LAW, el: 1 }), 112));
+    near(extendedParts(district(10, 0), LAW, { ...LAW, el: 1 }).ext, 112));
   it("adds to last year's count when the change is in last year's students", () =>
     // 20 learners last year at +0.5: last year 120, so 112 + 120 - 110 = 122
-    near(extendedAdmw(district(0, 20), LAW, { ...LAW, el: 1 }), 122));
+    near(extendedParts(district(0, 20), LAW, { ...LAW, el: 1 }).ext, 122));
 });
 
 describe("districtGrant", () => {
@@ -222,7 +222,7 @@ describe("spedCount", () => {
     assert.equal(spedCount(2, 0.62, 0.62, 0.12), 0.68));
 });
 
-describe("extendedAdmw with a special education cap", () => {
+describe("extended ADMw with a special education cap", () => {
   // ADMw 100 this year, 110 last year, ODE prints 112. This year 40 children, 22 counted (11% of 200 ADMr);
   // last year all 20 counted
   const district = {
@@ -230,13 +230,13 @@ describe("extendedAdmw with a special education cap", () => {
     counts: { cur: { ...zero, sped: 22 }, prior: { ...zero, sped: 20 } },
     iep: { cur: { child: 40, capped: 22 }, prior: { child: 20, capped: 20 } },
   };
-  it("gives back ODE's printed figure at 11%", () => assert.equal(extendedAdmw(district, LAW, LAW, 0.11), 112));
+  it("gives back ODE's printed figure at 11%", () => assert.equal(extendedParts(district, LAW, LAW, 0.11).ext, 112));
   it("adds the students a higher cap counts", () =>
     // 20% of 200 is 40: 18 more this year, 118 beats last year's 110, so 112 + 118 - 110 = 120
-    near(extendedAdmw(district, LAW, LAW, 0.2), 120));
+    near(extendedParts(district, LAW, LAW, 0.2).ext, 120));
   it("weighs them at the special education weight you set", () =>
     // 40 x 0.5 = 20 in place of 22 x 1: this year 98, last year 20 x 0.5 less, 100, so 112 + 100 - 110 = 102
-    near(extendedAdmw(district, LAW, { ...LAW, sped: 0.5 }, 0.2), 102));
+    near(extendedParts(district, LAW, { ...LAW, sped: 0.5 }, 0.2).ext, 102));
 });
 
 describe("calculate with a special education cap", () => {
@@ -266,5 +266,40 @@ describe("calculate with a special education cap", () => {
     near(run.rows[0].grant, 104306.22);
     near(run.rows[1].grant, 95693.78);
     near(run.holdHarmless, 4306.22);
+  });
+});
+
+describe("extendedParts", () => {
+  // the steps extendedParts().ext works through, one per year: special education counted, ADMw added, each year's new ADMw
+  const district = (elThisYear, elLastYear) => d("X", 4500, 112, 100, 110, elThisYear, elLastYear, 0, 0, 0);
+  it("gives each year's added ADMw and new ADMw, and the same extended ADMw", () => {
+    // 40 learners this year at +0.5: 20 added, 100 + 20 = 120; none last year: 110. 112 + 120 - 110 = 122
+    const p = extendedParts(district(40, 0), LAW, { ...LAW, el: 1 });
+    near(p.added.cur, 20);
+    near(p.added.prior, 0);
+    near(p.admwNew.cur, 120);
+    near(p.admwNew.prior, 110);
+    near(p.ext, 122);
+    assert.equal(p.ext, extendedParts(district(40, 0), LAW, { ...LAW, el: 1 }).ext);
+  });
+  it("counts special education at the cap, by year", () => {
+    // this year 40 children, 22 counted (11% of 200); last year 20 of 20. At 20%: 40 this year (18 added), 20 last year
+    const x = {
+      ...district(0, 0),
+      counts: { cur: { ...zero, sped: 22 }, prior: { ...zero, sped: 20 } },
+      iep: { cur: { child: 40, capped: 22 }, prior: { child: 20, capped: 20 } },
+    };
+    const p = extendedParts(x, LAW, LAW, 0.2);
+    assert.deepEqual(p.spedCounted, { cur: 40, prior: 20 });
+    near(p.added.cur, 18);
+    near(p.added.prior, 0);
+    near(p.admwNew.cur, 118);
+    near(p.ext, 120);
+  });
+  it("is on every row calculate() returns", () => {
+    const run = calculate({ pot: 1000, ratio: 1, weights: LAW, districts: [district(40, 0)] }, { ...LAW, el: 1 });
+    near(run.rows[0].added.cur, 20);
+    near(run.rows[0].admwNew.cur, 120);
+    assert.deepEqual(run.rows[0].spedCounted, { cur: 0, prior: 0 });
   });
 });

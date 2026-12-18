@@ -1,6 +1,8 @@
 // pattern: imperative shell
 // The formula calculator page (#358): reads the page, runs ssf-formula.js, calculator-results.js and
 // calculator-view.js, and writes the results back.
+
+import { csvFile } from "./calculator-csv.js";
 import {
   capValue,
   groups,
@@ -138,7 +140,7 @@ function update(shout = false) {
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;
   $("calc-chips-hint").hidden = !(s.up + s.down);
-  last = { r, s };
+  last = { r, s, weights, cap };
   drawChart();
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
@@ -160,6 +162,8 @@ function update(shout = false) {
       r.ratio,
       law.rows.find((x) => x.id === id),
       law.ratio,
+      model.docs,
+      model.ratio,
     ),
   );
   const query = $("calc-filter").value;
@@ -170,6 +174,18 @@ function update(shout = false) {
   $("calc-sum").textContent = sumNote(all, r);
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
+
+// the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
+$("calc-csv").addEventListener("click", () => {
+  const { weights, cap } = last;
+  const { name, text } = csvFile(model, weights, cap);
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  clearTimeout(said); // a pending summary would replace the status
+  $("calc-say").textContent = `Downloaded ${name}, ${model.districts.length + 1} rows.`;
+});
 
 for (const b of heads)
   b.addEventListener("click", () => {

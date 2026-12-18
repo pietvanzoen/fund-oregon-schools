@@ -125,42 +125,133 @@ export function rowHtml(x) {
 }
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+// a signed count of weighted students: "+ 20.4000", "− 40.0000", and "0.0000" for none
+const n4signed = (v) => (Math.round(Math.abs(v) * 1e4) === 0 ? n4(0) : `${v > 0 ? "+" : "−"} ${n4(v)}`);
 const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+// The department's figure for a step and the page it prints it on, as the Department column shows it: the figure, then
+// a link to the document's page (no link if the page's documents aren't given)
+const DOC_NAMES = { est: "2026-27 estimates", cur: "2026-27 ADMw breakout", prior: "2025-26 ADMw breakout" };
+/** @param {District} d @param {Record<string, string> | undefined} docs @param {"est" | "cur" | "prior"} doc @param {string} figure */
+const printed = (d, docs, doc, figure) => {
+  if (!docs || !d.pages) return figure;
+  const page = d.pages[doc];
+  return `${figure}<a class="calc-src" href="${esc(docs[doc])}#page=${page}" aria-label="p.${page}, ${DOC_NAMES[doc]}">p.${page}</a>`;
+};
+const n2 = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 // "The math"'s live worked example: one district (d, from the page's model), its calculate() row at your weights (x,
-// at ratio) and at current law (law, at lawRatio), side by side
-/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio */
-export function workedExample(d, x, ratio, law, lawRatio) {
+// at ratio) and at current law (law, at lawRatio), side by side, and the department's printed figure (docs: the
+// source documents' addresses; deptRatio: the department's printed funding ratio, current law's when not given). Each step names its column in the calculation's CSV (calculator-csv.js).
+/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio @param {Record<string, string>} [docs] @param {number} [deptRatio] */
+export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawRatio) {
   const local = localBeforeCap(d);
-  const grant = { label: "State School Fund grant", law: usd(law.grant), value: usd(x.grant), total: true };
-  if (uncappedGrant(d, x.gpg) < 0) grant.note = "The grant is never less than $0.";
-  const less = { label: "Less its local revenue", law: `− ${usd(local)}`, value: `− ${usd(local)}` };
+  const dept = (/** @type {"est" | "cur" | "prior"} */ doc, /** @type {string} */ figure) =>
+    printed(d, docs, doc, figure);
+  const year = { cur: "2026-27", prior: "2025-26" };
+  /** @type {("cur" | "prior")[]} */
+  const years = ["cur", "prior"];
+  const grant = {
+    name: "grant",
+    label: "State School Fund grant",
+    law: usd(law.grant),
+    value: usd(x.grant),
+    dept: dept("est", cents(d.ssf)),
+    total: true,
+  };
+  if (uncappedGrant(d, x.gpg) < 0) {
+    grant.note = "The grant is never less than $0.";
+    grant.name = "grant_before_floor, then grant";
+  }
+  const less = {
+    name: "local_before_cap",
+    label: "Less its local revenue",
+    law: `− ${usd(local)}`,
+    value: `− ${usd(local)}`,
+    dept: dept("est", `− ${cents(d.local)}`),
+  };
   if ((d.adj ?? 0) < 0) {
     less.label = "Less its local revenue, before the department's cap";
     less.note = '<a href="#calc-zero">See the note under the table</a>.';
   }
   return [
-    { label: "Extended ADMw", law: n4(law.admw), value: n4(x.admw), total: true },
+    ...years.map((y) => ({
+      name: `sped_counted_${y}`,
+      label: `Special education students counted, ${year[y]}`,
+      note: "The department's count, or more where a higher cap counts more",
+      law: n2(law.spedCounted[y]),
+      value: n2(x.spedCounted[y]),
+      dept: dept(y, n2(d.counts[y].sped)),
+    })),
+    ...years.map((y) => ({
+      name: `added_${y}`,
+      label: `Weighted students added, ${year[y]}`,
+      note: "Each group's students times its change in weight",
+      law: n4signed(law.added[y]),
+      value: n4signed(x.added[y]),
+      dept: "",
+    })),
+    ...years.map((y) => ({
+      name: `admw_${y}_new`,
+      label: `ADMw, ${year[y]}`,
+      note:
+        y === "prior"
+          ? "The data file adds the department's rounded blocks, so it can be 0.01 off the printed total."
+          : undefined,
+      law: n4(law.admwNew[y]),
+      value: n4(x.admwNew[y]),
+      dept: dept(y, n2(d[y])),
+    })),
     {
+      name: "ext_new",
+      label: "Extended ADMw",
+      law: n4(law.admw),
+      value: n4(x.admw),
+      dept: dept("est", n4(d.ext)),
+      total: true,
+    },
+    {
+      name: "target",
       label: "Times its amount per ADMw",
       note: "$4,500, adjusted for teacher experience",
       law: `× ${cents(d.target)}`,
       value: `× ${cents(d.target)}`,
+      dept: dept("est", `× ${cents(d.target)}`),
     },
-    { label: "Times the funding ratio", law: `× ${lawRatio.toFixed(9)}`, value: `× ${ratio.toFixed(9)}` },
-    { label: "General Purpose Grant", law: usd(law.gpg), value: usd(x.gpg), total: true },
-    { label: "Plus its transportation grant", law: `+ ${usd(d.trans)}`, value: `+ ${usd(d.trans)}` },
+    {
+      name: "ratio",
+      label: "Times the funding ratio",
+      law: `× ${lawRatio.toFixed(9)}`,
+      value: `× ${ratio.toFixed(9)}`,
+      dept: dept("est", `× ${deptRatio.toFixed(9)}`),
+    },
+    {
+      name: "gpg",
+      label: "General Purpose Grant",
+      law: usd(law.gpg),
+      value: usd(x.gpg),
+      dept: dept("est", cents(d.gpg)),
+      total: true,
+    },
+    {
+      name: "transportation",
+      label: "Plus its transportation grant",
+      law: `+ ${usd(d.trans)}`,
+      value: `+ ${usd(d.trans)}`,
+      dept: dept("est", `+ ${cents(d.trans)}`),
+    },
     less,
     grant,
-    { label: "Change", law: "", value: signed(x.change), tone: tone(x.change), total: true },
+    { name: "change", label: "Change", law: "", value: signed(x.change), dept: "", tone: tone(x.change), total: true },
   ];
 }
 
+// the roles keep the table's meaning where the phone layout stops it displaying as one (site.css)
 export const exampleHtml = (steps) =>
   steps
     .map(
       (x) =>
-        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td>${x.law}</td><td${x.tone || ""}>${x.value}</td></tr>`,
+        `<tr role="row"${x.total ? ' class="calc-total"' : ""}><th scope="row" role="rowheader">${esc(x.label)}${x.name ? `<span class="calc-hint"><code>${esc(x.name)}</code></span>` : ""}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td role="cell">${x.law}</td><td role="cell"${x.tone || ""}>${x.value}</td><td role="cell" class="calc-dept">${x.dept ?? ""}</td></tr>`,
     )
     .join("");
 

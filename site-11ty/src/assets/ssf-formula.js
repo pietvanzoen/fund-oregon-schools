@@ -19,6 +19,9 @@ export const BASE_TARGET = 4500;
  * @property {Record<string, number>} weights ODE's extra weights, by KEYS
  * @property {number} [transportation] the transportation grants' statewide total (build check only)
  * @property {District[]} districts
+ * @property {{est: string, cur: string, prior: string}} [docs] the address of each source document (the CSV and the worked example's links)
+ * @property {string} [date] the estimates' date, as YYYY-MM-DD (the CSV)
+ * @property {string} [url] the calculator page's address (the CSV)
  */
 /**
  * One district as ODE printed it.
@@ -34,6 +37,9 @@ export const BASE_TARGET = 4500;
  * @property {number} local local revenue as printed (capped at formula revenue for a $0-grant district)
  * @property {number} [adj] Revenue Adjustment: negative only where ODE capped local revenue
  * @property {number} ssf ODE's State School Fund grant
+ * @property {number} gpg ODE's General Purpose Grant
+ * @property {{est: number, cur: number, prior: number}} pages the page each source document prints it on: the
+ *   estimates, the 2026-27 ADMw breakout and the 2025-26 one
  * @property {number} admr resident students (ADMr), 2026-27
  * @property {number} locale NCES locale code
  * @property {{cur: Record<string, number>, prior: Record<string, number>}} counts students per weight, each year
@@ -45,7 +51,6 @@ export const BASE_TARGET = 4500;
  * @typedef {object} Check
  * @property {{cur: number, prior: number}} admr resident students, each year
  * @property {{cur: number, prior: number}} postgrad post-graduate scholars, each year
- * @property {number} gpg ODE's General Purpose Grant
  */
 /**
  * One district's result at the weights tried (districtGrant()).
@@ -62,6 +67,9 @@ export const BASE_TARGET = 4500;
  * @property {number} ext ODE's extended ADMw
  * @property {number} odeTotal ODE's grant plus local revenue before the cap
  * @property {number} total the new grant plus local revenue before the cap
+ * @property {Parts["spedCounted"]} spedCounted
+ * @property {Parts["added"]} added
+ * @property {Parts["admwNew"]} admwNew
  */
 
 // The cap on special education students the formula weights: 11% of a district's ADMr (ORS 327.013)
@@ -97,12 +105,28 @@ export function addedAdmw(students, odeWeights, newWeights, sped = students.sped
 // Extended ADMw = the larger of this year's ADMw and last year's.
 // It starts from ODE's printed figure and adds only the change, so ODE's own weights give it back exactly (ODE's
 // figure also holds charter school blocks the two years' ADMw leave out).
-/** @param {District} district @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [cap] */
-export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
-  const added = (y) => addedAdmw(district.counts[y], odeWeights, newWeights, countedSped(district, y, cap));
-  const admwThisYear = district.cur + added("cur");
-  const admwLastYear = district.prior + added("prior");
-  return district.ext + Math.max(admwThisYear, admwLastYear) - Math.max(district.cur, district.prior);
+// The parts, each by year ("cur", "prior"): the special education students counted, the ADMw added, the new ADMw
+/**
+ * @typedef {object} Parts
+ * @property {{cur: number, prior: number}} spedCounted special education students counted at the cap
+ * @property {{cur: number, prior: number}} added weighted students added by the new weights and cap
+ * @property {{cur: number, prior: number}} admwNew ODE's ADMw plus those added
+ * @property {number} ext extended ADMw at the weights tried
+ */
+/** @param {District} district @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [cap] @returns {Parts} */
+export function extendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
+  const year = (y) => {
+    const spedCounted = countedSped(district, y, cap);
+    const added = addedAdmw(district.counts[y], odeWeights, newWeights, spedCounted);
+    return { spedCounted, added, admwNew: district[y] + added };
+  };
+  const [cur, prior] = [year("cur"), year("prior")];
+  return {
+    spedCounted: { cur: cur.spedCounted, prior: prior.spedCounted },
+    added: { cur: cur.added, prior: prior.added },
+    admwNew: { cur: cur.admwNew, prior: prior.admwNew },
+    ext: district.ext + Math.max(cur.admwNew, prior.admwNew) - Math.max(district.cur, district.prior),
+  };
 }
 
 // One district at the new funding ratio:
@@ -117,7 +141,7 @@ export const localBeforeCap = (district) => district.local - (district.adj ?? 0)
 export const uncappedGrant = (district, generalPurposeGrant) =>
   generalPurposeGrant + district.trans - localBeforeCap(district);
 
-/** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Row} */
+/** @param {District} district @param {number} extAdmw @param {number} fundingRatio @returns {Omit<Row, "spedCounted" | "added" | "admwNew">} */
 export function districtGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
   const localRevenue = localBeforeCap(district);
@@ -157,11 +181,15 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
   const outside = forGeneralPurpose / odeRatio - sum(districts, (d) => d.target * d.ext);
 
   // Funding ratio = money for General Purpose Grants ÷ every weighted student at its target per ADMw
-  const extAdmw = districts.map((d) => extendedAdmw(d, odeWeights, newWeights, cap));
+  const parts = districts.map((d) => extendedParts(d, odeWeights, newWeights, cap));
+  const extAdmw = parts.map((p) => p.ext);
   const weighted = sum(districts, (d, i) => d.target * extAdmw[i]) + outside;
   const fundingRatio = forGeneralPurpose / weighted;
 
-  const rows = districts.map((d, i) => districtGrant(d, extAdmw[i], fundingRatio));
+  const rows = districts.map((d, i) => {
+    const { spedCounted, added, admwNew } = parts[i];
+    return { ...districtGrant(d, extAdmw[i], fundingRatio), spedCounted, added, admwNew };
+  });
 
   // Formula revenue = General Purpose Grants + transportation grants
   const formulaRevenue = sum(rows, (x, i) => x.gpg + districts[i].trans);
