@@ -131,7 +131,7 @@ ${mdTable(
       who
         .map((w) => `<li><button type="button" data-person="${esc(w)}" aria-pressed="false">${esc(w)}</button></li>`)
         .join("") +
-      `</ul></div>` +
+      `</ul><p class="list-filter-n" aria-live="polite"></p></div>` +
       `<ul class="quotes">${cards.join("")}</ul>`;
     for (const r of people)
       if (quotes.some((q) => q.person === r.name)) {
@@ -141,7 +141,7 @@ ${mdTable(
     Object.assign(p, {
       sourceFile: ["analysis/people/quotes_all.jsonl"],
       seo: "What officials have said about Oregon school funding",
-      script: "quotes",
+      module: "quotes",
       description:
         "Verbatim, dated and cited statements on K-12 funding from Gov. Tina Kotek, the legislators who write the school budget and state education leaders.",
     });
@@ -236,7 +236,7 @@ ${mdTable(
       sourceFile: ["sources/_manifest.jsonl", "sources/news/index.jsonl"],
       boxes: true,
       seo: "Primary sources",
-      script: "list-filter",
+      module: "list-filter",
       description:
         "Every document in the Oregon K-12 funding archive: budgets, legislative hearing documents, Quality Education Model reports, forecasts and news.",
     });

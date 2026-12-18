@@ -105,8 +105,7 @@ const FOOTER = `<footer class="foot">
 </div>
 `;
 
-// seo: the <title> and link-preview title when it differs from the H1. script: a page script in /assets/;
-// module: a page script loaded as a module
+// seo: the <title> and link-preview title when it differs from the H1. module: a page script in /assets/, loaded as a module
 export function layout({
   url,
   title,
@@ -119,7 +118,6 @@ export function layout({
   aside = "",
   meta = "",
   search = null,
-  script = "",
   module = "",
   cards,
   wide = false,
@@ -156,9 +154,9 @@ ${trail(crumbs, back)}
 ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-page">About this page</h2>${meta}</section>` : ""}
 </div>
 ${FOOTER}<script type="application/json" id="cards">${JSON.stringify(cards).replace(/</g, "\\u003c")}</script>
-<script src="/assets/card.js"></script>
+<script type="module" src="/assets/card.js"></script>
 <script src="/assets/masthead.js"></script>
-${module ? `<script type="module" src="/assets/${module}.js"></script>` : ""}${script ? `<script src="/assets/${script}.js"></script>` : ""}
+${module ? `<script type="module" src="/assets/${module}.js"></script>` : ""}
 </body>
 </html>`;
 }
