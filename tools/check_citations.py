@@ -980,7 +980,7 @@ def check_timeline(rel, lines, errors):
     for n, line in lines:
         if not re.match(r"^\| \d{4}-", line):
             continue
-        date, event = line[2:12], line.split(" | ")[1]
+        date, event = line[2:12].split(" ")[0], line.split(" | ")[1]
         if date < last:
             errors.append(f"{rel}:{n}: dated before the row above; keep the rows in date order")
         last = date

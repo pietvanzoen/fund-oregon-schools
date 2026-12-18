@@ -107,7 +107,7 @@ def meeting_rows(meetings, items, bills):
         if m["MeetingStatus"] != "Scheduled":
             continue
         its = by_meeting.get(_key(m), [])
-        if not its:  # no items: the agenda isn't posted yet
+        if not its or not m.get("AgendaUrl"):  # no items or no PDF: the agenda isn't posted yet
             continue
         if m["CommitteeCode"] in REVENUE:
             if not any(FORECAST_RE.search(it.get("Comments") or "") for it in its):
@@ -124,12 +124,14 @@ def meeting_rows(meetings, items, bills):
                 t = item_text(it)
                 if t and t not in texts:
                     texts.append(t)
-                    bill = f"{it['SessionKey']}-{it['MeasurePrefix']}{it['MeasureNumber']}"
                     key = (
                         key
                         or bool(KEY_RE.search(t))
                         or (m["CommitteeCode"] != "JWM" and bool(BUDGET_RE.search(t)))
-                        or (bool(it.get("MeasurePrefix")) and bill in bills)
+                        or (
+                            bool(it.get("MeasurePrefix"))
+                            and f"{it['SessionKey']}-{it['MeasurePrefix']}{it['MeasureNumber']}" in bills
+                        )
                     )
         names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
         verb = "meet" if len(group) > 1 else "meets"
@@ -153,12 +155,17 @@ def queue_rows(meetings, rows, queued):
     return out
 
 
+def day(row):
+    """A timeline row's date cell: '2027-02-02', or '2026-08' for a month-only row."""
+    return row[2:12].split(" ")[0]
+
+
 def merge(timeline, rows, today):
     """timeline.md with the tool's rows from today on replaced by rows (date order kept; other rows untouched)."""
     lines = timeline.split("\n")
     at = [i for i, line in enumerate(lines) if re.match(r"^\| \d{4}-", line)]
     old = [lines[i] for i in at]
-    mine = [r for r in old if r[2:12] >= today and OWN_RE.match(r)]
+    mine = [r for r in old if day(r) >= today and OWN_RE.match(r)]
     # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it
     calls = {}
     for r in mine:
@@ -167,7 +174,7 @@ def merge(timeline, rows, today):
             calls.update(dict.fromkeys(AGENDA_RE.findall(r), call))
     out = [r for r in old if r not in mine]
     # a row the maintainer edited out of the tool's form is theirs: no second row for its meeting
-    theirs = {c for r in out if r[2:12] >= today for c in AGENDA_RE.findall(r)}
+    theirs = {c for r in out if day(r) >= today for c in AGENDA_RE.findall(r)}
     for r in rows:
         if theirs & set(AGENDA_RE.findall(r)):
             continue
@@ -175,7 +182,7 @@ def merge(timeline, rows, today):
         if call is not None:
             r = CALL_RE.sub("", r).replace(" | [SRC:", f"{call} | [SRC:", 1)
         n = len(out)
-        while n and out[n - 1][2:12] > r[2:12]:
+        while n and day(out[n - 1]) > day(r):
             n -= 1
         out.insert(n, r)
     return "\n".join(lines[: at[0]] + out + lines[at[-1] + 1 :])

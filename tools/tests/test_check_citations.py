@@ -345,7 +345,11 @@ class CheckCitations(ArchiveTest):
         # rows in date order; a minor row ends its event with "(minor: <reason>)" (adr/20261218-1246-olis-calendar-action.md)
         ok = "| Date | Event | Source |\n|---|---|---|\n| 2027-01-19 | A [SRC:gov/test_page.html] | x |\n"
         self.write(
-            "analysis/timeline.md", ok + "| 2027-02-01 | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            "analysis/timeline.md",
+            ok
+            + "| 2027-02-01 | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03 | Month-only row | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03-02 | C | [SRC:gov/test_page.html] |\n",
         )
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0, r.stdout

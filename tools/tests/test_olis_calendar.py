@@ -125,6 +125,11 @@ class Rows(unittest.TestCase):
         # no agenda items: the agenda isn't posted, so no row (and nothing to queue) until it is
         assert meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set()) == []
 
+    def test_no_agenda_url_yet(self):
+        # items but no agenda PDF: nothing to cite or queue, so no row until the PDF is posted
+        m = meeting("SED", "2027-02-02T08:00") | {"AgendaUrl": None}
+        assert meeting_rows([m], [item("SED", "2027-02-02T08:00", "State School Fund")], set()) == []
+
     def test_key_words(self):
         # whole words: "underfunded" and "reserved" don't make a row key; "budget" does except in full Ways and Means
         titles = {"SED": "Underfunded mandates", "HED": "Reserved seating", "JWMED": "K-12 budget", "JWM": "Budget"}

@@ -82,7 +82,7 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
   names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
   budget (except in the full Ways and Means committee, which hears every agency's budget), or its bill is in
   `analysis/bills.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
-  write `(minor: <your reason>)`, with no parentheses in the reason, to make one minor. Later runs keep a row that's
+  write `(minor: <your reason>)`, in your own words and with no parentheses in the reason, to make one minor (a row carrying the tool's own wording is redecided each run). Later runs keep a row that's
   key on `main` key, and keep your own minor reason.
 - **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas) that
   are dated that day or later, and drops a meeting that was cancelled or moved. A meeting gets a row once its agenda

@@ -11,7 +11,7 @@ on:
     - cron: "23 15 * * 1"   # Mondays ~7-8am Pacific, after fetch-sources' weekly refresh (14:17 UTC)
 
 permissions:
-  contents: write
+  contents: read   # the branch is pushed with the deploy key, not this token
   pull-requests: write
   issues: write    # labels on the PR
   actions: write   # starts `check` on the PR: a PR opened with GITHUB_TOKEN starts no workflows itself

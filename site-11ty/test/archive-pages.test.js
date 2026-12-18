@@ -284,9 +284,14 @@ describe("timeline", () => {
     const pages = [];
     const minor = (d) => `| ${d} | Committee meets: Media (minor: no K-12 funding item) | note |`;
     const text = `| Date | Event | Source |\n|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Key | note |\n${minor("2026-12-21")}`;
-    listPages({ ...base, timeline: text }, pages);
+    const files = [];
+    listPages({ ...base, timeline: text, files }, pages);
     const body = pages.find((x) => x.id === "timeline").body;
     const [ahead, past] = body.split(/What\S{1,5}s happened/);
+    // the feed holds the key row ahead only
+    const ics = files.find((f) => f.path === "/timeline.ics").text;
+    assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
+    assert.match(ics, /SUMMARY:Key/);
     assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/timeline\.ics"/);
     assert.match(
       ahead,
