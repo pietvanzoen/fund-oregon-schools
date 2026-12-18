@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "@11ty/gray-matter";
 import { parse } from "csv-parse/sync";
+import { todayIn } from "./format.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../..");
 
@@ -86,6 +87,6 @@ export function load() {
         for (const [p, hit] of log) if ((p === f || p.startsWith(`${f}/`)) && (!best || hit[0] < best[0])) best = hit;
       return best ? best[1] : "";
     },
-    today: new Date().toISOString().slice(0, 10),
+    today: todayIn(new Date()),
   };
 }

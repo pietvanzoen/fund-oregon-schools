@@ -10,10 +10,13 @@ const base = {
   srcInfo: {},
   news: {},
   derived: {},
-  dataRows: {},
-  // the numbers page shows two charts; empty bars are the smallest thing visualHtml draws
+  dataRows: { "data/x/1": { id: "1", value: "1", unit: "$M", source: "" } },
+  // the numbers page shows two charts; one bar is the smallest thing visualHtml draws
   visuals: Object.fromEntries(
-    ["funding-2027-29", "ssf-history"].map((id) => [id, { id, kind: "bars", title: id, column: "value", bars: [] }]),
+    ["funding-2027-29", "ssf-history"].map((id) => [
+      id,
+      { id, kind: "bars", title: id, column: "value", bars: [{ label: "A", ref: "data/x/1" }] },
+    ]),
   ),
   FILE_ENTITY: {},
   termRes: [],
@@ -255,6 +258,17 @@ describe("retired pages", () => {
     assert.ok(pages.find((x) => x.id === "questions").body.includes("label%3Aresearch")));
 });
 
+describe("timeline", () => {
+  it("keeps the end month of a range across months", () => {
+    const pages = [];
+    listPages(
+      { ...base, timeline: "| Date | Event | Source |\n|---|---|---|\n| 2027-01-30 to 02-02 | Session | note |" },
+      pages,
+    );
+    assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
+  });
+});
+
 describe("What's new", () => {
   const ctx = {
     ...base,
@@ -275,6 +289,18 @@ describe("What's new", () => {
 });
 
 describe("home", () => {
+  it("throws, naming START.md, when it has no # title", () =>
+    assert.throws(() => buildHome({ ...base, start: "No title" }), /analysis\/START\.md: no # title/));
+  it("throws, naming START.md and the line, on an entry point that isn't **Name:** text → `file`", () =>
+    assert.throws(
+      () => buildHome({ ...base, start: "# T\n\nIntro.\n\n- x Alpha, no arrow\n" }),
+      /analysis\/START\.md: entry point "x Alpha, no arrow"/,
+    ));
+  it("throws, naming START.md, on an entry point to a file with no page", () =>
+    assert.throws(
+      () => buildHome({ ...base, start: "# T\n\nIntro.\n\n- x **A:** a → `nope.md`\n" }),
+      /analysis\/START\.md: entry point nope\.md has no page/,
+    ));
   const START = ["# Home title", "", "Intro.", "", "- x **Alpha:** the first → `topics/a.md`", ""].join("\n");
   const ctx = (timeline) => ({
     ...base,
@@ -292,6 +318,11 @@ describe("home", () => {
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
   });
+  it("keeps the end month of a range across months", () =>
+    assert.match(
+      buildHome(ctx(rows(["2027-01-30 to 02-02", "Session"]))).html,
+      /<strong>Jan\. 30-Feb\. 2, 2027:<\/strong>/,
+    ));
   it("leaves Coming up out when every row is past", () =>
     assert.ok(!buildHome(ctx(rows(["2026-12-10", "Past"]))).html.includes("Coming up")));
   const guide = {

@@ -36,6 +36,11 @@ export function flowSteps(v) {
 // containers (groups) side by side on a grid of `columns`, boxes sit in a row inside their container, arrows run box to box.
 // shortcut: label width is estimated at 0.56em per character, not measured; if a label overflows, shorten it or widen W
 export function flowSvg(v) {
+  const ids = new Set(flowBoxes(v).map((b) => b.id));
+  for (const a of v.arrows)
+    for (const end of [a.from, a.to])
+      if (!ids.has(end))
+        throw new Error(`analysis/visuals/${v.id}.json: an arrow goes from ${a.from} to ${a.to}, which isn't a box`);
   const W = 760,
     M = 2,
     GUT = 16,
