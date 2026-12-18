@@ -1,8 +1,17 @@
 // pattern: functional core
-// The formula calculator's text and HTML (#358, #484): formats what calculator-numbers.js and ssf-formula.js return,
-// with no arithmetic of its own. calculator.js writes it to the page. Tested in test/calculator-core.test.js.
+// The formula calculator's text and HTML (#358, #484): formats what calculator-numbers.js and ssf-formula.js return;
+// its only arithmetic is rounding and signs for display. calculator.js writes it to the page. Tested in
+// test/calculator-core.test.js.
 
-import { capAdded, changeTotal, direction, OUTSIDE_ID, swarmLayout, weightChange } from "./calculator-numbers.js";
+import {
+  capAdded,
+  changeTotal,
+  direction,
+  localCovers,
+  OUTSIDE_ID,
+  swarmLayout,
+  weightChange,
+} from "./calculator-numbers.js";
 import { esc } from "./html.js";
 import { countedSped, LAW_CAP, localBeforeCap, uncappedGrant } from "./ssf-formula.js";
 
@@ -61,7 +70,7 @@ export function sumNote(rows, { zeroFormula, zeroGrants }) {
   if (direction(total) === 0) return sums;
   // some start to get a grant: what their local taxes cover moves by the formula change less the new grants
   if (direction(zeroGrants) !== 0) {
-    const local = zeroFormula - zeroGrants;
+    const local = localCovers({ zeroFormula, zeroGrants });
     return `${sums} The districts with a $0 grant get ${usd(zeroFormula)} ${zeroFormula < 0 ? "less" : "more"} under the formula in all, and ${usd(zeroGrants)} in new state grants, so their own local taxes cover ${usd(local)} ${local < 0 ? "less" : "more"} and the formula's total stays the same.`;
   }
   return zeroFormula < 0

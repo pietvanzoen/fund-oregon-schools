@@ -15,6 +15,8 @@ export const moves = (list) => ({
 
 // the changes added up
 export const changeTotal = (rows) => sum(rows, (x) => x.change);
+// how much more of their formula amounts the $0-grant districts' local taxes cover (calculate()'s zero* figures)
+export const localCovers = ({ zeroFormula, zeroGrants }) => zeroFormula - zeroGrants;
 
 // each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
 export const range = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
@@ -99,15 +101,11 @@ export function weightChange(weight, law, students) {
 // Each group's 2026-27 students statewide (keys: the groups), special education counted at the cap
 export const studentCounts = (districts, keys, cap = LAW_CAP) =>
   Object.fromEntries(
-    keys.map((k) => [
-      k,
-      districts.reduce((t, d) => t + (k === "sped" ? countedSped(d, "cur", cap) : d.counts.cur[k]), 0),
-    ]),
+    keys.map((k) => [k, sum(districts, (d) => (k === "sped" ? countedSped(d, "cur", cap) : d.counts.cur[k]))]),
   );
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
-export const capAdded = (districts, cap) =>
-  districts.reduce((t, d) => t + countedSped(d, "cur", cap) - d.counts.cur.sped, 0);
+export const capAdded = (districts, cap) => sum(districts, (d) => countedSped(d, "cur", cap) - d.counts.cur.sped);
 
 // Students a cap adds in 2026-27 if approved students count on top of it, not toward it (the cap paragraph)
 export const onTopAdded = (districts, cap) =>
@@ -141,7 +139,7 @@ export function groups(rows, groupOf, names) {
       const { up, down } = moves(g);
       const total = changeTotal(g);
       // the change as a share of the group's formula funding (state grant plus local revenue), in percent
-      const funding = g.reduce((t, x) => t + x.odeTotal, 0);
+      const funding = sum(g, (x) => x.odeTotal);
       return {
         name,
         n: g.length,
