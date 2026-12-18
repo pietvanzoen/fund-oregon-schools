@@ -23,17 +23,17 @@ const span = (r) => {
   const [ey, em, ed] = parts(end);
   return [ms(y, m, d || 1), ed ? ms(ey, em, ed + 1) : ms(ey, em + 1)];
 };
+// "Jan. 19", or the month alone for a month-only date: "February"
 const short = (iso) => {
   const [, m, d] = parts(iso);
-  return `${AP_MONTH[m - 1]} ${d}`;
+  return d ? `${AP_MONTH[m - 1]} ${d}` : apMonth(iso).split(" ")[0];
 };
 // "Jan. 19, 2027", "Jan. 19 to June 27, 2027", "June 2027", "April to May 2027"
 export function calDate(r) {
   const y = (iso) => iso.slice(0, 4);
-  const mon = (iso) => apMonth(iso).split(" ")[0];
   if (r.start.length === 7) {
     if (!r.end || r.end === r.start) return apMonth(r.start);
-    return `${y(r.start) === y(r.end) ? mon(r.start) : apMonth(r.start)} to ${apMonth(r.end)}`;
+    return `${y(r.start) === y(r.end) ? short(r.start) : apMonth(r.start)} to ${apMonth(r.end)}`;
   }
   if (!r.end) return `${short(r.start)}, ${y(r.start)}`;
   return y(r.start) === y(r.end)
