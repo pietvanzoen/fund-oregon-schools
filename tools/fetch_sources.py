@@ -118,24 +118,24 @@ def _describe(e):
     return f"{type(e).__name__}: {e}"
 
 
-def _download_once(url, data=None, headers=None):
+def _download_once(url):
     host = urllib.parse.urlsplit(url).netloc
     wait = _last_request.get(host, 0) + REQUEST_DELAY - time.monotonic()
     if wait > 0:
         time.sleep(wait)
     try:
-        req = urllib.request.Request(url, data, {"User-Agent": UA, **(headers or {})})
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read(), r.geturl(), r.headers.get("Content-Type", "")
     finally:
         _last_request[host] = time.monotonic()
 
 
-def download(url, data=None, headers=None):
-    """Download with retries (a POST when data is given). Returns (data, final_url, content_type); raises the last error."""
+def download(url):
+    """Download with retries. Returns (data, final_url, content_type); raises the last error."""
     for attempt in range(1, RETRIES + 1):
         try:
-            return _download_once(url, data, headers)
+            return _download_once(url)
         except Exception as e:
             if attempt == RETRIES or not _retryable(e):
                 raise
