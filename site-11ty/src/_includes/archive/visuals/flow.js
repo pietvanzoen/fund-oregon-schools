@@ -70,7 +70,7 @@ export function renderFlow(v) {
       col += g.span;
       const bw = Math.min(200, (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
-      const bh = 14 + LH * Math.max(...lines.map((l) => l.length));
+      const bh = 14 + LH * Math.max(...lines.map((line) => line.length));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], open: !!b.open };
@@ -125,7 +125,7 @@ export function renderFlow(v) {
       .map(
         (b) =>
           `<rect class="fs-box${b.open ? " open" : ""}" x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="8"/>` +
-          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - LH * b.lines.length) / 2 + FS)}">${b.lines.map((l, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(l)}</tspan>`).join("")}</text>`,
+          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - LH * b.lines.length) / 2 + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`,
       )
       .join("") +
     `</svg></div>`

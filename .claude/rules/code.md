@@ -66,7 +66,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   DOM-lookup and hyperscript shorthands, are the exceptions). Abbreviations only for glossary terms (`admw`,
   `ssf`, `gpg`, `sped`). Python in `tools/` follows PEP 8. Why: `adr/20261218-1844-function-names-and-size-limits.md`.
 - **Function size:** Biome (`site-11ty/biome.jsonc`) and Ruff (`ruff.toml`) cap complexity, parameters and length at
-  today's worst function. Never raise a cap; when you split the function at a cap, lower it to the next worst. New
+  today's worst function (tests are exempt). Never raise a cap; when you split the function at a cap, lower it to the next worst. New
   code aims for the tools' defaults (cognitive complexity 15, 4 parameters, 50 lines); more than 4 parameters means
   one options object, as `filterVisibleRows(rows, { query, key, dir })` takes.
 - **Comments** say only the why the code can't show, in one line.

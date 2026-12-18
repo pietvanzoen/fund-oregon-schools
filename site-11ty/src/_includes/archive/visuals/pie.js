@@ -4,7 +4,7 @@
 import { escapeHtml } from "../../../assets/html.js";
 import { formatPlainNumber } from "../format.js";
 import { computeRingAngles } from "./layout.js";
-import { computeHalfUnit, getRow, renderNotesBlock, renderRefs, renderVizLinks } from "./rows.js";
+import { computeHalfUnit, formatRefs, getRow, renderNotesBlock, renderVizLinks } from "./rows.js";
 
 // A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
 // local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
@@ -44,7 +44,7 @@ export function renderPie(ctx, v, here) {
     const a = (((x.from + x.to) / 2) * Math.PI) / 180;
     return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${escapeHtml(x.label)}</span>`;
   };
-  const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
+  const swatch = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
   // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
   // it would print as 0.0%, so it shows as <0.1%
   const num = (ref) => formatPlainNumber(getRow(ctx, v, ref).value);
@@ -55,7 +55,7 @@ export function renderPie(ctx, v, here) {
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
   const row = (cls, col, label, x) =>
-    `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? sw(col) : ""}<span>${escapeHtml(label)}</span></span></th>` +
+    `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? swatch(col) : ""}<span>${escapeHtml(label)}</span></span></th>` +
     `<td>${num(x.ref ?? x)}</td>${shared ? `<td>${pct(x)}</td>` : ""}</tr>`;
   const key =
     `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">Source</th>` +
@@ -70,7 +70,7 @@ export function renderPie(ctx, v, here) {
     (v.total ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>` : "") +
     `</table>${shared ? `<p class="viz-pie-note">Shares of the total are our calculation.</p>` : ""}</div>`;
   const notes = v.notes?.length
-    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${renderVizLinks(ctx, escapeHtml(renderRefs(ctx, v, n)))}</li>`).join("")}</ul>`
+    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, n)))}</li>`).join("")}</ul>`
     : "";
   return (
     (v.subtitle ? `<p class="viz-sub">${escapeHtml(v.subtitle)}</p>` : "") +

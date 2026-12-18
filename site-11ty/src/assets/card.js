@@ -51,7 +51,7 @@ import { buildCardView, buildNumberedCards, buildPrintEntry, computeCardPosition
                 { className: "card-item-title" },
                 b.item.url ? ext(b.item.url, b.item.title) : b.item.title,
               ),
-              ...b.item.lines.map((l) => buildElement("p", { textContent: l })),
+              ...b.item.lines.map((line) => buildElement("p", { textContent: line })),
               ...(b.item.pages ? [buildElement("p", { className: "card-pages" }, ...parts(b.item.pages))] : []),
             )
           : b.pages

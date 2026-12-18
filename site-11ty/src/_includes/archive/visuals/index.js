@@ -54,9 +54,9 @@ export function findVisualTags(ctx, v) {
           [...(b.items || []), ...(b.note ? [b.note] : [])].map((i) => i.cite || ""),
         ),
         v.result?.cite || "",
-        ...(v.kind === "sankey" ? v.links.map((l) => getRow(ctx, v, l.ref).cite) : []),
+        ...(v.kind === "sankey" ? v.links.map((link) => getRow(ctx, v, link.ref).cite) : []),
         ...(v.kind === "calendar"
-          ? v.lanes.flatMap((l) => l.events.map((ref) => ctx.dataRows[ref]?.source || ""))
+          ? v.lanes.flatMap((lane) => lane.events.map((ref) => ctx.dataRows[ref]?.source || ""))
           : []),
         ...(v.steps || []).flatMap((st) => [
           st.cite,

@@ -12,5 +12,9 @@ extend-select = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]
 mccabe.max-complexity = 161
 pylint.max-returns = 7
 pylint.max-branches = 152
-pylint.max-args = 12
+pylint.max-args = 7
 pylint.max-statements = 317
+
+[lint.per-file-ignores]
+# tests: fixture helpers take many arguments and test methods run long, as Biome allows in site-11ty/test
+"tools/tests/**" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]

@@ -42,7 +42,7 @@ export function renderVizLinks(ctx, s) {
 }
 const REF_RE = /\{((?:data|derived)\/[^}]+)\}/g;
 // {data/...} and {derived/...} in a visual's text, filled from the rows so the file holds no numbers
-export function renderRefs(ctx, v, text) {
+export function formatRefs(ctx, v, text) {
   return (text || "").replace(REF_RE, (_, ref) => {
     const [row, column] = ref.split(":"); // {data/<file>/<id>:<column>} reads that column
     return formatMoney(getRow(ctx, v, row, column));
@@ -67,7 +67,7 @@ export function formatFigure(r, spec = "") {
 export function findStepRefs(text) {
   return [...(text || "").matchAll(STEP_REF)];
 }
-export function renderStepRefs(ctx, v, text) {
+export function formatStepRefs(ctx, v, text) {
   return (text || "").replace(STEP_REF, (_, ref, column, spec) =>
     formatFigure(getRow(ctx, v, ref, column || "value"), spec),
   );
@@ -114,7 +114,7 @@ export function renderVisualText(ctx, v) {
     ]);
   }
   const notes = v.notes?.length
-    ? `<p>Notes:</p>${li(v.notes.map((n) => escapeHtml(toPlainText(renderRefs(ctx, v, n)))))}`
+    ? `<p>Notes:</p>${li(v.notes.map((n) => escapeHtml(toPlainText(formatRefs(ctx, v, n)))))}`
     : "";
   const box = Object.fromEntries(getFlowBoxes(v).map((b) => [b.id, b]));
   return (

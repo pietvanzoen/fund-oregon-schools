@@ -83,7 +83,7 @@ export const SANKEY = {
 export function buildSankeyLayout(nodeSpecs, links) {
   const { W, LW, RW, NW, GAP, PLOT, TOP, MIN } = SANKEY;
   const cols = Math.max(...nodeSpecs.map((x) => x.col)) + 1;
-  const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
+  const sum = (id, end) => links.filter((link) => link[end] === id).reduce((a, link) => a + link.n, 0);
   const nodes = nodeSpecs.map((x) => ({ ...x, n: Math.max(sum(x.id, "from"), sum(x.id, "to")) }));
   const byId = Object.fromEntries(nodes.map((x) => [x.id, x]));
   const inCol = (c) => nodes.filter((x) => x.col === c);
@@ -97,7 +97,7 @@ export function buildSankeyLayout(nodeSpecs, links) {
   for (let c = 0; c < cols; c++) {
     let bottom = TOP - GAP;
     for (const x of inCol(c)) {
-      const first = links.find((l) => l.to === x.id);
+      const first = links.find((link) => link.to === x.id);
       const want = first ? outAt[first.from][links.indexOf(first)] : TOP;
       x.x = colX(c);
       x.y = Math.max(want, bottom + GAP);
@@ -105,39 +105,39 @@ export function buildSankeyLayout(nodeSpecs, links) {
       bottom = x.y + x.h;
       let o = x.y; // where each outgoing band leaves, in file order
       outAt[x.id] = {};
-      for (const l of links.filter((l) => l.from === x.id)) {
-        outAt[x.id][links.indexOf(l)] = o;
-        o += l.n * k;
+      for (const link of links.filter((link) => link.from === x.id)) {
+        outAt[x.id][links.indexOf(link)] = o;
+        o += link.n * k;
       }
     }
   }
   for (const x of nodes) {
     let o = x.y;
     inAt[x.id] = {};
-    for (const l of links.filter((l) => l.to === x.id)) {
-      inAt[x.id][links.indexOf(l)] = o;
-      o += l.n * k;
+    for (const link of links.filter((link) => link.to === x.id)) {
+      inAt[x.id][links.indexOf(link)] = o;
+      o += link.n * k;
     }
   }
-  const bands = links.map((l, i) => {
-    const s = byId[l.from],
-      t = byId[l.to],
+  const bands = links.map((link, i) => {
+    const s = byId[link.from],
+      t = byId[link.to],
       x1 = s.x + NW,
       x2 = t.x;
     return {
-      from: l.from,
-      w: Math.max(l.n * k, MIN),
+      from: link.from,
+      w: Math.max(link.n * k, MIN),
       x1,
       x2,
       mid: (x1 + x2) / 2,
-      y1: outAt[s.id][i] + (l.n * k) / 2,
-      y2: inAt[t.id][i] + (l.n * k) / 2,
+      y1: outAt[s.id][i] + (link.n * k) / 2,
+      y2: inAt[t.id][i] + (link.n * k) / 2,
     };
   });
   // The first column's labels sit left of their nodes, a node money passes through has its label above it (the
   // columns are too close for a label beside it), and the rest, later sources included, sit right of their nodes
   for (const x of nodes) {
-    const through = x.col > 0 && links.some((l) => l.from === x.id) && links.some((l) => l.to === x.id);
+    const through = x.col > 0 && links.some((link) => link.from === x.id) && links.some((link) => link.to === x.id);
     x.side = x.col === 0 ? "left" : through ? "mid" : "right";
     x.tx = x.col === 0 ? x.x - 6 : through ? x.x + NW / 2 : x.x + NW + 6;
     x.ty = through ? x.y - 24 : x.y + x.h / 2 - 3;

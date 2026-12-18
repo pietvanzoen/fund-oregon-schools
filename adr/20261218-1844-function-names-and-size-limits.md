@@ -14,7 +14,13 @@ compared and the counts: https://claude.ai/artifact/1FbpfrMiPi2cBUT8kfZYAR (issu
 Every module-level function in `site-11ty/` is a `function` declaration whose name starts with a verb from the
 list in `.claude/rules/code.md` ("Names"); Biome's `useNamingConvention` checks the list and a test in
 `site-11ty/test/patterns.test.js` keeps module-level functions declarations. Biome and Ruff cap complexity,
-parameters and length at today's worst function, and the caps only go down.
+parameters and length at today's worst function outside the tests, and the caps only go down.
+
+The list in #513 grew by seven verbs while renaming, each for a job no listed verb named without stretching it:
+`add` (puts items onto an object in place: `addBacklinks`), `escape` (`escapeHtml`, `escapeRegex`), `encode`
+(`encodeContact`, entity-encodes an address), `strip` (removes a part of a string: `stripTermName`), `truncate`
+(cuts text to a length), `patch` (edits a third-party file's text: `patchPagefindJs`) and `throw` (a helper that
+only throws: `throwStartError`). `to` covers conversions to display text or another type as well as parsing.
 
 ## Options weighed
 - **A fixed verb list, checked by Biome (chosen):** CI rejects an off-list name; costs about 240 renames once and

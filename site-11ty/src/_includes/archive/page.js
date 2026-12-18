@@ -238,10 +238,10 @@ export function renderTable(head, rows) {
 // Derived figures as number tiles when there are at most 4 rows with short values; otherwise the table stays
 export function renderNumberTiles(text) {
   return text.replace(/(^## Derived figures\s*\n)([\s\S]*?)(?=^## |(?![\s\S]))/m, (all, h, sec) => {
-    const lines = sec.split("\n").filter((l) => l.startsWith("|"));
+    const lines = sec.split("\n").filter((line) => line.startsWith("|"));
     if (lines.length < 3) return all;
-    const cells = (l) =>
-      l
+    const cells = (line) =>
+      line
         .replace(/^\||\|\s*$/g, "")
         .split("|")
         .map((c) => c.trim());

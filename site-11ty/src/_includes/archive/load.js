@@ -20,8 +20,8 @@ function readCsv(p) {
 function readJsonl(p) {
   return read(p)
     .split("\n")
-    .filter((l) => l.trim())
-    .map((l) => JSON.parse(l));
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line));
 }
 function readFileNames(dir, ext) {
   return fs

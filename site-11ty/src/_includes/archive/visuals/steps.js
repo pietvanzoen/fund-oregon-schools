@@ -2,14 +2,14 @@
 // The worked-example steps visual.
 
 import { escapeHtml } from "../../../assets/html.js";
-import { findStepRefs, findTags, formatFigure, getRow, renderStepRefs, renderVizLinks } from "./rows.js";
+import { findStepRefs, findTags, formatFigure, formatStepRefs, getRow, renderVizLinks } from "./rows.js";
 
 // A worked example in steps (adr/20261205-0547-worked-example-steps-from-data-rows.md): each step an equation in boxes,
 // then the example district's figures as a calculation table, one labelled operation per row with the result in bold.
 // Plain HTML, so it reflows on phones and screen readers read the tables; every figure is filled from a row
 const STEP_OPS = new Set(["+", "−", "×", "="]);
 export function renderSteps(ctx, v, here) {
-  const f = (t) => renderVizLinks(ctx, escapeHtml(renderStepRefs(ctx, v, t)));
+  const f = (t) => renderVizLinks(ctx, escapeHtml(formatStepRefs(ctx, v, t)));
   // an operator stays on the line of the box after it when the equation wraps
   const eq = (items) =>
     `<p class="steps-eq">${items
@@ -58,7 +58,7 @@ export function renderSteps(ctx, v, here) {
   };
   const bar = (b) => {
     const parts = b.parts.map((x) => ({ label: x.label, r: getRow(ctx, v, x.ref, "value") }));
-    const label = escapeHtml(renderStepRefs(ctx, v, b.label));
+    const label = escapeHtml(formatStepRefs(ctx, v, b.label));
     return (
       `<div class="steps-split"><div class="steps-bar" role="img" aria-label="${label}: ${parts.map((x) => `${escapeHtml(x.label)} ${escapeHtml(formatFigure(x.r, "M2"))}`).join(", ")}">` +
       parts

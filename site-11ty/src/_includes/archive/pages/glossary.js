@@ -98,22 +98,22 @@ export function buildGlossaryPages(ctx, pages) {
       (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
     );
     const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-    const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
+    const id = (letter) => (letter === "#" ? "letter-num" : `letter-${letter.toLowerCase()}`);
     glossaryPage.body =
       `<p>${glossaryAll.length} terms and abbreviations. Pick a letter to jump to it.</p>` +
       `<nav class="az" aria-label="Glossary by letter"><ul>${letters
-        .map((l) =>
-          byLetter[l]
-            ? `<li><a href="#${id(l)}">${l === "#" ? '#<span class="vh"> Numbers</span>' : l}</a></li>`
-            : `<li aria-hidden="true"><span>${l}</span></li>`,
+        .map((letter) =>
+          byLetter[letter]
+            ? `<li><a href="#${id(letter)}">${letter === "#" ? '#<span class="vh"> Numbers</span>' : letter}</a></li>`
+            : `<li aria-hidden="true"><span>${letter}</span></li>`,
         )
         .join("")}</ul></nav>` +
       letters
-        .filter((l) => byLetter[l])
+        .filter((letter) => byLetter[letter])
         .map(
-          (l) =>
-            `<section class="box letter" aria-labelledby="${id(l)}"><h2 id="${id(l)}">${l === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : l}</h2><ul class="glossary-list">${byLetter[
-              l
+          (letter) =>
+            `<section class="box letter" aria-labelledby="${id(letter)}"><h2 id="${id(letter)}">${letter === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : letter}</h2><ul class="glossary-list">${byLetter[
+              letter
             ]
               .map(
                 (g) =>

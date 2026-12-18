@@ -4,7 +4,7 @@
 import { escapeHtml } from "../../../assets/html.js";
 import { computeNiceScale, formatAmount, formatMoney, formatPlainNumber } from "../format.js";
 import { computeLineLabels, getTickClass } from "./layout.js";
-import { getLineRows, renderNotesBlock, renderRefs, renderVizLinks } from "./rows.js";
+import { formatRefs, getLineRows, renderNotesBlock, renderVizLinks } from "./rows.js";
 
 // Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
 // dots, value labels and x labels are HTML placed by percentage, so text keeps its size on a phone. Each line is named at
@@ -137,12 +137,12 @@ export function renderLine(ctx, v, here) {
   const notes = [
     ...marks.map(
       (m) =>
-        `Marker at ${xLabel(m.x)}, ${escapeHtml(m.label)}: ${renderVizLinks(ctx, escapeHtml(renderRefs(ctx, v, m.note)))}`,
+        `Marker at ${xLabel(m.x)}, ${escapeHtml(m.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, m.note)))}`,
     ),
     ...[...v.series, ...cols]
       .filter((s) => s.gap)
-      .map((s) => `${escapeHtml(s.label)}: ${renderVizLinks(ctx, escapeHtml(renderRefs(ctx, v, s.gap)))}`),
-    ...(v.notes || []).map((t) => renderVizLinks(ctx, escapeHtml(renderRefs(ctx, v, t)))),
+      .map((s) => `${escapeHtml(s.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, s.gap)))}`),
+    ...(v.notes || []).map((t) => renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (

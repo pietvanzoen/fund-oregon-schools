@@ -7,9 +7,9 @@ import { findVisualTags, renderVisual } from "../src/_includes/archive/visuals/i
 import { renderPie } from "../src/_includes/archive/visuals/pie.js";
 import {
   formatFigure,
+  formatRefs,
+  formatStepRefs,
   getRow,
-  renderRefs,
-  renderStepRefs,
   renderVisualText,
   renderVizLinks,
 } from "../src/_includes/archive/visuals/rows.js";
@@ -589,28 +589,28 @@ describe("rows", () => {
       assert.throws(() => formatFigure(d("1", "$"), "x"), /bad display spec \|x/));
   });
 
-  describe("renderRefs and renderStepRefs", () => {
+  describe("formatRefs and formatStepRefs", () => {
     const v = { id: "v", column: "value" };
     const ctx = ctxOf(rows({ 1: "10", 2: "20" }), {
       derived: { "d/x": { value: "7.5", unit: "%", kind: "estimate" } },
     });
     it("fills {data/...} with the row's value and unit", () =>
-      assert.equal(renderRefs(ctx, v, "Gap is {data/t/1}."), "Gap is $10 million."));
-    it("reads another column after a colon", () => assert.equal(renderRefs(ctx, v, "{data/t/2:alt}"), "$5 million"));
+      assert.equal(formatRefs(ctx, v, "Gap is {data/t/1}."), "Gap is $10 million."));
+    it("reads another column after a colon", () => assert.equal(formatRefs(ctx, v, "{data/t/2:alt}"), "$5 million"));
     it("fills {derived/...} from the derived rows", () =>
-      assert.equal(renderRefs(ctx, v, "Up {derived/d/x}"), "Up 7.5%"));
-    it("treats missing text as empty", () => assert.equal(renderRefs(ctx, v, undefined), ""));
+      assert.equal(formatRefs(ctx, v, "Up {derived/d/x}"), "Up 7.5%"));
+    it("treats missing text as empty", () => assert.equal(formatRefs(ctx, v, undefined), ""));
     it("throws on a row that isn't there, naming the visual and the row", () =>
-      assert.throws(() => renderRefs(ctx, v, "{data/t/9}"), /analysis\/visuals\/v\.json: no row data\/t\/9/));
+      assert.throws(() => formatRefs(ctx, v, "{data/t/9}"), /analysis\/visuals\/v\.json: no row data\/t\/9/));
     it("fills a step's {ref|spec} in the row's own unit, using the value column unless one is named", () => {
       const sctx = ctxOf({ "data/t/1": { value: "12345678", alt: "5000000", unit: "$" } });
       assert.equal(
-        renderStepRefs(sctx, v, "{data/t/1|M2} and {data/t/1:alt|M1} and {data/t/1}"),
+        formatStepRefs(sctx, v, "{data/t/1|M2} and {data/t/1:alt|M1} and {data/t/1}"),
         "$12.35 million and $5.0 million and $12,345,678",
       );
     });
     it("leaves text with no reference alone", () =>
-      assert.equal(renderStepRefs(ctx, v, "plain {text}"), "plain {text}"));
+      assert.equal(formatStepRefs(ctx, v, "plain {text}"), "plain {text}"));
   });
 
   describe("getRow", () => {
