@@ -8,6 +8,56 @@ export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 
 export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
 
+// The amount per weighted student before the teacher experience adjustment (ORS 327.013)
+export const BASE_TARGET = 4500;
+
+/**
+ * The calculator's model, built from analysis/data by the site build (pages/tools.js formulaModel()).
+ * @typedef {object} Model
+ * @property {number} pot the formula's total for districts, 2026-27
+ * @property {number} ratio ODE's funding ratio
+ * @property {Record<string, number>} weights ODE's extra weights, by KEYS
+ * @property {number} [transportation] the transportation grants' statewide total (build check only)
+ * @property {District[]} districts
+ */
+/**
+ * One district as ODE printed it.
+ * @typedef {object} District
+ * @property {string} id ODE's district id
+ * @property {string} name
+ * @property {string} county
+ * @property {number} ext extended ADMw: the larger year's ADMw, plus any charter school blocks
+ * @property {number} cur this year's (2026-27) ADMw
+ * @property {number} prior last year's (2025-26) ADMw
+ * @property {number} target target per ADMw: $4,500 adjusted for teacher experience
+ * @property {number} trans transportation grant
+ * @property {number} local local revenue as printed (capped at formula revenue for a $0-grant district)
+ * @property {number} [adj] Revenue Adjustment: negative only where ODE capped local revenue
+ * @property {number} ssf ODE's State School Fund grant
+ * @property {number} admr resident students (ADMr), 2026-27
+ * @property {number} locale NCES locale code
+ * @property {{cur: Record<string, number>, prior: Record<string, number>}} counts students per weight, each year
+ * @property {{cur: {child: number, capped: number}, prior: {child: number, capped: number}}} [iep] special
+ *   education child count before the cap, and ODE's count at 11%
+ * @property {object} [check] ODE's printed ADMr, post-graduate counts and General Purpose Grant (build check only)
+ */
+/**
+ * One district's result at the weights tried (districtGrant()).
+ * @typedef {object} Row
+ * @property {string} id
+ * @property {string} name
+ * @property {string} county
+ * @property {number} ode ODE's grant
+ * @property {number} grant the grant at the weights tried
+ * @property {number} change grant − ode
+ * @property {number} perWeighted change per extended ADMw, as ODE counted it
+ * @property {number} admw extended ADMw at the weights tried
+ * @property {number} gpg General Purpose Grant at the weights tried
+ * @property {number} ext ODE's extended ADMw
+ * @property {number} odeTotal ODE's grant plus local revenue before the cap
+ * @property {number} total the new grant plus local revenue before the cap
+ */
+
 // The cap on special education students the formula weights: 11% of a district's ADMr (ORS 327.013)
 export const LAW_CAP = 0.11;
 
@@ -48,12 +98,17 @@ export function extendedAdmw(district, odeWeights, newWeights, cap = LAW_CAP) {
 // One district at the new funding ratio:
 //   General Purpose Grant = target per ADMw × extended ADMw × funding ratio
 //   grant = General Purpose Grant + transportation grant − local revenue, never less than $0
+// ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
+// (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
+export const localBeforeCap = (district) => district.local - (district.adj ?? 0);
+// the grant before it stops at $0: General Purpose Grant + transportation grant − local revenue
+export const uncappedGrant = (district, generalPurposeGrant) =>
+  generalPurposeGrant + district.trans - localBeforeCap(district);
+
 export function districtGrant(district, extAdmw, fundingRatio) {
   const generalPurposeGrant = district.target * extAdmw * fundingRatio;
-  // ODE caps a $0-grant district's printed local revenue at its formula revenue with a negative Revenue Adjustment
-  // (our reading, #395), so its local revenue before the cap is the printed figure less that adjustment
-  const localRevenue = district.local - (district.adj ?? 0);
-  const grant = Math.max(0, generalPurposeGrant + district.trans - localRevenue);
+  const localRevenue = localBeforeCap(district);
+  const grant = Math.max(0, uncappedGrant(district, generalPurposeGrant));
   const odeGrant = district.ssf;
   return {
     id: district.id,
@@ -72,11 +127,12 @@ export function districtGrant(district, extAdmw, fundingRatio) {
   };
 }
 
-// model: { pot, ratio, weights, districts }, with ODE's total, funding ratio and weights; each district carries ODE's
-// printed extended ADMw (ext), both years' ADMw (cur, prior), its students per weight (counts.cur, counts.prior),
-// target per ADMw, transportation grant (trans), local revenue, Revenue Adjustment (adj) and printed grant (ssf),
-// and for each year its special education child count and ODE's count at the cap (iep.cur, iep.prior).
-// newWeights: the weights to try; cap: the special education cap to try, a share of ADMr (Infinity: no cap).
+/**
+ * The formula at the weights and special education cap tried.
+ * @param {Model} model
+ * @param {Record<string, number>} newWeights the weights to try, by KEYS
+ * @param {number} [cap] the special education cap to try, a share of ADMr (Infinity: no cap)
+ */
 export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts }, newWeights, cap = LAW_CAP) {
   // Money for General Purpose Grants = the formula's total − transportation grants
   const transportation = sum(districts, (d) => d.trans);
@@ -84,6 +140,7 @@ export function calculate({ pot, ratio: odeRatio, weights: odeWeights, districts
 
   // ODE's ratio also funds weighted students outside the district pages (#367): their count is held, not their dollars
   //   outside = money for General Purpose Grants ÷ ODE's funding ratio − the districts' target per ADMw × extended ADMw
+  // (in target dollars: their weighted students × their target per ADMw, so ÷ BASE_TARGET is about their count)
   const outside = forGeneralPurpose / odeRatio - sum(districts, (d) => d.target * d.ext);
 
   // Funding ratio = money for General Purpose Grants ÷ every weighted student at its target per ADMw

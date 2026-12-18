@@ -57,7 +57,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) and the build's modules in `src/_includes/archive/`
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`) and the build's modules in `src/_includes/archive/`
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
