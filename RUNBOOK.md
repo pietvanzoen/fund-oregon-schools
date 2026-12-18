@@ -30,7 +30,7 @@ On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdft
 After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The `source-pr-gate` Action
 (`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
 `sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
-gain lines, every new manifest URL is on a known government host (`check_sources.py`'s list) and every queued row was
+gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
 fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
 labelling removes the label. The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 

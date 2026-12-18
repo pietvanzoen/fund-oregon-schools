@@ -8,12 +8,17 @@ REPO = {"full_name": "o/r"}
 OK_URL = "https://www.oregon.gov/ode/x.pdf"
 
 
-def pr(*labels, head="o/r"):
-    return {"labels": [{"name": n} for n in labels], "head": {"repo": {"full_name": head}}, "base": {"repo": REPO}}
+def pr(*labels, head="o/r", changed_files=None):
+    return {
+        "labels": [{"name": n} for n in labels],
+        "head": {"repo": {"full_name": head}},
+        "base": {"repo": REPO},
+        "changed_files": changed_files,
+    }
 
 
-def manifest(path, url=OK_URL):
-    line = json.dumps({"path": path, "url": url, "sha256": "x"})
+def manifest(path, url=OK_URL, final_url=None):
+    line = json.dumps({"path": path, "url": url, "final_url": final_url or url, "sha256": "x"})
     return {
         "filename": "sources/_manifest.jsonl",
         "status": "modified",
@@ -41,7 +46,18 @@ def good():
 
 class Gate(unittest.TestCase):
     def test_vetted_source_only_pr_passes(self):
-        assert reasons(pr("vetted"), good()) == []
+        assert reasons(pr("vetted", changed_files=4), good()) == []
+
+    def test_files_list_cut_short(self):
+        assert reasons(pr("vetted", changed_files=3001), good()) == ["GitHub listed 4 of 3001 changed files"]
+
+    def test_added_file_without_manifest_line(self):
+        files = [*good(), added("gov/memo.pdf")]
+        assert reasons(pr("vetted"), files) == ["sources/gov/memo.pdf: no manifest line on this branch"]
+
+    def test_redirect_to_unofficial_host(self):
+        files = [added("ode/x.pdf"), manifest("ode/x.pdf", final_url="https://example.com/x.pdf")]
+        assert reasons(pr("vetted"), files) == ["manifest ode/x.pdf: example.com isn't a known official host"]
 
     def test_labels(self):
         assert reasons(pr(), good()) == ["no vetted label"]
@@ -69,13 +85,13 @@ class Gate(unittest.TestCase):
     def test_prior_versions_log_and_orgs(self):
         files = [
             *good(),
-            added("_prior/ode/x.pdf"),
+            added("ode/_prior/x.2026-12-01.pdf"),
             {**added("_versions_log.csv"), "status": "modified"},
             added("orgs/oea/x.pdf"),
             manifest("orgs/oea/x.pdf"),
         ]
         assert reasons(pr("vetted"), files) == [
-            "sources/_prior/ode/x.pdf: a replaced document's old copy",
+            "sources/ode/_prior/x.2026-12-01.pdf: a replaced document's old copy",
             "sources/_versions_log.csv: modified, not added",
             "sources/orgs/oea/x.pdf: an organisation's document",
             "manifest orgs/oea/x.pdf: an organisation's document",
@@ -87,7 +103,10 @@ class Gate(unittest.TestCase):
 
     def test_missing_patch_fails_closed(self):
         files = [added("ode/x.pdf"), {**manifest("ode/x.pdf"), "patch": None}]
-        assert reasons(pr("vetted"), files) == ["sources/_manifest.jsonl: GitHub sent no diff"]
+        assert reasons(pr("vetted"), files) == [
+            "sources/_manifest.jsonl: GitHub sent no diff",
+            "sources/ode/x.pdf: no manifest line on this branch",
+        ]
 
     def test_unofficial_and_news_hosts(self):
         files = [
@@ -97,8 +116,8 @@ class Gate(unittest.TestCase):
             manifest("gov/y.html", "https://www.opb.org/article/y/"),
         ]
         assert reasons(pr("vetted"), files) == [
-            "manifest ode/x.xlsx: odemail-my.sharepoint.com isn't a known government site",
-            "manifest gov/y.html: www.opb.org isn't a known government site",
+            "manifest ode/x.xlsx: odemail-my.sharepoint.com isn't a known official host",
+            "manifest gov/y.html: www.opb.org isn't a known official host",
         ]
 
     def test_queue_row_not_fetched_on_the_branch(self):

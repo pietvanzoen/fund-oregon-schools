@@ -1,14 +1,12 @@
 # Approves and auto-merges a sources PR once the vetting step labels it `vetted` and tools/source_pr_gate.py finds
-# nothing for the maintainer to see. A push after vetting removes the label, so new files get vetted again.
+# nothing for the maintainer to see. A push after vetting removes the label, so new files get vetted again; the
+# main ruleset's "dismiss stale approvals" drops the approval, so auto-merge waits for a new one.
 # pull_request_target runs main's copy of this file and tool, so a PR can't change its own gate; it never checks out
 # or runs the PR's code. adr/20261218-1704-auto-merge-vetted-source-prs.md.
 name: source-pr-gate
 on:
   pull_request_target:
     types: [labeled, synchronize]
-concurrency:
-  group: source-pr-gate-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
 permissions: {}
 jobs:
   unvet:
@@ -26,6 +24,10 @@ jobs:
   gate:
     if: ${{ github.event.action == 'labeled' && github.event.label.name == 'vetted' && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
+    # on the job, not the workflow: a group keeps one pending run, so a later label event could cancel a pending unvet
+    concurrency:
+      group: source-pr-gate-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     # Holds the approval token; its deployment branch rule (main only) keeps it from a PR branch's workflows.
     environment: source-auto-merge
     permissions:
@@ -40,6 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          set -o pipefail  # a bare run: step has no pipefail, and the gate's exit code must survive the tee
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
           page=1; echo '[]' > "$RUNNER_TEMP/files.json"
           while :; do

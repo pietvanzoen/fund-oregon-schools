@@ -1,6 +1,6 @@
 ---
 name: fos-lead
-description: Triage a lead for the oregon-ed-trail archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, merges the ones that pass, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
+description: Triage a lead for the oregon-ed-trail archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, labels the PR `vetted` when all pass so it merges on its own, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
 ---
 
 # Triage a lead

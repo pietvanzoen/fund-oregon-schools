@@ -11,10 +11,11 @@ organisation; this repo belongs to a user.
 ## Decision
 When the vetting step labels a PR `vetted`, the `source-pr-gate` workflow (`pull_request_target`, so main's copy of the
 workflow and `tools/source_pr_gate.py` run, never the PR's code) checks the PR is add-only under `sources/`: no
-changed, removed, `_prior/` or `orgs/` file, the queue and manifest only gain lines, every new manifest URL is on
-`check_sources.py`'s list of government hosts and every queued row was fetched on the branch. If so, it approves the
+changed, removed, `_prior/` or `orgs/` file, the queue and manifest only gain lines, every new manifest URL and its redirect is on
+`check_sources.py`'s list of official hosts (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added
+document has a manifest line and every queued row was fetched on the branch. If so, it approves the
 checked commit with `SOURCES_APPROVE_TOKEN`, kept in the `source-auto-merge` environment that only `main` may use,
-and turns on auto-merge with pietbot's token so the merge deploys the site. A push after labelling removes the label.
+and turns on auto-merge with pietbot's token so the merge deploys the site. A push after labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
 The watch-triage run never adds it.
 
 ## Options weighed

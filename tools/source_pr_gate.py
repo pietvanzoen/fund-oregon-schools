@@ -4,13 +4,14 @@
     python3 tools/source_pr_gate.py pr.json files.json   # pr.json: GET pulls/N; files.json: GET pulls/N/files
 
 Prints each reason the PR must wait for the maintainer and exits 1, or exits 0 when there is none. Passes only a PR
-labelled `vetted` (and not `needs-judgement` or `needs-human`) that adds new documents under sources/ from known
-government hosts, appends to the queue and manifest, and has fetched every queued row. Why:
+labelled `vetted` (and not `needs-judgement` or `needs-human`) that adds new documents under sources/ from the hosts
+check_sources.py treats as official copies (government sites, plus the few vendor hosts listed there), appends to the queue and manifest, and has fetched every queued row. Why:
 adr/20261218-1704-auto-merge-vetted-source-prs.md.
 """
 
 import csv
 import json
+import os
 import sys
 import urllib.parse
 
@@ -31,8 +32,10 @@ def reasons(pr, files):
     out += [f"labelled {n}" for n in ("needs-judgement", "needs-human") if n in labels]
     if pr["head"]["repo"]["full_name"] != pr["base"]["repo"]["full_name"]:
         out.append("head branch is in another repository")
+    if pr.get("changed_files") is not None and pr["changed_files"] != len(files):  # the files API stops at 3000
+        out.append(f"GitHub listed {len(files)} of {pr['changed_files']} changed files")
 
-    manifest, queued = [], []
+    manifest, queued, documents = [], [], []
     for f in files:
         name, status = f["filename"], f["status"]
         if not name.startswith("sources/"):
@@ -50,24 +53,29 @@ def reasons(pr, files):
                 queued += [row[1] for row in csv.reader(lines) if len(row) > 1]
         elif status != "added":
             out.append(f"{name}: {status}, not added")
-        elif name.startswith("sources/_prior/"):
+        elif "/_prior/" in name:
             out.append(f"{name}: a replaced document's old copy")
         elif name.startswith("sources/orgs/"):
             out.append(f"{name}: an organisation's document")
+        elif not (name.endswith((".txt", "/README.md")) or os.path.basename(name).startswith("_")):
+            documents.append(name)
 
     fetched = set()
     for line in manifest:
         try:
             rec = json.loads(line)
-            path, host = rec["path"], (urllib.parse.urlparse(rec["url"]).hostname or "").lower()
-        except (ValueError, KeyError, TypeError):
+            path, urls = rec["path"], [rec["url"], rec.get("final_url") or rec["url"]]
+            hosts = [(urllib.parse.urlparse(u).hostname or "").lower() for u in urls]
+        except (ValueError, KeyError, TypeError, AttributeError):
             out.append(f"manifest line isn't a record with a path and url: {line[:80]}")
             continue
         fetched.add(path)
+        bad = [h or u for h, u in zip(hosts, urls) if not official(h)]
         if path.startswith("orgs/"):
             out.append(f"manifest {path}: an organisation's document")
-        elif not official(host):
-            out.append(f"manifest {path}: {host or rec['url']} isn't a known government site")
+        elif bad:
+            out.append(f"manifest {path}: {bad[0]} isn't a known official host")
+    out += [f"{d}: no manifest line on this branch" for d in documents if d.removeprefix("sources/") not in fetched]
     out += [f"queue row {p}: not fetched on this branch" for p in queued if p not in fetched]
     return out
 
