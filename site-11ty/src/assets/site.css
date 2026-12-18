@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .topnav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .topnav a:hover{color:#fff}
 .menu-about,.menu-button{display:none}
-.masthead-row{column-gap:20px}
+.masthead-row{column-gap:20px;--edge:24px} /* --edge: the .wrap padding, which the phone menu reaches past */
 .brand{margin-right:auto}
 .topnav{order:1}
 .mast-divider{order:2;align-self:center;width:1px;height:36px;background:rgba(255,255,255,.5)}
@@ -50,14 +50,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .search-panel .search{max-width:760px}
 .search-hint{margin:12px 0 0;font-size:16px;color:var(--muted)}
 @media(max-width:640px){.search-panel form{padding-block:20px 24px}.search-label{font-size:19px;margin-bottom:10px}.search-hint{font-size:14px;margin-top:10px}}
-@media(max-width:640px){.masthead-row{padding-block:12px 4px}.mark{width:32px;height:32px}.brand{gap:10px}.brand-name{font-size:20px}.brand-tag{font-size:13px}
-  .topnav ul{gap:0 20px;font-size:15px}
-  /* phones with JavaScript: the nav goes behind the Menu button, as a white list under the masthead */
+@media(max-width:640px){.masthead-row{padding-block:12px 4px;--edge:16px}.mark{width:32px;height:32px}.brand{gap:10px}.brand-name{font-size:20px}.brand-tag{font-size:13px}
+  .topnav ul{gap:0 20px;font-size:15px}}
+/* up to 880px, where the full nav no longer fits on one row: with JavaScript it goes behind the Menu button, as a white list under the masthead */
+@media screen and (max-width:880px){
   .js .masthead-row{flex-wrap:wrap;align-items:stretch;padding-block:0;gap:0 8px}
   .js .brand{padding-block:12px;flex:1 1 0}
   .js .menu-button{flex:none}
   .js .mast-divider{display:none}
-  .js .search-toggle{order:0;flex:none;margin:0 -16px 0 0;min-width:52px;border-radius:0;min-height:64px}
+  .js .search-toggle{order:0;flex:none;margin:0 calc(-1 * var(--edge)) 0 0;min-width:52px;border-radius:0;min-height:64px}
   .js .search-toggle[aria-expanded=true]{margin-block:0;min-width:56px}
   .js .topnav{order:4}
   .js .menu-button{display:flex;align-items:center;gap:4px;margin-right:-16px;padding:0 16px;min-height:64px;border:0;background:transparent;color:#fff;
@@ -65,12 +66,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .js .menu-button .i{width:16px;height:16px;stroke-width:2.5}
   .js .menu-button[aria-expanded=true]{background:#fff;color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue)}
   .js .menu-button[aria-expanded=true] .i{transform:rotate(180deg)}
-  .js .topnav{display:none;flex-basis:calc(100% + 32px);margin:0 -16px;background:#fff;border-bottom:1px solid #aeb7bd}
+  .js .topnav{display:none;flex-basis:calc(100% + 2 * var(--edge));margin:0 calc(-1 * var(--edge));background:#fff;border-bottom:1px solid #aeb7bd}
   .js .topnav.open{display:block}
   .js .topnav ul{display:block;padding:8px 0;font-size:17px}
-  .js .topnav a{display:flex;min-height:52px;padding:0 16px;color:var(--blue);font-weight:600;text-decoration:underline}
+  .js .topnav a{display:flex;min-height:52px;padding:0 var(--edge);color:var(--blue);font-weight:600;text-decoration:underline}
   .js .topnav a:hover{color:var(--deep)}
-  .js .menu-about{display:block;border-top:1px solid var(--line);margin:8px 16px 0}
+  .js .menu-about{display:block;border-top:1px solid var(--line);margin:8px var(--edge) 0}
   .js .menu-about a{padding:0;font-weight:400}}
 
 /* page */
