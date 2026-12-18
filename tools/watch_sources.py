@@ -7,7 +7,8 @@ Feeds are listed in watch/feeds.csv (kind `rss`; `links`: every <a> whose href c
 Legislature's OData CommitteeMeetings query, one item per held meeting; or `measures`: its OData Measures query, one
 item per filed bill). A feed item is new if its URL isn't in
 watch/seen.txt or already queued; a press release goes in the digest only if its title or description matches a
-keyword (a bill: its catch line or relating-to clause), a hearing always does (the feed's query picks the committees).
+keyword (a bill: its catch line or relating-to clause), a hearing always does (the feed's query picks the committees),
+with its MP3 link looked up once through the Legislature's video player API (Invintus getDetailed).
 Changed documents come from sources/_versions_log.csv (the fetch-sources weekly refresh); a change whose extracted
 text is identical (markup only) is skipped. Every item looked at is added to watch/seen.txt. No file is written when
 nothing is new. Runs in the watch-sources GitHub Action; triage of the digest is a separate step (RUNBOOK).
@@ -23,12 +24,13 @@ import os
 import re
 import sys
 import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, manifest_by_path, read_queue, text_path
-from fetch_sources import VERSIONS_LOG, _describe, download
+from fetch_sources import UA, VERSIONS_LOG, _describe, download
 
 FEEDS = os.path.join(ROOT, "watch", "feeds.csv")
 SEEN = os.path.join(ROOT, "watch", "seen.txt")
@@ -120,6 +122,41 @@ def hearing_items(data, today):
     return out
 
 
+# The key Invintus's public player loader (player.invintus.com/loader.js) sends for every embed, the Legislature's
+# player included; the Legislature has no public key (help desk, Dec 17, 2026). adr/20261218-1500-hearing-audio-via-invintus-api.md
+INVINTUS_API = "https://api.v3.invintus.com/v2/Event/getDetailed"
+INVINTUS_HEADERS = {"authorization": "embedder", "wsc-api-key": "7WhiEBzijpritypp8bqcU7pfU9uicDR"}
+PLAYER_RE = re.compile(rb"mediaplayer/?\?clientID=(\d+)&(?:amp;)?eventID=(\d+)")
+
+
+def player_ids(page):
+    """(clientID, eventID) of the video player linked from a Meeting Materials page, or None."""
+    m = PLAYER_RE.search(page)
+    return (m[1].decode(), m[2].decode()) if m else None
+
+
+def audio_link(data):
+    """The MP3 download link in an Invintus getDetailed response, or None (not posted yet, or an error)."""
+    return ((json.loads(data).get("data") or {}).get("downloadLinks") or {}).get("audioDownloadURI")
+
+
+def recording(materials_url):
+    """(MP3 link, player URL) for a hearing: one request to its Meeting Materials page, one to Invintus.
+    Raises ValueError when either has none."""
+    page, _, _ = download(materials_url)
+    ids = player_ids(page)
+    if not ids:
+        raise ValueError("no video player on the Meeting Materials page")
+    player = f"https://olis.oregonlegislature.gov/liz/mediaplayer/?clientID={ids[0]}&eventID={ids[1]}"
+    body = json.dumps({"clientID": ids[0], "eventID": ids[1], "showDownloadLinks": True}).encode()
+    headers = {"User-Agent": UA, "Content-Type": "application/json", **INVINTUS_HEADERS}
+    with urllib.request.urlopen(urllib.request.Request(INVINTUS_API, body, headers), timeout=60) as r:
+        mp3 = audio_link(r.read())
+    if not mp3:
+        raise ValueError("the player has no download link yet")
+    return mp3, player
+
+
 def measure_items(data):
     """(catch line, OLIS overview URL, relating-to clause) per measure in an OData Measures response.
     shortcut: one session per feeds.csv row; add a row for a special session (e.g. 2027S1)."""
@@ -203,7 +240,14 @@ def main():
                 continue
             link = urllib.parse.quote(url, safe=":/?&=%#,;+@!$'()*~")
             if feed["kind"] == "hearings":
-                hearings.append(f"- [{title}]({link}): recording, agenda and Recording Log")
+                # shortcut: a recording not posted by the next morning isn't looked up again; copy it from the player
+                try:
+                    mp3, player = recording(url)
+                    found = f"MP3: {mp3} (player: {player})"
+                except Exception as e:  # noqa: BLE001
+                    why = str(e) if isinstance(e, ValueError) else _describe(e)
+                    found = f"MP3 link not found ({why}): copy it from the player"
+                hearings.append(f"- [{title}]({link}): agenda and Recording Log. {found}")
             elif hits := keywords(f"{title} {desc}"):
                 who = desc or feed["name"]
                 line = f"- [{title or url}]({link}): {who.rstrip('.')}. Matched: {', '.join(hits)}"

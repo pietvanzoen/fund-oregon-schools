@@ -1,21 +1,19 @@
 name: zz-invintus-probe
-# TEMPORARY: discover the Invintus player's API call; removed before the PR.
+# TEMPORARY: run the new lookup on a runner; removed before the PR.
 on:
   push:
     branches: ["claude/project-thread-07nlrm"]
-    paths: [".github/workflows/zz-invintus-probe.yml"]
+    paths: [".github/workflows/zz-invintus-probe.yml", "tools/watch_sources.py"]
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          UA='Mozilla/5.0 (compatible; oregon-ed-trail-archiver; +https://github.com/pietvanzoen/oregon-ed-trail)'
-                    echo; echo ===== getDetailed
-          curl -sS -A "$UA" -X POST https://api.v3.invintus.com/v2/Event/getDetailed \
-            -H 'Content-Type: application/json' -H 'wsc-api-key: 7WhiEBzijpritypp8bqcU7pfU9uicDR' \
-            -H 'authorization: embedder' \
-            -d '{"clientID":"4879615486","eventID":"2026121007","showDownloadLinks":true,"includePrivate":false}' -o d.json -w '%{http_code}\n'
-          python3 -c "import json;d=json.load(open('d.json'));print(json.dumps(d,indent=1)[:6000])"
-          grep -oE '"[^"]*"\s*:\s*"[^"]*\.mp3[^"]*"' d.json
+          cd tools && python3 -c "
+          from watch_sources import recording
+          print(recording('https://olis.oregonlegislature.gov/liz/2025I1/Committees/HED/2026-12-01-08-30/MeetingMaterials'))
+          print(recording('https://olis.oregonlegislature.gov/liz/2025I1/Committees/JWMED/2026-01-14-11-30/MeetingMaterials'))
+          "

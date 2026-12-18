@@ -2,7 +2,16 @@ import os
 import unittest
 
 from helpers import PAGE, ArchiveTest
-from watch_sources import hearing_items, keywords, link_items, measure_items, rss_items, text_change
+from watch_sources import (
+    audio_link,
+    hearing_items,
+    keywords,
+    link_items,
+    measure_items,
+    player_ids,
+    rss_items,
+    text_change,
+)
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
 <item><title>Statement on the Revenue Forecast</title><link>https://leg.x/a b.pdf</link>
@@ -63,6 +72,20 @@ class Helpers(unittest.TestCase):
                 "",
             )
         ]
+
+    def test_player_ids(self):
+        page = b'<a href="https://olis.oregonlegislature.gov/liz/mediaplayer/?clientID=4879615486&amp;eventID=2026121007">Video</a>'
+        assert player_ids(page) == ("4879615486", "2026121007")
+        assert player_ids(b"<p>No video yet</p>") is None
+
+    def test_audio_link(self):
+        data = b'{"errors": {"hasError": false}, "data": {"downloadLinks": {"audioDownloadURI": "https://m.x/ab_audio.mp3", "videoDownloadURI": "https://m.x/ab.mp4"}}}'
+        assert audio_link(data) == "https://m.x/ab_audio.mp3"
+        assert audio_link(b'{"errors": {"hasError": false}, "data": {"title": "not posted yet"}}') is None
+        assert (
+            audio_link(b'{"errors": {"hasError": true, "message": "API key authentication failed"}, "data": null}')
+            is None
+        )
 
     def test_measure_items(self):
         # one item per filed measure, linked to its OLIS overview page; the catch line is the title
