@@ -6,10 +6,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
+import { build } from "../src/_includes/archive/build.js";
+import { load } from "../src/_includes/archive/load.js";
 import { BY, COLUMN_NOTES } from "../src/_includes/archive/pages/calculator-columns.js";
 import { FIELDS, formulaModel } from "../src/_includes/archive/pages/tools.js";
 import { csvFile } from "../src/assets/calculator-csv.js";
-import { weightBounds } from "../src/assets/calculator-results.js";
+import { readWeights, weightBounds } from "../src/assets/calculator-results.js";
 import { LABELS, studentsHtml } from "../src/assets/calculator-view.js";
 import { KEYS, LAW_CAP } from "../src/assets/ssf-formula.js";
 
@@ -23,6 +25,8 @@ const tables = {
 };
 const model = formulaModel(tables);
 const YEARS = ["cur", "prior"];
+// the CSV columns each key has: its weight at the calculation and the department's, and the department's counts
+const columnsOf = (k) => [`weight_${k}`, `weight_${k}_dept`, ...YEARS.map((y) => `${k}_dept_${y}`)];
 
 describe("every weight key reaches every place", () => {
   it("LABELS names each key and nothing else", () => {
@@ -66,16 +70,18 @@ describe("every weight key reaches every place", () => {
     const header = parse(out, { columns: true, to: 1 })[0] ?? {};
     const cols = Object.keys(header);
     for (const k of KEYS) {
-      const want = [`weight_${k}`, `weight_${k}_dept`, ...(k === "sped" ? [] : YEARS.map((y) => `${k}_dept_${y}`))];
-      for (const c of want) assert.ok(cols.includes(c), `calculator-csv.js COLUMNS: ${c}`);
+      for (const c of columnsOf(k)) assert.ok(cols.includes(c), `calculator-csv.js COLUMNS: ${c}`);
     }
   });
 
   it("the method page describes each of those columns", () => {
     const notes = COLUMN_NOTES["ssf-calculation-2026-27-current-law.csv"];
     for (const k of KEYS) {
-      const want = [`weight_${k}`, `weight_${k}_dept`, ...(k === "sped" ? [] : YEARS.map((y) => `${k}_dept_${y}`))];
-      for (const c of want) assert.ok(notes[c], `calculator-columns.js: no description for ${c} (BY, GROUP, COUNTED)`);
+      for (const c of columnsOf(k))
+        assert.ok(
+          notes[c] && !notes[c].includes("undefined"),
+          `calculator-columns.js: no usable description for ${c} (BY, GROUP, COUNTED): ${notes[c]}`,
+        );
     }
   });
 
@@ -93,13 +99,19 @@ describe("every weight key reaches every place", () => {
     assert.deepEqual([...FIELDS.map(([k]) => k), "small"].sort(), [...KEYS].sort(), "tools.js FIELDS (and smallField)");
   });
 
-  it("each key has bounds its boxes and readWeights use", () => {
+  it("each key's boxes and readWeights use its weightBounds", () => {
+    const page = build(load()).pages.find((p) => p.url === "/tools/formula-calculator/");
+    const html = page.html + page.aside;
     for (const k of KEYS) {
       const [lo, hi] = weightBounds(k);
-      assert.ok(lo < hi, `calculator-results.js weightBounds(${k})`);
-      assert.ok(
-        model.weights[k] >= lo && model.weights[k] <= hi,
-        `current law's ${k} weight inside weightBounds(${k})`,
+      assert.ok(lo < hi && model.weights[k] >= lo && model.weights[k] <= hi, `weightBounds(${k}) holds current law`);
+      for (const id of [`w-${k}`, `d-${k}`])
+        assert.match(html, new RegExp(`id="${id}"[^>]* min="${lo}" max="${hi}"`), `tools.js: box ${id}'s range`);
+      const read = (v) => readWeights({ ...model.weights, [k]: v }, model.weights).invalid.includes(k);
+      assert.deepEqual(
+        [lo, hi, lo - 0.01, hi + 0.01].map(read),
+        [false, false, true, true],
+        `readWeights' range for ${k}`,
       );
     }
   });
