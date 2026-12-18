@@ -15,7 +15,7 @@ const MARK = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString("base64
 
 const h = (type, style, ...children) => ({ type, props: { style: { display: "flex", ...style }, children } });
 const mark = (size) => ({ type: "img", props: { src: MARK, width: size, height: size } });
-const address = (url) => `oregonedtrail.org${url === "/" ? "" : url.replace(/\/$/, "")}`;
+export const address = (url) => `oregonedtrail.org${url === "/" ? "" : url.replace(/\/$/, "")}`;
 
 // The home page: the site name and what it is, on the masthead blue
 function homeCard(description) {
@@ -41,10 +41,12 @@ function homeCard(description) {
   );
 }
 
-// Any other page: masthead bar, the page's kind as a pill, its title, its address. Long titles get a smaller size,
-// then are cut at three lines
+// A page card's title size in px: long titles get a smaller size, then are cut at three lines
+export const titleSize = (title) => (title.length <= 50 ? 64 : title.length <= 90 ? 54 : 46);
+
+// Any other page: masthead bar, the page's kind as a pill, its title, its address
 function pageCard({ url, title, kind }) {
-  const size = title.length <= 50 ? 64 : title.length <= 90 ? 54 : 46;
+  const size = titleSize(title);
   return h(
     "div",
     { width: "100%", height: "100%", flexDirection: "column", background: "#f0f4f5", color: "#212b32" },

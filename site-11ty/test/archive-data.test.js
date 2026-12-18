@@ -1,7 +1,7 @@
 // index (data.js) and registry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { index } from "../src/_includes/archive/data.js";
+import { index, newestDate, parseGitLog } from "../src/_includes/archive/data.js";
 import { registry } from "../src/_includes/archive/entities.js";
 
 const archive = {
@@ -130,6 +130,32 @@ describe("registry", () => {
       () => registry({ ...base, topics: { "x.md": topic("Elsewhere", "X") }, topicFiles: ["x.md"] }),
       /topics\/x\.md: front matter needs `group:` set to one of: How much; How it's shared; What it buys/,
     ));
+});
+
+// two commits, newest first, as `git log --name-only --format=%x01%cs` prints them
+const LOG = "\x012026-12-17\n\na.md\nb/c.md\n\n\x012026-12-10\n\na.md\nd/e.md\n";
+
+describe("git log", () => {
+  it("keeps each file's newest commit", () => {
+    assert.deepEqual(
+      [...parseGitLog(LOG)],
+      [
+        ["a.md", [1, "2026-12-17"]],
+        ["b/c.md", [1, "2026-12-17"]],
+        ["d/e.md", [2, "2026-12-10"]],
+      ],
+    );
+  });
+  it("is empty when git printed nothing", () => assert.equal(parseGitLog("").size, 0));
+  it("dates a set of files and folders by the newest commit touching any of them", () => {
+    const log = parseGitLog(LOG);
+    assert.equal(newestDate(log, ["d"]), "2026-12-10");
+    assert.equal(newestDate(log, ["d", "b"]), "2026-12-17");
+    assert.equal(newestDate(log, ["d/e.md"]), "2026-12-10");
+    // a folder matches by its path, not a prefix of a name
+    assert.equal(newestDate(log, ["d/e"]), "");
+    assert.equal(newestDate(log, []), "");
+  });
 });
 
 // Two rows with one id would put whichever came last on a chart (#488)

@@ -1,5 +1,6 @@
 // pattern: functional core
 // The archive as the build reads it: load()'s files, indexed for lookups. Pure; build() calls it with load()'s result.
+// Also the git log's parsing and newest-date choice, for "Last updated" (load.js runs git).
 
 // One id per row: two rows with one id would silently keep the last, which can put the wrong figure on a chart
 const byId = (rows, file, what = "rows") => {
@@ -50,4 +51,22 @@ export function index(archive) {
     dataRows,
     visuals: byId(archive.visuals, "analysis/visuals", "files"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
   };
+}
+
+// `git log --name-only --format=%x01%cs` output, newest first -> file -> [commit number, date] of its newest commit
+export function parseGitLog(out) {
+  const seen = new Map();
+  out.split("\x01").forEach((commit, i) => {
+    const [date, ...files] = commit.split("\n");
+    for (const f of files) if (f && !seen.has(f)) seen.set(f, [i, date]);
+  });
+  return seen;
+}
+
+// Date of the newest commit touching any of these files or folders, "" when none did
+export function newestDate(log, files) {
+  let best = null;
+  for (const f of files)
+    for (const [p, hit] of log) if ((p === f || p.startsWith(`${f}/`)) && (!best || hit[0] < best[0])) best = hit;
+  return best ? best[1] : "";
 }
