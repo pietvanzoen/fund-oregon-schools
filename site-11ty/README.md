@@ -27,7 +27,8 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   topic, person and glossary pages for search.
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
-  `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants.
+  `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
+  total, or a model number is missing (`test/formula-check.test.js`; golden cases in `test/golden-cases.test.js`).
   What the page shows (input checks, totals, filter, sort, rows) is `src/assets/calculator-core.js`; `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
   `adr/20261210-0004-node-tests-for-site-functional-cores.md`).

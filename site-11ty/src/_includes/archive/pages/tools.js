@@ -29,13 +29,16 @@ import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
 import { Page } from "../page.js";
 
-export function toolPages(ctx, pages) {
-  const { tables } = ctx;
-  // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
-  const DATA = "analysis/data/ssf_districts_2026-27.csv";
-  const STATE = "analysis/data/ssf_statewide_2026-27.csv";
-  const state = Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, Number(r.value)]));
-  const n = (r, k) => Number(r[k]);
+const DATA = "analysis/data/ssf_districts_2026-27.csv";
+const STATE = "analysis/data/ssf_statewide_2026-27.csv";
+const IDS = "analysis/data/district_ids.csv";
+// a blank or missing cell is NaN, not 0, so checkFormula catches it
+const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]));
+const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, n(r, "value")]));
+
+// The calculator's model from analysis/data's tables (file name -> rows); the page embeds it, golden-cases.test.js uses it
+export function formulaModel(tables) {
+  const state = statewide(tables);
   const counts = (r, y) => ({
     sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
     el: n(r, `el_${y}`),
@@ -43,11 +46,11 @@ export function toolPages(ctx, pages) {
     pregnant_parenting: n(r, `pregnant_parenting_${y}`),
     small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
   });
-  const IDS = "analysis/data/district_ids.csv";
-  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, Number(r.nces_locale)]));
-  const model = {
+  const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, n(r, "nces_locale")]));
+  return {
     pot: state.district_pot,
     ratio: state.funding_ratio,
+    transportation: state.transportation_total,
     weights: {
       sped: state.weight_sped,
       el: state.weight_el,
@@ -75,8 +78,21 @@ export function toolPages(ctx, pages) {
       },
       admr: n(r, "admr_2026_27"),
       locale: locale[r.id],
+      // ODE's printed figures only the build checks (formula-check.js); left out of the page, as is transportation
+      check: {
+        admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
+        postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
+        gpg: n(r, "general_purpose_grant"),
+      },
     })),
   };
+}
+
+export function toolPages(ctx, pages) {
+  const { tables } = ctx;
+  // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
+  const state = statewide(tables);
+  const model = formulaModel(tables);
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const tableRows = [...base.rows, outsideRow(base, model.ratio)];
   const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
@@ -230,13 +246,13 @@ The tables below show one district's students with extra weight, then work it th
 - **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight, and any special education students a higher cap counts, to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
 - **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
 - **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
-- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed grant to within $1; the site's build fails if it doesn't.
+- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed General Purpose Grant and grant to within $1, and each district's student counts give back its printed ADMw in both years; the site's build fails if they don't.
 - **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
 - **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}); each district's locale: [\`${IDS}\`](${BLOB}${IDS}).
 `,
       "tools/formula-calculator",
     ) +
-    `<script type="application/json" id="calc-data">${JSON.stringify(model).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "check" || k === "transportation" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
   const DOCK = [...FIELDS.map(([k, label]) => [k, label]), ["small", "Small school corrections"]];
   const dockField = ([k, label]) =>
