@@ -12,11 +12,10 @@ jobs:
     steps:
       - run: |
           UA='Mozilla/5.0 (compatible; oregon-ed-trail-archiver; +https://github.com/pietvanzoen/oregon-ed-trail)'
-          curl -sS -A "$UA" https://player.invintus.com/loader.js | tail -c 2700
-          echo; echo ===== getDetailed
+                    echo; echo ===== getDetailed
           curl -sS -A "$UA" -X POST https://api.v3.invintus.com/v2/Event/getDetailed \
             -H 'Content-Type: application/json' -H 'wsc-api-key: 7WhiEBzijpritypp8bqcU7pfU9uicDR' \
-            -H 'authorization: 7WhiEBzijpritypp8bqcU7pfU9uicDR' \
-            -d '{"clientID":"4879615486","eventID":"2026121007","showStreams":true}' -o d.json -w '%{http_code}\n'
+            -H 'authorization: embedder' \
+            -d '{"clientID":"4879615486","eventID":"2026121007","showDownloadLinks":true,"includePrivate":false}' -o d.json -w '%{http_code}\n'
           python3 -c "import json;d=json.load(open('d.json'));print(json.dumps(d,indent=1)[:6000])"
           grep -oE '"[^"]*"\s*:\s*"[^"]*\.mp3[^"]*"' d.json
