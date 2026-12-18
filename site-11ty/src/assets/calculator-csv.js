@@ -9,10 +9,10 @@ import { BASE_TARGET, calculate, KEYS, LAW_CAP, localBeforeCap, sum, uncappedGra
 
 /** @typedef {import("./ssf-formula.js").Model} Model */
 
-// A text field: always quoted, quotation marks doubled, and a leading = + - or @ gets an apostrophe in front so a
+// A text field: always quoted, quotation marks doubled, and a leading = + - @ tab or CR gets an apostrophe in front so a
 // spreadsheet reads text and not a formula
 /** @param {string} s */
-export const csvText = (s) => `"${(/^[=+\-@]/.test(s) ? `'${s}` : s).replaceAll('"', '""')}"`;
+export const csvText = (s) => `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replaceAll('"', '""')}"`;
 const csvNumber = (v) => (Number.isFinite(v) ? String(v) : "");
 
 // "ssf-calculation-2026-27-" and only what changed from current law: "el0.6-cap12", "nocap", or "current-law"
@@ -44,7 +44,6 @@ const COLUMNS = [
   ...["cap", "ratio_dept", "formula_total", "transportation_total", "outside_at_target"],
   ...["estimate_date", "page_url", "note"],
 ];
-export const CSV_COLUMNS = COLUMNS;
 const TEXT = new Set(["id", "district", "county", "estimate_date", "page_url", "note"]);
 const NOTE = "Our calculation, not the department's";
 

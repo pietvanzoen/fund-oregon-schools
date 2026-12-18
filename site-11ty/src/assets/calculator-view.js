@@ -125,6 +125,8 @@ export function rowHtml(x) {
 }
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+// a signed count of weighted students: "+ 20.4000", "− 40.0000", and "0.0000" for none
+const n4signed = (v) => (Math.round(Math.abs(v) * 1e4) === 0 ? n4(0) : `${v > 0 ? "+" : "−"} ${n4(v)}`);
 const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // The department's figure for a step and the page it prints it on, as the Department column shows it: the figure, then
@@ -134,15 +136,15 @@ const DOC_NAMES = { est: "2026-27 estimates", cur: "2026-27 ADMw breakout", prio
 const printed = (d, docs, doc, figure) => {
   if (!docs || !d.pages) return figure;
   const page = d.pages[doc];
-  return `${figure}<a class="calc-src" href="${esc(docs[doc])}#page=${page}" aria-label="${DOC_NAMES[doc]}, page ${page}">p.${page}</a>`;
+  return `${figure}<a class="calc-src" href="${esc(docs[doc])}#page=${page}" aria-label="p.${page}, ${DOC_NAMES[doc]}">p.${page}</a>`;
 };
 const n2 = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // "The math"'s live worked example: one district (d, from the page's model), its calculate() row at your weights (x,
 // at ratio) and at current law (law, at lawRatio), side by side, and the department's printed figure (docs: the
-// source documents' addresses). Each step names its column in the calculation's CSV (calculator-csv.js).
-/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio @param {Record<string, string>} [docs] */
-export function workedExample(d, x, ratio, law, lawRatio, docs) {
+// source documents' addresses; deptRatio: the department's printed funding ratio, current law's when not given). Each step names its column in the calculation's CSV (calculator-csv.js).
+/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio @param {Record<string, string>} [docs] @param {number} [deptRatio] */
+export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawRatio) {
   const local = localBeforeCap(d);
   const dept = (/** @type {"est" | "cur" | "prior"} */ doc, /** @type {string} */ figure) =>
     printed(d, docs, doc, figure);
@@ -185,8 +187,8 @@ export function workedExample(d, x, ratio, law, lawRatio, docs) {
       name: `added_${y}`,
       label: `Weighted students added, ${year[y]}`,
       note: "Each group's students times its change in weight",
-      law: n4(law.added[y]),
-      value: n4(x.added[y]),
+      law: n4signed(law.added[y]),
+      value: n4signed(x.added[y]),
       dept: "",
     })),
     ...years.map((y) => ({
@@ -194,7 +196,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs) {
       label: `ADMw, ${year[y]}`,
       note:
         y === "prior"
-          ? "The data file can be 0.01 off the department's printed total in 19 districts, because it adds rounded blocks."
+          ? "The data file adds the department's rounded blocks, so it can be 0.01 off the printed total."
           : undefined,
       law: n4(law.admwNew[y]),
       value: n4(x.admwNew[y]),
@@ -221,7 +223,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs) {
       label: "Times the funding ratio",
       law: `× ${lawRatio.toFixed(9)}`,
       value: `× ${ratio.toFixed(9)}`,
-      dept: dept("est", `× ${lawRatio.toFixed(9)}`),
+      dept: dept("est", `× ${deptRatio.toFixed(9)}`),
     },
     {
       name: "gpg",
@@ -244,11 +246,12 @@ export function workedExample(d, x, ratio, law, lawRatio, docs) {
   ];
 }
 
+// the roles keep the table's meaning where the phone layout stops it displaying as one (site.css)
 export const exampleHtml = (steps) =>
   steps
     .map(
       (x) =>
-        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.name ? `<span class="calc-hint"><code>${esc(x.name)}</code></span>` : ""}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td>${x.law}</td><td${x.tone || ""}>${x.value}</td><td class="calc-dept">${x.dept ?? ""}</td></tr>`,
+        `<tr role="row"${x.total ? ' class="calc-total"' : ""}><th scope="row" role="rowheader">${esc(x.label)}${x.name ? `<span class="calc-hint"><code>${esc(x.name)}</code></span>` : ""}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td role="cell">${x.law}</td><td role="cell"${x.tone || ""}>${x.value}</td><td role="cell" class="calc-dept">${x.dept ?? ""}</td></tr>`,
     )
     .join("");
 

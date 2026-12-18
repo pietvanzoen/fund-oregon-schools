@@ -286,8 +286,8 @@ describe("workedExample", () => {
       [
         ["Special education students counted, 2026-27", "sped_counted_cur", "2.00", "3.00"],
         ["Special education students counted, 2025-26", "sped_counted_prior", "1.50", "1.50"],
-        ["Weighted students added, 2026-27", "added_cur", "0.0000", "1.5000"],
-        ["Weighted students added, 2025-26", "added_prior", "0.0000", "0.2500"],
+        ["Weighted students added, 2026-27", "added_cur", "0.0000", "+ 1.5000"],
+        ["Weighted students added, 2025-26", "added_prior", "0.0000", "+ 0.2500"],
         ["ADMw, 2026-27", "admw_cur_new", "9.0000", "10.5000"],
         ["ADMw, 2025-26", "admw_prior_new", "8.5000", "8.7500"],
       ],
@@ -341,8 +341,43 @@ describe("workedExample", () => {
       assert.equal(by(withDocs, label).dept, "");
     assert.equal(by(steps, "General Purpose Grant").dept, "$9,500");
   });
-  it("says the 2025-26 ADMw can be 0.01 off the printed total", () =>
-    assert.match(by(steps, "ADMw, 2025-26").note, /0\.01 off the department's printed total in 19 districts/));
+  it("signs the weighted students added: a lowered weight shows a minus, none shows 0.0000", () => {
+    const lowered = workedExample(
+      F,
+      { ...row, added: { cur: -40, prior: 20.4 } },
+      0.8,
+      { ...LAWROW, added: { cur: 0, prior: -0.5 } },
+      0.95,
+    );
+    const added = lowered.filter((x) => /^Weighted students added/.test(x.label));
+    assert.deepEqual(
+      added.map((x) => [x.law, x.value]),
+      [
+        ["0.0000", "− 40.0000"],
+        ["− 0.5000", "+ 20.4000"],
+      ],
+    );
+  });
+  it("says the 2025-26 ADMw can be 0.01 off the printed total, without a count of districts", () => {
+    const note = by(steps, "ADMw, 2025-26").note;
+    assert.match(note, /can be 0\.01 off the printed total/);
+    assert.doesNotMatch(note, /\d+ districts/);
+  });
+  it("shows the department's printed funding ratio, not the recomputed one", () => {
+    const printed = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS, 0.9512345);
+    assert.match(by(printed, "Times the funding ratio").dept, /^× 0\.951234500</);
+    assert.equal(by(printed, "Times the funding ratio").law, "× 0.950000000");
+  });
+  it("labels the department's page link with its visible text first", () => {
+    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    assert.match(by(withDocs, "ADMw, 2025-26").dept, /aria-label="p\.16, 2025-26 ADMw breakout"/);
+  });
+  it("gives the rows table roles, so a phone layout that drops the table display keeps its meaning", () => {
+    const html = exampleHtml(workedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
+    assert.equal(html.match(/<tr role="row"/g).length, 14);
+    assert.ok(html.includes('<th scope="row" role="rowheader">'));
+    assert.equal(html.match(/<td role="cell"/g).length, 14 * 3);
+  });
   it("says when the grant would be below $0", () => {
     const low = workedExample(
       { ...F, local: 9000 },
@@ -371,10 +406,14 @@ describe("workedExample", () => {
   it("renders a row per step with all columns, the change tinted, the column name under the label", () => {
     const html = exampleHtml(workedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
     assert.equal(html.match(/<tr/g).length, 14);
-    assert.ok(html.includes('<td></td><td class="calc-down">−$1,100</td><td class="calc-dept"></td>'));
-    assert.ok(html.includes("<td>× 0.950000000</td><td>× 0.800000000</td>"));
+    assert.ok(
+      html.includes(
+        '<td role="cell"></td><td role="cell" class="calc-down">−$1,100</td><td role="cell" class="calc-dept"></td>',
+      ),
+    );
+    assert.ok(html.includes('<td role="cell">× 0.950000000</td><td role="cell">× 0.800000000</td>'));
     assert.ok(html.includes('<span class="calc-hint"><code>sped_counted_cur</code></span>'));
-    assert.ok(html.includes('<td class="calc-dept">$6,000<a '));
+    assert.ok(html.includes('<td role="cell" class="calc-dept">$6,000<a '));
   });
 });
 

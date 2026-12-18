@@ -6,6 +6,8 @@ import { describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
 import { formulaModel } from "../src/_includes/archive/pages/tools.js";
 import { csvFile, csvName, csvText } from "../src/assets/calculator-csv.js";
+import { workedExample } from "../src/assets/calculator-view.js";
+import { calculate } from "../src/assets/ssf-formula.js";
 
 const read = (f) => parse(fs.readFileSync(new URL(`fixtures/golden/${f}`, import.meta.url)), { columns: true });
 const model = {
@@ -30,8 +32,8 @@ describe("csvText", () => {
     assert.equal(csvText("Smith, SD"), '"Smith, SD"');
     assert.equal(csvText('the "big" one'), '"the ""big"" one"');
   });
-  it("puts an apostrophe before a leading = + - or @, so a spreadsheet reads text, not a formula", () => {
-    for (const c of ["=", "+", "-", "@"]) assert.equal(csvText(`${c}1+1`), `"'${c}1+1"`);
+  it("puts an apostrophe before a leading = + - @ tab or CR, so a spreadsheet reads text, not a formula", () => {
+    for (const c of ["=", "+", "-", "@", "\t", "\r"]) assert.equal(csvText(`${c}1+1`), `"'${c}1+1"`);
     assert.equal(csvText("a=b"), '"a=b"');
   });
 });
@@ -278,5 +280,23 @@ describe("a name with a leading = in the file", () => {
     };
     const line = csvFile(evil, LAW, LAW_CAP).text.split("\n")[1];
     assert.ok(line.startsWith(`"1894","'=HYPERLINK(""x"")","'+Baker",`), line);
+  });
+});
+
+describe("the worked example on the real data", () => {
+  it("shows a lowered weight as a negative number of weighted students added (EL 0.3 for Molalla River SD 35)", () => {
+    const d = model.districts.find((x) => x.id === "1925");
+    const weights = { ...LAW, el: 0.3 };
+    const rows = calculate(model, weights, LAW_CAP);
+    const law = calculate(model, LAW, LAW_CAP);
+    const at = (r) => r.rows.find((x) => x.id === "1925");
+    const steps = workedExample(d, at(rows), rows.ratio, at(law), law.ratio);
+    const added = steps.filter((s) => /^added_/.test(s.name));
+    assert.ok(at(rows).added.cur < 0);
+    for (const s of added) assert.match(s.value, /^− \d/);
+    assert.deepEqual(
+      added.map((s) => s.law),
+      ["0.0000", "0.0000"],
+    );
   });
 });

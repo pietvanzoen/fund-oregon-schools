@@ -129,10 +129,6 @@ export function extendedParts(district, odeWeights, newWeights, cap = LAW_CAP) {
   };
 }
 
-/** @param {District} district @param {Record<string, number>} odeWeights @param {Record<string, number>} newWeights @param {number} [cap] */
-export const extendedAdmw = (district, odeWeights, newWeights, cap = LAW_CAP) =>
-  extendedParts(district, odeWeights, newWeights, cap).ext;
-
 // One district at the new funding ratio:
 //   General Purpose Grant = target per ADMw × extended ADMw × funding ratio
 //   grant = General Purpose Grant + transportation grant − local revenue, never less than $0

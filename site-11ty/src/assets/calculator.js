@@ -163,6 +163,7 @@ function update(shout = false) {
       law.rows.find((x) => x.id === id),
       law.ratio,
       model.docs,
+      model.ratio,
     ),
   );
   const query = $("calc-filter").value;

@@ -32,6 +32,7 @@ import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB, SITE } from "../../site.js";
 import { citeCard } from "../cite.js";
+import { reEscape } from "../format.js";
 import { Page } from "../page.js";
 
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
@@ -49,7 +50,7 @@ const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k
 const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, n(r, "value")]));
 
 // The page each of a district's three source documents prints it on, from its source column (NaN if one is missing)
-const pageIn = (source, doc) => Number(source.match(new RegExp(`\\[SRC:ode/ssf/${doc}\\.pdf p\\.(\\d+)\\]`))?.[1]);
+const pageIn = (source, doc) => Number(source.match(new RegExp(`\\[SRC:${reEscape(doc)} p\\.(\\d+)\\]`))?.[1]);
 
 // The calculator's model from analysis/data's tables (file name -> rows); the page embeds it, golden-cases.test.js uses it
 export function formulaModel(tables) {
@@ -88,11 +89,7 @@ export function formulaModel(tables) {
       adj: n(r, "revenue_adjustment"),
       ssf: n(r, "ssf_grant"),
       gpg: n(r, "general_purpose_grant"),
-      pages: {
-        est: pageIn(r.source, "2026-27_ssf-estimates_2026-11-16"),
-        cur: pageIn(r.source, "2026-27_admw-breakout_2026-11-16"),
-        prior: pageIn(r.source, "2025-26_admw-breakout_2026-05-01"),
-      },
+      pages: Object.fromEntries(Object.entries(DOCS).map(([k, f]) => [k, pageIn(r.source, f)])),
       counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
       // the child count before the special education cap, and the department's count at 11% (#396)
       iep: {
@@ -251,7 +248,7 @@ The tables below show one district's students with extra weight, then work it th
       model.districts.find((d) => d.id === EXAMPLE),
       model.weights,
     )}</tbody></table>` +
-    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex"><thead><tr><th scope="col">Step</th><th scope="col">Current law</th><th scope="col">Your weights</th><th scope="col">Department</th></tr></thead><tbody id="calc-ex-rows" class="calc-math">${exampleHtml(
+    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">Your weights</th><th scope="col" role="columnheader">Department</th></tr></thead><tbody id="calc-ex-rows" class="calc-math" role="rowgroup">${exampleHtml(
       workedExample(
         model.districts.find((d) => d.id === EXAMPLE),
         base.rows.find((x) => x.id === EXAMPLE),
@@ -259,6 +256,7 @@ The tables below show one district's students with extra weight, then work it th
         base.rows.find((x) => x.id === EXAMPLE),
         base.ratio,
         model.docs,
+        model.ratio,
       ),
     )}</tbody></table></section>` +
     `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
