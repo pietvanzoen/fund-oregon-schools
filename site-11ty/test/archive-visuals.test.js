@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { calDate } from "../src/_includes/archive/visuals/calendar.js";
-import { visualHtml } from "../src/_includes/archive/visuals/index.js";
+import { visualHtml, visualTags } from "../src/_includes/archive/visuals/index.js";
 import { figure, notesBlock, visualText } from "../src/_includes/archive/visuals/rows.js";
 
 const row = (id, value) => ({ id, value, unit: "$M", source: `[SRC:t.pdf p.${id}]` });
@@ -74,6 +74,10 @@ it("lists table columns in the text version without drawing them", () => {
   assert.match(html, /Figures in \$ million\./); // the one unit covers the table columns too
   assert.match(html, /The columns after L are in this table only, not drawn\./);
   assert.match(html, /<li>T: None in 2024\.<\/li>/);
+  // the table sits in a focusable region a keyboard can scroll, and its columns' cites reach the sources list
+  assert.match(html, /<section class="viz-line-scroll" aria-label="Line: table" tabindex="0"><table/);
+  const tags = visualTags(fixture(v), v);
+  assert.ok(tags.includes("[SRC:t.pdf p.3]"), tags); // p.3 is only in the table column
   // a header row groups the table columns under their own label (#301)
   assert.match(html, /<colgroup span="2"><\/colgroup><colgroup span="1"><\/colgroup>/);
   assert.match(html, /<tr><td colspan="2"><\/td><th scope="colgroup">Parts of L<\/th><\/tr>/);
@@ -265,6 +269,7 @@ describe("bad chart data", () => {
     for (const n of ["30.5", "31"]) {
       const f = withRows(sk("data/t/r"), { "data/t/r": row("r", n) });
       assert.ok(visualHtml(f, "s", true).includes(`>$${n} million</tspan>`), n);
+      assert.match(visualHtml(f, "s", true), /<section class="viz-line-scroll" aria-label="S: table" tabindex="0">/);
     }
     // out "30.6": 0.55 allowed, a gap of 0.6 fails
     const f = withRows(sk("data/t/r"), { "data/t/r": row("r", "30.6") });
