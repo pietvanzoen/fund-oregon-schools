@@ -2,7 +2,7 @@
 // The calculator's build check (#358, #483): the model's numbers must be there and add up to ODE's printed ADMw and
 // transportation total, and the formula module must reproduce ODE's printed grants. Tested in test/formula-check.test.js.
 // It runs in _includes/archive/pages/tools.js, so a failure fails the site build.
-import { calculate, KEYS, sum } from "../assets/ssf-formula.js";
+import { calculate, KEYS, POSTGRAD, sum } from "../assets/ssf-formula.js";
 
 /** @type {(a: number, b: number, tol: number, what: string) => void} */
 const near = (a, b, tol, what) => {
@@ -12,7 +12,6 @@ const near = (a, b, tol, what) => {
 // ODE rounds each block's weighted lines, so a district's lines miss its printed ADMw by up to 0.0125 (Dec 2026 data);
 // one student in any weighted group moves it 0.25 or more
 const ADMW_TOLERANCE = 0.02;
-const POSTGRAD = -0.25; // post-graduate scholars' weight (ORS 327.013): printed, not a box on the page
 const YEARS = { cur: "2026-27", prior: "2025-26" };
 
 // every number in the model is there and finite (a blank CSV cell reaches here as NaN)
@@ -24,8 +23,7 @@ function missing(value, at) {
 
 /** @typedef {import("../assets/ssf-formula.js").Model} Model */
 /** @typedef {import("../assets/ssf-formula.js").District} District */
-/** @typedef {import("../assets/ssf-formula.js").Check} Check */
-/** @param {Model & {transportation: number, districts: (District & {check: Check})[]}} model */
+/** @param {Model & {transportation: number}} model */
 export function checkFormula(model) {
   const { districts, ...state } = model;
   for (const at of missing(state, "")) throw new Error(`formula calculator: the model's ${at} is missing`);
@@ -35,8 +33,7 @@ export function checkFormula(model) {
     if (!(d.target > 0)) throw new Error(`formula calculator: ${d.name}'s target per ADMw is ${d.target}`);
     // the student counts at ODE's weights give back each year's printed ADMw
     for (const [y, year] of Object.entries(YEARS)) {
-      const admw =
-        d.check.admr[y] + sum(KEYS, (k) => d.counts[y][k] * model.weights[k]) + POSTGRAD * d.check.postgrad[y];
+      const admw = d.admr[y] + sum(KEYS, (k) => d.counts[y][k] * model.weights[k]) + POSTGRAD * d.postgrad[y];
       near(admw, d[y], ADMW_TOLERANCE, `${d.name}'s ${year} ADMw from its student counts`);
     }
   }
@@ -51,7 +48,7 @@ export function checkFormula(model) {
   const base = calculate(model, model.weights);
   near(base.ratio, model.ratio, 1e-12, "the funding ratio at ODE's weights");
   for (const [i, r] of base.rows.entries()) {
-    near(r.gpg, districts[i].check.gpg, 1, `${r.name}'s General Purpose Grant at ODE's weights`);
+    near(r.gpg, districts[i].gpg, 1, `${r.name}'s General Purpose Grant at ODE's weights`);
     near(r.grant, r.ode, 1, `${r.name}'s grant at ODE's weights`);
   }
 

@@ -15,16 +15,16 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `load.js` is the only module that reads files, runs `git` (one `git log` for every "Last updated" date) or reads
   the clock; `data.js` (`index`) indexes what it returns (and `parseGitLog`/`newestDate` turn its git log into dates) and `entities.js` (`registry`) builds the entities from that, so every other module is a function of the one `ctx` they make (`build(archive)` in `build.js`); `format.js` formats dates and numbers (one `formatAmount` for money) and holds `TAG_RE` and `reEscape`, `entities.js` also holds `LINKS`, the files with a page of their own, `cite.js` builds citation cards, `visuals/` draws each kind
   of visual (`visuals/layout.js` places the marks and labels as plain numbers; the renderers turn them into markup), `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
-  `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
+  `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order. A page builder that needs a file that isn't a page (the calculator's CSV) pushes `{ path, text }` onto `ctx.files` (set up in `data.js`, passed on by `build.js`), and `src/files.11ty.js` writes each one (`adr/20261218-0636-build-written-files.md`).
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js` and `calculator-view.js` (tested in `test/calculator-core.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-results.js`, `calculator-view.js` (tested in `test/calculator-core.test.js`) and `calculator-csv.js` (the calculation's CSV, tested in `test/calculator-csv.test.js`). `jsconfig.json` type-checks the calculator's cores from their JSDoc types
   (`npx tsc -p jsconfig.json`, run in CI). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).
 - `src/_includes/layout.js` is the frame of every page: masthead, search panel, footer, preview card, page metadata (title and description from a file's front matter, or set or built in `src/_includes/archive/`)
   and Umami analytics. `src/*.11ty.js` are the templates; `src/assets/` the CSS and scripts.
-- The build fails on a broken internal link, an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
+- The build fails on a broken internal link, a link to a `#section` its page doesn't have (`brokenAnchors`), an unknown `[[id]]` or an indexable page with no meta description or with a title or description another page uses (`eleventy.config.js` reads the built pages and runs the checks in `src/_includes/site-checks.js`), then Pagefind indexes
   topic, person and glossary pages for search.
 - Calculators are at `/tools/<slug>/` (`adr/20261209-1246-tools-pages-for-calculators.md`): the formula calculator's
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
@@ -34,7 +34,11 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   layout from `calculate()`'s results: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
   those, and the table's filter, sort and columns); `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
-  `adr/20261210-0004-node-tests-for-site-functional-cores.md`).
+  `adr/20261210-0004-node-tests-for-site-functional-cores.md`). The method page
+  (`/tools/formula-calculator/method/`) is built in `src/_includes/archive/pages/calculator-method.js` (its text, the
+  Changes list from `analysis/updates.csv` and the check that every column of the data files and the CSV has a
+  description) from the descriptions in `calculator-columns.js`
+  (`adr/20261218-0650-calculator-column-descriptions-in-the-build.md`).
 - Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
 - `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
 - The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.

@@ -153,7 +153,7 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
 - If a data file or derive script changed, run `make derive` and commit `analysis/derived/`; CI reruns
   them and fails if the output differs.
 - To see the pages as readers will: `make serve` (http://localhost:8080). CI runs
-  the same build on every PR; it fails on a broken internal link, an unknown `[[id]]`, or invalid HTML or an
+  the same build on every PR; it fails on a broken internal link, a link to a `#section` the page has no id for, a formula calculator column with no description (or a description with no column), an unknown `[[id]]`, or invalid HTML or an
   accessibility error in the built pages (html-validate).
 
 ## Search misses

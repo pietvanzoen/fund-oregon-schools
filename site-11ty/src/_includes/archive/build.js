@@ -49,6 +49,7 @@ export function build(archive) {
   };
 
   return {
+    files: ctx.files,
     pages: pages.map((p) => ({
       url: p.url,
       title: p.title,

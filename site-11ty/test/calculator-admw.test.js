@@ -1,0 +1,40 @@
+// The students table's ADMw total against the step table's, on the frozen copy of the 2026-27 data (fixtures/golden/):
+// each district's counts times the weights in use must give the step table's "ADMw, year" within 0.02 at every setting.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { describe, it } from "node:test";
+import { parse } from "csv-parse/sync";
+import { formulaModel } from "../src/_includes/archive/pages/tools.js";
+import { admwFromCounts, studentsHtml } from "../src/assets/calculator-view.js";
+import { calculate } from "../src/assets/ssf-formula.js";
+
+const read = (f) => parse(fs.readFileSync(new URL(`fixtures/golden/${f}`, import.meta.url)), { columns: true });
+const model = formulaModel({
+  "ssf_districts_2026-27.csv": read("ssf_districts_2026-27.csv"),
+  "ssf_statewide_2026-27.csv": read("ssf_statewide_2026-27.csv"),
+  "district_ids.csv": [],
+});
+const SETTINGS = {
+  "current law": [{}, 0.11],
+  "el=0.6": [{ el: 0.6 }, 0.11],
+  "all weights changed, 12% cap": [{ sped: 1.3, el: 0.7, poverty: 0.4, pregnant_parenting: 0.5, small: 1.5 }, 0.12],
+  "no cap": [{ sped: 1.5 }, Infinity],
+};
+
+describe("the students table's ADMw", () => {
+  for (const [name, [w, cap]] of Object.entries(SETTINGS)) {
+    const weights = { ...model.weights, ...w };
+    const { rows } = calculate(model, weights, cap);
+    it(`equals the step table's ADMw in both years for every district at ${name}`, () => {
+      for (const [i, d] of model.districts.entries())
+        for (const y of /** @type {const} */ (["cur", "prior"])) {
+          const mine = admwFromCounts(d, y, weights, cap);
+          assert.ok(Math.abs(mine - rows[i].admwNew[y]) <= 0.02, `${d.name} ${y}: ${mine} vs ${rows[i].admwNew[y]}`);
+        }
+    });
+  }
+  it("shows post-graduate scholars for the two districts that have them, and no one else", () => {
+    const shown = model.districts.filter((d) => studentsHtml(d, model.weights).includes("Post-graduate scholars"));
+    assert.deepEqual(shown.map((d) => d.name).sort(), ["Greater Albany Public SD 8J", "South Umpqua SD 19"]);
+  });
+});

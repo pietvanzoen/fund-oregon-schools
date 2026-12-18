@@ -46,6 +46,7 @@ export function index(archive) {
     news: byId(archive.news, "sources/news/index.jsonl"),
     derived,
     srcInfo,
+    files: [], // files other than pages the build writes: { path, text } (tools.js writes the calculator's CSV)
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,

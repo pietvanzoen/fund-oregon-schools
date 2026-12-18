@@ -9,7 +9,7 @@ import { termCard, termTitle } from "./entities.js";
 import { slug, termSlug } from "./format.js";
 import { pageIcon, pageMeta } from "./page.js";
 
-// List pages long enough to need the "On this page" box that topics and guides have
+// List pages long enough to need the "On this page" box
 const LIST_TOC = new Set(["sources", "timeline", "updates"]);
 
 // Related pages on a term's page, by kind: a page takes the first prefix its id starts with ("" takes the rest)
@@ -200,7 +200,8 @@ export function finish(ctx, pages) {
     if (p.id.startsWith("topic:")) topicCards(p);
     p.aside = "";
     const walk = p.id.startsWith("guide:");
-    if ((p.id.startsWith("topic:") || walk || LIST_TOC.has(p.id)) && heads.length > 1) p.aside += tocBox(heads);
+    // topics, guides, tool pages and the long list pages get the "On this page" box
+    if ((/^(topic|tool|guide):/.test(p.id) || LIST_TOC.has(p.id)) && heads.length > 1) p.aside += tocBox(heads);
     if (p.backlinks.length) p.aside += relatedBox(ctx, p);
     if (p.terms.size) p.aside += termsBox(p);
     if (p.sideEnd) p.aside += p.sideEnd; // a page's own last side box, such as the calculator's weights
