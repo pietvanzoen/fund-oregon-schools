@@ -56,6 +56,12 @@ export function weightChips(weights, law, cap = LAW_CAP) {
   return chips.join("") || "None: current law";
 }
 
+// the district table's sort when a column heading is clicked: numbers sort largest first on the first click; a second click on the same column flips it
+export function nextSort({ key, dir }, clicked) {
+  if (clicked === key) return { key, dir: -dir };
+  return { key: clicked, dir: clicked === "name" || clicked === "county" ? 1 : -1 };
+}
+
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 
 // pot: the formula's total

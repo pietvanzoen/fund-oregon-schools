@@ -19,11 +19,11 @@ export const changeTotal = (rows) => sum(rows, (x) => x.change);
 export const localCovers = ({ zeroFormula, zeroGrants }) => zeroFormula - zeroGrants;
 
 // each box's allowed range: 0 to 3 for a weight, 0.5 to 2 for the small school corrections' scale
-export const range = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
+export const weightBounds = (k) => (k === "small" ? [0.5, 2] : [0, 3]);
 
 // values: each box's number (NaN when empty); a box outside its range keeps current law's weight and is named
 export function readWeights(values, law) {
-  const ok = (k) => Number.isFinite(values[k]) && values[k] >= range(k)[0] && values[k] <= range(k)[1];
+  const ok = (k) => Number.isFinite(values[k]) && values[k] >= weightBounds(k)[0] && values[k] <= weightBounds(k)[1];
   const invalid = Object.keys(law).filter((k) => !ok(k));
   const weights = Object.fromEntries(Object.keys(law).map((k) => [k, invalid.includes(k) ? law[k] : values[k]]));
   return { weights, invalid };
@@ -72,12 +72,6 @@ export function shown(rows, { query, key, dir }) {
       (a, b) =>
         last(a) - last(b) || dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]),
     );
-}
-
-// numbers sort largest first on the first click; a second click on the same column flips it
-export function nextSort({ key, dir }, clicked) {
-  if (clicked === key) return { key, dir: -dir };
-  return { key: clicked, dir: clicked === "name" || clicked === "county" ? 1 : -1 };
 }
 
 // The table's columns in either view: the state grant, or formula revenue (state grant plus local revenue), which is

@@ -7,9 +7,7 @@ import {
   LOCALE_NAMES,
   localeOf,
   nearestDot,
-  nextSort,
   outsideRow,
-  range,
   readCap,
   readWeights,
   SIZE_NAMES,
@@ -19,11 +17,13 @@ import {
   studentCounts,
   summarize,
   view,
+  weightBounds,
 } from "./calculator-numbers.js";
 import {
   capNote,
   exampleHtml,
   groupHtml,
+  nextSort,
   rowHtml,
   shareText,
   spoken,
@@ -105,7 +105,7 @@ function update(shout = false) {
     } else if (shout) {
       $(`w-${k}`).setAttribute("aria-invalid", "true");
       $(`w-${k}-error`).textContent =
-        `Enter a number from ${range(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+        `Enter a number from ${weightBounds(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
     }
   }
   const cap = readCap($("w-cap").value);
