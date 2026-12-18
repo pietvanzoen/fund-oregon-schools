@@ -20,7 +20,7 @@ archive's emails and records requests.
 - **Adding sources:** follow `RUNBOOK.md`. In short: add a row to `sources/_queue.csv`; the `fetch-sources`
   GitHub Action downloads it (cloud sandboxes usually can't reach oregon.gov or the Legislature's site).
 - **A new lead** (a forwarded email, a link, a note): follow `.claude/plugins/fund-oregon-schools/skills/fos-lead/SKILL.md`
-  with the maintainer: archive and vet its documents on a sources PR that merges on its own, and draft issues for the rest.
+  with the maintainer: archive and vet its documents on a sources PR that merges on its own once labelled `vetted` (`source-pr-gate`), and draft issues for the rest.
 - **The watch digest** (the `watch-digest` issue the `watch-sources` Action fills): follow
   `.claude/plugins/fund-oregon-schools/skills/fos-watch-triage/SKILL.md`. It runs weekly as a scheduled session and never merges.
 - **Working a research issue end to end:** follow `.claude/plugins/fund-oregon-schools/skills/fos-work-issue/SKILL.md` (queue → fetch on the

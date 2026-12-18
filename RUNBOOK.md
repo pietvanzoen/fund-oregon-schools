@@ -26,6 +26,19 @@ Why an Action: Claude's cloud sandbox can't reach oregon.gov or olis.oregonlegis
 On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdftotext` from poppler for PDF text;
 `tools/ocr_pdfs.py` also needs `tesseract`).
 
+## Automatic merge of vetted sources PRs
+After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The `source-pr-gate` Action
+(`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
+`sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
+gain lines, every new manifest URL is on a known government host (`check_sources.py`'s list) and every queued row was
+fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
+labelling removes the label. The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
+
+Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings → Environments → new environment
+`source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
+account's token, pull requests: write on this repo only); a `vetted` label. The merge uses `COPILOT_REVIEW_TOKEN`
+(pietbot), so it starts the Pages deploy on `main`.
+
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
 and is logged in `sources/_versions_log.csv`. A document removed or moved upstream shows up as a failed download
