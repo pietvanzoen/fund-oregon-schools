@@ -123,4 +123,4 @@ The concrete signal that should reopen this.
 | [2026-12-17](20261217-1430-functional-core-for-site-code.md) | Site code names its functional core and imperative shell on each file; Python tools are left out for now |
 | [2026-12-17](20261217-1818-line-chart-table-columns.md) | A line chart may list values in its table that it doesn't draw (`table_columns`) |
 | [2026-12-18](20261218-0435-type-check-calculator-with-checkjs.md) | The calculator's cores are type-checked with tsc --checkJs, not converted to TypeScript |
-| [2026-12-18](20261218-0636-build-written-files.md) | Files that are not pages are written by the build from `ctx.files` (`src/files.11ty.js`), not in `load.js` or by a passthrough copy |
+| [2026-12-18](20261218-1506-hearing-audio-links-by-hand.md) | Hearing MP3 links stay copied by hand (no public Invintus key); the owner is mentioned when the digest lists new hearings |
