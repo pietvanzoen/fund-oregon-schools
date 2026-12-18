@@ -2,15 +2,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  capCost,
   capNote,
   capValue,
   countText,
+  direction,
   exampleHtml,
   groupHtml,
   groups,
   localeOf,
   nextSort,
   OUTSIDE_ID,
+  onTopAdded,
   outsideRow,
   readCap,
   readWeights,
@@ -91,7 +94,7 @@ describe("groups", () => {
   it("counts, totals and takes the change as a share of the group's formula funding", () => {
     // A: +100, -50, -20 -> 1 gains, 2 lose, none unchanged, total +30 of 4,000 = 0.75%
     assert.deepEqual(g[0], { name: "A", n: 3, up: 1, down: 2, none: 0, total: 30, pct: 0.75 });
-    // B: +0.40 isn't a change ($1 or more), so 1 gains and 1 doesn't change; +30.4 of 2,000 = 1.52%
+    // B: +0.40 shows as $0, so 1 gains and 1 doesn't change; +30.4 of 2,000 = 1.52%
     assert.equal(g[1].up, 1);
     assert.equal(g[1].down, 0);
     assert.equal(g[1].none, 1);
@@ -116,10 +119,11 @@ describe("summarize", () => {
     assert.equal(s.gain, 101);
     assert.equal(s.loss, 50.4);
   });
-  it("counts only changes of $1 or more, and the rest as no change", () => {
-    assert.equal(s.up, 1);
+  it("counts changes that show as $1 or more, and the rest as no change", () => {
+    // +100.40 and +0.60 (shows +$1) up; -0.40 ($0) and 0 none; -50 down
+    assert.equal(s.up, 2);
     assert.equal(s.down, 1);
-    assert.equal(s.none, 3);
+    assert.equal(s.none, 2);
   });
   it("carries the ratio", () => assert.equal(s.ratio, 2.5));
 });
@@ -134,10 +138,25 @@ describe("text", () => {
     assert.equal(signed(-1500), "−$1,500");
     assert.equal(signed(0.4), "$0");
   });
-  it("tints a change of $1 or more: blue up, orange down", () => {
+  it("tints a change that shows as $1 or more: blue up, orange down", () => {
     assert.equal(tone(1), ' class="calc-up"');
     assert.equal(tone(-1), ' class="calc-down"');
-    assert.equal(tone(0.9), "");
+    assert.equal(tone(0.4), "");
+  });
+  it("takes a change's direction from its value rounded to the dollar, as signed shows it", () => {
+    // [value, direction, signed]: 50 cents and up rounds to $1 either way
+    for (const [v, dir, text] of [
+      [0.4, 0, "$0"],
+      [0.5, 1, "+$1"],
+      [0.99, 1, "+$1"],
+      [-0.4, 0, "$0"],
+      [-0.5, -1, "−$1"],
+      [-0.99, -1, "−$1"],
+    ]) {
+      assert.equal(direction(v), dir, `direction(${v})`);
+      assert.equal(signed(v), text, `signed(${v})`);
+      assert.equal(tone(v), dir > 0 ? ' class="calc-up"' : dir < 0 ? ' class="calc-down"' : "", `tone(${v})`);
+    }
   });
   it("counts districts in words that agree", () => {
     assert.equal(countText(0, "more"), "No district gets more");
@@ -219,6 +238,11 @@ describe("rowHtml", () => {
       '<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD</a></th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
     );
   });
+  it("colours the Per ADMw cell by its own value", () =>
+    assert.match(
+      rowHtml({ ...row, change: -200, perWeighted: -0.3 }),
+      /<td class="calc-down">−\$200<\/td><td>\$0<\/td><\/tr>$/,
+    ));
   it("marks a district the estimate gives $0 with the footnote", () => {
     const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
     assert.match(
@@ -410,18 +434,58 @@ describe("groupHtml percent", () => {
 });
 
 describe("sumNote", () => {
-  it("says $0-grant districts' local taxes pay for a fall", () =>
+  it("says $0-grant districts' local taxes pay for a rise in their formula amount", () =>
     assert.equal(
-      sumNote([{ change: 100 }, { change: -150.4 }]),
+      sumNote([{ change: 100 }, { change: -150.4 }], { zeroFormula: 50.4, zeroGrants: 0 }),
       "The changes add up to −$50. The districts with a $0 grant get $50 more under the formula, and their own local taxes pay for it, so the formula's total stays the same.",
+    ));
+  it("splits the rise when a $0-grant district starts to get a grant", () =>
+    // the "$0 district whose formula amount passes its local revenue" fixture in ssf-formula.test.js: E's formula
+    // amount rises 2,000, 1,000 of it as a new grant; F loses 2,000; the changes add up to -1,000
+    assert.equal(
+      sumNote([{ change: 1000 }, { change: -2000 }], { zeroFormula: 2000, zeroGrants: 1000 }),
+      "The changes add up to −$1,000. The districts with a $0 grant get $2,000 more under the formula in all, and $1,000 in new state grants, so their own local taxes cover $1,000 more and the formula's total stays the same.",
+    ));
+  it("says local taxes cover less when new grants pass the formula change", () =>
+    // one $0-grant district's formula amount rises 150 and it gets a 150 grant; another's falls 50 and stays at $0
+    assert.equal(
+      sumNote([{ change: 150 }, { change: -100 }], { zeroFormula: 100, zeroGrants: 150 }),
+      "The changes add up to +$50. The districts with a $0 grant get $100 more under the formula in all, and $150 in new state grants, so their own local taxes cover $50 less and the formula's total stays the same.",
     ));
   it("says state grants rise when $0-grant districts get less", () =>
     assert.equal(
-      sumNote([{ change: 80 }, { change: -30 }]),
+      sumNote([{ change: 80 }, { change: -30 }], { zeroFormula: -50, zeroGrants: 0 }),
       "The changes add up to +$50. The districts with a $0 grant get $50 less under the formula, but a grant can't fall below $0, so the state's grants add up to $50 more and the formula's total stays the same.",
     ));
+  it("splits a fall when a $0-grant district still starts to get a grant", () =>
+    // one's formula amount falls 300, another's rises 100 and it gets a 100 grant: -200 in all, so local covers 300 less and the changes add up to +300
+    assert.equal(
+      sumNote([{ change: 400 }, { change: -100 }], { zeroFormula: -200, zeroGrants: 100 }),
+      "The changes add up to +$300. The districts with a $0 grant get $200 less under the formula in all, and $100 in new state grants, so their own local taxes cover $300 less and the formula's total stays the same.",
+    ));
   it("says only $0 when they add up", () =>
-    assert.equal(sumNote([{ change: 0.2 }, { change: -0.1 }]), "The changes add up to $0."));
+    assert.equal(
+      sumNote([{ change: 0.2 }, { change: -0.1 }], { zeroFormula: 0, zeroGrants: 0 }),
+      "The changes add up to $0.",
+    ));
+});
+
+describe("onTopAdded", () => {
+  // A: 30 children, 11 counted, 2 approved above the cap (13 in all); B: 5 of 5. At 20%, A's 11 scales to 20, and
+  // on top of it the 2 approved still count: 22 in all, 9 more than 13. B is never held back
+  const districts = [
+    { counts: { cur: { sped: 13 } }, iep: { cur: { child: 30, capped: 11 } } },
+    { counts: { cur: { sped: 5 } }, iep: { cur: { child: 5, capped: 5 } } },
+  ];
+  it("adds the students a cap counts, with the approved ones on top", () =>
+    assert.equal(onTopAdded(districts, 0.2), 9));
+  it("counts toward the cap in capNote: 20 in all, 7 more", () => assert.equal(capNote(districts, 0.2).added, 7));
+  it("never counts past the child count", () =>
+    // no cap: A's 30 children plus 2 approved would be 32, so it stops at 30, 17 more; B stays at 5
+    assert.equal(onTopAdded(districts, Infinity), 17));
+  it("costs the added students for two years at $4,500 times the ratio", () =>
+    // 7 x 4,500 x 2.5 x 2 = 157,500
+    assert.equal(capCost(7, 2.5), 157500));
 });
 
 describe("weightChips", () => {
