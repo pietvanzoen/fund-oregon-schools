@@ -43,9 +43,11 @@ one action and a one-line reason:
   statement → **Drop** ("page chrome"). A changed figure, date, rule or statement → check what cites it
   (`grep -rn "<path>" analysis/`) and open or add to an issue: "Re-check <topic> after <document> was revised on
   <date>", with the changed lines quoted from the archived texts.
-- **New hearing** (from "New hearings"): → **Save** if its agenda bears on a listed mechanism or a topic: list it
-  in the digest comment for the maintainer to queue: the MP3 link is only in the Legislature's player (RUNBOOK,
-  "Hearing video"). Otherwise → **Drop** ("agenda off topic").
+- **New hearing** (from "New hearings"): → **Queue** its recording if its agenda bears on a listed mechanism or a topic:
+  the digest line's MP3 link, path `legislature/video/<date>_<committee>.mp3` (e.g. `2026-12-01_house-education`),
+  kind `leg`, and in the notes `from: <player URL> (Meeting Materials: <the line's link>)` (RUNBOOK, "Hearing video").
+  When the line says the MP3 link wasn't found, → **Save** for the maintainer to copy it from the player. Otherwise
+  → **Drop** ("agenda off topic").
 - **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
   formula, school district costs (PERS) or closures, or accountability for results: the PDF at
   `https://olis.oregonlegislature.gov/liz/<session>/Downloads/MeasureDocument/<bill>/Introduced`, path

@@ -44,8 +44,9 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   all contain `match` (the Governor's newsroom). Take the URL from a link on the agency's own page.
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
-  Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
-  recording's download link has to be copied from the player by hand (see "Hearing video" below).
+  Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. Each
+  line also gives the recording's MP3 link, looked up once through the player's API, or says to copy it from the
+  player by hand when the lookup failed (see "Hearing video" below).
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists
@@ -64,8 +65,9 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   `[VID:legislature/video/<date>_<committee>@H:MM:SS]`. The fetcher uploads recordings to the `media-<year>` release
   instead of committing them, and records the download URL as `stored_at` in the manifest; the transcript is
   committed next to the path (`adr/20261208-0730-recordings-in-releases.md`). Run by hand, `fetch_sources.py` needs
-  the `gh` CLI signed in to upload. The player's link isn't on any Legislature page the fetcher can read, so
-  finding it is still a step for a person (watch digest, "New hearings").
+  the `gh` CLI signed in to upload. The player's link isn't on any Legislature page the fetcher can read; the watch digest
+  ("New hearings") gets it from Invintus's `getDetailed` call, with the key the Legislature's player uses
+  (`adr/20261218-1506-hearing-audio-via-invintus-api.md`). When that fails, copy it from the player.
   For a recording on YouTube (State Board meetings, press conferences), the maintainer runs
   `python3 tools/save_youtube.py URL PATH TITLE DATE` on their Mac (needs `brew install yt-dlp ffmpeg deno` and
   `pipx install mlx-whisper`). It saves the audio as 32 kbps mono Opus (`PATH` ends in `.webm`), appends the

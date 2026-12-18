@@ -123,7 +123,7 @@ def hearing_items(data, today):
 
 
 # The key Invintus's public player loader (player.invintus.com/loader.js) sends for every embed, the Legislature's
-# player included; the Legislature has no public key (help desk, Dec 17, 2026). adr/20261218-1500-hearing-audio-via-invintus-api.md
+# player included; the Legislature has no public key (help desk, Dec 17, 2026). adr/20261218-1506-hearing-audio-via-invintus-api.md
 INVINTUS_API = "https://api.v3.invintus.com/v2/Event/getDetailed"
 INVINTUS_HEADERS = {"authorization": "embedder", "wsc-api-key": "7WhiEBzijpritypp8bqcU7pfU9uicDR"}
 PLAYER_RE = re.compile(rb"mediaplayer/?\?clientID=(\d+)&(?:amp;)?eventID=(\d+)")
