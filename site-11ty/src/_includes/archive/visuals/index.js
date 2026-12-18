@@ -2,6 +2,7 @@
 // Every citation a visual rests on, and the dispatcher to each visual's renderer.
 
 import { esc } from "../../../assets/html.js";
+import { TAG_RE } from "../format.js";
 import { barsHtml } from "./bars.js";
 import { calendarHtml } from "./calendar.js";
 import { conditionsHtml } from "./conditions.js";
@@ -89,7 +90,7 @@ export function visualHtml(ctx, id, here) {
     sankey: (v) => sankeyHtml(ctx, v, here),
   }[v.kind];
   if (!body) throw new Error(`analysis/visuals/${id}.json: unknown kind ${v.kind}`);
-  const html = here ? body(v) : body(v).replace(/ ?\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "");
+  const html = here ? body(v) : body(v).replace(new RegExp(` ?${TAG_RE.source}`, "g"), "");
   return (
     `<figure class="box chart viz viz-${v.kind}"${here ? ` aria-label="${esc(v.title)}"` : ""}>${here ? "" : `<figcaption class="chart-title">${esc(v.title)}</figcaption>`}${html}` +
     (here && v.notes?.length && v.kind === "flow" // a chart's notes are in its own list

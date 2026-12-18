@@ -2,7 +2,7 @@
 // The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
 // registry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 
-import { clip, plain, termSlug } from "./format.js";
+import { clip, plain, reEscape, termSlug } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
 export const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term);
@@ -16,7 +16,7 @@ export const termCard = (g) => ({
 });
 // Every row, found in page text for "Terms on this page" and its term page's backlinks. An acronym matches in its
 // own case or as its full name (pages usually write "State School Fund"); words match in any case
-const wordRe = (w, flags) => new RegExp(`(^|[^\\w-])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, flags);
+const wordRe = (w, flags) => new RegExp(`(^|[^\\w-])${reEscape(w)}(?![\\w-])`, flags);
 
 const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
 
