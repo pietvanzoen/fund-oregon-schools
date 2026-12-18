@@ -57,7 +57,7 @@ Least new code that fully does the job; adapted from the ponytail rules
   are tested against inline fixtures with hand-worked values, plus invariants (a bound, a total) for rows too
   costly to work out by hand; each new row gets a value or an invariant. CI's rerun of the scripts on the real data
   stays the regression check. Site code (`site-11ty/`) is tested where it's a functional core: a page script's logic with no DOM access
-  (`src/assets/ssf-formula.js`, `src/assets/calculator-core.js`) and the build's modules in `src/_includes/archive/`
+  (`src/assets/ssf-formula.js`, `src/assets/calculator-results.js`, `src/assets/calculator-view.js`) and the build's modules in `src/_includes/archive/`
   get `node:test` cases in `site-11ty/test/` (no test dependencies; `make test` runs them, after `npm ci` in
   `site-11ty/` since the build's modules import the site's). A page script stays a thin
   shell that reads and writes the page (`adr/20261210-0004-node-tests-for-site-functional-cores.md`). The build's
@@ -67,8 +67,9 @@ Least new code that fully does the job; adapted from the ponytail rules
   description or with a title or description another page uses. Why: `adr/20261126-1944-tests-per-tool-with-unittest.md`.
 - **Linters (CI, blocking):** Ruff checks and formats `tools/` (`ruff.toml`), Biome lints and formats `site-11ty/`
   JS and lints its CSS (`site-11ty/biome.jsonc`), `site-11ty/unused-css.js` (PurgeCSS) fails on a selector no built
-  page or site script uses, actionlint checks the workflows, and html-validate checks the built pages' markup and
-  accessibility (`site-11ty/.htmlvalidate.mjs`). Fix the code, not the rule; turn a rule off only with a one-line
+  page or site script uses, actionlint checks the workflows, html-validate checks the built pages' markup and
+  accessibility (`site-11ty/.htmlvalidate.mjs`), and `tsc -p jsconfig.json` type-checks the calculator's cores from their
+  JSDoc types (`adr/20261218-0435-type-check-calculator-with-checkjs.md`). Fix the code, not the rule; turn a rule off only with a one-line
   why in its config. Why: `adr/20261124-2226-linters-in-ci.md`, `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - **Known limits** go in a comment: `shortcut: <the limit>, <when to upgrade>`.
 - **Review:** a PR that changes code gets the two independent code reviewers before it opens (CLAUDE.md rule 14;

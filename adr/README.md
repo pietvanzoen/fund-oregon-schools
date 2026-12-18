@@ -122,3 +122,4 @@ The concrete signal that should reopen this.
 | [2026-12-17](20261217-1425-copilot-asked-once.md) | Copilot is asked to review a PR once, by the workflow; agents never ask (supersedes at most twice) |
 | [2026-12-17](20261217-1430-functional-core-for-site-code.md) | Site code names its functional core and imperative shell on each file; Python tools are left out for now |
 | [2026-12-17](20261217-1818-line-chart-table-columns.md) | A line chart may list values in its table that it doesn't draw (`table_columns`) |
+| [2026-12-18](20261218-0435-type-check-calculator-with-checkjs.md) | The calculator's cores are type-checked with tsc --checkJs, not converted to TypeScript |

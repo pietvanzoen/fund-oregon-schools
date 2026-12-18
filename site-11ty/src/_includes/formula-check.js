@@ -4,6 +4,7 @@
 // It runs in _includes/archive/pages/tools.js, so a failure fails the site build.
 import { calculate, KEYS, sum } from "../assets/ssf-formula.js";
 
+/** @type {(a: number, b: number, tol: number, what: string) => void} */
 const near = (a, b, tol, what) => {
   if (!(Math.abs(a - b) <= tol)) throw new Error(`formula calculator: ${what} is ${a}, expected ${b} (±${tol})`);
 };
@@ -21,6 +22,10 @@ function missing(value, at) {
   return Number.isFinite(value) || typeof value === "string" ? [] : [at];
 }
 
+/** @typedef {import("../assets/ssf-formula.js").Model} Model */
+/** @typedef {import("../assets/ssf-formula.js").District} District */
+/** @typedef {import("../assets/ssf-formula.js").Check} Check */
+/** @param {Model & {transportation: number, districts: (District & {check: Check})[]}} model */
 export function checkFormula(model) {
   const { districts, ...state } = model;
   for (const at of missing(state, "")) throw new Error(`formula calculator: the model's ${at} is missing`);
@@ -53,7 +58,8 @@ export function checkFormula(model) {
   // Invariants on the real data, at a few changed weights and special education caps: formula revenue still uses
   // the whole pot, the hold-harmless cost is never negative, the districts' changes add up to what the outside
   // students and $0 districts give up (the page's balance line)
-  for (const [w, cap] of [
+  /** @type {[Record<string, number>, number?][]} */
+  const tries = [
     [{ el: 1 }],
     [{ poverty: 0.5 }],
     [{ sped: 0.5 }],
@@ -64,7 +70,8 @@ export function checkFormula(model) {
     [{}, 0.2],
     [{}, Infinity],
     [{ sped: 1.5 }, 0.15],
-  ]) {
+  ];
+  for (const [w, cap] of tries) {
     const at = `${JSON.stringify(w)}${cap ? ` with a ${cap * 100}% cap` : ""}`;
     const r = calculate(model, { ...model.weights, ...w }, cap);
     near(r.formulaRevenue + r.outside * r.ratio, model.pot, 1, `formula revenue at ${at}`);
