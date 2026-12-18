@@ -1,7 +1,7 @@
 // pattern: functional core
 // The /tools/ pages: the formula calculator and the list.
 import path from "node:path";
-
+import { csvFile } from "../../../assets/calculator-csv.js";
 import {
   capCost,
   capValue,
@@ -30,25 +30,39 @@ import { esc } from "../../../assets/html.js";
 import { KEYS, LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
-import { BLOB } from "../../site.js";
+import { BLOB, SITE } from "../../site.js";
+import { citeCard } from "../cite.js";
+import { formatAmount, reEscape } from "../format.js";
 import { Page } from "../page.js";
 
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
 const STATE = "analysis/data/ssf_statewide_2026-27.csv";
 const IDS = "analysis/data/district_ids.csv";
+// the three documents each district's source column cites, by the page they're linked from (the worked example, the CSV)
+const DOCS = {
+  est: "ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf",
+  cur: "ode/ssf/2026-27_admw-breakout_2026-11-16.pdf",
+  prior: "ode/ssf/2025-26_admw-breakout_2026-05-01.pdf",
+};
+const URL_PATH = "/tools/formula-calculator/";
 // a blank or missing cell is NaN, not 0, so checkFormula catches it
 const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]));
 const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, n(r, "value")]));
 
+// The page each of a district's three source documents prints it on, from its source column (NaN if one is missing)
+const pageIn = (source, doc) => Number(source.match(new RegExp(`\\[SRC:${reEscape(doc)} p\\.(\\d+)\\]`))?.[1]);
+
 // The calculator's model from analysis/data's tables (file name -> rows); the page embeds it, golden-cases.test.js uses it
 export function formulaModel(tables) {
   const state = statewide(tables);
+  // the printed counts have two decimals; a sum keeps them, so the CSV shows 367.07 and not 367.07000000000005
+  const add = (a, b) => Math.round((a + b) * 100) / 100;
   const counts = (r, y) => ({
-    sped: n(r, `sped_${y}`) + n(r, `sped_above_cap_${y}`),
+    sped: add(n(r, `sped_${y}`), n(r, `sped_above_cap_${y}`)),
     el: n(r, `el_${y}`),
-    poverty: n(r, `poverty_${y}`) + n(r, `foster_nd_${y}`), // ORS 327.013 weighs both at 0.25 together
+    poverty: add(n(r, `poverty_${y}`), n(r, `foster_nd_${y}`)), // ORS 327.013 weighs both at 0.25 together
     pregnant_parenting: n(r, `pregnant_parenting_${y}`),
-    small: n(r, `remote_elem_${y}`) + n(r, `small_hs_${y}`), // the small school corrections, in ADMw
+    small: add(n(r, `remote_elem_${y}`), n(r, `small_hs_${y}`)), // the small school corrections, in ADMw
   });
   const locale = Object.fromEntries(tables[path.basename(IDS)].map((r) => [r.id, n(r, "nces_locale")]));
   return {
@@ -74,6 +88,8 @@ export function formulaModel(tables) {
       local: n(r, "local_revenue"),
       adj: n(r, "revenue_adjustment"),
       ssf: n(r, "ssf_grant"),
+      gpg: n(r, "general_purpose_grant"),
+      pages: Object.fromEntries(Object.entries(DOCS).map(([k, f]) => [k, pageIn(r.source, f)])),
       counts: { cur: counts(r, "2026_27"), prior: counts(r, "2025_26") },
       // the child count before the special education cap, and the department's count at 11% (#396)
       iep: {
@@ -86,7 +102,6 @@ export function formulaModel(tables) {
       check: {
         admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
         postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
-        gpg: n(r, "general_purpose_grant"),
       },
     })),
   };
@@ -96,10 +111,19 @@ export function toolPages(ctx, pages) {
   const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
   const state = statewide(tables);
-  const model = formulaModel(tables);
+  // the documents' addresses, the estimates' date and the page's address go in the page's data and the CSV
+  const model = {
+    ...formulaModel(tables),
+    docs: Object.fromEntries(Object.entries(DOCS).map(([k, f]) => [k, citeCard(ctx, "SRC", f).url])),
+    date: ctx.srcInfo[DOCS.est]?.date,
+    url: `${SITE}${URL_PATH}`,
+  };
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const tableRows = [...base.rows, outsideRow(base, model.ratio)];
-  const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
+  // the current-law CSV, written beside the page by the build (src/files.11ty.js) so the link works without JavaScript
+  const current = csvFile(model, model.weights, LAW_CAP);
+  ctx.files.push({ path: `${URL_PATH}${current.name}`, text: current.text });
+  const billions = (v) => formatAmount((v / 1e9).toFixed(2), "$B");
   const trans = sum(model.districts, (d) => d.trans);
   const students = studentCounts(model.districts, KEYS);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
@@ -114,12 +138,7 @@ export function toolPages(ctx, pages) {
     ["poverty", "each student in poverty, in foster care or in a facility for neglected and delinquent children"],
     ["pregnant_parenting", "each student in a pregnant and parenting program"],
   ];
-  const p = new Page(
-    ctx,
-    "tool:formula-calculator",
-    "/tools/formula-calculator/",
-    "State School Fund formula calculator",
-  );
+  const p = new Page(ctx, "tool:formula-calculator", URL_PATH, "State School Fund formula calculator");
   const smallField = `<div class="calc-field"><label for="w-small">${LABELS.small}</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
   const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
@@ -229,15 +248,19 @@ The tables below show one district's students with extra weight, then work it th
       model.districts.find((d) => d.id === EXAMPLE),
       model.weights,
     )}</tbody></table>` +
-    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex"><thead><tr><th scope="col">Step</th><th scope="col">Current law</th><th scope="col">Your weights</th></tr></thead><tbody id="calc-ex-rows" class="calc-math">${exampleHtml(
+    `<section class="scroll" tabindex="0" aria-label="Worked example"><table class="calc-ex" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Current law</th><th scope="col" role="columnheader">Your weights</th><th scope="col" role="columnheader">Department</th></tr></thead><tbody id="calc-ex-rows" class="calc-math" role="rowgroup">${exampleHtml(
       workedExample(
         model.districts.find((d) => d.id === EXAMPLE),
         base.rows.find((x) => x.id === EXAMPLE),
         base.ratio,
         base.rows.find((x) => x.id === EXAMPLE),
         base.ratio,
+        model.docs,
+        model.ratio,
       ),
     )}</tbody></table></section>` +
+    `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
+    `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
       `## How it works
 

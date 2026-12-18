@@ -28,8 +28,10 @@ const model = () => ({
       local: 300000,
       adj: 0,
       ssf: 848000,
+      gpg: 1098000,
+      pages: { est: 1, cur: 1, prior: 1 },
       counts: { cur: counts({ sped: 10, el: 20, poverty: 8 }), prior: counts({ sped: 10, el: 10, poverty: 8 }) },
-      check: { admr: { cur: 100, prior: 100 }, postgrad: { cur: 0, prior: 0 }, gpg: 1098000 },
+      check: { admr: { cur: 100, prior: 100 }, postgrad: { cur: 0, prior: 0 } },
     },
     {
       id: "B",
@@ -42,8 +44,10 @@ const model = () => ({
       local: 495000,
       adj: -105000,
       ssf: 0,
+      gpg: 495000,
+      pages: { est: 1, cur: 1, prior: 1 },
       counts: { cur: counts({ small: 5 }), prior: counts({ small: 5 }) },
-      check: { admr: { cur: 50, prior: 50 }, postgrad: { cur: 0, prior: 4 }, gpg: 495000 },
+      check: { admr: { cur: 50, prior: 50 }, postgrad: { cur: 0, prior: 4 } },
     },
   ],
 });
@@ -66,7 +70,7 @@ describe("checkFormula", () => {
     }, /B's 2025-26 ADMw/));
   it("fails when a General Purpose Grant is more than $1 from the printed one", () =>
     fails((m) => {
-      m.districts[1].check.gpg = 495002; // B has a $0 grant, so its grant can't show this
+      m.districts[1].gpg = 495002; // B has a $0 grant, so its grant can't show this
     }, /B's General Purpose Grant/));
   it("fails when the transportation grants don't add up to the statewide total", () =>
     fails((m) => {

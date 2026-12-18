@@ -2,6 +2,7 @@
 // one bad file doesn't hide the next (#433). The site build stays the full check.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { parse } from "csv-parse/sync";
 import { BUILDERS, build, context } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
 import { visualHtml } from "../src/_includes/archive/visuals/index.js";
@@ -48,6 +49,21 @@ it("gives every indexable page a description", () => {
     pages.filter((p) => !p.noindex && !(p.description || p.summary)).map((p) => p.url),
     [],
   );
+});
+
+it("writes the calculator's current-law CSV, every printed grant back within $0.05", () => {
+  const files = ctx.files.filter((f) => f.path.endsWith(".csv"));
+  assert.deepEqual(
+    files.map((f) => f.path),
+    ["/tools/formula-calculator/ssf-calculation-2026-27-current-law.csv"],
+  );
+  const rows = parse(files[0].text, { columns: true });
+  assert.equal(rows.length, 198); // 197 districts and Programs outside districts
+  for (const r of rows.filter((r) => r.id !== "outside")) {
+    assert.ok(Math.abs(r.grant - r.grant_dept) <= 0.05, `${r.district}: ${r.grant}, printed ${r.grant_dept}`);
+    assert.ok(Math.abs(r.gpg - r.gpg_dept) <= 0.05, `${r.district}: ${r.gpg}, printed ${r.gpg_dept}`);
+  }
+  assert.equal(rows[0].estimate_date, "2026-11-16");
 });
 
 describe("build: fields each page hands to the layout", () => {

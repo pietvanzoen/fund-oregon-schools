@@ -51,7 +51,7 @@ export function checkFormula(model) {
   const base = calculate(model, model.weights);
   near(base.ratio, model.ratio, 1e-12, "the funding ratio at ODE's weights");
   for (const [i, r] of base.rows.entries()) {
-    near(r.gpg, districts[i].check.gpg, 1, `${r.name}'s General Purpose Grant at ODE's weights`);
+    near(r.gpg, districts[i].gpg, 1, `${r.name}'s General Purpose Grant at ODE's weights`);
     near(r.grant, r.ode, 1, `${r.name}'s grant at ODE's weights`);
   }
 
