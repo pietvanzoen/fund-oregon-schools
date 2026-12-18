@@ -39,6 +39,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   Changes list from `analysis/updates.csv` and the check that every column of the data files and the CSV has a
   description) from the descriptions in `calculator-columns.js`
   (`adr/20261218-0650-calculator-column-descriptions-in-the-build.md`).
+
 - Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
 - `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
 - The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.
@@ -48,3 +49,34 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `adr/20261217-1419-css-lint-and-unused-css-check.md`.
 - Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
   `markdown-it`, `pagefind` and `purgecss` (`package.json`).
+
+## Changing the formula calculator
+
+Run `node --test test/calculator-keys.test.js` first; it names every place a weight (a key of `KEYS`) hasn't reached yet.
+There are two kinds of new weight:
+
+1. **One the law already has and the department's ADMw breakout prints, but the page doesn't edit**: post-graduate
+   scholars at −0.25, or poverty split from foster care and neglected and delinquent. The data exists; the work is plumbing.
+   Post-graduate scholars are a fixed term today (`POSTGRAD` in `ssf-formula.js`, added outside `KEYS` in
+   `formula-check.js` and `admwFromCounts`): making them editable means moving them into `KEYS` and removing that term,
+   or they are counted twice.
+2. **A new category a bill proposes**, such as a count the department doesn't print. Open a research issue for the
+   data first (sources, maybe a records request: `RESEARCH.md`, `RUNBOOK.md`), and do the plumbing last.
+
+Where a key `k` must reach, in order:
+
+1. `tools/parse_ssf_districts.py`: the data columns (`CATEGORIES`), then rerun it to rewrite the data file; a weight's own value goes in `ssf_statewide_2026-27.csv`.
+2. `src/_includes/archive/pages/tools.js`: `formulaModel` (`counts()` and `weights`), and `FIELDS` for the page's weight box.
+3. `src/assets/ssf-formula.js`: `KEYS` (everything else in the math reads it).
+4. `src/assets/calculator-view.js`: `LABELS` (the name in chips, the students table and the box).
+5. `src/_includes/archive/pages/calculator-columns.js`: `BY`, `GROUP` and `COUNTED`, the CSV's column descriptions.
+6. `src/assets/calculator-csv.js`: `SHORT` if the file name needs a short form; the columns come from `KEYS`.
+7. `src/assets/calculator-results.js`: `weightBounds` if the weight's range isn't 0 to 3 (a negative weight needs a
+   negative lower bound); the page's boxes and `readWeights` take their range from it.
+
+The test can't check these: the method page's step text (`calculator-method.js`), the worked example's and students
+table's wording, the golden fixtures in `test/fixtures/golden/` (a frozen copy of the data; re-freeze it and its
+cases together), a changed-weight case for it in `formula-check.js`'s invariant checks, a row in `analysis/updates.csv` and an ADR if the change rests on a reading of the law. Why the
+calculator is built this way, and the checks it runs: `adr/20261209-1246-tools-pages-for-calculators.md`,
+`adr/20261218-0435-type-check-calculator-with-checkjs.md`, `adr/20261218-0636-build-written-files.md`,
+`adr/20261218-0650-calculator-column-descriptions-in-the-build.md` and the method page.
