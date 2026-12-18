@@ -121,6 +121,38 @@ rather than the standard inflation factors state agencies use (below). From
 [DER:spending_and_results/enrollment_decline_2013_14_2023_24_pct]. Part of the support-staff rise came from districts
 reporting contract workers more fully (below).
 
+Average salaries about kept pace with inflation from 2015-16 to 2025-26. Adjusted with the West Region consumer price
+index, in 2012-13 dollars, the Department of Education's statewide teacher average went from $56,995 to $57,227 and
+the superintendent average from $122,111 to $125,460, while principals' and assistant principals' averages fell
+slightly [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. For teachers, whether the change after
+inflation is a small rise or a small fall depends on the years compared. Over the department's previous 10-year
+window, 2014-15 to 2024-25, the teacher average went from $57,358 to $55,886 in 2012-13 dollars
+[SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21].
+
+These are average salaries; the department reports benefits and pension costs apart from them
+[SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25], so they don't show what a district's staff cost
+in all. That also depends on how many people it employs.
+
+<!-- site: visual staff-salaries-history -->
+
+All four averages fell after inflation in 2021-22, then recovered by 2025-26. In our adjustment of every year with the
+same index, the teacher average went from $57,457 in 2020-21 [DER:staff_salaries/adj_teachers_2020_21] to $55,085 in
+2021-22 [DER:staff_salaries/adj_teachers_2021_22] and was lowest in 2022-23 at $53,331
+[DER:staff_salaries/adj_teachers_2022_23], before rising to $58,139 in 2025-26
+[DER:staff_salaries/adj_teachers_2025_26]. From 2020-21 to 2021-22 the superintendent average fell from $126,429
+[DER:staff_salaries/adj_superintendents_2020_21] to $119,396 [DER:staff_salaries/adj_superintendents_2021_22], the
+principal average from $98,282 [DER:staff_salaries/adj_principals_2020_21] to $93,913
+[DER:staff_salaries/adj_principals_2021_22] and the assistant principal average from $92,086
+[DER:staff_salaries/adj_assistant_principals_2020_21] to $86,983
+[DER:staff_salaries/adj_assistant_principals_2021_22].
+
+Our figures run 1.1% to 2.2% above the department's adjusted figures for 2015-16, 2019-20 and 2025-26
+[DER:staff_salaries/gap_vs_ode_2015_16] [DER:staff_salaries/gap_vs_ode_2019_20]. The department doesn't say how it
+applies the index, and the ways of averaging it tried for this page don't close the gap. For each category, ours and
+the department's show the same direction from 2015-16 to 2025-26.
+
+<!-- site: visual staff-salaries-adjusted -->
+
 ### One district: Portland Public Schools
 
 In a Sept. 1, 2026, presentation, Portland Public Schools projects its pension costs, its PERS rate plus payments on
@@ -311,6 +343,22 @@ budget gap comes from pensions, health care or pay.
   and 81,223.3 in all in 2023-24 [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.18]. "Support
   staff went up significantly in 2022-23 because of improved systems to report contracted employees"
   [SRC:ode/accountability/2023_statewide-report-card_2022-23.pdf p.19].
+- Average salaries, not adjusted for inflation: teachers $60,359 in 2015-16 and $86,327 in 2025-26; superintendents
+  $129,318 and $189,258; principals $103,609 and $146,777; assistant principals $97,090 and $135,026
+  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. In 2012-13 dollars (adjusted with the West Region consumer price index): teachers
+  $56,995 and $57,227; superintendents $122,111 and $125,460; principals $97,834 and $97,299; assistant principals
+  $91,679 and $89,510 [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. The department: "After
+  accounting for inflation, the average salary of superintendents and teachers has grown slightly over the past
+  decade, while salaries of assistant principals and principals have slightly declined"
+  [SRC:ode/accountability/2026_statewide-report-card_2025-26.pdf p.21]. The years between are in `data/staff_salaries.csv`, each from the latest archived report card that prints
+  it.
+- The previous card, over 2014-15 to 2024-25, in 2012-13 dollars: teachers $57,358 and $55,886; superintendents
+  $121,057 and $123,183; principals $97,719 and $95,557; assistant principals $90,716 and $88,131. It said "the average
+  salary of superintendents has grown slightly over the past decade, while salaries of assistant principals,
+  principals, and teachers have slightly declined" [SRC:ode/accountability/2025_statewide-report-card_2024-25.pdf p.21].
+- The consumer price index for the West region, all items, not seasonally adjusted (Bureau of Labor Statistics series
+  CUUR0400SA0, as FRED republishes it), monthly; it shows no value for October 2025
+  [SRC:reference/fred/cuur0400sa0.txt].
 - The Department of Education: "Staff salaries increased at about the rate of inflation during the 2010s, but health
   care benefits and pension costs have also greatly increased"
   [SRC:ode/accountability/2024_statewide-report-card_2023-24.pdf p.25].
@@ -381,3 +429,10 @@ Dollar estimates hold the school district pool's projected 2026 payroll ($5.4 bi
 | Rise in Portland Public Schools' projected pension obligation, 2026-27 to 2027-28 (from the district's projections) | 9.24 percentage points | [DER:cost_drivers/pps_obligation_jump_2026_27_2027_28_pts] |
 | Change in OEBB's composite premium per employee per month, 2013-14 to 2019-20, not adjusted for inflation | 19.6% | [DER:cost_drivers/oebb_pepm_change_2013_14_2019_20_pct] |
 | OEBB third-round 2026-27 renewal above the 3.4% adopted increase | 9.0 percentage points | [DER:cost_drivers/oebb_board_reduction_pts] |
+| Average teacher salary in 2020-21, in 2012-13 dollars (our estimate, adjusted with the West Region consumer price index) | $57,457 | [DER:staff_salaries/adj_teachers_2020_21] |
+| Average teacher salary in 2021-22, in 2012-13 dollars (our estimate) | $55,085 | [DER:staff_salaries/adj_teachers_2021_22] |
+| Average teacher salary in 2022-23, in 2012-13 dollars (our estimate) | $53,331 | [DER:staff_salaries/adj_teachers_2022_23] |
+| Average teacher salary in 2025-26, in 2012-13 dollars (our estimate; October 2025 has no index value) | $58,139 | [DER:staff_salaries/adj_teachers_2025_26] |
+| Our adjusted 2015-16 teacher average above the department's printed figure | 1.1% | [DER:staff_salaries/gap_vs_ode_2015_16] |
+| Our adjusted 2019-20 teacher average above the department's printed figure | 2.2% | [DER:staff_salaries/gap_vs_ode_2019_20] |
+| Our adjusted 2025-26 teacher average above the department's printed figure | 1.6% | [DER:staff_salaries/gap_vs_ode_2025_26] |
