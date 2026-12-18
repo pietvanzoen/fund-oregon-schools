@@ -45,7 +45,8 @@ one action and a one-line reason:
   <date>", with the changed lines quoted from the archived texts.
 - **New hearing** (from "New hearings"): → **Save** if its agenda bears on a listed mechanism or a topic: list it
   in the digest comment for the maintainer to queue: the MP3 link is only in the Legislature's player (RUNBOOK,
-  "Hearing video"). Otherwise → **Drop** ("agenda off topic").
+  "Hearing video"). The digest's first line, a mention of the owner, isn't an item. Otherwise → **Drop**
+  ("agenda off topic").
 - **New bill** (from "New bills"): → **Queue** its introduced text if the bill would change K-12 funding, the
   formula, school district costs (PERS) or closures, or accountability for results: the PDF at
   `https://olis.oregonlegislature.gov/liz/<session>/Downloads/MeasureDocument/<bill>/Introduced`, path

@@ -45,7 +45,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **Hearings:** the `hearings` row queries the Legislature's open data API for the committees named in its
   `$filter` (House and Senate Education, Ways and Means Education) and lists each held meeting once, linked to its
   Meeting Materials page (video, agenda, Recording Log). Add a committee by adding its code to the filter. The
-  recording's download link has to be copied from the player by hand (see "Hearing video" below).
+  recording's download link has to be copied from the player by hand (see "Hearing video" below); a digest comment
+  that lists new hearings starts by mentioning the repo owner, so GitHub emails them.
 - **Bills:** the `measures` row queries the API for every measure filed in one session and lists each one whose
   catch line or "relating to" clause matches a keyword, linked to its OLIS overview page. Presession-filed bills
   appear about two weeks before the session starts (the 2025 ones were posted Dec 31, 2024), so the first run lists

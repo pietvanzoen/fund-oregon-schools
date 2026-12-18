@@ -38,6 +38,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           printf '\n_Found %s by the watch-sources Action. Triage: RUNBOOK, "Watched feeds"._\n' "$(date -u +%F)" >> digest.md
+          # Hearing MP3 links are copied from the player by hand (adr/20261218-1506-hearing-audio-links-by-hand.md); the mention emails the owner.
+          if grep -q '^### New hearings' digest.md; then
+            sed -i "1i @${GITHUB_REPOSITORY_OWNER}: new hearings listed (copy the MP3 link of any worth keeping from its player into the queue).\n" digest.md
+          fi
           # GitHub caps a comment at 65,536 characters; the first run on a session's filed bills can pass that
           split -C 59000 -d digest.md digest-part-
           for part in digest-part-*; do
