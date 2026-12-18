@@ -20,10 +20,13 @@ import {
   swarmLayout,
 } from "../src/assets/calculator-results.js";
 import {
+  admwFromCounts,
   capNote,
   countText,
   exampleHtml,
+  extYearNote,
   groupHtml,
+  largerYear,
   nextSort,
   rowHtml,
   shown,
@@ -454,6 +457,8 @@ describe("view", () => {
 
 describe("studentsHtml", () => {
   const d = {
+    admr: { cur: 1000.5, prior: 900 },
+    postgrad: { cur: 0, prior: 0 },
     counts: {
       cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1, small: 7.25 },
       prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0, small: 7.25 },
@@ -461,8 +466,32 @@ describe("studentsHtml", () => {
   };
   const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
   it("lists each weight's students in both years with the weight in use", () => {
-    assert.equal(html.match(/<tr/g).length, 5);
+    assert.equal(html.match(/<tr/g).length, 7); // ADMr, five groups, total
     assert.ok(html.includes('<th scope="row">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>'));
+  });
+  it("starts with the resident students at a fixed weight of 1.00, with thousands separators", () =>
+    assert.ok(
+      html.startsWith(
+        '<tr><th scope="row">Resident students (ADMr)</th><td>1,000.50</td><td>900.00</td><td>1.00</td></tr>',
+      ),
+    ));
+  it("ends with each year's ADMw at the weights in use, marked as a total, with no weight", () => {
+    // 2026-27: 1,000.5 + 10.5 x 1.5 + 0 + 20 x 0.25 + 1 x 1 + 7.25 x 2 = 1,036.75; 2025-26: 900 + 11 x 1.5 + 2 x 0.5 + 19 x 0.25 + 0 + 7.25 x 2 = 936.75
+    assert.ok(
+      html.endsWith(
+        '<tr class="calc-total"><th scope="row">ADMw: each count × its weight</th><td>1,036.75</td><td>936.75</td><td></td></tr>',
+      ),
+    );
+  });
+  it("shows post-graduate scholars at −0.25 only when a district has any, and takes them off the total", () => {
+    assert.ok(!html.includes("Post-graduate"));
+    const some = studentsHtml({ ...d, postgrad: { cur: 0, prior: 4 } }, LAW);
+    assert.ok(
+      some.includes('<th scope="row">Post-graduate scholars</th><td>0.00</td><td>4.00</td><td>−0.25</td></tr>'),
+    );
+    assert.equal(some.match(/<tr/g).length, 8);
+    // 2025-26 at current law: 900 + 11 + 1 + 4.75 + 0 + 7.25 − 1 = 923.00
+    assert.ok(some.includes("<td>923.00</td><td></td></tr>"));
   });
   it("shows a weight at the precision the calculation uses", () => {
     assert.ok(studentsHtml(d, { ...LAW, sped: 1.004 }).includes("<td>1.004</td>"));
@@ -473,10 +502,93 @@ describe("studentsHtml", () => {
     // this year 10.5 counted of 30 children, 10.5 being 11% of ADMr: 20% counts 10.5 x 20 / 11 = 19.09
     const capped = { ...d, iep: { cur: { child: 30, capped: 10.5 }, prior: { child: 11, capped: 11 } } };
     const out = studentsHtml(capped, LAW, 0.2);
-    assert.equal(out.match(/<tr/g).length, 6);
+    assert.equal(out.match(/<tr/g).length, 8); // with ADMr and the total
     assert.ok(out.includes('<th scope="row">Special education</th><td>19.09</td><td>11.00</td><td>1.00</td>'));
     assert.ok(out.includes("<td>30.00</td><td>11.00</td><td></td></tr>"));
     assert.ok(studentsHtml(capped, LAW, Infinity).includes("<td>30.00</td><td>11.00</td><td>1.00</td>"));
+  });
+});
+
+describe("admwFromCounts", () => {
+  const d = {
+    admr: { cur: 100, prior: 90 },
+    postgrad: { cur: 2, prior: 0 },
+    counts: {
+      cur: { sped: 10, el: 4, poverty: 8, pregnant_parenting: 1, small: 3 },
+      prior: { sped: 9, el: 4, poverty: 8, pregnant_parenting: 0, small: 3 },
+    },
+  };
+  it("adds resident students and each group's students times its weight, less post-graduate scholars at 0.25", () => {
+    assert.equal(admwFromCounts(d, "cur", LAW, 0.11), 100 + 10 + 2 + 2 + 1 + 3 - 0.5);
+    assert.equal(admwFromCounts(d, "prior", { ...LAW, el: 1 }, 0.11), 90 + 9 + 4 + 2 + 0 + 3);
+  });
+  it("counts special education at the cap, as the step table does", () => {
+    const capped = { ...d, iep: { cur: { child: 20, capped: 11 }, prior: { child: 9, capped: 9 } } };
+    // 11 counted at 11% of ADMr 100; at 22% it is 22 x ... capped 11 x 0.22 / 0.11 = 22, up to the 20 children
+    assert.equal(admwFromCounts(capped, "cur", LAW, 0.22), 100 + 20 + 2 + 2 + 1 + 3 - 0.5);
+  });
+});
+
+describe("largerYear and extYearNote", () => {
+  const by = (cur, prior) => ({ cur, prior });
+  it("names the year with the larger ADMw, or equal", () => {
+    assert.equal(largerYear(by(10, 9)), "cur");
+    assert.equal(largerYear(by(9, 10)), "prior");
+    assert.equal(largerYear(by(9, 9)), "equal");
+  });
+  it("names the year once when current law and your weights pick the same one", () => {
+    assert.equal(extYearNote(by(9, 10), by(9.5, 10.5)), "The larger year's ADMw: 2025-26");
+    assert.equal(extYearNote(by(10, 9), by(11, 9)), "The larger year's ADMw: 2026-27");
+  });
+  it("gives both when your weights pick the other year", () => {
+    assert.equal(
+      extYearNote(by(10, 9), by(10, 12)),
+      "The larger year's ADMw: 2026-27 at current law, 2025-26 at your weights",
+    );
+    assert.equal(
+      extYearNote(by(9, 10), by(12, 10)),
+      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
+    );
+  });
+  it("says so when the two years are equal", () => {
+    assert.equal(extYearNote(by(9, 9), by(9, 9)), "The two years' ADMw are equal");
+    assert.equal(
+      extYearNote(by(9, 9), by(9, 10)),
+      "The two years' ADMw are equal at current law; the larger at your weights: 2025-26",
+    );
+    assert.equal(
+      extYearNote(by(9, 10), by(9, 9)),
+      "The larger year's ADMw at current law: 2025-26; the two years are equal at your weights",
+    );
+  });
+  it("sits on the Extended ADMw row of the steps", () => {
+    const F = {
+      id: "1",
+      ext: 10,
+      cur: 9,
+      prior: 10,
+      target: 1,
+      trans: 0,
+      local: 0,
+      ssf: 0,
+      gpg: 0,
+      counts: { cur: { sped: 0 }, prior: { sped: 0 } },
+    };
+    const mk = (cur, prior) => ({
+      admw: 10,
+      gpg: 0,
+      grant: 0,
+      change: 0,
+      spedCounted: by(0, 0),
+      added: by(0, 0),
+      admwNew: by(cur, prior),
+    });
+    const step = workedExample(F, mk(9, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw");
+    assert.equal(step.note, "The larger year's ADMw: 2025-26");
+    assert.equal(
+      workedExample(F, mk(13, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw").note,
+      "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
+    );
   });
 });
 
@@ -625,8 +737,8 @@ describe("scatterPoints", () => {
     { id: "b", name: "B", ode: 0, change: 0, odeTotal: 50, admw: 12, ext: 10 },
   ];
   const p = scatterPoints(rows, [
-    { id: "a", admr: 50 },
-    { id: "b", admr: 5 },
+    { id: "a", admr: { cur: 50 } },
+    { id: "b", admr: { cur: 5 } },
   ]);
   it("puts each district at its rise in weighted students and its change as a share of formula funding", () => {
     assert.equal(p.length, 1);

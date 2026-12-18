@@ -138,7 +138,7 @@ export function groups(rows, groupOf, names) {
 /** @param {Row[]} rows @param {District[]} districts */
 export function scatterPoints(rows, districts) {
   return rows
-    .map((x, i) => ({ ...x, admr: districts[i].admr }))
+    .map((x, i) => ({ ...x, admr: districts[i].admr.cur }))
     .filter((x) => x.ode > 0)
     .map((x) => ({ name: x.name, change: x.change, admr: x.admr, x: x.admw / x.ext - 1, y: x.change / x.odeTotal }));
 }

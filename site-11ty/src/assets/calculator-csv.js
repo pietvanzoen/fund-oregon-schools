@@ -5,6 +5,7 @@
 // test/calculator-csv.test.js.
 
 import { OUTSIDE_ID, outsideRow } from "./calculator-results.js";
+import { yearLabel } from "./calculator-view.js";
 import { BASE_TARGET, calculate, KEYS, LAW_CAP, localBeforeCap, sum, uncappedGrant } from "./ssf-formula.js";
 
 /** @typedef {import("./ssf-formula.js").Model} Model */
@@ -33,10 +34,11 @@ const COLUMNS = [
   ...["id", "district", "county"],
   ...["sped_dept", "capped", "child"].flatMap(PER_YEAR),
   ...KEYS.filter((k) => k !== "sped").flatMap((k) => PER_YEAR(`${k}_dept`)),
+  ...["admr", "postgrad"].flatMap(PER_YEAR),
   ...["admw_cur_dept", "admw_prior_dept", "ext_dept", "target", "transportation", "local_revenue"],
   ...["revenue_adjustment", "local_before_cap"],
   ...["sped_counted", "added"].flatMap(PER_YEAR),
-  ...["admw_cur_new", "admw_prior_new", "ext_new", "weighted_at_target", "ratio", "gpg"],
+  ...["admw_cur_new", "admw_prior_new", "ext_new", "ext_year", "weighted_at_target", "ratio", "gpg"],
   ...["grant_before_floor", "grant", "change", "gpg_dept", "grant_dept"],
   ...["estimates_page", "breakout_cur_page", "breakout_prior_page"],
   ...KEYS.map((k) => `weight_${k}`),
@@ -44,7 +46,7 @@ const COLUMNS = [
   ...["cap", "ratio_dept", "formula_total", "transportation_total", "outside_at_target"],
   ...["estimate_date", "page_url", "note"],
 ];
-const TEXT = new Set(["id", "district", "county", "estimate_date", "page_url", "note"]);
+const TEXT = new Set(["id", "district", "county", "ext_year", "estimate_date", "page_url", "note"]);
 const NOTE = "Our calculation, not the department's";
 
 // One line per row: its cells by column name, a missing one blank
@@ -98,6 +100,7 @@ export function csvFile(model, weights, cap) {
       admw_cur_new: x.admwNew.cur,
       admw_prior_new: x.admwNew.prior,
       ext_new: x.admw,
+      ext_year: yearLabel(x.admwNew),
       weighted_at_target: d.target * x.admw,
       gpg: x.gpg,
       grant_before_floor: uncappedGrant(d, x.gpg),
@@ -110,6 +113,8 @@ export function csvFile(model, weights, cap) {
       breakout_prior_page: d.pages.prior,
     };
     for (const y of YEARS) {
+      cells[`admr_${y}`] = d.admr[y];
+      cells[`postgrad_${y}`] = d.postgrad[y];
       cells[`sped_dept_${y}`] = d.counts[y].sped;
       cells[`capped_${y}`] = d.iep?.[y].capped;
       cells[`child_${y}`] = d.iep?.[y].child;

@@ -99,6 +99,28 @@ describe("the current-law file", () => {
     assert.equal(r.admw_cur_new, "3002.22");
     assert.equal(r.admw_prior_new, "2992.92");
   });
+  it("has each district's resident students and post-graduate scholars, and the year its extended ADMw uses", () => {
+    const m = byId(rows, "1925");
+    assert.equal(m.admr_cur, model.districts.find((d) => d.id === "1925").admr.cur.toString());
+    assert.ok(num(m.admr_cur) > 1000 && num(m.admr_prior) > 1000);
+    assert.equal(m.postgrad_cur, "0");
+    assert.equal(m.ext_year, "2026-27"); // 3002.22 against 2992.92
+    // South Umpqua SD 19 has post-graduate scholars in 2025-26 only, and its larger year is 2025-26
+    const s = rows.find((r) => r.district === "South Umpqua SD 19");
+    assert.ok(num(s.postgrad_prior) > 0);
+    assert.equal(s.postgrad_cur, "0");
+    assert.equal(rows.at(-1).ext_year, "");
+  });
+  it("names the larger year at your weights, which can differ from current law's", () => {
+    // raising a weight enough moves some district's larger year; every district's ext_year is the larger of its two
+    const changed = rowsOf(csvFile(model, { ...LAW, el: 3 }, LAW_CAP).text).slice(0, -1);
+    for (const r of changed) {
+      const [cur, prior] = [num(r.admw_cur_new), num(r.admw_prior_new)];
+      assert.equal(r.ext_year, cur > prior ? "2026-27" : prior > cur ? "2025-26" : "equal", r.district);
+    }
+    const lawYear = Object.fromEntries(rows.map((r) => [r.id, r.ext_year]));
+    assert.ok(changed.some((r) => r.ext_year !== lawYear[r.id]));
+  });
   it("has a $0-grant district's grant before the floor, below $0, and a grant of $0 (Jewell SD 8)", () => {
     // 4,471.75 x 246.4125 x ratio = 2,849,717.52; + 405,270 - (3,254,987.52 local - -962,596.67 adjustment) =
     // 2,849,717.52 + 405,270 - 4,217,584.19 = -962,596.67
@@ -250,10 +272,10 @@ describe("a changed file", () => {
         n(rows[0], "transportation_total"),
         n(rows[0], "ratio_dept"),
       ];
-      const sum = (k) => rows.reduce((t, r) => t + n(r, k), 0);
       const outsideAt = (pot - trans) / ratioDept - rows.reduce((t, r) => t + n(r, "target") * n(r, "ext_dept"), 0);
       near(n(rows[0], "outside_at_target"), outsideAt, 1e-4, `${who} outside_at_target`);
-      const ratio = (pot - trans) / (sum("weighted_at_target") + outsideAt);
+      // the documented step 5b: SUM of weighted_at_target over every row, the outside row included
+      const ratio = (pot - trans) / all.reduce((t, r) => t + n(r, "weighted_at_target"), 0);
       near(n(rows[0], "ratio"), ratio, 1e-11, `${who} ratio`);
       // steps 6 to 8 and the change
       for (const r of rows) {
@@ -269,6 +291,15 @@ describe("a changed file", () => {
       near(n(outside, "grant"), outsideAt * ratio, 1e-4, `${who} outside grant`);
       near(n(outside, "ext_new"), outsideAt / 4500, 1e-9);
     }
+  });
+});
+
+describe("step 1 with no cap", () => {
+  it("keeps the department's count when it is the larger: Scappoose SD 1J prints 476.3 (409 and 67.3 approved) against a child count of 409", () => {
+    const r = byId(rowsOf(csvFile(model, LAW, Infinity).text), "1944");
+    assert.equal(r.sped_dept_cur, "476.3");
+    assert.equal(r.child_cur, "409");
+    assert.equal(r.sped_counted_cur, "476.3");
   });
 });
 

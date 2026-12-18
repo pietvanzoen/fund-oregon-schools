@@ -47,7 +47,7 @@ let sort = { key: "name", dir: 1 };
 let said;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
 const law = calculate(model, model.weights);
-const bySize = model.districts.map((d) => sizeOf(d.admr));
+const bySize = model.districts.map((d) => sizeOf(d.admr.cur));
 const byLocale = model.districts.map((d) => localeOf(d.locale));
 const setTone = (el, tone) => {
   el.classList.remove("calc-up", "calc-down");

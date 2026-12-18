@@ -623,7 +623,9 @@ main a[href^="http"]:not(.cite)::after{content:" (" attr(href) ")";font-size:8.5
 :is(#calc-rows,.calc-groups) .calc-up{background:#e8f1fa;color:var(--deep)}
 :is(#calc-rows,.calc-groups) .calc-down{background:#fdebdc;color:#7a3300}
 .calc-math td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.calc-math th{font-weight:400}
-.calc-math .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
+.calc-math .calc-total>*,.calc-students .calc-total>*{font-weight:700;border-top:2px solid var(--ink)}
+/* code names in the method tables stay whole; the global code rule breaks anywhere */
+.method-table code{overflow-wrap:normal}
 .calc-fn{text-decoration:none;font-weight:700;padding:0 4px}.calc-note{margin-top:12px}
 .calc-filter,.list-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:20px 0 24px}:is(.calc-filter,.list-filter) label{font-weight:600}
 .list-filter[hidden],.source-list li[hidden],section.box[hidden]{display:none}.list-filter-n{color:var(--muted);font-size:15px}
