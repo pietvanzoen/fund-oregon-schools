@@ -2,7 +2,7 @@
 // What the visual renderers share: row lookups, filled text, figures and flow/condition helpers.
 
 import { esc } from "../../../assets/html.js";
-import { money, plain, thousands } from "../format.js";
+import { money, plain, TAG_RE, thousands } from "../format.js";
 
 export const DIAGRAMS = new Set(["flow", "steps", "conditions"]); // the rest are charts
 // Half a unit of a figure's last digit ("9.9" -> 0.05): how far a rounded figure can be from the one it rounds
@@ -77,7 +77,7 @@ export const flowBoxes = (v) => flowGroups(v).flatMap((g) => g.boxes);
 export const condBoxes = (v) => (v.kind === "conditions" ? v.groups : []).flatMap((g) => g.boxes);
 export const condSeatRows = (ctx, v, b) =>
   b.seats ? [b.seats.total, b.seats.needed].map((ref) => rowOf(ctx, v, ref, "members")) : [];
-export const tagsIn = (s) => s.match(/\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g) || [];
+export const tagsIn = (s) => s.match(TAG_RE) || [];
 
 // A flow's text version, generated from the same file so it can't disagree with the picture
 export function visualText(ctx, v) {

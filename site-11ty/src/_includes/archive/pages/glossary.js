@@ -4,13 +4,12 @@
 import { esc } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { termTitle } from "../entities.js";
-import { clip, plain, termSlug } from "../format.js";
+import { clip, plain, reEscape, termSlug } from "../format.js";
 import { Page } from "../page.js";
 
-const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // "QEM: the state's estimate" or "Quality Education Model: …" without the name the title already shows
 const stripName = (g, t) =>
-  t.replace(new RegExp(`^(${reEsc(g.term)}:\\s*)?(${reEsc(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i"), "");
+  t.replace(new RegExp(`^(${reEscape(g.term)}:\\s*)?(${reEscape(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i"), "");
 // Sentence ends, but not after an abbreviation such as Aug. or e.g.
 const SENTENCE = /(?<!\b(?:e\.g|i\.e|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Gov|Sen|Rep|No|St|[A-Z]))\.\s+(?=[A-Z])/;
 

@@ -3,6 +3,7 @@
 
 import { esc } from "../../../assets/html.js";
 import { plainNum } from "../format.js";
+import { ringAngles } from "./layout.js";
 import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
 // A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
@@ -24,16 +25,11 @@ export function pieHtml(ctx, v, here) {
     if (Math.abs(sum - val(g.ref)) > tol + 1e-9)
       throw new Error(`${file}: group ${g.ref}: its slices add up to ${sum}, not ${val(g.ref)}`);
   }
-  const ring = (items) => {
-    const sum = items.reduce((a, x) => a + x.n, 0);
-    if (!(sum > 0)) throw new Error(`${file}: a ring adds up to ${sum}`);
-    let at = 0;
-    return items.map((x) => {
-      const from = (at / sum) * 360;
-      at += x.n;
-      return { ...x, from, to: (at / sum) * 360 };
-    });
-  };
+  const ring = (items) =>
+    ringAngles(
+      items.map((x) => x.n),
+      file,
+    ).map((a, i) => ({ ...items[i], ...a }));
   // a white gap of up to 0.4deg at each edge, smaller on a slice too thin to keep its colour otherwise
   const gradient = (segs) =>
     `conic-gradient(${segs

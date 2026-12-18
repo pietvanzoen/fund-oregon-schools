@@ -4,13 +4,15 @@ import { describe, it } from "node:test";
 import {
   apDate,
   apMonth,
-  barMoney,
   clip,
+  formatAmount,
   money,
   niceScale,
   plain,
   plainNum,
+  reEscape,
   slug,
+  TAG_RE,
   termSlug,
   thousands,
   todayIn,
@@ -49,16 +51,16 @@ describe("numbers", () => {
     assert.equal(money({ value: "5000", unit: "$" }), "$5,000");
   });
   it("shows whole dollars from $1 million as millions on a bar", () => {
-    assert.equal(barMoney({ value: "184900000", unit: "$" }), "$184.9 million");
-    assert.equal(barMoney({ value: "184900000", unit: "$" }, true), "$185 million");
-    assert.equal(barMoney({ value: "999999", unit: "$" }), "$999,999");
+    assert.equal(formatAmount("184900000", "$", "bar"), "$184.9 million");
+    assert.equal(formatAmount("184900000", "$", "step"), "$185 million");
+    assert.equal(formatAmount("999999", "$", "bar"), "$999,999");
   });
   it("keeps a value's own decimals", () => assert.equal(plainNum("1234.50"), "1,234.50"));
   it("puts thousands separators in millions on a bar", () =>
-    assert.equal(barMoney({ value: "1500000000", unit: "$" }), "$1,500.0 million"));
+    assert.equal(formatAmount("1500000000", "$", "bar"), "$1,500.0 million"));
   it("writes a negative figure with a minus sign before the $", () => {
     assert.equal(money({ value: "-2.5", unit: "$M" }), "−$2.5 million");
-    assert.equal(barMoney({ value: "-2500000", unit: "$" }), "−$2.5 million");
+    assert.equal(formatAmount("-2500000", "$", "bar"), "−$2.5 million");
     assert.equal(money({ value: "-2.5", unit: "%" }), "−2.5%");
   });
 });
@@ -87,4 +89,26 @@ describe("todayIn", () => {
     assert.equal(todayIn(new Date("2026-12-18T01:00:00Z")), "2026-12-17");
     assert.equal(todayIn(new Date("2026-12-18T09:00:00Z")), "2026-12-18");
   });
+});
+
+describe("formatAmount for a sankey", () => {
+  it("writes a node's $M amount in billions from $1 billion, else millions to one decimal at most", () => {
+    assert.equal(formatAmount(9869, "$M", "node"), "$9.9 billion");
+    assert.equal(formatAmount(999.95, "$M", "node"), "$1.0 billion");
+    assert.equal(formatAmount(43.6, "$M", "node"), "$43.6 million");
+    assert.equal(formatAmount(30, "$M", "node"), "$30 million");
+  });
+  it("writes a table's $M amount to one decimal of millions", () =>
+    assert.equal(formatAmount(1109.828, "$M", "table"), "$1,109.8 million"));
+});
+
+describe("patterns", () => {
+  it("finds every citation tag and nothing else", () =>
+    assert.deepEqual("a [SRC:x.pdf p.2] b [DER:f] [X:no] [NEWS:n1]".match(TAG_RE), [
+      "[SRC:x.pdf p.2]",
+      "[DER:f]",
+      "[NEWS:n1]",
+    ]));
+  it("escapes text to match it literally", () =>
+    assert.ok(new RegExp(`^${reEscape("a.b (c)* $1")}$`).test("a.b (c)* $1")));
 });

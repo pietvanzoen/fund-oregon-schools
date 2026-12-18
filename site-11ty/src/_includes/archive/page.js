@@ -8,7 +8,7 @@ import { icon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
 import { citeCard, meta, shortTitle } from "./cite.js";
 import { LINKS, PAGE_FILES } from "./entities.js";
-import { apDate, termSlug } from "./format.js";
+import { apDate, reEscape, TAG_RE, termSlug } from "./format.js";
 import { visualHtml } from "./visuals/index.js";
 
 const md = markdownIt({ html: true });
@@ -65,24 +65,13 @@ export class Page {
       return `[${entities[id].title}](${entities[id].url})`;
     });
     text = markAnalysis(text);
-    // A run of back-to-back citation tags renders as one chip whose card lists each source; pages of one document
-    // share an entry. The source text keeps one tag per claim and page for the checks.
-    const TAG = /\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]/g;
-    text = text.replace(
-      /(\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\](?:\s+\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\])*)([.,;:!?)]+)?/g,
-      (_, run, punct) => {
-        // the punctuation after a chip stays on its line, so a comma can't wrap to the start of the next one
-        const chip = renderRun.call(this, run);
-        return punct ? `<span class="cite-w">${chip}${punct}</span>` : chip;
-      },
-    );
-    return this.linkMentions(md.render(text));
     function renderRun(run) {
       const { ctx } = this;
       const { srcInfo } = ctx;
       const entries = [];
-      for (const [, kind, raw] of run.matchAll(TAG)) {
-        const body = raw.trim();
+      for (const [tag] of run.matchAll(TAG_RE)) {
+        const kind = tag.slice(1, tag.indexOf(":"));
+        const body = tag.slice(tag.indexOf(":") + 1, -1).trim();
         const [, p, page] = kind === "SRC" ? body.match(/^(.*?)(?:\s+p\.(\d+(?:-\d+)?))?$/) : [undefined, body];
         const last = entries.at(-1);
         if (kind === "SRC" && last?.kind === "SRC" && last.p === p && page && last.pages[0]) {
@@ -117,6 +106,17 @@ export class Page {
         label: `${cards.length} sources: ${cards.map((c) => c.label || c.title).join("; ")}`,
       });
     }
+    // A run of back-to-back citation tags renders as one chip whose card lists each source; pages of one document
+    // share an entry. The source text keeps one tag per claim and page for the checks.
+    text = text.replace(
+      new RegExp(`(${TAG_RE.source}(?:\\s+${TAG_RE.source})*)([.,;:!?)]+)?`, "g"),
+      (_, run, punct) => {
+        // the punctuation after a chip stays on its line, so a comma can't wrap to the start of the next one
+        const chip = renderRun.call(this, run);
+        return punct ? `<span class="cite-w">${chip}${punct}</span>` : chip;
+      },
+    );
+    return this.linkMentions(md.render(text));
   }
 
   // Cards on existing entity links; first mention of each person and abbreviation gets a link or <abbr>
@@ -147,10 +147,7 @@ export class Page {
       const k = ci ? w.toLowerCase() : w;
       if (w !== e.full || !byWord.has(k)) byWord.set(k, [id, e, ci]); // a row's own term beats another row's full name
     }
-    const any = new RegExp(
-      `(^|[^\\w-])(${words.map(([w]) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])`,
-      "gi",
-    );
+    const any = new RegExp(`(^|[^\\w-])(${words.map(([w]) => reEscape(w)).join("|")})(?![\\w-])`, "gi");
     const parts = html.split(/(<[^>]+>)/);
     let skip = 0; // inside <a>, <code>, headings, <abbr> or an <svg> (a link there would break the drawing's text)
     // inside an aria-hidden element (a chart's tooltips and labels) a link would be focusable but hidden: skip it too.

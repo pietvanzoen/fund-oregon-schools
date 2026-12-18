@@ -1,9 +1,14 @@
 // pattern: functional core
 // Text and number formatters: AP dates, slugs, clipping, dollars.
 
+// A citation tag, [SRC:...] and the like. Global: use it with replace, match or matchAll, which reset it
+export const TAG_RE = /\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g;
+// Text to match literally inside a RegExp
+export const reEscape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export const plain = (s) =>
   s
-    .replace(/\[(SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g, "")
+    .replace(TAG_RE, "")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/[*_]/g, "")
@@ -76,21 +81,25 @@ export const termSlug = (t) =>
 export const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 // A negative figure takes a minus sign before the $ (−$2.5 million), as figure() writes it
 const minus = (s) => s.replace(/^(\$?)-/, "\u2212$1");
-export const money = (r) =>
-  r.unit === "%"
-    ? minus(`${r.value}%`)
-    : minus(`$${thousands(String(r.value))}${{ $M: " million", $B: " billion", $: "" }[r.unit] ?? ` ${r.unit}`}`); // unit "$": whole dollars
-// On a bar and in the gridline note, whole dollars of $1 million or more read as millions ($184.9 million); the text
-// version keeps money()'s exact figure. A gridline step is a round number, so it drops the decimal ($50 million)
+// One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
+// for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
+// shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
+export function formatAmount(value, unit, style = "exact") {
+  const n = Number(value);
+  if (style === "node")
+    return n >= 999.95 ? `$${(n / 1000).toFixed(1)} billion` : `$${thousands(String(Number(n.toFixed(1))))} million`;
+  if (style === "table") return `$${thousands(n.toFixed(1))} million`;
+  if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
+    return minus(`$${thousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
+  if (unit === "%") return minus(`${value}%`);
+  return minus(`$${thousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`);
+}
+export const money = (r) => formatAmount(r.value, r.unit);
 // A row's value with thousands separators and the row's own decimals, for tables that name the unit once
 export const plainNum = (value) => {
   const d = (String(value).split(".")[1] || "").length;
   return Number(value).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 };
-export const barMoney = (r, step = false) =>
-  r.unit === "$" && Math.abs(Number(r.value)) >= 1e6
-    ? minus(`$${thousands((Number(r.value) / 1e6).toFixed(step ? 0 : 1))} million`)
-    : money(r);
 // A chart's value axis from 0: a step of 1, 2 or 5 times a power of ten, at most `lines` steps, ending on a step.
 // shortcut: bars and lines start at 0 and a negative value stops the build, until a chart needs values below 0
 export function niceScale(values, lines, file) {
