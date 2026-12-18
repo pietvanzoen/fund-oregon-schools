@@ -1,0 +1,62 @@
+name: olis-calendar
+
+# Weekly: reads the tracked committees' upcoming meetings and agendas from the Legislature's OData API
+# (tools/olis_calendar.py), archives each agenda, and opens or updates one PR that adds or corrects
+# analysis/timeline.md's rows. The maintainer reviews and merges it (adr/20261218-1246-olis-calendar-action.md).
+# Runs on GitHub's runners because cloud sandboxes usually can't reach oregonlegislature.gov.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 15 * * 1"   # Mondays ~7-8am Pacific, after fetch-sources' weekly refresh (14:17 UTC)
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write    # labels on the PR
+  actions: write   # starts `check` on the PR: a PR opened with GITHUB_TOKEN starts no workflows itself
+
+concurrency:
+  group: olis-calendar
+  cancel-in-progress: false
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: calendar/olis
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # The deploy key pushes the branch (adr/20261121-1525-fetch-bot-pushes-with-deploy-key.md).
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Write the timeline rows and queue the agendas
+        run: python3 tools/olis_calendar.py
+      - name: Archive the agendas
+        run: python3 tools/fetch_sources.py --only legislature/olis/
+      - name: Check citations
+        run: python3 tools/check_citations.py
+      - name: Push the branch and open or update the PR
+        run: |
+          if git diff --quiet -- analysis/timeline.md; then echo "timeline unchanged"; exit 0; fi
+          git config user.name "olis-calendar bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B "$BRANCH"
+          git add analysis/timeline.md sources
+          git commit -q -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
+          # The branch is the bot's own: each run rebuilds it from main, so an open PR shows this week's rows.
+          git push -q --force origin "$BRANCH"
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            body="Weekly rows from the olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
+
+          Check each row's key or minor call against its agenda, edit the branch if needed, and merge before next Monday: the next run rebuilds this branch from main. A row that's key on main stays key in later runs. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
+              -f title="Timeline: upcoming committee meetings from OLIS" -f body="$body" --jq .number)
+            gh api --silent "repos/${GITHUB_REPOSITORY}/issues/${n}/labels" -f "labels[]=needs-human" -f "labels[]=no-update"
+          fi
+          echo "PR #${n}"
+          gh workflow run check.yml --ref "$BRANCH"

@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Add or correct analysis/timeline.md's rows for upcoming meetings of the tracked committees, from OLIS.
+
+    python3 tools/olis_calendar.py [--today YYYY-MM-DD]
+
+Reads the Legislature's OData API for meetings from today on of the committees in COMMITTEES, and the revenue
+committees' forecast meetings (REVENUE), with their agenda items. Queues each scheduled meeting's agenda PDF in
+sources/_queue.csv (the olis-calendar Action then fetches it) and writes a timeline row per meeting, cited to its
+agenda. A row is key when an agenda item's title matches KEY_RE or its bill is in analysis/bills.csv; otherwise it ends
+with MINOR. Rows this tool wrote (cited to an OLIS agenda) dated today or later are replaced, or removed when the
+meeting is cancelled or gone; a row that was key stays key, so the maintainer's call stands. Earlier rows and rows
+written by hand aren't touched. Runs weekly in the olis-calendar GitHub Action, which opens a PR
+(adr/20261218-1246-olis-calendar-action.md).
+"""
+
+import argparse
+import csv
+import datetime
+import json
+import os
+import re
+import sys
+import zoneinfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import ANALYSIS, QUEUE, read_queue
+from fetch_sources import download
+
+API = "https://api.oregonlegislature.gov/odata/odataservice.svc"
+TIMELINE = os.path.join(ANALYSIS, "timeline.md")
+BILLS = os.path.join(ANALYSIS, "bills.csv")
+COMMITTEES = {
+    "JWM": "Joint Committee on Ways and Means",
+    "JWMED": "Ways and Means Education Subcommittee",
+    "SED": "Senate Committee on Education",
+    "HED": "House Committee on Education",
+}
+REVENUE = {"HREV": "House Committee on Revenue", "SFR": "Senate Committee on Finance and Revenue"}
+NAMES = {**COMMITTEES, **REVENUE}
+MINOR = "(minor: no K-12 funding item on the agenda)"
+KEY_RE = re.compile(
+    r"school fund|funding|formula|budget|Quality Education|Education Stability Fund|Rainy Day|reserve|forecast|"
+    r"Department of Education",
+    re.IGNORECASE,
+)
+FORECAST_RE = re.compile(r"forecast", re.IGNORECASE)
+SKIP_RE = re.compile(
+    r"^(invited (speakers|testimony) only|note:|language access|for information about language access|deleted:)",
+    re.IGNORECASE,
+)
+AGENDA_RE = re.compile(r"\[SRC:legislature/olis/\w+/agenda_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.pdf\]")
+MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+
+
+def ap_time(hhmm):
+    """'13:00' -> '1 p.m.', '08:30' -> '8:30 a.m.', '12:00' -> 'noon' (STYLE.md, AP style)."""
+    h, m = int(hhmm[:2]), hhmm[3:5]
+    if (h, m) == (12, "00"):
+        return "noon"
+    return f"{(h - 1) % 12 + 1}{'' if m == '00' else ':' + m} {'a.m.' if h < 12 else 'p.m.'}"
+
+
+def agenda_path(m):
+    when = m["MeetingDate"][:16].replace("T", "-").replace(":", "")
+    return f"legislature/olis/{m['SessionKey']}/agenda_{m['CommitteeCode'].lower()}_{when}.pdf"
+
+
+def item_text(it):
+    """An agenda item as row text: its title (first line, tags stripped), or a link to its bill; None to leave out."""
+    if it.get("MeetingType") == "Tag Line":
+        return None
+    first = re.sub(r"<[^>]+>", "", (it.get("Comments") or "").strip().split("\n")[0]).strip()
+    if SKIP_RE.match(first):
+        return None
+    first = re.sub(r"\s*-\s*ADDED$", "", first).replace("|", "/").replace("[", "(").replace("]", ")")
+    if it.get("MeasurePrefix"):
+        bill = f"{it['MeasurePrefix']} {it['MeasureNumber']}"
+        url = f"https://olis.oregonlegislature.gov/liz/{it['SessionKey']}/Measures/Overview/{bill.replace(' ', '')}"
+        kind = (it.get("MeetingType") or "hearing").lower()
+        return f"{kind} on [{bill}]({url})" + (f" ({first})" if first else "")
+    return first or None
+
+
+def _key(m):
+    return (m["SessionKey"], m["CommitteeCode"], m["MeetingDate"][:16])
+
+
+def meeting_rows(meetings, items, bills):
+    """Timeline rows, in date order, for the scheduled meetings. bills: analysis/bills.csv ids ('2027R1-HB2953')."""
+    by_meeting = {}
+    for it in items:
+        by_meeting.setdefault((it["SessionKey"], it["CommitteCode"], it["MeetingDate"][:16]), []).append(it)
+    groups = {}  # the revenue committees hear the forecast together: one row per time
+    for m in meetings:
+        if m["MeetingStatus"] != "Scheduled":
+            continue
+        its = by_meeting.get(_key(m), [])
+        if m["CommitteeCode"] in REVENUE:
+            if not any(FORECAST_RE.search(it.get("Comments") or "") for it in its):
+                continue
+            groups.setdefault(("rev", m["MeetingDate"][:16]), []).append((m, its))
+        else:
+            groups[_key(m)] = [(m, its)]
+    rows = []
+    for group in groups.values():
+        when = group[0][0]["MeetingDate"][:16]
+        texts, key = [], False
+        for m, its in group:
+            for it in its:
+                t = item_text(it)
+                if t and t not in texts:
+                    texts.append(t)
+                    bill = f"{it['SessionKey']}-{it['MeasurePrefix']}{it['MeasureNumber']}"
+                    key = key or bool(KEY_RE.search(t)) or (bool(it.get("MeasurePrefix")) and bill in bills)
+        names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
+        verb = "meet" if len(group) > 1 else "meets"
+        event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'agenda not posted yet'}"
+        cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _ in group)
+        rows.append((when, f"| {when[:10]} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
+    return [r for _, r in sorted(rows)]
+
+
+def queue_rows(meetings, rows, queued):
+    """sources/_queue.csv rows for the agendas rows cite that aren't queued yet. queued: paths already in the queue."""
+    out, cited = [], "".join(rows)
+    for m in meetings:
+        path = agenda_path(m)
+        if f"[SRC:{path}]" not in cited or path in queued:
+            continue
+        d = m["MeetingDate"]
+        when = f"{MONTHS[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}, {ap_time(d[11:16])}"
+        out.append([m["AgendaUrl"], path, f"{NAMES[m['CommitteeCode']]} agenda, {when}", d[:10], "agenda", ""])
+        queued = queued | {path}
+    return out
+
+
+def merge(timeline, rows, today):
+    """timeline.md with the tool's rows from today on replaced by rows (date order kept; other rows untouched)."""
+    lines = timeline.split("\n")
+    at = [i for i, line in enumerate(lines) if re.match(r"^\| \d{4}-", line)]
+    old = [lines[i] for i in at]
+    mine = [r for r in old if r[2:12] >= today and AGENDA_RE.search(r)]
+    was_key = {c for r in mine if MINOR not in r for c in AGENDA_RE.findall(r)}
+    out = [r for r in old if r not in mine]
+    for r in rows:
+        if MINOR in r and was_key & set(AGENDA_RE.findall(r)):
+            r = r.replace(" " + MINOR, "")
+        n = len(out)
+        while n and out[n - 1][2:12] > r[2:12]:
+            n -= 1
+        out.insert(n, r)
+    return "\n".join(lines[: at[0]] + out + lines[at[-1] + 1 :])
+
+
+def odata(entity, filt):
+    """Every row of an OData query, following the API's next-page links."""
+    url = f"{API}/{entity}?$filter={filt.replace(' ', '%20')}&$format=json"
+    out = []
+    while url:
+        data = json.loads(download(url)[0])
+        out += data["value"]
+        url = data.get("odata.nextLink")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    salem = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
+    ap.add_argument("--today", default=salem)
+    today = ap.parse_args().today
+    since = f"MeetingDate ge datetime'{today}T00:00:00'"
+    codes = lambda field: " or ".join(f"{field} eq '{c}'" for c in NAMES)
+    meetings = odata("CommitteeMeetings", f"{since} and ({codes('CommitteeCode')})")
+    items = odata("CommitteeAgendaItems", f"{since} and ({codes('CommitteCode')})")  # sic: the API's spelling
+    with open(BILLS, encoding="utf-8") as f:
+        bills = {r["id"] for r in csv.DictReader(f)}
+    rows = meeting_rows(meetings, items, bills)
+    with open(TIMELINE, encoding="utf-8") as f:
+        text = f.read()
+    with open(TIMELINE, "w", encoding="utf-8") as f:
+        f.write(merge(text, rows, today))
+    new = queue_rows(meetings, rows, {r["path"].strip() for r in read_queue()})
+    with open(QUEUE, "a", encoding="utf-8", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(new)
+    print(f"{len(meetings)} meetings from {today}: {len(rows)} timeline rows, {len(new)} agendas queued")
+
+
+if __name__ == "__main__":
+    main()

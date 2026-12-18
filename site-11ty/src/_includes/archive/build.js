@@ -12,6 +12,7 @@ import { peoplePages } from "./pages/people.js";
 import { toolPages } from "./pages/tools.js";
 import { topicPages, topicsListPage } from "./pages/topics.js";
 import { visualPages } from "./pages/visuals.js";
+import { icsFeed, timelineRows } from "./timeline.js";
 
 // Each pushes its pages, in the order the site lists them
 export const BUILDERS = [
@@ -89,6 +90,7 @@ export function build(archive) {
         ]),
       ),
     })),
+    ics: icsFeed(timelineRows(ctx.timeline), ctx.today),
     nav: { topics: nav.topics.map(({ text, ...t }) => t), people: nav.people },
     home: {
       title: home.title,

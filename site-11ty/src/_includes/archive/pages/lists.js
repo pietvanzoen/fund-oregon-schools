@@ -7,6 +7,7 @@ import { icon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
+import { timelineRows } from "../timeline.js";
 
 export function listPages(ctx, pages) {
   const { about, manifest, news, people, quotes, srcInfo, tables, timeline, today, updates, entities } = ctx;
@@ -148,24 +149,35 @@ ${mdTable(
     pages.push(p);
   }
 
-  // Timeline: upcoming rows first (soonest first), then past rows (newest first), split at build time
+  // Timeline: upcoming rows first (soonest first), then past rows (newest first), split at build time; in each,
+  // minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
   {
     const text = timeline;
-    const rows = text.match(/^\| \d{4}-.*\|$/gm);
-    const block = rows.join("\n");
+    const rows = timelineRows(text);
+    const block = rows.map((r) => r.line).join("\n");
     if (!text.includes(block)) throw new Error("timeline.md rows must form one contiguous table");
     // shortcut: a month-only date ("2026-08") counts as past once its month starts, until one needs to show all month
-    const ahead = rows.filter((r) => r.slice(2, 12) >= today);
+    const ahead = rows.filter((r) => r.date >= today);
     const past = rows.filter((r) => !ahead.includes(r)).reverse();
-    const nice = (r) =>
-      r.replace(
-        /^\| (\d{4}-\d{2})(?:-(\d{2}))?(?: to (\d{2}-\d{2}))? \|/,
-        (_, ym, d, end) => `| ${d ? apDate(`${ym}-${d}`, end) : apMonth(ym)} |`,
-      );
+    const when = (r) => (r.date.length === 10 ? apDate(r.date, r.end) : apMonth(r.date));
     const head = "| Date | Event | Source |\n|---|---|---|\n";
-    const out =
-      (ahead.length ? `## Coming up\n\n${head}${ahead.map(nice).join("\n")}\n\n` : "") +
-      `## What's happened\n\n${head}${past.map(nice).join("\n")}`;
+    const section = (title, rs, intro = "") => {
+      const key = rs.filter((r) => !r.reason);
+      const minor = rs.filter((r) => r.reason);
+      return (
+        `## ${title}\n\n${intro}` +
+        (key.length ? `${head}${key.map((r) => `| ${when(r)} | ${r.event} | ${r.source} |`).join("\n")}\n\n` : "") +
+        (minor.length
+          ? `<details class="tl-minor"><summary>${minor.length} minor meeting${minor.length > 1 ? "s" : ""}</summary>\n\n` +
+            `${mdTable(
+              ["Date", "Meeting", "Source"],
+              minor.map((r) => [when(r), `${r.event} *(Minor: ${r.reason}.)*`, r.source]),
+            )}\n\n</details>\n\n`
+          : "")
+      );
+    };
+    const feed = "Key dates ahead are also a [calendar feed](/timeline.ics) you can add to a calendar app.\n\n";
+    const out = (ahead.length ? section("Coming up", ahead, feed) : "") + section("What's happened", past).trimEnd();
     listPage("timeline", "/timeline/", "Timeline", text.replace(head + block, out), ["analysis/timeline.md"], {
       seo: "Oregon K-12 funding timeline",
       wide: true,

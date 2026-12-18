@@ -7,7 +7,8 @@ paths:
 ## Path conventions for archived files (rule 2)
 Archived files are cited as `[SRC:<path under sources/> p.<page>]` (`.claude/rules/analysis.md`, rule 2). Paths:
      - `gov/` Governor's office: recommended budgets, press releases, executive orders, letters
-     - `legislature/olis/<session>/<docId>_<slug>.pdf` committee meeting documents from OLIS
+     - `legislature/olis/<session>/<docId>_<slug>.pdf` committee meeting documents from OLIS; a meeting's agenda is
+       `legislature/olis/<session>/agenda_<committee code>_<YYYY-MM-DD-HHMM>.pdf` (queued by `tools/olis_calendar.py`)
      - `legislature/bills/` measure text and staff measure summaries
      - `legislature/press/` caucus and committee press releases; `legislature/appointments/` committee assignment memos;
        `legislature/social/` legislators' own social media posts, saved by hand (caption text, exact);

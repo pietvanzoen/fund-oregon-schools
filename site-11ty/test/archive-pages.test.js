@@ -267,6 +267,20 @@ describe("timeline", () => {
     );
     assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
   });
+  it("collapses minor rows under each section, with their reason, and links the feed", () => {
+    const pages = [];
+    const minor = (d) => `| ${d} | Committee meets: Media (minor: no K-12 funding item) | note |`;
+    const text = `| Date | Event | Source |\n|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Key | note |\n${minor("2026-12-21")}`;
+    listPages({ ...base, timeline: text }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const [ahead, past] = body.split(/What\S{1,5}s happened/);
+    assert.match(ahead, /href="\/timeline\.ics"/);
+    assert.match(ahead, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.match(ahead, /Media <em>\(Minor: no K-12 funding item\.\)<\/em>/);
+    assert.ok(ahead.indexOf("Key") < ahead.indexOf("tl-minor"));
+    assert.match(past, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.ok(!body.includes("(minor:"));
+  });
 });
 
 describe("What's new", () => {
@@ -317,6 +331,13 @@ describe("home", () => {
       /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
+  });
+  it("skips minor rows", () => {
+    const html = buildHome(
+      ctx(rows(["2026-12-12", "Small (minor: no K-12 funding item)"], ["2026-12-13", "Big"])),
+    ).html;
+    assert.match(html, /<strong>Dec\. 13, 2026:<\/strong> Big note/);
+    assert.ok(!html.includes("Small"));
   });
   it("keeps the end month of a range across months", () =>
     assert.match(

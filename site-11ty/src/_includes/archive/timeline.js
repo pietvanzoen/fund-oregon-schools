@@ -1,0 +1,79 @@
+// pattern: functional core
+// analysis/timeline.md's rows, key or minor, and the calendar feed of key upcoming rows
+// (adr/20261218-1246-olis-calendar-action.md).
+
+import { SITE } from "../site.js";
+import { plain } from "./format.js";
+
+const ROW = /^\| (\d{4}-\d{2}(?:-\d{2})?)(?: to (\d{2}-\d{2}))? \| (.+?) \| (.*) \|$/;
+const MINOR = / \(minor: ([^()]+)\)$/;
+
+/** Each dated row: { line, date, end, event, reason, source }; reason is set only on a minor row. */
+export function timelineRows(text) {
+  return text
+    .split("\n")
+    .map((line) => line.match(ROW))
+    .filter(Boolean)
+    .map(([line, date, end, event, source]) => {
+      const minor = event.match(MINOR);
+      return { line, date, end, event: minor ? event.slice(0, minor.index) : event, reason: minor?.[1], source };
+    });
+}
+
+// RFC 5545 text: escape \ ; , and newlines, fold lines at 75 octets
+const icsText = (t) => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+const fold = (line) => {
+  const out = [];
+  let cur = "";
+  for (const ch of line) {
+    if (new TextEncoder().encode(cur + ch).length > (out.length ? 74 : 75)) {
+      out.push(cur);
+      cur = "";
+    }
+    cur += ch;
+  }
+  return [...out, cur].join("\r\n ");
+};
+const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+const dayAfter = (iso) => new Date(Date.UTC(...iso.split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))) + 864e5);
+
+/** The calendar feed: one all-day event per key row dated today or later (a month-only date has no day: left out).
+ * shortcut: all-day events, with the meeting time in the title; add DTSTART times with a VTIMEZONE if people ask. */
+export function icsFeed(rows, today) {
+  const uids = new Set();
+  const events = rows
+    .filter((r) => !r.reason && r.date.length === 10 && r.date >= today)
+    .map((r) => {
+      // from the date and the citations, so a corrected event keeps its id and calendar apps update it
+      let uid = `${r.date}-${r.source.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}`.slice(0, 80);
+      while (uids.has(uid)) uid += "-2";
+      uids.add(uid);
+      const [y, m] = r.date.split("-").map(Number);
+      const [em, ed] = r.end?.split("-").map(Number) ?? [];
+      const last = r.end
+        ? `${em < m ? y + 1 : y}-${String(em).padStart(2, "0")}-${String(ed).padStart(2, "0")}`
+        : r.date;
+      const summary = plain(r.event);
+      return [
+        "BEGIN:VEVENT",
+        `UID:${uid}@oregonedtrail.org`,
+        `DTSTAMP:${today.replace(/-/g, "")}T000000Z`,
+        `DTSTART;VALUE=DATE:${r.date.replace(/-/g, "")}`,
+        `DTEND;VALUE=DATE:${ymd(dayAfter(last))}`,
+        `SUMMARY:${icsText(summary)}`,
+        `URL:${SITE}/timeline/`,
+        "END:VEVENT",
+      ];
+    });
+  return `${[
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Oregon Ed Trail//Timeline//EN",
+    "CALSCALE:GREGORIAN",
+    "X-WR-CALNAME:Oregon Ed Trail: K-12 funding dates",
+    ...events.flat(),
+    "END:VCALENDAR",
+  ]
+    .map(fold)
+    .join("\r\n")}\r\n`;
+}

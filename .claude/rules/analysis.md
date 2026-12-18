@@ -172,7 +172,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   step, written in our own words, cited and linking its topic page; published at `/guides/<slug>/`
 - `analysis/glossary.csv` — abbreviations and terms: full name, hover tooltip, cited definition, and `topics` (optional:
   the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)
-- `analysis/START.md` (home page), `analysis/timeline.md`
+- `analysis/START.md` (home page), `analysis/timeline.md` (one table in date order; a row whose event ends with
+  `(minor: <reason>)` is minor, the rest are key: `adr/20261218-1246-olis-calendar-action.md`)
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;

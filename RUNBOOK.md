@@ -57,6 +57,26 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
   issue; the next run opens a new one. Nothing is quoted or cited from the digest itself (CLAUDE.md rule 1).
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
+## Committee meetings on the timeline
+The `olis-calendar` Action runs Mondays after the weekly refresh (`tools/olis_calendar.py`,
+`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from that day on
+of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
+the revenue committees' forecast meetings. It archives each meeting's agenda, writes a row per meeting in
+`analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.
+
+- **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
+  names funding, a budget, the formula, the Quality Education Model, reserves, a forecast or the Department of
+  Education, or its bill is in `analysis/bills.csv`. Check each call against the agenda before merging: delete the
+  marker to make a row key, or add it to make one minor. A row that's key on `main` stays key in later runs.
+- **Corrections:** each run rewrites the rows it wrote that are dated that day or later, and drops a meeting that
+  was cancelled or moved. Rows written by hand and earlier rows aren't touched. The run rebuilds the branch from
+  `main`, so merge (or edit and merge) the PR before the next Monday; edits left on the branch are replaced.
+- **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
+  added by hand, as rows cited to their own sources.
+- **Feed:** the site builds `/timeline.ics` from key rows dated today or later.
+- **A red run** at the PR step means Actions can't open PRs in this repository (Settings > Actions > General >
+  "Allow GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand.
+
 ## Things the fetcher can't do
 - **Hearing video.** The Legislature's player (Invintus) has a download link for each hearing's MP3. Queue that
   link like any document, path `legislature/video/<date>_<committee>.mp3`, with the Meeting Materials link in the

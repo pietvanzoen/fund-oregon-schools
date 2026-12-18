@@ -1,0 +1,160 @@
+import unittest
+
+import helpers  # noqa: F401  (puts tools/ on the import path)
+from olis_calendar import MINOR, ap_time, item_text, meeting_rows, merge, queue_rows
+
+
+def meeting(code, when, status="Scheduled", session="2027R1"):
+    url = f"https://olis.oregonlegislature.gov/liz/{session}/Downloads/CommitteeAgenda/{code}/{when.replace('T', '-').replace(':', '-')}"
+    return {
+        "SessionKey": session,
+        "CommitteeCode": code,
+        "MeetingDate": when + ":00",
+        "MeetingStatus": status,
+        "AgendaUrl": url,
+    }
+
+
+def item(code, when, comments, mtype="Informational Meeting", prefix=None, number=None, session="2027R1"):
+    return {
+        "SessionKey": session,
+        "CommitteCode": code,  # sic: the API's spelling
+        "MeetingDate": when + ":00",
+        "MeetingType": mtype,
+        "MeasurePrefix": prefix,
+        "MeasureNumber": number,
+        "Comments": comments,
+    }
+
+
+SED = "[SRC:legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf]"
+HED = "[SRC:legislature/olis/2027R1/agenda_hed_2027-02-03-1500.pdf]"
+TIMELINE = (
+    "# Timeline\n\n| Date | Event | Source |\n|---|---|---|\n"
+    "| 2027-01-19 | Session begins | [SRC:legislature/ors/ors171.html] |\n"
+    f"| 2027-01-20 | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
+    f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |\n"
+    f"| 2027-02-03 | House Committee on Education meets, 3 p.m.: Was key | {HED} |\n"
+    "| 2027-02-24 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
+    "\nAfter the table.\n"
+)
+
+
+class Helpers(unittest.TestCase):
+    def test_ap_time(self):
+        assert [ap_time(t) for t in ("08:30", "13:00", "12:00", "00:15")] == [
+            "8:30 a.m.",
+            "1 p.m.",
+            "noon",
+            "12:15 a.m.",
+        ]
+
+    def test_item_text(self):
+        # first line, tags stripped; boilerplate, tag lines and deleted items left out; a bill becomes a link
+        assert item_text(item("SED", "2027-02-02T08:00", "<b>School Funding</b>\n\tA Person, ODE")) == "School Funding"
+        assert item_text(item("SED", "2027-02-02T08:00", "<u>Invited speakers only</u>")) is None
+        assert item_text(item("SED", "2027-02-02T08:00", "<b>Language Access Services</b>\nmore")) is None
+        assert item_text(item("SFR", "2027-02-02T08:00", "Note:  Meeting with the House Revenue Committee")) is None
+        assert item_text(item("SED", "2027-02-02T08:00", "", mtype="Tag Line")) is None
+        assert item_text(item("SED", "2027-02-02T08:00", "DELETED: Teacher pay\n")) is None
+        assert item_text(item("SED", "2027-02-02T08:00", "Costs | [draft] - ADDED\n")) == "Costs / (draft)"
+        assert (
+            item_text(item("JWMED", "2027-02-02T13:00", "Department of Education\n", "Public Hearing", "SB", 5516))
+            == "public hearing on [SB 5516](https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/SB5516) (Department of Education)"
+        )
+
+
+class Rows(unittest.TestCase):
+    def test_key_minor_cancelled_and_forecast(self):
+        meetings = [
+            meeting("SED", "2027-02-02T08:00"),
+            meeting("HED", "2027-02-03T15:00"),
+            meeting("JWMED", "2027-02-04T13:00", status="Cancelled"),
+            meeting("JWM", "2027-02-05T09:00"),
+            meeting("HREV", "2027-02-24T09:00"),
+            meeting("SFR", "2027-02-24T09:00"),
+            meeting("HREV", "2027-02-25T08:30"),
+        ]
+        items = [
+            item("SED", "2027-02-02T08:00", "<b>Media Literacy</b>"),
+            item("SED", "2027-02-02T08:00", "<b>AI Policy</b>"),
+            item("HED", "2027-02-03T15:00", "<b>State School Fund Overview</b>"),
+            item("JWM", "2027-02-05T09:00", "Teacher Standards\n", "Work Session", "HB", 2953),
+            item("HREV", "2027-02-24T09:00", "<b>Economic and Revenue Forecast</b>"),
+            item("SFR", "2027-02-24T09:00", "<b>Economic and Revenue Forecast</b>"),
+            item("HREV", "2027-02-25T08:30", "<b>Property tax bills</b>"),
+        ]
+        rows = meeting_rows(meetings, items, {"2027R1-HB2953"})
+        assert rows == [
+            f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Media Literacy; AI Policy {MINOR} | {SED} |",
+            f"| 2027-02-03 | House Committee on Education meets, 3 p.m.: State School Fund Overview | {HED} |",
+            # a bill in analysis/bills.csv makes the row key whatever its title
+            (
+                "| 2027-02-05 | Joint Committee on Ways and Means meets, 9 a.m.: work session on "
+                "[HB 2953](https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/HB2953) (Teacher Standards) "
+                "| [SRC:legislature/olis/2027R1/agenda_jwm_2027-02-05-0900.pdf] |"
+            ),
+            # revenue committees: only the forecast, one row for the joint meeting
+            (
+                "| 2027-02-24 | House Committee on Revenue and Senate Committee on Finance and Revenue meet, 9 a.m.: "
+                "Economic and Revenue Forecast | [SRC:legislature/olis/2027R1/agenda_hrev_2027-02-24-0900.pdf] "
+                "[SRC:legislature/olis/2027R1/agenda_sfr_2027-02-24-0900.pdf] |"
+            ),
+        ]
+
+    def test_no_items_yet(self):
+        rows = meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set())
+        assert rows == [
+            f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: agenda not posted yet {MINOR} | {SED} |"
+        ]
+
+    def test_queue_rows(self):
+        m = meeting("SED", "2027-02-02T08:00")
+        ms = [m, meeting("HED", "2027-02-03T15:00", status="Cancelled"), meeting("HREV", "2027-02-03T08:00")]
+        rows = queue_rows(ms, meeting_rows(ms, [], set()), {"other.pdf"})
+        # only agendas a row cites: not the cancelled meeting, nor a revenue meeting with no forecast
+        assert rows == [
+            [
+                m["AgendaUrl"],
+                "legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf",
+                "Senate Committee on Education agenda, Feb. 2, 2027, 8 a.m.",
+                "2027-02-02",
+                "agenda",
+                "",
+            ]
+        ]
+        assert (
+            queue_rows([m], meeting_rows([m], [], set()), {"legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf"})
+            == []
+        )
+
+
+class Merge(unittest.TestCase):
+    def test_merge(self):
+        new = [
+            f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |",
+            f"| 2027-02-03 | House Committee on Education meets, 3 p.m.: Now minor {MINOR} | {HED} |",
+            "| 2027-02-10 | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |",
+        ]
+        out = merge(TIMELINE, new, "2027-01-25")
+        assert out == (
+            "# Timeline\n\n| Date | Event | Source |\n|---|---|---|\n"
+            "| 2027-01-19 | Session begins | [SRC:legislature/ors/ors171.html] |\n"
+            # before today: left as it is
+            "| 2027-01-20 | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
+            f"| 2027-02-02 | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |\n"
+            # was key: stays key (the minor marker is dropped)
+            f"| 2027-02-03 | House Committee on Education meets, 3 p.m.: Now minor | {HED} |\n"
+            "| 2027-02-10 | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |\n"
+            "| 2027-02-24 | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
+            "\nAfter the table.\n"
+        )
+
+    def test_merge_drops_gone_meetings(self):
+        # a meeting no longer scheduled (cancelled or moved) loses its row; hand-written rows stay
+        out = merge(TIMELINE, [], "2027-01-25")
+        assert SED not in out and HED not in out and "agenda_sed_2027-01-20" in out and "Revenue forecast" in out
+
+
+if __name__ == "__main__":
+    unittest.main()
