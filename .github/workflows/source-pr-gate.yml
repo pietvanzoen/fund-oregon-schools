@@ -41,9 +41,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -o pipefail  # a bare run: step has no pipefail, and the gate's exit code must survive the tee
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          # only the commit that was labelled: a later push gets its label removed by unvet and must be vetted again
+          if [ "$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" != "$SHA" ]; then echo "::error::pushed after labelling"; exit 1; fi
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
           page=1; echo '[]' > "$RUNNER_TEMP/files.json"
           while :; do
             gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100&page=$page" > "$RUNNER_TEMP/page.json"
@@ -52,15 +56,13 @@ jobs:
             mv "$RUNNER_TEMP/all.json" "$RUNNER_TEMP/files.json"; page=$((page + 1))
           done
           python3 tools/source_pr_gate.py "$RUNNER_TEMP/pr.json" "$RUNNER_TEMP/files.json" | tee -a "$GITHUB_STEP_SUMMARY"
-          # approve and merge only the commit that was checked
-          echo "SHA=$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" >> "$GITHUB_ENV"
       - name: Approve the checked commit
         env:
           GH_TOKEN: ${{ secrets.SOURCES_APPROVE_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" -f event=APPROVE -f commit_id="$SHA" \
-            -f body="Automatic approval: source-pr-gate found only new, vetted documents from known government sites (adr/20261218-1704-auto-merge-vetted-source-prs.md)."
+            -f body="Automatic approval: source-pr-gate found only new, vetted documents from official hosts (adr/20261218-1704-auto-merge-vetted-source-prs.md)."
       # pietbot's token, so the merge starts the push workflows on main (a GITHUB_TOKEN merge wouldn't deploy the site)
       - name: Merge once the required checks pass
         env:

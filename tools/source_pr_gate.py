@@ -11,7 +11,6 @@ adr/20261218-1704-auto-merge-vetted-source-prs.md.
 
 import csv
 import json
-import os
 import sys
 import urllib.parse
 
@@ -57,7 +56,7 @@ def reasons(pr, files):
             out.append(f"{name}: a replaced document's old copy")
         elif name.startswith("sources/orgs/"):
             out.append(f"{name}: an organisation's document")
-        elif not (name.endswith((".txt", "/README.md")) or os.path.basename(name).startswith("_")):
+        else:
             documents.append(name)
 
     fetched = set()
@@ -75,7 +74,12 @@ def reasons(pr, files):
             out.append(f"manifest {path}: an organisation's document")
         elif bad:
             out.append(f"manifest {path}: {bad[0]} isn't a known official host")
-    out += [f"{d}: no manifest line on this branch" for d in documents if d.removeprefix("sources/") not in fetched]
+    # a .txt or .ocr.txt is the extracted text of the document beside it
+    out += [
+        f"{d}: no manifest line on this branch"
+        for d in documents
+        if d.removeprefix("sources/").removesuffix(".txt").removesuffix(".ocr") not in fetched
+    ]
     out += [f"queue row {p}: not fetched on this branch" for p in queued if p not in fetched]
     return out
 

@@ -41,7 +41,7 @@ def queue(row, deletions=0):
 
 
 def good():
-    return [added("ode/x.pdf"), added("ode/x.txt"), manifest("ode/x.pdf"), queue(f"{OK_URL},ode/x.pdf,X,2026,ode,")]
+    return [added("ode/x.pdf"), added("ode/x.pdf.txt"), manifest("ode/x.pdf"), queue(f"{OK_URL},ode/x.pdf,X,2026,ode,")]
 
 
 class Gate(unittest.TestCase):
@@ -54,6 +54,20 @@ class Gate(unittest.TestCase):
     def test_added_file_without_manifest_line(self):
         files = [*good(), added("gov/memo.pdf")]
         assert reasons(pr("vetted"), files) == ["sources/gov/memo.pdf: no manifest line on this branch"]
+
+    def test_text_or_other_file_without_its_document(self):
+        files = [
+            *good(),
+            added("ode/x.pdf.ocr.txt"),
+            added("gov/memo.txt"),
+            added("gov/README.md"),
+            added("gov/_notes.csv"),
+        ]
+        assert reasons(pr("vetted"), files) == [
+            "sources/gov/memo.txt: no manifest line on this branch",
+            "sources/gov/README.md: no manifest line on this branch",
+            "sources/gov/_notes.csv: no manifest line on this branch",
+        ]
 
     def test_redirect_to_unofficial_host(self):
         files = [added("ode/x.pdf"), manifest("ode/x.pdf", final_url="https://example.com/x.pdf")]
