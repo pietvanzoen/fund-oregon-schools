@@ -159,25 +159,43 @@ ${mdTable(
     // shortcut: a month-only date ("2026-08") counts as past once its month starts, until one needs to show all month
     const ahead = rows.filter((r) => r.date >= today);
     const past = rows.filter((r) => !ahead.includes(r)).reverse();
-    const when = (r) => (r.date.length === 10 ? apDate(r.date, r.end) : apMonth(r.date));
+    // under a year heading the date drops its year, unless a range runs into the next one
+    const when = (r, year) => {
+      const d = r.date.length === 10 ? apDate(r.date, r.end) : apMonth(r.date);
+      return `<span class="tl-date">${year && d.split(year).length === 2 ? d.replace(new RegExp(`,? ${year}$`), "") : d}</span>`;
+    };
     const head = "| Date | Event | Source |\n|---|---|---|\n";
-    const section = (title, rs, intro = "") => {
+    const rowsOf = (rs, year) => {
       const key = rs.filter((r) => !r.reason);
       const minor = rs.filter((r) => r.reason);
       return (
-        `## ${title}\n\n${intro}` +
-        (key.length ? `${head}${key.map((r) => `| ${when(r)} | ${r.event} | ${r.source} |`).join("\n")}\n\n` : "") +
+        (key.length
+          ? `${head}${key.map((r) => `| ${when(r, year)} | ${r.event} | ${r.source} |`).join("\n")}\n\n`
+          : "") +
         (minor.length
           ? `<details class="tl-minor"><summary>${minor.length} minor meeting${minor.length > 1 ? "s" : ""}</summary>\n\n` +
             `${mdTable(
               ["Date", "Meeting", "Source"],
-              minor.map((r) => [when(r), `${r.event} *(Minor: ${r.reason}.)*`, r.source]),
+              minor.map((r) => [when(r, year), `${r.event} *(Minor: ${r.reason}.)*`, r.source]),
             )}\n\n</details>\n\n`
           : "")
       );
     };
+    // what's happened: a heading per year, newest first (rows are already newest first)
+    const byYear = (rs) =>
+      [...new Set(rs.map((r) => r.date.slice(0, 4)))]
+        .map(
+          (y) =>
+            `### ${y} {#y${y}}\n\n${rowsOf(
+              rs.filter((r) => r.date.startsWith(y)),
+              y,
+            )}`,
+        )
+        .join("");
     const feed = `${feedBox()}\n\n`;
-    const out = (ahead.length ? section("Coming up", ahead, feed) : "") + section("What's happened", past).trimEnd();
+    const out =
+      (ahead.length ? `## Coming up\n\n${feed}${rowsOf(ahead)}` : "") +
+      `## What's happened\n\n${byYear(past)}`.trimEnd();
     listPage("timeline", "/timeline/", "Timeline", text.replace(head + block, out), ["analysis/timeline.md"], {
       seo: "Oregon K-12 funding timeline",
       wide: true,

@@ -267,6 +267,18 @@ describe("timeline", () => {
     );
     assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
   });
+  it("groups what's happened by year, newest first, and keeps each date on one line", () => {
+    const pages = [];
+    const text =
+      "| Date | Event | Source |\n|---|---|---|\n| 2025-03-01 | Old | note |\n| 2026-02-01 | Newer | note |\n| 2026-12-20 | Ahead | note |";
+    listPages({ ...base, timeline: text }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const past = body.split(/What\S{1,5}s happened/)[1];
+    assert.ok(past.indexOf("<h3>2026") < past.indexOf("Newer") && past.indexOf("Newer") < past.indexOf("<h3>2025"));
+    assert.ok(past.indexOf("<h3>2025") < past.indexOf("Old"));
+    assert.match(past, /<span class="tl-date">Feb\. 1<\/span>/);
+    assert.match(body, /<span class="tl-date">Dec\. 20, 2026<\/span>/); // coming up keeps the year
+  });
   it("collapses minor rows under each section, with their reason, and offers the feed's subscribe buttons", () => {
     const pages = [];
     const minor = (d) => `| ${d} | Committee meets: Media (minor: no K-12 funding item) | note |`;
