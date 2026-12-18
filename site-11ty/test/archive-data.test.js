@@ -157,3 +157,27 @@ describe("git log", () => {
     assert.equal(newestDate(log, []), "");
   });
 });
+
+// Two rows with one id would put whichever came last on a chart (#488)
+describe("duplicate ids", () => {
+  const dup = (over) => () => index({ ...archive, ...over });
+  it("throws on two data rows with one id, naming the file", () =>
+    assert.throws(
+      dup({ data: { "t.csv": [{ id: "1" }, { id: "1" }] } }),
+      /analysis\/data\/t\.csv: two rows with id 1/,
+    ));
+  it("throws on two derived rows with one id", () =>
+    assert.throws(
+      dup({ derived: { "ssf.csv": [{ id: "r1" }, { id: "r1" }] } }),
+      /analysis\/derived\/ssf\.csv: two rows with id r1/,
+    ));
+  it("throws on two news records with one id", () =>
+    assert.throws(dup({ news: [{ id: "n1" }, { id: "n1" }] }), /sources\/news\/index\.jsonl: two rows with id n1/));
+  it("takes an id that names an Object method like any other", () =>
+    assert.equal(
+      index({ ...archive, data: { "t.csv": [{ id: "constructor" }] } }).dataRows["data/t/constructor"].id,
+      "constructor",
+    ));
+  it("throws on two visuals with one id", () =>
+    assert.throws(dup({ visuals: [{ id: "v" }, { id: "v" }] }), /analysis\/visuals: two files with id v/));
+});

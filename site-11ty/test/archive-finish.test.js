@@ -119,3 +119,15 @@ describe("finish: terms on this page", () => {
     assert.deepEqual(items(aside(0, ["banana", "Apple", "cherry"])), ["apple", "banana", "cherry"]));
   it("adds no box for a page with no terms", () => assert.ok(!aside(0).includes("Terms on this page")));
 });
+
+describe("a topic with no sections", () => {
+  it("throws, naming the topic file", () => {
+    const p = page("topic:a", "Topic A");
+    p.body = "<h1>Topic A</h1><p>no sections</p>";
+    p.sourceFile = "analysis/topics/a.md";
+    assert.throws(
+      () => finish({ ...ctx, visuals: {} }, [p, page("visuals", "Charts and diagrams")]),
+      /analysis\/topics\/a\.md: no ## section/,
+    );
+  });
+});
