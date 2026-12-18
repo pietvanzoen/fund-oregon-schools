@@ -30,10 +30,21 @@ import { esc } from "../../../assets/html.js";
 import { KEYS, LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
-import { BLOB, SITE } from "../../site.js";
+import { BLOB, REPO, SITE } from "../../site.js";
 import { citeCard } from "../cite.js";
 import { formatAmount, reEscape } from "../format.js";
 import { Page } from "../page.js";
+import { COLUMN_NOTES } from "./calculator-columns.js";
+import {
+  CHECKED,
+  calculatorChanges,
+  changesList,
+  columnProblems,
+  columnsMarkdown,
+  exampleSentence,
+  readingsMarkdown,
+  stepsMarkdown,
+} from "./calculator-method.js";
 
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
 const STATE = "analysis/data/ssf_statewide_2026-27.csv";
@@ -45,6 +56,7 @@ const DOCS = {
   prior: "ode/ssf/2025-26_admw-breakout_2026-05-01.pdf",
 };
 const URL_PATH = "/tools/formula-calculator/";
+const METHOD_URL = `${URL_PATH}method/`;
 // a blank or missing cell is NaN, not 0, so checkFormula catches it
 const n = (r, k) => (r[k] === "" || r[k] === undefined ? Number.NaN : Number(r[k]));
 const statewide = (tables) => Object.fromEntries(tables[path.basename(STATE)].map((r) => [r.id, n(r, "value")]));
@@ -262,17 +274,21 @@ The tables below show one district's students with extra weight, then work it th
     `<p class="calc-actions"><button type="button" id="calc-csv" class="btn btn-2">Download this calculation (CSV)</button></p>` +
     `<p class="calc-hint">The file has a row for every district and a column for every step above, at the weights and cap you set. <a href="${URL_PATH}${current.name}" download>Download the current-law file</a>, which works without JavaScript. A spreadsheet set to use a comma for decimals may misread the numbers.</p>` +
     p.render(
-      `## How it works
+      `## Method and data
 
-- **Weights.** The formula counts each student once, then adds extra weight for students who cost more to teach: 1.0 for special education, 0.5 for English learners and 0.25 for students in poverty, in foster care or in facilities for neglected and delinquent children ${ORS}. The department also adds 1.0 for students in pregnant and parenting programs [SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11] ${B}.
-- **Special education cap.** The law gives the special education weight to students in special education only up to 11% of a district's resident students (ADMr), unless the department approves more ${ORS}. The department prints each district's special education child count before the cap and the count it weights, in both years ${B} ${B25}. Where the cap holds a district back, its capped count is 11% of its ADMr, charter schools included, so the calculation scales that count to the cap you pick, rounded to hundredths of a student as the department rounds, never past the child count. Four 2025-26 counts aren't exactly 11%: Crook County, Double O, Drewsey and South Harney ${B25}; the calculation scales them the same way. The department prints one approved amount above 11%, the same in both years ${B}. By our reading, those students count toward a higher cap, not on top of it, so a district keeps its approved amount only where that is the larger count. The Governor's 2027-29 budget gives $27.0 million to raise the cap to 12% [SRC:gov/budget/2027-29_gb_education.pdf p.2]. By our estimate, counting toward the cap adds about ${Math.round(toward).toLocaleString("en-US")} students in 2026-27, about $${(capCost(toward, base.ratio) / 1e6).toFixed(1)} million over two years at the 2026-27 amount per weighted student, close to that figure; counting on top of it would add about ${Math.round(onTop).toLocaleString("en-US")}. House Bill 2953 (2025) as introduced would have removed the cap [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1].
-- **Small school corrections.** The law adds a set number of weighted students for each remote small elementary school and small high school ${ORS}, and the department prints each district's amount for both years ${B}. The scale multiplies both, so 1 is current law.
-- **Each district's weighted students.** For each district, the calculation adds the number of students times the change in weight, and any special education students a higher cap counts, to both years' weighted enrollment as the department printed them, then takes the larger year, as the formula does ${ORS} ${B}. Charter schools the department lists with a district count with it ${B}.
-- **A fixed total.** The money the department shares among districts, ${usd(model.pot)}, stays the same ${E}. So when weights rise, the funding ratio falls until grants again use up that money ${ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too; the district table shows them as one row, Programs outside districts.
-- **The grant.** A district's grant is its General Purpose Grant plus its transportation grant, minus its local revenue, and never less than zero ${ORS} [SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.13]. For the districts the department gives $0, the calculation uses local revenue before the department's cap (see the note under the table).
-- **Check.** With current law's weights and 11% cap, the calculation gives back every district's printed General Purpose Grant and grant to within $1, and each district's student counts give back its printed ADMw in both years; the site's build fails if they don't.
-- **Left out.** The weights and limits under "Why only these weights?" above. Grants to education service districts and high-cost disability grants ${E}. Any change in enrollment. These are November estimates, not final payments ${E}.
-- **Data.** Every district's figures: [\`${DATA}\`](${BLOB}${DATA}); statewide figures and weights: [\`${STATE}\`](${BLOB}${STATE}); each district's locale: [\`${IDS}\`](${BLOB}${IDS}).
+The calculation starts from the Oregon Department of Education's Nov. 16, 2026, estimate of every district's grant ${E} ${B}. It reworks the formula's first stage, which turns each district's students into weighted students and shares a fixed sum of money over them ${ORS}, at the weights and special education cap you pick. The money the department shares among districts, ${usd(model.pot)}, stays where it is ${E}. At current law, the calculation gives back every printed General Purpose Grant and grant to within $1.
+
+### What it leaves out
+
+The results leave out the following, so they are not forecasts of any district's payment.
+
+- **The 2.0 limit on a student's combined extra weight** ${ORS}. The department publishes no student-level counts to model it with.
+- **The other weights and limits** under "Why only these weights?" above.
+- **Grants to education service districts and high-cost disability grants** ${E}.
+- **Any change in enrollment.**
+- **Final payments.** These figures are November estimates, not final payments ${E}.
+
+The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${METHOD_URL}#the-steps), the readings the calculation makes, how it was checked, the data files with their columns and the changes to this calculator.
 `,
       "tools/formula-calculator",
     ) +
@@ -297,6 +313,116 @@ The tables below show one district's students with extra weight, then work it th
     ],
   });
   pages.push(p);
+
+  // The method page: the steps as spreadsheet formulas, the readings, the checks, the data and the changes
+  const headers = {
+    ...Object.fromEntries([DATA, STATE, IDS].map((f) => [path.basename(f), Object.keys(tables[path.basename(f)][0])])),
+    [current.name]: current.text.split("\n", 1)[0].split(","),
+  };
+  const problems = columnProblems(COLUMN_NOTES, headers);
+  if (problems.length)
+    throw new Error(`formula calculator: column descriptions (calculator-columns.js):\n  ${problems.join("\n  ")}`);
+  const dollars = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const ex = model.districts.find((d) => d.id === EXAMPLE);
+  const zeroDistricts = base.rows.filter((r) => r.ode <= 0).length;
+  const tag = (doc, page) => `[SRC:${doc}${page ? ` p.${page}` : ""}]`;
+  const f = {
+    E1: E,
+    EP2: tag(DOCS.est, 2),
+    EP13: tag(DOCS.est, 13),
+    EALL: tag(DOCS.est),
+    B,
+    B25,
+    ORS,
+    W: "[SRC:ode/ssf/2013-11-15_sftf-definition-of-weights.pdf p.11]",
+    GB: "[SRC:gov/budget/2027-29_gb_education.pdf p.2]",
+    HB: "[SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1]",
+    pot: usd(model.pot),
+    outside: dollars(base.outside),
+    example: exampleSentence(ex, model.ratio),
+    zero:
+      ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][zeroDistricts] ?? zeroDistricts,
+    toward,
+    onTop,
+    cost: `$${(capCost(toward, base.ratio) / 1e6).toFixed(1)} million`,
+  };
+  const FILES = [
+    {
+      file: path.basename(DATA),
+      title: "District figures",
+      about: `The department's figures for every district, from its estimate and its two ADMw breakouts, in [\`${DATA}\`](${BLOB}${DATA}). Each district's source cell names the pages.`,
+    },
+    {
+      file: path.basename(STATE),
+      title: "Statewide figures and weights",
+      about: `The money the formula shares, the funding ratio, the transportation total and the weights, in [\`${STATE}\`](${BLOB}${STATE}).`,
+    },
+    {
+      file: path.basename(IDS),
+      title: "District numbers and locales",
+      about: `Each district's national and Census numbers and its locale, in [\`${IDS}\`](${BLOB}${IDS}).`,
+    },
+    {
+      file: current.name,
+      title: "The calculation's CSV",
+      about: `A row for every district and one for Programs outside districts, with a column for each step. The calculator's button writes the same columns at the weights and cap you set.`,
+    },
+  ];
+  const m = new Page(ctx, "tool:formula-calculator-method", METHOD_URL, "Formula calculator: method and data");
+  m.body = m.render(
+    `The formula calculator's grants can be rebuilt in a spreadsheet from the steps below and a CSV of every step. This page is the detail behind the calculator's [Method and data](${URL_PATH}#method-and-data) section. The calculator starts from the Oregon Department of Education's Nov. 16, 2026, estimate ${E} ${B}, and the <a href="${URL_PATH}${current.name}" download>current-law CSV</a> has a row for every district and a column for every step.
+
+## The steps
+
+${stepsMarkdown(f)}
+
+## Our readings
+
+${readingsMarkdown(f)}
+
+## How the calculation was checked
+
+${CHECKED}
+
+## Data
+
+The calculator reads three data files in the archive, and its CSV holds every step. The data files are these.
+
+- **Every district's figures:** [\`${DATA}\`](${BLOB}${DATA})
+- **Statewide figures and weights:** [\`${STATE}\`](${BLOB}${STATE})
+- **Each district's locale:** [\`${IDS}\`](${BLOB}${IDS})
+
+The CSV for current law is <a href="${URL_PATH}${current.name}" download><code>${current.name}</code></a>. The columns of all four files follow.
+
+${columnsMarkdown(FILES, COLUMN_NOTES)}
+
+## Changes
+
+The formula calculator has changed on these dates, newest first. The list comes from [What's new](/updates/).
+
+${changesList(calculatorChanges(ctx.updates), REPO)}
+
+What the calculation leaves out is listed under [What it leaves out](${URL_PATH}#what-it-leaves-out) on the calculator.`,
+    "tools/formula-calculator",
+  );
+  Object.assign(m, {
+    sourceFile: [
+      "site-11ty/src/_includes/archive/pages/calculator-method.js",
+      "site-11ty/src/_includes/archive/pages/calculator-columns.js",
+      "analysis/updates.csv",
+    ],
+    seo: "How the Oregon school funding calculator works",
+    description:
+      "Every step of the State School Fund formula calculator as a spreadsheet formula, the readings it makes, how it was checked and its data files.",
+    boxes: true,
+    wide: true,
+    crumbs: [
+      ["Home", "/"],
+      ["Tools", "/tools/"],
+      ["Formula calculator", URL_PATH],
+    ],
+  });
+  pages.push(m);
 
   const t = new Page(ctx, "tools", "/tools/", "Tools");
   t.body = `<ul class="topic-list box"><li><a class="list-link" href="${p.url}">${esc(p.title)}</a><p>${esc(p.description)}</p></li></ul>`;
