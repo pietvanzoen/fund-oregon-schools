@@ -17,7 +17,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   of visual, `page.js` is the `Page` class and its Markdown rendering, `pages/*.js` build each kind of page,
   `finish.js` adds backlinks, side boxes and "Last updated", and `build.js` runs them in order.
   `src/assets/html.js` holds the HTML escaping and table wrappers, which page scripts import too (`search.js` and
-  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`. `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
+  `calculator.js` load as modules). The page scripts that hold logic load as modules and are thin shells over tested cores: `card.js` over `card-core.js`, `search.js` over `search-core.js` (which also holds the search kinds the build uses) and `list-filter.js` and `quotes.js` over `list-core.js`, each tested in `test/<core>.test.js`, and `calculator.js` over `calculator-numbers.js` and `calculator-view.js` (tested in `test/calculator-core.test.js`). `src/_includes/site.js` holds the site's addresses and tagline. They are a tested functional core behind
   `load.js` (`test/archive-*.test.js`, `adr/20261212-2130-site-build-functional-core.md`).
 - `test/build-smoke.test.js` builds the real archive and names every page builder or visual that throws and every
   page without a description; `make test` runs it (after `npm ci`).
@@ -29,7 +29,8 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   math is `src/assets/ssf-formula.js`, which its page script `calculator.js` and the build check
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
   total, or a model number is missing (`test/formula-check.test.js`; golden cases in `test/golden-cases.test.js`).
-  What the page shows (input checks, totals, filter, sort, rows) is `src/assets/calculator-core.js`; `calculator.js`
+  What the page shows comes from `src/assets/calculator-numbers.js` (input checks, totals, filter, sort, the chart's
+  layout: data in, data out) and `src/assets/calculator-view.js` (text and HTML from those numbers); `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
   `adr/20261210-0004-node-tests-for-site-functional-cores.md`).
 - Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.

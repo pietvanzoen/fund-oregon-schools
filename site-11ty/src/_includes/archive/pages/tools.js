@@ -4,26 +4,29 @@ import path from "node:path";
 
 import {
   capCost,
-  capNote,
   capValue,
-  exampleHtml,
-  groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
   onTopAdded,
   outsideRow,
-  rowHtml,
   SIZE_NAMES,
   shown,
   sizeOf,
+  studentCounts,
+} from "../../../assets/calculator-numbers.js";
+import {
+  capNote,
+  exampleHtml,
+  groupHtml,
+  rowHtml,
   studentsHtml,
   sumNote,
   usd,
   workedExample,
-} from "../../../assets/calculator-core.js";
+} from "../../../assets/calculator-view.js";
 import { esc } from "../../../assets/html.js";
-import { LAW_CAP } from "../../../assets/ssf-formula.js";
+import { KEYS, LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
@@ -96,7 +99,8 @@ export function toolPages(ctx, pages) {
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const tableRows = [...base.rows, outsideRow(base, model.ratio)];
   const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
-  const trans = model.districts.reduce((s, d) => s + d.trans, 0);
+  const trans = sum(model.districts, (d) => d.trans);
+  const students = studentCounts(model.districts, KEYS);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
   const B = "[SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf p.1]";
   const ORS = "[SRC:legislature/ors/ors327.html]";
@@ -118,8 +122,7 @@ export function toolPages(ctx, pages) {
     "/tools/formula-calculator/",
     "State School Fund formula calculator",
   );
-  const smallAdmw = model.districts.reduce((t, d) => t + d.counts.cur.small, 0);
-  const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(smallAdmw).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
+  const smallField = `<div class="calc-field"><label for="w-small">Small school corrections</label><input id="w-small" name="small" type="number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" aria-describedby="w-small-hint w-small-error"><p id="w-small-hint" class="calc-hint">Scales the set amounts the law adds for remote small elementary schools and small high schools, from 0.5 to 2. Current law: 1.00, at which they add ${Math.round(students.small).toLocaleString("en-US")} weighted students to the 2026-27 count.</p><p id="w-small-diff" class="calc-delta"></p><p id="w-small-error" class="calc-error" aria-live="polite"></p></div>`;
   // the special education cap, from 11% to 20% or none (#396)
   const capOptions = [...Array.from({ length: 10 }, (_, i) => [String(11 + i), `${11 + i}%`]), ["none", "No cap"]]
     .map(([v, label]) => `<option value="${v}"${v === capValue(LAW_CAP) ? " selected" : ""}>${label}</option>`)
@@ -130,7 +133,7 @@ export function toolPages(ctx, pages) {
   const onTop = onTopAdded(model.districts, 0.12);
   const capField = `<div class="calc-field"><label for="w-cap">Special education cap</label><select id="w-cap" name="cap" aria-describedby="w-cap-hint">${capOptions}</select><p id="w-cap-hint" class="calc-hint">The share of a district's resident students the formula counts in special education. The department can approve more above 11%; those students count toward a higher cap. Current law: 11%, at which ${overCap} districts have more students in special education than the formula counts in 2026-27.</p><p id="w-cap-diff" class="calc-delta"></p></div>`;
   const field = ([k, label, who]) =>
-    `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(model.districts.reduce((t, d) => t + d.counts.cur[k], 0)).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
+    `<div class="calc-field"><label for="w-${k}">${label}</label><input id="w-${k}" name="${k}" type="number" min="0" max="3" step="0.05" value="${model.weights[k]}" inputmode="decimal" aria-describedby="w-${k}-hint w-${k}-error"><p id="w-${k}-hint" class="calc-hint">Extra weight for ${who}. Current law: ${model.weights[k].toFixed(2)}. Applies to ${Math.round(students[k]).toLocaleString("en-US")} students in the 2026-27 count.</p><p id="w-${k}-diff" class="calc-delta"></p><p id="w-${k}-error" class="calc-error" aria-live="polite"></p></div>`;
   // the cap sits next to the special education weight
   const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
 

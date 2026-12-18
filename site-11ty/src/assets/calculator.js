@@ -1,37 +1,41 @@
-// pattern: mixed (needs refactoring): showTip(), update()
-// The formula calculator page (#358): reads the page, runs ssf-formula.js and calculator-core.js,
-// and writes the results back. Most logic lives in those modules; showTip() and update() still do some sums.
+// pattern: imperative shell
+// The formula calculator page (#358): reads the page, runs ssf-formula.js, calculator-numbers.js and
+// calculator-view.js, and writes the results back.
 import {
-  capNote,
   capValue,
-  exampleHtml,
-  groupHtml,
   groups,
   LOCALE_NAMES,
   localeOf,
+  nearestDot,
   nextSort,
   outsideRow,
   range,
   readCap,
   readWeights,
-  rowHtml,
   SIZE_NAMES,
   scatterPoints,
   shown,
   sizeOf,
-  spoken,
   studentCounts,
-  studentsHtml,
   summarize,
+  view,
+} from "./calculator-numbers.js";
+import {
+  capNote,
+  exampleHtml,
+  groupHtml,
+  rowHtml,
+  shareText,
+  spoken,
+  studentsHtml,
   sumNote,
   swarmSvg,
   tipHtml,
   usd,
-  view,
   weightChips,
   weightNote,
   workedExample,
-} from "./calculator-core.js";
+} from "./calculator-view.js";
 import { calculate, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 const model = JSON.parse(document.getElementById("calc-data").textContent);
@@ -65,15 +69,13 @@ function showTip(e) {
   if (!svg) return;
   const box = svg.getBoundingClientRect();
   const scale = box.width / svg.viewBox.baseVal.width;
-  let best;
-  let near = 16;
-  for (const c of svg.querySelectorAll("circle")) {
-    const d = Math.hypot(
-      box.left + c.cx.baseVal.value * scale - e.clientX,
-      box.top + c.cy.baseVal.value * scale - e.clientY,
-    );
-    if (d < Math.max(near, c.r.baseVal.value * scale)) [best, near] = [c, d];
-  }
+  const circles = [...svg.querySelectorAll("circle")];
+  const dots = circles.map((c) => ({
+    cx: box.left + c.cx.baseVal.value * scale,
+    cy: box.top + c.cy.baseVal.value * scale,
+    r: c.r.baseVal.value * scale,
+  }));
+  const best = circles[nearestDot(dots, e.clientX, e.clientY)];
   for (const c of svg.querySelectorAll(".on")) c.classList.remove("on");
   tip.hidden = !best;
   if (!best) return;
@@ -108,7 +110,7 @@ function update(shout = false) {
   }
   const cap = readCap($("w-cap").value);
   const r = calculate(model, weights, cap);
-  const s = summarize(r);
+  const s = summarize(r, model.pot);
   const c = capNote(model.districts, cap);
   $("w-cap-diff").textContent = c.text;
   setTone($("w-cap-diff"), c.tone);
@@ -131,7 +133,7 @@ function update(shout = false) {
   $("calc-base").textContent = usd(r.weighted);
   $("calc-chips").innerHTML = weightChips(weights, model.weights, cap);
   $("calc-gain").textContent = usd(s.gain);
-  $("calc-gain-pct").textContent = `${((s.gain / model.pot) * 100).toFixed(2)}%`;
+  $("calc-gain-pct").textContent = shareText(s.share);
   $("calc-hold").textContent = usd(s.loss);
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;

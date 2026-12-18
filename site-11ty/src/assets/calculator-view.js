@@ -1,0 +1,214 @@
+// pattern: functional core
+// The formula calculator's text and HTML (#358, #484): formats what calculator-numbers.js and ssf-formula.js return,
+// with no arithmetic of its own. calculator.js writes it to the page. Tested in test/calculator-core.test.js.
+
+import { capAdded, changeTotal, direction, OUTSIDE_ID, swarmLayout, weightChange } from "./calculator-numbers.js";
+import { esc } from "./html.js";
+import { countedSped, LAW_CAP, localBeforeCap, uncappedGrant } from "./ssf-formula.js";
+
+const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
+
+export const usd = (v) => `$${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
+export const signed = (v) => (direction(v) === 0 ? "$0" : `${v > 0 ? "+" : "−"}${usd(v)}`);
+// colour repeats the sign, never replaces it: blue for a gain, orange for a loss
+export const tone = (v) => (direction(v) > 0 ? ' class="calc-up"' : direction(v) < 0 ? ' class="calc-down"' : "");
+const toneClass = (v) => (v > 0 ? "calc-up" : v < 0 ? "calc-down" : "");
+
+// a share as a signed percent: 0.0075 -> "+0.75%"
+// (the sign comes from the rounded figure, so nothing shows "−0.00%")
+const pct = (v, digits) => {
+  const r = Number((v * 100).toFixed(digits));
+  return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(digits)}%`;
+};
+// money shifted as a share of the formula's total: 0.0123 -> "1.23%"
+export const shareText = (v) => `${(Math.abs(v) * 100).toFixed(2)}%`;
+
+const capText = (cap) => (cap === Infinity ? "No cap" : `${Math.round(cap * 100)}%`);
+// a weight to 2 decimals, or to the precision typed when that's finer (the calculation uses it all)
+const weightText = (v) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? v.toFixed(2) : String(+v.toFixed(6)));
+
+// Each weight's name
+export const LABELS = {
+  sped: "Special education",
+  el: "English learners",
+  poverty: "Poverty",
+  pregnant_parenting: "Pregnant and parenting",
+  small: "Small school corrections",
+};
+
+// The weights that differ from current law, as chips
+export function weightChips(weights, law, cap = LAW_CAP) {
+  const changed = Object.keys(law).filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9);
+  const chips = changed.map(
+    (k) => `<span class="calc-chip">${LABELS[k]}: ${weightText(law[k])} → ${weightText(weights[k])}</span>`,
+  );
+  if (cap !== LAW_CAP)
+    chips.push(`<span class="calc-chip">Special education cap: ${capText(LAW_CAP)} → ${capText(cap)}</span>`);
+  return chips.join("") || "None: current law";
+}
+
+export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
+
+// pot: the formula's total
+export const spoken = (s, pot) =>
+  `Money shifted ${usd(s.gain)}, ${shareText(s.gain / pot)} of the total. Cost to hold every district harmless ${usd(s.loss)}. ${countText(s.up, "more")}, ${countText(s.down, "less").replace(/^No/, "no")}.`;
+
+// under the table: what its changes add up to, the $0-grant districts' formula change less their new grants
+// shortcut: assumes no district with a grant is clipped to $0; none is at the weights tried in formula-check.js
+export function sumNote(rows, { zeroFormula, zeroGrants }) {
+  const total = changeTotal(rows);
+  const sums = `The changes add up to ${signed(total)}.`;
+  if (direction(total) === 0) return sums;
+  // some start to get a grant: what their local taxes cover moves by the formula change less the new grants
+  if (direction(zeroGrants) !== 0) {
+    const local = zeroFormula - zeroGrants;
+    return `${sums} The districts with a $0 grant get ${usd(zeroFormula)} ${zeroFormula < 0 ? "less" : "more"} under the formula in all, and ${usd(zeroGrants)} in new state grants, so their own local taxes cover ${usd(local)} ${local < 0 ? "less" : "more"} and the formula's total stays the same.`;
+  }
+  return zeroFormula < 0
+    ? `${sums} The districts with a $0 grant get ${usd(zeroFormula)} less under the formula, but a grant can't fall below $0, so the state's grants add up to ${usd(zeroFormula)} more and the formula's total stays the same.`
+    : `${sums} The districts with a $0 grant get ${usd(zeroFormula)} more under the formula, and their own local taxes pay for it, so the formula's total stays the same.`;
+}
+
+// one row of the district table: a district links to its worked example; the outside row is plain, with its note
+export function rowHtml(x) {
+  const head =
+    x.id === OUTSIDE_ID
+      ? `<tr class="calc-outside"><th scope="row">${esc(x.name)}<span class="calc-hint">Held at the department's ${x.ext.toLocaleString("en-US", { maximumFractionDigits: 1 })} weighted students</span></th>`
+      : `<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="${esc(x.id)}">${esc(x.name)}</a>${x.ode <= 0 ? MARK : ""}</th>`;
+  return `${head}<td>${esc(x.county)}</td><td>${usd(x.ode)}</td><td>${usd(x.grant)}</td><td${tone(x.change)}>${signed(x.change)}</td><td${tone(x.perWeighted)}>${signed(x.perWeighted)}</td></tr>`;
+}
+
+const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// "The math"'s live worked example: one district (d, from the page's model), its calculate() row at your weights (x,
+// at ratio) and at current law (law, at lawRatio), side by side
+export function workedExample(d, x, ratio, law, lawRatio) {
+  const local = localBeforeCap(d);
+  const grant = { label: "State School Fund grant", law: usd(law.grant), value: usd(x.grant), total: true };
+  if (uncappedGrant(d, x.gpg) < 0) grant.note = "The grant is never less than $0.";
+  const less = { label: "Less its local revenue", law: `− ${usd(local)}`, value: `− ${usd(local)}` };
+  if (d.adj < 0) {
+    less.label = "Less its local revenue, before the department's cap";
+    less.note = '<a href="#calc-zero">See the note under the table</a>.';
+  }
+  return [
+    { label: "Extended ADMw", law: n4(law.admw), value: n4(x.admw), total: true },
+    {
+      label: "Times its amount per ADMw",
+      note: "$4,500, adjusted for teacher experience",
+      law: `× ${cents(d.target)}`,
+      value: `× ${cents(d.target)}`,
+    },
+    { label: "Times the funding ratio", law: `× ${lawRatio.toFixed(9)}`, value: `× ${ratio.toFixed(9)}` },
+    { label: "General Purpose Grant", law: usd(law.gpg), value: usd(x.gpg), total: true },
+    { label: "Plus its transportation grant", law: `+ ${usd(d.trans)}`, value: `+ ${usd(d.trans)}` },
+    less,
+    grant,
+    { label: "Change", law: "", value: signed(x.change), tone: tone(x.change), total: true },
+  ];
+}
+
+export const exampleHtml = (steps) =>
+  steps
+    .map(
+      (x) =>
+        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td>${x.law}</td><td${x.tone || ""}>${x.value}</td></tr>`,
+    )
+    .join("");
+
+// A weight against current law's, and the weighted students the change adds statewide (students: the 2026-27 count)
+export function weightNote(weight, law, students) {
+  const { delta, added } = weightChange(weight, law, students);
+  if (delta === 0) return { text: "", tone: "" };
+  const sign = delta > 0 ? "+" : "−";
+  return {
+    text: `${sign}${weightText(Math.abs(delta))} from current law, ${delta > 0 ? "adds" : "removes"} about ${Math.round(added).toLocaleString("en-US")} weighted students ${delta > 0 ? "to" : "from"} the 2026-27 count`,
+    tone: toneClass(delta),
+  };
+}
+
+// One district's students with extra weight, both years, and the weights in use
+export const studentsHtml = (d, weights, cap = LAW_CAP) =>
+  Object.entries(LABELS)
+    .map(([k, label]) => {
+      const [cur, prior] =
+        k === "sped"
+          ? [countedSped(d, "cur", cap), countedSped(d, "prior", cap)]
+          : [d.counts.cur[k], d.counts.prior[k]];
+      const row = `<tr><th scope="row">${label}${k === "small" ? ", in ADMw" : ""}</th><td>${cur.toFixed(2)}</td><td>${prior.toFixed(2)}</td><td>${weightText(weights[k])}</td></tr>`;
+      if (k !== "sped" || !d.iep) return row;
+      return `${row}<tr><th scope="row">Special education, before the cap</th><td>${d.iep.cur.child.toFixed(2)}</td><td>${d.iep.prior.child.toFixed(2)}</td><td></td></tr>`;
+    })
+    .join("");
+
+// The cap against current law's: special education students it adds to the 2026-27 count statewide
+export function capNote(districts, cap) {
+  const added = capAdded(districts, cap);
+  if (Math.round(added) === 0) return { text: "", tone: "", added };
+  return {
+    text: `Counts ${Math.round(added).toLocaleString("en-US")} more students in special education in 2026-27`,
+    tone: "calc-up",
+    added,
+  };
+}
+
+export const groupHtml = (list) =>
+  list
+    .map(
+      (x) =>
+        `<tr><th scope="row">${esc(x.name)}</th><td>${x.n}</td><td>${x.up}</td><td>${x.down}</td><td>${x.none}</td><td${tone(x.total)}>${signed(x.total)}</td><td${tone(x.total)}>${pct(x.pct / 100, 2)}</td></tr>`,
+    )
+    .join("");
+
+// the chart's hover and tap note for one dot
+export const tipHtml = (p) =>
+  `<strong>${esc(p.name)}</strong><span>${signed(p.change)}, ${pct(p.y, 1)} of funding</span><span>Weighted students ${pct(p.x, 1)}</span>`;
+
+// "Who gains and loses" chart: draws swarmLayout()'s dots, scale and labels as SVG
+// points: scatterPoints(); boxWidth: the box's width in px
+export function swarmSvg(points, boxWidth) {
+  const { width, narrow, L, R, T, lim, X, off, moved, placed, mid, base, H, step, hi, lo, outside, up, down } =
+    swarmLayout(points, boxWidth);
+  const fill = (p) => (direction(p.change) > 0 ? "var(--blue)" : direction(p.change) < 0 ? "#b35900" : "var(--muted)");
+  const short = (name) => esc(name.replace(/ (SD|School District).*$/, ""));
+  const line = (xa, ya, xb, yb, cls) =>
+    `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" class="${cls}"/>`;
+  const text = (x, y, s, anchor = "middle", cls = "") =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
+  let g = text(4, 12, "Change, % of funding", "start");
+  for (let k = Math.ceil(-lim / step - 1e-9); k * step <= lim + 1e-9; k++)
+    g += line(X(k * step), T - 8, X(k * step), base, "minor");
+  for (const v of narrow ? [-lim, 0, lim] : [-lim, -lim / 2, 0, lim / 2, lim]) {
+    g += line(X(v), T - 8, X(v), base, v ? "grid" : "zero");
+    g += text(X(v), base + 16, pct(v, 1), v === -lim ? "start" : v === lim ? "end" : "middle");
+  }
+  if (outside)
+    g += text(
+      (L + width - R) / 2,
+      H - 4,
+      `${outside} dot${outside > 1 ? "s" : ""} off the scale${narrow ? "" : ", on the edge"}`,
+    );
+  if (!moved)
+    g += text(
+      L + 4,
+      T,
+      narrow ? "Current law: no change." : "Current law: no change. Change a weight above to move the dots.",
+      "start",
+    );
+  g += placed
+    .map(
+      (d) =>
+        `<circle cx="${d.cx.toFixed(1)}" cy="${(mid + d.cy).toFixed(1)}" r="${d.r.toFixed(1)}" fill="${fill(d.p)}"${off(d.p) ? ' class="out"' : ""} data-i="${d.i}"/>`,
+    )
+    .join("");
+  if (moved && placed.length) {
+    // highest and lowest in the top corners, clear of the dots; the biggest district under its dot on a wide screen
+    g += text(width - R, 30, `${short(hi.p.name)} ${pct(hi.p.y, 1)}`, "end", "lab");
+    g += text(L, 30, `${short(lo.p.name)} ${pct(lo.p.y, 1)}`, "start", "lab");
+    const big = placed[0];
+    if (!narrow) g += text(big.cx, mid + big.cy + big.r + 13, short(big.p.name), "middle", "lab");
+  }
+  const label = `One dot per district with a grant, placed by its change as a share of its funding: ${up} get more and ${down} get less.`;
+  return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+}

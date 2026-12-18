@@ -3,39 +3,42 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   capCost,
-  capNote,
   capValue,
-  countText,
   direction,
-  exampleHtml,
-  groupHtml,
   groups,
   localeOf,
+  nearestDot,
   nextSort,
   OUTSIDE_ID,
   onTopAdded,
   outsideRow,
   readCap,
   readWeights,
-  rowHtml,
   scatterPoints,
   shown,
-  signed,
   sizeOf,
-  spoken,
   studentCounts,
-  studentsHtml,
   summarize,
+  view,
+} from "../src/assets/calculator-numbers.js";
+import {
+  capNote,
+  countText,
+  exampleHtml,
+  groupHtml,
+  rowHtml,
+  signed,
+  spoken,
+  studentsHtml,
   sumNote,
   swarmSvg,
   tipHtml,
   tone,
   usd,
-  view,
   weightChips,
   weightNote,
   workedExample,
-} from "../src/assets/calculator-core.js";
+} from "../src/assets/calculator-view.js";
 
 const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
 
@@ -593,4 +596,25 @@ describe("swarmSvg", () => {
     assert.equal(out.match(/class="out"/g).length, 1);
     assert.ok(out.includes("1 dot off the scale"));
   });
+});
+
+describe("nearestDot", () => {
+  // a pointer at (10, 0): A (r 2) is 10 away, B (r 3) is 4 away; a dot of r 35 at (40, 0) is 30 away, but holds it
+  const dots = [
+    { cx: 0, cy: 0, r: 2 },
+    { cx: 14, cy: 0, r: 3 },
+  ];
+  it("takes the nearest dot within 16px", () => assert.equal(nearestDot(dots, 10, 0), 1));
+  it("finds none further than 16px", () => assert.equal(nearestDot(dots, 100, 100), -1));
+  it("takes a big dot the pointer is inside, past 16px", () =>
+    assert.equal(nearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
+});
+
+describe("summarize share", () => {
+  it("gives money shifted as a share of the formula's total", () =>
+    // gains 100 and 300 of a 10,000 total: 4%
+    assert.equal(
+      summarize({ rows: [{ change: 100 }, { change: 300 }, { change: -50 }], holdHarmless: 50 }, 10000).share,
+      0.04,
+    ));
 });
