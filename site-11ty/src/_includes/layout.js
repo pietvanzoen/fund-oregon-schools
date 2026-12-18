@@ -100,7 +100,7 @@ ${meta ? `<section class="page-meta" aria-labelledby="about-page"><h2 id="about-
     <p class="foot-small">Run by Oregon public school parents. Analysis licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
-<div id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-title" hidden>
+<div id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-kind card-title" hidden>
   <div class="card-handle" aria-hidden="true"></div>
   <p class="card-kind"><svg class="i" aria-hidden="true" focusable="false"><use id="card-icon" href="#i-doc"/></svg><span id="card-kind"></span></p>
   <p class="card-title" id="card-title"></p>
