@@ -1,6 +1,6 @@
 # Hearing MP3 links stay copied by hand; the owner is alerted to new hearings
 
-Status: accepted (2026-12-18, PR #)
+Status: accepted (2026-12-18, PR #519)
 
 ## Context
 Each hearing's MP3 (`m-download.invintus.com/<clientID>/<hash>_audio.mp3`) is offered by the Legislature's video
