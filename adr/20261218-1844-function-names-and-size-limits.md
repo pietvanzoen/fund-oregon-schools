@@ -1,6 +1,6 @@
 # Module-level functions start with a verb from a fixed list, and function size has a ratchet
 
-Status: accepted (2026-12-18, PR #TBD)
+Status: accepted (2026-12-18, PR #524)
 
 ## Context
 The site's JavaScript had no naming rule: 63 of 293 named functions started with a verb, the rest mixed nouns
