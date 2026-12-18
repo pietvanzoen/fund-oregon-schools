@@ -65,7 +65,7 @@ export function lineHtml(ctx, v, here) {
     v.series.map((s) => s.label),
     LINE_H,
   );
-  const ends = rows.map((rs) => rs.findLastIndex(Boolean));
+  const ends = Object.fromEntries(labels.ends.map(({ j, i }) => [j, i])); // each series' last point
   const endLabels = labels.ends
     .map(
       ({ j, i, y }) =>

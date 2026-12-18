@@ -81,11 +81,9 @@ export const termSlug = (t) =>
 export const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 // A negative figure takes a minus sign before the $ (−$2.5 million), as figure() writes it
 const minus = (s) => s.replace(/^(\$?)-/, "\u2212$1");
-// The one money formatter. Styles: "exact", the row's own figure ($1,234.5 million; unit "$" is whole dollars);
-// "bar", whole dollars of $1 million or more as millions ($184.9 million), for a bar, a point or a label;
-// "step", the same with no decimal, for a gridline step ($50 million); and for a sankey's $M amounts, "node"
-// ($9.9 billion from $1 billion, else millions to one decimal at most) and "table" (millions to one decimal, as the
-// budget tables print them)
+// One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
+// for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
+// shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
 export function formatAmount(value, unit, style = "exact") {
   const n = Number(value);
   if (style === "node")

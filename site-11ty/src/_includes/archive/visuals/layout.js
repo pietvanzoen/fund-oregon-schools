@@ -47,9 +47,8 @@ export function wrappedLines(t) {
   return lines;
 }
 
-// A line chart's labels, in px down a plot `height` tall. `ys[j]` is series j's points as % from the top (null for a
-// gap); `names[j]` its name. Each series gets an end label (name and last value) and a start label (first value, about
-// 6-22px above its point), left out where it would cover another line's first point.
+// A line chart's end and start labels in px (ys: each series' points as % from the top, null for a gap); a start
+// label is left out where it would cover another line's first point.
 // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
 export function lineLabels(ys, names, height) {
   const px = (j, i) => (ys[j][i] / 100) * height;
@@ -70,11 +69,7 @@ export function lineLabels(ys, names, height) {
   return { ends: endLabels, starts: startLabels };
 }
 
-// The sankey's picture, in viewBox units (adr/20261216-2324-sankey-visuals.md). `nodes` have an id and a col; `links`
-// a from, a to and an amount n. Each node takes the height of the larger of its in and out; after the first column a
-// node starts level with its first incoming band (so bands run straight where they can), never closer than GAP below
-// the node above it. Returns the nodes with n, x, y, h and their label's place, each band's ends and width, and the
-// picture's height
+// The sankey's nodes, bands and height in viewBox units (adr/20261216-2324-sankey-visuals.md)
 export const SANKEY = {
   W: 760,
   LW: 190, // room for the first column's labels, left of its nodes
@@ -98,6 +93,7 @@ export function sankeyLayout(nodeSpecs, links) {
   const colX = (c) => LW + (c * (W - LW - RW - NW)) / Math.max(cols - 1, 1);
   const outAt = {},
     inAt = {};
+  // after the first column a node starts level with its first incoming band, so bands run straight where they can
   for (let c = 0; c < cols; c++) {
     let bottom = TOP - GAP;
     for (const x of inCol(c)) {
