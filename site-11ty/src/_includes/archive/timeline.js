@@ -20,6 +20,19 @@ export function timelineRows(text) {
     });
 }
 
+// "Subscribe" buttons for the feed, as on the Save Maplewood hub: Google takes the webcal address as a calendar id,
+// webcal: hands off to Apple Calendar or Outlook
+export function feedBox() {
+  const webcal = `webcal://${SITE.replace(/^https:\/\//, "")}/timeline.ics`;
+  return (
+    `<details class="tl-feed"><summary>Subscribe to these dates</summary>` +
+    "<p>Add the key dates ahead to your own calendar. New and changed dates show up on their own; minor meetings are left out.</p>" +
+    `<p class="cta"><a class="cta-1" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}">Google Calendar</a>` +
+    `<a class="cta-2" href="${webcal}">Apple Calendar or Outlook</a></p>` +
+    `<p class="tl-feed-note">Google Calendar can take up to a day to show changes. Or add this address in your calendar app:<br><code>${SITE}/timeline.ics</code></p></details>`
+  );
+}
+
 // RFC 5545 text: escape \ ; , and newlines, fold lines at 75 octets
 const icsText = (t) => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
 const fold = (line) => {

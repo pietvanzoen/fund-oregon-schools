@@ -267,14 +267,18 @@ describe("timeline", () => {
     );
     assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
   });
-  it("collapses minor rows under each section, with their reason, and links the feed", () => {
+  it("collapses minor rows under each section, with their reason, and offers the feed's subscribe buttons", () => {
     const pages = [];
     const minor = (d) => `| ${d} | Committee meets: Media (minor: no K-12 funding item) | note |`;
     const text = `| Date | Event | Source |\n|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Key | note |\n${minor("2026-12-21")}`;
     listPages({ ...base, timeline: text }, pages);
     const body = pages.find((x) => x.id === "timeline").body;
     const [ahead, past] = body.split(/What\S{1,5}s happened/);
-    assert.match(ahead, /href="\/timeline\.ics"/);
+    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/timeline\.ics"/);
+    assert.match(
+      ahead,
+      /href="https:\/\/calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Foregonedtrail\.org%2Ftimeline\.ics"/,
+    );
     assert.match(ahead, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
     assert.match(ahead, /Media <em>\(Minor: no K-12 funding item\.\)<\/em>/);
     assert.ok(ahead.indexOf("Key") < ahead.indexOf("tl-minor"));

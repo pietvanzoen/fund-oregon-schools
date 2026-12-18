@@ -7,7 +7,7 @@ import { icon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { apDate, apMonth } from "../format.js";
 import { Page } from "../page.js";
-import { timelineRows } from "../timeline.js";
+import { feedBox, timelineRows } from "../timeline.js";
 
 export function listPages(ctx, pages) {
   const { about, manifest, news, people, quotes, srcInfo, tables, timeline, today, updates, entities } = ctx;
@@ -176,7 +176,7 @@ ${mdTable(
           : "")
       );
     };
-    const feed = "Key dates ahead are also a [calendar feed](/timeline.ics) you can add to a calendar app.\n\n";
+    const feed = `${feedBox()}\n\n`;
     const out = (ahead.length ? section("Coming up", ahead, feed) : "") + section("What's happened", past).trimEnd();
     listPage("timeline", "/timeline/", "Timeline", text.replace(head + block, out), ["analysis/timeline.md"], {
       seo: "Oregon K-12 funding timeline",

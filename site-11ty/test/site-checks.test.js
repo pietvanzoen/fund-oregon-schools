@@ -20,6 +20,7 @@ test("brokenLinks: resolves root and relative links, skips outside links and #ha
     '<a href="/assets/site.css">',
     '<a href="https://example.org/x">',
     '<a href="mailto:x@example.org">',
+    '<a href="webcal://example.org/a.ics">',
     '<a href="//cdn.example.org/y">',
     '<a href="#top">',
     '<a href="/missing/">',
