@@ -255,7 +255,7 @@ Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math"
 
 ### One district, step by step
 
-The tables below show one district's students, the weight each group gets and the ADMw they add up to, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
+The tables below show one district's students, the weight each group gets and the weighted enrollment (ADMw) they add up to, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
       "tools/formula-calculator",
     ) +
     `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[...model.districts]

@@ -157,7 +157,7 @@ The groups in step 2 are the ones the calculator lets you change. The formula co
 
 The small school corrections are a fifth group. The law adds a set number of weighted students for each remote small elementary school and small high school ${f.ORS}, and the department prints each district's amount for both years ${f.B}. The calculation counts the two together at a weight equal to the scale, so 1 is current law.
 
-A year's ADMw is the district's resident students (ADMr) plus each group's students times its weight, with post-graduate scholars at −0.25. Adding them up gives the department's printed ADMw to within about 0.01 in every district ${f.B} ${f.B25}.
+A year's ADMw is the district's resident students (ADMr) plus each group's students times its weight, plus the small school corrections, with post-graduate scholars at −0.25. Adding them up gives the department's printed ADMw to within 0.02 in every district, because the department rounds each line ${f.B} ${f.B25}.
 
 For each district, the calculation adds each group's change to both years' ADMw as the department printed it. Extended ADMw takes the larger of the two years' ADMw, as the formula does ${f.ORS} ${f.B}. Charter schools the department lists with a district count with it ${f.B}.
 

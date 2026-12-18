@@ -554,7 +554,11 @@ describe("largerYear and extYearNote", () => {
     assert.equal(extYearNote(by(9, 9), by(9, 9)), "The two years' ADMw are equal");
     assert.equal(
       extYearNote(by(9, 9), by(9, 10)),
-      "The larger year's ADMw: equal at current law, 2025-26 at your weights",
+      "The two years' ADMw are equal at current law; the larger at your weights: 2025-26",
+    );
+    assert.equal(
+      extYearNote(by(9, 10), by(9, 9)),
+      "The larger year's ADMw at current law: 2025-26; the two years are equal at your weights",
     );
   });
   it("sits on the Extended ADMw row of the steps", () => {

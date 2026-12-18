@@ -151,6 +151,8 @@ export const yearLabel = (/** @type {{cur: number, prior: number}} */ admw) => Y
 export function extYearNote(law, mine) {
   const [a, b] = [yearLabel(law), yearLabel(mine)];
   if (a === b) return a === "equal" ? "The two years' ADMw are equal" : `The larger year's ADMw: ${a}`;
+  if (a === "equal") return `The two years' ADMw are equal at current law; the larger at your weights: ${b}`;
+  if (b === "equal") return `The larger year's ADMw at current law: ${a}; the two years are equal at your weights`;
   return `The larger year's ADMw: ${a} at current law, ${b} at your weights`;
 }
 
