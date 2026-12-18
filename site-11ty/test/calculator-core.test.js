@@ -14,12 +14,10 @@ import {
   readCap,
   readWeights,
   scatterPoints,
-  shown,
   sizeOf,
   studentCounts,
   summarize,
   swarmLayout,
-  view,
 } from "../src/assets/calculator-numbers.js";
 import {
   capNote,
@@ -28,6 +26,7 @@ import {
   groupHtml,
   nextSort,
   rowHtml,
+  shown,
   signed,
   spoken,
   studentsHtml,
@@ -36,6 +35,7 @@ import {
   tipHtml,
   tone,
   usd,
+  view,
   weightChips,
   weightNote,
   workedExample,

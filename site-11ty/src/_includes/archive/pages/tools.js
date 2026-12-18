@@ -11,7 +11,6 @@ import {
   onTopAdded,
   outsideRow,
   SIZE_NAMES,
-  shown,
   sizeOf,
   studentCounts,
 } from "../../../assets/calculator-numbers.js";
@@ -21,6 +20,7 @@ import {
   groupHtml,
   LABELS,
   rowHtml,
+  shown,
   studentsHtml,
   sumNote,
   usd,

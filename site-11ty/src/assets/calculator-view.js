@@ -1,6 +1,7 @@
 // pattern: functional core
-// The formula calculator's text and HTML (#358, #484): formats what calculator-numbers.js and ssf-formula.js return;
-// its only arithmetic is rounding and signs for display. calculator.js writes it to the page. Tested in
+// The formula calculator's text, HTML and table state (#358, #484): formats what calculator-numbers.js and
+// ssf-formula.js return, and filters, sorts and picks the table's columns. Its only arithmetic is rounding and signs
+// for display, and the formula view's change from ODE. calculator.js writes it to the page. Tested in
 // test/calculator-core.test.js.
 
 import {
@@ -61,6 +62,28 @@ export function nextSort({ key, dir }, clicked) {
   if (clicked === key) return { key, dir: -dir };
   return { key: clicked, dir: clicked === "name" || clicked === "county" ? 1 : -1 };
 }
+
+// the table's rows after the filter and sort
+export function shown(rows, { query, key, dir }) {
+  const q = query.trim().toLowerCase();
+  const last = (x) => (x.id === OUTSIDE_ID ? 1 : 0); // not a district, so it stays last
+  return rows
+    .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
+    .sort(
+      (a, b) =>
+        last(a) - last(b) || dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]),
+    );
+}
+
+// The table's columns in either view: the state grant, or formula revenue (state grant plus local revenue), which is
+// what the formula evens out
+export const view = (rows, mode) =>
+  mode === "formula"
+    ? rows.map((x) => {
+        const change = x.total - x.odeTotal;
+        return { ...x, ode: x.odeTotal, grant: x.total, change, perWeighted: change / x.ext };
+      })
+    : rows;
 
 export const countText = (k, word) => `${k || "No"} district${k > 1 ? "s get" : " gets"} ${word}`;
 

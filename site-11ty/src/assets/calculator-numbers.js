@@ -62,28 +62,6 @@ export function outsideRow({ outside, ratio }, odeRatio) {
   };
 }
 
-// the table's rows after the filter and sort
-export function shown(rows, { query, key, dir }) {
-  const q = query.trim().toLowerCase();
-  const last = (x) => (x.id === OUTSIDE_ID ? 1 : 0); // not a district, so it stays last
-  return rows
-    .filter((x) => !q || `${x.name} ${x.county}`.toLowerCase().includes(q))
-    .sort(
-      (a, b) =>
-        last(a) - last(b) || dir * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]),
-    );
-}
-
-// The table's columns in either view: the state grant, or formula revenue (state grant plus local revenue), which is
-// what the formula evens out
-export const view = (rows, mode) =>
-  mode === "formula"
-    ? rows.map((x) => {
-        const change = x.total - x.odeTotal;
-        return { ...x, ode: x.odeTotal, grant: x.total, change, perWeighted: change / x.ext };
-      })
-    : rows;
-
 // A weight against current law's: the change, and the weighted students it adds statewide (students: the 2026-27
 // count), both 0 at current law
 export function weightChange(weight, law, students) {
