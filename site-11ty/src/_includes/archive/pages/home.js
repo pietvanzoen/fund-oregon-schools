@@ -5,7 +5,7 @@ import { esc, scrollTables } from "../../../assets/html.js";
 import { icon } from "../../icons.js";
 import { TAGLINE } from "../../site.js";
 import { LINKS } from "../entities.js";
-import { apDate, plain } from "../format.js";
+import { apDate, plain, TAG_RE } from "../format.js";
 import { Page, pageMeta } from "../page.js";
 
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
@@ -92,7 +92,10 @@ export function buildHome(ctx) {
       p.card(id, g);
       const steps = [...g.text.matchAll(/^## \d+\. (.+?)(?:\s*\{#[\w-]+\})?$/gm)].map((m) => m[1]);
       const words =
-        g.text.replace(/\[(SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]|\{#[\w-]+\}/g, "").match(/[\p{L}\p{N}]+/gu)?.length || 0;
+        g.text
+          .replace(TAG_RE, "")
+          .replace(/\{#[\w-]+\}/g, "")
+          .match(/[\p{L}\p{N}]+/gu)?.length || 0;
       const mins = Math.max(1, Math.round(words / 200));
       return (
         `<li class="guide-card"><p class="g-kicker">${icon("guide")}Guide · ${steps.length} step${steps.length === 1 ? "" : "s"} · about ${mins} minute${mins > 1 ? "s" : ""}</p>` +

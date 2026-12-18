@@ -2,7 +2,8 @@
 // The line visual.
 
 import { esc } from "../../../assets/html.js";
-import { barMoney, money, niceScale, plainNum } from "../format.js";
+import { formatAmount, money, niceScale, plainNum } from "../format.js";
+import { lineLabels, xTick } from "./layout.js";
 import { fill, lineRows, notesBlock, vizLinks } from "./rows.js";
 
 // Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
@@ -52,41 +53,24 @@ export function lineHtml(ctx, v, here) {
         .map((r, i) =>
           r
             ? `<span class="viz-line-dot viz-line-s${j + 1}${X(i) > 66 ? " viz-line-dot--r" : ""}${Y(r) < 25 ? " viz-line-dot--low" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(r).toFixed(2)}%">` +
-              `<span class="viz-line-tip">${esc(v.series[j].label)}, ${xLabel(v.x[i])}: ${esc(barMoney(r))}</span></span>`
+              `<span class="viz-line-tip">${esc(v.series[j].label)}, ${xLabel(v.x[i])}: ${esc(formatAmount(r.value, r.unit, "bar"))}</span></span>`
             : "",
         )
         .join(""),
     )
     .join("");
-  // Labels pushed apart so none overlap. The plot has a fixed height, so positions are in px.
-  // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
-  const spread = (items, gap) => {
-    items.sort((a, b) => a.y - b.y);
-    const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
-    for (let i = 1; i < items.length; i++)
-      items[i].y = Math.max(items[i].y, items[i - 1].y + d(items[i - 1], items[i]));
-    for (let i = items.length - 1; i >= 0; i--)
-      items[i].y = Math.min(items[i].y, i === items.length - 1 ? LINE_H : items[i + 1].y - d(items[i], items[i + 1]));
-    return items;
-  };
-  const wrapped = (t) => {
-    let lines = 1;
-    let len = 0;
-    for (const w of t.split(" ")) {
-      if (len && len + w.length >= 12) [lines, len] = [lines + 1, 0];
-      len += w.length + 1;
-    }
-    return lines;
-  };
+  const ys = rows.map((rs) => rs.map((r) => (r ? Y(r) : null)));
+  const labels = lineLabels(
+    ys,
+    v.series.map((s) => s.label),
+    LINE_H,
+  );
   const ends = rows.map((rs) => rs.findLastIndex(Boolean));
-  const firsts = rows.map((rs) => rs.findIndex(Boolean));
-  const endLabels = spread(
-    rows.map((rs, j) => ({ j, y: (Y(rs[ends[j]]) / 100) * LINE_H, h: (wrapped(v.series[j].label) + 1) * 16 })),
-  )
+  const endLabels = labels.ends
     .map(
-      ({ j, y }) =>
+      ({ j, i, y }) =>
         `<span class="viz-line-end" style="top:${y.toFixed(0)}px"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(barMoney(rows[j][ends[j]]))}</span></span></span>`,
+        `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span></span></span>`,
     )
     .join("");
   // on a phone the names go in a key under the plot instead, so the plot gets the full width; each
@@ -95,41 +79,19 @@ export function lineHtml(ctx, v, here) {
     .map(
       (rs, j) =>
         `<span class="viz-line-item"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${esc(v.series[j].label)}</b> <span class="viz-line-v">${esc(barMoney(rs[ends[j]]))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
+        `<span><b>${esc(v.series[j].label)}</b> <span class="viz-line-v">${esc(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
     )
     .join("");
-  // a first value sits about 6-22px above its point; it's left out where it would cover another line's first point
-  const firstY = (j) => (Y(rows[j][firsts[j]]) / 100) * LINE_H;
-  const startLabels = spread(
-    rows.map((_, j) => ({ j, y: firstY(j) })),
-    17,
-  )
-    .filter(
-      ({ j, y }) => !rows.some((_, k) => k !== j && firsts[k] === firsts[j] && firstY(k) > y - 26 && firstY(k) < y - 2),
-    )
+  const startLabels = labels.starts
     .map(
-      ({ j, y }) =>
-        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(firsts[j]).toFixed(2)}%">${esc(barMoney(rows[j][firsts[j]]))}</span>`,
+      ({ j, i, y }) =>
+        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(i).toFixed(2)}%">${esc(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span>`,
     )
     .join("");
-  // x labels: at most about 11 at any width (every stride-th, none crowding
-  // the first or last, which sit flush with the plot's edges); first, last and up to two
-  // between at article width; first and last on a phone. Every point keeps its tick
-  const stride = Math.ceil((n - 1) / 12);
-  const every = stride * Math.ceil((n - 1) / 3 / stride);
   const xs = v.x
     .map((x, i) => {
-      const cls =
-        i === 0
-          ? " viz-line-x-first"
-          : i === n - 1
-            ? " viz-line-x-last"
-            : i % stride || i < stride * 1.5 || n - 1 - i < stride * 1.5
-              ? " viz-line-x-tick"
-              : i % every
-                ? " viz-line-x-minor"
-                : "";
-      return `<span class="viz-line-x${cls}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
+      const t = xTick(i, n);
+      return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
     })
     .join("");
   // the unit is named once, above the table, so the columns fit a phone; whole dollars keep their $ and commas
@@ -181,7 +143,7 @@ export function lineHtml(ctx, v, here) {
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(barMoney({ value: String(step), unit: v.unit }, true))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
