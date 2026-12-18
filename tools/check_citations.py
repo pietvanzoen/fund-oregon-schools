@@ -339,6 +339,9 @@ def main():
             errors.append(f"analysis/glossary.csv:{n}: no tooltip (.claude/rules/analysis.md rule 11)")
         elif any(x and re.match(rf"{re.escape(x.lower())}(?!\w)", tip) for x in (g["term"], g.get("full_name"))):
             errors.append(f"analysis/glossary.csv:{n}: tooltip repeats the term or full name its title shows (rule 11)")
+        name = f"{g['full_name']} ({g['term']})" if g.get("kind") == "acronym" and g.get("full_name") else g["term"]
+        if len(name) + len(tip) + 3 > DESC_MAX:  # the search snippet is "<name>: <tooltip>." (STYLE.md)
+            errors.append(f"analysis/glossary.csv:{n}: tooltip too long for its search snippet ({DESC_MAX} characters)")
         for t in filter(None, (x.strip() for x in (g.get("topics") or "").split(";"))):
             if t not in topic_meta:
                 errors.append(f"analysis/glossary.csv:{n}: topic {t} isn't a topic (analysis/topics/{t}.md)")

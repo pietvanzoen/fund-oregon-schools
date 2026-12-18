@@ -142,7 +142,8 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 11\. **Glossary.** When analysis uses an abbreviation or term of art that isn't in `analysis/glossary.csv`, add a
     row (cited, like everything else). Every row gets a short plain-text `tooltip` that says what it is, drawn from its
     definition (a short form's, like GRB, from its full-name row), without opening with the term or full name its card and list title already show ("The student count the
-    formula is built on", not "ADM: average daily membership, …"; `check_citations.py` enforces both). It's the line under the
+    formula is built on", not "ADM: average daily membership, …"; short enough that "Full name (ACRONYM): " and it fit the 160-character search snippet; `check_citations.py`
+    enforces all three). It's the line under the
     term on the Glossary page and in its preview card, shown on the
     first use on each page of the acronym or its full name (a term of art matched in any case), which links to the term's page;
     every row gets its own page under Glossary, and every page that uses it lists it

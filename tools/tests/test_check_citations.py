@@ -220,12 +220,16 @@ class CheckCitations(ArchiveTest):
             "biennium,,term,,d,[NEWS:NEWS-1]\n"
             "kicker,,term,Kicker: a refund,d,[NEWS:NEWS-1]\n"
             "baseline,,label,On this site the point of comparison,d,[NEWS:NEWS-1]\n"
-            "Measure 5,Ballot Measure 5 (1990),term,Ballot Measure 5 (1990) cut taxes,d,[NEWS:NEWS-1]\n",
+            "Measure 5,Ballot Measure 5 (1990),term,Ballot Measure 5 (1990) cut taxes,d,[NEWS:NEWS-1]\n"
+            f"ESF,Education Stability Fund,acronym,{'x' * 128},d,[NEWS:NEWS-1]\n"
+            f"OEA,Office of Economic Analysis,acronym,{'x' * 124},d,[NEWS:NEWS-1]\n",
         )
         out = self.run_tool("check_citations.py").stdout
         for n in (3, 4, 6, 8):
             assert f"glossary.csv:{n}: tooltip repeats" in out, out
         assert "glossary.csv:5: no tooltip" in out, out
+        # the search snippet is "Education Stability Fund (ESF): " (32) + tooltip + "." in 160: 128 x's is one too many
+        assert "glossary.csv:9: tooltip too long" in out and "glossary.csv:10:" not in out, out
         assert "glossary.csv:2:" not in out and "glossary.csv:7:" not in out, out
 
     def test_glossary(self):
