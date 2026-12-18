@@ -17,7 +17,7 @@ owner, so GitHub emails them.
 
 ## Options weighed
 - **Copy by hand, with a mention (chosen)**: no use of a key the Legislature says isn't for the public, and no
-  new code beyond one workflow line. Costs a person a few minutes per hearing (5 to 10 a week during session).
+  new code beyond one short workflow step. Costs a person a few minutes per hearing (5 to 10 a week during session).
 - **Call `getDetailed` with the player's key**: considered and not used. The help desk said the key is for the
   website's player, and OregonAI's write-up says direct calls go against Invintus's terms
   (OregonAI/SessionGateway#123).
