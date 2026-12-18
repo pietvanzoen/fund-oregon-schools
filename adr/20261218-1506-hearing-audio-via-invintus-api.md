@@ -1,6 +1,6 @@
 # Hearing MP3 links are looked up through the Legislature's video player API
 
-Status: accepted (2026-12-18, PR for #375)
+Status: accepted (2026-12-18, PR #515)
 
 ## Context
 Each hearing's MP3 (`m-download.invintus.com/<clientID>/<hash>_audio.mp3`) is offered by the Legislature's video
