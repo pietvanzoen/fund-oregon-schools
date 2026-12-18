@@ -31,6 +31,7 @@ import { KEYS, LAW_CAP, sum } from "../../../assets/ssf-formula.js";
 import { checkFormula } from "../../formula-check.js";
 import { icon } from "../../icons.js";
 import { BLOB } from "../../site.js";
+import { formatAmount } from "../format.js";
 import { Page } from "../page.js";
 
 const DATA = "analysis/data/ssf_districts_2026-27.csv";
@@ -99,7 +100,7 @@ export function toolPages(ctx, pages) {
   const model = formulaModel(tables);
   const base = checkFormula(model); // fails the build if the formula stops matching ODE's printed grants
   const tableRows = [...base.rows, outsideRow(base, model.ratio)];
-  const billions = (v) => `$${(v / 1e9).toFixed(2)} billion`;
+  const billions = (v) => formatAmount((v / 1e9).toFixed(2), "$B");
   const trans = sum(model.districts, (d) => d.trans);
   const students = studentCounts(model.districts, KEYS);
   const E = "[SRC:ode/ssf/2026-27_ssf-estimates_2026-11-16.pdf p.1]";
