@@ -4,6 +4,7 @@ import path from "node:path";
 import * as pagefind from "pagefind";
 import { CONTACT } from "./src/_includes/site.js";
 import {
+  brokenAnchors,
   brokenLinks,
   encodeContact,
   metaProblems,
@@ -44,6 +45,8 @@ export default function (cfg) {
       .map((f) => ({ path: f, html: fs.readFileSync(path.join(out, f), "utf8") }));
     const broken = brokenLinks(pages, new Set(files), { cards: !!process.env.CI });
     if (broken.length) throw new Error(`Broken internal links:\n  ${broken.join("\n  ")}`);
+    const lost = brokenAnchors(pages);
+    if (lost.length) throw new Error(`Links to a #section the page doesn't have:\n  ${lost.join("\n  ")}`);
     const problems = metaProblems(pages);
     if (problems.length) throw new Error(problems.join("\n"));
 

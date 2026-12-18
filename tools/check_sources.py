@@ -60,6 +60,11 @@ def host_matches(host, names):
     return any(host == n or host.endswith("." + n) for n in names)
 
 
+def official(host):
+    """True for a government host or one listed above; False for anything else, news sites included."""
+    return not host_matches(host, NEWS_HOSTS) and (host in OFFICIAL_HOSTS or host.endswith(OFFICIAL_SUFFIXES))
+
+
 def ext(s):
     return os.path.splitext(urllib.parse.urlparse(s).path if "://" in s else s)[1].lower()
 
@@ -86,7 +91,7 @@ def main():
             errors.append(f"{where}: OLIS path needs a session folder: legislature/olis/<2025R1>/<docId>_<slug>")
         if host_matches(host, NEWS_HOSTS):
             errors.append(f"{where}: {host} is a news site; add a news record instead of archiving the article")
-        elif not (host in OFFICIAL_HOSTS or host.endswith(OFFICIAL_SUFFIXES)):
+        elif not official(host):
             warnings.append(f"{where}: {host} isn't a known government site; check this is the official copy")
         ue, pe = ({".htm": ".html"}.get(e, e) for e in (ext(url), ext(path)))
         if ue in (".pdf", ".html") and pe and ue != pe:

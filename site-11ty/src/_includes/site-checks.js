@@ -20,6 +20,28 @@ export function brokenLinks(pages, files, { cards }) {
   return broken;
 }
 
+// Links with a #fragment that no element on the target page has as its id, as "page -> href". Cross-page anchors
+// (the calculator and its method page link to each other's sections) break silently otherwise: brokenLinks skips them
+export function brokenAnchors(pages) {
+  const byPath = new Map(pages.map((p) => [p.path, p.html]));
+  const ids = new Map();
+  const idsOf = (file) => {
+    if (!ids.has(file)) ids.set(file, new Set([...byPath.get(file).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+    return ids.get(file);
+  };
+  const broken = [];
+  for (const page of pages) {
+    for (const [, href, hash] of page.html.matchAll(/href="([^"#]*)#([^"]+)"/g)) {
+      if (/^(https?:|mailto:|\/\/)/.test(href) || hash === "top") continue;
+      const target = href ? path.join(href.startsWith("/") ? "." : path.dirname(page.path), href) : page.path;
+      const file = /\.\w+$/.test(target) ? target : path.join(target, "index.html");
+      if (byPath.has(file) && !idsOf(file).has(decodeURIComponent(hash)))
+        broken.push(`${page.path} -> ${href}#${hash}`);
+    }
+  }
+  return broken;
+}
+
 // Search results show the title and description, so every indexable page needs its own (.claude/rules/analysis.md
 // rule 4). Returns the problems as messages, none when all is well
 export function metaProblems(pages) {

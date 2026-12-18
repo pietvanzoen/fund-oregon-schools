@@ -11,7 +11,7 @@ follows `fos-lead` steps 0-3 and 5 for vetting and drafting, with the difference
 to answer a question.
 
 **What differs from `fos-lead`:**
-- **Never merge.** Open the sources PR and leave the merge to the maintainer. A document you'd mark **Question**
+- **Never merge, and never add the `vetted` label** (it starts the automatic merge). Open the sources PR and leave the merge to the maintainer. A document you'd mark **Question**
   stays in the PR with `needs-judgement` and a **Needs you** line.
 - **Issues are created without asking**, labelled `research` (plus `blocked` where `fos-lead` says so), never
   `next` or `auto`. The maintainer can close any of them; that's cheaper than a digest waiting a week.

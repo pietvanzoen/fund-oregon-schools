@@ -1,6 +1,6 @@
 ---
 name: fos-lead
-description: Triage a lead for the oregon-ed-trail archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, merges the ones that pass, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
+description: Triage a lead for the oregon-ed-trail archive with the maintainer in the session — a forwarded email, a link or a note that points at documents or questions. Finds the official copies, archives them on a sources PR, reads and vets each one for suitability and value, labels the PR `vetted` when all pass so it merges on its own, flags doubtful ones for the maintainer, and drafts blocked or research issues for the rest. Use when the maintainer runs /fos-lead or asks to "add this lead", "archive these sources" or "triage this email".
 ---
 
 # Triage a lead
@@ -95,14 +95,18 @@ Merge only when every document in the PR is a pass (by you, or by the maintainer
    the dropped ones with their reasons; then one or two lines on what was left unchecked.
 2. Check the PR touches nothing outside `sources/`
    (`gh api repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/files --jq '.[].filename'`). If it does, stop and ask.
-3. Wait for `check` and `build` to pass, remove `needs-judgement` if you added it, then squash-merge:
+3. Wait for the fetch-sources commit to land, remove `needs-judgement` if you added it, then add the `vetted` label:
 
 ```bash
-gh api -X PUT repos/pietvanzoen/oregon-ed-trail/pulls/<PR>/merge -f merge_method=squash
+gh api -X POST repos/pietvanzoen/oregon-ed-trail/issues/<PR>/labels -f "labels[]=vetted"
 ```
 
-The fetch on `main` that follows finds every row already archived and commits nothing. If the merge is refused,
-tell the maintainer and leave the PR open.
+The `source-pr-gate` workflow then runs `tools/source_pr_gate.py`. If the PR only adds new documents from official
+hosts (`check_sources.py`'s list) (no `orgs/`, nothing changed or removed, every queued row fetched on the branch), it approves the PR
+and merges it once the required checks pass. Otherwise its run summary lists the reasons and the PR waits for the
+maintainer: tell them which reasons it gave. A push after you add the label removes it; vet what the push added and
+add the label again. The fetch on `main` that follows the merge finds every row already archived and commits nothing.
+Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
 
 ## 5. Draft the issues
 
@@ -127,7 +131,7 @@ link, or skipped with reason. Then the PR link.
 
 ## Never
 
-- Merge a PR that touches anything outside `sources/`, or that has a document still marked **Question**.
+- Label `vetted` (or merge) a PR that touches anything outside `sources/`, or that has a document still marked **Question**.
 - Add news records or anything in `analysis/` here: those go through a research PR and its reviewers.
 - Edit or delete anything already on `main` in `sources/`.
 - Name or describe the person who sent the lead in the repo.

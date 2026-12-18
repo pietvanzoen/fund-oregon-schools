@@ -1,5 +1,5 @@
 // pattern: imperative shell
-// Masthead. Phones: the main nav sits behind the Menu button. Everywhere: the search icon opens a panel under
+// Masthead. Phones and narrow tablets: the main nav sits behind the Menu button. Everywhere: the search icon opens a panel under
 // the masthead (GOV.UK pattern). Without JavaScript the nav stays open and the search icon is a link to /search/.
 {
   const menuBtn = document.getElementById("menu-button");

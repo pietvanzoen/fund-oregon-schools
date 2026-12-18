@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { NOINDEX, SITE } from "../src/_includes/site.js";
 import {
+  brokenAnchors,
   brokenLinks,
   encodeContact,
   metaProblems,
@@ -81,4 +82,30 @@ test("encodeContact: writes each character of the address as an entity, mailto: 
     encodeContact('<a href="mailto:a@b.c">a@b.c</a>', "a@b.c"),
     '<a href="mailto:&#97;&#64;&#98;&#46;&#99;">&#97;&#64;&#98;&#46;&#99;</a>',
   );
+});
+
+test("brokenAnchors: a #fragment must be an id on the page it points to, on this page or another", () => {
+  const pages = [
+    {
+      path: "tools/a/index.html",
+      html: [
+        '<h2 id="here">h</h2>',
+        '<a href="#here">ok</a>',
+        '<a href="#gone">same page, no id</a>',
+        '<a href="/tools/b/#there">ok</a>',
+        '<a href="/tools/b/#nowhere">other page, no id</a>',
+        '<a href="../b/index.html#there">relative, ok</a>',
+        '<a href="../b/#nope">relative, no id</a>',
+        '<a href="#top">top</a>',
+        '<a href="https://example.org/x#frag">outside</a>',
+        '<a href="/missing/#x">no page: brokenLinks reports it</a>',
+      ].join(""),
+    },
+    { path: "tools/b/index.html", html: '<h3 id="there">t</h3>' },
+  ];
+  assert.deepEqual(brokenAnchors(pages), [
+    "tools/a/index.html -> #gone",
+    "tools/a/index.html -> /tools/b/#nowhere",
+    "tools/a/index.html -> ../b/#nope",
+  ]);
 });

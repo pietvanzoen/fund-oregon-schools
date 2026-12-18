@@ -26,6 +26,20 @@ Why an Action: Claude's cloud sandbox can't reach oregon.gov or olis.oregonlegis
 On your own computer `python3 tools/fetch_sources.py` does the same (needs `pdftotext` from poppler for PDF text;
 `tools/ocr_pdfs.py` also needs `tesseract`).
 
+## Automatic merge of vetted sources PRs
+After `fos-lead` vets every document on a sources PR it adds the `vetted` label. The `source-pr-gate` Action
+(`tools/source_pr_gate.py`) then approves the PR and turns on auto-merge, but only if the PR adds new files under
+`sources/` and nothing else: no changed or removed file, nothing in `_prior/` or `orgs/`, the queue and manifest only
+gain lines, every new manifest URL (and where it redirected) is on a host `check_sources.py` treats as official (government sites plus BoardBook, Invintus and the Oregon Encyclopedia), every added document has a manifest line and every queued row was
+fetched on the branch. Anything else waits for the maintainer, with the reasons in the run summary. A push after
+labelling removes the label, and the ruleset's "dismiss stale approvals on push" drops the approval (keep it on).
+The watch-triage run never adds it. Why: `adr/20261218-1704-auto-merge-vetted-source-prs.md`.
+
+Setup (maintainer, once): Settings → General → "Allow auto-merge"; Settings → Environments → new environment
+`source-auto-merge` with deployment branches limited to `main` and a secret `SOURCES_APPROVE_TOKEN` (the approving
+account's token, pull requests: write on this repo only); a `vetted` label. The merge uses `COPILOT_REVIEW_TOKEN`
+(pietbot), so it starts the Pages deploy on `main`.
+
 ## Weekly refresh
 The Action re-fetches everything on Monday mornings. A changed document keeps its old copy in `<dir>/_prior/`
 and is logged in `sources/_versions_log.csv`. A document removed or moved upstream shows up as a failed download
@@ -165,7 +179,7 @@ Put the evidence in the quote's `context` and `confidence`, and say in the PR wh
 - If a data file or derive script changed, run `make derive` and commit `analysis/derived/`; CI reruns
   them and fails if the output differs.
 - To see the pages as readers will: `make serve` (http://localhost:8080). CI runs
-  the same build on every PR; it fails on a broken internal link, an unknown `[[id]]`, or invalid HTML or an
+  the same build on every PR; it fails on a broken internal link, a link to a `#section` the page has no id for, a formula calculator column with no description (or a description with no column), an unknown `[[id]]`, or invalid HTML or an
   accessibility error in the built pages (html-validate).
 
 ## Search misses

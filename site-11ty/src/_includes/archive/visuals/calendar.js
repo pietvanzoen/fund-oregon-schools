@@ -42,6 +42,37 @@ export function calDate(r) {
     : `${short(r.start)}, ${y(r.start)} to ${short(r.end)}, ${y(r.end)}`;
 }
 
+// An event's label and its place on the plot, in %: `lo` to `hi` is the stretch of its lane it takes up
+const place = (r, pct) => {
+  const [a, b] = span(r).map(pct);
+  const solid = r.end && r.cls !== "expected";
+  const text = solid ? `${r.event}, ${short(r.start)} to ${short(r.end)}` : r.event;
+  const width = r.end || r.start.length === 7 ? b - a : 0;
+  const flip = !width && a + 2 + text.length * CHAR > 100; // a label that would run off the right edge opens left
+  const lo = flip ? a - 2 - text.length * CHAR : a;
+  const hi = Math.max(a + width, flip ? a : a + 2 + text.length * CHAR);
+  return { r, a, text, width, flip, lo, hi };
+};
+// Puts each stretch (in order) in the first row that is free where it starts; returns each one's row and the row count
+export function packRows(stretches) {
+  const ends = []; // where each row is taken up to
+  const rowOf = stretches.map(({ lo, hi }) => {
+    let k = ends.findIndex((e) => e <= lo);
+    if (k < 0) k = ends.push(0) - 1;
+    ends[k] = hi;
+    return k;
+  });
+  return { rowOf, rows: ends.length };
+}
+const eventHtml = ({ r, a, text, width, flip }, top) => {
+  if (width)
+    return `<span class="cal-bar cal-${r.cls}" style="left:${a.toFixed(2)}%;width:${width.toFixed(2)}%;top:${top}px"><span>${esc(text)}</span></span>`;
+  return (
+    `<span class="cal-pt cal-${r.cls}${flip ? " cal-flip" : ""}" style="left:${a.toFixed(2)}%;top:${top}px">` +
+    `<b></b><span>${esc(text)}<small>${esc(short(r.start))}${r.cls === "tentative" ? ", tentative" : ""}</small></span></span>`
+  );
+};
+
 export function calendarHtml(ctx, v, here) {
   const [fy, fm] = parts(v.from);
   const [ty, tm] = parts(v.to);
@@ -66,31 +97,13 @@ export function calendarHtml(ctx, v, here) {
 
   const lanes = v.lanes
     .map((lane) => {
-      const ends = []; // where each row of the lane is taken up to, in %
-      const items = lane.events
+      const placed = lane.events
         .map(row)
         .sort((a, b) => span(a)[0] - span(b)[0])
-        .map((r) => {
-          const [a, b] = span(r).map(pct);
-          const solid = r.end && r.cls !== "expected";
-          const text = solid ? `${r.event}, ${short(r.start)} to ${short(r.end)}` : r.event;
-          const width = r.end || r.start.length === 7 ? b - a : 0;
-          const flip = !width && a + 2 + text.length * CHAR > 100; // a label that would run off the right edge opens left
-          const lo = flip ? a - 2 - text.length * CHAR : a;
-          const hi = Math.max(a + width, flip ? a : a + 2 + text.length * CHAR);
-          let k = ends.findIndex((e) => e <= lo);
-          if (k < 0) k = ends.push(0) - 1;
-          ends[k] = hi;
-          const top = k * ROW_H + 6;
-          if (width)
-            return `<span class="cal-bar cal-${r.cls}" style="left:${a.toFixed(2)}%;width:${width.toFixed(2)}%;top:${top}px"><span>${esc(text)}</span></span>`;
-          return (
-            `<span class="cal-pt cal-${r.cls}${flip ? " cal-flip" : ""}" style="left:${a.toFixed(2)}%;top:${top}px">` +
-            `<b></b><span>${esc(text)}<small>${esc(short(r.start))}${r.cls === "tentative" ? ", tentative" : ""}</small></span></span>`
-          );
-        })
-        .join("");
-      return `<div class="cal-lane"><div class="cal-name">${esc(lane.label)}</div><div class="cal-track" style="height:${ends.length * ROW_H + 4}px">${items}</div></div>`;
+        .map((r) => place(r, pct));
+      const { rowOf, rows } = packRows(placed);
+      const items = placed.map((p, i) => eventHtml(p, rowOf[i] * ROW_H + 6)).join("");
+      return `<div class="cal-lane"><div class="cal-name">${esc(lane.label)}</div><div class="cal-track" style="height:${rows * ROW_H + 4}px">${items}</div></div>`;
     })
     .join("");
 

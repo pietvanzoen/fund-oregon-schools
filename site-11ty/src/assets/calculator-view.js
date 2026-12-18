@@ -16,7 +16,7 @@ import {
   weightChange,
 } from "./calculator-results.js";
 import { esc } from "./html.js";
-import { countedSped, LAW_CAP, localBeforeCap, uncappedGrant } from "./ssf-formula.js";
+import { countedSped, KEYS, LAW_CAP, localBeforeCap, POSTGRAD, sum, uncappedGrant } from "./ssf-formula.js";
 
 const MARK = ' <a class="calc-fn" href="#calc-zero" aria-label="Why $0">*</a>';
 
@@ -125,42 +125,150 @@ export function rowHtml(x) {
 }
 
 const n4 = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+// a signed count of weighted students: "+ 20.4000", "− 40.0000", and "0.0000" for none
+const n4signed = (v) => (Math.round(Math.abs(v) * 1e4) === 0 ? n4(0) : `${v > 0 ? "+" : "−"} ${n4(v)}`);
+export const cents = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// The department's figure for a step and the page it prints it on, as the Department column shows it: the figure, then
+// a link to the document's page (no link if the page's documents aren't given)
+const DOC_NAMES = { est: "2026-27 estimates", cur: "2026-27 ADMw breakout", prior: "2025-26 ADMw breakout" };
+/** @param {District} d @param {Record<string, string> | undefined} docs @param {"est" | "cur" | "prior"} doc @param {string} figure */
+const printed = (d, docs, doc, figure) => {
+  if (!docs || !d.pages) return figure;
+  const page = d.pages[doc];
+  return `${figure}<a class="calc-src" href="${esc(docs[doc])}#page=${page}" aria-label="p.${page}, ${DOC_NAMES[doc]}">p.${page}</a>`;
+};
+const n2 = (v) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// The year whose ADMw is larger, which extended ADMw takes ("equal": the same either way)
+/** @param {{cur: number, prior: number}} admw @returns {"cur" | "prior" | "equal"} */
+export const largerYear = (admw) => (admw.cur > admw.prior ? "cur" : admw.prior > admw.cur ? "prior" : "equal");
+const YEAR_LABEL = { cur: "2026-27", prior: "2025-26", equal: "equal" };
+export const yearLabel = (/** @type {{cur: number, prior: number}} */ admw) => YEAR_LABEL[largerYear(admw)];
+
+// The Extended ADMw step's note: which year's ADMw it takes, at current law and at your weights
+/** @param {{cur: number, prior: number}} law @param {{cur: number, prior: number}} mine */
+export function extYearNote(law, mine) {
+  const [a, b] = [yearLabel(law), yearLabel(mine)];
+  if (a === b) return a === "equal" ? "The two years' ADMw are equal" : `The larger year's ADMw: ${a}`;
+  if (a === "equal") return `The two years' ADMw are equal at current law; the larger at your weights: ${b}`;
+  if (b === "equal") return `The larger year's ADMw at current law: ${a}; the two years are equal at your weights`;
+  return `The larger year's ADMw: ${a} at current law, ${b} at your weights`;
+}
 
 // "The math"'s live worked example: one district (d, from the page's model), its calculate() row at your weights (x,
-// at ratio) and at current law (law, at lawRatio), side by side
-/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio */
-export function workedExample(d, x, ratio, law, lawRatio) {
+// at ratio) and at current law (law, at lawRatio), side by side, and the department's printed figure (docs: the
+// source documents' addresses; deptRatio: the department's printed funding ratio, current law's when not given). Each step names its column in the calculation's CSV (calculator-csv.js).
+/** @param {District} d @param {Row} x @param {number} ratio @param {Row} law @param {number} lawRatio @param {Record<string, string>} [docs] @param {number} [deptRatio] */
+export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawRatio) {
   const local = localBeforeCap(d);
-  const grant = { label: "State School Fund grant", law: usd(law.grant), value: usd(x.grant), total: true };
-  if (uncappedGrant(d, x.gpg) < 0) grant.note = "The grant is never less than $0.";
-  const less = { label: "Less its local revenue", law: `− ${usd(local)}`, value: `− ${usd(local)}` };
+  const dept = (/** @type {"est" | "cur" | "prior"} */ doc, /** @type {string} */ figure) =>
+    printed(d, docs, doc, figure);
+  const year = { cur: "2026-27", prior: "2025-26" };
+  /** @type {("cur" | "prior")[]} */
+  const years = ["cur", "prior"];
+  const grant = {
+    name: "grant",
+    label: "State School Fund grant",
+    law: usd(law.grant),
+    value: usd(x.grant),
+    dept: dept("est", cents(d.ssf)),
+    total: true,
+  };
+  if (uncappedGrant(d, x.gpg) < 0) {
+    grant.note = "The grant is never less than $0.";
+    grant.name = "grant_before_floor, then grant";
+  }
+  const less = {
+    name: "local_before_cap",
+    label: "Less its local revenue",
+    law: `− ${usd(local)}`,
+    value: `− ${usd(local)}`,
+    dept: dept("est", `− ${cents(d.local)}`),
+  };
   if ((d.adj ?? 0) < 0) {
     less.label = "Less its local revenue, before the department's cap";
     less.note = '<a href="#calc-zero">See the note under the table</a>.';
   }
   return [
-    { label: "Extended ADMw", law: n4(law.admw), value: n4(x.admw), total: true },
+    ...years.map((y) => ({
+      name: `sped_counted_${y}`,
+      label: `Special education students counted, ${year[y]}`,
+      note: "The department's count, or more where a higher cap counts more",
+      law: n2(law.spedCounted[y]),
+      value: n2(x.spedCounted[y]),
+      dept: dept(y, n2(d.counts[y].sped)),
+    })),
+    ...years.map((y) => ({
+      name: `added_${y}`,
+      label: `Weighted students added, ${year[y]}`,
+      note: "Each group's students times its change in weight",
+      law: n4signed(law.added[y]),
+      value: n4signed(x.added[y]),
+      dept: "",
+    })),
+    ...years.map((y) => ({
+      name: `admw_${y}_new`,
+      label: `ADMw, ${year[y]}`,
+      note:
+        y === "prior"
+          ? "The data file adds the department's rounded blocks, so it can be 0.01 off the printed total."
+          : undefined,
+      law: n4(law.admwNew[y]),
+      value: n4(x.admwNew[y]),
+      dept: dept(y, n2(d[y])),
+    })),
     {
+      name: "ext_new",
+      label: "Extended ADMw",
+      note: extYearNote(law.admwNew, x.admwNew),
+      law: n4(law.admw),
+      value: n4(x.admw),
+      dept: dept("est", n4(d.ext)),
+      total: true,
+    },
+    {
+      name: "target",
       label: "Times its amount per ADMw",
       note: "$4,500, adjusted for teacher experience",
       law: `× ${cents(d.target)}`,
       value: `× ${cents(d.target)}`,
+      dept: dept("est", `× ${cents(d.target)}`),
     },
-    { label: "Times the funding ratio", law: `× ${lawRatio.toFixed(9)}`, value: `× ${ratio.toFixed(9)}` },
-    { label: "General Purpose Grant", law: usd(law.gpg), value: usd(x.gpg), total: true },
-    { label: "Plus its transportation grant", law: `+ ${usd(d.trans)}`, value: `+ ${usd(d.trans)}` },
+    {
+      name: "ratio",
+      label: "Times the funding ratio",
+      law: `× ${lawRatio.toFixed(9)}`,
+      value: `× ${ratio.toFixed(9)}`,
+      dept: dept("est", `× ${deptRatio.toFixed(9)}`),
+    },
+    {
+      name: "gpg",
+      label: "General Purpose Grant",
+      law: usd(law.gpg),
+      value: usd(x.gpg),
+      dept: dept("est", cents(d.gpg)),
+      total: true,
+    },
+    {
+      name: "transportation",
+      label: "Plus its transportation grant",
+      law: `+ ${usd(d.trans)}`,
+      value: `+ ${usd(d.trans)}`,
+      dept: dept("est", `+ ${cents(d.trans)}`),
+    },
     less,
     grant,
-    { label: "Change", law: "", value: signed(x.change), tone: tone(x.change), total: true },
+    { name: "change", label: "Change", law: "", value: signed(x.change), dept: "", tone: tone(x.change), total: true },
   ];
 }
 
+// the roles keep the table's meaning where the phone layout stops it displaying as one (site.css)
 export const exampleHtml = (steps) =>
   steps
     .map(
       (x) =>
-        `<tr${x.total ? ' class="calc-total"' : ""}><th scope="row">${esc(x.label)}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td>${x.law}</td><td${x.tone || ""}>${x.value}</td></tr>`,
+        `<tr role="row"${x.total ? ' class="calc-total"' : ""}><th scope="row" role="rowheader">${esc(x.label)}${x.name ? `<span class="calc-hint"><code>${esc(x.name)}</code></span>` : ""}${x.note ? `<span class="calc-hint">${x.note}</span>` : ""}</th><td role="cell">${x.law}</td><td role="cell"${x.tone || ""}>${x.value}</td><td role="cell" class="calc-dept">${x.dept ?? ""}</td></tr>`,
     )
     .join("");
 
@@ -175,20 +283,43 @@ export function weightNote(weight, law, students) {
   };
 }
 
-// One district's students with extra weight, both years, and the weights in use
+// A district's ADMw in one year from its counts: resident students, plus each group's students (special education at
+// the cap) times its weight, less post-graduate scholars at POSTGRAD. Within 0.02 of the step table's ADMw.
+/** @param {District} d @param {"cur" | "prior"} y @param {Record<string, number>} weights @param {number} cap */
+export const admwFromCounts = (d, y, weights, cap) =>
+  d.admr[y] +
+  sum(KEYS, (k) => (k === "sped" ? countedSped(d, y, cap) : d.counts[y][k]) * weights[k]) +
+  POSTGRAD * d.postgrad[y];
+
+// One district's students with extra weight, both years, and the weights in use: resident students, each group, then
+// the ADMw they add up to
 /** @type {(d: District, weights: Record<string, number>, cap?: number) => string} */
-export const studentsHtml = (d, weights, cap = LAW_CAP) =>
-  Object.entries(LABELS)
-    .map(([k, label]) => {
-      const [cur, prior] =
-        k === "sped"
-          ? [countedSped(d, "cur", cap), countedSped(d, "prior", cap)]
-          : [d.counts.cur[k], d.counts.prior[k]];
-      const row = `<tr><th scope="row">${label}${k === "small" ? ", in ADMw" : ""}</th><td>${cur.toFixed(2)}</td><td>${prior.toFixed(2)}</td><td>${weightText(weights[k])}</td></tr>`;
-      if (k !== "sped" || !d.iep) return row;
-      return `${row}<tr><th scope="row">Special education, before the cap</th><td>${d.iep.cur.child.toFixed(2)}</td><td>${d.iep.prior.child.toFixed(2)}</td><td></td></tr>`;
-    })
-    .join("");
+export const studentsHtml = (d, weights, cap = LAW_CAP) => {
+  const line = (label, cur, prior, weight, total = false) =>
+    `<tr${total ? ' class="calc-total"' : ""}><th scope="row">${label}</th><td>${n2(cur)}</td><td>${n2(prior)}</td><td>${weight}</td></tr>`;
+  const groups = Object.entries(LABELS).map(([k, label]) => {
+    const [cur, prior] =
+      k === "sped" ? [countedSped(d, "cur", cap), countedSped(d, "prior", cap)] : [d.counts.cur[k], d.counts.prior[k]];
+    const row = line(`${label}${k === "small" ? ", in ADMw" : ""}`, cur, prior, weightText(weights[k]));
+    if (k !== "sped" || !d.iep) return row;
+    return `${row}${line("Special education, before the cap", d.iep.cur.child, d.iep.prior.child, "")}`;
+  });
+  const postgrad = d.postgrad.cur || d.postgrad.prior;
+  return [
+    line("Resident students (ADMr)", d.admr.cur, d.admr.prior, "1.00"),
+    ...groups,
+    ...(postgrad
+      ? [line("Post-graduate scholars", d.postgrad.cur, d.postgrad.prior, weightText(POSTGRAD).replace("-", "−"))]
+      : []),
+    line(
+      "ADMw: each count × its weight",
+      admwFromCounts(d, "cur", weights, cap),
+      admwFromCounts(d, "prior", weights, cap),
+      "",
+      true,
+    ),
+  ].join("");
+};
 
 // The cap against current law's: special education students it adds to the 2026-27 count statewide
 /** @param {District[]} districts @param {number} cap */
