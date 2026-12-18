@@ -5,6 +5,8 @@ import { esc } from "../../../assets/html.js";
 import { money, plain, thousands } from "../format.js";
 
 export const DIAGRAMS = new Set(["flow", "steps", "conditions"]); // the rest are charts
+// Half a unit of a figure's last digit ("9.9" -> 0.05): how far a rounded figure can be from the one it rounds
+export const halfUnit = (value) => 0.5 / 10 ** (String(value).split(".")[1] || "").length;
 
 // A row a visual points to: its value (as the row writes it, keeping its precision), unit, kind and citation.
 // A bar may name its own `column` (adr/20261204-1511-per-bar-column.md); otherwise the visual's is used
@@ -53,7 +55,7 @@ export function figure(r, spec = "") {
   const n = Number(r.value);
   const abs =
     mode === "M" ? (Math.abs(n) / 1e6).toFixed(d || 2) : d ? Math.abs(n).toFixed(d) : String(r.value).replace(/^-/, "");
-  const s = `${n < 0 ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
+  const s = `${n < 0 && Number(abs.replace(/,/g, "")) ? "−" : ""}${r.unit?.startsWith("$") || mode === "M" ? "$" : ""}${thousands(abs)}`;
   if (mode === "M" || r.unit === "$M") return `${s} million`;
   if (mode === "#" || !r.unit || r.unit === "$") return s;
   return r.unit === "%" ? `${s}%` : `${s} ${r.unit}`;

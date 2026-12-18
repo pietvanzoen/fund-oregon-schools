@@ -4,8 +4,9 @@
 
 import { esc } from "../../../assets/html.js";
 import { thousands } from "../format.js";
-import { fill, notesBlock, rowOf, vizLinks } from "./rows.js";
+import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
 
+// shortcut: amounts are $M only (another unit stops the build), until a sankey needs another unit
 // $1 billion and up in billions ($9.9 billion), the rest in millions to one decimal at most ($43.6 million)
 // The text version keeps one decimal of millions, as the budget tables print them
 const tableAmount = (n) => `$${thousands(n.toFixed(1))} million`;
@@ -27,7 +28,7 @@ export function sankeyHtml(ctx, v, here) {
     const r = rowOf(ctx, v, l.ref);
     if (r.unit !== "$M")
       throw new Error(`analysis/visuals/${v.id}.json: ${l.ref} is in ${r.unit}, but a sankey draws $M only`);
-    return { ...l, n: Number(r.value), half: 0.5 / 10 ** (String(r.value).split(".")[1] || "").length };
+    return { ...l, n: Number(r.value), half: halfUnit(r.value) };
   });
   const cols = Math.max(...v.nodes.map((x) => x.col)) + 1;
   const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
