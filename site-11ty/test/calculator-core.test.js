@@ -329,17 +329,17 @@ describe("workedExample", () => {
     );
     assert.match(dept("ADMw, 2025-26"), /^8\.50<a [^>]*href="https:\/\/x\.test\/prior\.pdf#page=16"[^>]*>p\.16<\/a>$/);
     assert.match(dept("Extended ADMw"), /^10\.0000<a [^>]*href="https:\/\/x\.test\/est\.pdf#page=13"/);
-    assert.match(dept("General Purpose Grant"), /^\$9,500<a [^>]*#page=13/);
-    assert.match(dept("State School Fund grant"), /^\$6,000<a [^>]*#page=13/);
-    assert.match(dept("Plus its transportation grant"), /^\+ \$500</);
-    assert.match(dept("Less its local revenue"), /^− \$4,000</);
+    assert.match(dept("General Purpose Grant"), /^\$9,500\.00<a [^>]*#page=13/);
+    assert.match(dept("State School Fund grant"), /^\$6,000\.00<a [^>]*#page=13/);
+    assert.match(dept("Plus its transportation grant"), /^\+ \$500\.00</);
+    assert.match(dept("Less its local revenue"), /^− \$4,000\.00</);
     assert.match(dept("Times the funding ratio"), /^× 0\.950000000</);
   });
   it("leaves the department's column empty for what it doesn't print, and has no link without the documents", () => {
     const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
     for (const label of ["Weighted students added, 2026-27", "Weighted students added, 2025-26", "Change"])
       assert.equal(by(withDocs, label).dept, "");
-    assert.equal(by(steps, "General Purpose Grant").dept, "$9,500");
+    assert.equal(by(steps, "General Purpose Grant").dept, "$9,500.00");
   });
   it("signs the weighted students added: a lowered weight shows a minus, none shows 0.0000", () => {
     const lowered = workedExample(
@@ -413,7 +413,7 @@ describe("workedExample", () => {
     );
     assert.ok(html.includes('<td role="cell">× 0.950000000</td><td role="cell">× 0.800000000</td>'));
     assert.ok(html.includes('<span class="calc-hint"><code>sped_counted_cur</code></span>'));
-    assert.ok(html.includes('<td role="cell" class="calc-dept">$6,000<a '));
+    assert.ok(html.includes('<td role="cell" class="calc-dept">$6,000.00<a '));
   });
 });
 

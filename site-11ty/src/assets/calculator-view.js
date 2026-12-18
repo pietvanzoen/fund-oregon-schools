@@ -156,7 +156,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawR
     label: "State School Fund grant",
     law: usd(law.grant),
     value: usd(x.grant),
-    dept: dept("est", usd(d.ssf)),
+    dept: dept("est", cents(d.ssf)),
     total: true,
   };
   if (uncappedGrant(d, x.gpg) < 0) {
@@ -168,7 +168,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawR
     label: "Less its local revenue",
     law: `− ${usd(local)}`,
     value: `− ${usd(local)}`,
-    dept: dept("est", `− ${usd(d.local)}`),
+    dept: dept("est", `− ${cents(d.local)}`),
   };
   if ((d.adj ?? 0) < 0) {
     less.label = "Less its local revenue, before the department's cap";
@@ -230,7 +230,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawR
       label: "General Purpose Grant",
       law: usd(law.gpg),
       value: usd(x.gpg),
-      dept: dept("est", usd(d.gpg)),
+      dept: dept("est", cents(d.gpg)),
       total: true,
     },
     {
@@ -238,7 +238,7 @@ export function workedExample(d, x, ratio, law, lawRatio, docs, deptRatio = lawR
       label: "Plus its transportation grant",
       law: `+ ${usd(d.trans)}`,
       value: `+ ${usd(d.trans)}`,
-      dept: dept("est", `+ ${usd(d.trans)}`),
+      dept: dept("est", `+ ${cents(d.trans)}`),
     },
     less,
     grant,
