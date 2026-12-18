@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:640px){.masthead-row{padding-block:12px 4px;--edge:16px}.mark{width:32px;height:32px}.brand{gap:10px}.brand-name{font-size:20px}.brand-tag{font-size:13px}
   .topnav ul{gap:0 20px;font-size:15px}}
 /* up to 880px, where the full nav no longer fits on one row: with JavaScript it goes behind the Menu button, as a white list under the masthead */
-@media(max-width:880px){
+@media screen and (max-width:880px){
   .js .masthead-row{flex-wrap:wrap;align-items:stretch;padding-block:0;gap:0 8px}
   .js .brand{padding-block:12px;flex:1 1 0}
   .js .menu-button{flex:none}
@@ -61,7 +61,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .js .search-toggle{order:0;flex:none;margin:0 calc(-1 * var(--edge)) 0 0;min-width:52px;border-radius:0;min-height:64px}
   .js .search-toggle[aria-expanded=true]{margin-block:0;min-width:56px}
   .js .topnav{order:4}
-  .js .menu-button{display:flex;align-items:center;gap:4px;margin-right:calc(-1 * var(--edge));padding:0 16px;min-height:64px;border:0;background:transparent;color:#fff;
+  .js .menu-button{display:flex;align-items:center;gap:4px;margin-right:-16px;padding:0 16px;min-height:64px;border:0;background:transparent;color:#fff;
     font:inherit;font-weight:600;font-size:15px;cursor:pointer}
   .js .menu-button .i{width:16px;height:16px;stroke-width:2.5}
   .js .menu-button[aria-expanded=true]{background:#fff;color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue)}
