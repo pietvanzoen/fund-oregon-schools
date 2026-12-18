@@ -18,10 +18,9 @@ owner, so GitHub emails them.
 ## Options weighed
 - **Copy by hand, with a mention (chosen)**: no use of a key the Legislature says isn't for the public, and no
   new code beyond one workflow line. Costs a person a few minutes per hearing (5 to 10 a week during session).
-- **Call `getDetailed` with the player's key**: built and verified on a GitHub runner (Dec 18, 2026, PR #515's first
-  version): it returned the links that had been copied by hand. Dropped by the maintainer the same day: the help
-  desk said the key is for the website's player, and OregonAI's write-up says direct calls go against Invintus's
-  terms (OregonAI/SessionGateway#123).
+- **Call `getDetailed` with the player's key**: considered and not used. The help desk said the key is for the
+  website's player, and OregonAI's write-up says direct calls go against Invintus's terms
+  (OregonAI/SessionGateway#123).
 - **Download through a headless browser on the player page**: same key, same terms question, more requests.
 - **An email or chat message from the Action**: needs a mail or chat secret; GitHub's own mention email does the job.
 
