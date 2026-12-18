@@ -95,7 +95,7 @@ describe("columnsMarkdown", () => {
 
 describe("scaledCountCheck", () => {
   // ADMr x 11%, to hundredths: A cur 1000 -> 110.00, A prior 900 -> 99.00; B cur 333 -> 36.63
-  const d = (name, admr, iep) => ({ name, check: { admr }, iep });
+  const d = (name, admr, iep) => ({ name, admr, iep });
   const A = d("A", { cur: 1000, prior: 900 }, { cur: { child: 120, capped: 110 }, prior: { child: 105, capped: 99 } });
   const B = d("B", { cur: 333, prior: 300 }, { cur: { child: 40, capped: 36 }, prior: { child: 30, capped: 30 } });
   it("counts capped counts (below the child count) and the ones that are 11% of ADMr, naming the rest", () =>

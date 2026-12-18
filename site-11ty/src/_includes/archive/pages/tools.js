@@ -118,13 +118,9 @@ export function formulaModel(tables) {
         cur: { child: n(r, "sped_child_count_2026_27"), capped: n(r, "sped_2026_27") },
         prior: { child: n(r, "sped_child_count_2025_26"), capped: n(r, "sped_2025_26") },
       },
-      admr: n(r, "admr_2026_27"),
+      admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
+      postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
       locale: locale[r.id],
-      // ODE's printed figures only the build checks (formula-check.js); left out of the page, as is transportation
-      check: {
-        admr: { cur: n(r, "admr_2026_27"), prior: n(r, "admr_2025_26") },
-        postgrad: { cur: n(r, "postgrad_2026_27"), prior: n(r, "postgrad_2025_26") },
-      },
     })),
   };
 }
@@ -177,7 +173,7 @@ export function toolPages(ctx, pages) {
   const form = field(FIELDS[0]) + capField + FIELDS.slice(1).map(field).join("") + smallField;
 
   const rows = shown(tableRows, { query: "", key: "name", dir: 1 }).map(rowHtml).join("");
-  const bySize = model.districts.map((d) => sizeOf(d.admr));
+  const bySize = model.districts.map((d) => sizeOf(d.admr.cur));
   const byLocale = model.districts.map((d) => localeOf(d.locale));
   const unplaced = model.districts.filter((_d, i) => !byLocale[i] || !bySize[i]).map((d) => d.name);
   if (unplaced.length) throw new Error(`formula calculator: no size or locale for ${unplaced.join(", ")}`);
@@ -259,7 +255,7 @@ Weights don't change the formula's total, ${usd(model.pot)} (<a href="#the-math"
 
 ### One district, step by step
 
-The tables below show one district's students with extra weight, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
+The tables below show one district's students, the weight each group gets and the ADMw they add up to, then work it through at current law and at the weights above, side by side, and change with them. Pick a district here or by its name in the table above. A hand calculation from these numbers can differ by a dollar, because each amount is rounded.`,
       "tools/formula-calculator",
     ) +
     `<p class="calc-filter"><label for="calc-ex">District</label><select id="calc-ex">${[...model.districts]
@@ -301,7 +297,7 @@ The [method page](${METHOD_URL}) gives [every step as a spreadsheet formula](${M
 `,
       "tools/formula-calculator",
     ) +
-    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "check" || k === "transportation" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
+    `<script type="application/json" id="calc-data">${JSON.stringify(model, (k, v) => (k === "transportation" ? undefined : v)).replace(/</g, "\\u003c")}</script><script type="module" src="/assets/calculator.js"></script>`;
   // the weights again, kept in view in the side column on a wide screen, so they can change while reading the results
   const DOCK = [...FIELDS.map(([k]) => k), "small"];
   const dockField = (k) =>

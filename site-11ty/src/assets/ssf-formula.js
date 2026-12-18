@@ -6,6 +6,9 @@
 // that ODE prints per district; its "students" are those ADMw and its weight at current law is 1
 export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
 
+// Post-graduate scholars' weight (ORS 327.013): ODE's, fixed, so not a box on the page
+export const POSTGRAD = -0.25;
+
 export const sum = (list, value) => list.reduce((total, x, i) => total + value(x, i), 0);
 
 // The amount per weighted student before the teacher experience adjustment (ORS 327.013)
@@ -40,17 +43,12 @@ export const BASE_TARGET = 4500;
  * @property {number} gpg ODE's General Purpose Grant
  * @property {{est: number, cur: number, prior: number}} pages the page each source document prints it on: the
  *   estimates, the 2026-27 ADMw breakout and the 2025-26 one
- * @property {number} admr resident students (ADMr), 2026-27
+ * @property {{cur: number, prior: number}} admr resident students (ADMr), each year
+ * @property {{cur: number, prior: number}} postgrad post-graduate scholars, each year (weighted at POSTGRAD)
  * @property {number} locale NCES locale code
  * @property {{cur: Record<string, number>, prior: Record<string, number>}} counts students per weight, each year
  * @property {{cur: {child: number, capped: number}, prior: {child: number, capped: number}}} [iep] special
  *   education child count before the cap, and ODE's count at 11%
- * @property {Check} [check] ODE's printed figures only the build checks (left out of the page)
- */
-/**
- * @typedef {object} Check
- * @property {{cur: number, prior: number}} admr resident students, each year
- * @property {{cur: number, prior: number}} postgrad post-graduate scholars, each year
  */
 /**
  * One district's result at the weights tried (districtGrant()).

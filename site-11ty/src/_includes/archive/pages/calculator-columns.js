@@ -96,6 +96,8 @@ export const COLUMN_NOTES = {
     ...perYear(CUR, "capped", "Special education students the department counted in {year} at the 11% cap."),
     ...perYear(CUR, "child", "Students in special education in {year}, before the cap."),
     ...Object.assign({}, ...Object.entries(COUNTED).map(([k, text]) => perYear(CUR, `${k}_dept`, text))),
+    ...perYear(CUR, "admr", "Resident students (ADMr) in {year}, the students who live in the district."),
+    ...perYear(CUR, "postgrad", "Post-graduate scholars in {year}, weighted at −0.25."),
     admw_cur_dept: "The department's ADMw for 2026-27.",
     admw_prior_dept: "The department's ADMw for 2025-26.",
     ext_dept: "The department's extended ADMw.",
@@ -110,6 +112,8 @@ export const COLUMN_NOTES = {
     admw_cur_new: "ADMw for 2026-27 at the weights and cap used.",
     admw_prior_new: "ADMw for 2025-26 at the weights and cap used.",
     ext_new: "Extended ADMw at the weights and cap used.",
+    ext_year:
+      'The year whose ADMw extended ADMw uses at the weights and cap used, the larger of admw_cur_new and admw_prior_new: "2026-27" or "2025-26", or "equal" if the two are the same.',
     weighted_at_target: "Extended ADMw times the dollars for each weighted student.",
     ratio: "The funding ratio at the weights and cap used.",
     gpg: "General Purpose Grant at the weights and cap used.",

@@ -51,8 +51,8 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
 export const countWord = (n) => WORDS[n] ?? String(n);
 
 // The capped special education counts that are 11% of ADMr to hundredths, as the readings table says. A capped count is
-// one below the child count; a year's ADMr is d.check.admr. Returns how many there are, how many match and the rest.
-/** @param {{name: string, check: {admr: Record<"cur"|"prior", number>}, iep: Record<"cur"|"prior", {child: number, capped: number}>}[]} districts */
+// one below the child count; a year's ADMr is d.admr. Returns how many there are, how many match and the rest.
+/** @param {{name: string, admr: Record<"cur"|"prior", number>, iep: Record<"cur"|"prior", {child: number, capped: number}>}[]} districts */
 export function scaledCountCheck(districts) {
   const LABEL = { cur: "2026-27", prior: "2025-26" };
   let total = 0;
@@ -62,7 +62,7 @@ export function scaledCountCheck(districts) {
       const { child, capped } = d.iep[y];
       if (capped >= child) continue;
       total++;
-      if (Math.abs(capped - Math.round(d.check.admr[y] * LAW_CAP * 100) / 100) > 1e-9)
+      if (Math.abs(capped - Math.round(d.admr[y] * LAW_CAP * 100) / 100) > 1e-9)
         odd.push({ name: d.name, year: LABEL[y] });
     }
   return { total, matches: total - odd.length, odd };
@@ -157,7 +157,9 @@ The groups in step 2 are the ones the calculator lets you change. The formula co
 
 The small school corrections are a fifth group. The law adds a set number of weighted students for each remote small elementary school and small high school ${f.ORS}, and the department prints each district's amount for both years ${f.B}. The calculation counts the two together at a weight equal to the scale, so 1 is current law.
 
-For each district, the calculation adds each group's change to both years' weighted enrollment as the department printed it, then takes the larger year, as the formula does ${f.ORS} ${f.B}. Charter schools the department lists with a district count with it ${f.B}.
+A year's ADMw is the district's resident students (ADMr) plus each group's students times its weight, with post-graduate scholars at −0.25. Adding them up gives the department's printed ADMw to within about 0.01 in every district ${f.B} ${f.B25}.
+
+For each district, the calculation adds each group's change to both years' ADMw as the department printed it. Extended ADMw takes the larger of the two years' ADMw, as the formula does ${f.ORS} ${f.B}. Charter schools the department lists with a district count with it ${f.B}.
 
 The money the department shares among districts, ${f.pot}, stays the same ${f.E1}. So when weights rise, the funding ratio falls until grants again use up that money ${f.ORS}. The weighted students the department funds outside any district stay at the department's count and get the new ratio too, which is why the district table shows them as one row, Programs outside districts.
 
