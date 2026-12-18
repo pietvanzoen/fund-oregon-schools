@@ -1,0 +1,24 @@
+name: zz-invintus-probe
+# TEMPORARY: discover the Invintus player's API call; removed before the PR.
+on:
+  push:
+    branches: ["claude/project-thread-07nlrm"]
+    paths: [".github/workflows/zz-invintus-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (compatible; oregon-ed-trail-archiver; +https://github.com/pietvanzoen/oregon-ed-trail)'
+          mkdir p && cd p
+          curl -sS -A "$UA" https://player.invintus.com/loader.js -o loader.js; wc -c loader.js
+          head -c 3000 loader.js; echo
+          grep -oE 'https?://[A-Za-z0-9./_-]+' loader.js | sort -u | head -50
+          for u in $(grep -oE 'https?://[A-Za-z0-9./_-]+\.js' loader.js | sort -u | head -10); do
+            echo "=== $u"; curl -sS -A "$UA" "$u" -o x.js; wc -c x.js
+            grep -oE '.{0,150}(getDetailed|apiKey|api_key|wsc-api-key|Authorization|x-api-key).{0,150}' x.js | head -20
+            grep -oE 'https?://[A-Za-z0-9./_-]*invintus[A-Za-z0-9./_-]*' x.js | sort -u | head -20
+          done
+          grep -oE '.{0,150}(getDetailed|apiKey|api_key|wsc-api-key|Authorization|x-api-key).{0,150}' loader.js | head -20
