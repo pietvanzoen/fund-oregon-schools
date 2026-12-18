@@ -40,7 +40,17 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   description) from the descriptions in `calculator-columns.js`
   (`adr/20261218-0650-calculator-column-descriptions-in-the-build.md`).
 
-### Changing the formula calculator
+- Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
+- `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
+- The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.
+- CI also runs Biome on the JS and CSS (`npx biome check --write` fixes most of it locally), html-validate on `_site/`
+  (`npx html-validate _site` after a build) and `node unused-css.js` after a build, which fails on a selector in
+  `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
+  `adr/20261217-1419-css-lint-and-unused-css-check.md`.
+- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
+  `markdown-it`, `pagefind` and `purgecss` (`package.json`).
+
+## Changing the formula calculator
 
 Run `node --test test/calculator-keys.test.js` first; it names every place a weight (a key of `KEYS`) hasn't reached yet.
 There are two kinds of new weight:
@@ -65,13 +75,3 @@ cases together), a row in `analysis/updates.csv` and an ADR if the change rests 
 calculator is built this way, and the checks it runs: `adr/20261209-1246-tools-pages-for-calculators.md`,
 `adr/20261218-0435-type-check-calculator-with-checkjs.md`, `adr/20261218-0636-build-written-files.md`,
 `adr/20261218-0650-calculator-column-descriptions-in-the-build.md` and the method page.
-
-- Topic pages are at `/topics/<slug>/`. The old root URLs (`/<slug>/`) aren't redirected; they get the 404 page, which links to the topic list.
-- `.github/workflows/pages.yml` runs the build on every PR and deploys `_site/` to GitHub Pages from `main`.
-- The design spec is `design/README.md` (direction C, #155); it links to the commit that holds the mockups.
-- CI also runs Biome on the JS and CSS (`npx biome check --write` fixes most of it locally), html-validate on `_site/`
-  (`npx html-validate _site` after a build) and `node unused-css.js` after a build, which fails on a selector in
-  `site.css` that no page or script uses. Why: `adr/20261124-2226-linters-in-ci.md`,
-  `adr/20261217-1419-css-lint-and-unused-css-check.md`.
-- Pinned: `@11ty/eleventy`, `@11ty/gray-matter`, `@biomejs/biome`, `csv-parse`, `html-validate`,
-  `markdown-it`, `pagefind` and `purgecss` (`package.json`).
