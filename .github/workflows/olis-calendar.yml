@@ -1,7 +1,7 @@
 name: olis-calendar
 
 # Weekly: reads the tracked committees' upcoming meetings and agendas from the Legislature's OData API
-# (tools/olis_calendar.py), archives each agenda, and opens or updates one PR that adds or corrects
+# (tools/olis_calendar.py), archives each agenda (or, before it is posted, the meeting record), and opens or updates one PR that adds or corrects
 # analysis/timeline.md's rows. The maintainer reviews and merges it (adr/20261218-1246-olis-calendar-action.md).
 # Runs on GitHub's runners because cloud sandboxes usually can't reach oregonlegislature.gov.
 
@@ -32,10 +32,10 @@ jobs:
           ssh-key: ${{ secrets.FETCH_DEPLOY_KEY }}
       - name: Install pdftotext
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - name: Write the timeline rows and queue the agendas
+      - name: Write the timeline rows and queue the agendas and meeting records
         run: python3 tools/olis_calendar.py
-      # An agenda that fails to download stays queued; check_citations lists it as pending and the PR still opens.
-      - name: Archive the agendas
+      # An agenda or meeting record that fails to download stays queued; check_citations lists it as pending and the PR still opens.
+      - name: Archive the agendas and meeting records
         id: fetch
         continue-on-error: true
         run: python3 tools/fetch_sources.py --only legislature/olis/
@@ -65,7 +65,7 @@ jobs:
           # The branch is the bot's own: each run rebuilds it from main, so an open PR shows this week's rows.
           git push -q --force origin "$BRANCH"
           if [ -z "$n" ]; then
-            body="Weekly rows from the olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
+            body="Weekly rows from the olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda, or to the meeting record and ending \"agenda not posted yet\" (counted as key) until the agenda is posted. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
 
           Check each row's key or minor call against its agenda, edit the branch if needed, and merge before next Monday: the next run rebuilds this branch from main. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
             n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
@@ -74,8 +74,8 @@ jobs:
           fi
           echo "PR #${n}"
           gh workflow run check.yml --ref "$BRANCH"
-      - name: Fail if an agenda didn't download
+      - name: Fail if an agenda or meeting record didn't download
         if: steps.fetch.outcome == 'failure'
         run: |
-          echo "::error::Some agendas failed to download (listed in the Archive step log). They stay queued; the next run retries them."
+          echo "::error::Some agendas or meeting records failed to download (listed in the Archive step log). They stay queued; the next run retries them."
           exit 1

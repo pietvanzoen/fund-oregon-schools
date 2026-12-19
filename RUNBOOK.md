@@ -75,8 +75,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 The `olis-calendar` Action runs Mondays after the weekly refresh (`tools/olis_calendar.py`,
 `adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from that day on
 of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
-the revenue committees' forecast meetings. It archives each meeting's agenda, writes a row per meeting in
-`analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.
+the revenue committees' forecast meetings. It archives each meeting's agenda (or, until the agenda is posted, the
+meeting's record), writes a row per meeting in `analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.
 
 - **Key or minor:** a row ends with `(minor: no K-12 funding item on the agenda)` unless an agenda item's title
   names funding, the formula, the Quality Education Model, reserves, a forecast or the Department of Education, or a
@@ -87,7 +87,9 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
 - **Before the agenda:** a scheduled meeting of the Ways and Means, Education Subcommittee or Education committees
   gets a row as soon as the Legislature lists it, ending `agenda not posted yet` and cited to the meeting's record
   from the API (`legislature/olis/<session>/meeting_<code>_<YYYY-MM-DD-HHMM>.json`). It counts as key until the
-  agenda is posted; then the agenda's row replaces it and is called key or minor as above. In the 2025 session,
+  agenda is posted; then the agenda's row replaces it and is called key or minor as above (your own
+  `(minor: <reason>)` on an early row is kept). An early row whose meeting passed before the next run is settled on
+  that run, up to two weeks back: replaced by the agenda's row, or dropped if the meeting was cancelled. In the 2025 session,
   meetings were posted a median of about five days ahead (`PostedDate`, which may be the latest revision).
 - **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas or
   meeting records) that are dated that day or later, and drops a meeting that was cancelled or moved. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool

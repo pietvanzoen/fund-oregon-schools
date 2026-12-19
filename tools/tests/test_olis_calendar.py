@@ -1,7 +1,7 @@
 import unittest
 
 import helpers  # noqa: F401  (puts tools/ on the import path)
-from olis_calendar import MINOR, ap_time, item_text, meeting_rows, merge, queue_rows
+from olis_calendar import MINOR, NOT_POSTED, ap_time, item_text, meeting_rows, merge, queue_rows
 
 
 def meeting(code, when, status="Scheduled", session="2027R1"):
@@ -245,6 +245,38 @@ class Merge(unittest.TestCase):
         mine = mine[:-1].replace("0800.json] |", "0800.json] [SRC:gov/x.pdf] |")
         out = merge(TIMELINE.replace(old, mine), new, "2027-01-25")
         assert "School funding" not in out
+
+    def test_merge_early_rows_carry_no_key_call(self):
+        # the early row counts as key only until the agenda: a minor agenda makes the row minor
+        early = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+            "| [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+        )
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        new = [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Media {MINOR} | {SED} |"]
+        assert f"Media {MINOR}" in merge(TIMELINE.replace(old, early), new, "2027-01-25")
+        # but the maintainer's own minor reason on an early row stays
+        own = early.replace("yet |", "yet (minor: briefing only) |")
+        out = merge(TIMELINE.replace(old, own), [early], "2027-01-25")
+        assert "agenda not posted yet (minor: briefing only)" in out
+
+    def test_merge_settles_early_rows_whose_date_has_passed(self):
+        # an early row whose meeting passed before the next run is replaced by the agenda's row, or dropped if the
+        # meeting has no agenda or was cancelled; the tool's other past rows stay as they are
+        early = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+            "| [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+        )
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        new = [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Media {MINOR} | {SED} |"]
+        text = TIMELINE.replace(old, early)
+        out = merge(text, new, "2027-02-05", since="2027-01-22")
+        assert f"Media {MINOR}" in out and NOT_POSTED not in out
+        out = merge(text, [], "2027-02-05", since="2027-01-22")
+        assert "| 2027-02-02 |" not in out and "agenda_sed_2027-01-20" in out
+        # a past row of the tool that isn't early is never rewritten, even when the run sees its meeting again
+        past = [f"| 2027-01-20 | Public meeting | Senate Committee on Education meets, 8 a.m.: New | {SED} |"]
+        assert "8 a.m.: Old" in merge(TIMELINE, past, "2027-02-05", since="2027-01-15")
 
     def test_merge_leaves_an_edited_row_alone(self):
         # a tool row the maintainer reworded or cited further is theirs: kept as is, and no second row is added

@@ -4,11 +4,13 @@
     python3 tools/olis_calendar.py [--today YYYY-MM-DD]
 
 Reads the Legislature's OData API for meetings from today on of the committees in COMMITTEES, and the revenue
-committees' forecast meetings (REVENUE), with their agenda items. Queues each scheduled meeting's agenda PDF in
-sources/_queue.csv (the olis-calendar Action then fetches it) and writes a timeline row per meeting, cited to its
-agenda; a meeting with no items yet gets no row. A row is key when an item's title matches KEY_RE (or BUDGET_RE,
+committees' forecast meetings (REVENUE), with their agenda items, and writes a timeline row per meeting, typed
+Public meeting. A meeting of COMMITTEES whose agenda isn't posted yet is listed early, ending NOT_POSTED and cited to
+the meeting's API record; once the agenda is posted its row is cited to the agenda instead. Each cited agenda PDF or
+meeting record is queued in sources/_queue.csv (the olis-calendar Action then fetches it). A row is key when an item's title matches KEY_RE (or BUDGET_RE,
 outside the full Ways and Means committee) or its bill is in analysis/bills.csv; otherwise it ends with MINOR. Rows
-this tool wrote (OWN_RE) dated today or later are replaced, or removed when the meeting is cancelled or gone. The
+this tool wrote (OWN_RE) dated today or later are replaced, or removed when the meeting is cancelled or gone, and so
+are early rows from the LOOKBACK days before today, so one whose meeting passed between runs is settled. The
 maintainer's call stands: a row that was key stays key, one marked minor with another reason keeps it, and a row
 edited out of OWN_RE's form is left alone (no second row for its meeting). Earlier rows and rows written by hand
 aren't touched. Runs weekly in the olis-calendar GitHub Action, which opens a PR (adr/20261218-1246-olis-calendar-
@@ -52,19 +54,17 @@ SKIP_RE = re.compile(
     r"^(invited (speakers|testimony) only|note:|language access|for information about language access)", re.IGNORECASE
 )
 DELETED_RE = re.compile(r"^deleted:", re.IGNORECASE)
-AGENDA_RE = re.compile(r"\[SRC:legislature/olis/\w+/agenda_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.pdf\]")
-# the archived meeting record a row cites before its agenda is posted
-RECORD_RE = re.compile(r"\[SRC:legislature/olis/\w+/meeting_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.json\]")
-# one meeting, whichever of the two a row cites: "<session>/<code>_<when>"
+# a meeting's agenda, or before it is posted the meeting's API record; groups give "<session>/<code>_<when>"
 MEETING_RE = re.compile(
     r"\[SRC:legislature/olis/(\w+)/(?:agenda|meeting)_([a-z]+_\d{4}-\d{2}-\d{2}-\d{4})\.(?:pdf|json)\]"
 )
 NOT_POSTED = "agenda not posted yet"
+LOOKBACK = 14  # days: early rows this recent are settled even if their meeting has passed
 _NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
 TYPE_RE = re.compile(r"(?<=^\| [\d-]{10} \| )[A-Za-z ]+(?= \| )")
 TYPE = "Public meeting"  # the type of every row this tool writes (adr/20261219-0110-timeline-event-types.md)
 # a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas or meeting records
-_CITE = f"(?:{AGENDA_RE.pattern}|{RECORD_RE.pattern})"
+_CITE = MEETING_RE.pattern
 OWN_RE = re.compile(rf"^\| [\d-]+ \| [A-Za-z ]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {_CITE}(?: {_CITE})* \|$")
 CALL_RE = re.compile(r" \(minor: [^()]+\)(?= \| )")
 MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
@@ -83,9 +83,13 @@ def meeting_ids(row):
     return {f"{a}/{b}" for a, b in MEETING_RE.findall(row)}
 
 
-def record_path(m):
+def _stem(m, kind):
     when = m["MeetingDate"][:16].replace("T", "-").replace(":", "")
-    return f"legislature/olis/{m['SessionKey']}/meeting_{m['CommitteeCode'].lower()}_{when}.json"
+    return f"legislature/olis/{m['SessionKey']}/{kind}_{m['CommitteeCode'].lower()}_{when}"
+
+
+def record_path(m):
+    return _stem(m, "meeting") + ".json"
 
 
 def record_url(m):
@@ -95,8 +99,7 @@ def record_url(m):
 
 
 def agenda_path(m):
-    when = m["MeetingDate"][:16].replace("T", "-").replace(":", "")
-    return f"legislature/olis/{m['SessionKey']}/agenda_{m['CommitteeCode'].lower()}_{when}.pdf"
+    return _stem(m, "agenda") + ".pdf"
 
 
 def item_text(it):
@@ -127,32 +130,28 @@ def meeting_rows(meetings, items, bills):
     for it in items:
         by_meeting.setdefault((it["SessionKey"], it["CommitteCode"], it["MeetingDate"][:16]), []).append(it)
     groups = {}  # the revenue committees hear the forecast together: one row per time
+    rows = []
     for m in meetings:
         if m["MeetingStatus"] != "Scheduled":
             continue
         its = by_meeting.get(_key(m), [])
         if not its or not m.get("AgendaUrl"):  # no items or no PDF: the agenda isn't posted yet
-            if (
-                m["CommitteeCode"] in COMMITTEES
-            ):  # a revenue meeting is listed only for a forecast, known from its agenda
+            # a revenue meeting is listed only for a forecast, known from its agenda
+            if m["CommitteeCode"] in COMMITTEES:
                 when = m["MeetingDate"][:16]
                 event = f"{NAMES[m['CommitteeCode']]} meets, {ap_time(when[11:])}: {NOT_POSTED}"
-                groups[_key(m)] = [(m, None, f"| {when[:10]} | {TYPE} | {event} | [SRC:{record_path(m)}] |")]
+                rows.append((when, f"| {when[:10]} | {TYPE} | {event} | [SRC:{record_path(m)}] |"))
             continue
         if m["CommitteeCode"] in REVENUE:
             if not any(FORECAST_RE.search(it.get("Comments") or "") for it in its):
                 continue
-            groups.setdefault(("rev", m["MeetingDate"][:16]), []).append((m, its, None))
+            groups.setdefault(("rev", m["MeetingDate"][:16]), []).append((m, its))
         else:
-            groups[_key(m)] = [(m, its, None)]
-    rows = []
+            groups[_key(m)] = [(m, its)]
     for group in groups.values():
         when = group[0][0]["MeetingDate"][:16]
-        if group[0][1] is None:
-            rows.append((when, group[0][2]))
-            continue
         texts, key = [], False
-        for m, its, _ in group:
+        for m, its in group:
             for it in its:
                 t = item_text(it)
                 if t and t not in texts:
@@ -166,10 +165,10 @@ def meeting_rows(meetings, items, bills):
                         )
                     )
                     key = key or this
-        names = " and ".join(NAMES[m["CommitteeCode"]] for m, _, _ in group)
+        names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
         verb = "meet" if len(group) > 1 else "meets"
         event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'no items listed'}"
-        cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _, _ in group)
+        cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _ in group)
         rows.append((when, f"| {when[:10]} | {TYPE} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
     return [r for _, r in sorted(rows)]
 
@@ -197,12 +196,15 @@ def day(row):
     return row[2:12].split(" ")[0]
 
 
-def merge(timeline, rows, today):
-    """timeline.md with the tool's rows from today on replaced by rows (date order kept; other rows untouched)."""
+def merge(timeline, rows, today, since=None):
+    """timeline.md with the tool's rows from today on, and its early rows from since on, replaced by rows (date order
+    kept; other rows untouched). A row of rows dated before today only replaces an early row of its meeting."""
+    since = since or today
     lines = timeline.split("\n")
     at = [i for i, line in enumerate(lines) if re.match(r"^\| \d{4}-", line)]
     old = [lines[i] for i in at]
-    mine = [r for r in old if day(r) >= today and OWN_RE.match(r)]
+    mine = [r for r in old if OWN_RE.match(r) and (day(r) >= today or (NOT_POSTED in r and day(r) >= since))]
+    settling = {c for r in mine if day(r) < today for c in meeting_ids(r)}
     # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it;
     # a row listed before its agenda carries no call
     calls, kinds = {}, {}
@@ -210,13 +212,14 @@ def merge(timeline, rows, today):
         if TYPE_RE.search(r)[0] != TYPE:  # a type the maintainer set
             kinds.update(dict.fromkeys(meeting_ids(r), TYPE_RE.search(r)[0]))
         call = (CALL_RE.search(r) or [""])[0]
-        if NOT_POSTED not in r and call != " " + MINOR:
+        # an early row's implied key call is no call; a minor reason the maintainer gave it is
+        if call != " " + MINOR and not (NOT_POSTED in r and not call):
             calls.update(dict.fromkeys(meeting_ids(r), call))
     out = [r for r in old if r not in mine]
     # a row the maintainer edited out of the tool's form is theirs: no second row for its meeting
     theirs = {c for r in out if day(r) >= today for c in meeting_ids(r)}
     for r in rows:
-        if theirs & meeting_ids(r):
+        if theirs & meeting_ids(r) or (day(r) < today and not settling & meeting_ids(r)):
             continue
         call = next((calls[c] for c in meeting_ids(r) if c in calls), None)
         if call is not None:
@@ -247,21 +250,24 @@ def main():
     salem = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
     ap.add_argument("--today", default=salem)
     today = ap.parse_args().today
-    since = f"MeetingDate ge datetime'{today}T00:00:00'"
+    since = (datetime.date.fromisoformat(today) - datetime.timedelta(days=LOOKBACK)).isoformat()
+    after = f"MeetingDate ge datetime'{since}T00:00:00'"
     codes = lambda field: " or ".join(f"{field} eq '{c}'" for c in NAMES)
-    meetings = odata("CommitteeMeetings", f"{since} and ({codes('CommitteeCode')})")
-    items = odata("CommitteeAgendaItems", f"{since} and ({codes('CommitteCode')})")  # sic: the API's spelling
+    meetings = odata("CommitteeMeetings", f"{after} and ({codes('CommitteeCode')})")
+    items = odata("CommitteeAgendaItems", f"{after} and ({codes('CommitteCode')})")  # sic: the API's spelling
     with open(BILLS, encoding="utf-8") as f:
         bills = {r["id"] for r in csv.DictReader(f)}
     rows = meeting_rows(meetings, items, bills)
     with open(TIMELINE, encoding="utf-8") as f:
         text = f.read()
+    merged = merge(text, rows, today, since)
     with open(TIMELINE, "w", encoding="utf-8") as f:
-        f.write(merge(text, rows, today))
-    new = queue_rows(meetings, rows, {r["path"].strip() for r in read_queue()})
+        f.write(merged)
+    used = [r for r in rows if r in merged.split("\n")]
+    new = queue_rows(meetings, used, {r["path"].strip() for r in read_queue()})
     with open(QUEUE, "a", encoding="utf-8", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows(new)
-    print(f"{len(meetings)} meetings from {today}: {len(rows)} timeline rows, {len(new)} agendas queued")
+    print(f"{len(meetings)} meetings from {since}: {len(used)} timeline rows, {len(new)} documents queued")
 
 
 if __name__ == "__main__":

@@ -89,6 +89,14 @@ class FetchSources(ArchiveTest):
             assert f.read().startswith(b"%PDF")
         assert not os.path.exists(f"{self.root}/sources/gov/_prior")
 
+    def test_error_page_is_not_saved_as_a_json_record(self):
+        # a meeting record from the Legislature's API is JSON; an HTML error page in its place is a failure
+        self.write("sources/_queue.csv", f"{self.url},legislature/olis/x/meeting_sed_x.json,M,,leg,\n", mode="a")
+        PAGE["body"] = b"<html>Service Unavailable</html>"
+        r = self.run_tool("fetch_sources.py", "--only", "legislature/olis/x")
+        assert r.returncode == 1 and "not a .json file" in r.stderr, (r.stdout, r.stderr)
+        assert not os.path.exists(f"{self.root}/sources/legislature/olis/x/meeting_sed_x.json")
+
 
 if __name__ == "__main__":
     unittest.main()
