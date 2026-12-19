@@ -250,11 +250,11 @@ export function renderEffectsMarkdown(f) {
   const top = f.effects[0];
   return `## Which weights move the most money
 
-Raising a weight adds weighted students, and with the money held fixed the funding ratio falls for every district ${f.ORS}. Part of the money the new weight adds goes back to the same districts through the lower ratio. The rest changes which district gets it. The table raises each weight by 0.1 from current law, one at a time, at the 11% special education cap, from the department's 2026-27 estimate ${f.E1} ${f.B}. On the calculator, "Which weight moves the most money from here?" does the same from the weights and cap you set.
+Raising a weight adds weighted students, and with the money held fixed the funding ratio falls for every district ${f.ORS}. Districts with more than their share of the added weighted students get more, and the rest get less. The table raises each weight by 0.1 from current law, one at a time, at the 11% special education cap, from the department's 2026-27 estimate ${f.E1} ${f.B}. On the calculator, "Which weight moves the most money from here?" does the same from the weights and cap you set.
 
-- **Money added** is what the added weighted students are worth at the funding ratio before the change: their count times each district's target per ADMw times the ratio.
+- **Weighted students added** is the change in the districts' extended ADMw.
 - **Money moved** is what every district that gets more gains, as Money shifted on the calculator.
-- **Share moved** is money moved as a share of money added. A larger or smaller step gives about the same share, and so does a weight for a few students or for many, so it compares the weights. It is high when a group's students are concentrated in a few districts, and low when they are spread across districts in about the same proportion as all weighted students.
+- **Share moved** is money moved as a share of what the added weighted students are worth: their count times each district's target per ADMw times the funding ratio before the change. The rest of that amount goes back to the same districts through the lower ratio. A larger or smaller step gives about the same share, and so does a weight for a few students or for many, so it compares the weights. It is high when a group's students are concentrated in a few districts, and low when they are spread across districts in about the same proportion as all weighted students.
 - **Get more** and **get less** count districts whose grant changes by an amount that rounds to $1 or more.
 
 ${LABELS[top.key]} has the largest share moved, ${pct(top)}. Special education's share is ${pct(f.effects.find((x) => x.key === "sped"))}. Of the ${f.districts} districts, ${f.overCap} have more students in special education than the formula counts at the 11% cap ${f.B}, so most districts' counted share is close to 11%, and a higher weight raises them together.

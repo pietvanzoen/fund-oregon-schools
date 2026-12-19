@@ -150,7 +150,7 @@ export function buildFormulaModel(tables) {
 function renderEffectsPanel(p, model) {
   const effects = computeWeightEffects(model, model.weights);
   return `<details id="calc-effects-box" class="calc-why"><summary>Which weight moves the most money from here?</summary>${p.render(
-    `Each row raises one weight by 0.1 from the weights and cap above, with the others as they are. Money added is what the added weighted students are worth at the funding ratio before the change. Part of it goes back to the same districts through a lower funding ratio; money moved is the part that changes which district gets it, what every district that gets more gains. Share moved compares weights for small and large groups alike: it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
+    `Each row raises one weight by 0.1 from the weights and cap above, with the others as they are. The total stays the same, so the added weighted students lower the funding ratio for every district. Money moved is what every district that gets more gains. Share moved is that money as a share of what the added weighted students are worth at the funding ratio before the change; the rest goes back to the same districts through the lower ratio. It compares weights for small and large groups alike, and it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
     "tools/formula-calculator",
   )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
 }

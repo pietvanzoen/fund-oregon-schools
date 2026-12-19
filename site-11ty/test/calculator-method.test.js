@@ -175,8 +175,8 @@ describe("renderEffectsMarkdown", () => {
     overCap: 152,
     districts: 197,
     effects: [
-      { key: "small", added: 100, moved: 77.7, share: 0.777, up: 2, down: 1 },
-      { key: "sped", added: 100, moved: 5, share: 0.05, up: 1, down: 2 },
+      { key: "small", students: 10, moved: 77.7, share: 0.777, up: 2, down: 1 },
+      { key: "sped", students: 10, moved: 5, share: 0.05, up: 1, down: 2 },
     ],
   });
   it("names the weight with the largest share, rounded to a whole percent", () =>

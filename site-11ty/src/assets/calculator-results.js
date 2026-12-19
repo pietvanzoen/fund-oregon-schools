@@ -280,19 +280,21 @@ export function findNearestDot(dots, x, y, near = 16) {
 }
 
 // Which weight moves the most money: each weight raised by 0.1 from the weights tried, one at a time, at the same cap.
-//   added: the weighted students the step adds in the districts, in dollars at the funding ratio before the step
-//   moved: what every district that gets more gains; share: moved ÷ added, the part that changes which district gets it
+//   students: the weighted students (extended ADMw) the step adds in the districts
+//   moved: what every district that gets more gains
+//   share: moved ÷ what those students are worth at the funding ratio before the step, the part that changes district
 // The share is the same at any small step, so it compares weights for 262 students and for 66,000 alike.
-// Largest share first; a weight no district has students for (added 0) has no share and comes last.
+// Largest share first; a weight no district has students for (students 0) has no share and comes last.
 /** @param {import("./ssf-formula.js").Model} model @param {Record<string, number>} weights @param {number} [cap] */
 export function computeWeightEffects(model, weights, cap = LAW_CAP) {
   const from = computeResults(model, weights, cap);
   const effects = KEYS.map((key) => {
     const r = computeResults(model, { ...weights, [key]: weights[key] + 0.1 }, cap);
     const changes = r.rows.map((x, i) => ({ change: x.grant - from.rows[i].grant }));
-    const added = computeSum(model.districts, (d, i) => d.target * (r.rows[i].admw - from.rows[i].admw)) * from.ratio;
+    const students = computeSum(model.districts, (_d, i) => r.rows[i].admw - from.rows[i].admw);
+    const worth = computeSum(model.districts, (d, i) => d.target * (r.rows[i].admw - from.rows[i].admw)) * from.ratio;
     const moved = computeSum(changes, (x) => Math.max(0, x.change));
-    return { key, added, moved, share: added > 1e-9 ? moved / added : null, ...countMoves(changes) };
+    return { key, students, moved, share: worth > 1e-9 ? moved / worth : null, ...countMoves(changes) };
   });
   return effects.sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 }
