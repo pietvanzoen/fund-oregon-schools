@@ -36,9 +36,9 @@ The State School Fund budget bill goes to the Ways and Means Education Subcommit
 So the 2027 chairs of the two education committees and of that subcommittee matter.
 
 For 2027, Sen. Lew Frederick, D-District 22 (N/NE Portland) [SRC:legislature/members/frederick.html], is to chair the
-Senate Committee on Education again [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; Rep. April Dobson, D-District 39
+Senate Committee on Education again [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]. Rep. April Dobson, D-District 39
 [SRC:legislature/members/dobson.html], and Rep. Emily McIntire, R-District 56 [SRC:legislature/members/mcintire.html],
-would co-chair the House P-12 Education Committee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]; and Sen. Lisa Reynolds, D-District 17 (West Portland & NE
+would co-chair the House P-12 Education Committee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Sen. Lisa Reynolds, D-District 17 (West Portland & NE
 Washington County) [SRC:legislature/members/reynolds.html], and Rep. Sue Rieke Smith, D-District 26
 [SRC:legislature/members/riekesmith.html], would co-chair the Ways and Means Education Subcommittee [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
 Senate President Rob Wagner's appointments, dated Dec. 18, 2026, take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]. Speaker nominee Ben
