@@ -5,7 +5,7 @@
 
 /** @typedef {import("./ssf-formula.js").Row} Row */
 /** @typedef {import("./ssf-formula.js").District} District */
-import { BASE_TARGET, computeSum, countDistrictSped, countSped, LAW_CAP } from "./ssf-formula.js";
+import { BASE_TARGET, computeResults, computeSum, countDistrictSped, countSped, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
 export function getDirection(v) {
@@ -132,10 +132,12 @@ export const SIZE_NAMES = SIZES.map(([, name]) => name);
 export function getSizeGroup(admr) {
   return /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
 }
-export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
 // NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
+const LOCALES = ["City", "Suburb", "Town", "Rural"];
+// shown rural first, so the locale table runs the same way as the size table, small to large
+export const LOCALE_NAMES = [...LOCALES].reverse();
 export function getLocaleName(code) {
-  return LOCALE_NAMES[Math.floor(code / 10) - 1];
+  return LOCALES[Math.floor(code / 10) - 1];
 }
 
 // rows: computeResults()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)
@@ -277,4 +279,24 @@ export function findNearestDot(dots, x, y, near = 16) {
     if (d < Math.max(gap, c.r)) [best, gap] = [i, d];
   }
   return best;
+}
+
+// Which weight moves the most money: each weight raised by 0.1 from the weights tried, one at a time, at the same cap.
+//   students: the weighted students (extended ADMw) the step adds in the districts
+//   moved: what every district that gets more gains
+//   share: moved ÷ what those students are worth at the funding ratio before the step, the part that changes district
+// The share is the same at any small step, so it compares weights for 262 students and for 66,000 alike.
+// Largest share first; a weight no district has students for (students 0) has no share and comes last.
+/** @param {import("./ssf-formula.js").Model} model @param {Record<string, number>} weights @param {number} [cap] */
+export function computeWeightEffects(model, weights, cap = LAW_CAP) {
+  const from = computeResults(model, weights, cap);
+  const effects = KEYS.map((key) => {
+    const r = computeResults(model, { ...weights, [key]: weights[key] + 0.1 }, cap);
+    const changes = r.rows.map((x, i) => ({ change: x.grant - from.rows[i].grant }));
+    const students = computeSum(model.districts, (_d, i) => r.rows[i].admw - from.rows[i].admw);
+    const worth = computeSum(model.districts, (d, i) => d.target * (r.rows[i].admw - from.rows[i].admw)) * from.ratio;
+    const moved = computeSum(changes, (x) => Math.max(0, x.change));
+    return { key, students, moved, share: worth > 1e-9 ? moved / worth : null, ...countMoves(changes) };
+  });
+  return effects.sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 }

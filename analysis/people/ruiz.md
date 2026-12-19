@@ -2,19 +2,23 @@
 title: >
   Rep. Ricki Ruiz on school funding
 description: >
-  Rep. Ricki Ruiz, co-chair of the committee that found 2025-27 school funding met the Quality Education Model
-  once grants outside the school fund were counted.
+  Rep. Ricki Ruiz, the speaker nominee's pick for 2027 Ways and Means co-chair, co-chaired the panel that
+  found 2025-27 funding closed the school funding gap.
 ---
 # Rep. Ricki Ruiz
 
 Official page: <https://www.oregonlegislature.gov/ruiz>
 
-Rep. Ricki Ruiz is a Democrat representing House District 50 (Gresham) [SRC:legislature/members/ruiz.html]. He is
+Rep. Ricki Ruiz is a Democrat representing House District 50 (Gresham) [SRC:legislature/members/ruiz.html]. In 2026 he was
 House co-chair of the Ways and Means Subcommittee on Education, which writes the State School Fund and Department of
-Education budgets [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]. He is also co-chair
-of the Joint Committee on Public Education Appropriation, which reports on whether school funding is sufficient
+Education budgets [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]. He also co-chaired
+the Joint Committee on Public Education Appropriation, which reports on whether school funding is sufficient
 [SRC:legislature/olis/2025I1/310695_jpea.pdf p.2] [SRC:legislature/olis/2025I1/310695_jpea.pdf p.3]. (The joint
-committee's report spells his name "Ricky".) His 2027 committee roles aren't announced yet (as of Nov. 19, 2026).
+committee's report spells his name "Ricky".)
+
+Speaker nominee Ben Bowman's Dec. 18, 2026, assignments take effect once the House elects him speaker
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]. Under them he would be House co-chair of the full Joint Committee on Ways and Means [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. The Senate
+co-chair is Sen. Kate Lieber, D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/members/lieber.html].
 
 ## Role in K-12 budget decisions
 - Presiding co-chair at the subcommittee's March 27, 2025, public hearing on Senate Bill 5516, the 2025-27 State

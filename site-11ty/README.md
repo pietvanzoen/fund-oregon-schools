@@ -31,7 +31,7 @@ in `website/about.md`. Nothing here repeats the research. Why Eleventy: `adr/202
   `src/_includes/formula-check.js` both import, so the build fails if it stops giving back ODE's printed grants, General Purpose Grants, ADMw and transportation
   total, or a model number is missing (`test/formula-check.test.js`; golden cases in `test/golden-cases.test.js`).
   What the page shows comes from `src/assets/calculator-results.js` (input checks, and totals, groups and the chart's
-  layout from `computeResults()`'s results: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
+  layout from `computeResults()`'s results, and `computeWeightEffects()`, each weight raised by 0.1 for the "which weight moves the most money" table on the calculator and the method page: data in, data out) and `src/assets/calculator-view.js` (text and HTML from
   those, and the table's filter, sort and columns); `calculator.js`
   only reads and writes the page. Both modules have `node:test` cases in `test/` (`make test`,
   `adr/20261210-0004-node-tests-for-site-functional-cores.md`). The method page

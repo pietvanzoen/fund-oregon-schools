@@ -14,8 +14,9 @@ Sen. Kate Lieber is a Democrat representing Senate District 14 (Beaverton and So
 that writes the state budget, including the State School Fund
 [SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7]. Senate Democrats chose her again as Ways and
 Means co-chair for the 2027 session on Nov. 13, 2026 [SRC:legislature/press/2026-11-13_senate-dems-2027-leadership.pdf p.1].
-She is the only budget writer already named for a 2027 role (a caucus pick; the formal appointment comes when
-the session organizes).
+Senate President Rob Wagner appointed her Ways and Means co-chair for 2027 on Dec. 18, 2026, effective Jan. 11, 2027
+[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]
+[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4].
 
 ## Role in K-12 budget decisions
 - Co-chaired the 2025-27 budget: the co-chairs' March 2025 framework proposed $11.4 billion for the State School Fund, assuming

@@ -7,6 +7,7 @@ import {
   buildOutsideRow,
   computeCapCost,
   computeOnTopAdded,
+  computeWeightEffects,
   countStudents,
   formatCapValue,
   getLocaleName,
@@ -27,6 +28,7 @@ import {
   renderGroups,
   renderRow,
   renderStudents,
+  renderWeightEffectsTable,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
@@ -47,6 +49,7 @@ import {
   renderChangesList,
   renderCheckedMarkdown,
   renderColumnsMarkdown,
+  renderEffectsMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "./calculator-method.js";
@@ -143,6 +146,15 @@ export function buildFormulaModel(tables) {
   };
 }
 
+// The calculator's closed panel: each weight raised by 0.1 from the reader's weights (calculator.js fills it when open)
+function renderEffectsPanel(p, model) {
+  const effects = computeWeightEffects(model, model.weights);
+  return `<details id="calc-effects-box" class="calc-why"><summary>Which weight moves the most money from here?</summary>${p.render(
+    `Each row of the table below raises one weight by 0.1 from the weights and cap above, with the others as they are. The total stays the same, so the added weighted students lower the funding ratio for every district. Money moved is what every district that gets more gains. Share moved is that money as a share of what the added weighted students are worth at the funding ratio before the change; the rest goes back to the same districts through the lower ratio. It compares weights for small and large groups alike, and it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
+    "tools/formula-calculator",
+  )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
+}
+
 export function buildToolPages(ctx, pages) {
   const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -207,9 +219,9 @@ The results are our own illustrative calculation, not department figures. Studen
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
 - **The 2.0 limit on a student's combined extra weight:** a limit, not a weight. It doesn't count the weights for poverty, foster care and neglected and delinquent children, or for small schools ${ORS}. The department publishes no student-level counts to model it with.`,
       "tools/formula-calculator",
-    )}</details>` +
+    )}</details>${renderEffectsPanel(p, model)}` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>What you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span><span id="calc-chips-hint" class="calc-hint" hidden>Everything else stays at current law.</span></dd></div>` +
+    `<div><dt>What you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span></dd></div>` +
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
@@ -226,10 +238,10 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
       "tools/formula-calculator",
     ) +
     groupTable("calc-by-size", "By size", "Resident students", SIZE_NAMES, bySize) +
-    groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
+    groupTable("calc-by-locale", "By locale type", "Locale type", LOCALE_NAMES, byLocale) +
     p
       .render(
-        `A district's locale comes from the locales of its schools, weighted by enrollment, not from its land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+        `NCES sorts schools into 12 locales, such as large city or rural fringe, in four types: city, suburb, town and rural [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. A district gets the locale of the schools that enroll a majority of its students, not of where the district sits. If no single locale has a majority but one type does, such as rural, the district gets that type's locale with the most students, such as rural fringe. Otherwise it gets the locale with the largest share of its schools, weighted by enrollment [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. This table groups districts by locale type. A large district can span several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +
@@ -413,6 +425,8 @@ ${renderStepsMarkdown(f)}
 ## Our readings
 
 ${renderReadingsMarkdown(f)}
+
+${renderEffectsMarkdown({ ...f, overCap, effects: computeWeightEffects(model, model.weights) })}
 
 ## How the calculation was checked
 
