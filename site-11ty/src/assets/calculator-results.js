@@ -132,10 +132,12 @@ export const SIZE_NAMES = SIZES.map(([, name]) => name);
 export function getSizeGroup(admr) {
   return /** @type {[number, string]} */ (SIZES.find(([max]) => admr < max))[1];
 }
-export const LOCALE_NAMES = ["City", "Suburb", "Town", "Rural"];
 // NCES locale codes: 11-13 city, 21-23 suburb, 31-33 town, 41-43 rural
+const LOCALES = ["City", "Suburb", "Town", "Rural"];
+// shown rural first, so the locale table runs the same way as the size table, small to large
+export const LOCALE_NAMES = [...LOCALES].reverse();
 export function getLocaleName(code) {
-  return LOCALE_NAMES[Math.floor(code / 10) - 1];
+  return LOCALES[Math.floor(code / 10) - 1];
 }
 
 // rows: computeResults()'s rows; groupOf: each row's group name; names: the groups in order (empty ones are left out)

@@ -140,7 +140,6 @@ function update(shout = false) {
   $("calc-hold").textContent = formatUsd(s.loss);
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;
-  $("calc-chips-hint").hidden = !(s.up + s.down);
   last = { r, s, weights, cap };
   drawChart();
   // one spoken summary, once typing pauses, in place of three bare live numbers

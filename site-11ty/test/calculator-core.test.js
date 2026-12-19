@@ -15,6 +15,7 @@ import {
   getDirection,
   getLocaleName,
   getSizeGroup,
+  LOCALE_NAMES,
   OUTSIDE_ID,
   readCap,
   readWeights,
@@ -73,6 +74,8 @@ describe("getSizeGroup and getLocaleName", () => {
     assert.equal(getSizeGroup(19999), "5,000 to 19,999");
     assert.equal(getSizeGroup(20000), "20,000 or more");
   });
+  it("lists the locales from rural to city, as the size table goes from small to large", () =>
+    assert.deepEqual(LOCALE_NAMES, ["Rural", "Town", "Suburb", "City"]));
   it("names the NCES locale's basic type", () => {
     assert.deepEqual([11, 13, 21, 23, 31, 33, 41, 43].map(getLocaleName), [
       "City",

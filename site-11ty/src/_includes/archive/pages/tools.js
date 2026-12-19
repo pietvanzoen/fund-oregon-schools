@@ -209,7 +209,7 @@ The results are our own illustrative calculation, not department figures. Studen
       "tools/formula-calculator",
     )}</details>` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
-    `<div><dt>What you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span><span id="calc-chips-hint" class="calc-hint" hidden>Everything else stays at current law.</span></dd></div>` +
+    `<div><dt>What you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span></dd></div>` +
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
     `<div><dt>${renderIcon("down", "i calc-i-down")}Cost to hold every district harmless</dt><dd><span id="calc-hold">$0</span><span class="calc-hint">What the state would add, on top of the formula, so no district gets less than the department's estimate.</span></dd></div>` +
     `<div><dt>Districts</dt><dd><span id="calc-counts">0 more, 0 less</span><span class="calc-hint"><span id="calc-none">${base.rows.length}</span> with no change.</span></dd></div></dl><p id="calc-say" class="vh" aria-live="polite"></p>` +
@@ -229,7 +229,7 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
     groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
     p
       .render(
-        `A district's locale comes from the locales of its schools, weighted by enrollment, not from its land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+        `A district's locale is where most of its students go to school: the type of the schools that hold a majority of its students, or the largest share when no type has a majority. It doesn't come from the district's land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +
