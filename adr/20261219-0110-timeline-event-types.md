@@ -9,9 +9,12 @@ where school funding comes up. The maintainer picked the types on Dec 18, 2026 (
 for schools, Who said what, Districts and Key dates, with "Districts" rather than one type for a single district.
 On Dec 18 (PR #526) the maintainer asked for meetings to be listed before their agenda is posted, and chose to
 rename Public hearing to Public meeting: whether a meeting takes testimony is only known from its agenda, and many
-are informational briefings.
+are informational briefings. Later that day the maintainer split Who said what into Statements (positions) and
+Leadership (changes in who holds a state or legislative role), and asked for a test to pick a row's type.
 
 ## Decision
+- Seven types, picked by an ordered test (`.claude/rules/analysis.md`): Public meeting, Money, Rules for schools,
+  Districts, Leadership, Statements, Key dates; the first that fits wins.
 - A Type column in `analysis/timeline.md`, between Date and Event. `tools/common.py` (`TIMELINE_TYPES`) holds the
   list; `check_citations.py` rejects a row whose type isn't on it.
 - `tools/olis_calendar.py` types every row it writes Public meeting; a type the maintainer sets on one is kept. A
@@ -31,7 +34,9 @@ are informational briefings.
 
 ## Options weighed
 - **Types for parents (chosen):** each answers a parent's question (did the money change, can I testify, what
-  changes at school, who said what, what are districts doing, when is it).
+  changes at school, who said what, who decides now, what are districts doing, when is it).
+- **One "Who said what" type (the first version):** mixed positions with changes of role, so the label said little;
+  "Announcements" for the role changes was weighed and dropped, since budgets and orders are announced too.
 - **Types by institution** (Legislature, Governor, State Board, report): sorts by who acted, which answers neither
   question.
 - **Type as its own site column:** clearer on a wide screen, but squeezes the event text on a phone.

@@ -174,14 +174,20 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
   the topic pages that explain it, `;`-separated, main one first, shown under Read more on its page)
 - `analysis/START.md` (home page), `analysis/timeline.md` (one table in date order; a row whose event ends with
   `(minor: <reason>)` (no parentheses in the reason) is minor, the rest are key: `adr/20261218-1246-olis-calendar-action.md`.
-  Each row has one Type (`adr/20261219-0110-timeline-event-types.md`): **Money** (an amount for schools changed or
-  could: budgets, budget bills, forecasts, rates, the district estimate), **Public meeting** (a legislative committee meeting anyone can
-  attend or watch, from when it's scheduled; the agenda says whether it takes testimony; other public bodies'
-  meetings, such as the Quality Education Commission's, are Key dates), **Rules for schools** (what changes inside schools: accountability, orders, State Board
-  rules), **Who said what** (statements, platforms, leadership picks), **Districts** (what a district does or asks),
-  **Key dates** (session dates, reports released, informational meetings). When two fit, the one that answers what a
-  parent can do or what changes first: Public meeting, then Money, then Rules for schools, then the rest. Statements
-  about a forecast are Who said what)
+  Each row has one Type (`adr/20261219-0110-timeline-event-types.md`). Ask in this order and take the first yes:
+  1. **Public meeting:** a legislative committee meeting on a set date, from when it's scheduled (the agenda says
+     whether it takes testimony; other public bodies' meetings, such as the Quality Education Commission's, are Key dates)?
+  2. **Money:** an amount for schools set, passed, proposed by the governor or forecast (budgets, budget bills,
+     forecasts, pension rates, the district estimate)?
+  3. **Rules for schools:** a law, executive order or State Board rule that changes what schools must do?
+  4. **Districts:** a school district acting or asking (its board, superintendent, a request to the state; a district
+     leader's change of role too)?
+  5. **Leadership:** someone takes, loses or leaves a state or legislative role that decides school money (election,
+     primary, appointment, nomination, committee assignments, resignation)?
+  6. **Statements:** an official says something without deciding it (a quote, platform, reaction to a forecast, a
+     proposal that isn't a bill yet)?
+  7. **Key dates:** anything else on a fixed date (session dates, deadlines, reports released, informational meetings).
+  A request for money that changes nothing yet is not Money: a district's ask is Districts, a legislator's idea is Statements)
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes
   last, the overview the latest three that aren't `site`). A PR that changes reader-facing files must add a row with its number (CI checks;

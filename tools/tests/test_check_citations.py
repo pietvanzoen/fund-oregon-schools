@@ -350,7 +350,7 @@ class CheckCitations(ArchiveTest):
             ok
             + "| 2027-02-01 | Public meeting | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
             + "| 2027-03 | Money | Month-only row | [SRC:gov/test_page.html] |\n"
-            + "| 2027-03-02 | Who said what | C | [SRC:gov/test_page.html] |\n",
+            + "| 2027-03-02 | Statements | C | [SRC:gov/test_page.html] |\n",
         )
         r = self.run_tool("check_citations.py")
         assert r.returncode == 0, r.stdout
