@@ -1,10 +1,10 @@
 // The page builders (src/_includes/archive/pages/): the logic in them, on small fixtures. Not whole-page snapshots.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { glossaryPages } from "../src/_includes/archive/pages/glossary.js";
+import { buildGlossaryPages } from "../src/_includes/archive/pages/glossary.js";
 import { buildHome } from "../src/_includes/archive/pages/home.js";
-import { listPages, timelineMd } from "../src/_includes/archive/pages/lists.js";
-import { peoplePages } from "../src/_includes/archive/pages/people.js";
+import { buildListPages, renderTimelineMarkdown } from "../src/_includes/archive/pages/lists.js";
+import { buildPeoplePages } from "../src/_includes/archive/pages/people.js";
 
 const base = {
   srcInfo: {},
@@ -42,7 +42,7 @@ describe("glossary", () => {
   const term = (t) => ({ term: t, kind: "term", definition: "A fund.", source: "", tooltip: "A fund." });
   const one = (g, ctx = {}) => {
     const pages = [];
-    glossaryPages(
+    buildGlossaryPages(
       { ...base, ...ctx, glossaryAll: [{ source: "", tooltip: "", full_name: "", topics: "", ...g }] },
       pages,
     );
@@ -126,7 +126,7 @@ describe("glossary", () => {
     assert.throws(() => one({ ...qem, definition: "D.", topics: "nope" }, topicCtx), /QEM: topic nope/));
   it("throws when two terms make one page", () =>
     assert.throws(
-      () => glossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),
+      () => buildGlossaryPages({ ...base, glossaryAll: [term("State School Fund"), term("State school fund")] }, []),
       /two terms make the page \/glossary\/state-school-fund\//,
     ));
 });
@@ -159,7 +159,7 @@ describe("people", () => {
     },
   };
   const pages = [];
-  peoplePages(ctx, pages);
+  buildPeoplePages(ctx, pages);
   const p = pages.find((x) => x.id === "person:jo");
   it("boxes a person with no profile and marks the page a stub", () => {
     assert.ok(p.stub);
@@ -230,7 +230,7 @@ describe("people's stances and proposals", () => {
     ],
   };
   const pages = [];
-  peoplePages(ctx, pages);
+  buildPeoplePages(ctx, pages);
   const body = (id) => pages.find((x) => x.id === `person:${id}`).body;
   it("lists a person's own stances with the topic pages of the mechanisms they bear on", () => {
     assert.ok(body("jo").includes("Jo&#39;s stance") || body("jo").includes("Jo's stance"));
@@ -246,7 +246,7 @@ describe("people's stances and proposals", () => {
 
 describe("retired pages", () => {
   const pages = [];
-  listPages(base, pages);
+  buildListPages(base, pages);
   for (const id of ["decisions", "questions", "promises"])
     it(`/${id}/ is a noindex stub that says where its content went`, () => {
       const p = pages.find((x) => x.id === id);
@@ -261,7 +261,7 @@ describe("retired pages", () => {
 describe("timeline", () => {
   it("keeps the end month of a range across months", () => {
     const pages = [];
-    listPages(
+    buildListPages(
       { ...base, timeline: "| Date | Event | Source |\n|---|---|---|\n| 2027-01-30 to 02-02 | Session | note |" },
       pages,
     );
@@ -281,7 +281,7 @@ describe("What's new", () => {
   };
   it("lists newest first, and the later row first on one date", () => {
     const pages = [];
-    listPages(ctx, pages);
+    buildListPages(ctx, pages);
     const html = pages.find((x) => x.id === "updates").body;
     const at = ["Newest", "Same day later row", "Same day first row", "Oldest"].map((t) => html.indexOf(t));
     assert.ok(at[0] > 0 && at.every((n, i) => i === 0 || n > at[i - 1]), at.join());
@@ -366,14 +366,14 @@ describe("home", () => {
   });
 });
 
-describe("timelineMd", () => {
+describe("renderTimelineMarkdown", () => {
   const head = "| Date | Event | Source |\n|---|---|---|\n";
   const text = `# T\n\n${head}| 2026-08 | A | s |\n| 2026-11-16 | B | s |\n| 2026-12-01 to 12-05 | C | s |\n\nEnd\n`;
   it("splits rows at today, puts past rows newest first and writes AP dates", () =>
     assert.equal(
-      timelineMd(text, "2026-12-01"),
+      renderTimelineMarkdown(text, "2026-12-01"),
       `# T\n\n## Coming up\n\n${head}| Dec. 1-5, 2026 | C | s |\n\n## What's happened\n\n${head}| Nov. 16, 2026 | B | s |\n| August 2026 | A | s |\n\nEnd\n`,
     ));
   it("leaves out Coming up when nothing is ahead", () =>
-    assert.ok(!timelineMd(text, "2027-01-01").includes("Coming up")));
+    assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
 });

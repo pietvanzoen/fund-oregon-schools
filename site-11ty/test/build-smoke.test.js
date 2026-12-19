@@ -3,12 +3,14 @@
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { parse } from "csv-parse/sync";
-import { BUILDERS, build, context } from "../src/_includes/archive/build.js";
+import { BUILDERS, build, buildContext } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
-import { visualHtml } from "../src/_includes/archive/visuals/index.js";
+import { buildGuidePages } from "../src/_includes/archive/pages/guides.js";
+import { buildTopicPages } from "../src/_includes/archive/pages/topics.js";
+import { renderVisual } from "../src/_includes/archive/visuals/index.js";
 
 const archive = load();
-const ctx = context(archive);
+const ctx = buildContext(archive);
 
 const fails = (items, run) =>
   items.flatMap((x) => {
@@ -21,12 +23,20 @@ const fails = (items, run) =>
   });
 
 // Builders that make one page per file run one file at a time; the rest run once each
-const EACH = { topicPages: "topicFiles", guidePages: "guideFiles" };
+// keyed by the function itself, so a rename can't quietly turn the per-file runs off
+const EACH = new Map([
+  [buildTopicPages, "topicFiles"],
+  [buildGuidePages, "guideFiles"],
+]);
+assert.ok(
+  [...EACH.keys()].every((b) => BUILDERS.includes(b)),
+  "EACH names builders that aren't in BUILDERS",
+);
 const runs = BUILDERS.flatMap((b) =>
-  EACH[b.name]
-    ? ctx[EACH[b.name]].map((f) => ({
+  EACH.has(b)
+    ? ctx[EACH.get(b)].map((f) => ({
         name: `${b.name} ${f}`,
-        run: (pages) => b({ ...ctx, [EACH[b.name]]: [f] }, pages),
+        run: (pages) => b({ ...ctx, [EACH.get(b)]: [f] }, pages),
       }))
     : [{ name: b.name, run: (pages) => b(ctx, pages) }],
 );
@@ -39,7 +49,7 @@ it("runs every page builder", () => {
 
 it("draws every visual, on its own page and embedded", () => {
   assert.deepEqual(
-    fails(Object.keys(ctx.visuals), (id) => visualHtml(ctx, id, true) + visualHtml(ctx, id, false)),
+    fails(Object.keys(ctx.visuals), (id) => renderVisual(ctx, id, true) + renderVisual(ctx, id, false)),
     [],
   );
 });

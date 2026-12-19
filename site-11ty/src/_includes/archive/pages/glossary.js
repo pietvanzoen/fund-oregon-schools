@@ -1,27 +1,31 @@
 // pattern: functional core
 // The glossary: a page for each term and the list of them.
 
-import { esc } from "../../../assets/html.js";
-import { icon } from "../../icons.js";
-import { termTitle } from "../entities.js";
-import { clip, plain, reEscape, termSlug } from "../format.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { renderIcon } from "../../icons.js";
+import { formatTermTitle } from "../entities.js";
+import { escapeRegex, toPlainText, toTermSlug, truncate } from "../format.js";
 import { Page } from "../page.js";
 
 // "QEM: the state's estimate" or "Quality Education Model: …" without the name the title already shows
-const stripName = (g, t) =>
-  t.replace(new RegExp(`^(${reEscape(g.term)}:\\s*)?(${reEscape(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i"), "");
+function stripTermName(g, t) {
+  return t.replace(
+    new RegExp(`^(${escapeRegex(g.term)}:\\s*)?(${escapeRegex(g.full_name || g.term)}(\\s*[:,]\\s*|$))?`, "i"),
+    "",
+  );
+}
 // Sentence ends, but not after an abbreviation such as Aug. or e.g.
 const SENTENCE = /(?<!\b(?:e\.g|i\.e|Jan|Feb|Aug|Sept|Oct|Nov|Dec|Gov|Sen|Rep|No|St|[A-Z]))\.\s+(?=[A-Z])/;
 
 // The search snippet (STYLE.md): "<name>: " then the tooltip, else the definition's whole first sentences, 160
 // characters in all (a first sentence too long for that is cut at a word). An acronym's name is "Full name (ACRONYM)",
 // the words people search for.
-function describe(g) {
+function formatDescription(g) {
   const name = g.kind === "acronym" && g.full_name ? `${g.full_name} (${g.term})` : g.term;
   const head = name[0].toUpperCase() + name.slice(1);
   const room = 160 - head.length - 2;
-  const def = plain(g.definition).replace(/\s+/g, " ").trim();
-  let text = clip(stripName(g, g.tooltip || ""), room);
+  const def = toPlainText(g.definition).replace(/\s+/g, " ").trim();
+  let text = truncate(stripTermName(g, g.tooltip || ""), room);
   if (!text) {
     const parts = [];
     let rest = def;
@@ -32,7 +36,7 @@ function describe(g) {
       if (!m) break;
       rest = rest.slice(m.index + m[0].length);
     }
-    text = parts.join(" ") || clip(def, room);
+    text = parts.join(" ") || truncate(def, room);
   }
   // a common word after the colon goes lowercase; a name ("State School Fund", "Oregon's") keeps its capital
   if (/^[A-Z][a-z]* [a-z]/.test(text) && !text.startsWith("Oregon")) text = text[0].toLowerCase() + text.slice(1);
@@ -54,33 +58,34 @@ function readMore(entities, g) {
   const guide = (guides.find(([, e]) => ids[0] && (e.topics || []).includes(ids[0])) || guides[0])?.[1];
   if (!topics.length && !guide) return "";
   const [main, ...more] = topics;
-  const li = (e) => `<li><a class="with-i" href="${e.url}">${icon("topic")}<span>${esc(e.title)}</span></a></li>`;
+  const li = (e) =>
+    `<li><a class="with-i" href="${e.url}">${renderIcon("topic")}<span>${escapeHtml(e.title)}</span></a></li>`;
   return (
     `<section class="box readmore" aria-labelledby="read-more"><h2 id="read-more">Read more</h2>` +
     (main
-      ? `<p class="rm-main"><a href="${main.url}">${esc(main.title)}</a>${main.description ? `<br><span class="rm-d">${esc(main.description)}</span>` : ""}</p>`
+      ? `<p class="rm-main"><a href="${main.url}">${escapeHtml(main.title)}</a>${main.description ? `<br><span class="rm-d">${escapeHtml(main.description)}</span>` : ""}</p>`
       : "") +
     (more.length ? `<h3 class="rm-k">Also explained in</h3><ul class="side-list">${more.map(li).join("")}</ul>` : "") +
     (guide
-      ? `<p class="rm-g">New to Oregon school funding? Start with the guide <a href="${guide.url}">${esc(guide.title)}</a>.</p>`
+      ? `<p class="rm-g">New to Oregon school funding? Start with the guide <a href="${guide.url}">${escapeHtml(guide.title)}</a>.</p>`
       : "") +
     `</section>`
   );
 }
 
-export function glossaryPages(ctx, pages) {
+export function buildGlossaryPages(ctx, pages) {
   const { glossaryAll } = ctx;
   // Glossary: one page per row of glossary.csv (search returns terms), and a list of them all
   const slugs = new Set();
   for (const g of glossaryAll) {
-    const slug = termSlug(g.term);
+    const slug = toTermSlug(g.term);
     if (slugs.has(slug)) throw new Error(`glossary.csv: two terms make the page /glossary/${slug}/`);
     slugs.add(slug);
-    const p = new Page(ctx, `glossary:${slug}`, `/glossary/${slug}/`, termTitle(g));
+    const p = new Page(ctx, `glossary:${slug}`, `/glossary/${slug}/`, formatTermTitle(g));
     p.term = g;
-    p.body = p.render(`# ${termTitle(g)}\n\n${g.definition} ${g.source}`, "glossary.csv");
-    p.line = g.tooltip || clip(plain(g.definition), 160);
-    p.description = describe(g);
+    p.body = p.render(`# ${formatTermTitle(g)}\n\n${g.definition} ${g.source}`, "glossary.csv");
+    p.line = g.tooltip || truncate(toPlainText(g.definition), 160);
+    p.description = formatDescription(g);
     p.body += readMore(ctx.entities, g);
     p.sourceFile = "analysis/glossary.csv";
     pages.push(p);
@@ -93,26 +98,26 @@ export function glossaryPages(ctx, pages) {
       (g) => (/[A-Z]/i.test(g.term[0]) ? g.term[0].toUpperCase() : "#"),
     );
     const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-    const id = (l) => (l === "#" ? "letter-num" : `letter-${l.toLowerCase()}`);
+    const id = (letter) => (letter === "#" ? "letter-num" : `letter-${letter.toLowerCase()}`);
     glossaryPage.body =
       `<p>${glossaryAll.length} terms and abbreviations. Pick a letter to jump to it.</p>` +
       `<nav class="az" aria-label="Glossary by letter"><ul>${letters
-        .map((l) =>
-          byLetter[l]
-            ? `<li><a href="#${id(l)}">${l === "#" ? '#<span class="vh"> Numbers</span>' : l}</a></li>`
-            : `<li aria-hidden="true"><span>${l}</span></li>`,
+        .map((letter) =>
+          byLetter[letter]
+            ? `<li><a href="#${id(letter)}">${letter === "#" ? '#<span class="vh"> Numbers</span>' : letter}</a></li>`
+            : `<li aria-hidden="true"><span>${letter}</span></li>`,
         )
         .join("")}</ul></nav>` +
       letters
-        .filter((l) => byLetter[l])
+        .filter((letter) => byLetter[letter])
         .map(
-          (l) =>
-            `<section class="box letter" aria-labelledby="${id(l)}"><h2 id="${id(l)}">${l === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : l}</h2><ul class="glossary-list">${byLetter[
-              l
+          (letter) =>
+            `<section class="box letter" aria-labelledby="${id(letter)}"><h2 id="${id(letter)}">${letter === "#" ? '<span aria-hidden="true">#</span><span class="vh">Numbers</span>' : letter}</h2><ul class="glossary-list">${byLetter[
+              letter
             ]
               .map(
                 (g) =>
-                  `<li><a href="/glossary/${termSlug(g.term)}/">${esc(termTitle(g))}</a><p>${esc(g.tooltip)}</p></li>`,
+                  `<li><a href="/glossary/${toTermSlug(g.term)}/">${escapeHtml(formatTermTitle(g))}</a><p>${escapeHtml(g.tooltip)}</p></li>`,
               )
               .join("")}</ul><p class="to-top"><a href="#content">Back to top</a></p></section>`,
         )

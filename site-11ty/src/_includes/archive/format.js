@@ -4,10 +4,12 @@
 // A citation tag, [SRC:...] and the like. Global: use it with replace, match or matchAll, which reset it
 export const TAG_RE = /\[(?:SRC|VID|NEWS|PPSARCH|DER):[^\]]+\]/g;
 // Text to match literally inside a RegExp
-export const reEscape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export function escapeRegex(t) {
+  return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
-export const plain = (s) =>
-  s
+export function toPlainText(s) {
+  return s
     .replace(TAG_RE, "")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -15,6 +17,7 @@ export const plain = (s) =>
     .replace(/\s+/g, " ")
     .replace(/ ([.,;)])/g, "$1")
     .trim();
+}
 
 export const AP_MONTH = [
   "Jan.",
@@ -47,20 +50,20 @@ const MONTH = [
 ];
 // `end` is the last day ("04") or, for a range that may cross months, its month and day ("09-02"); an end month
 // before the start month is in the next year
-export const apDate = (iso, end) => {
+export function formatApDate(iso, end) {
   const [y, m, d] = iso.split("-").map(Number);
   const [em, ed] = end?.includes("-") ? end.split("-").map(Number) : [m, Number(end)];
   if (!end) return `${AP_MONTH[m - 1]} ${d}, ${y}`;
   if (em < m) return `${AP_MONTH[m - 1]} ${d}, ${y}-${AP_MONTH[em - 1]} ${ed}, ${y + 1}`;
   return `${AP_MONTH[m - 1]} ${d}-${em === m ? "" : `${AP_MONTH[em - 1]} `}${ed}, ${y}`;
-};
-export const apMonth = (iso) => {
+}
+export function formatApMonth(iso) {
   const [y, m] = iso.split("-").map(Number);
   return `${MONTH[m - 1]} ${y}`;
-};
+}
 // Python-Markdown's toc slugify: drop tags and punctuation, spaces to hyphens
-export const slug = (h) =>
-  h
+export function toSlug(h) {
+  return h
     .replace(/<[^>]+>/g, "")
     .replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c))
     .replace(/&\w+;/g, "")
@@ -70,39 +73,53 @@ export const slug = (h) =>
     .trim()
     .toLowerCase()
     .replace(/[-\s]+/g, "-");
-export const clip = (s, n = 220) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`);
+}
+export function truncate(s, n = 220) {
+  return s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`;
+}
 
-export const termSlug = (t) =>
-  t
+export function toTermSlug(t) {
+  return t
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
 
-export const thousands = (s) => s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
-// A negative figure takes a minus sign before the $ (−$2.5 million), as figure() writes it
-const minus = (s) => s.replace(/^(\$?)-/, "\u2212$1");
+export function formatThousands(s) {
+  return s.replace(/^(-?\d+)/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+}
+// A negative figure takes a minus sign before the $ (−$2.5 million), as formatFigure() writes it
+function formatMinus(s) {
+  return s.replace(/^(\$?)-/, "\u2212$1");
+}
 // One money formatter, so every chart writes money the same way. Styles: exact ($1,234.5 million), bar ($184.9 million
 // for whole dollars), step ($185 million), node ($9.9 billion) and table ($43.6 million).
 // shortcut: node and table take $M only (the sankey checks its rows), until another chart uses them
 export function formatAmount(value, unit, style = "exact") {
   const n = Number(value);
   if (style === "node")
-    return n >= 999.95 ? `$${(n / 1000).toFixed(1)} billion` : `$${thousands(String(Number(n.toFixed(1))))} million`;
-  if (style === "table") return `$${thousands(n.toFixed(1))} million`;
+    return n >= 999.95
+      ? `$${(n / 1000).toFixed(1)} billion`
+      : `$${formatThousands(String(Number(n.toFixed(1))))} million`;
+  if (style === "table") return `$${formatThousands(n.toFixed(1))} million`;
   if ((style === "bar" || style === "step") && unit === "$" && Math.abs(n) >= 1e6)
-    return minus(`$${thousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
-  if (unit === "%") return minus(`${value}%`);
-  return minus(`$${thousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`);
+    return formatMinus(`$${formatThousands((n / 1e6).toFixed(style === "step" ? 0 : 1))} million`);
+  if (unit === "%") return formatMinus(`${value}%`);
+  return formatMinus(
+    `$${formatThousands(String(value))}${{ $M: " million", $B: " billion", $: "" }[unit] ?? ` ${unit}`}`,
+  );
 }
-export const money = (r) => formatAmount(r.value, r.unit);
+export function formatMoney(r) {
+  return formatAmount(r.value, r.unit);
+}
 // A row's value with thousands separators and the row's own decimals, for tables that name the unit once
-export const plainNum = (value) => {
+export function formatPlainNumber(value) {
   const d = (String(value).split(".")[1] || "").length;
   return Number(value).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-};
+}
 // A chart's value axis from 0: a step of 1, 2 or 5 times a power of ten, at most `lines` steps, ending on a step.
 // shortcut: bars and lines start at 0 and a negative value stops the build, until a chart needs values below 0
-export function niceScale(values, lines, file) {
+export function computeNiceScale(values, lines, file) {
   const bad = values.find((x) => x < 0);
   if (bad !== undefined) throw new Error(`${file}: ${bad} is below 0, and the chart starts at 0`);
   const max = Math.max(...values);
@@ -113,4 +130,6 @@ export function niceScale(values, lines, file) {
   return { step, top: Number((Math.ceil(max / step) * step).toPrecision(12)) };
 }
 // Today's date where the Legislature sits, so a build after 4 p.m. Pacific doesn't move an event to "past" a day early
-export const todayIn = (now) => now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+export function toLocalDate(now) {
+  return now.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+}

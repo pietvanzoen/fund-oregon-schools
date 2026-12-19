@@ -4,24 +4,27 @@ import path from "node:path";
 import * as pagefind from "pagefind";
 import { CONTACT } from "./src/_includes/site.js";
 import {
-  brokenAnchors,
-  brokenLinks,
   encodeContact,
-  metaProblems,
+  findBrokenAnchors,
+  findBrokenLinks,
+  findMetaProblems,
   patchPagefindJs,
-  relativeLinks,
+  toRelativeLinks,
 } from "./src/_includes/site-checks.js";
 
 // PREVIEW=1 writes relative links (dir/index.html) so the build works from any folder, e.g. a hosted preview
 const PREVIEW = process.env.PREVIEW === "1";
 // Every file under dir, as /-separated paths relative to it (site-checks.js resolves links with posix paths)
-const filesIn = (dir) =>
-  fs
+function findFiles(dir) {
+  return fs
     .readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((f) => f.isFile())
     .map((f) => path.relative(dir, path.join(f.parentPath, f.name)).split(path.sep).join("/"));
+}
 // false for a page not written (cards outside CI)
-const isHtml = (page) => String(page.outputPath).endsWith(".html");
+function isHtml(page) {
+  return String(page.outputPath).endsWith(".html");
+}
 
 export default function (cfg) {
   cfg.addPassthroughCopy("src/assets");
@@ -34,20 +37,20 @@ export default function (cfg) {
   });
   if (PREVIEW)
     cfg.addTransform("relative-links", function (html) {
-      return isHtml(this.page) ? relativeLinks(html, this.page.url) : html;
+      return isHtml(this.page) ? toRelativeLinks(html, this.page.url) : html;
     });
 
   cfg.on("eleventy.after", async ({ dir }) => {
     const out = dir.output;
-    const files = filesIn(out);
+    const files = findFiles(out);
     const pages = files
       .filter((f) => f.endsWith(".html"))
       .map((f) => ({ path: f, html: fs.readFileSync(path.join(out, f), "utf8") }));
-    const broken = brokenLinks(pages, new Set(files), { cards: !!process.env.CI });
+    const broken = findBrokenLinks(pages, new Set(files), { cards: !!process.env.CI });
     if (broken.length) throw new Error(`Broken internal links:\n  ${broken.join("\n  ")}`);
-    const lost = brokenAnchors(pages);
+    const lost = findBrokenAnchors(pages);
     if (lost.length) throw new Error(`Links to a #section the page doesn't have:\n  ${lost.join("\n  ")}`);
-    const problems = metaProblems(pages);
+    const problems = findMetaProblems(pages);
     if (problems.length) throw new Error(problems.join("\n"));
 
     // Search index: Pagefind reads the built pages marked data-pagefind-body (topics, people, terms)
@@ -65,7 +68,7 @@ export default function (cfg) {
     // shortcut: the hosted preview serves only a fixed list of file types, so PREVIEW renames Pagefind's data files to
     // .wasm (served as bytes) and patches the paths in its scripts; drop this if the preview moves to a plain web host
     if (PREVIEW)
-      for (const f of filesIn(pf)) {
+      for (const f of findFiles(pf)) {
         const p = path.join(pf, f);
         if (/\.(pf_\w+|pagefind)$/.test(f)) fs.renameSync(p, `${p}.wasm`);
         else if (/^pagefind(-worker)?\.js$/.test(path.basename(f)))

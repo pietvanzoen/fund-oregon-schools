@@ -1,12 +1,19 @@
 // The visual renderers' branches (pie, steps, flow, conditions, line labels, row helpers, citation tags), on tiny fixtures with hand-worked figures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { conditionsHtml } from "../src/_includes/archive/visuals/conditions.js";
-import { flowSteps, flowSvg } from "../src/_includes/archive/visuals/flow.js";
-import { visualHtml, visualTags } from "../src/_includes/archive/visuals/index.js";
-import { pieHtml } from "../src/_includes/archive/visuals/pie.js";
-import { figure, fill, fillStep, rowOf, visualText, vizLinks } from "../src/_includes/archive/visuals/rows.js";
-import { stepsHtml } from "../src/_includes/archive/visuals/steps.js";
+import { renderConditions } from "../src/_includes/archive/visuals/conditions.js";
+import { buildFlowSteps, renderFlow } from "../src/_includes/archive/visuals/flow.js";
+import { findVisualTags, renderVisual } from "../src/_includes/archive/visuals/index.js";
+import { renderPie } from "../src/_includes/archive/visuals/pie.js";
+import {
+  formatFigure,
+  formatRefs,
+  formatStepRefs,
+  getRow,
+  renderVisualText,
+  renderVizLinks,
+} from "../src/_includes/archive/visuals/rows.js";
+import { renderSteps } from "../src/_includes/archive/visuals/steps.js";
 
 // rows are keyed "data/t/<id>"; each cites "[SRC:t.pdf p.<id>]"
 const rows = (spec, unit = "$M") =>
@@ -55,7 +62,7 @@ describe("pie", () => {
     total: "data/t/tot",
     ...over,
   });
-  const html = (v = pie(), s = spec) => pieHtml(ctxOf(rows(s)), v, true);
+  const html = (v = pie(), s = spec) => renderPie(ctxOf(rows(s)), v, true);
   const gradients = (h) =>
     [...h.matchAll(/class="viz-pie-(?:disc|in)" [^>]*?style="background:([^"]+)"/g)].map((m) => m[1]);
 
@@ -155,14 +162,14 @@ describe("pie", () => {
       entities: { "topic:t": { url: "/topics/t/" } },
     });
     const v = pie({ subtitle: "For 2026", notes: ["See [the topic](topics/t.md#x) for {data/t/a}."] });
-    assert.ok(pieHtml(ctx, v, true).startsWith('<p class="viz-sub">For 2026</p>'));
+    assert.ok(renderPie(ctx, v, true).startsWith('<p class="viz-sub">For 2026</p>'));
     assert.ok(
-      pieHtml(ctx, v, true).includes(
+      renderPie(ctx, v, true).includes(
         '<h3 class="viz-notes-title">Notes</h3><ul class="viz-notes"><li>See <a href="/topics/t/#x">the topic</a> for $25 million.</li></ul>',
       ),
     );
     assert.ok(
-      pieHtml(ctx, v, false).includes('<details class="viz-fns"><summary>Notes</summary><ul class="viz-notes">'),
+      renderPie(ctx, v, false).includes('<details class="viz-fns"><summary>Notes</summary><ul class="viz-notes">'),
     );
   });
 });
@@ -170,7 +177,7 @@ describe("pie", () => {
 describe("steps", () => {
   const step = (over) => ({ title: "One", example: "Ex", rows: [{ label: "Row", cells: ["x"] }], ...over });
   const run = (steps, here = false, extra = {}, dataRows = rows({ s1: "12000000", s2: "36000000" }, "$")) =>
-    stepsHtml(ctxOf(dataRows), { id: "s", kind: "steps", title: "Steps", steps, ...extra }, here);
+    renderSteps(ctxOf(dataRows), { id: "s", kind: "steps", title: "Steps", steps, ...extra }, here);
 
   it("keeps an operator on the line of the box after it, and marks the last box as the result", () => {
     const h = run([step({ equation: ["A", "+", "B", "=", "C"] })]);
@@ -296,7 +303,7 @@ describe("flow", () => {
   };
   // column width (760 - 2*2 margin - 16 gutter) / 2 = 370; a 200-wide box centres in its 370 container at +85
   it("lays out groups on the column grid and sizes the drawing to its rows", () => {
-    const svg = flowSvg(flow);
+    const svg = renderFlow(flow);
     // band 1 is 32 (title) + 33 (one line of text: 14 + 19) + 12 (padding) = 77 tall; the gap between bands is 52
     assert.ok(svg.includes('viewBox="0 0 760 210"'));
     assert.ok(svg.includes('<rect class="fs-group" x="2" y="2" width="370" height="77" rx="12"/>'));
@@ -304,7 +311,7 @@ describe("flow", () => {
     assert.ok(svg.includes('<rect class="fs-group" x="2" y="131" width="756" height="77" rx="12"/>'));
   });
   it("centres each box in its group and marks an unconfirmed one open", () => {
-    const svg = flowSvg(flow);
+    const svg = renderFlow(flow);
     assert.ok(svg.includes('<rect class="fs-box" x="87" y="34" width="200" height="33" rx="8"/>'));
     assert.ok(svg.includes('<rect class="fs-box open" x="473" y="34" width="200" height="33" rx="8"/>'));
     assert.ok(svg.includes('<rect class="fs-box" x="280" y="163" width="200" height="33" rx="8"/>'));
@@ -320,13 +327,13 @@ describe("flow", () => {
       rows: [{ groups: [{ name: "N", span: 1, boxes: [{ id: "x", label: "Fund the state school budget" }] }] }],
       arrows: [],
     };
-    const svg = flowSvg(one);
+    const svg = renderFlow(one);
     assert.ok(svg.includes('<tspan x="380">Fund the state school</tspan><tspan x="380" dy="19">budget</tspan>'));
     // two lines make the box 14 + 38 = 52 tall
     assert.ok(svg.includes('<rect class="fs-box" x="280" y="34" width="200" height="52" rx="8"/>'));
   });
   it("runs an arrow between boxes in one row side to side, and across rows from bottom to top", () => {
-    const svg = flowSvg(flow);
+    const svg = renderFlow(flow);
     // same row: from the right edge of A (87 + 200) to 3px short of B (473), at mid height 34 + 16.5
     assert.ok(svg.includes('<path class="fs-arrow" d="M287 50.5H470" marker-end="url(#f-head)"/>'));
     // across rows, one arrow in and out: from the middle of B's bottom edge to the middle of C's top edge
@@ -362,12 +369,12 @@ describe("flow", () => {
         { from: "a", to: "c", label: "y" },
       ],
     };
-    const starts = [...flowSvg(two).matchAll(/class="fs-arrow" d="M([\d.]+) /g)].map((m) => m[1]);
+    const starts = [...renderFlow(two).matchAll(/class="fs-arrow" d="M([\d.]+) /g)].map((m) => m[1]);
     // A: colW 756, bw 200, x = 2 + 278 = 280: 280 + 200/3 = 346.7 and 280 + 400/3 = 413.3
     assert.deepEqual(starts, ["346.7", "413.3"]);
   });
   it("lists each step with its source, its open question and where its arrows go", () => {
-    const h = flowSteps(flow);
+    const h = buildFlowSteps(flow);
     assert.ok(
       h.includes('<li class="flow-box" id="f-a"><p class="flow-label"><strong>Propose</strong> [SRC:t.pdf p.1]</p>'),
     );
@@ -386,12 +393,14 @@ describe("flow", () => {
     assert.ok(h.includes('<li class="flow-box" id="f-c"><p class="flow-label"><strong>Spend</strong> </p></li>'));
   });
   it("writes the text version from the same file, with open questions", () => {
-    const t = visualText(ctxOf({}), flow);
+    const t = renderVisualText(ctxOf({}), flow);
     assert.ok(t.includes("<li><strong>Gov</strong><ul><li>Propose<ul><li>to Adopt: sends</li></ul></li></ul></li>"));
     assert.ok(t.includes("<li>Adopt (not yet confirmed: date unknown)<ul><li>to Spend: funds (amount)</li></ul></li>"));
     assert.ok(!t.includes("<p>Notes:</p>"));
     assert.ok(
-      visualText(ctxOf({}), { ...flow, notes: ["A {note}."] }).endsWith("<p>Notes:</p><ul><li>A {note}.</li></ul>"),
+      renderVisualText(ctxOf({}), { ...flow, notes: ["A {note}."] }).endsWith(
+        "<p>Notes:</p><ul><li>A {note}.</li></ul>",
+      ),
     );
   });
 });
@@ -414,7 +423,7 @@ describe("conditions", () => {
     ],
     result: { label: "Law", cite: "[SRC:t.pdf p.3]" },
   };
-  const html = (vv = v, here = true) => conditionsHtml(ctxOf(dataRows), vv, here);
+  const html = (vv = v, here = true) => renderConditions(ctxOf(dataRows), vv, here);
 
   it("heads each group by its mode and joins groups with and, cards of an any group with or", () => {
     const h = html();
@@ -500,7 +509,7 @@ describe("line end labels", () => {
     ],
   });
   const tops = (v, dataRows) => {
-    const h = visualHtml(ctxOf(rows(dataRows), { visuals: { l: v } }), "l", true);
+    const h = renderVisual(ctxOf(rows(dataRows), { visuals: { l: v } }), "l", true);
     const ends = h.split('<div class="viz-line-ends"')[1].split("</div>")[0];
     return Object.fromEntries(
       [...ends.matchAll(/style="top:(\d+)px">.*?<b>(.*?)<\/b>/g)].map((m) => [m[2], Number(m[1])]),
@@ -547,71 +556,75 @@ describe("line end labels", () => {
   it("drops a first-value label that would sit on another line's first point", () => {
     // both lines start at 30 (0px); the second's label moves 17px down, over nothing, but the first's point is 17px above it: left out
     const v = line({ label: "Alpha", end: "data/t/30" }, { label: "Beta", end: "data/t/29" });
-    const h = visualHtml(ctxOf(rows({ 30: "30", 29: "29" }), { visuals: { l: v } }), "l", true);
+    const h = renderVisual(ctxOf(rows({ 30: "30", 29: "29" }), { visuals: { l: v } }), "l", true);
     assert.equal(h.match(/class="viz-line-start"/g).length, 1);
   });
 });
 
 describe("rows", () => {
-  describe("figure", () => {
+  describe("formatFigure", () => {
     const d = (value, unit) => ({ value, unit });
-    it("writes whole dollars with separators and a $", () => assert.equal(figure(d("12345678", "$")), "$12,345,678"));
-    it("rounds to the decimals asked for", () => assert.equal(figure(d("1234.56", "$"), "1"), "$1,234.6"));
+    it("writes whole dollars with separators and a $", () =>
+      assert.equal(formatFigure(d("12345678", "$")), "$12,345,678"));
+    it("rounds to the decimals asked for", () => assert.equal(formatFigure(d("1234.56", "$"), "1"), "$1,234.6"));
     it("shows dollars as millions with two decimals by default, or the digits asked for", () => {
-      assert.equal(figure(d("12345678", "$"), "M"), "$12.35 million");
-      assert.equal(figure(d("12345678", "$"), "M1"), "$12.3 million");
+      assert.equal(formatFigure(d("12345678", "$"), "M"), "$12.35 million");
+      assert.equal(formatFigure(d("12345678", "$"), "M1"), "$12.3 million");
     });
     it("puts a minus sign before the $ of a negative figure", () => {
-      assert.equal(figure(d("-41750000", "$"), "M2"), "−$41.75 million");
-      assert.equal(figure(d("-5", "$")), "−$5");
+      assert.equal(formatFigure(d("-41750000", "$"), "M2"), "−$41.75 million");
+      assert.equal(formatFigure(d("-5", "$")), "−$5");
     });
-    it("reads a $M row as millions already", () => assert.equal(figure(d("10", "$M")), "$10 million"));
+    it("reads a $M row as millions already", () => assert.equal(formatFigure(d("10", "$M")), "$10 million"));
     it("adds a percent sign to a percentage and the unit's words to any other unit", () => {
-      assert.equal(figure(d("5.5", "%")), "5.5%");
-      assert.equal(figure(d("1200", "students")), "1,200 students");
+      assert.equal(formatFigure(d("5.5", "%")), "5.5%");
+      assert.equal(formatFigure(d("1200", "students")), "1,200 students");
     });
     it("drops the unit when asked with #, and writes a unitless value bare", () => {
-      assert.equal(figure(d("1200", "students"), "#"), "1,200");
-      assert.equal(figure(d("5.5", "%"), "#"), "5.5");
-      assert.equal(figure(d("7", undefined)), "7");
+      assert.equal(formatFigure(d("1200", "students"), "#"), "1,200");
+      assert.equal(formatFigure(d("5.5", "%"), "#"), "5.5");
+      assert.equal(formatFigure(d("7", undefined)), "7");
     });
-    it("throws on a spec it doesn't know", () => assert.throws(() => figure(d("1", "$"), "x"), /bad display spec \|x/));
+    it("throws on a spec it doesn't know", () =>
+      assert.throws(() => formatFigure(d("1", "$"), "x"), /bad display spec \|x/));
   });
 
-  describe("fill and fillStep", () => {
+  describe("formatRefs and formatStepRefs", () => {
     const v = { id: "v", column: "value" };
     const ctx = ctxOf(rows({ 1: "10", 2: "20" }), {
       derived: { "d/x": { value: "7.5", unit: "%", kind: "estimate" } },
     });
     it("fills {data/...} with the row's value and unit", () =>
-      assert.equal(fill(ctx, v, "Gap is {data/t/1}."), "Gap is $10 million."));
-    it("reads another column after a colon", () => assert.equal(fill(ctx, v, "{data/t/2:alt}"), "$5 million"));
-    it("fills {derived/...} from the derived rows", () => assert.equal(fill(ctx, v, "Up {derived/d/x}"), "Up 7.5%"));
-    it("treats missing text as empty", () => assert.equal(fill(ctx, v, undefined), ""));
+      assert.equal(formatRefs(ctx, v, "Gap is {data/t/1}."), "Gap is $10 million."));
+    it("reads another column after a colon", () => assert.equal(formatRefs(ctx, v, "{data/t/2:alt}"), "$5 million"));
+    it("fills {derived/...} from the derived rows", () =>
+      assert.equal(formatRefs(ctx, v, "Up {derived/d/x}"), "Up 7.5%"));
+    it("treats missing text as empty", () => assert.equal(formatRefs(ctx, v, undefined), ""));
     it("throws on a row that isn't there, naming the visual and the row", () =>
-      assert.throws(() => fill(ctx, v, "{data/t/9}"), /analysis\/visuals\/v\.json: no row data\/t\/9/));
+      assert.throws(() => formatRefs(ctx, v, "{data/t/9}"), /analysis\/visuals\/v\.json: no row data\/t\/9/));
     it("fills a step's {ref|spec} in the row's own unit, using the value column unless one is named", () => {
       const sctx = ctxOf({ "data/t/1": { value: "12345678", alt: "5000000", unit: "$" } });
       assert.equal(
-        fillStep(sctx, v, "{data/t/1|M2} and {data/t/1:alt|M1} and {data/t/1}"),
+        formatStepRefs(sctx, v, "{data/t/1|M2} and {data/t/1:alt|M1} and {data/t/1}"),
         "$12.35 million and $5.0 million and $12,345,678",
       );
     });
-    it("leaves text with no reference alone", () => assert.equal(fillStep(ctx, v, "plain {text}"), "plain {text}"));
+    it("leaves text with no reference alone", () =>
+      assert.equal(formatStepRefs(ctx, v, "plain {text}"), "plain {text}"));
   });
 
-  describe("rowOf", () => {
+  describe("getRow", () => {
     it("takes the unit from the row, else from the visual", () => {
       const ctx = ctxOf({
         "data/t/a": { v: "1", unit: "$M", source: "[SRC:s p.1]" },
         "data/t/b": { v: "2", source: "[SRC:s p.2]" },
       });
-      assert.equal(rowOf(ctx, { id: "x", unit: "$B" }, "data/t/a", "v").unit, "$M");
-      assert.equal(rowOf(ctx, { id: "x", unit: "$B" }, "data/t/b", "v").unit, "$B");
+      assert.equal(getRow(ctx, { id: "x", unit: "$B" }, "data/t/a", "v").unit, "$M");
+      assert.equal(getRow(ctx, { id: "x", unit: "$B" }, "data/t/b", "v").unit, "$B");
     });
     it("cites a derived row with a DER tag and carries its kind", () => {
       const ctx = ctxOf({}, { derived: { "d/x": { value: "3", unit: "$M", kind: "sum" } } });
-      assert.deepEqual(rowOf(ctx, { id: "x" }, "derived/d/x"), {
+      assert.deepEqual(getRow(ctx, { id: "x" }, "derived/d/x"), {
         value: "3",
         unit: "$M",
         kind: "sum",
@@ -620,27 +633,27 @@ describe("rows", () => {
     });
   });
 
-  describe("vizLinks", () => {
+  describe("renderVizLinks", () => {
     const ctx = ctxOf(
       {},
       { FILE_ENTITY: { "topics/a.md": "topic:a" }, entities: { "topic:a": { url: "/topics/a/" } } },
     );
     it("turns a link to a topic file into a link to its page, keeping the anchor", () => {
       assert.equal(
-        vizLinks(ctx, "See [the topic](topics/a.md#sec-1)."),
+        renderVizLinks(ctx, "See [the topic](topics/a.md#sec-1)."),
         'See <a href="/topics/a/#sec-1">the topic</a>.',
       );
-      assert.equal(vizLinks(ctx, "[it](topics/a.md)"), '<a href="/topics/a/">it</a>');
+      assert.equal(renderVizLinks(ctx, "[it](topics/a.md)"), '<a href="/topics/a/">it</a>');
     });
     it("leaves other links alone", () =>
-      assert.equal(vizLinks(ctx, "[x](https://example.org/a.html)"), "[x](https://example.org/a.html)"));
+      assert.equal(renderVizLinks(ctx, "[x](https://example.org/a.html)"), "[x](https://example.org/a.html)"));
     it("throws on a file with no page", () =>
-      assert.throws(() => vizLinks(ctx, "[x](topics/zz.md)"), /links to topics\/zz\.md, which has no page/));
+      assert.throws(() => renderVizLinks(ctx, "[x](topics/zz.md)"), /links to topics\/zz\.md, which has no page/));
   });
 });
 
-describe("visualTags", () => {
-  const tags = (v, dataRows = rows({ 1: "1", 2: "2", 3: "3" })) => visualTags(ctxOf(dataRows), v);
+describe("findVisualTags", () => {
+  const tags = (v, dataRows = rows({ 1: "1", 2: "2", 3: "3" })) => findVisualTags(ctxOf(dataRows), v);
   it("lists a bars visual's row citations, then its notes' tags, each once", () => {
     const v = {
       id: "b",
@@ -781,7 +794,7 @@ describe("visualTags", () => {
     ));
 });
 
-describe("visualHtml", () => {
+describe("renderVisual", () => {
   const bars = {
     id: "b",
     kind: "bars",
@@ -798,7 +811,7 @@ describe("visualHtml", () => {
     rows: [{ groups: [{ name: "G", span: 1, boxes: [{ id: "a", label: "A" }] }] }],
     arrows: [],
   };
-  const html = (v, here) => visualHtml(ctxOf(rows({ 1: "10" }), { visuals: { [v.id]: v } }), v.id, here);
+  const html = (v, here) => renderVisual(ctxOf(rows({ 1: "10" }), { visuals: { [v.id]: v } }), v.id, here);
 
   it("captions an embedded chart, escaped, and links to its page without the citations", () => {
     const h = html(bars, false);
@@ -828,7 +841,7 @@ describe("visualHtml", () => {
     );
   });
   it("throws on an id with no visual and a kind it can't draw", () => {
-    assert.throws(() => html(bars, false) && visualHtml(ctxOf({}), "nope", false), /no visual nope/);
+    assert.throws(() => html(bars, false) && renderVisual(ctxOf({}), "nope", false), /no visual nope/);
     assert.throws(() => html({ ...bars, id: "z", kind: "radar" }, false), /unknown kind radar/);
   });
 });

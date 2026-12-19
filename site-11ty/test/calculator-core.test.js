@@ -2,46 +2,46 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  capCost,
-  capValue,
-  direction,
-  groups,
-  localeOf,
-  nearestDot,
+  buildGroups,
+  buildOutsideRow,
+  buildScatterPoints,
+  buildSwarmLayout,
+  computeCapCost,
+  computeOnTopAdded,
+  computeSummary,
+  countStudents,
+  findNearestDot,
+  formatCapValue,
+  getDirection,
+  getLocaleName,
+  getSizeGroup,
   OUTSIDE_ID,
-  onTopAdded,
-  outsideRow,
   readCap,
   readWeights,
-  scatterPoints,
-  sizeOf,
-  studentCounts,
-  summarize,
-  swarmLayout,
 } from "../src/assets/calculator-results.js";
 import {
-  admwFromCounts,
-  capNote,
+  buildWeightChips,
+  buildWorkedExample,
+  computeAdmwFromCounts,
   countText,
-  exampleHtml,
-  extYearNote,
-  groupHtml,
-  largerYear,
-  nextSort,
-  rowHtml,
-  shown,
-  signed,
-  spoken,
-  studentsHtml,
-  sumNote,
-  swarmSvg,
-  tipHtml,
-  tone,
-  usd,
-  view,
-  weightChips,
-  weightNote,
-  workedExample,
+  filterVisibleRows,
+  formatCapNote,
+  formatExtYearNote,
+  formatSignedUsd,
+  formatSpokenSummary,
+  formatSumNote,
+  formatUsd,
+  formatWeightNote,
+  getLargerYear,
+  getNextSort,
+  renderExample,
+  renderGroups,
+  renderRow,
+  renderStudents,
+  renderSwarm,
+  renderTip,
+  renderToneAttr,
+  toModeRows,
 } from "../src/assets/calculator-view.js";
 
 const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
@@ -61,17 +61,17 @@ describe("readWeights", () => {
   });
 });
 
-describe("sizeOf and localeOf", () => {
+describe("getSizeGroup and getLocaleName", () => {
   it("puts a district in its ADMr band", () => {
-    assert.equal(sizeOf(249.99), "Under 250");
-    assert.equal(sizeOf(250), "250 to 999");
-    assert.equal(sizeOf(999.9), "250 to 999");
-    assert.equal(sizeOf(1000), "1,000 to 4,999");
-    assert.equal(sizeOf(19999), "5,000 to 19,999");
-    assert.equal(sizeOf(20000), "20,000 or more");
+    assert.equal(getSizeGroup(249.99), "Under 250");
+    assert.equal(getSizeGroup(250), "250 to 999");
+    assert.equal(getSizeGroup(999.9), "250 to 999");
+    assert.equal(getSizeGroup(1000), "1,000 to 4,999");
+    assert.equal(getSizeGroup(19999), "5,000 to 19,999");
+    assert.equal(getSizeGroup(20000), "20,000 or more");
   });
   it("names the NCES locale's basic type", () => {
-    assert.deepEqual([11, 13, 21, 23, 31, 33, 41, 43].map(localeOf), [
+    assert.deepEqual([11, 13, 21, 23, 31, 33, 41, 43].map(getLocaleName), [
       "City",
       "City",
       "Suburb",
@@ -84,7 +84,7 @@ describe("sizeOf and localeOf", () => {
   });
 });
 
-describe("groups", () => {
+describe("buildGroups", () => {
   const rows = [
     { change: 100, odeTotal: 1000 },
     { change: -50, odeTotal: 2000 },
@@ -92,7 +92,7 @@ describe("groups", () => {
     { change: -20, odeTotal: 1000 },
     { change: 30, odeTotal: 1500 },
   ];
-  const g = groups(rows, ["A", "A", "B", "A", "B"], ["A", "B", "C"]);
+  const g = buildGroups(rows, ["A", "A", "B", "A", "B"], ["A", "B", "C"]);
   it("keeps the order given and drops a group with no districts", () =>
     assert.deepEqual(
       g.map((x) => x.name),
@@ -109,7 +109,7 @@ describe("groups", () => {
     assert.ok(Math.abs(g[1].pct - 1.52) < 1e-9);
   });
   it("renders a row per group, with the sign and colour on each change", () => {
-    const html = groupHtml(g);
+    const html = renderGroups(g);
     assert.equal(html.match(/<tr/g).length, 2);
     assert.ok(
       html.startsWith(
@@ -119,9 +119,9 @@ describe("groups", () => {
   });
 });
 
-describe("summarize", () => {
+describe("computeSummary", () => {
   const rows = [{ change: 100.4 }, { change: 0.6 }, { change: -0.4 }, { change: -50 }, { change: 0 }];
-  const s = summarize({ rows, holdHarmless: 50.4, ratio: 2.5 });
+  const s = computeSummary({ rows, holdHarmless: 50.4, ratio: 2.5 });
   it("sums every increase, even under $1, and takes the reduction from the formula", () => {
     assert.equal(s.gain, 101);
     assert.equal(s.loss, 50.4);
@@ -137,18 +137,18 @@ describe("summarize", () => {
 
 describe("text", () => {
   it("formats dollars without a sign", () => {
-    assert.equal(usd(1234567.6), "$1,234,568");
-    assert.equal(usd(-5), "$5");
+    assert.equal(formatUsd(1234567.6), "$1,234,568");
+    assert.equal(formatUsd(-5), "$5");
   });
   it("signs changes, with a true minus, and calls anything under 50 cents $0", () => {
-    assert.equal(signed(1500), "+$1,500");
-    assert.equal(signed(-1500), "−$1,500");
-    assert.equal(signed(0.4), "$0");
+    assert.equal(formatSignedUsd(1500), "+$1,500");
+    assert.equal(formatSignedUsd(-1500), "−$1,500");
+    assert.equal(formatSignedUsd(0.4), "$0");
   });
   it("tints a change that shows as $1 or more: blue up, orange down", () => {
-    assert.equal(tone(1), ' class="calc-up"');
-    assert.equal(tone(-1), ' class="calc-down"');
-    assert.equal(tone(0.4), "");
+    assert.equal(renderToneAttr(1), ' class="calc-up"');
+    assert.equal(renderToneAttr(-1), ' class="calc-down"');
+    assert.equal(renderToneAttr(0.4), "");
   });
   it("takes a change's direction from its value rounded to the dollar, as signed shows it", () => {
     // [value, direction, signed]: 50 cents and up rounds to $1 either way
@@ -160,9 +160,9 @@ describe("text", () => {
       [-0.5, -1, "−$1"],
       [-0.99, -1, "−$1"],
     ]) {
-      assert.equal(direction(v), dir, `direction(${v})`);
-      assert.equal(signed(v), text, `signed(${v})`);
-      assert.equal(tone(v), dir > 0 ? ' class="calc-up"' : dir < 0 ? ' class="calc-down"' : "", `tone(${v})`);
+      assert.equal(getDirection(v), dir, `direction(${v})`);
+      assert.equal(formatSignedUsd(v), text, `signed(${v})`);
+      assert.equal(renderToneAttr(v), dir > 0 ? ' class="calc-up"' : dir < 0 ? ' class="calc-down"' : "", `tone(${v})`);
     }
   });
   it("counts districts in words that agree", () => {
@@ -172,13 +172,13 @@ describe("text", () => {
   });
   it("speaks one summary", () => {
     assert.equal(
-      spoken({ gain: 1000, loss: 900, up: 2, down: 1, none: 0 }, 400000),
+      formatSpokenSummary({ gain: 1000, loss: 900, up: 2, down: 1, none: 0 }, 400000),
       "Money shifted $1,000, 0.25% of the total. Cost to hold every district harmless $900. 2 districts get more, 1 district gets less.",
     );
   });
 });
 
-describe("shown", () => {
+describe("filterVisibleRows", () => {
   const rows = [
     { name: "Baker SD 5J", county: "Baker", change: 5 },
     { name: "Adel SD 21", county: "Lake", change: -9 },
@@ -186,43 +186,44 @@ describe("shown", () => {
   ];
   it("filters on district or county, ignoring case and spaces around the query", () => {
     assert.deepEqual(
-      shown(rows, { query: " LAKE ", key: "name", dir: 1 }).map((r) => r.name),
+      filterVisibleRows(rows, { query: " LAKE ", key: "name", dir: 1 }).map((r) => r.name),
       ["Adel SD 21", "Lake County SD 7"],
     );
   });
   it("keeps the outside row last whatever the sort", () => {
     const all = [...rows, { id: OUTSIDE_ID, name: "Programs outside districts", county: "Statewide", change: -20 }];
-    for (const dir of [1, -1]) assert.equal(shown(all, { query: "", key: "change", dir }).at(-1).id, OUTSIDE_ID);
+    for (const dir of [1, -1])
+      assert.equal(filterVisibleRows(all, { query: "", key: "change", dir }).at(-1).id, OUTSIDE_ID);
   });
   it("sorts text A to Z and numbers by value, either way", () => {
     assert.deepEqual(
-      shown(rows, { query: "", key: "name", dir: 1 }).map((r) => r.name),
+      filterVisibleRows(rows, { query: "", key: "name", dir: 1 }).map((r) => r.name),
       ["Adel SD 21", "Baker SD 5J", "Lake County SD 7"],
     );
     assert.deepEqual(
-      shown(rows, { query: "", key: "change", dir: -1 }).map((r) => r.change),
+      filterVisibleRows(rows, { query: "", key: "change", dir: -1 }).map((r) => r.change),
       [5, 1, -9],
     );
   });
   it("leaves the rows it was given alone", () => {
-    shown(rows, { query: "", key: "change", dir: 1 });
+    filterVisibleRows(rows, { query: "", key: "change", dir: 1 });
     assert.equal(rows[0].name, "Baker SD 5J");
   });
 });
 
-describe("nextSort", () => {
+describe("getNextSort", () => {
   it("sorts a new text column A to Z and a new number column largest first", () => {
-    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "county"), { key: "county", dir: 1 });
-    assert.deepEqual(nextSort({ key: "name", dir: 1 }, "change"), { key: "change", dir: -1 });
+    assert.deepEqual(getNextSort({ key: "name", dir: 1 }, "county"), { key: "county", dir: 1 });
+    assert.deepEqual(getNextSort({ key: "name", dir: 1 }, "change"), { key: "change", dir: -1 });
   });
   it("flips the column already sorted", () => {
-    assert.deepEqual(nextSort({ key: "change", dir: -1 }, "change"), { key: "change", dir: 1 });
+    assert.deepEqual(getNextSort({ key: "change", dir: -1 }, "change"), { key: "change", dir: 1 });
   });
 });
 
-describe("rowHtml", () => {
+describe("renderRow", () => {
   it("shows the programs outside districts as a plain row with its note, not a link", () => {
-    const html = rowHtml({
+    const html = renderRow({
       id: OUTSIDE_ID,
       name: "Programs outside districts",
       county: "Statewide",
@@ -241,17 +242,17 @@ describe("rowHtml", () => {
   const row = { id: "7", name: "A & B SD", county: "Lake", ode: 1000, grant: 1200, change: 200, perWeighted: 2 };
   it("escapes names, links each to its worked example and tints both change cells", () => {
     assert.equal(
-      rowHtml(row),
+      renderRow(row),
       '<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD</a></th><td>Lake</td><td>$1,000</td><td>$1,200</td><td class="calc-up">+$200</td><td class="calc-up">+$2</td></tr>',
     );
   });
   it("colours the Per ADMw cell by its own value", () =>
     assert.match(
-      rowHtml({ ...row, change: -200, perWeighted: -0.3 }),
+      renderRow({ ...row, change: -200, perWeighted: -0.3 }),
       /<td class="calc-down">−\$200<\/td><td>\$0<\/td><\/tr>$/,
     ));
   it("marks a district the estimate gives $0 with the footnote", () => {
-    const html = rowHtml({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
+    const html = renderRow({ ...row, ode: 0, grant: 0, change: 0, perWeighted: 0 });
     assert.match(
       html,
       /^<tr><th scope="row"><a href="#one-district-step-by-step" data-ex="7">A &#38; B SD<\/a> <a class="calc-fn" href="#calc-zero" aria-label="Why \$0">\*<\/a><\/th>/,
@@ -259,7 +260,7 @@ describe("rowHtml", () => {
   });
 });
 
-describe("workedExample", () => {
+describe("buildWorkedExample", () => {
   const F = {
     ext: 10,
     target: 1000,
@@ -281,7 +282,7 @@ describe("workedExample", () => {
   };
   const row = { admw: 10.5, gpg: 8400, grant: 4900, change: -1100, ...NEW };
   const DOCS = { est: "https://x.test/est.pdf", cur: "https://x.test/cur.pdf", prior: "https://x.test/prior.pdf" };
-  const steps = workedExample(F, row, 0.8, LAWROW, 0.95);
+  const steps = buildWorkedExample(F, row, 0.8, LAWROW, 0.95);
   const by = (list, label) => list.find((x) => x.label === label);
   it("starts from the student counts: special education counted, weighted students added, ADMw, each year", () => {
     assert.deepEqual(
@@ -324,7 +325,7 @@ describe("workedExample", () => {
     );
   });
   it("shows the department's printed figure where it prints one, with its page", () => {
-    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    const withDocs = buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
     const dept = (label) => by(withDocs, label).dept;
     assert.match(
       dept("Special education students counted, 2026-27"),
@@ -339,13 +340,13 @@ describe("workedExample", () => {
     assert.match(dept("Times the funding ratio"), /^× 0\.950000000</);
   });
   it("leaves the department's column empty for what it doesn't print, and has no link without the documents", () => {
-    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    const withDocs = buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
     for (const label of ["Weighted students added, 2026-27", "Weighted students added, 2025-26", "Change"])
       assert.equal(by(withDocs, label).dept, "");
     assert.equal(by(steps, "General Purpose Grant").dept, "$9,500.00");
   });
   it("signs the weighted students added: a lowered weight shows a minus, none shows 0.0000", () => {
-    const lowered = workedExample(
+    const lowered = buildWorkedExample(
       F,
       { ...row, added: { cur: -40, prior: 20.4 } },
       0.8,
@@ -367,22 +368,22 @@ describe("workedExample", () => {
     assert.doesNotMatch(note, /\d+ districts/);
   });
   it("shows the department's printed funding ratio, not the recomputed one", () => {
-    const printed = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS, 0.9512345);
+    const printed = buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS, 0.9512345);
     assert.match(by(printed, "Times the funding ratio").dept, /^× 0\.951234500</);
     assert.equal(by(printed, "Times the funding ratio").law, "× 0.950000000");
   });
   it("labels the department's page link with its visible text first", () => {
-    const withDocs = workedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
+    const withDocs = buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS);
     assert.match(by(withDocs, "ADMw, 2025-26").dept, /aria-label="p\.16, 2025-26 ADMw breakout"/);
   });
   it("gives the rows table roles, so a phone layout that drops the table display keeps its meaning", () => {
-    const html = exampleHtml(workedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
+    const html = renderExample(buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
     assert.equal(html.match(/<tr role="row"/g).length, 14);
     assert.ok(html.includes('<th scope="row" role="rowheader">'));
     assert.equal(html.match(/<td role="cell"/g).length, 14 * 3);
   });
   it("says when the grant would be below $0", () => {
-    const low = workedExample(
+    const low = buildWorkedExample(
       { ...F, local: 9000 },
       { ...row, admw: 10, gpg: 8000, grant: 0, change: -6000 },
       0.8,
@@ -393,7 +394,7 @@ describe("workedExample", () => {
     assert.equal(by(low, "State School Fund grant").name, "grant_before_floor, then grant");
   });
   it("uses a capped district's local revenue before the department's cap, and says so", () => {
-    const zero = workedExample(
+    const zero = buildWorkedExample(
       { ...F, ssf: 0, adj: -500 },
       { ...row, admw: 10, gpg: 8000, grant: 4000, change: 4000 },
       0.8,
@@ -407,7 +408,7 @@ describe("workedExample", () => {
   });
   it("has no note on the grant otherwise", () => assert.equal(by(steps, "State School Fund grant").note, undefined));
   it("renders a row per step with all columns, the change tinted, the column name under the label", () => {
-    const html = exampleHtml(workedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
+    const html = renderExample(buildWorkedExample(F, row, 0.8, LAWROW, 0.95, DOCS));
     assert.equal(html.match(/<tr/g).length, 14);
     assert.ok(
       html.includes(
@@ -420,42 +421,42 @@ describe("workedExample", () => {
   });
 });
 
-describe("weightNote", () => {
+describe("formatWeightNote", () => {
   it("gives the change in weight and the weighted students it adds statewide", () => {
-    assert.deepEqual(weightNote(1.45, 1, 66206), {
+    assert.deepEqual(formatWeightNote(1.45, 1, 66206), {
       text: "+0.45 from current law, adds about 29,793 weighted students to the 2026-27 count",
       tone: "calc-up",
     });
   });
   it("says removes for a lower weight", () => {
-    assert.deepEqual(weightNote(0.25, 0.5, 1000), {
+    assert.deepEqual(formatWeightNote(0.25, 0.5, 1000), {
       text: "−0.25 from current law, removes about 250 weighted students from the 2026-27 count",
       tone: "calc-down",
     });
   });
-  it("says nothing at current law", () => assert.deepEqual(weightNote(1, 1, 66206), { text: "", tone: "" }));
+  it("says nothing at current law", () => assert.deepEqual(formatWeightNote(1, 1, 66206), { text: "", tone: "" }));
   it("keeps the precision the calculation uses", () => {
     assert.equal(
-      weightNote(1.004, 1, 1000).text,
+      formatWeightNote(1.004, 1, 1000).text,
       "+0.004 from current law, adds about 4 weighted students to the 2026-27 count",
     );
   });
 });
 
-describe("view", () => {
+describe("toModeRows", () => {
   const rows = [{ id: "1", ode: 0, grant: 300, change: 300, perWeighted: 30, ext: 10, odeTotal: 1000, total: 1100 }];
-  it("leaves the state grant view alone", () => assert.equal(view(rows, "grant"), rows));
+  it("leaves the state grant view alone", () => assert.equal(toModeRows(rows, "grant"), rows));
   it("shows formula revenue, state plus local, in the same columns", () => {
-    const [x] = view(rows, "formula");
+    const [x] = toModeRows(rows, "formula");
     assert.deepEqual([x.ode, x.grant, x.change, x.perWeighted], [1000, 1100, 100, 10]);
     assert.equal(rows[0].ode, 0);
   });
   it("drops the $0 footnote marker there, since the state grant isn't shown", () => {
-    assert.ok(!rowHtml({ name: "A", county: "", ...view(rows, "formula")[0] }).includes("calc-fn"));
+    assert.ok(!renderRow({ name: "A", county: "", ...toModeRows(rows, "formula")[0] }).includes("calc-fn"));
   });
 });
 
-describe("studentsHtml", () => {
+describe("renderStudents", () => {
   const d = {
     admr: { cur: 1000.5, prior: 900 },
     postgrad: { cur: 0, prior: 0 },
@@ -464,7 +465,7 @@ describe("studentsHtml", () => {
       prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0, small: 7.25 },
     },
   };
-  const html = studentsHtml(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
+  const html = renderStudents(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
   it("lists each weight's students in both years with the weight in use", () => {
     assert.equal(html.match(/<tr/g).length, 7); // ADMr, five groups, total
     assert.ok(html.includes('<th scope="row">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>'));
@@ -485,7 +486,7 @@ describe("studentsHtml", () => {
   });
   it("shows post-graduate scholars at −0.25 only when a district has any, and takes them off the total", () => {
     assert.ok(!html.includes("Post-graduate"));
-    const some = studentsHtml({ ...d, postgrad: { cur: 0, prior: 4 } }, LAW);
+    const some = renderStudents({ ...d, postgrad: { cur: 0, prior: 4 } }, LAW);
     assert.ok(
       some.includes('<th scope="row">Post-graduate scholars</th><td>0.00</td><td>4.00</td><td>−0.25</td></tr>'),
     );
@@ -494,22 +495,22 @@ describe("studentsHtml", () => {
     assert.ok(some.includes("<td>923.00</td><td></td></tr>"));
   });
   it("shows a weight at the precision the calculation uses", () => {
-    assert.ok(studentsHtml(d, { ...LAW, sped: 1.004 }).includes("<td>1.004</td>"));
+    assert.ok(renderStudents(d, { ...LAW, sped: 1.004 }).includes("<td>1.004</td>"));
   });
   it("adds the small school corrections' ADMw with their scale", () =>
     assert.ok(html.includes("<td>7.25</td><td>7.25</td><td>2.00</td></tr>")));
   it("counts special education students at the cap and shows the child count before it", () => {
     // this year 10.5 counted of 30 children, 10.5 being 11% of ADMr: 20% counts 10.5 x 20 / 11 = 19.09
     const capped = { ...d, iep: { cur: { child: 30, capped: 10.5 }, prior: { child: 11, capped: 11 } } };
-    const out = studentsHtml(capped, LAW, 0.2);
+    const out = renderStudents(capped, LAW, 0.2);
     assert.equal(out.match(/<tr/g).length, 8); // with ADMr and the total
     assert.ok(out.includes('<th scope="row">Special education</th><td>19.09</td><td>11.00</td><td>1.00</td>'));
     assert.ok(out.includes("<td>30.00</td><td>11.00</td><td></td></tr>"));
-    assert.ok(studentsHtml(capped, LAW, Infinity).includes("<td>30.00</td><td>11.00</td><td>1.00</td>"));
+    assert.ok(renderStudents(capped, LAW, Infinity).includes("<td>30.00</td><td>11.00</td><td>1.00</td>"));
   });
 });
 
-describe("admwFromCounts", () => {
+describe("computeAdmwFromCounts", () => {
   const d = {
     admr: { cur: 100, prior: 90 },
     postgrad: { cur: 2, prior: 0 },
@@ -519,45 +520,45 @@ describe("admwFromCounts", () => {
     },
   };
   it("adds resident students and each group's students times its weight, less post-graduate scholars at 0.25", () => {
-    assert.equal(admwFromCounts(d, "cur", LAW, 0.11), 100 + 10 + 2 + 2 + 1 + 3 - 0.5);
-    assert.equal(admwFromCounts(d, "prior", { ...LAW, el: 1 }, 0.11), 90 + 9 + 4 + 2 + 0 + 3);
+    assert.equal(computeAdmwFromCounts(d, "cur", LAW, 0.11), 100 + 10 + 2 + 2 + 1 + 3 - 0.5);
+    assert.equal(computeAdmwFromCounts(d, "prior", { ...LAW, el: 1 }, 0.11), 90 + 9 + 4 + 2 + 0 + 3);
   });
   it("counts special education at the cap, as the step table does", () => {
     const capped = { ...d, iep: { cur: { child: 20, capped: 11 }, prior: { child: 9, capped: 9 } } };
     // 11 counted at 11% of ADMr 100; at 22% it is 22 x ... capped 11 x 0.22 / 0.11 = 22, up to the 20 children
-    assert.equal(admwFromCounts(capped, "cur", LAW, 0.22), 100 + 20 + 2 + 2 + 1 + 3 - 0.5);
+    assert.equal(computeAdmwFromCounts(capped, "cur", LAW, 0.22), 100 + 20 + 2 + 2 + 1 + 3 - 0.5);
   });
 });
 
-describe("largerYear and extYearNote", () => {
+describe("getLargerYear and formatExtYearNote", () => {
   const by = (cur, prior) => ({ cur, prior });
   it("names the year with the larger ADMw, or equal", () => {
-    assert.equal(largerYear(by(10, 9)), "cur");
-    assert.equal(largerYear(by(9, 10)), "prior");
-    assert.equal(largerYear(by(9, 9)), "equal");
+    assert.equal(getLargerYear(by(10, 9)), "cur");
+    assert.equal(getLargerYear(by(9, 10)), "prior");
+    assert.equal(getLargerYear(by(9, 9)), "equal");
   });
   it("names the year once when current law and your weights pick the same one", () => {
-    assert.equal(extYearNote(by(9, 10), by(9.5, 10.5)), "The larger year's ADMw: 2025-26");
-    assert.equal(extYearNote(by(10, 9), by(11, 9)), "The larger year's ADMw: 2026-27");
+    assert.equal(formatExtYearNote(by(9, 10), by(9.5, 10.5)), "The larger year's ADMw: 2025-26");
+    assert.equal(formatExtYearNote(by(10, 9), by(11, 9)), "The larger year's ADMw: 2026-27");
   });
   it("gives both when your weights pick the other year", () => {
     assert.equal(
-      extYearNote(by(10, 9), by(10, 12)),
+      formatExtYearNote(by(10, 9), by(10, 12)),
       "The larger year's ADMw: 2026-27 at current law, 2025-26 at your weights",
     );
     assert.equal(
-      extYearNote(by(9, 10), by(12, 10)),
+      formatExtYearNote(by(9, 10), by(12, 10)),
       "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
     );
   });
   it("says so when the two years are equal", () => {
-    assert.equal(extYearNote(by(9, 9), by(9, 9)), "The two years' ADMw are equal");
+    assert.equal(formatExtYearNote(by(9, 9), by(9, 9)), "The two years' ADMw are equal");
     assert.equal(
-      extYearNote(by(9, 9), by(9, 10)),
+      formatExtYearNote(by(9, 9), by(9, 10)),
       "The two years' ADMw are equal at current law; the larger at your weights: 2025-26",
     );
     assert.equal(
-      extYearNote(by(9, 10), by(9, 9)),
+      formatExtYearNote(by(9, 10), by(9, 9)),
       "The larger year's ADMw at current law: 2025-26; the two years are equal at your weights",
     );
   });
@@ -583,10 +584,10 @@ describe("largerYear and extYearNote", () => {
       added: by(0, 0),
       admwNew: by(cur, prior),
     });
-    const step = workedExample(F, mk(9, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw");
+    const step = buildWorkedExample(F, mk(9, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw");
     assert.equal(step.note, "The larger year's ADMw: 2025-26");
     assert.equal(
-      workedExample(F, mk(13, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw").note,
+      buildWorkedExample(F, mk(13, 12), 1, mk(9, 10), 1).find((x) => x.label === "Extended ADMw").note,
       "The larger year's ADMw: 2025-26 at current law, 2026-27 at your weights",
     );
   });
@@ -596,43 +597,44 @@ describe("readCap", () => {
   it("reads a percent as a share of ADMr", () => assert.equal(readCap("12"), 0.12));
   it("reads no cap as Infinity", () => assert.equal(readCap("none"), Infinity));
   it("writes a cap back as the box's value", () => {
-    assert.equal(capValue(0.11), "11");
-    assert.equal(capValue(Infinity), "none");
+    assert.equal(formatCapValue(0.11), "11");
+    assert.equal(formatCapValue(Infinity), "none");
   });
 });
 
-describe("studentCounts", () => {
+describe("countStudents", () => {
   // A: 30 children, 11 counted, 4 learners; B: 5 of 5, 6 learners. At 20%, A counts 20: 25 in special education
   const districts = [
     { counts: { cur: { sped: 11, el: 4 } }, iep: { cur: { child: 30, capped: 11 } } },
     { counts: { cur: { sped: 5, el: 6 } }, iep: { cur: { child: 5, capped: 5 } } },
   ];
   it("adds each group's 2026-27 students statewide", () =>
-    assert.deepEqual(studentCounts(districts, ["el"]), { el: 10 }));
+    assert.deepEqual(countStudents(districts, ["el"]), { el: 10 }));
   it("counts special education students at the cap", () => {
-    assert.deepEqual(studentCounts(districts, ["sped", "el"], 0.2), { sped: 25, el: 10 });
-    assert.equal(studentCounts(districts, ["sped"]).sped, 16);
+    assert.deepEqual(countStudents(districts, ["sped", "el"], 0.2), { sped: 25, el: 10 });
+    assert.equal(countStudents(districts, ["sped"]).sped, 16);
   });
 });
 
-describe("capNote", () => {
+describe("formatCapNote", () => {
   // A: 30 children, 11 counted; B: 5 counted of 5. At 20%: A counts 20, so 9 more statewide
   const districts = [
     { counts: { cur: { sped: 11 } }, iep: { cur: { child: 30, capped: 11 } } },
     { counts: { cur: { sped: 5 } }, iep: { cur: { child: 5, capped: 5 } } },
   ];
   it("says how many more students the cap counts statewide", () =>
-    assert.deepEqual(capNote(districts, 0.2), {
+    assert.deepEqual(formatCapNote(districts, 0.2), {
       text: "Counts 9 more students in special education in 2026-27",
       tone: "calc-up",
       added: 9,
     }));
-  it("says nothing at current law", () => assert.deepEqual(capNote(districts, 0.11), { text: "", tone: "", added: 0 }));
+  it("says nothing at current law", () =>
+    assert.deepEqual(formatCapNote(districts, 0.11), { text: "", tone: "", added: 0 }));
 });
 
-describe("outsideRow", () => {
+describe("buildOutsideRow", () => {
   // 100 weighted students at $4,500 a target unit: 450,000 target dollars; ratio 2.5 at the estimate, 2.4 now
-  const x = outsideRow({ outside: 450000, ratio: 2.4 }, 2.5);
+  const x = buildOutsideRow({ outside: 450000, ratio: 2.4 }, 2.5);
   it("funds the department's count at the estimate's ratio and at yours", () => {
     assert.equal(x.ode, 1125000);
     assert.ok(Math.abs(x.grant - 1080000) < 1e-6);
@@ -646,60 +648,60 @@ describe("outsideRow", () => {
   });
 });
 
-describe("groupHtml percent", () => {
+describe("renderGroups percent", () => {
   it("shows a share that rounds to zero without a sign", () =>
     assert.match(
-      groupHtml([{ name: "A", n: 1, up: 0, down: 0, none: 1, total: 0.4, pct: 0.00001 }]),
+      renderGroups([{ name: "A", n: 1, up: 0, down: 0, none: 1, total: 0.4, pct: 0.00001 }]),
       /<td>0\.00%<\/td><\/tr>$/,
     ));
   it("colours the percent from its own rounded value, not the dollar change (#504)", () => {
-    const html = groupHtml([{ name: "A", n: 1, up: 1, down: 0, none: 0, total: 5000, pct: 0.004 }]);
+    const html = renderGroups([{ name: "A", n: 1, up: 1, down: 0, none: 0, total: 5000, pct: 0.004 }]);
     assert.match(html, /<td class="calc-up">\+\$5,000<\/td><td>0\.00%<\/td><\/tr>$/);
     assert.match(
-      groupHtml([{ name: "B", n: 1, up: 0, down: 1, none: 0, total: -5000, pct: -0.006 }]),
+      renderGroups([{ name: "B", n: 1, up: 0, down: 1, none: 0, total: -5000, pct: -0.006 }]),
       /<td class="calc-down">−0\.01%<\/td><\/tr>$/,
     );
   });
 });
 
-describe("sumNote", () => {
+describe("formatSumNote", () => {
   it("says $0-grant districts' local taxes pay for a rise in their formula amount", () =>
     assert.equal(
-      sumNote([{ change: 100 }, { change: -150.4 }], { zeroFormula: 50.4, zeroGrants: 0 }),
+      formatSumNote([{ change: 100 }, { change: -150.4 }], { zeroFormula: 50.4, zeroGrants: 0 }),
       "The changes add up to −$50. The districts with a $0 grant get $50 more under the formula, and their own local taxes pay for it, so the formula's total stays the same.",
     ));
   it("splits the rise when a $0-grant district starts to get a grant", () =>
     // the "$0 district whose formula amount passes its local revenue" fixture in ssf-formula.test.js: E's formula
     // amount rises 2,000, 1,000 of it as a new grant; F loses 2,000; the changes add up to -1,000
     assert.equal(
-      sumNote([{ change: 1000 }, { change: -2000 }], { zeroFormula: 2000, zeroGrants: 1000 }),
+      formatSumNote([{ change: 1000 }, { change: -2000 }], { zeroFormula: 2000, zeroGrants: 1000 }),
       "The changes add up to −$1,000. The districts with a $0 grant get $2,000 more under the formula in all, and $1,000 in new state grants, so their own local taxes cover $1,000 more and the formula's total stays the same.",
     ));
   it("says local taxes cover less when new grants pass the formula change", () =>
     // one $0-grant district's formula amount rises 150 and it gets a 150 grant; another's falls 50 and stays at $0
     assert.equal(
-      sumNote([{ change: 150 }, { change: -100 }], { zeroFormula: 100, zeroGrants: 150 }),
+      formatSumNote([{ change: 150 }, { change: -100 }], { zeroFormula: 100, zeroGrants: 150 }),
       "The changes add up to +$50. The districts with a $0 grant get $100 more under the formula in all, and $150 in new state grants, so their own local taxes cover $50 less and the formula's total stays the same.",
     ));
   it("says state grants rise when $0-grant districts get less", () =>
     assert.equal(
-      sumNote([{ change: 80 }, { change: -30 }], { zeroFormula: -50, zeroGrants: 0 }),
+      formatSumNote([{ change: 80 }, { change: -30 }], { zeroFormula: -50, zeroGrants: 0 }),
       "The changes add up to +$50. The districts with a $0 grant get $50 less under the formula, but a grant can't fall below $0, so the state's grants add up to $50 more and the formula's total stays the same.",
     ));
   it("splits a fall when a $0-grant district still starts to get a grant", () =>
     // one's formula amount falls 300, another's rises 100 and it gets a 100 grant: -200 in all, so local covers 300 less and the changes add up to +300
     assert.equal(
-      sumNote([{ change: 400 }, { change: -100 }], { zeroFormula: -200, zeroGrants: 100 }),
+      formatSumNote([{ change: 400 }, { change: -100 }], { zeroFormula: -200, zeroGrants: 100 }),
       "The changes add up to +$300. The districts with a $0 grant get $200 less under the formula in all, and $100 in new state grants, so their own local taxes cover $300 less and the formula's total stays the same.",
     ));
   it("says only $0 when they add up", () =>
     assert.equal(
-      sumNote([{ change: 0.2 }, { change: -0.1 }], { zeroFormula: 0, zeroGrants: 0 }),
+      formatSumNote([{ change: 0.2 }, { change: -0.1 }], { zeroFormula: 0, zeroGrants: 0 }),
       "The changes add up to $0.",
     ));
 });
 
-describe("onTopAdded", () => {
+describe("computeOnTopAdded", () => {
   // A: 30 children, 11 counted, 2 approved above the cap (13 in all); B: 5 of 5. At 20%, A's 11 scales to 20, and
   // on top of it the 2 approved still count: 22 in all, 9 more than 13. B is never held back
   const districts = [
@@ -707,36 +709,36 @@ describe("onTopAdded", () => {
     { counts: { cur: { sped: 5 } }, iep: { cur: { child: 5, capped: 5 } } },
   ];
   it("adds the students a cap counts, with the approved ones on top", () =>
-    assert.equal(onTopAdded(districts, 0.2), 9));
-  it("counts toward the cap in capNote: 20 in all, 7 more", () => assert.equal(capNote(districts, 0.2).added, 7));
+    assert.equal(computeOnTopAdded(districts, 0.2), 9));
+  it("counts toward the cap in capNote: 20 in all, 7 more", () => assert.equal(formatCapNote(districts, 0.2).added, 7));
   it("never counts past the child count", () =>
     // no cap: A's 30 children plus 2 approved would be 32, so it stops at 30, 17 more; B stays at 5
-    assert.equal(onTopAdded(districts, Infinity), 17));
+    assert.equal(computeOnTopAdded(districts, Infinity), 17));
   it("costs the added students for two years at $4,500 times the ratio", () =>
     // 7 x 4,500 x 2.5 x 2 = 157,500
-    assert.equal(capCost(7, 2.5), 157500));
+    assert.equal(computeCapCost(7, 2.5), 157500));
 });
 
-describe("weightChips", () => {
+describe("buildWeightChips", () => {
   it("lists each weight that differs from current law", () =>
     assert.equal(
-      weightChips({ ...LAW, poverty: 0.5, small: 2 }, LAW),
+      buildWeightChips({ ...LAW, poverty: 0.5, small: 2 }, LAW),
       '<span class="calc-chip">Poverty: 0.25 → 0.50</span><span class="calc-chip">Small school corrections: 1.00 → 2.00</span>',
     ));
-  it("says none at current law", () => assert.equal(weightChips(LAW, LAW), "None: current law"));
+  it("says none at current law", () => assert.equal(buildWeightChips(LAW, LAW), "None: current law"));
   it("lists a changed special education cap", () => {
-    assert.equal(weightChips(LAW, LAW, 0.12), '<span class="calc-chip">Special education cap: 11% → 12%</span>');
-    assert.ok(weightChips(LAW, LAW, Infinity).includes("11% → No cap"));
-    assert.equal(weightChips(LAW, LAW, 0.11), "None: current law");
+    assert.equal(buildWeightChips(LAW, LAW, 0.12), '<span class="calc-chip">Special education cap: 11% → 12%</span>');
+    assert.ok(buildWeightChips(LAW, LAW, Infinity).includes("11% → No cap"));
+    assert.equal(buildWeightChips(LAW, LAW, 0.11), "None: current law");
   });
 });
 
-describe("scatterPoints", () => {
+describe("buildScatterPoints", () => {
   const rows = [
     { id: "a", name: "A", ode: 100, change: 10, odeTotal: 200, admw: 110, ext: 100 },
     { id: "b", name: "B", ode: 0, change: 0, odeTotal: 50, admw: 12, ext: 10 },
   ];
-  const p = scatterPoints(rows, [
+  const p = buildScatterPoints(rows, [
     { id: "a", admr: { cur: 50 } },
     { id: "b", admr: { cur: 5 } },
   ]);
@@ -748,21 +750,21 @@ describe("scatterPoints", () => {
   });
 });
 
-describe("tipHtml", () => {
+describe("renderTip", () => {
   it("names the district with its change, share of funding and rise in weighted students", () =>
     assert.equal(
-      tipHtml({ name: "A & B", change: -1234.4, y: -0.0123, x: 0.031 }),
+      renderTip({ name: "A & B", change: -1234.4, y: -0.0123, x: 0.031 }),
       "<strong>A &#38; B</strong><span>−$1,234, −1.2% of funding</span><span>Weighted students +3.1%</span>",
     ));
 });
 
-describe("swarmSvg", () => {
+describe("renderSwarm", () => {
   const pts = [
     { name: "A & B", x: 0.1, y: 0.005, admr: 50, change: 10 },
     { name: "C", x: 0, y: -0.002, admr: 500, change: -10 },
     { name: "D", x: 0, y: -0.002, admr: 400, change: -8 },
   ];
-  const svg = swarmSvg(pts, 600);
+  const svg = renderSwarm(pts, 600);
   const circles = (s) =>
     [...s.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
   it("draws one dot per district on one axis, the change as a share of funding", () => {
@@ -777,7 +779,7 @@ describe("swarmSvg", () => {
     assert.ok(Math.hypot(c[0] - d[0], c[1] - d[1]) >= 0.75 * (c[2] + d[2]));
   });
   it("draws a light line at every 1% of funding, so a wider scale shows more lines", () => {
-    const wide = swarmSvg([{ name: "A", x: 0, y: 0.04, admr: 9, change: 1 }], 600); // scale ±5%: −5% to +5%
+    const wide = renderSwarm([{ name: "A", x: 0, y: 0.04, admr: 9, change: 1 }], 600); // scale ±5%: −5% to +5%
     assert.equal(wide.match(/class="minor"/g).length, 11);
     assert.equal(svg.match(/class="minor"/g).length, 3); // scale ±1%
   });
@@ -789,14 +791,14 @@ describe("swarmSvg", () => {
       admr: 10 + i * 300,
       change: -1,
     }));
-    const all = circles(swarmSvg([...pile, { name: "Up", x: 0, y: 0.02, admr: 50, change: 5 }], 600));
+    const all = circles(renderSwarm([...pile, { name: "Up", x: 0, y: 0.02, admr: 50, change: 5 }], 600));
     for (const [i, a] of all.entries())
       for (const b of all.slice(i + 1))
         assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= a[2] + b[2] - 0.25 * Math.min(a[2], b[2]) - 0.2);
   });
   it("is an image with a text alternative", () => assert.match(svg, /^<svg[^>]* role="img" aria-label="[^"]+"/));
   it("at current law, draws every dot at zero in a row with a prompt and no labels", () => {
-    const law = swarmSvg(
+    const law = renderSwarm(
       [
         { name: "A", x: 0, y: 0, admr: 50, change: 0 },
         { name: "B", x: 0, y: 0, admr: 9, change: 0 },
@@ -817,38 +819,38 @@ describe("swarmSvg", () => {
       admr: 10,
       change: 1,
     }));
-    const out = swarmSvg([...many, { name: "Tiny", x: 0, y: 0.5, admr: 5, change: 100 }], 600);
+    const out = renderSwarm([...many, { name: "Tiny", x: 0, y: 0.5, admr: 5, change: 100 }], 600);
     assert.ok(out.includes(">+1.0%<") && !out.includes(">+50.0%<"));
     assert.equal(out.match(/class="out"/g).length, 1);
     assert.ok(out.includes("1 dot off the scale"));
   });
 });
 
-describe("nearestDot", () => {
+describe("findNearestDot", () => {
   // a pointer at (10, 0): A (r 2) is 10 away, B (r 3) is 4 away; a dot of r 35 at (40, 0) is 30 away, but holds it
   const dots = [
     { cx: 0, cy: 0, r: 2 },
     { cx: 14, cy: 0, r: 3 },
   ];
-  it("takes the nearest dot within 16px", () => assert.equal(nearestDot(dots, 10, 0), 1));
-  it("finds none further than 16px", () => assert.equal(nearestDot(dots, 100, 100), -1));
+  it("takes the nearest dot within 16px", () => assert.equal(findNearestDot(dots, 10, 0), 1));
+  it("finds none further than 16px", () => assert.equal(findNearestDot(dots, 100, 100), -1));
   it("takes a big dot the pointer is inside, past 16px", () =>
-    assert.equal(nearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
+    assert.equal(findNearestDot([{ cx: 40, cy: 0, r: 35 }], 10, 0), 0));
 });
 
-describe("summarize share", () => {
+describe("computeSummary share", () => {
   it("gives money shifted as a share of the formula's total", () =>
     // gains 100 and 300 of a 10,000 total: 4%
     assert.equal(
-      summarize({ rows: [{ change: 100 }, { change: 300 }, { change: -50 }], holdHarmless: 50 }, 10000).share,
+      computeSummary({ rows: [{ change: 100 }, { change: 300 }, { change: -50 }], holdHarmless: 50 }, 10000).share,
       0.04,
     ));
 });
 
-describe("swarmLayout", () => {
+describe("buildSwarmLayout", () => {
   // two dots at +0.4% and −0.2%: the 98th-percentile share is 0.2%, which snaps up to a 1% scale. On a 600px box the
   // axis runs 12 to 588, so x = 12 + (y + 0.01) / 0.02 × 576: 415.2 and 242.4
-  const s = swarmLayout(
+  const s = buildSwarmLayout(
     [
       { name: "A", x: 0, y: 0.004, admr: 100, change: 10 },
       { name: "B", x: 0, y: -0.002, admr: 25, change: -5 },

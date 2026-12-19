@@ -46,3 +46,17 @@ test("a functional core imports only functional core site files", () => {
   });
   assert.deepEqual(bad, []);
 });
+
+// Biome's naming rule (biome.jsonc) checks module-level function declarations only; an arrow function in a const
+// would slip past it, so module-level functions are declarations (.claude/rules/code.md, "Names")
+test("module-level functions are declarations", () => {
+  // shortcut: a line match, so an arrow whose parameters hold parentheses (a default like `(a = f())`) slips past
+  const ARROW = /^(?:export )?(?:const|let|var) ([\w$]+) =\s*(?:async )?(?:function\b|\([^)]*\)\s*=>|[\w$]+ =>)/gm;
+  const arrows = files.flatMap((f) =>
+    [...readFileSync(join(site, f), "utf8").matchAll(ARROW)]
+      .map(([, name]) => name)
+      .filter((name) => !["$", "h"].includes(name)) // the DOM-lookup and hyperscript shorthands
+      .map((name) => `${f}: ${name}`),
+  );
+  assert.deepEqual(arrows, []);
+});

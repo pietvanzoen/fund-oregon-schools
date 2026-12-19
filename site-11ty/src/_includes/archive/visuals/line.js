@@ -1,10 +1,10 @@
 // pattern: functional core
 // The line visual.
 
-import { esc } from "../../../assets/html.js";
-import { formatAmount, money, niceScale, plainNum } from "../format.js";
-import { lineLabels, xTick } from "./layout.js";
-import { fill, lineRows, notesBlock, vizLinks } from "./rows.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { computeNiceScale, formatAmount, formatMoney, formatPlainNumber } from "../format.js";
+import { computeLineLabels, getTickClass } from "./layout.js";
+import { formatRefs, getLineRows, renderNotesBlock, renderVizLinks } from "./rows.js";
 
 // Lines over time (adr/20261205-1430-line-charts.md): one SVG stretched to the plot with strokes that keep their width;
 // dots, value labels and x labels are HTML placed by percentage, so text keeps its size on a phone. Each line is named at
@@ -13,12 +13,12 @@ import { fill, lineRows, notesBlock, vizLinks } from "./rows.js";
 // Under the plot, one section is the text version (a table of every value) and the notes
 const LINE_H = 240; // the plot's height in px, at every width
 
-export function lineHtml(ctx, v, here) {
+export function renderLine(ctx, v, here) {
   const n = v.x.length;
-  const rows = v.series.map((s) => lineRows(ctx, v, s));
+  const rows = v.series.map((s) => getLineRows(ctx, v, s));
   const cols = v.table_columns || []; // listed in the table only, not drawn (#301)
-  const colRows = cols.map((s) => lineRows(ctx, v, s));
-  const { step, top } = niceScale(
+  const colRows = cols.map((s) => getLineRows(ctx, v, s));
+  const { step, top } = computeNiceScale(
     rows
       .flat()
       .filter(Boolean)
@@ -28,7 +28,7 @@ export function lineHtml(ctx, v, here) {
   );
   const X = (i) => (n === 1 ? 0 : (i / (n - 1)) * 100);
   const Y = (r) => (1 - Number(r.value) / top) * 100;
-  const xLabel = (x) => esc(x).replace(/(\d)-(\d)/g, "$1‑$2");
+  const xLabel = (x) => escapeHtml(x).replace(/(\d)-(\d)/g, "$1‑$2");
   const grid = Array.from(
     { length: Math.round(top / step) + 1 },
     (_, k) => `<span class="viz-line-grid" style="top:${(100 - (k * step * 100) / top).toFixed(2)}%"></span>`,
@@ -53,14 +53,14 @@ export function lineHtml(ctx, v, here) {
         .map((r, i) =>
           r
             ? `<span class="viz-line-dot viz-line-s${j + 1}${X(i) > 66 ? " viz-line-dot--r" : ""}${Y(r) < 25 ? " viz-line-dot--low" : ""}" style="left:${X(i).toFixed(2)}%;top:${Y(r).toFixed(2)}%">` +
-              `<span class="viz-line-tip">${esc(v.series[j].label)}, ${xLabel(v.x[i])}: ${esc(formatAmount(r.value, r.unit, "bar"))}</span></span>`
+              `<span class="viz-line-tip">${escapeHtml(v.series[j].label)}, ${xLabel(v.x[i])}: ${escapeHtml(formatAmount(r.value, r.unit, "bar"))}</span></span>`
             : "",
         )
         .join(""),
     )
     .join("");
   const ys = rows.map((rs) => rs.map((r) => (r ? Y(r) : null)));
-  const labels = lineLabels(
+  const labels = computeLineLabels(
     ys,
     v.series.map((s) => s.label),
     LINE_H,
@@ -70,7 +70,7 @@ export function lineHtml(ctx, v, here) {
     .map(
       ({ j, i, y }) =>
         `<span class="viz-line-end" style="top:${y.toFixed(0)}px"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${esc(v.series[j].label)}</b><br><span class="viz-line-v">${esc(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span></span></span>`,
+        `<span><b>${escapeHtml(v.series[j].label)}</b><br><span class="viz-line-v">${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span></span></span>`,
     )
     .join("");
   // on a phone the names go in a key under the plot instead, so the plot gets the full width; each
@@ -79,18 +79,18 @@ export function lineHtml(ctx, v, here) {
     .map(
       (rs, j) =>
         `<span class="viz-line-item"><span class="viz-line-key viz-line-s${j + 1}"></span>` +
-        `<span><b>${esc(v.series[j].label)}</b> <span class="viz-line-v">${esc(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
+        `<span><b>${escapeHtml(v.series[j].label)}</b> <span class="viz-line-v">${escapeHtml(formatAmount(rs[ends[j]].value, rs[ends[j]].unit, "bar"))} in ${xLabel(v.x[ends[j]])}</span></span></span>`,
     )
     .join("");
   const startLabels = labels.starts
     .map(
       ({ j, i, y }) =>
-        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(i).toFixed(2)}%">${esc(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span>`,
+        `<span class="viz-line-start" style="top:${y.toFixed(0)}px;left:${X(i).toFixed(2)}%">${escapeHtml(formatAmount(rows[j][i].value, rows[j][i].unit, "bar"))}</span>`,
     )
     .join("");
   const xs = v.x
     .map((x, i) => {
-      const t = xTick(i, n);
+      const t = getTickClass(i, n);
       return `<span class="viz-line-x${t ? ` viz-line-x-${t}` : ""}" style="left:${X(i).toFixed(2)}%">${xLabel(x)}</span>`;
     })
     .join("");
@@ -99,25 +99,25 @@ export function lineHtml(ctx, v, here) {
   const unitWords = (u) => ({ $M: "$ million", $B: "$ billion", "%": "percent" })[u] ?? `$ ${u}`;
   // the last drawn column keeps space before the line that starts the grouped columns
   const gl = (j) => (v.table_group && j === rows.length - 1 ? ' class="viz-line-gl"' : "");
-  const cell = (r) => (named ? plainNum(r.value) : money(r));
+  const cell = (r) => (named ? formatPlainNumber(r.value) : formatMoney(r));
   const table =
-    (named ? `<p class="viz-pie-note">Figures in ${esc(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
+    (named ? `<p class="viz-pie-note">Figures in ${escapeHtml(unitWords(rows.flat().find(Boolean).unit))}.</p>` : "") +
     (cols.length
-      ? `<p class="viz-pie-note">The columns after ${esc(v.series.at(-1).label)} are in this table only, not drawn.</p>`
+      ? `<p class="viz-pie-note">The columns after ${escapeHtml(v.series.at(-1).label)} are in this table only, not drawn.</p>`
       : "") +
     // a wide table scrolls sideways; the region can take focus so a keyboard can scroll it
-    `<section class="viz-line-scroll" aria-label="${esc(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${esc(v.title)}</caption>` +
+    `<section class="viz-line-scroll" aria-label="${escapeHtml(v.title)}: table" tabindex="0"><table class="viz-line-table"><caption class="vh">${escapeHtml(v.title)}</caption>` +
     // an optional label over the table columns, saying what they have in common (#301)
     (v.table_group
       ? `<colgroup span="${v.series.length + 1}"></colgroup><colgroup span="${cols.length}"></colgroup><thead>` +
-        `<tr><td colspan="${v.series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${esc(v.table_group)}</th></tr>`
+        `<tr><td colspan="${v.series.length + 1}"></td><th scope="colgroup"${cols.length > 1 ? ` colspan="${cols.length}"` : ""}>${escapeHtml(v.table_group)}</th></tr>`
       : "<thead>") +
-    `<tr><th scope="col">${esc(v.x_label)}</th>` +
-    `${[...v.series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${esc(s.label)}</th>`).join("")}</tr></thead><tbody>` +
+    `<tr><th scope="col">${escapeHtml(v.x_label)}</th>` +
+    `${[...v.series, ...cols].map((s, j) => `<th scope="col"${gl(j)}>${escapeHtml(s.label)}</th>`).join("")}</tr></thead><tbody>` +
     v.x
       .map(
         (x, i) =>
-          `<tr><th scope="row">${esc(x)}</th>${[...rows, ...colRows].map((rs, j) => `<td${gl(j)}>${rs[i] ? esc(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
+          `<tr><th scope="row">${escapeHtml(x)}</th>${[...rows, ...colRows].map((rs, j) => `<td${gl(j)}>${rs[i] ? escapeHtml(cell(rs[i])) : "no figure"}</td>`).join("")}</tr>`,
       )
       .join("") +
     `</tbody></table></section>`;
@@ -129,25 +129,28 @@ export function lineHtml(ctx, v, here) {
     ? `<div class="viz-line-evs" aria-hidden="true" style="height:${marks.length * MARK_H}px">${marks
         .map(
           (m) =>
-            `<span class="viz-line-ev${m.at > 60 ? " viz-line-ev--r" : ""}" style="left:${m.at.toFixed(2)}%;top:${m.k * MARK_H}px">${esc(m.label)}</span>`,
+            `<span class="viz-line-ev${m.at > 60 ? " viz-line-ev--r" : ""}" style="left:${m.at.toFixed(2)}%;top:${m.k * MARK_H}px">${escapeHtml(m.label)}</span>`,
         )
         .join("")}</div>`
     : "";
   const markLines = marks.map((m) => `<span class="viz-line-evline" style="left:${m.at.toFixed(2)}%"></span>`).join("");
   const notes = [
-    ...marks.map((m) => `Marker at ${xLabel(m.x)}, ${esc(m.label)}: ${vizLinks(ctx, esc(fill(ctx, v, m.note)))}`),
+    ...marks.map(
+      (m) =>
+        `Marker at ${xLabel(m.x)}, ${escapeHtml(m.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, m.note)))}`,
+    ),
     ...[...v.series, ...cols]
       .filter((s) => s.gap)
-      .map((s) => `${esc(s.label)}: ${vizLinks(ctx, esc(fill(ctx, v, s.gap)))}`),
-    ...(v.notes || []).map((t) => vizLinks(ctx, esc(fill(ctx, v, t)))),
+      .map((s) => `${escapeHtml(s.label)}: ${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, s.gap)))}`),
+    ...(v.notes || []).map((t) => renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, t)))),
   ];
   const list = table + (notes.length ? `<ul class="viz-notes">${notes.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
   return (
-    `<p class="viz-sub">${v.subtitle ? `${esc(v.subtitle)} ` : ""}Gridlines every ${esc(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
+    `<p class="viz-sub">${v.subtitle ? `${escapeHtml(v.subtitle)} ` : ""}Gridlines every ${escapeHtml(formatAmount(step, v.unit, "step"))}, from ${v.unit === "%" ? "0%" : "$0"}.</p>` +
     `<div class="viz-line-wrap">${markRow}<div class="viz-line-plot" style="height:${LINE_H}px">${grid}${markLines}` +
     `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${paths}</svg>` +
     `<div class="viz-line-marks" aria-hidden="true">${dots}${startLabels}</div><div class="viz-line-ends" aria-hidden="true">${endLabels}</div></div>` +
     `<div class="viz-line-xs" aria-hidden="true">${xs}</div><div class="viz-line-legend" aria-hidden="true">${legend}</div></div>` +
-    notesBlock(here, "Notes and text version", list)
+    renderNotesBlock(here, "Notes and text version", list)
   );
 }

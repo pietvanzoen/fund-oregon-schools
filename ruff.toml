@@ -6,3 +6,15 @@ include = ["tools/**/*.py"]
 [lint]
 # One-line open(...).read() in short-lived scripts and tests; a with-block adds lines without changing behaviour.
 ignore = ["SIM115"]
+# Function size limits set at today's worst function so nothing grows past it; lower each when that function is split,
+# never raise it (.claude/rules/code.md, "Function size"). Ruff's defaults, the target: 10, 6, 12, 5, 50
+extend-select = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]
+mccabe.max-complexity = 161
+pylint.max-returns = 7
+pylint.max-branches = 152
+pylint.max-args = 7
+pylint.max-statements = 317
+
+[lint.per-file-ignores]
+# tests: fixture helpers take many arguments and test methods run long, as Biome allows in site-11ty/test
+"tools/tests/**" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]

@@ -1,29 +1,29 @@
 // The page frame (layout.js) and its link-preview card (og-layout.js), on small fixtures with hand-worked values.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { layout } from "../src/_includes/layout.js";
-import { address, cardPath, titleSize } from "../src/_includes/og-layout.js";
+import { renderLayout } from "../src/_includes/layout.js";
+import { computeTitleSize, formatAddress, toCardPath } from "../src/_includes/og-layout.js";
 
 describe("link-preview card", () => {
   it("names one PNG per page under /og/", () => {
-    assert.equal(cardPath("/"), "/og/index.png");
-    assert.equal(cardPath("/topics/formula/"), "/og/topics/formula.png");
+    assert.equal(toCardPath("/"), "/og/index.png");
+    assert.equal(toCardPath("/topics/formula/"), "/og/topics/formula.png");
   });
   it("shows the page's address without the scheme or trailing slash", () => {
-    assert.equal(address("/"), "oregonedtrail.org");
-    assert.equal(address("/topics/formula/"), "oregonedtrail.org/topics/formula");
+    assert.equal(formatAddress("/"), "oregonedtrail.org");
+    assert.equal(formatAddress("/topics/formula/"), "oregonedtrail.org/topics/formula");
   });
   it("shrinks a title past 50 characters, and again past 90", () => {
-    assert.equal(titleSize("x".repeat(50)), 64);
-    assert.equal(titleSize("x".repeat(51)), 54);
-    assert.equal(titleSize("x".repeat(90)), 54);
-    assert.equal(titleSize("x".repeat(91)), 46);
+    assert.equal(computeTitleSize("x".repeat(50)), 64);
+    assert.equal(computeTitleSize("x".repeat(51)), 54);
+    assert.equal(computeTitleSize("x".repeat(90)), 54);
+    assert.equal(computeTitleSize("x".repeat(91)), 46);
   });
 });
 
-const page = (o) => layout({ url: "/topics/a/", title: "A", body: "", cards: {}, ...o });
+const page = (o) => renderLayout({ url: "/topics/a/", title: "A", body: "", cards: {}, ...o });
 
-describe("layout", () => {
+describe("renderLayout", () => {
   it("only the home title carries the domain", () => {
     assert.match(page({ url: "/" }), /<title>OregonEdTrail\.org: following/);
     assert.match(page({ seo: "A long" }), /<title>A long · Oregon Ed Trail<\/title>/);

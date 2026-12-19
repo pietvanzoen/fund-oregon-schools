@@ -51,7 +51,10 @@ In your clone, read `.claude/rules/code.md` first: it is the rulebook you're che
 6. **Site pages.** Keyboard access, labels and names that match what's shown, live regions that don't repeat, no
    overflow at 390 px. Build the site (`(cd site-11ty && npm ci && npx eleventy && npx html-validate _site && node unused-css.js && npx biome ci && npx tsc -p jsconfig.json)`)
    when the change touches pages, and report what fails.
-7. **Comments and limits.** Comments say only a why, in one line; a known limit is a `shortcut:` comment.
+7. **Names and size** (`code.md` "Names", "Function size"). A module-level function's verb fits what it returns
+   (Biome checks only that the verb is on the list); no new one-letter name at module level, no `l`, `O` or `I`, no
+   project-made abbreviation. A cap in `site-11ty/biome.jsonc` or `ruff.toml` is never raised.
+8. **Comments and limits.** Comments say only a why, in one line; a known limit is a `shortcut:` comment.
 
 Run `make check` (and `ruff check tools/ && ruff format --check tools/` if `tools/` changed). Report failures.
 

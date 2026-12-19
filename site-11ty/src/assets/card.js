@@ -1,11 +1,12 @@
 // pattern: imperative shell
-import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js";
+import { buildCardView, buildNumberedCards, buildPrintEntry, computeCardPosition } from "./card-core.js";
 
 // One preview card for every [data-card] element: hover or focus shows it with a mouse,
 // the first tap shows it on touch screens (the card's Open link or a second tap follows the link).
 {
   const data = JSON.parse(document.getElementById("cards").textContent);
   const card = document.getElementById("card");
+  // biome-ignore lint/style/useNamingConvention: $ is the usual shorthand for a DOM lookup
   const $ = (id) => document.getElementById(id);
   // Go by the input actually used, so touch laptops and phones in desktop mode behave too
   const touch = { matches: matchMedia("(hover: none)").matches };
@@ -21,12 +22,12 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
     Object.assign(document.createElement("span"), { className: "vh", textContent: " (opens in a new tab)" });
   let timer = null;
 
-  const el_ = (tag, props, ...kids) => {
+  const buildElement = (tag, props, ...kids) => {
     const e = Object.assign(document.createElement(tag), props);
     e.append(...kids);
     return e;
   };
-  const ext = (href, ...kids) => el_("a", { href, target: "_blank", rel: "noopener" }, ...kids, newTab());
+  const ext = (href, ...kids) => buildElement("a", { href, target: "_blank", rel: "noopener" }, ...kids, newTab());
   const parts = (ps) => ps.map((p) => (p.url ? ext(p.url, p.text) : p.text));
 
   function show(el) {
@@ -34,7 +35,7 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
     if (!c) return;
     clearTimeout(timer);
     owner = el;
-    const v = cardView(c, el);
+    const v = buildCardView(c, el);
     $("card-kind").textContent = v.kind;
     $("card-icon").setAttribute("href", `#i-${v.icon}`);
     $("card-title").textContent = v.title;
@@ -42,16 +43,20 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
     $("card-lines").replaceChildren(
       ...v.blocks.map((b) =>
         b.item
-          ? el_(
+          ? buildElement(
               "div",
               { className: "card-item" },
-              el_("p", { className: "card-item-title" }, b.item.url ? ext(b.item.url, b.item.title) : b.item.title),
-              ...b.item.lines.map((l) => el_("p", { textContent: l })),
-              ...(b.item.pages ? [el_("p", { className: "card-pages" }, ...parts(b.item.pages))] : []),
+              buildElement(
+                "p",
+                { className: "card-item-title" },
+                b.item.url ? ext(b.item.url, b.item.title) : b.item.title,
+              ),
+              ...b.item.lines.map((line) => buildElement("p", { textContent: line })),
+              ...(b.item.pages ? [buildElement("p", { className: "card-pages" }, ...parts(b.item.pages))] : []),
             )
           : b.pages
-            ? el_("p", { className: "card-pages" }, ...parts(b.pages))
-            : el_("p", { textContent: b.text }),
+            ? buildElement("p", { className: "card-pages" }, ...parts(b.pages))
+            : buildElement("p", { textContent: b.text }),
       ),
     );
     const open = $("card-open");
@@ -73,12 +78,12 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
     $("card-close").hidden = !touch.matches;
     card.hidden = false;
     el.setAttribute("aria-describedby", "card");
-    place(el);
+    setCardPlacement(el);
   }
 
-  function place(el) {
+  function setCardPlacement(el) {
     card.classList.remove("sheet"); // measured at its floating size
-    const at = cardPosition(
+    const at = computeCardPosition(
       el.getBoundingClientRect(),
       { width: card.offsetWidth, height: card.offsetHeight },
       { width: innerWidth, height: innerHeight, scrollX, scrollY },
@@ -157,7 +162,7 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
 {
   const data = JSON.parse(document.getElementById("cards").textContent);
   const chips = [...document.querySelectorAll("main .cite")];
-  const { nums, list } = numberCards(
+  const { nums, list } = buildNumberedCards(
     chips.map((el) => el.dataset.card),
     data,
   );
@@ -166,7 +171,7 @@ import { cardPosition, cardView, numberCards, printEntry } from "./card-core.js"
       el.append(Object.assign(document.createElement("span"), { className: "cite-num", textContent: nums[i] }));
   });
   const entry = (li, c) => {
-    const e = printEntry(c, location.href);
+    const e = buildPrintEntry(c, location.href);
     li.append(Object.assign(document.createElement("strong"), { textContent: e.title }));
     if (e.line) li.append(` · ${e.line}`);
     if (e.url) li.append(Object.assign(document.createElement("span"), { className: "u", textContent: e.url }));

@@ -1,22 +1,28 @@
 // pattern: functional core
 // The registry of everything that gets a card (people, topics, guides, terms, visuals), plus the glossary matchers and link tables.
-// registry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
+// buildRegistry(d) is pure: it takes the indexed archive (data.js) and returns what the build adds to it.
 
-import { clip, plain, reEscape, termSlug } from "./format.js";
+import { escapeRegex, toPlainText, toTermSlug, truncate } from "./format.js";
 import { DIAGRAMS } from "./visuals/rows.js";
 
-export const termTitle = (g) => (g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term);
+export function formatTermTitle(g) {
+  return g.kind === "acronym" && g.full_name ? `${g.term}: ${g.full_name}` : g.term;
+}
 // The card for a term's page, wherever a link to it appears (Terms on this page, Related pages)
-export const termCard = (g) => ({
-  kind: g.kind === "acronym" ? "Abbreviation" : "Term",
-  icon: "term",
-  title: termTitle(g),
-  url: `/glossary/${termSlug(g.term)}/`,
-  lines: [g.tooltip || clip(plain(g.definition), 160)],
-});
+export function buildTermCard(g) {
+  return {
+    kind: g.kind === "acronym" ? "Abbreviation" : "Term",
+    icon: "term",
+    title: formatTermTitle(g),
+    url: `/glossary/${toTermSlug(g.term)}/`,
+    lines: [g.tooltip || truncate(toPlainText(g.definition), 160)],
+  };
+}
 // Every row, found in page text for "Terms on this page" and its term page's backlinks. An acronym matches in its
 // own case or as its full name (pages usually write "State School Fund"); words match in any case
-const wordRe = (w, flags) => new RegExp(`(^|[^\\w-])${reEscape(w)}(?![\\w-])`, flags);
+function buildWordRegex(w, flags) {
+  return new RegExp(`(^|[^\\w-])${escapeRegex(w)}(?![\\w-])`, flags);
+}
 
 const TITLE = { Governor: "Gov.", Senate: "Sen.", House: "Rep." };
 
@@ -49,7 +55,7 @@ export const PAGE_FILES = {
   "glossary.md": "/glossary/",
 };
 
-const personEntity = (p) => {
+function buildPersonEntity(p) {
   const seat = [p.party && p.district ? `${p.party}-District ${p.district}` : "", p.area].filter(Boolean).join(", ");
   return {
     kind: "Person",
@@ -60,9 +66,9 @@ const personEntity = (p) => {
     name: p.name,
     row: p,
   };
-};
+}
 
-const topicEntity = (f, { data, content: text }) => {
+function buildTopicEntity(f, { data, content: text }) {
   const summary = String(data.summary || "").trim();
   const h1 = (text.match(/^# (.+)$/m)?.[1] ?? f).trim();
   const lead = (text.split(/^## Analysis\s*$/m)[1] || text.split("\n\n")[1] || "").trim().split(/\n\s*\n/)[0];
@@ -71,7 +77,7 @@ const topicEntity = (f, { data, content: text }) => {
     icon: "topic",
     title: h1,
     url: `/topics/${f.slice(0, -3)}/`,
-    lines: [summary || clip(plain(lead))],
+    lines: [summary || truncate(toPlainText(lead))],
     summary,
     text,
     seo: data.title?.trim(),
@@ -81,7 +87,7 @@ const topicEntity = (f, { data, content: text }) => {
     parent: data.parent ? `topic:${String(data.parent).trim()}` : "",
     order: data.order ?? "",
   };
-};
+}
 
 // Fails the build on a topic whose group, order or parent front matter is wrong
 function checkTopics(entities, topicFiles) {
@@ -107,7 +113,7 @@ function checkTopics(entities, topicFiles) {
 
 // Topic ids in the order the topic list shows them: by group, overview pages by `order` then title without a
 // leading "The", each followed by its part pages by title
-export function orderTopics(entities, topicFiles) {
+export function sortTopics(entities, topicFiles) {
   const bare = (id) => entities[id].title.replace(/^The /, "");
   const ids = topicFiles.map((f) => `topic:${f.slice(0, -3)}`);
   const byTitle = (a, b) => bare(a).localeCompare(bare(b));
@@ -122,7 +128,7 @@ export function orderTopics(entities, topicFiles) {
 }
 
 // Guides walk through topics in order: each step is our own cited text linking its topic (adr/20261205-2242-guides-write-their-own-step-text.md)
-const guideEntity = (f, { data, content: text }) => {
+function buildGuideEntity(f, { data, content: text }) {
   const summary = String(data.summary || "").trim();
   return {
     kind: "Guide",
@@ -136,17 +142,17 @@ const guideEntity = (f, { data, content: text }) => {
     seo: data.title?.trim(),
     description: data.description?.trim(),
   };
-};
+}
 
 // Each row links to its term page on first use (a term of art in any case, its card showing its tooltip).
 // A label, a word this site gives its own meaning, gets no link in running text but still lists in Terms on this page.
-const termEntity = (g) =>
-  g.kind === "acronym"
+function buildTermEntity(g) {
+  return g.kind === "acronym"
     ? {
         kind: "Abbreviation",
         icon: "term",
         title: g.full_name || g.term,
-        url: `/glossary/${termSlug(g.term)}/`,
+        url: `/glossary/${toTermSlug(g.term)}/`,
         lines: [g.tooltip],
         term: g.term,
         full: g.full_name, // its full name gets the card too, in any case
@@ -155,29 +161,32 @@ const termEntity = (g) =>
         kind: "Term",
         icon: "term",
         title: g.term,
-        url: `/glossary/${termSlug(g.term)}/`,
-        lines: [g.tooltip || clip(plain(g.definition), 160)],
+        url: `/glossary/${toTermSlug(g.term)}/`,
+        lines: [g.tooltip || truncate(toPlainText(g.definition), 160)],
         term: g.term,
         ci: true,
       };
+}
 
-const visualEntity = (v) => ({
-  kind: DIAGRAMS.has(v.kind) ? "Diagram" : "Chart",
-  icon: DIAGRAMS.has(v.kind) ? "diagram" : "chart",
-  title: v.title,
-  url: `/visuals/${v.id}/`,
-  lines: [v.description],
-});
+function buildVisualEntity(v) {
+  return {
+    kind: DIAGRAMS.has(v.kind) ? "Diagram" : "Chart",
+    icon: DIAGRAMS.has(v.kind) ? "diagram" : "chart",
+    title: v.title,
+    url: `/visuals/${v.id}/`,
+    lines: [v.description],
+  };
+}
 
-export function registry({ people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals }) {
+export function buildRegistry({ people, topics, topicFiles, guides, guideFiles, glossaryAll, visuals }) {
   const entities = {};
-  for (const p of people) entities[`person:${p.id}`] = personEntity(p);
-  for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = topicEntity(f, topics[f]);
+  for (const p of people) entities[`person:${p.id}`] = buildPersonEntity(p);
+  for (const f of topicFiles) entities[`topic:${f.slice(0, -3)}`] = buildTopicEntity(f, topics[f]);
   checkTopics(entities, topicFiles);
-  const topicOrder = orderTopics(entities, topicFiles);
-  for (const f of guideFiles) entities[`guide:${f.slice(0, -3)}`] = guideEntity(f, guides[f]);
-  for (const g of glossaryAll.filter((g) => g.kind !== "label")) entities[`term:${g.term}`] = termEntity(g);
-  for (const v of Object.values(visuals)) entities[`visual:${v.id}`] = visualEntity(v);
+  const topicOrder = sortTopics(entities, topicFiles);
+  for (const f of guideFiles) entities[`guide:${f.slice(0, -3)}`] = buildGuideEntity(f, guides[f]);
+  for (const g of glossaryAll.filter((g) => g.kind !== "label")) entities[`term:${g.term}`] = buildTermEntity(g);
+  for (const v of Object.values(visuals)) entities[`visual:${v.id}`] = buildVisualEntity(v);
 
   // Analysis file path -> entity id, for backticked references like `people/kotek.md#esf`
   const FILE_ENTITY = Object.fromEntries([
@@ -189,8 +198,8 @@ export function registry({ people, topics, topicFiles, guides, guideFiles, gloss
   const termRes = glossaryAll.map((g) => [
     g,
     g.kind === "acronym"
-      ? [wordRe(g.term, ""), g.full_name && wordRe(g.full_name, "i")].filter(Boolean)
-      : [wordRe(g.term, "i")],
+      ? [buildWordRegex(g.term, ""), g.full_name && buildWordRegex(g.full_name, "i")].filter(Boolean)
+      : [buildWordRegex(g.term, "i")],
   ]);
   return { entities, topicOrder, FILE_ENTITY, termRes };
 }

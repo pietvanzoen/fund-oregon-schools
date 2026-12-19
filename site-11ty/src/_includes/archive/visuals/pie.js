@@ -1,10 +1,10 @@
 // pattern: functional core
 // The pie visual.
 
-import { esc } from "../../../assets/html.js";
-import { plainNum } from "../format.js";
-import { ringAngles } from "./layout.js";
-import { fill, halfUnit, notesBlock, rowOf, vizLinks } from "./rows.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { formatPlainNumber } from "../format.js";
+import { computeRingAngles } from "./layout.js";
+import { computeHalfUnit, formatRefs, getRow, renderNotesBlock, renderVizLinks } from "./rows.js";
 
 // A two-ring pie drawn with conic-gradient (adr/20261204-1509-pie-charts-with-our-own-css.md): groups inside (state and
 // local), their slices outside. The picture is aria-hidden; the list beside it names every group and slice with its
@@ -15,18 +15,18 @@ const PIE = [
   ["var(--muted)", "var(--pie-slate-2)", "var(--pie-slate-3)", "var(--pie-slate-4)", "var(--pie-slate-5)"],
 ];
 const PIE_INNER = ["var(--pie-blue-in)", "var(--pie-slate-in)"];
-export function pieHtml(ctx, v, here) {
+export function renderPie(ctx, v, here) {
   const file = `analysis/visuals/${v.id}.json`;
-  const val = (ref) => Number(rowOf(ctx, v, ref).value);
+  const val = (ref) => Number(getRow(ctx, v, ref).value);
   // slices match their group within rounding (as check_citations.py's adds_up), so scaling a ring closes only that gap
   for (const g of v.groups) {
     const sum = g.slices.reduce((a, x) => a + val(x.ref), 0);
-    const tol = (g.slices.length + 1) * halfUnit(rowOf(ctx, v, g.ref).value);
+    const tol = (g.slices.length + 1) * computeHalfUnit(getRow(ctx, v, g.ref).value);
     if (Math.abs(sum - val(g.ref)) > tol + 1e-9)
       throw new Error(`${file}: group ${g.ref}: its slices add up to ${sum}, not ${val(g.ref)}`);
   }
   const ring = (items) =>
-    ringAngles(
+    computeRingAngles(
       items.map((x) => x.n),
       file,
     ).map((a, i) => ({ ...items[i], ...a }));
@@ -42,24 +42,24 @@ export function pieHtml(ctx, v, here) {
   const inner = ring(v.groups.map((g, i) => ({ n: val(g.ref), col: PIE_INNER[i], label: g.label })));
   const tag = (x) => {
     const a = (((x.from + x.to) / 2) * Math.PI) / 180;
-    return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${esc(x.label)}</span>`;
+    return `<span class="viz-pie-tag" style="left:${(50 + 15 * Math.sin(a)).toFixed(1)}%;top:${(50 - 15 * Math.cos(a)).toFixed(1)}%">${escapeHtml(x.label)}</span>`;
   };
-  const sw = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
+  const swatch = (col) => `<span class="viz-swatch" style="background:${col}" aria-hidden="true"></span>`;
   // a table: name, amount in the chart's unit (named once, in the header), share. A share is our derived row; under 0.1%
   // it would print as 0.0%, so it shows as <0.1%
-  const num = (ref) => plainNum(rowOf(ctx, v, ref).value);
+  const num = (ref) => formatPlainNumber(getRow(ctx, v, ref).value);
   const pct = (x) => {
     if (!x.share) return "";
-    const n = Number(rowOf(ctx, v, x.share).value);
+    const n = Number(getRow(ctx, v, x.share).value);
     return n || !val(x.ref) ? `${n}%` : "&lt;0.1%";
   };
   const shared = v.groups.some((g) => g.share || g.slices.some((x) => x.share));
   const row = (cls, col, label, x) =>
-    `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? sw(col) : ""}<span>${esc(label)}</span></span></th>` +
+    `<tr class="${cls}"><th scope="row"><span class="viz-pie-name">${col ? swatch(col) : ""}<span>${escapeHtml(label)}</span></span></th>` +
     `<td>${num(x.ref ?? x)}</td>${shared ? `<td>${pct(x)}</td>` : ""}</tr>`;
   const key =
     `<div class="viz-pie-key"><table class="viz-pie-table"><thead><tr><th scope="col">Source</th>` +
-    `<th scope="col">$ ${esc(v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
+    `<th scope="col">$ ${escapeHtml(v.unit)}</th>${shared ? `<th scope="col">Share</th>` : ""}</tr></thead>` +
     v.groups
       .map(
         (g, i) =>
@@ -70,12 +70,12 @@ export function pieHtml(ctx, v, here) {
     (v.total ? `<tfoot>${row("viz-pie-total", "", "Total", v.total)}</tfoot>` : "") +
     `</table>${shared ? `<p class="viz-pie-note">Shares of the total are our calculation.</p>` : ""}</div>`;
   const notes = v.notes?.length
-    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${vizLinks(ctx, esc(fill(ctx, v, n)))}</li>`).join("")}</ul>`
+    ? `<ul class="viz-notes">${v.notes.map((n) => `<li>${renderVizLinks(ctx, escapeHtml(formatRefs(ctx, v, n)))}</li>`).join("")}</ul>`
     : "";
   return (
-    (v.subtitle ? `<p class="viz-sub">${esc(v.subtitle)}</p>` : "") +
+    (v.subtitle ? `<p class="viz-sub">${escapeHtml(v.subtitle)}</p>` : "") +
     `<div class="viz-pie-wrap"><div class="viz-pie-disc" aria-hidden="true" style="background:${gradient(outer)}">` +
     `<div class="viz-pie-in" style="background:${gradient(inner)}"></div>${inner.map(tag).join("")}</div>${key}</div>` +
-    (notes && notesBlock(here, "Notes", notes))
+    (notes && renderNotesBlock(here, "Notes", notes))
   );
 }

@@ -4,17 +4,19 @@
 import fs from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
-import { CARD, cardTree } from "./og-layout.js";
+import { buildCardTree, CARD } from "./og-layout.js";
 
-const font = (weight) => ({
-  name: "Lexend",
-  weight,
-  style: "normal",
-  data: fs.readFileSync(new URL(`./fonts/lexend-${weight}.ttf`, import.meta.url)),
-});
-const FONTS = [font(400), font(600), font(700)];
+function loadFont(weight) {
+  return {
+    name: "Lexend",
+    weight,
+    style: "normal",
+    data: fs.readFileSync(new URL(`./fonts/lexend-${weight}.ttf`, import.meta.url)),
+  };
+}
+const FONTS = [loadFont(400), loadFont(600), loadFont(700)];
 
 export async function renderCard(page) {
-  const svg = await satori(cardTree(page), { ...CARD, fonts: FONTS });
+  const svg = await satori(buildCardTree(page), { ...CARD, fonts: FONTS });
   return new Resvg(svg, { fitTo: { mode: "original" } }).render().asPng();
 }

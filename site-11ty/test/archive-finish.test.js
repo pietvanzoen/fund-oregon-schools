@@ -1,7 +1,7 @@
 // The layout pass (src/_includes/archive/finish.js): backlinks and the charts-and-diagrams list, on a six-page fixture.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { backLink, finish } from "../src/_includes/archive/finish.js";
+import { findBackLink, updatePages } from "../src/_includes/archive/finish.js";
 import { Page } from "../src/_includes/archive/page.js";
 
 // topic:b comes before topic:a in the topic list, though "Topic A" sorts first by title
@@ -35,7 +35,7 @@ const build = () => {
     page("person:p", "A person", ["glossary:t"]),
     Object.assign(page("retired", "Retired", ["topic:a"]), { noindex: true }),
   ];
-  finish(ctx, pages);
+  updatePages(ctx, pages);
   return Object.fromEntries(pages.map((p) => [p.id, p]));
 };
 const ids = (p) => p.backlinks.map((b) => b.id).sort();
@@ -81,7 +81,7 @@ describe("related pages on a term's page", () => {
     assert.match(aside, /People<\/h3><ul class="side-list"><li><a[^>]+href="\/person\/p\/"/));
 });
 
-describe("finish: terms on this page", () => {
+describe("updatePages: terms on this page", () => {
   const ctx = { entities: {}, topicOrder: [], start: "", gitDate: () => "", visuals: {} };
   const term = (t) => ({ term: t, kind: "term", definition: "A term.", tooltip: "A term." });
   // a page with n terms, named "Term A", "Term B" and so on (alphabetical, so the order they sit in is the order they list)
@@ -94,7 +94,7 @@ describe("finish: terms on this page", () => {
     const all = new Page(ctx, "visuals", "/visuals/", "Charts and diagrams");
     all.body = "";
     all.sourceFile = "f.md";
-    finish(ctx, [p, all]);
+    updatePages(ctx, [p, all]);
     return p.aside;
   };
   const items = (html) => [...html.matchAll(/<li><a href="\/glossary\/([\w-]+)\//g)].map((m) => m[1]);
@@ -126,20 +126,20 @@ describe("a topic with no sections", () => {
     p.body = "<h1>Topic A</h1><p>no sections</p>";
     p.sourceFile = "analysis/topics/a.md";
     assert.throws(
-      () => finish({ ...ctx, visuals: {} }, [p, page("visuals", "Charts and diagrams")]),
+      () => updatePages({ ...ctx, visuals: {} }, [p, page("visuals", "Charts and diagrams")]),
       /analysis\/topics\/a\.md: no ## section/,
     );
   });
 });
 
-describe("backLink", () => {
+describe("findBackLink", () => {
   it("names the list a page belongs to", () => {
-    assert.deepEqual(backLink({ id: "person:x" }, false), ["Who decides", "/who-decides/"]);
-    assert.deepEqual(backLink({ id: "glossary:x" }, false), ["Glossary", "/glossary/"]);
-    assert.deepEqual(backLink({ id: "visual:x" }, false), ["Charts and diagrams", "/visuals/"]);
-    assert.deepEqual(backLink({ id: "guide:x" }, true), ["Guides", "/guides/"]);
+    assert.deepEqual(findBackLink({ id: "person:x" }, false), ["Who decides", "/who-decides/"]);
+    assert.deepEqual(findBackLink({ id: "glossary:x" }, false), ["Glossary", "/glossary/"]);
+    assert.deepEqual(findBackLink({ id: "visual:x" }, false), ["Charts and diagrams", "/visuals/"]);
+    assert.deepEqual(findBackLink({ id: "guide:x" }, true), ["Guides", "/guides/"]);
   });
   it("has none for other pages", () => {
-    assert.equal(backLink({ id: "topic:x" }, false), null);
+    assert.equal(findBackLink({ id: "topic:x" }, false), null);
   });
 });

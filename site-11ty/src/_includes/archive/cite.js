@@ -5,7 +5,7 @@ import path from "node:path";
 import { BLOB } from "../site.js";
 
 // A card for one citation chip; built per chip because the page number differs
-export function citeCard({ srcInfo, news, derived }, kind, body) {
+export function buildCiteCard({ srcInfo, news, derived }, kind, body) {
   body = body.trim();
   if (kind === "SRC") {
     const [, p, page] = body.match(/^(.*?)(?:\s+p\.(\d+)(?:-\d+)?)?$/);
@@ -17,10 +17,10 @@ export function citeCard({ srcInfo, news, derived }, kind, body) {
       title: s.title || path.basename(p),
       url,
       external: true,
-      lines: [meta(s.url, [s.date && `Dated ${s.date}`, page && `cited at page ${page}`])],
+      lines: [formatCardMeta(s.url, [s.date && `Dated ${s.date}`, page && `cited at page ${page}`])],
       also: { label: "Archived copy", url: s.copy || `${BLOB}sources/${p}` },
       icon: "doc",
-      chip: `${shortTitle(s.title || path.basename(p))}${page ? `, p.${page}` : ""}`,
+      chip: `${formatShortTitle(s.title || path.basename(p))}${page ? `, p.${page}` : ""}`,
       cls: "src",
     };
   }
@@ -74,21 +74,21 @@ export function citeCard({ srcInfo, news, derived }, kind, body) {
     title: s.title || path.basename(p),
     url: s.url ? s.url + at : null,
     external: true,
-    lines: [meta(s.url, [s.date && `Dated ${s.date}`, ts && `cited at ${ts}`])],
+    lines: [formatCardMeta(s.url, [s.date && `Dated ${s.date}`, ts && `cited at ${ts}`])],
     also: file ? { label: "Archived copy", url: s.copy || `${BLOB}sources/${file}` } : undefined,
     icon: "video",
-    chip: `${shortTitle(s.title || "Recording")}${ts ? `, ${ts}` : ""}`,
+    chip: `${formatShortTitle(s.title || "Recording")}${ts ? `, ${ts}` : ""}`,
     cls: "vid",
   };
 }
 
 // A card's source line: the publisher's domain, then date and place cited
-export function meta(url, parts) {
+export function formatCardMeta(url, parts) {
   const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
   return [host, parts.filter(Boolean).join(", ")].filter(Boolean).join(" · ");
 }
 
-export function shortTitle(t) {
+export function formatShortTitle(t) {
   t = t.split(" (")[0];
   const head = t.split(": ")[0];
   t = head.length >= 8 ? head : t;

@@ -1,29 +1,29 @@
 // pattern: functional core
 // The flow diagram.
 
-import { esc } from "../../../assets/html.js";
-import { flowBoxes, flowGroups } from "./rows.js";
+import { escapeHtml } from "../../../assets/html.js";
+import { getFlowBoxes, getFlowGroups } from "./rows.js";
 
 // Each step with its citations, as a list under the diagram on its own page
-export function flowSteps(v) {
-  const box = Object.fromEntries(flowBoxes(v).map((b) => [b.id, b]));
+export function buildFlowSteps(v) {
+  const box = Object.fromEntries(getFlowBoxes(v).map((b) => [b.id, b]));
   const goes = (b) =>
     v.arrows
       .filter((a) => a.from === b.id)
       .map(
         (a) =>
           `<li${a.open ? ' class="open"' : ""}><span aria-hidden="true">→ </span>` +
-          `<a href="#${v.id}-${a.to}">${esc(box[a.to].label)}</a>: ${esc(a.label)} ${a.cite || `<em>(${esc(a.open)})</em>`}</li>`,
+          `<a href="#${v.id}-${a.to}">${escapeHtml(box[a.to].label)}</a>: ${escapeHtml(a.label)} ${a.cite || `<em>(${escapeHtml(a.open)})</em>`}</li>`,
       )
       .join("");
-  return `<h3>Each step and its source</h3><ol class="flow">${flowGroups(v)
+  return `<h3>Each step and its source</h3><ol class="flow">${getFlowGroups(v)
     .map(
       (g) =>
-        `<li class="flow-row"><p class="flow-row-name">${esc(g.name)}</p><ul class="flow-boxes">${g.boxes
+        `<li class="flow-row"><p class="flow-row-name">${escapeHtml(g.name)}</p><ul class="flow-boxes">${g.boxes
           .map(
             (b) =>
-              `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label"><strong>${esc(b.label)}</strong> ${b.cite || ""}</p>` +
-              (b.open ? `<p class="flow-open">Not yet confirmed: ${esc(b.open)}</p>` : "") +
+              `<li class="flow-box${b.open ? " open" : ""}" id="${v.id}-${b.id}"><p class="flow-label"><strong>${escapeHtml(b.label)}</strong> ${b.cite || ""}</p>` +
+              (b.open ? `<p class="flow-open">Not yet confirmed: ${escapeHtml(b.open)}</p>` : "") +
               (goes(b) ? `<ul class="flow-to">${goes(b)}</ul>` : "") +
               `</li>`,
           )
@@ -35,8 +35,8 @@ export function flowSteps(v) {
 // The flow as one SVG drawn at build time, desktop first (on phones it scales down and readers zoom): each row of the file is a band of
 // containers (groups) side by side on a grid of `columns`, boxes sit in a row inside their container, arrows run box to box.
 // shortcut: label width is estimated at 0.56em per character, not measured; if a label overflows, shorten it or widen W
-export function flowSvg(v) {
-  const ids = new Set(flowBoxes(v).map((b) => b.id));
+export function renderFlow(v) {
+  const ids = new Set(getFlowBoxes(v).map((b) => b.id));
   for (const a of v.arrows)
     for (const end of [a.from, a.to])
       if (!ids.has(end))
@@ -70,7 +70,7 @@ export function flowSvg(v) {
       col += g.span;
       const bw = Math.min(200, (w - 2 * PAD - GAP * (g.boxes.length - 1)) / g.boxes.length);
       const lines = g.boxes.map((b) => wrap(b.label, bw));
-      const bh = 14 + LH * Math.max(...lines.map((l) => l.length));
+      const bh = 14 + LH * Math.max(...lines.map((line) => line.length));
       let bx = x + (w - (g.boxes.length * bw + GAP * (g.boxes.length - 1))) / 2;
       g.boxes.forEach((b, i) => {
         at[b.id] = { x: bx, y: y + TOP, w: bw, h: bh, lines: lines[i], open: !!b.open };
@@ -112,20 +112,20 @@ export function flowSvg(v) {
   });
   const n = (x) => +x.toFixed(1);
   return (
-    `<div class="flow-svg"><svg viewBox="0 0 ${W} ${n(H)}" role="img" aria-label="${esc(v.title)}. The text version follows." focusable="false">` +
+    `<div class="flow-svg"><svg viewBox="0 0 ${W} ${n(H)}" role="img" aria-label="${escapeHtml(v.title)}. The text version follows." focusable="false">` +
     `<defs><marker id="${v.id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fs-head"/></marker></defs>` +
     groups
       .map((g) => `<rect class="fs-group" x="${n(g.x)}" y="${n(g.y)}" width="${n(g.w)}" height="${n(g.h)}" rx="12"/>`)
       .join("") +
     paths.join("") + // container names go over the arrows, on a halo, so an arrow passing through never hides one
     groups
-      .map((g) => `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${esc(g.name)}</text>`)
+      .map((g) => `<text class="fs-group-name" x="${n(g.x + PAD)}" y="${n(g.y + 21)}">${escapeHtml(g.name)}</text>`)
       .join("") +
     Object.values(at)
       .map(
         (b) =>
           `<rect class="fs-box${b.open ? " open" : ""}" x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="8"/>` +
-          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - LH * b.lines.length) / 2 + FS)}">${b.lines.map((l, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${esc(l)}</tspan>`).join("")}</text>`,
+          `<text class="fs-label" x="${n(b.x + b.w / 2)}" y="${n(b.y + (b.h - LH * b.lines.length) / 2 + FS)}">${b.lines.map((line, i) => `<tspan x="${n(b.x + b.w / 2)}"${i ? ` dy="${LH}"` : ""}>${escapeHtml(line)}</tspan>`).join("")}</text>`,
       )
       .join("") +
     `</svg></div>`
