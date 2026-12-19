@@ -43,6 +43,7 @@ import {
   renderTip,
   renderToneAttr,
   renderWeightEffects,
+  renderWeightEffectsTable,
   toModeRows,
 } from "../src/assets/calculator-view.js";
 
@@ -950,5 +951,14 @@ describe("renderWeightEffects", () => {
       '<tr><th scope="row">English learners</th><td>$2,000</td><td>$990</td><td>50%</td><td>1</td><td>1</td></tr>' +
         '<tr><th scope="row">Special education</th><td>$0</td><td>$0</td><td>–</td><td>0</td><td>0</td></tr>',
     );
+  });
+});
+
+describe("renderWeightEffectsTable", () => {
+  const html = renderWeightEffectsTable([], "x");
+  it("names the table by its caption and gives the six column headings", () => {
+    assert.match(html, /aria-labelledby="x-cap"><table class="calc-groups"><caption id="x-cap"/);
+    assert.equal(html.match(/<th scope="col">/g).length, 6);
+    assert.match(html, /<tbody id="x"><\/tbody>/);
   });
 });
