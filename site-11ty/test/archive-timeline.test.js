@@ -4,12 +4,12 @@ import { describe, it } from "node:test";
 import { parseTimelineRows, toIcsCalendar } from "../src/_includes/archive/timeline.js";
 
 const TEXT = [
-  "| Date | Event | Source |",
-  "|---|---|---|",
-  "| 2026-08 | A month | [SRC:a.pdf] |",
-  "| 2027-01-19 | Session begins | [SRC:b.html] |",
-  "| 2027-01-21 | Senate Committee on Education meets, 8 a.m.: [SB 1](https://x/SB1); Media (minor: no K-12 funding item on the agenda) | [SRC:c.pdf] |",
-  "| 2027-12-30 to 01-02 | Committee days, rates; [a](https://x) | [SRC:d.pdf] |",
+  "| Date | Type | Event | Source |",
+  "|---|---|---|---|",
+  "| 2026-08 | Key dates | A month | [SRC:a.pdf] |",
+  "| 2027-01-19 | Key dates | Session begins | [SRC:b.html] |",
+  "| 2027-01-21 | Public hearing | Senate Committee on Education meets, 8 a.m.: [SB 1](https://x/SB1); Media (minor: no K-12 funding item on the agenda) | [SRC:c.pdf] |",
+  "| 2027-12-30 to 01-02 | Key dates | Committee days, rates; [a](https://x) | [SRC:d.pdf] |",
 ].join("\n");
 
 describe("parseTimelineRows", () => {
@@ -26,6 +26,10 @@ describe("parseTimelineRows", () => {
     );
     assert.equal(rows[2].event, "Senate Committee on Education meets, 8 a.m.: [SB 1](https://x/SB1); Media");
     assert.equal(rows[1].source, "[SRC:b.html]");
+    assert.deepEqual(
+      rows.map((r) => r.type),
+      ["Key dates", "Key dates", "Public hearing", "Key dates"],
+    );
   });
 });
 
@@ -41,8 +45,17 @@ describe("toIcsCalendar", () => {
     assert.match(ics, /^BEGIN:VCALENDAR\r\nVERSION:2.0\r\n/);
     assert.ok(ics.endsWith("END:VCALENDAR\r\n"));
   });
+  it("names each event's type as its category, and the calendar by the name given", () => {
+    assert.match(ics, /SUMMARY:Committee days\\, rates\\; a\r\nCATEGORIES:Key dates\r\n/);
+    assert.match(ics, /X-WR-CALNAME:Oregon Ed Trail: K-12 funding dates\r\n/);
+    const named = toIcsCalendar([], "2027-01-01", "public hearings on K-12 funding");
+    assert.match(named, /X-WR-CALNAME:Oregon Ed Trail: public hearings on K-12 funding\r\n/);
+  });
   it("folds lines longer than 75 octets", () => {
-    const long = toIcsCalendar(parseTimelineRows(`| 2027-02-01 | ${"Ways and Means ".repeat(10)} | x |`), "2027-01-01");
+    const long = toIcsCalendar(
+      parseTimelineRows(`| 2027-02-01 | Money | ${"Ways and Means ".repeat(10)} | x |`),
+      "2027-01-01",
+    );
     const lines = long.split("\r\n");
     assert.ok(lines.every((l) => new TextEncoder().encode(l).length <= 75));
     assert.ok(lines.some((l) => l.startsWith(" ")));
@@ -52,7 +65,10 @@ describe("toIcsCalendar", () => {
 describe("toIcsCalendar ids", () => {
   it("keeps an event's id when its text changes, and tells rows with different citations apart", () => {
     const uid = (row) => toIcsCalendar(parseTimelineRows(row), "2027-01-01").match(/UID:(.+)/)[1];
-    assert.equal(uid("| 2027-02-01 | Old text | [SRC:a.pdf] |"), uid("| 2027-02-01 | New text | [SRC:a.pdf] |"));
-    assert.notEqual(uid("| 2027-02-01 | X | [SRC:a.pdf] |"), uid("| 2027-02-01 | X | [SRC:b.pdf] |"));
+    assert.equal(
+      uid("| 2027-02-01 | Money | Old text | [SRC:a.pdf] |"),
+      uid("| 2027-02-01 | Key dates | New text | [SRC:a.pdf] |"),
+    );
+    assert.notEqual(uid("| 2027-02-01 | Money | X | [SRC:a.pdf] |"), uid("| 2027-02-01 | Money | X | [SRC:b.pdf] |"));
   });
 });

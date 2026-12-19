@@ -128,3 +128,4 @@ The concrete signal that should reopen this.
 | [2026-12-18](20261218-1246-olis-calendar-action.md) | Upcoming committee meetings are timeline rows, marked key or minor, written weekly by an Action that opens a PR, with a calendar feed of key rows |
 | [2026-12-18](20261218-1704-auto-merge-vetted-source-prs.md) | A vetted sources PR that only adds documents from official hosts is approved and merged by a workflow |
 | [2026-12-18](20261218-1844-function-names-and-size-limits.md) | Module-level site functions start with a verb from a fixed list; function size limits only go down |
+| [2026-12-19](20261219-0110-timeline-event-types.md) | Timeline rows carry a type chosen for parents (Money, Public hearing, Rules for schools, Who said what, Districts, Key dates), and public hearings get their own feed |

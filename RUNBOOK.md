@@ -92,7 +92,11 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
   re-fetched by the weekly refresh on `main`.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.
-- **Feed:** the site builds `/timeline.ics` from key rows dated today or later.
+- **Type:** a row is Public hearing when an agenda item is a public hearing, otherwise Money when key and Key dates
+  when minor (`adr/20261219-0110-timeline-event-types.md`). Change it by hand if it's wrong: later runs keep the type
+  already on the row.
+- **Feeds:** the site builds `/timeline.ics` from key rows dated today or later, and `/hearings.ics` from those of
+  them typed Public hearing.
 - **A red run:** at the PR step, Actions can't open PRs in this repository (Settings > Actions > General > "Allow
   GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand. At the
   last step, an agenda failed to download: it stays queued (cited as pending on the PR) and the next run retries it.

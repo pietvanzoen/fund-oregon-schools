@@ -55,8 +55,10 @@ DELETED_RE = re.compile(r"^deleted:", re.IGNORECASE)
 AGENDA_RE = re.compile(r"\[SRC:legislature/olis/\w+/agenda_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.pdf\]")
 _NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
 # a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas
+TYPE_RE = re.compile(r"(?<=^\| [\d-]{10} \| )[A-Za-z ]+(?= \| )")
+HEARING_RE = re.compile(r"public hearing", re.IGNORECASE)
 OWN_RE = re.compile(
-    rf"^\| [\d-]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {AGENDA_RE.pattern}(?: {AGENDA_RE.pattern})* \|$"
+    rf"^\| [\d-]+ \| [A-Za-z ]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {AGENDA_RE.pattern}(?: {AGENDA_RE.pattern})* \|$"
 )
 CALL_RE = re.compile(r" \(minor: [^()]+\)(?= \| )")
 MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
@@ -118,9 +120,10 @@ def meeting_rows(meetings, items, bills):
     rows = []
     for group in groups.values():
         when = group[0][0]["MeetingDate"][:16]
-        texts, key = [], False
+        texts, key, hearing = [], False, False
         for m, its in group:
             for it in its:
+                hearing = hearing or bool(HEARING_RE.search(it.get("MeetingType") or ""))
                 t = item_text(it)
                 if t and t not in texts:
                     texts.append(t)
@@ -137,7 +140,8 @@ def meeting_rows(meetings, items, bills):
         verb = "meet" if len(group) > 1 else "meets"
         event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'no items listed'}"
         cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _ in group)
-        rows.append((when, f"| {when[:10]} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
+        kind = "Public hearing" if hearing else "Money" if key else "Key dates"
+        rows.append((when, f"| {when[:10]} | {kind} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
     return [r for _, r in sorted(rows)]
 
 
@@ -167,8 +171,9 @@ def merge(timeline, rows, today):
     old = [lines[i] for i in at]
     mine = [r for r in old if day(r) >= today and OWN_RE.match(r)]
     # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it
-    calls = {}
+    calls, kinds = {}, {}
     for r in mine:
+        kinds.update(dict.fromkeys(AGENDA_RE.findall(r), TYPE_RE.search(r)[0]))
         call = (CALL_RE.search(r) or [""])[0]
         if call != " " + MINOR:
             calls.update(dict.fromkeys(AGENDA_RE.findall(r), call))
@@ -181,6 +186,10 @@ def merge(timeline, rows, today):
         call = next((calls[c] for c in AGENDA_RE.findall(r) if c in calls), None)
         if call is not None:
             r = CALL_RE.sub("", r).replace(" | [SRC:", f"{call} | [SRC:", 1)
+        # the type stays as it was on the row: the maintainer may have changed it
+        kind = next((kinds[c] for c in AGENDA_RE.findall(r) if c in kinds), None)
+        if kind:
+            r = TYPE_RE.sub(kind, r, count=1)
         n = len(out)
         while n and day(out[n - 1]) > day(r):
             n -= 1

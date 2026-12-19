@@ -7,7 +7,7 @@ import { renderIcon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
-import { parseTimelineRows, renderFeedBox, toIcsCalendar } from "../timeline.js";
+import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
 
 // A Markdown table; cells may hold Markdown and citation tags
 function renderMarkdownTable(head, rows) {
@@ -142,12 +142,18 @@ export function renderTimelineMarkdown(text, today) {
     const key = rs.filter((r) => !r.reason);
     const minor = rs.filter((r) => r.reason);
     return (
-      (key.length ? `${head}${key.map((r) => `| ${when(r, year)} | ${r.event} | ${r.source} |`).join("\n")}\n\n` : "") +
+      (key.length
+        ? `${head}${key.map((r) => `| ${when(r, year)} | ${renderTypeLabel(r.type)} ${r.event} | ${r.source} |`).join("\n")}\n\n`
+        : "") +
       (minor.length
         ? `<details class="tl-minor"><summary>${minor.length} minor meeting${minor.length > 1 ? "s" : ""}</summary>\n\n` +
           `${renderMarkdownTable(
             ["Date", "Meeting", "Source"],
-            minor.map((r) => [when(r, year), `${r.event} *(Minor: ${r.reason}.)*`, r.source]),
+            minor.map((r) => [
+              when(r, year),
+              `${renderTypeLabel(r.type)} ${r.event} *(Minor: ${r.reason}.)*`,
+              r.source,
+            ]),
           )}\n\n</details>\n\n`
         : "")
     );
@@ -166,7 +172,7 @@ export function renderTimelineMarkdown(text, today) {
   const out =
     (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${rowsOf(ahead)}` : "") +
     `## What's happened\n\n${byYear(past)}`.trimEnd();
-  return text.replace(head + block, out);
+  return text.replace(`| Date | Type | Event | Source |\n|---|---|---|---|\n${block}`, out);
 }
 
 // The timeline page, and its calendar feed of key rows ahead (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
@@ -177,7 +183,10 @@ function buildTimelinePage({ timeline, today, files }, listPage) {
     description:
       "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
   });
-  files.push({ path: "/timeline.ics", text: toIcsCalendar(parseTimelineRows(timeline), today) });
+  const rows = parseTimelineRows(timeline);
+  files.push({ path: "/timeline.ics", text: toIcsCalendar(rows, today) });
+  const hearings = rows.filter((r) => r.type === "Public hearing");
+  files.push({ path: "/hearings.ics", text: toIcsCalendar(hearings, today, "public hearings on K-12 funding") });
 }
 
 // Sources: every archived document by publisher, then the news records
