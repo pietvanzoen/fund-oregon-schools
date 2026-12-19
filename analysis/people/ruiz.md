@@ -2,8 +2,8 @@
 title: >
   Rep. Ricki Ruiz on school funding
 description: >
-  Rep. Ricki Ruiz, co-chair of the committee that found 2025-27 school funding met the Quality Education Model
-  once grants outside the school fund were counted.
+  Rep. Ricki Ruiz, named House co-chair of Ways and Means for 2027, co-chaired the committee that found 2025-27
+  school funding met the Quality Education Model.
 ---
 # Rep. Ricki Ruiz
 
@@ -11,10 +11,11 @@ Official page: <https://www.oregonlegislature.gov/ruiz>
 
 Rep. Ricki Ruiz is a Democrat representing House District 50 (Gresham) [SRC:legislature/members/ruiz.html]. In 2026 he was
 House co-chair of the Ways and Means Subcommittee on Education, which writes the State School Fund and Department of
-Education budgets [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]. He also co-chaired
-the Joint Committee on Public Education Appropriation, which reports on whether school funding is sufficient
+Education budgets [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3]. He is also co-chair
+of the Joint Committee on Public Education Appropriation, which reports on whether school funding is sufficient
 [SRC:legislature/olis/2025I1/310695_jpea.pdf p.2] [SRC:legislature/olis/2025I1/310695_jpea.pdf p.3]. (The joint
-committee's report spells his name "Ricky".) For 2027 he is House co-chair of the full Joint Committee on Ways and Means [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3], with Sen. Kate Lieber,
+committee's report spells his name "Ricky".) Under Speaker nominee Ben Bowman's Dec. 18, 2026, assignments, which take effect once the House elects him speaker
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1], he would be House co-chair of the full Joint Committee on Ways and Means [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3], with Sen. Kate Lieber,
 D-District 14 (Beaverton & Southwest Portland) [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/members/lieber.html].
 
 ## Role in K-12 budget decisions

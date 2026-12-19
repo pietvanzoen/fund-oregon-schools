@@ -35,11 +35,13 @@ not have changed the distribution formula.
 The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
 So the 2027 chairs of the two education committees and of that subcommittee matter.
 
-The 2027 assignments were made on Dec. 18, 2026: Senate President Rob Wagner's take effect Jan. 11, 2027, and
-Speaker nominee Ben Bowman's take effect once the House elects him speaker
-[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]
-[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]. "Who handles formula bills"
-below lists who chairs these committees in 2027.
+For 2027, Frederick chairs the Senate Committee on Education again [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; Rep. April Dobson, D-District 39
+[SRC:legislature/members/dobson.html], and Rep. Emily McIntire, R-District 56 [SRC:legislature/members/mcintire.html],
+would co-chair the House P-12 Education Committee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]; and Sen. Lisa Reynolds, D-District 17 (West Portland & NE
+Washington County) [SRC:legislature/members/reynolds.html], and Rep. Sue Rieke Smith, D-District 26
+[SRC:legislature/members/riekesmith.html], would co-chair the Ways and Means Education Subcommittee [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
+Senate President Rob Wagner's appointments, dated Dec. 18, 2026, take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]. Speaker nominee Ben
+Bowman's, dated the same day, take effect only once the House elects him speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1].
 
 Still to research: the final status of House Bill 2953 (2025), which as introduced would remove the cap on special
 education weight [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1] (extra weight only up to 11% of a district's enrollment without state approval [SRC:legislature/ors/ors327.html]), how closures change transportation costs, the English learner
@@ -251,40 +253,36 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 
 #### 2027 chairs and members
 
-The 2027 appointment memos, both dated Dec. 18, 2026, set these committees for the 2027 session
-[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]
-[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]:
+The 2027 appointment memos are both dated Dec. 18, 2026. The Senate's take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; the House's
+take effect once the House elects Bowman speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1], so the House roles below are the ones he would make:
 
-- **House P-12 Education Committee** (named "House Committee on Education" in 2026): co-chairs Rep. April Dobson,
-  D-District 39 [SRC:legislature/members/dobson.html], and Rep. Emily McIntire, R-District 56
-  [SRC:legislature/members/mcintire.html]
-  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Hudson, the 2026 chair,
-  isn't on it; he sits on Ways and Means and its Education Subcommittee, co-chairs its General Government
-  Subcommittee and sits on the House Revenue Committee
+- **House P-12 Education Committee** (in 2026, the House Committee on Education): co-chairs Dobson and McIntire
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Hudson, the 2026 chair
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2],
+  isn't on it. He would sit on Ways and Means and its Education Subcommittee, co-chair the Ways and Means General
+  Government Subcommittee and sit on the House Revenue Committee
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
-- **Senate Committee on Education:** Frederick stays chair; Sen. Courtney Bangs is vice chair
+- **Senate Committee on Education:** Frederick chairs it again, with Courtney Bangs as vice chair
   [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1].
-- **Ways and Means Education Subcommittee:** co-chairs Sen. Lisa Reynolds, D-District 17 (West Portland & NE
-  Washington County) [SRC:legislature/members/reynolds.html]
-  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5], and Rep. Sue Rieke Smith,
-  D-District 26 [SRC:legislature/members/riekesmith.html]
-  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4]. Ruiz, its 2026 House
-  co-chair, moves up to co-chair the full Ways and Means Committee with Lieber
-  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
-  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4]. Rep. Tawna Sanchez,
-  D-District 43 (North and Northeast Portland), the 2026 House co-chair of Ways and Means
-  [SRC:legislature/members/sanchez.html], isn't on it in 2027; she co-chairs the joint Revenue Modernization
-  Committee with Sen. Kathleen Taylor
-  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4]
-  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.7].
+- **Ways and Means Education Subcommittee:** co-chairs Reynolds
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] and Rieke Smith
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
+- **Ways and Means:** Lieber is Senate co-chair
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4]. Ruiz, the subcommittee's
+  2026 House co-chair, would be House co-chair of the full committee
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Rep. Tawna Sanchez,
+  D-District 43 (North and Northeast Portland) [SRC:legislature/members/sanchez.html], the 2026 House co-chair
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], wouldn't be on it; she would
+  co-chair the joint Revenue Modernization Committee
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
 
 | Committee | Chairs | Other members | Source |
 |---|---|---|---|
 | House P-12 Education | April Dobson, Emily McIntire (co-chairs); Jules Walters (vice chair) | Claire Lynn, Lesly Muñoz, Rob Nosse, Sue Rieke Smith, Greg Smith, Amanda Staehely, Mari Watanabe | [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] |
 | Senate Education | Lew Frederick (chair); Courtney Bangs (vice chair) | Denise Krause, Noah Robinson, Myrna Munoz | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1] |
 | Ways and Means Education Subcommittee | Lisa Reynolds, Sue Rieke Smith (co-chairs) | Senators Courtney Bangs, Lew Frederick; Representatives Matt Bunch, Lisa Fragala, Zach Hudson, Emily McIntire, E. Werner Reschke, Thuy Tran | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4] |
-| Ways and Means (full committee) | Kate Lieber, Ricki Ruiz (co-chairs); Fred Girod, David Gomberg, Greg Smith (co-vice chairs) | The other members listed on those pages | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] |
+| Ways and Means (full committee) | Kate Lieber, Ricki Ruiz (co-chairs); Fred Girod, David Gomberg, Greg Smith (co-vice chairs) | Senators Wlnsvey Campos, David Brock Smith, Kayse Jama, Mike McLane, Courtney Neron Misslin, Jeff Helfrich, Lew Frederick, Bruce Starr, Lisa Reynolds; Representatives Zach Hudson, Susan McLain, Mark Owens, Vikki Breese-Iverson, E. Werner Reschke, Farrah Chaichi, Sue Rieke Smith, Lucetta Elmer, Andrea Valderrama, Paul Evans | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] |
 | Revenue Modernization (joint) | Tawna Sanchez, Kathleen Taylor (co-chairs); Mike McLane, Nancy Nathanson, E. Werner Reschke (co-vice chairs) | Anthony Broadman; Matt Bunch, Mark Gamba, Cyrus Javadi, Daniel Nguyen, Greg Smith | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.7] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4] |
 
 ## Derived figures
