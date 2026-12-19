@@ -270,9 +270,9 @@ describe("timeline", () => {
       },
       pages,
     );
-    assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
+    assert.match(pages.find((x) => x.id === "timeline").body, /<h3>2027[^<]*<\/h3>[\s\S]*>Jan\. 30-Feb\. 2</);
   });
-  it("groups what's happened by year, newest first, and keeps each date on one line", () => {
+  it("groups both sections by year, what's happened newest first, and keeps each date on one line", () => {
     const pages = [];
     const text =
       "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2025-03-01 | Money | Old | note |\n| 2026-02-01 | Money | Newer | note |\n| 2026-12-20 | Money | Ahead | note |";
@@ -282,7 +282,9 @@ describe("timeline", () => {
     assert.ok(past.indexOf("<h3>2026") < past.indexOf("Newer") && past.indexOf("Newer") < past.indexOf("<h3>2025"));
     assert.ok(past.indexOf("<h3>2025") < past.indexOf("Old"));
     assert.match(past, /<span class="tl-date">Feb\. 1<\/span>/);
-    assert.match(body, /<span class="tl-date">Dec\. 20, 2026<\/span>/); // coming up keeps the year
+    const up = body.split(/What\S{1,5}s happened/)[0];
+    assert.ok(up.indexOf("<h3>2026") < up.indexOf("Ahead")); // coming up is grouped by year too
+    assert.match(up, /<span class="tl-date">Dec\. 20<\/span>/);
   });
   it("leaves a key row that isn't a public meeting out of the meetings feed", () => {
     const files = [];
@@ -435,10 +437,12 @@ describe("renderTimelineMarkdown", () => {
     assert.ok(md.endsWith("\n\nEnd\n"));
     assert.match(
       md,
-      /<span class="tl-date">Dec\. 1-5, 2026<\/span> \| <span class="tl-type tl-districts">Districts<\/span> C \|/,
+      /<span class="tl-date">Dec\. 1-5<\/span> \| <span class="tl-type tl-districts">Districts<\/span> C \|/,
     );
     const past = md.slice(md.indexOf("## What's happened"));
     assert.match(past, /### 2026 \{#y2026\}/);
+    const up = md.slice(0, md.indexOf("## What's happened"));
+    assert.match(up, /### 2026 \{#up2026\}/);
     assert.ok(past.indexOf("Nov. 16<") < past.indexOf("August<"));
   });
   it("throws on a table without the Type column", () =>

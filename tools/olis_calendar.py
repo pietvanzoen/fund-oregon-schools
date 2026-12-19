@@ -13,7 +13,7 @@ this tool wrote (OWN_RE) dated today or later are replaced, or removed when the 
 are early rows from the LOOKBACK days before today, so one whose meeting passed between runs is settled. The
 maintainer's call stands: a row that was key stays key, one marked minor with another reason keeps it, and a row
 edited out of OWN_RE's form is left alone (no second row for its meeting). Earlier rows and rows written by hand
-aren't touched. Runs weekly in the olis-calendar GitHub Action, which opens a PR (adr/20261218-1246-olis-calendar-
+aren't touched. Runs daily in the olis-calendar GitHub Action, which opens a PR (adr/20261218-1246-olis-calendar-
 action.md).
 """
 

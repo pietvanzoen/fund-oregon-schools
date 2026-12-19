@@ -21,6 +21,8 @@ are informational briefings.
   agenda's row replaces it. The run reads meetings from 14 days back, so an early row whose meeting passed before
   the next run is settled then: replaced by the agenda's row (matched by committee and day, in case the time moved)
   or dropped if the meeting was cancelled. Revenue committee meetings still wait for their agenda (only forecasts are listed).
+- The Action runs daily instead of Mondays (the maintainer's call, Dec 18): meetings are posted a median of about five
+  days ahead, so a weekly run would list many only after they happened. It still updates one PR, `calendar/olis`.
 - The site shows the type as a small label at the start of the event, not as its own column, so the table stays
   three columns wide on a phone. Each calendar event carries its type as `CATEGORIES`.
 - A second feed, `/meetings.ics`, holds the key rows typed Public meeting; the subscribe box offers both.

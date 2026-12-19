@@ -123,8 +123,8 @@ function buildQuotesPage(ctx, pages) {
   pages.push(p);
 }
 
-// Timeline: upcoming rows first (soonest first), then past rows (newest first) under a heading per year, split at
-// build time; in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
+// Timeline: upcoming rows first (soonest first), then past rows (newest first), each under a heading per year, split
+// at build time; in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
 export function renderTimelineMarkdown(text, today) {
   const rows = parseTimelineRows(text);
   const block = rows.map((r) => r.line).join("\n");
@@ -158,20 +158,20 @@ export function renderTimelineMarkdown(text, today) {
         : "")
     );
   };
-  // what's happened: a heading per year, newest first (rows are already newest first)
-  const byYear = (rs) =>
+  // a heading per year, in the rows' order; the id prefix keeps a year under both sections unique
+  const byYear = (rs, prefix) =>
     [...new Set(rs.map((r) => r.date.slice(0, 4)))]
       .map(
         (y) =>
-          `### ${y} {#y${y}}\n\n${rowsOf(
+          `### ${y} {#${prefix}${y}}\n\n${rowsOf(
             rs.filter((r) => r.date.startsWith(y)),
             y,
           )}`,
       )
       .join("");
   const out =
-    (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${rowsOf(ahead)}` : "") +
-    `## What's happened\n\n${byYear(past)}`.trimEnd();
+    (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${byYear(ahead, "up")}` : "") +
+    `## What's happened\n\n${byYear(past, "y")}`.trimEnd();
   const table = `| Date | Type | Event | Source |\n|---|---|---|---|\n${block}`;
   if (!text.includes(table)) throw new Error("timeline.md's table must start | Date | Type | Event | Source |");
   return text.replace(table, out);

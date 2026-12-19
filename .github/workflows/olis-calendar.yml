@@ -1,6 +1,6 @@
 name: olis-calendar
 
-# Weekly: reads the tracked committees' upcoming meetings and agendas from the Legislature's OData API
+# Daily: reads the tracked committees' upcoming meetings and agendas from the Legislature's OData API
 # (tools/olis_calendar.py), archives each agenda (or, before it is posted, the meeting record), and opens or updates one PR that adds or corrects
 # analysis/timeline.md's rows. The maintainer reviews and merges it (adr/20261218-1246-olis-calendar-action.md).
 # Runs on GitHub's runners because cloud sandboxes usually can't reach oregonlegislature.gov.
@@ -8,7 +8,7 @@ name: olis-calendar
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 15 * * 1"   # Mondays ~7-8am Pacific, after fetch-sources' weekly refresh (14:17 UTC)
+    - cron: "23 15 * * *"   # daily ~7-8am Pacific (meetings are posted about five days ahead); Mondays it runs after fetch-sources' weekly refresh (14:17 UTC)
 
 permissions:
   contents: read   # the branch is pushed with the deploy key, not this token

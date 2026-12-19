@@ -72,7 +72,7 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 - **A red run** means a feed couldn't be read or listed no items: check its URL, or whether the page layout changed.
 
 ## Committee meetings on the timeline
-The `olis-calendar` Action runs Mondays after the weekly refresh (`tools/olis_calendar.py`,
+The `olis-calendar` Action runs every morning (`tools/olis_calendar.py`,
 `adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
 early rows whose meeting has passed)
 of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
