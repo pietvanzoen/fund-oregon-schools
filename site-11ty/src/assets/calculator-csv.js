@@ -29,7 +29,7 @@ function formatCsvNumber(v) {
 }
 
 // "ssf-calculation-2026-27-" and only what changed from current law: "el0.6-cap12", "nocap", or "current-law"
-const SHORT = { pregnant_parenting: "pp", foster_nd: "fnd" };
+const SHORT = { pregnant_parenting: "pp" };
 /** @param {Record<string, number>} law @param {Record<string, number>} weights @param {number} cap */
 export function formatCsvFileName(law, weights, cap) {
   const changed = KEYS.filter((k) => Math.abs(weights[k] - law[k]) >= 1e-9).map((k) => `${SHORT[k] ?? k}${weights[k]}`);
