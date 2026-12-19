@@ -10,6 +10,7 @@ import {
   formatExampleSentence,
   renderChangesList,
   renderColumnsMarkdown,
+  renderEffectsMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "../src/_includes/archive/pages/calculator-method.js";
@@ -164,4 +165,24 @@ it("readings: lists each odd district once with its years, and drops the row whe
   assert.match(withOdd, /Crook County SD \(2025-26 and 2026-27\)/);
   const none = renderReadingsMarkdown({ ...f, oddWord: "no", oddNames: "" });
   assert.doesNotMatch(none, /aren't 11% of ADMr are scaled/);
+});
+
+describe("renderEffectsMarkdown", () => {
+  const text = renderEffectsMarkdown({
+    E1: "[E]",
+    B: "[B]",
+    ORS: "[ORS]",
+    overCap: 152,
+    districts: 197,
+    effects: [
+      { key: "small", students: 10, moved: 77.7, share: 0.777, up: 2, down: 1 },
+      { key: "sped", students: 10, moved: 5, share: 0.05, up: 1, down: 2 },
+    ],
+  });
+  it("names the weight with the largest share, rounded to a whole percent", () =>
+    assert.match(text, /Small school corrections has the largest share moved, 78%\./));
+  it("gives special education's share and the districts held at the cap, cited", () =>
+    assert.match(text, /share is 5%\. Of the 197 districts, 152 have .* at the 11% cap \[B\]/));
+  it("ends with the table, largest share first", () =>
+    assert.match(text, /<tbody id="method-effects"><tr><th scope="row">Small/));
 });
