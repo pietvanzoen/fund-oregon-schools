@@ -124,7 +124,7 @@ function buildQuotesPage(ctx, pages) {
 }
 
 // Timeline: upcoming rows first (soonest first), then past rows (newest first), each under a heading per year, split
-// at build time; in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
+// at build time; the source chips end the event (two columns, for phones); in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
 export function renderTimelineMarkdown(text, today) {
   const rows = parseTimelineRows(text);
   const block = rows.map((r) => r.line).join("\n");
@@ -137,22 +137,21 @@ export function renderTimelineMarkdown(text, today) {
     const d = r.date.length === 10 ? formatApDate(r.date, r.end) : formatApMonth(r.date);
     return `<span class="tl-date">${year && d.split(year).length === 2 ? d.replace(new RegExp(`,? ${year}$`), "") : d}</span>`;
   };
-  const head = "| Date | Event | Source |\n|---|---|---|\n";
+  const head = "| Date | Event |\n|---|---|\n";
   const rowsOf = (rs, year) => {
     const key = rs.filter((r) => !r.reason);
     const minor = rs.filter((r) => r.reason);
     return (
       (key.length
-        ? `${head}${key.map((r) => `| ${when(r, year)} | ${renderTypeLabel(r.type)} ${r.event} | ${r.source} |`).join("\n")}\n\n`
+        ? `${head}${key.map((r) => `| ${when(r, year)} | ${renderTypeLabel(r.type)} ${r.event} ${r.source} |`).join("\n")}\n\n`
         : "") +
       (minor.length
         ? `<details class="tl-minor"><summary>${minor.length} minor meeting${minor.length > 1 ? "s" : ""}</summary>\n\n` +
           `${renderMarkdownTable(
-            ["Date", "Meeting", "Source"],
+            ["Date", "Meeting"],
             minor.map((r) => [
               when(r, year),
-              `${renderTypeLabel(r.type)} ${r.event} *(Minor: ${r.reason}.)*`,
-              r.source,
+              `${renderTypeLabel(r.type)} ${r.event} *(Minor: ${r.reason}.)* ${r.source}`,
             ]),
           )}\n\n</details>\n\n`
         : "")

@@ -437,8 +437,9 @@ describe("renderTimelineMarkdown", () => {
     assert.ok(md.endsWith("\n\nEnd\n"));
     assert.match(
       md,
-      /<span class="tl-date">Dec\. 1-5<\/span> \| <span class="tl-type tl-districts">Districts<\/span> C \|/,
+      /<span class="tl-date">Dec\. 1-5<\/span> \| <span class="tl-type tl-districts">Districts<\/span> C s \|/,
     );
+    assert.ok(!md.includes("| Source |")); // the source ends the event: two columns
     const past = md.slice(md.indexOf("## What's happened"));
     assert.match(past, /### 2026 \{#y2026\}/);
     const up = md.slice(0, md.indexOf("## What's happened"));
