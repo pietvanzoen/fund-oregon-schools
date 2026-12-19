@@ -35,7 +35,8 @@ not have changed the distribution formula.
 The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
 So the 2027 chairs of the two education committees and of that subcommittee matter.
 
-For 2027, Frederick chairs the Senate Committee on Education again [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; Rep. April Dobson, D-District 39
+For 2027, Sen. Lew Frederick, D-District 22 (N/NE Portland) [SRC:legislature/members/frederick.html], is to chair the
+Senate Committee on Education again [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; Rep. April Dobson, D-District 39
 [SRC:legislature/members/dobson.html], and Rep. Emily McIntire, R-District 56 [SRC:legislature/members/mcintire.html],
 would co-chair the House P-12 Education Committee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]; and Sen. Lisa Reynolds, D-District 17 (West Portland & NE
 Washington County) [SRC:legislature/members/reynolds.html], and Rep. Sue Rieke Smith, D-District 26
@@ -256,19 +257,21 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 The 2027 appointment memos are both dated Dec. 18, 2026. The Senate's take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; the House's
 take effect once the House elects Bowman speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1], so the House roles below are the ones he would make:
 
-- **House P-12 Education Committee** (in 2026, the House Committee on Education): co-chairs Dobson and McIntire
+- **House P-12 Education Committee** (in 2026, the House Education Committee
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.1]
+  [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2]): co-chairs Dobson and McIntire
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Hudson, the 2026 chair
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2],
   isn't on it. He would sit on Ways and Means and its Education Subcommittee, co-chair the Ways and Means General
   Government Subcommittee and sit on the House Revenue Committee
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
-- **Senate Committee on Education:** Frederick chairs it again, with Courtney Bangs as vice chair
+- **Senate Committee on Education:** Frederick is to chair it again, with Courtney Bangs as vice chair
   [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1].
 - **Ways and Means Education Subcommittee:** co-chairs Reynolds
   [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] and Rieke Smith
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
-- **Ways and Means:** Lieber is Senate co-chair
+- **Ways and Means:** Lieber is to be Senate co-chair
   [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4]. Ruiz, the subcommittee's
   2026 House co-chair, would be House co-chair of the full committee
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Rep. Tawna Sanchez,
@@ -276,6 +279,10 @@ take effect once the House elects Bowman speaker [SRC:legislature/appointments/2
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3], wouldn't be on it; she would
   co-chair the joint Revenue Modernization Committee
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
+
+In the table, House members' roles take effect once the House elects Bowman speaker
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]; Senate members' on Jan. 11, 2027
+[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1].
 
 | Committee | Chairs | Other members | Source |
 |---|---|---|---|
