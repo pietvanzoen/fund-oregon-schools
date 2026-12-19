@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { checkFormula } from "../src/_includes/formula-check.js";
 
-const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
-const counts = (o) => ({ sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0, ...o });
+const LAW = { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.25, pregnant_parenting: 1, small: 1 };
+const counts = (o) => ({ sped: 0, el: 0, poverty: 0, foster_nd: 0, pregnant_parenting: 0, small: 0, ...o });
 // A: 100 ADMr + 10 sped + 20 x 0.5 learners + 8 x 0.25 poverty = 122 this year; 10 learners last year: 117.
 //   GPG 4,500 x 122 x 2 = 1,098,000; + 50,000 transportation - 300,000 local = 848,000.
 // B: 50 ADMr + 5 ADMw small school corrections = 55; last year 4 post-graduate scholars at -0.25: 54.

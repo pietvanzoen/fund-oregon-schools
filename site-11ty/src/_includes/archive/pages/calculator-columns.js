@@ -8,18 +8,20 @@ const CUR = { cur: "2026-27", prior: "2025-26" };
 function buildPerYear(years, name, text) {
   return Object.fromEntries(Object.entries(years).map(([k, label]) => [`${name}_${k}`, text.replace("{year}", label)]));
 }
-export const BY = ["sped", "el", "poverty", "pregnant_parenting", "small"];
+export const BY = ["sped", "el", "poverty", "foster_nd", "pregnant_parenting", "small"];
 // what each department count is for, in "Students the department counted in {year} for ..."
 const COUNTED = {
   el: "Students the department counted in {year} for English learners.",
-  poverty: "Students the department counted in {year} for poverty, foster care and neglected and delinquent children.",
+  poverty: "Students the department counted in {year} for poverty.",
+  foster_nd: "Students the department counted in {year} for foster care and neglected and delinquent children.",
   pregnant_parenting: "Students the department counted in {year} for pregnant and parenting programs.",
   small: "Weighted students for the small school corrections the department counted in {year}.",
 };
 const GROUP = {
   sped: "special education",
   el: "English learner",
-  poverty: "poverty, foster care and neglected and delinquent",
+  poverty: "poverty",
+  foster_nd: "foster care and neglected and delinquent",
   pregnant_parenting: "pregnant and parenting program",
   small: "small school corrections",
 };

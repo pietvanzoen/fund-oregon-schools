@@ -4,7 +4,7 @@
 // Each step below is one line of the formula; the names follow "The math" on the calculator page.
 // small: the scale on the remote small elementary and small high school corrections, fixed ADMw amounts (ORS 327.077)
 // that ODE prints per district; its "students" are those ADMw and its weight at current law is 1
-export const KEYS = ["sped", "el", "poverty", "pregnant_parenting", "small"];
+export const KEYS = ["sped", "el", "poverty", "foster_nd", "pregnant_parenting", "small"];
 
 // Post-graduate scholars' weight (ORS 327.013): ODE's, fixed, so not a box on the page
 export const POSTGRAD = -0.25;

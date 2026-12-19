@@ -7,7 +7,7 @@ import { parse } from "csv-parse/sync";
 import { buildFormulaModel } from "../src/_includes/archive/pages/tools.js";
 import { buildCsvFile, formatCsvFileName, formatCsvText } from "../src/assets/calculator-csv.js";
 import { buildWorkedExample } from "../src/assets/calculator-view.js";
-import { computeResults } from "../src/assets/ssf-formula.js";
+import { computeResults, KEYS } from "../src/assets/ssf-formula.js";
 
 const read = (f) => parse(fs.readFileSync(new URL(`fixtures/golden/${f}`, import.meta.url)), { columns: true });
 const model = {
@@ -205,7 +205,7 @@ describe("the current-law file", () => {
 describe("a changed file", () => {
   const SETTINGS = [
     [{ el: 0.6 }, LAW_CAP],
-    [{ el: 0.6, sped: 1.2, small: 1.5, poverty: 0.3333 }, 0.13],
+    [{ el: 0.6, sped: 1.2, small: 1.5, poverty: 0.3333, foster_nd: 0.5 }, 0.13],
     [{ sped: 0.75 }, Infinity],
     [{}, 0.2],
   ];
@@ -250,7 +250,7 @@ describe("a changed file", () => {
           const scaled = Math.min(child, Math.round(((capped * capShare) / 0.11) * 100) / 100);
           const counted = Math.max(sped, capped < child ? (cap === Infinity ? child : scaled) : child);
           near(n(r, `sped_counted_${y}`), counted, 1e-9, `${who} ${r.district} sped_counted_${y}`);
-          const others = ["el", "poverty", "pregnant_parenting", "small"].reduce(
+          const others = KEYS.filter((k) => k !== "sped").reduce(
             (t, k) => t + n(r, `${k}_dept_${y}`) * (n(r, `weight_${k}`) - n(r, `weight_${k}_dept`)),
             0,
           );
