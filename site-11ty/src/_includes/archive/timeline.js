@@ -3,13 +3,13 @@
 // (adr/20261218-1246-olis-calendar-action.md).
 
 import { SITE } from "../site.js";
-import { plain } from "./format.js";
+import { toPlainText } from "./format.js";
 
 const ROW = /^\| (\d{4}-\d{2}(?:-\d{2})?)(?: to (\d{2}-\d{2}))? \| (.+?) \| (.*) \|$/;
 const MINOR = / \(minor: ([^()]+)\)$/;
 
 /** Each dated row: { line, date, end, event, reason, source }; reason is set only on a minor row. */
-export function timelineRows(text) {
+export function parseTimelineRows(text) {
   return text
     .split("\n")
     .map((line) => line.match(ROW))
@@ -22,7 +22,7 @@ export function timelineRows(text) {
 
 // "Subscribe" buttons for the feed, as on the Save Maplewood hub: Google takes the webcal address as a calendar id,
 // webcal: hands off to Apple Calendar or Outlook
-export function feedBox() {
+export function renderFeedBox() {
   const webcal = `webcal://${SITE.replace(/^https:\/\//, "")}/timeline.ics`;
   return (
     `<details class="tl-feed"><summary>Subscribe to these dates</summary>` +
@@ -34,37 +34,48 @@ export function feedBox() {
 }
 
 // RFC 5545 text: escape \ ; , and newlines, fold lines at 75 octets
-const icsText = (t) => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
-const fold = (line) => {
+function escapeIcsText(text) {
+  return text.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+}
+const ENCODER = new TextEncoder();
+function formatIcsLine(line) {
   const out = [];
   let cur = "";
+  let bytes = 0;
   for (const ch of line) {
-    if (new TextEncoder().encode(cur + ch).length > (out.length ? 74 : 75)) {
+    const size = ENCODER.encode(ch).length;
+    if (bytes + size > (out.length ? 74 : 75)) {
       out.push(cur);
       cur = "";
+      bytes = 0;
     }
     cur += ch;
+    bytes += size;
   }
   return [...out, cur].join("\r\n ");
-};
+}
 // FNV-1a: a short, stable id from a row's citations
-const fnv = (s) => {
-  let h = 0x811c9dc5;
-  for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
-  return h.toString(16);
-};
-const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
-const dayAfter = (iso) => new Date(Date.UTC(...iso.split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))) + 864e5);
+function computeFnvHash(text) {
+  let hash = 0x811c9dc5;
+  for (const c of text) hash = Math.imul(hash ^ c.codePointAt(0), 0x01000193) >>> 0;
+  return hash.toString(16);
+}
+function formatIcsDate(date) {
+  return date.toISOString().slice(0, 10).replace(/-/g, "");
+}
+function computeDayAfter(iso) {
+  return new Date(Date.UTC(...iso.split("-").map((n, i) => Number(n) - (i === 1 ? 1 : 0))) + 864e5);
+}
 
 /** The calendar feed: one all-day event per key row dated today or later (a month-only date has no day: left out).
  * shortcut: all-day events, with the meeting time in the title; add DTSTART times with a VTIMEZONE if people ask. */
-export function icsFeed(rows, today) {
+export function toIcsCalendar(rows, today) {
   const uids = new Set();
   const events = rows
     .filter((r) => !r.reason && r.date.length === 10 && r.date >= today)
     .map((r) => {
       // from the date and the citations, so a corrected event keeps its id and calendar apps update it
-      let uid = `${r.date}-${fnv(r.source)}`;
+      let uid = `${r.date}-${computeFnvHash(r.source)}`;
       while (uids.has(uid)) uid += "-2";
       uids.add(uid);
       const [y, m] = r.date.split("-").map(Number);
@@ -72,14 +83,14 @@ export function icsFeed(rows, today) {
       const last = r.end
         ? `${em < m ? y + 1 : y}-${String(em).padStart(2, "0")}-${String(ed).padStart(2, "0")}`
         : r.date;
-      const summary = plain(r.event);
+      const summary = toPlainText(r.event);
       return [
         "BEGIN:VEVENT",
         `UID:${uid}@oregonedtrail.org`,
         `DTSTAMP:${today.replace(/-/g, "")}T000000Z`,
         `DTSTART;VALUE=DATE:${r.date.replace(/-/g, "")}`,
-        `DTEND;VALUE=DATE:${ymd(dayAfter(last))}`,
-        `SUMMARY:${icsText(summary)}`,
+        `DTEND;VALUE=DATE:${formatIcsDate(computeDayAfter(last))}`,
+        `SUMMARY:${escapeIcsText(summary)}`,
         `URL:${SITE}/timeline/`,
         "END:VEVENT",
       ];
@@ -93,6 +104,6 @@ export function icsFeed(rows, today) {
     ...events.flat(),
     "END:VCALENDAR",
   ]
-    .map(fold)
+    .map(formatIcsLine)
     .join("\r\n")}\r\n`;
 }

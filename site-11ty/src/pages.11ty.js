@@ -1,6 +1,6 @@
 // pattern: functional core
 // One output page per entry in archive.pages (everything but the home, search and 404 pages)
-import { layout } from "./_includes/layout.js";
+import { renderLayout } from "./_includes/layout.js";
 
 export const data = {
   pagination: { data: "archive.pages", size: 1, alias: "entry" },
@@ -9,5 +9,5 @@ export const data = {
 };
 
 export function render({ entry: e }) {
-  return layout({ ...e, body: e.html, crumbs: e.back ? [] : e.crumbs });
+  return renderLayout({ ...e, body: e.html, crumbs: e.back ? [] : e.crumbs });
 }

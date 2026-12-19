@@ -2,65 +2,66 @@
 // The formula calculator page (#358): reads the page, runs ssf-formula.js, calculator-results.js and
 // calculator-view.js, and writes the results back.
 
-import { csvFile } from "./calculator-csv.js";
+import { buildCsvFile } from "./calculator-csv.js";
 import {
-  capValue,
-  groups,
+  buildGroups,
+  buildOutsideRow,
+  buildScatterPoints,
+  computeSummary,
+  countStudents,
+  findNearestDot,
+  formatCapValue,
+  getLocaleName,
+  getSizeGroup,
+  getWeightBounds,
   LOCALE_NAMES,
-  localeOf,
-  nearestDot,
-  outsideRow,
   readCap,
   readWeights,
   SIZE_NAMES,
-  scatterPoints,
-  sizeOf,
-  studentCounts,
-  summarize,
-  weightBounds,
 } from "./calculator-results.js";
 import {
-  capNote,
-  exampleHtml,
-  groupHtml,
-  nextSort,
-  rowHtml,
-  shareText,
-  shown,
-  spoken,
-  studentsHtml,
-  sumNote,
-  swarmSvg,
-  tipHtml,
-  usd,
-  view,
-  weightChips,
-  weightNote,
-  workedExample,
+  buildWeightChips,
+  buildWorkedExample,
+  filterVisibleRows,
+  formatCapNote,
+  formatShare,
+  formatSpokenSummary,
+  formatSumNote,
+  formatUsd,
+  formatWeightNote,
+  getNextSort,
+  renderExample,
+  renderGroups,
+  renderRow,
+  renderStudents,
+  renderSwarm,
+  renderTip,
+  toModeRows,
 } from "./calculator-view.js";
-import { calculate, KEYS, LAW_CAP } from "./ssf-formula.js";
+import { computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 const model = JSON.parse(document.getElementById("calc-data").textContent);
+// biome-ignore lint/style/useNamingConvention: $ is the usual shorthand for a DOM lookup
 const $ = (id) => document.getElementById(id);
 const heads = [...document.querySelectorAll(".calc-sort")];
 let sort = { key: "name", dir: 1 };
 let said;
 // current law's results, for the side-by-side figures, and each weight's students statewide (2026-27 count)
-const law = calculate(model, model.weights);
-const bySize = model.districts.map((d) => sizeOf(d.admr.cur));
-const byLocale = model.districts.map((d) => localeOf(d.locale));
-const setTone = (el, tone) => {
+const law = computeResults(model, model.weights);
+const bySize = model.districts.map((d) => getSizeGroup(d.admr.cur));
+const byLocale = model.districts.map((d) => getLocaleName(d.locale));
+function setTone(el, tone) {
   el.classList.remove("calc-up", "calc-down");
   if (tone) el.classList.add(tone);
-};
+}
 
 let last; // the latest results, so the chart can be redrawn at a new width without the rest of the page
 let points = [];
 let drawn;
 function drawChart() {
   const { r } = last;
-  points = scatterPoints(r.rows, model.districts);
-  const html = `${swarmSvg(points, $("calc-scatter").clientWidth)}<p class="calc-tip" hidden></p>`;
+  points = buildScatterPoints(r.rows, model.districts);
+  const html = `${renderSwarm(points, $("calc-scatter").clientWidth)}<p class="calc-tip" hidden></p>`;
   // a tap on the chart blurs a weight box, which reruns update(): keep the open note when nothing changed
   if (html !== drawn) $("calc-scatter").innerHTML = drawn = html;
 }
@@ -77,12 +78,12 @@ function showTip(e) {
     cy: box.top + c.cy.baseVal.value * scale,
     r: c.r.baseVal.value * scale,
   }));
-  const best = circles[nearestDot(dots, e.clientX, e.clientY)];
+  const best = circles[findNearestDot(dots, e.clientX, e.clientY)];
   for (const c of svg.querySelectorAll(".on")) c.classList.remove("on");
   tip.hidden = !best;
   if (!best) return;
   best.classList.add("on");
-  tip.innerHTML = tipHtml(points[best.dataset.i]);
+  tip.innerHTML = renderTip(points[best.dataset.i]);
   const at = $("calc-scatter").getBoundingClientRect();
   const x = box.left + best.cx.baseVal.value * scale - at.left;
   tip.style.left = `${Math.min(Math.max(x - tip.offsetWidth / 2, 0), at.width - tip.offsetWidth)}px`;
@@ -107,21 +108,21 @@ function update(shout = false) {
     } else if (shout) {
       $(`w-${k}`).setAttribute("aria-invalid", "true");
       $(`w-${k}-error`).textContent =
-        `Enter a number from ${weightBounds(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
+        `Enter a number from ${getWeightBounds(k).join(" to ")}. Using current law's ${model.weights[k].toFixed(2)} until then.`;
     }
   }
   const cap = readCap($("w-cap").value);
-  const r = calculate(model, weights, cap);
-  const s = summarize(r, model.pot);
-  const c = capNote(model.districts, cap);
+  const r = computeResults(model, weights, cap);
+  const s = computeSummary(r, model.pot);
+  const c = formatCapNote(model.districts, cap);
   $("w-cap-diff").textContent = c.text;
   setTone($("w-cap-diff"), c.tone);
   setTone($("w-cap"), c.tone);
   if ($("d-cap") !== document.activeElement) $("d-cap").value = $("w-cap").value;
   setTone($("d-cap"), c.tone);
-  const students = studentCounts(model.districts, KEYS, cap);
+  const students = countStudents(model.districts, KEYS, cap);
   for (const k of KEYS) {
-    const w = weightNote(weights[k], model.weights[k], students[k]);
+    const w = formatWeightNote(weights[k], model.weights[k], students[k]);
     $(`w-${k}-diff`).textContent = w.text;
     setTone($(`w-${k}-diff`), w.tone);
     setTone($(`w-${k}`), w.tone);
@@ -132,11 +133,11 @@ function update(shout = false) {
     d.toggleAttribute("aria-invalid", $(`w-${k}`).hasAttribute("aria-invalid"));
   }
   $("calc-ratio-2").textContent = r.ratio.toFixed(9);
-  $("calc-base").textContent = usd(r.weighted);
-  $("calc-chips").innerHTML = weightChips(weights, model.weights, cap);
-  $("calc-gain").textContent = usd(s.gain);
-  $("calc-gain-pct").textContent = shareText(s.share);
-  $("calc-hold").textContent = usd(s.loss);
+  $("calc-base").textContent = formatUsd(r.weighted);
+  $("calc-chips").innerHTML = buildWeightChips(weights, model.weights, cap);
+  $("calc-gain").textContent = formatUsd(s.gain);
+  $("calc-gain-pct").textContent = formatShare(s.share);
+  $("calc-hold").textContent = formatUsd(s.loss);
   $("calc-counts").textContent = `${s.up} more, ${s.down} less`;
   $("calc-none").textContent = s.none;
   $("calc-chips-hint").hidden = !(s.up + s.down);
@@ -145,18 +146,18 @@ function update(shout = false) {
   // one spoken summary, once typing pauses, in place of three bare live numbers
   clearTimeout(said);
   said = setTimeout(() => {
-    $("calc-say").textContent = spoken(s, model.pot);
+    $("calc-say").textContent = formatSpokenSummary(s, model.pot);
   }, 600);
-  $("calc-by-size").innerHTML = groupHtml(groups(r.rows, bySize, SIZE_NAMES));
-  $("calc-by-locale").innerHTML = groupHtml(groups(r.rows, byLocale, LOCALE_NAMES));
+  $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
+  $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
   const id = $("calc-ex").value;
-  $("calc-ex-students").innerHTML = studentsHtml(
+  $("calc-ex-students").innerHTML = renderStudents(
     model.districts.find((d) => d.id === id),
     weights,
     cap,
   );
-  $("calc-ex-rows").innerHTML = exampleHtml(
-    workedExample(
+  $("calc-ex-rows").innerHTML = renderExample(
+    buildWorkedExample(
       model.districts.find((d) => d.id === id),
       r.rows.find((x) => x.id === id),
       r.ratio,
@@ -168,17 +169,17 @@ function update(shout = false) {
   );
   const query = $("calc-filter").value;
   const mode = document.querySelector('input[name="calc-view"]:checked').value;
-  const all = [...r.rows, outsideRow(r, model.ratio)];
-  const rows = shown(view(all, mode), { query, ...sort });
-  $("calc-rows").innerHTML = rows.map(rowHtml).join("");
-  $("calc-sum").textContent = sumNote(all, r);
+  const all = [...r.rows, buildOutsideRow(r, model.ratio)];
+  const rows = filterVisibleRows(toModeRows(all, mode), { query, ...sort });
+  $("calc-rows").innerHTML = rows.map(renderRow).join("");
+  $("calc-sum").textContent = formatSumNote(all, r);
   $("calc-shown").textContent = query.trim() ? `${rows.length} of ${all.length} rows` : "";
 }
 
 // the CSV of every step at the weights and cap in the boxes, saved from the page; the status goes to the live region
 $("calc-csv").addEventListener("click", () => {
   const { weights, cap } = last;
-  const { name, text } = csvFile(model, weights, cap);
+  const { name, text } = buildCsvFile(model, weights, cap);
   const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
   a.click();
@@ -189,7 +190,7 @@ $("calc-csv").addEventListener("click", () => {
 
 for (const b of heads)
   b.addEventListener("click", () => {
-    sort = nextSort(sort, b.dataset.sort);
+    sort = getNextSort(sort, b.dataset.sort);
     for (const h of heads) h.parentElement.removeAttribute("aria-sort");
     b.parentElement.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending");
     update();
@@ -215,7 +216,7 @@ $("calc-dock").addEventListener("change", () => update(true));
 $("calc-dock-reset").addEventListener("click", () => $("calc-reset").click());
 $("calc-reset").addEventListener("click", () => {
   for (const k of KEYS) $(`w-${k}`).value = model.weights[k];
-  $("w-cap").value = capValue(LAW_CAP);
+  $("w-cap").value = formatCapValue(LAW_CAP);
   update(true);
 });
 update(true); // a browser can restore changed weights on back or reload

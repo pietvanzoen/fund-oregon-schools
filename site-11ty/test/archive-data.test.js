@@ -1,8 +1,8 @@
-// index (data.js) and registry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
+// buildIndex (data.js) and buildRegistry (entities.js): the loaded archive indexed for lookups, and its entities, on tiny fixtures.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { index, newestDate, parseGitLog } from "../src/_includes/archive/data.js";
-import { orderTopics, registry } from "../src/_includes/archive/entities.js";
+import { buildIndex, findNewestDate, parseGitLog } from "../src/_includes/archive/data.js";
+import { buildRegistry, sortTopics } from "../src/_includes/archive/entities.js";
 
 const archive = {
   queue: [
@@ -22,8 +22,8 @@ const archive = {
   guides: { "g.md": {} },
 };
 
-describe("index", () => {
-  const d = index(archive);
+describe("buildIndex", () => {
+  const d = buildIndex(archive);
   it("takes the manifest's final_url over the queue URL, the queue's title and date over the manifest's", () =>
     assert.deepEqual(d.srcInfo["a/x.pdf"], {
       title: "Queue title",
@@ -49,7 +49,7 @@ describe("index", () => {
   });
 });
 
-describe("registry", () => {
+describe("buildRegistry", () => {
   const topic = (group, title) => ({ data: { group }, content: `# ${title}\n\nBody.\n` });
   const base = {
     people: [{ id: "jo", name: "Jo Doe", office: "Senate", role_2027: "Chair" }],
@@ -66,7 +66,7 @@ describe("registry", () => {
     topicFiles: ["a.md", "b.md", "c.md"],
     guideFiles: ["g.md"],
   };
-  const r = registry(base);
+  const r = buildRegistry(base);
   it("orders topics by group, then title without a leading The", () =>
     assert.deepEqual(r.topicOrder, ["topic:a", "topic:b", "topic:c"]));
   it("keeps entity keys in the order people, topics, guides, terms, visuals", () =>
@@ -104,13 +104,13 @@ describe("registry", () => {
       "a.md": fm("How much", {})("Alpha"), // no order: after the ordered ones
       "y.md": fm("How much", { order: 2 })("Yankee"),
     };
-    const r2 = registry({ ...base, topics, topicFiles: Object.keys(topics) });
+    const r2 = buildRegistry({ ...base, topics, topicFiles: Object.keys(topics) });
     assert.deepEqual(r2.topicOrder, ["topic:z", "topic:p1", "topic:p2", "topic:y", "topic:a"]);
     assert.equal(r2.entities["topic:p1"].parent, "topic:z");
   });
   it("throws on a part whose parent is missing, is itself a part or sits in another group", () => {
     const fm = (group, parent) => ({ data: { group, parent }, content: "# T\n" });
-    const run = (topics) => () => registry({ ...base, topics, topicFiles: Object.keys(topics) });
+    const run = (topics) => () => buildRegistry({ ...base, topics, topicFiles: Object.keys(topics) });
     assert.throws(run({ "x.md": fm("How much", "nope") }), /topics\/x\.md: parent nope isn't a topic/);
     assert.throws(
       run({ "o.md": fm("How much"), "p.md": fm("How much", "o"), "x.md": fm("How much", "p") }),
@@ -127,7 +127,7 @@ describe("registry", () => {
   });
   it("throws on a topic whose group isn't one of the three questions", () =>
     assert.throws(
-      () => registry({ ...base, topics: { "x.md": topic("Elsewhere", "X") }, topicFiles: ["x.md"] }),
+      () => buildRegistry({ ...base, topics: { "x.md": topic("Elsewhere", "X") }, topicFiles: ["x.md"] }),
       /topics\/x\.md: front matter needs `group:` set to one of: How much; How it's shared; What it buys/,
     ));
 });
@@ -149,18 +149,18 @@ describe("git log", () => {
   it("is empty when git printed nothing", () => assert.equal(parseGitLog("").size, 0));
   it("dates a set of files and folders by the newest commit touching any of them", () => {
     const log = parseGitLog(LOG);
-    assert.equal(newestDate(log, ["d"]), "2026-12-10");
-    assert.equal(newestDate(log, ["d", "b"]), "2026-12-17");
-    assert.equal(newestDate(log, ["d/e.md"]), "2026-12-10");
+    assert.equal(findNewestDate(log, ["d"]), "2026-12-10");
+    assert.equal(findNewestDate(log, ["d", "b"]), "2026-12-17");
+    assert.equal(findNewestDate(log, ["d/e.md"]), "2026-12-10");
     // a folder matches by its path, not a prefix of a name
-    assert.equal(newestDate(log, ["d/e"]), "");
-    assert.equal(newestDate(log, []), "");
+    assert.equal(findNewestDate(log, ["d/e"]), "");
+    assert.equal(findNewestDate(log, []), "");
   });
 });
 
 // Two rows with one id would put whichever came last on a chart (#488)
 describe("duplicate ids", () => {
-  const dup = (over) => () => index({ ...archive, ...over });
+  const dup = (over) => () => buildIndex({ ...archive, ...over });
   it("throws on two data rows with one id, naming the file", () =>
     assert.throws(
       dup({ data: { "t.csv": [{ id: "1" }, { id: "1" }] } }),
@@ -175,14 +175,14 @@ describe("duplicate ids", () => {
     assert.throws(dup({ news: [{ id: "n1" }, { id: "n1" }] }), /sources\/news\/index\.jsonl: two rows with id n1/));
   it("takes an id that names an Object method like any other", () =>
     assert.equal(
-      index({ ...archive, data: { "t.csv": [{ id: "constructor" }] } }).dataRows["data/t/constructor"].id,
+      buildIndex({ ...archive, data: { "t.csv": [{ id: "constructor" }] } }).dataRows["data/t/constructor"].id,
       "constructor",
     ));
   it("throws on two visuals with one id", () =>
     assert.throws(dup({ visuals: [{ id: "v" }, { id: "v" }] }), /analysis\/visuals: two files with id v/));
 });
 
-describe("orderTopics", () => {
+describe("sortTopics", () => {
   // "How much": B (order 1), A (no order), then C (order 2) with its part P; "How it's shared": D
   const e = (title, group, order = "", parent = "") => ({ title, group, order, parent });
   const entities = {
@@ -193,7 +193,7 @@ describe("orderTopics", () => {
     "topic:d": e("D", "How it's shared"),
   };
   it("lists by group, then order, then title, with each part after its parent", () => {
-    assert.deepEqual(orderTopics(entities, ["a.md", "b.md", "c.md", "p.md", "d.md"]), [
+    assert.deepEqual(sortTopics(entities, ["a.md", "b.md", "c.md", "p.md", "d.md"]), [
       "topic:b",
       "topic:c",
       "topic:p",

@@ -1,7 +1,7 @@
 // Page rendering (src/_includes/archive/page.js): citation chips, first-mention links, [[links]], analysis boxes.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { markAnalysis, numberTiles, Page, pageMeta } from "../src/_includes/archive/page.js";
+import { Page, renderAnalysisBoxes, renderNumberTiles, renderPageMeta } from "../src/_includes/archive/page.js";
 
 const ctx = {
   srcInfo: {
@@ -92,18 +92,18 @@ it("throws on a [[link]] to nothing", () =>
 
 it("boxes a paragraph that starts with Analysis:", () =>
   assert.equal(
-    markAnalysis("Analysis: it rose."),
+    renderAnalysisBoxes("Analysis: it rose."),
     '<aside class="analysis">\n\n**Our analysis:** it rose.\n\n</aside>',
   ));
 
-describe("pageMeta", () => {
+describe("renderPageMeta", () => {
   it("gives the last-updated date and each source file", () => {
-    const html = pageMeta(ctx, ["a.md"]);
+    const html = renderPageMeta(ctx, ["a.md"]);
     assert.ok(html.startsWith("<p>Last updated Feb. 4, 2026 · Source on GitHub: "));
     assert.ok(html.includes("<code>a.md</code>"));
   });
   it("leaves the date out when git has none", () =>
-    assert.ok(pageMeta(ctx, ["z.md"]).startsWith("<p>Source on GitHub")));
+    assert.ok(renderPageMeta(ctx, ["z.md"]).startsWith("<p>Source on GitHub")));
 });
 
 describe("linkMentions", () => {
@@ -187,7 +187,7 @@ describe("linkMentions", () => {
   });
 });
 
-describe("numberTiles", () => {
+describe("renderNumberTiles", () => {
   const section = (...rows) =>
     `## Derived figures\n\n| Figure | Value | Source |\n|---|---|---|\n${rows.join("\n")}\n\n## Next\n\nText.\n`;
   const row = (label, value, tag = "[DER:gap/a]") => `| ${label} | ${value} | ${tag} |`;
@@ -195,7 +195,7 @@ describe("numberTiles", () => {
   it("turns up to four short rows with a derived tag into tiles, keeping the text around them", () => {
     const text = section(row("**Gap**", "$5 million"), row("Total", "12%", "[DER:gap/b]"));
     assert.equal(
-      numberTiles(text),
+      renderNumberTiles(text),
       '## Derived figures\n\n<ul class="tiles">' +
         '<li class="tile"><span class="tile-value">$5 million</span><span class="vh">: </span><span class="tile-label"><strong>Gap</strong></span> [DER:gap/a]</li>' +
         '<li class="tile"><span class="tile-value">12%</span><span class="vh">: </span><span class="tile-label">Total</span> [DER:gap/b]</li>' +
@@ -205,33 +205,33 @@ describe("numberTiles", () => {
   it("still makes tiles at four rows and a value of sixteen characters", () => {
     // "$1,234,567,890.1" is 16 characters
     const text = section(row("A", "$1,234,567,890.1"), row("B", "1"), row("C", "2"), row("D", "3"));
-    assert.equal(numberTiles(text).match(/class="tile"/g).length, 4);
+    assert.equal(renderNumberTiles(text).match(/class="tile"/g).length, 4);
   });
   it("leaves the table at five rows", () => {
     const text = section(row("A", "1"), row("B", "2"), row("C", "3"), row("D", "4"), row("E", "5"));
-    assert.equal(numberTiles(text), text);
+    assert.equal(renderNumberTiles(text), text);
   });
   it("leaves the table when a value is seventeen characters long", () => {
     const text = section(row("A", "$1,234,567,890.12"));
-    assert.equal(numberTiles(text), text);
+    assert.equal(renderNumberTiles(text), text);
   });
   it("leaves the table when a row has no derived tag or no value", () => {
     const untagged = section(row("A", "1", "[SRC:a.pdf p.1]"));
-    assert.equal(numberTiles(untagged), untagged);
+    assert.equal(renderNumberTiles(untagged), untagged);
     const empty = section(row("A", ""));
-    assert.equal(numberTiles(empty), empty);
+    assert.equal(renderNumberTiles(empty), empty);
   });
   it("leaves the table when there is no Value column after the first", () => {
     const noValue = "## Derived figures\n\n| Figure | Amount | Source |\n|---|---|---|\n| A | 1 | [DER:a/b] |\n";
-    assert.equal(numberTiles(noValue), noValue);
+    assert.equal(renderNumberTiles(noValue), noValue);
     const first = "## Derived figures\n\n| Value | Figure | Source |\n|---|---|---|\n| 1 | A | [DER:a/b] |\n";
-    assert.equal(numberTiles(first), first);
+    assert.equal(renderNumberTiles(first), first);
   });
   it("leaves a section with a header and no rows, and a text with no such section", () => {
     const empty = "## Derived figures\n\n| Figure | Value | Source |\n|---|---|---|\n";
-    assert.equal(numberTiles(empty), empty);
+    assert.equal(renderNumberTiles(empty), empty);
     assert.equal(
-      numberTiles("## Other\n\n| A | Value |\n|---|---|\n| x | 1 |\n"),
+      renderNumberTiles("## Other\n\n| A | Value |\n|---|---|\n| x | 1 |\n"),
       "## Other\n\n| A | Value |\n|---|---|\n| x | 1 |\n",
     );
   });

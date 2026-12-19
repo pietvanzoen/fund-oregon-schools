@@ -3,7 +3,7 @@
 
 // A pie ring: each item's start and end angle in degrees, the ring scaled to its own sum (a rounding gap between the
 // slices and their group would otherwise open a hole)
-export function ringAngles(values, file) {
+export function computeRingAngles(values, file) {
   const sum = values.reduce((a, n) => a + n, 0);
   if (!(sum > 0)) throw new Error(`${file}: a ring adds up to ${sum}`);
   let at = 0;
@@ -17,7 +17,7 @@ export function ringAngles(values, file) {
 // A line chart's x label at index i of n: the first and last sit flush with the plot's edges; at most about 11 show at
 // any width (every stride-th, none crowding the first or last); up to two between show at article width ("" here,
 // "minor" hides at article width); first and last only on a phone. Every point keeps its tick
-export function xTick(i, n) {
+export function getTickClass(i, n) {
   const stride = Math.ceil((n - 1) / 12);
   const every = stride * Math.ceil((n - 1) / 3 / stride);
   if (i === 0) return "first";
@@ -27,7 +27,7 @@ export function xTick(i, n) {
 }
 
 // Labels pushed apart so none overlap and none pass `max`: each item has a y and, unless `gap` is given, a height h
-export function spread(items, max, gap) {
+export function computeSpread(items, max, gap) {
   const out = items.map((x) => ({ ...x })).sort((a, b) => a.y - b.y);
   const d = (a, b) => gap ?? (a.h + b.h) / 2 + 4;
   for (let i = 1; i < out.length; i++) out[i].y = Math.max(out[i].y, out[i - 1].y + d(out[i - 1], out[i]));
@@ -37,7 +37,7 @@ export function spread(items, max, gap) {
 }
 
 // How many lines a series name takes at the line's end, about 12 characters a line
-export function wrappedLines(t) {
+export function countWrappedLines(t) {
   let lines = 1;
   let len = 0;
   for (const w of t.split(" ")) {
@@ -50,15 +50,15 @@ export function wrappedLines(t) {
 // A line chart's end and start labels in px (ys: each series' points as % from the top, null for a gap); a start
 // label is left out where it would cover another line's first point.
 // shortcut: a label's height is estimated (12 characters a line, plus its value), until labels overlap; then measure
-export function lineLabels(ys, names, height) {
+export function computeLineLabels(ys, names, height) {
   const px = (j, i) => (ys[j][i] / 100) * height;
   const ends = ys.map((s) => s.findLastIndex((y) => y !== null));
   const firsts = ys.map((s) => s.findIndex((y) => y !== null));
-  const endLabels = spread(
-    ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (wrappedLines(names[j]) + 1) * 16 })),
+  const endLabels = computeSpread(
+    ys.map((_, j) => ({ j, i: ends[j], y: px(j, ends[j]), h: (countWrappedLines(names[j]) + 1) * 16 })),
     height,
   );
-  const startLabels = spread(
+  const startLabels = computeSpread(
     ys.map((_, j) => ({ j, i: firsts[j], y: px(j, firsts[j]) })),
     height,
     17,
@@ -80,10 +80,10 @@ export const SANKEY = {
   TOP: 44, // room for a label above a node at the top
   MIN: 1, // a band too thin to see is drawn this wide
 };
-export function sankeyLayout(nodeSpecs, links) {
+export function buildSankeyLayout(nodeSpecs, links) {
   const { W, LW, RW, NW, GAP, PLOT, TOP, MIN } = SANKEY;
   const cols = Math.max(...nodeSpecs.map((x) => x.col)) + 1;
-  const sum = (id, end) => links.filter((l) => l[end] === id).reduce((a, l) => a + l.n, 0);
+  const sum = (id, end) => links.filter((link) => link[end] === id).reduce((a, link) => a + link.n, 0);
   const nodes = nodeSpecs.map((x) => ({ ...x, n: Math.max(sum(x.id, "from"), sum(x.id, "to")) }));
   const byId = Object.fromEntries(nodes.map((x) => [x.id, x]));
   const inCol = (c) => nodes.filter((x) => x.col === c);
@@ -97,7 +97,7 @@ export function sankeyLayout(nodeSpecs, links) {
   for (let c = 0; c < cols; c++) {
     let bottom = TOP - GAP;
     for (const x of inCol(c)) {
-      const first = links.find((l) => l.to === x.id);
+      const first = links.find((link) => link.to === x.id);
       const want = first ? outAt[first.from][links.indexOf(first)] : TOP;
       x.x = colX(c);
       x.y = Math.max(want, bottom + GAP);
@@ -105,39 +105,39 @@ export function sankeyLayout(nodeSpecs, links) {
       bottom = x.y + x.h;
       let o = x.y; // where each outgoing band leaves, in file order
       outAt[x.id] = {};
-      for (const l of links.filter((l) => l.from === x.id)) {
-        outAt[x.id][links.indexOf(l)] = o;
-        o += l.n * k;
+      for (const link of links.filter((link) => link.from === x.id)) {
+        outAt[x.id][links.indexOf(link)] = o;
+        o += link.n * k;
       }
     }
   }
   for (const x of nodes) {
     let o = x.y;
     inAt[x.id] = {};
-    for (const l of links.filter((l) => l.to === x.id)) {
-      inAt[x.id][links.indexOf(l)] = o;
-      o += l.n * k;
+    for (const link of links.filter((link) => link.to === x.id)) {
+      inAt[x.id][links.indexOf(link)] = o;
+      o += link.n * k;
     }
   }
-  const bands = links.map((l, i) => {
-    const s = byId[l.from],
-      t = byId[l.to],
+  const bands = links.map((link, i) => {
+    const s = byId[link.from],
+      t = byId[link.to],
       x1 = s.x + NW,
       x2 = t.x;
     return {
-      from: l.from,
-      w: Math.max(l.n * k, MIN),
+      from: link.from,
+      w: Math.max(link.n * k, MIN),
       x1,
       x2,
       mid: (x1 + x2) / 2,
-      y1: outAt[s.id][i] + (l.n * k) / 2,
-      y2: inAt[t.id][i] + (l.n * k) / 2,
+      y1: outAt[s.id][i] + (link.n * k) / 2,
+      y2: inAt[t.id][i] + (link.n * k) / 2,
     };
   });
   // The first column's labels sit left of their nodes, a node money passes through has its label above it (the
   // columns are too close for a label beside it), and the rest, later sources included, sit right of their nodes
   for (const x of nodes) {
-    const through = x.col > 0 && links.some((l) => l.from === x.id) && links.some((l) => l.to === x.id);
+    const through = x.col > 0 && links.some((link) => link.from === x.id) && links.some((link) => link.to === x.id);
     x.side = x.col === 0 ? "left" : through ? "mid" : "right";
     x.tx = x.col === 0 ? x.x - 6 : through ? x.x + NW / 2 : x.x + NW + 6;
     x.ty = through ? x.y - 24 : x.y + x.h / 2 - 3;

@@ -6,7 +6,7 @@ import { NOINDEX, SITE } from "./site.js";
 
 // Internal links with no file behind them, as "page -> href". og:image names the page's card by its full address;
 // cards are only drawn in CI (og.11ty.js), so it's checked only when cards is true
-export function brokenLinks(pages, files, { cards }) {
+export function findBrokenLinks(pages, files, { cards }) {
   const broken = [];
   for (const page of pages) {
     const html = page.html.replace(`og:image" content="${SITE}`, 'og:image" content="');
@@ -22,7 +22,7 @@ export function brokenLinks(pages, files, { cards }) {
 
 // Links with a #fragment that no element on the target page has as its id, as "page -> href". Cross-page anchors
 // (the calculator and its method page link to each other's sections) break silently otherwise: brokenLinks skips them
-export function brokenAnchors(pages) {
+export function findBrokenAnchors(pages) {
   const byPath = new Map(pages.map((p) => [p.path, p.html]));
   const ids = new Map();
   const idsOf = (file) => {
@@ -44,7 +44,7 @@ export function brokenAnchors(pages) {
 
 // Search results show the title and description, so every indexable page needs its own (.claude/rules/analysis.md
 // rule 4). Returns the problems as messages, none when all is well
-export function metaProblems(pages) {
+export function findMetaProblems(pages) {
   const bare = [];
   const seen = {};
   for (const { path: page, html } of pages) {
@@ -66,7 +66,7 @@ export function metaProblems(pages) {
 }
 
 // PREVIEW builds: root links become relative (dir/index.html), so the site works from any folder
-export function relativeLinks(html, url) {
+export function toRelativeLinks(html, url) {
   const depth = url
     .replace(/[^/]*$/, "")
     .split("/")
@@ -86,5 +86,6 @@ export function patchPagefindJs(js, name) {
 }
 
 // The contact address as HTML entities, so plain-text address scrapers miss it; browsers show and link it as usual
-export const encodeContact = (html, contact) =>
-  html.replaceAll(contact, [...contact].map((c) => `&#${c.charCodeAt(0)};`).join(""));
+export function encodeContact(html, contact) {
+  return html.replaceAll(contact, [...contact].map((c) => `&#${c.charCodeAt(0)};`).join(""));
+}

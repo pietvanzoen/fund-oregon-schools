@@ -1,7 +1,7 @@
 // timeline.md's rows and the calendar feed (src/_includes/archive/timeline.js)
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { icsFeed, timelineRows } from "../src/_includes/archive/timeline.js";
+import { parseTimelineRows, toIcsCalendar } from "../src/_includes/archive/timeline.js";
 
 const TEXT = [
   "| Date | Event | Source |",
@@ -12,9 +12,9 @@ const TEXT = [
   "| 2027-12-30 to 01-02 | Committee days, rates; [a](https://x) | [SRC:d.pdf] |",
 ].join("\n");
 
-describe("timelineRows", () => {
+describe("parseTimelineRows", () => {
   it("reads date, end, event and source, and splits off a minor row's reason", () => {
-    const rows = timelineRows(TEXT);
+    const rows = parseTimelineRows(TEXT);
     assert.deepEqual(
       rows.map((r) => [r.date, r.end, r.reason]),
       [
@@ -29,8 +29,8 @@ describe("timelineRows", () => {
   });
 });
 
-describe("icsFeed", () => {
-  const ics = icsFeed(timelineRows(TEXT), "2027-01-20");
+describe("toIcsCalendar", () => {
+  const ics = toIcsCalendar(parseTimelineRows(TEXT), "2027-01-20");
   it("lists key rows from today on: not past rows, minor rows or month-only dates", () => {
     assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
     assert.ok(!ics.includes("Session begins") && !ics.includes("Media") && !ics.includes("A month"));
@@ -42,16 +42,16 @@ describe("icsFeed", () => {
     assert.ok(ics.endsWith("END:VCALENDAR\r\n"));
   });
   it("folds lines longer than 75 octets", () => {
-    const long = icsFeed(timelineRows(`| 2027-02-01 | ${"Ways and Means ".repeat(10)} | x |`), "2027-01-01");
+    const long = toIcsCalendar(parseTimelineRows(`| 2027-02-01 | ${"Ways and Means ".repeat(10)} | x |`), "2027-01-01");
     const lines = long.split("\r\n");
     assert.ok(lines.every((l) => new TextEncoder().encode(l).length <= 75));
     assert.ok(lines.some((l) => l.startsWith(" ")));
   });
 });
 
-describe("icsFeed ids", () => {
+describe("toIcsCalendar ids", () => {
   it("keeps an event's id when its text changes, and tells rows with different citations apart", () => {
-    const uid = (row) => icsFeed(timelineRows(row), "2027-01-01").match(/UID:(.+)/)[1];
+    const uid = (row) => toIcsCalendar(parseTimelineRows(row), "2027-01-01").match(/UID:(.+)/)[1];
     assert.equal(uid("| 2027-02-01 | Old text | [SRC:a.pdf] |"), uid("| 2027-02-01 | New text | [SRC:a.pdf] |"));
     assert.notEqual(uid("| 2027-02-01 | X | [SRC:a.pdf] |"), uid("| 2027-02-01 | X | [SRC:b.pdf] |"));
   });

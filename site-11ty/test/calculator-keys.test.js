@@ -9,10 +9,10 @@ import { parse } from "csv-parse/sync";
 import { build } from "../src/_includes/archive/build.js";
 import { load } from "../src/_includes/archive/load.js";
 import { BY, COLUMN_NOTES } from "../src/_includes/archive/pages/calculator-columns.js";
-import { FIELDS, formulaModel } from "../src/_includes/archive/pages/tools.js";
-import { csvFile } from "../src/assets/calculator-csv.js";
-import { readWeights, weightBounds } from "../src/assets/calculator-results.js";
-import { LABELS, studentsHtml } from "../src/assets/calculator-view.js";
+import { buildFormulaModel, FIELDS } from "../src/_includes/archive/pages/tools.js";
+import { buildCsvFile } from "../src/assets/calculator-csv.js";
+import { getWeightBounds, readWeights } from "../src/assets/calculator-results.js";
+import { LABELS, renderStudents } from "../src/assets/calculator-view.js";
 import { KEYS, LAW_CAP } from "../src/assets/ssf-formula.js";
 
 const text = (rel) => fs.readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -23,7 +23,7 @@ const tables = {
   "ssf_statewide_2026-27.csv": csv("ssf_statewide_2026-27.csv"),
   "district_ids.csv": [],
 };
-const model = formulaModel(tables);
+const model = buildFormulaModel(tables);
 const YEARS = ["cur", "prior"];
 // the CSV columns each key has: its weight at the calculation and the department's, and the department's counts
 const columnsOf = (k) => [`weight_${k}`, `weight_${k}_dept`, ...YEARS.map((y) => `${k}_dept_${y}`)];
@@ -47,7 +47,7 @@ describe("every weight key reaches every place", () => {
     for (const k of KEYS) {
       assert.ok(
         Number.isFinite(model.weights[k]),
-        `tools.js formulaModel: weights.${k} (and its row in ssf_statewide_2026-27.csv)`,
+        `tools.js buildFormulaModel: weights.${k} (and its row in ssf_statewide_2026-27.csv)`,
       );
     }
   });
@@ -66,7 +66,7 @@ describe("every weight key reaches every place", () => {
   });
 
   it("the CSV writes the weight and department-count columns for each key", () => {
-    const { text: out } = csvFile(model, model.weights, LAW_CAP);
+    const { text: out } = buildCsvFile(model, model.weights, LAW_CAP);
     const header = parse(out, { columns: true, to: 1 })[0] ?? {};
     const cols = Object.keys(header);
     for (const k of KEYS) {
@@ -86,7 +86,7 @@ describe("every weight key reaches every place", () => {
   });
 
   it("the students table has a row for each key", () => {
-    const html = studentsHtml(model.districts[0], model.weights);
+    const html = renderStudents(model.districts[0], model.weights);
     for (const k of KEYS) assert.ok(html.includes(`>${LABELS[k]}`), `calculator-view.js studentsHtml: a row for ${k}`);
   });
 
@@ -99,11 +99,11 @@ describe("every weight key reaches every place", () => {
     assert.deepEqual([...FIELDS.map(([k]) => k), "small"].sort(), [...KEYS].sort(), "tools.js FIELDS (and smallField)");
   });
 
-  it("each key's boxes and readWeights use its weightBounds", () => {
+  it("each key's boxes and readWeights use its getWeightBounds", () => {
     const page = build(load()).pages.find((p) => p.url === "/tools/formula-calculator/");
     const html = page.html + page.aside;
     for (const k of KEYS) {
-      const [lo, hi] = weightBounds(k);
+      const [lo, hi] = getWeightBounds(k);
       assert.ok(lo < hi && model.weights[k] >= lo && model.weights[k] <= hi, `weightBounds(${k}) holds current law`);
       for (const id of [`w-${k}`, `d-${k}`])
         assert.match(html, new RegExp(`id="${id}"[^>]* min="${lo}" max="${hi}"`), `tools.js: box ${id}'s range`);

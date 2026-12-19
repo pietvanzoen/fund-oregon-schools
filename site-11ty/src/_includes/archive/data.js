@@ -3,21 +3,22 @@
 // Also the git log's parsing and newest-date choice, for "Last updated" (load.js runs git).
 
 // One id per row: two rows with one id would silently keep the last, which can put the wrong figure on a chart
-const byId = (rows, file, what = "rows") => {
+function buildById(rows, file, what = "rows") {
   const out = {};
   for (const r of rows) {
     if (Object.hasOwn(out, r.id)) throw new Error(`${file}: two ${what} with id ${r.id}`);
     out[r.id] = r;
   }
   return out;
-};
+}
 
-export function index(archive) {
+export function buildIndex(archive) {
   const { queue, topics, guides } = archive;
   const manifest = Object.fromEntries(archive.manifest.map((r) => [r.path, r]));
   const derived = {};
   for (const [f, rows] of Object.entries(archive.derived))
-    for (const [id, r] of Object.entries(byId(rows, `analysis/derived/${f}`))) derived[`${f.slice(0, -4)}/${id}`] = r;
+    for (const [id, r] of Object.entries(buildById(rows, `analysis/derived/${f}`)))
+      derived[`${f.slice(0, -4)}/${id}`] = r;
   const srcInfo = {};
   for (const r of queue) srcInfo[r.path.trim()] = { title: r.title, date: r.date, url: r.url };
   for (const [p, r] of Object.entries(manifest))
@@ -32,7 +33,7 @@ export function index(archive) {
   const dataRows = {}; // "data/<file>/<id>" -> row, for data files with an id column
   for (const [f, rows] of Object.entries(tables))
     for (const [id, r] of Object.entries(
-      byId(
+      buildById(
         rows.filter((r) => r.id),
         `analysis/data/${f}`,
       ),
@@ -43,14 +44,14 @@ export function index(archive) {
     glossaryAll: archive.glossary,
     tables,
     manifest,
-    news: byId(archive.news, "sources/news/index.jsonl"),
+    news: buildById(archive.news, "sources/news/index.jsonl"),
     derived,
     srcInfo,
     files: [], // files other than pages the build writes: { path, text } (the calculator's CSV from tools.js, /timeline.ics from lists.js)
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,
-    visuals: byId(archive.visuals, "analysis/visuals", "files"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
+    visuals: buildById(archive.visuals, "analysis/visuals", "files"), // analysis/visuals/<id>.json (adr/20261125-0411-visuals-as-derived-entities.md)
   };
 }
 
@@ -65,7 +66,7 @@ export function parseGitLog(out) {
 }
 
 // Date of the newest commit touching any of these files or folders, "" when none did
-export function newestDate(log, files) {
+export function findNewestDate(log, files) {
   let best = null;
   for (const f of files)
     for (const [p, hit] of log) if ((p === f || p.startsWith(`${f}/`)) && (!best || hit[0] < best[0])) best = hit;

@@ -1,6 +1,6 @@
 // pattern: imperative shell
 // Sources: filter the list by its text. Without JavaScript the box stays hidden and every item shows
-import { countText, matches } from "./list-core.js";
+import { countText, isMatch } from "./list-core.js";
 
 (() => {
   const box = document.querySelector(".list-filter");
@@ -15,7 +15,7 @@ import { countText, matches } from "./list-core.js";
     clearTimeout(timer); // the count is announced once typing pauses, not on every key
     timer = setTimeout(() => {
       const q = input.value;
-      for (const li of items) li.hidden = !matches(li.textContent, q);
+      for (const li of items) li.hidden = !isMatch(li.textContent, q);
       // a section with no matches goes, and so does one with no list (the Portland archive note)
       for (const s of sections) {
         s.hidden = q.trim() !== "" && !s.querySelector("li:not([hidden])");

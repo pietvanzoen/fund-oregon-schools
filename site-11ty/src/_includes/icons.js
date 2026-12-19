@@ -1,7 +1,7 @@
 // pattern: functional core
 // Line icons (24 grid, stroke 2, currentColor), drawn once per page as a sprite and used by id.
 // One meaning per icon: the list and its rules are in design/README.md, "Icons"
-const I = {
+const ICONS = {
   doc: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',
   news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
@@ -37,11 +37,12 @@ const I = {
   trigger:
     '<path d="M3 13h2M8 13h2M13 13h2M19 13h2"/><path d="M3 5l5 2 4-1 3.5 9L21 19"/><circle cx="14.3" cy="13" r="1.6"/>',
 };
-export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(I)
+export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS)
   .map(
     ([k, v]) =>
       `<symbol id="i-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v}</symbol>`,
   )
   .join("")}</svg>`;
-export const icon = (k, cls = "i") =>
-  `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${k}"/></svg>`;
+export function renderIcon(k, cls = "i") {
+  return `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${k}"/></svg>`;
+}

@@ -5,4 +5,6 @@ export const data = {
   permalink: (d) => d.file.path,
 };
 
-export const render = ({ file }) => file.text;
+export function render({ file }) {
+  return file.text;
+}

@@ -3,18 +3,18 @@
 
 import path from "node:path";
 import markdownIt from "markdown-it";
-import { esc } from "../../assets/html.js";
-import { icon } from "../icons.js";
+import { escapeHtml } from "../../assets/html.js";
+import { renderIcon } from "../icons.js";
 import { BLOB, REPO } from "../site.js";
-import { citeCard, meta, shortTitle } from "./cite.js";
+import { buildCiteCard, formatCardMeta, formatShortTitle } from "./cite.js";
 import { LINKS, PAGE_FILES } from "./entities.js";
-import { apDate, reEscape, TAG_RE, termSlug } from "./format.js";
-import { visualHtml } from "./visuals/index.js";
+import { escapeRegex, formatApDate, TAG_RE, toTermSlug } from "./format.js";
+import { renderVisual } from "./visuals/index.js";
 
 const md = markdownIt({ html: true });
 
 // One citation chip for a run of back-to-back tags; pages of one document share an entry
-function citeRun(self, run) {
+function renderCiteRun(self, run) {
   const { ctx } = self;
   const { srcInfo } = ctx;
   const entries = [];
@@ -28,14 +28,16 @@ function citeRun(self, run) {
     } else if (!entries.some((e) => e.kind === kind && e.body === body)) entries.push({ kind, body, p, pages: [page] });
   }
   const cards = entries.map(({ kind, body, p, pages }) => {
-    const c = citeCard(ctx, kind, body);
+    const c = buildCiteCard(ctx, kind, body);
     if (pages.length < 2) return c;
     const list = new Intl.ListFormat("en-GB").format(pages);
     return Object.assign(c, {
-      chip: `${shortTitle(c.title)}, pp.${pages.join(", ")}`,
-      label: `${shortTitle(c.title)}, pages ${list}`,
-      lines: [meta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`])],
-      pages: pages.map((page) => ({ page, url: citeCard(ctx, "SRC", `${p} p.${page}`).url })),
+      chip: `${formatShortTitle(c.title)}, pp.${pages.join(", ")}`,
+      label: `${formatShortTitle(c.title)}, pages ${list}`,
+      lines: [
+        formatCardMeta(srcInfo[p]?.url, [srcInfo[p]?.date && `Dated ${srcInfo[p].date}`, `cited at pages ${list}`]),
+      ],
+      pages: pages.map((page) => ({ page, url: buildCiteCard(ctx, "SRC", `${p} p.${page}`).url })),
     });
   });
   const id = `cite:${entries.map((e) => `${e.kind}:${e.p || e.body}${e.pages[0] ? ` p.${e.pages.join(",")}` : ""}`).join("|")}`;
@@ -73,10 +75,10 @@ export class Page {
     // Icon only: the name is read aloud and shown in the card, not printed in the text
     const name =
       c.label || [`${c.sr ? "our " : ""}${c.chip}`, c.kind === "News report" && c.title].filter(Boolean).join(": ");
-    const attrs = `class="cite cite-${c.cls}" data-card="${esc(id)}" aria-label="${esc(name)}"`;
-    const inner = `${icon(c.icon)}${c.count ? `<span class="cite-n" aria-hidden="true">${c.count}</span>` : ""}`;
+    const attrs = `class="cite cite-${c.cls}" data-card="${escapeHtml(id)}" aria-label="${escapeHtml(name)}"`;
+    const inner = `${renderIcon(c.icon)}${c.count ? `<span class="cite-n" aria-hidden="true">${c.count}</span>` : ""}`;
     return c.url
-      ? `<a ${attrs} href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+      ? `<a ${attrs} href="${escapeHtml(c.url)}" target="_blank" rel="noopener">${inner}</a>`
       : `<button type="button" ${attrs}>${inner}</button>`;
   }
 
@@ -85,7 +87,7 @@ export class Page {
     const { entities, FILE_ENTITY } = this.ctx;
     text = text.replace(/<!-- site: visual ([\w-]+) -->/g, (_, id) => {
       this.refs.add(`visual:${id}`);
-      return visualHtml(this.ctx, id, this.id === `visual:${id}`);
+      return renderVisual(this.ctx, id, this.id === `visual:${id}`);
     });
     text = text.replace(/`([\w./-]+\.(?:md|csv|jsonl))(#[\w-]+)?`/g, (m, ref, anchor = "") => {
       const key = path.posix.normalize(path.posix.join(path.posix.dirname(srcFile), ref));
@@ -106,14 +108,14 @@ export class Page {
       if (!entities[id]) throw new Error(`${srcFile}: unknown link [[${ref}]]`);
       return `[${entities[id].title}](${entities[id].url})`;
     });
-    text = markAnalysis(text);
+    text = renderAnalysisBoxes(text);
     // A run of back-to-back citation tags renders as one chip whose card lists each source; pages of one document
     // share an entry. The source text keeps one tag per claim and page for the checks.
     text = text.replace(
       new RegExp(`(${TAG_RE.source}(?:\\s+${TAG_RE.source})*)([.,;:!?)]+)?`, "g"),
       (_, run, punct) => {
         // the punctuation after a chip stays on its line, so a comma can't wrap to the start of the next one
-        const chip = citeRun(this, run);
+        const chip = renderCiteRun(this, run);
         return punct ? `<span class="cite-w">${chip}${punct}</span>` : chip;
       },
     );
@@ -148,7 +150,7 @@ export class Page {
       const k = ci ? w.toLowerCase() : w;
       if (w !== e.full || !byWord.has(k)) byWord.set(k, [id, e, ci]); // a row's own term beats another row's full name
     }
-    const any = new RegExp(`(^|[^\\w-])(${words.map(([w]) => reEscape(w)).join("|")})(?![\\w-])`, "gi");
+    const any = new RegExp(`(^|[^\\w-])(${words.map(([w]) => escapeRegex(w)).join("|")})(?![\\w-])`, "gi");
     const parts = html.split(/(<[^>]+>)/);
     let skip = 0; // inside <a>, <code>, headings, <abbr> or an <svg> (a link there would break the drawing's text)
     // inside an aria-hidden element (a chart's tooltips and labels) a link would be focusable but hidden: skip it too.
@@ -170,7 +172,7 @@ export class Page {
       }
       if (skip || hidden) continue;
       for (const [g, res] of termRes) {
-        const id = `glossary:${termSlug(g.term)}`;
+        const id = `glossary:${toTermSlug(g.term)}`;
         if (id !== this.id && !this.terms.has(g) && res.some((re) => re.test(parts[i]))) {
           this.terms.add(g);
           this.refs.add(id);
@@ -191,7 +193,7 @@ export class Page {
 }
 
 // Box whole "Analysis:" paragraphs, tag inline ones, both as "Our analysis"
-export function markAnalysis(text) {
+export function renderAnalysisBoxes(text) {
   const blocks = [];
   let cur = [];
   for (const line of text.split("\n")) {
@@ -227,18 +229,19 @@ export function markAnalysis(text) {
     .join("\n");
 }
 
-export const table = (head, rows) =>
-  `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
+export function renderTable(head, rows) {
+  return `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
     .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
     .join("")}</tbody></table>`;
+}
 
 // Derived figures as number tiles when there are at most 4 rows with short values; otherwise the table stays
-export function numberTiles(text) {
+export function renderNumberTiles(text) {
   return text.replace(/(^## Derived figures\s*\n)([\s\S]*?)(?=^## |(?![\s\S]))/m, (all, h, sec) => {
-    const lines = sec.split("\n").filter((l) => l.startsWith("|"));
+    const lines = sec.split("\n").filter((line) => line.startsWith("|"));
     if (lines.length < 3) return all;
-    const cells = (l) =>
-      l
+    const cells = (line) =>
+      line
         .replace(/^\||\|\s*$/g, "")
         .split("|")
         .map((c) => c.trim());
@@ -249,7 +252,7 @@ export function numberTiles(text) {
     if (v < 1 || rows.length > 4 || rows.some((r) => !r[v] || r[v].length > 16 || !tag(r))) return all;
     const tiles = rows.map(
       (r) =>
-        `<li class="tile"><span class="tile-value">${esc(r[v])}</span><span class="vh">: </span><span class="tile-label">${md.renderInline(r[0])}</span> ${tag(r)}</li>`,
+        `<li class="tile"><span class="tile-value">${escapeHtml(r[v])}</span><span class="vh">: </span><span class="tile-label">${md.renderInline(r[0])}</span> ${tag(r)}</li>`,
     );
     const table = sec.slice(sec.indexOf(lines[0]), sec.indexOf(lines.at(-1)) + lines.at(-1).length);
     return h + sec.replace(table, `<ul class="tiles">${tiles.join("")}</ul>`);
@@ -265,10 +268,12 @@ const PAGE_ICON = {
   who: "person",
   tool: "calc",
 };
-export const pageIcon = (ctx, id) => ctx.entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+export function getPageIcon(ctx, id) {
+  return ctx.entities[id]?.icon || PAGE_ICON[id.split(":")[0]] || "topic";
+}
 
 // "Last updated" and the files a page is built from, at its foot
-export function pageMeta(ctx, files) {
+export function renderPageMeta(ctx, files) {
   const date = ctx.gitDate(files);
-  return `<p>${date ? `Last updated ${apDate(date)} · ` : ""}Source on GitHub: ${files.map((f) => `<a href="${BLOB}${f}"><code>${f}</code></a> · <a href="${REPO}/commits/main/${f}">history</a>`).join(" · ")}</p>`;
+  return `<p>${date ? `Last updated ${formatApDate(date)} · ` : ""}Source on GitHub: ${files.map((f) => `<a href="${BLOB}${f}"><code>${f}</code></a> · <a href="${REPO}/commits/main/${f}">history</a>`).join(" · ")}</p>`;
 }

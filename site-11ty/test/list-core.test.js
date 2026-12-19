@@ -1,13 +1,13 @@
 // The list filters' functional core (#487): the match rule and the count sentence
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { countText, matches } from "../src/assets/list-core.js";
+import { countText, isMatch } from "../src/assets/list-core.js";
 
-describe("matches", () => {
-  it("matches everything with no query", () => assert.equal(matches("Anything", "  "), true));
+describe("isMatch", () => {
+  it("matches everything with no query", () => assert.equal(isMatch("Anything", "  "), true));
   it("ignores case and the query's surrounding spaces", () =>
-    assert.equal(matches("State School Fund", " school "), true));
-  it("misses text without the query", () => assert.equal(matches("State School Fund", "qem"), false));
+    assert.equal(isMatch("State School Fund", " school "), true));
+  it("misses text without the query", () => assert.equal(isMatch("State School Fund", "qem"), false));
 });
 
 describe("countText", () => {

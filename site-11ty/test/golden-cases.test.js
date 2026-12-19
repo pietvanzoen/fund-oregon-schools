@@ -8,13 +8,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { it } from "node:test";
 import { parse } from "csv-parse/sync";
-import { formulaModel } from "../src/_includes/archive/pages/tools.js";
-import { calculate } from "../src/assets/ssf-formula.js";
+import { buildFormulaModel } from "../src/_includes/archive/pages/tools.js";
+import { computeResults } from "../src/assets/ssf-formula.js";
 
 const csv = (f) => parse(fs.readFileSync(new URL(`fixtures/golden/${f}`, import.meta.url)), { columns: true });
 const DATA = ["ssf_districts_2026-27.csv", "ssf_statewide_2026-27.csv"];
 // no district_ids.csv: the locale only groups the page's tables
-const model = formulaModel({ ...Object.fromEntries(DATA.map((f) => [f, csv(f)])), "district_ids.csv": [] });
+const model = buildFormulaModel({ ...Object.fromEntries(DATA.map((f) => [f, csv(f)])), "district_ids.csv": [] });
 const cases = csv("golden-cases.csv");
 const ALL3 = { sped: 3, el: 3, poverty: 3, pregnant_parenting: 3 };
 const SETTINGS = {
@@ -26,7 +26,7 @@ const SETTINGS = {
 };
 
 for (const [name, [w, cap]] of Object.entries(SETTINGS)) {
-  const r = calculate(model, { ...model.weights, ...w }, cap);
+  const r = computeResults(model, { ...model.weights, ...w }, cap);
   it(`gives the recomputed grants at ${name}`, () => {
     const these = cases.filter((c) => c.weight_set === name);
     assert.equal(these.length, 10);

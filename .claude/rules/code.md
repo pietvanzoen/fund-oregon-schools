@@ -42,6 +42,33 @@ Least new code that fully does the job; adapted from the ponytail rules
     date in); "it's simpler in one function" (it's harder to test, so the test gets skipped); "I'll split it
     later" (split the part you touched now); "it's only a sum in the page script" (the sum is logic; move it to
     the core and test it).
+- **Names (site code, `site-11ty/`):** a module-level function is a `function` declaration (not `const x = () =>`)
+  whose name starts with a verb from this list, then a capital letter or nothing:
+
+  | Verb | For |
+  |---|---|
+  | `compute`, `count` | a derived number (`computeDistrictGrant`, `countSped`) |
+  | `format`, `to` | a value as display text, or another type (`formatMoney`, `toSlug`) |
+  | `parse` | text to a value |
+  | `build` | a data structure, page list or layout (`buildGlossaryPages`, `buildSankeyLayout`) |
+  | `render` | an HTML or SVG string (`renderBars`, `renderSwarm`) |
+  | `is`, `has`, `can` | a boolean (`isMatch`) |
+  | `get`, `find`, `filter`, `sort` | a lookup or a selection (`getRow`, `findBrokenLinks`) |
+  | `check` | a validation that throws or reports (`checkFormula`) |
+  | `read`, `load`, `write` | files and the network (`readCsv`) |
+  | `set`, `show`, `hide`, `update`, `draw`, `add` | changing the page or an object in place (`setTone`, `addBacklinks`) |
+  | `escape`, `encode`, `strip`, `truncate`, `patch`, `throw` | what the verb says (`escapeHtml`) |
+
+  A function that fits none: add a verb here and to the regex in `site-11ty/biome.jsonc` in the same PR, and say
+  why. Biome checks the list (`useNamingConvention`); `test/patterns.test.js` fails on a module-level arrow
+  function. Local callbacks and helpers are free. One-letter names only in a callback or loop body of a few lines
+  (Google JS style: a scope of 10 lines or fewer), never `l`, `O` or `I`, never at module level (`$` and `h`, the
+  DOM-lookup and hyperscript shorthands, are the exceptions). Abbreviations only for glossary terms (`admw`,
+  `ssf`, `gpg`, `sped`). Python in `tools/` follows PEP 8. Why: `adr/20261218-1844-function-names-and-size-limits.md`.
+- **Function size:** Biome (`site-11ty/biome.jsonc`) and Ruff (`ruff.toml`) cap complexity, parameters and length at
+  today's worst function (tests are exempt). Never raise a cap; when you split the function at a cap, lower it to the next worst. New
+  code aims for the tools' defaults (cognitive complexity 15, 4 parameters, 50 lines); more than 4 parameters means
+  one options object, as `filterVisibleRows(rows, { query, key, dir })` takes.
 - **Comments** say only the why the code can't show, in one line.
 - **Bugs:** grep all callers first, then fix the cause in shared code.
 - **Keep** validation and error handling when moving or merging code.
