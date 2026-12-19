@@ -2,17 +2,18 @@
 title: >
   Rep. Tawna Sanchez on school funding
 description: >
-  Rep. Tawna Sanchez, co-chair of the Legislature's budget committee: her role in Oregon's K-12 budget and her
-  statements on revenue and reserves, cited.
+  Rep. Tawna Sanchez, 2025-26 budget committee co-chair and 2027 Revenue Modernization co-chair: her K-12
+  budget role and statements on revenue and reserves.
 ---
 # Rep. Tawna Sanchez
 
 Official page: <https://www.oregonlegislature.gov/sanchez>
 
 Rep. Tawna Sanchez is a Democrat representing House District 43 (North and Northeast Portland)
-[SRC:legislature/members/sanchez.html]. She is House co-chair of the Joint Committee on Ways and Means
+[SRC:legislature/members/sanchez.html]. In 2026 she was House co-chair of the Joint Committee on Ways and Means
 [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.3].
-Her 2027 role isn't confirmed yet: House Democrats haven't announced 2027 committee leadership (as of Nov. 19, 2026).
+For 2027 she is not on Ways and Means [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]; she co-chairs the joint Revenue Modernization
+Committee [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
 Part of the Portland delegation.
 
 ## Role in K-12 budget decisions

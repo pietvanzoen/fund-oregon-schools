@@ -35,13 +35,11 @@ not have changed the distribution formula.
 The State School Fund budget bill goes to the Ways and Means Education Subcommittee [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
 So the 2027 chairs of the two education committees and of that subcommittee matter.
 
-On Nov. 22, 2026,
-a web search of oregonlegislature.gov found no 2027 committee assignment memos, only 2026 ones; they're to be archived
-once they are posted. Sen. Janeen Sollman, D-District 15 (Forest Grove, Cornelius, Hillsboro, Rock Creek), the
-2026 Senate co-chair of the Education Subcommittee [SRC:legislature/members/sollman.html]
-[SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7], will not return (she lost her
-May 2026 primary [NEWS:NEWS-20260521-wweek-1]), so that seat will change. Neither chamber's 2027 subcommittee
-co-chairs are in the archive's sources yet.
+The 2027 assignments were made on Dec. 18, 2026: Senate President Rob Wagner's take effect Jan. 11, 2027, and
+Speaker nominee Ben Bowman's take effect once the House elects him speaker
+[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]. "Who handles formula bills"
+below lists who chairs these committees in 2027.
 
 Still to research: the final status of House Bill 2953 (2025), which as introduced would remove the cap on special
 education weight [SRC:legislature/bills/2025R1_HB2953_introduced.pdf p.1] (extra weight only up to 11% of a district's enrollment without state approval [SRC:legislature/ors/ors327.html]), how closures change transportation costs, the English learner
@@ -250,6 +248,44 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
   [SRC:legislature/appointments/2026_senate-committee-assignments.pdf p.7]
   [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.1] [SRC:legislature/press/2025-05-28_record-k12-funding.pdf p.2]
   [SRC:legislature/olis/2025R1/307212_sb5516-ssf-work-session.pdf p.1].
+
+#### 2027 chairs and members
+
+The 2027 appointment memos, both dated Dec. 18, 2026, set these committees for the 2027 session
+[SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]
+[SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1]:
+
+- **House P-12 Education Committee** (named "House Committee on Education" in 2026): co-chairs Rep. April Dobson,
+  D-District 39 [SRC:legislature/members/dobson.html], and Rep. Emily McIntire, R-District 56
+  [SRC:legislature/members/mcintire.html]
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Hudson, the 2026 chair,
+  isn't on it; he sits on Ways and Means and its Education Subcommittee, co-chairs its General Government
+  Subcommittee and sits on the House Revenue Committee
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4].
+- **Senate Committee on Education:** Frederick stays chair; Sen. Courtney Bangs is vice chair
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1].
+- **Ways and Means Education Subcommittee:** co-chairs Sen. Lisa Reynolds, D-District 17 (West Portland & NE
+  Washington County) [SRC:legislature/members/reynolds.html]
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5], and Rep. Sue Rieke Smith,
+  D-District 26 [SRC:legislature/members/riekesmith.html]
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4]. Ruiz, its 2026 House
+  co-chair, moves up to co-chair the full Ways and Means Committee with Lieber
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4]. Rep. Tawna Sanchez,
+  D-District 43 (North and Northeast Portland), the 2026 House co-chair of Ways and Means
+  [SRC:legislature/members/sanchez.html], isn't on it in 2027; she co-chairs the joint Revenue Modernization
+  Committee with Sen. Kathleen Taylor
+  [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4]
+  [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.7].
+
+| Committee | Chairs | Other members | Source |
+|---|---|---|---|
+| House P-12 Education | April Dobson, Emily McIntire (co-chairs); Jules Walters (vice chair) | Claire Lynn, Lesly Muñoz, Rob Nosse, Sue Rieke Smith, Greg Smith, Amanda Staehely, Mari Watanabe | [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] |
+| Senate Education | Lew Frederick (chair); Courtney Bangs (vice chair) | Denise Krause, Noah Robinson, Myrna Munoz | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1] |
+| Ways and Means Education Subcommittee | Lisa Reynolds, Sue Rieke Smith (co-chairs) | Senators Courtney Bangs, Lew Frederick; Representatives Matt Bunch, Lisa Fragala, Zach Hudson, Emily McIntire, E. Werner Reschke, Thuy Tran | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4] |
+| Ways and Means (full committee) | Kate Lieber, Ricki Ruiz (co-chairs); Fred Girod, David Gomberg, Greg Smith (co-vice chairs) | The other members listed on those pages | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.4] [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.5] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3] |
+| Revenue Modernization (joint) | Tawna Sanchez, Kathleen Taylor (co-chairs); Mike McLane, Nancy Nathanson, E. Werner Reschke (co-vice chairs) | Anthony Broadman; Matt Bunch, Mark Gamba, Cyrus Javadi, Daniel Nguyen, Greg Smith | [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.7] [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.4] |
 
 ## Derived figures
 
