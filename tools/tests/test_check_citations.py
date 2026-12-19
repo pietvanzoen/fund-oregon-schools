@@ -341,6 +341,27 @@ class CheckCitations(ArchiveTest):
         r = self.run_tool("check_citations.py")
         assert r.stdout.count("ERROR") == 1 and "unknown video x/nope" in r.stdout, r.stdout
 
+    def test_timeline_rows(self):
+        # rows in date order; a minor row ends its event with "(minor: <reason>)" (adr/20261218-1246-olis-calendar-action.md)
+        ok = "| Date | Event | Source |\n|---|---|---|\n| 2027-01-19 | A [SRC:gov/test_page.html] | x |\n"
+        self.write(
+            "analysis/timeline.md",
+            ok
+            + "| 2027-02-01 | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03 | Month-only row | [SRC:gov/test_page.html] |\n"
+            + "| 2027-03-02 | C | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.returncode == 0, r.stdout
+        self.write(
+            "analysis/timeline.md",
+            ok + "| 2027-01-02 | Early (minor: no item) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-01 | B (minor) | [SRC:gov/test_page.html] |\n"
+            "| 2027-02-02 | (minor: first) C | [SRC:gov/test_page.html] |\n",
+        )
+        r = self.run_tool("check_citations.py")
+        assert r.stdout.count("ERROR") == 3 and "before the row above" in r.stdout, r.stdout
+
     def test_visuals(self):
         # bars point to data rows by id or to derived rows; every note, box and arrow is cited or open
         self.write(

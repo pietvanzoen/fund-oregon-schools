@@ -125,5 +125,6 @@ The concrete signal that should reopen this.
 | [2026-12-18](20261218-0435-type-check-calculator-with-checkjs.md) | The calculator's cores are type-checked with tsc --checkJs, not converted to TypeScript |
 | [2026-12-18](20261218-0636-build-written-files.md) | Files that are not pages are written by the build from `ctx.files` (`src/files.11ty.js`), not in `load.js` or by a passthrough copy |
 | [2026-12-18](20261218-0650-calculator-column-descriptions-in-the-build.md) | The calculator's column descriptions live in the site build, and the build fails on a column with none |
+| [2026-12-18](20261218-1246-olis-calendar-action.md) | Upcoming committee meetings are timeline rows, marked key or minor, written weekly by an Action that opens a PR, with a calendar feed of key rows |
 | [2026-12-18](20261218-1704-auto-merge-vetted-source-prs.md) | A vetted sources PR that only adds documents from official hosts is approved and merged by a workflow |
 | [2026-12-18](20261218-1844-function-names-and-size-limits.md) | Module-level site functions start with a verb from a fixed list; function size limits only go down |

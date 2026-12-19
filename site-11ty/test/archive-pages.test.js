@@ -36,6 +36,7 @@ const base = {
   manifest: {},
   quotes: [],
   tables: { "ssf_history.csv": [], "reserves.csv": [], "qem_gap.csv": [] },
+  files: [],
 };
 
 describe("glossary", () => {
@@ -267,6 +268,41 @@ describe("timeline", () => {
     );
     assert.match(pages.find((x) => x.id === "timeline").body, /Jan\. 30-Feb\. 2, 2027/);
   });
+  it("groups what's happened by year, newest first, and keeps each date on one line", () => {
+    const pages = [];
+    const text =
+      "| Date | Event | Source |\n|---|---|---|\n| 2025-03-01 | Old | note |\n| 2026-02-01 | Newer | note |\n| 2026-12-20 | Ahead | note |";
+    buildListPages({ ...base, timeline: text }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const past = body.split(/What\S{1,5}s happened/)[1];
+    assert.ok(past.indexOf("<h3>2026") < past.indexOf("Newer") && past.indexOf("Newer") < past.indexOf("<h3>2025"));
+    assert.ok(past.indexOf("<h3>2025") < past.indexOf("Old"));
+    assert.match(past, /<span class="tl-date">Feb\. 1<\/span>/);
+    assert.match(body, /<span class="tl-date">Dec\. 20, 2026<\/span>/); // coming up keeps the year
+  });
+  it("collapses minor rows under each section, with their reason, and offers the feed's subscribe buttons", () => {
+    const pages = [];
+    const minor = (d) => `| ${d} | Committee meets: Media (minor: no K-12 funding item) | note |`;
+    const text = `| Date | Event | Source |\n|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Key | note |\n${minor("2026-12-21")}`;
+    const files = [];
+    buildListPages({ ...base, timeline: text, files }, pages);
+    const body = pages.find((x) => x.id === "timeline").body;
+    const [ahead, past] = body.split(/What\S{1,5}s happened/);
+    // the feed holds the key row ahead only
+    const ics = files.find((f) => f.path === "/timeline.ics").text;
+    assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
+    assert.match(ics, /SUMMARY:Key/);
+    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/timeline\.ics"/);
+    assert.match(
+      ahead,
+      /href="https:\/\/calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Foregonedtrail\.org%2Ftimeline\.ics"/,
+    );
+    assert.match(ahead, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.match(ahead, /Media <em>\(Minor: no K-12 funding item\.\)<\/em>/);
+    assert.ok(ahead.indexOf("Key") < ahead.indexOf("tl-minor"));
+    assert.match(past, /<details class="tl-minor"><summary>1 minor meeting<\/summary>/);
+    assert.ok(!body.includes("(minor:"));
+  });
 });
 
 describe("What's new", () => {
@@ -317,6 +353,13 @@ describe("home", () => {
       /<h2 id="coming-up">Coming up<\/h2><p class="cu-event"><strong>Dec\. 12, 2026:<\/strong> Today note/,
     );
     assert.ok(!html.includes("Past") && !html.includes("Later"));
+  });
+  it("skips minor rows", () => {
+    const html = buildHome(
+      ctx(rows(["2026-12-12", "Small (minor: no K-12 funding item)"], ["2026-12-13", "Big"])),
+    ).html;
+    assert.match(html, /<strong>Dec\. 13, 2026:<\/strong> Big note/);
+    assert.ok(!html.includes("Small"));
   });
   it("keeps the end month of a range across months", () =>
     assert.match(
@@ -369,11 +412,15 @@ describe("home", () => {
 describe("renderTimelineMarkdown", () => {
   const head = "| Date | Event | Source |\n|---|---|---|\n";
   const text = `# T\n\n${head}| 2026-08 | A | s |\n| 2026-11-16 | B | s |\n| 2026-12-01 to 12-05 | C | s |\n\nEnd\n`;
-  it("splits rows at today, puts past rows newest first and writes AP dates", () =>
-    assert.equal(
-      renderTimelineMarkdown(text, "2026-12-01"),
-      `# T\n\n## Coming up\n\n${head}| Dec. 1-5, 2026 | C | s |\n\n## What's happened\n\n${head}| Nov. 16, 2026 | B | s |\n| August 2026 | A | s |\n\nEnd\n`,
-    ));
+  it("splits rows at today, puts past rows newest first under year headings and writes AP dates", () => {
+    const md = renderTimelineMarkdown(text, "2026-12-01");
+    assert.ok(md.startsWith("# T\n\n## Coming up\n\n"));
+    assert.ok(md.endsWith("\n\nEnd\n"));
+    assert.match(md, /<span class="tl-date">Dec\. 1-5, 2026<\/span> \| C \|/);
+    const past = md.slice(md.indexOf("## What's happened"));
+    assert.match(past, /### 2026 \{#y2026\}/);
+    assert.ok(past.indexOf("Nov. 16<") < past.indexOf("August<"));
+  });
   it("leaves out Coming up when nothing is ahead", () =>
     assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
 });

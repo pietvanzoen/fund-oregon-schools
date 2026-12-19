@@ -7,6 +7,7 @@ import { TAGLINE } from "../../site.js";
 import { LINKS } from "../entities.js";
 import { formatApDate, TAG_RE, toPlainText } from "../format.js";
 import { Page, renderPageMeta } from "../page.js";
+import { parseTimelineRows } from "../timeline.js";
 
 const START_ICONS = ["decision", "dollar", "share", "school"]; // START.md's four entry points, in order
 
@@ -52,13 +53,11 @@ export function buildHome(ctx) {
       .join("") +
     `</div>${art ? `<div class="hero-art">${inline(art)}</div>` : ""}</div></section>`;
 
-  // Coming up: the next dated row of timeline.md, as on the live site
-  const next = [...timeline.matchAll(/^\| (\d{4}-\d{2}-\d{2})(?: to (\d{2}-\d{2}))? \| ([^|]+) \| ([^|]*) \|$/gm)].find(
-    (m) => m[1] >= today,
-  );
+  // Coming up: the next key row of timeline.md dated today or later
+  const next = parseTimelineRows(timeline).find((r) => r.date.length === 10 && r.date >= today && !r.reason);
   const coming = next
     ? `<section class="coming-up" aria-labelledby="coming-up">${renderIcon("calendar", "i cu-icon")}<div class="cu-text">` +
-      `<h2 id="coming-up">Coming up</h2><p class="cu-event"><strong>${formatApDate(next[1], next[2])}:</strong> ${inline(`${next[3].trim()} ${next[4]}`)}</p></div>` +
+      `<h2 id="coming-up">Coming up</h2><p class="cu-event"><strong>${formatApDate(next.date, next.end)}:</strong> ${inline(`${next.event} ${next.source}`)}</p></div>` +
       `<p class="cu-more"><a href="/timeline/">All dates</a></p></section>`
     : "";
 

@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]  # labeled: the no-update label reruns the check
   push:
     branches: [main]
+  workflow_dispatch:  # the olis-calendar Action starts it on its PR (a PR opened with GITHUB_TOKEN starts nothing)
 
 jobs:
   check:
