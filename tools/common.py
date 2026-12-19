@@ -17,6 +17,16 @@ DERIVED = os.path.join(ANALYSIS, "derived")
 MEDIA = (".mp4", ".m4a", ".mp3", ".wav", ".webm")
 
 # [SRC:path p.3] [VID:path@1:02:03] [NEWS:id] [PPSARCH:BB:123 p.2] [DER:topic/id] (DER: our own calculation)
+# the Type column of analysis/timeline.md (adr/20261219-0110-timeline-event-types.md)
+TIMELINE_TYPES = (
+    "Money",
+    "Public meeting",
+    "Rules for schools",
+    "Statements",
+    "Leadership",
+    "Districts",
+    "Key dates",
+)
 TAG_RE = re.compile(r"\[(SRC|VID|NEWS|PPSARCH|DER):([^\]]+)\]")
 
 

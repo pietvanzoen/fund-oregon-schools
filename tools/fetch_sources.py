@@ -101,7 +101,7 @@ _last_request = {}
 # First bytes of each binary format we archive. A response that doesn't start with them is a bot check or error page
 # served with HTTP 200 (oregonpta.com's "One moment, please...", Census's "Request Rejected"): not saved, so a refresh
 # can't replace a document with it.
-MAGIC = {".pdf": b"%PDF", ".xlsx": b"PK", ".docx": b"PK", ".pptx": b"PK", ".xls": b"\xd0\xcf\x11\xe0"}
+MAGIC = {".json": b"{", ".pdf": b"%PDF", ".xlsx": b"PK", ".docx": b"PK", ".pptx": b"PK", ".xls": b"\xd0\xcf\x11\xe0"}
 
 
 def _retryable(e):

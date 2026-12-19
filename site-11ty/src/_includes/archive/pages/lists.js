@@ -7,7 +7,7 @@ import { renderIcon } from "../../icons.js";
 import { BLOB, CONTACT, REPO, RESEARCH_ISSUES } from "../../site.js";
 import { formatApDate, formatApMonth } from "../format.js";
 import { Page } from "../page.js";
-import { parseTimelineRows, renderFeedBox, toIcsCalendar } from "../timeline.js";
+import { parseTimelineRows, renderFeedBox, renderTypeLabel, toIcsCalendar } from "../timeline.js";
 
 // A Markdown table; cells may hold Markdown and citation tags
 function renderMarkdownTable(head, rows) {
@@ -123,8 +123,8 @@ function buildQuotesPage(ctx, pages) {
   pages.push(p);
 }
 
-// Timeline: upcoming rows first (soonest first), then past rows (newest first) under a heading per year, split at
-// build time; in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
+// Timeline: upcoming rows first (soonest first), then past rows (newest first), each under a heading per year, split
+// at build time; the source chips end the event (two columns, for phones); in each, minor rows are collapsed under the key ones (adr/20261218-1246-olis-calendar-action.md)
 export function renderTimelineMarkdown(text, today) {
   const rows = parseTimelineRows(text);
   const block = rows.map((r) => r.line).join("\n");
@@ -137,39 +137,46 @@ export function renderTimelineMarkdown(text, today) {
     const d = r.date.length === 10 ? formatApDate(r.date, r.end) : formatApMonth(r.date);
     return `<span class="tl-date">${year && d.split(year).length === 2 ? d.replace(new RegExp(`,? ${year}$`), "") : d}</span>`;
   };
-  const head = "| Date | Event | Source |\n|---|---|---|\n";
+  const head = "| Date | Event |\n|---|---|\n";
   const rowsOf = (rs, year) => {
     const key = rs.filter((r) => !r.reason);
     const minor = rs.filter((r) => r.reason);
     return (
-      (key.length ? `${head}${key.map((r) => `| ${when(r, year)} | ${r.event} | ${r.source} |`).join("\n")}\n\n` : "") +
+      (key.length
+        ? `${head}${key.map((r) => `| ${when(r, year)} | ${renderTypeLabel(r.type)} ${r.event} ${r.source} |`).join("\n")}\n\n`
+        : "") +
       (minor.length
         ? `<details class="tl-minor"><summary>${minor.length} minor meeting${minor.length > 1 ? "s" : ""}</summary>\n\n` +
           `${renderMarkdownTable(
-            ["Date", "Meeting", "Source"],
-            minor.map((r) => [when(r, year), `${r.event} *(Minor: ${r.reason}.)*`, r.source]),
+            ["Date", "Meeting"],
+            minor.map((r) => [
+              when(r, year),
+              `${renderTypeLabel(r.type)} ${r.event} *(Minor: ${r.reason}.)* ${r.source}`,
+            ]),
           )}\n\n</details>\n\n`
         : "")
     );
   };
-  // what's happened: a heading per year, newest first (rows are already newest first)
-  const byYear = (rs) =>
+  // a heading per year, in the rows' order; the id prefix keeps a year under both sections unique
+  const byYear = (rs, prefix) =>
     [...new Set(rs.map((r) => r.date.slice(0, 4)))]
       .map(
         (y) =>
-          `### ${y} {#y${y}}\n\n${rowsOf(
+          `### ${y} {#${prefix}${y}}\n\n${rowsOf(
             rs.filter((r) => r.date.startsWith(y)),
             y,
           )}`,
       )
       .join("");
   const out =
-    (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${rowsOf(ahead)}` : "") +
-    `## What's happened\n\n${byYear(past)}`.trimEnd();
-  return text.replace(head + block, out);
+    (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${byYear(ahead, "up")}` : "") +
+    `## What's happened\n\n${byYear(past, "y")}`.trimEnd();
+  const table = `| Date | Type | Event | Source |\n|---|---|---|---|\n${block}`;
+  if (!text.includes(table)) throw new Error("timeline.md's table must start | Date | Type | Event | Source |");
+  return text.replace(table, out);
 }
 
-// The timeline page, and its calendar feed of key rows ahead (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
+// The timeline page, and its calendar feeds of key rows ahead, all and committee meetings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
 function buildTimelinePage({ timeline, today, files }, listPage) {
   listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
     seo: "Oregon K-12 funding timeline",
@@ -177,7 +184,10 @@ function buildTimelinePage({ timeline, today, files }, listPage) {
     description:
       "Dated events in Oregon school funding: budgets, revenue forecasts, Quality Education Model reports, executive orders and the 2027-29 budget process.",
   });
-  files.push({ path: "/timeline.ics", text: toIcsCalendar(parseTimelineRows(timeline), today) });
+  const rows = parseTimelineRows(timeline);
+  files.push({ path: "/timeline.ics", text: toIcsCalendar(rows, today) });
+  const meetings = rows.filter((r) => r.type === "Public meeting");
+  files.push({ path: "/meetings.ics", text: toIcsCalendar(meetings, today, "committee meetings on K-12 funding") });
 }
 
 // Sources: every archived document by publisher, then the news records
