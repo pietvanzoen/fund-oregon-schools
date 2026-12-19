@@ -1,23 +1,27 @@
-# Timeline rows carry a type chosen for parents, and public hearings get their own feed
+# Timeline rows carry a type chosen for parents, and committee meetings are listed before their agenda with their own feed
 
 Status: accepted (2026-12-19, PR for #520)
 
 ## Context
 The timeline mixes budgets, forecasts, statements, rules and committee meetings. The maintainer wanted readers,
-parents above all, to see at a glance what kind of event a row is, and to be able to follow only the hearings where
-the public can testify. The maintainer picked the types on Dec 18, 2026 (#520): Money, Public hearing, Rules for
-schools, Who said what, Districts and Key dates, with "Districts" rather than one type for a single district.
+parents above all, to see at a glance what kind of event a row is, and to be able to follow the committee meetings
+where school funding comes up. The maintainer picked the types on Dec 18, 2026 (#520): Money, Public hearing, Rules
+for schools, Who said what, Districts and Key dates, with "Districts" rather than one type for a single district.
+On Dec 18 (PR #526) the maintainer asked for meetings to be listed before their agenda is posted, and chose to
+rename Public hearing to Public meeting: whether a meeting takes testimony is only known from its agenda, and many
+are informational briefings.
 
 ## Decision
 - A Type column in `analysis/timeline.md`, between Date and Event. `tools/common.py` (`TIMELINE_TYPES`) holds the
   list; `check_citations.py` rejects a row whose type isn't on it.
-- `tools/olis_calendar.py` types the rows it writes: Public hearing when a key agenda item is a public hearing,
-  otherwise Money for a key row and Key dates for a minor one. It redecides these three on each run, so a hearing
-  added to an agenda later reaches the feed; a type it never writes (Rules for schools, Who said what, Districts) is
-  the maintainer's and is kept.
+- `tools/olis_calendar.py` types every row it writes Public meeting; a type the maintainer sets on one is kept. A
+  scheduled meeting of the Ways and Means, Education Subcommittee or Education committees gets a row before its
+  agenda, ending "agenda not posted yet" and cited to the meeting's API record
+  (`legislature/olis/<session>/meeting_<code>_<YYYY-MM-DD-HHMM>.json`, queued like an agenda). It is key until the
+  agenda's row replaces it. Revenue committee meetings still wait for their agenda (only forecasts are listed).
 - The site shows the type as a small label at the start of the event, not as its own column, so the table stays
   three columns wide on a phone. Each calendar event carries its type as `CATEGORIES`.
-- A second feed, `/hearings.ics`, holds the key rows typed Public hearing; the subscribe box offers both.
+- A second feed, `/meetings.ics`, holds the key rows typed Public meeting; the subscribe box offers both.
 
 ## Options weighed
 - **Types for parents (chosen):** each answers a parent's question (did the money change, can I testify, what
@@ -25,9 +29,15 @@ schools, Who said what, Districts and Key dates, with "Districts" rather than on
 - **Types by institution** (Legislature, Governor, State Board, report): sorts by who acted, which answers neither
   question.
 - **Type as its own site column:** clearer on a wide screen, but squeezes the event text on a phone.
-- **A feed per type:** six feeds to explain for little use; only hearings have a reason to be followed on their own.
-- **Hearings feed with minor hearings too:** every education bill hearing, but most aren't about funding; the key
-  feed already leaves minor rows out, so the two feeds follow the same rule.
+- **A feed per type:** six feeds to explain for little use; only committee meetings have a reason to be followed on
+  their own.
+- **Public hearing as the type (the first version):** says a parent can testify, but that's only known from the
+  agenda, so a meeting listed early would be labelled wrongly until then.
+- **Key dates until the agenda:** accurate, but a meeting would only join the committee feed once its agenda is
+  posted, often days before.
+- **Cite the agenda URL before the PDF exists:** nothing to archive; the API record is a real document of the meeting
+  being scheduled, and is replaced as the citation once the agenda is archived.
 
 ## Revisit when
-A row keeps needing two types, a type stays empty for a whole session, or readers ask for a feed of another type.
+A row keeps needing two types, a type stays empty for a whole session, readers ask for a feed of another type, or
+meetings regularly change after they are first listed.

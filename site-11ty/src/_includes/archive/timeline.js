@@ -30,15 +30,15 @@ function renderFeedButtons(file) {
   );
 }
 
-/** The two feeds a reader can subscribe to: every key date ahead, or the public hearings among them. */
+/** The two feeds a reader can subscribe to: every key date ahead, or the committee meetings among them. */
 export function renderFeedBox() {
   return (
     `<details class="tl-feed"><summary>Subscribe to these dates</summary>` +
     "<p><strong>Key dates:</strong> every key date ahead. Minor meetings are left out.</p>" +
     renderFeedButtons("timeline.ics") +
-    "<p><strong>Public hearings only:</strong> committee hearings on K-12 funding that take public testimony.</p>" +
-    renderFeedButtons("hearings.ics") +
-    `<p class="tl-feed-note">New and changed dates show up on their own; Google Calendar can take up to a day. Or add an address in your calendar app:<br><code>${SITE}/timeline.ics</code><br><code>${SITE}/hearings.ics</code></p></details>`
+    "<p><strong>Committee meetings only:</strong> meetings of the education and budget committees, listed as soon as they're scheduled. Once the agenda is posted, a meeting with no K-12 funding item drops out.</p>" +
+    renderFeedButtons("meetings.ics") +
+    `<p class="tl-feed-note">New and changed dates show up on their own; Google Calendar can take up to a day. Or add an address in your calendar app:<br><code>${SITE}/timeline.ics</code><br><code>${SITE}/meetings.ics</code></p></details>`
   );
 }
 

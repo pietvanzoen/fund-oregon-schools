@@ -47,7 +47,7 @@ export function buildIndex(archive) {
     news: buildById(archive.news, "sources/news/index.jsonl"),
     derived,
     srcInfo,
-    files: [], // files other than pages the build writes: { path, text } (the calculator's CSV from tools.js, /timeline.ics and /hearings.ics from lists.js)
+    files: [], // files other than pages the build writes: { path, text } (the calculator's CSV from tools.js, /timeline.ics and /meetings.ics from lists.js)
     topicFiles: Object.keys(topics), // "<file>.md" -> { data, content }
     guideFiles: Object.keys(guides),
     dataRows,

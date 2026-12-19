@@ -32,9 +32,9 @@ HED = "[SRC:legislature/olis/2027R1/agenda_hed_2027-02-03-1500.pdf]"
 TIMELINE = (
     "# Timeline\n\n| Date | Type | Event | Source |\n|---|---|---|---|\n"
     "| 2027-01-19 | Key dates | Session begins | [SRC:legislature/ors/ors171.html] |\n"
-    f"| 2027-01-20 | Key dates | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
-    f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |\n"
-    f"| 2027-02-03 | Money | House Committee on Education meets, 3 p.m.: Was key | {HED} |\n"
+    f"| 2027-01-20 | Public meeting | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
+    f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |\n"
+    f"| 2027-02-03 | Public meeting | House Committee on Education meets, 3 p.m.: Was key | {HED} |\n"
     "| 2027-02-24 | Money | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
     "\nAfter the table.\n"
 )
@@ -87,44 +87,35 @@ class Rows(unittest.TestCase):
         ]
         rows = meeting_rows(meetings, items, {"2027R1-HB2953"})
         assert rows == [
-            f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Media Literacy; AI Policy {MINOR} | {SED} |",
-            f"| 2027-02-03 | Money | House Committee on Education meets, 3 p.m.: State School Fund Overview | {HED} |",
+            f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Media Literacy; AI Policy {MINOR} | {SED} |",
+            f"| 2027-02-03 | Public meeting | House Committee on Education meets, 3 p.m.: State School Fund Overview | {HED} |",
             # a bill in analysis/bills.csv makes the row key whatever its title
             (
-                "| 2027-02-05 | Money | Joint Committee on Ways and Means meets, 9 a.m.: work session on "
+                "| 2027-02-05 | Public meeting | Joint Committee on Ways and Means meets, 9 a.m.: work session on "
                 "[HB 2953](https://olis.oregonlegislature.gov/liz/2027R1/Measures/Overview/HB2953) (Teacher Standards) "
                 "| [SRC:legislature/olis/2027R1/agenda_jwm_2027-02-05-0900.pdf] |"
             ),
             # revenue committees: only the forecast, one row for the joint meeting
             (
-                "| 2027-02-24 | Money | House Committee on Revenue and Senate Committee on Finance and Revenue meet, 9 a.m.: "
+                "| 2027-02-24 | Public meeting | House Committee on Revenue and Senate Committee on Finance and Revenue meet, 9 a.m.: "
                 "Economic and Revenue Forecast | [SRC:legislature/olis/2027R1/agenda_hrev_2027-02-24-0900.pdf] "
                 "[SRC:legislature/olis/2027R1/agenda_sfr_2027-02-24-0900.pdf] |"
             ),
         ]
 
-    def test_types(self):
-        # Public hearing only when a key item is itself a public hearing; otherwise Money when key, Key dates when
-        # minor; a deleted item doesn't count (adr/20261219-0110-timeline-event-types.md)
-        ms = [
-            meeting("SED", "2027-02-02T08:00"),
-            meeting("HED", "2027-02-03T08:00"),
-            meeting("JWM", "2027-02-04T08:00"),
-            meeting("JWMED", "2027-02-05T08:00"),
+    def test_scheduled_before_the_agenda(self):
+        # a scheduled meeting of a tracked committee is listed before its agenda, cited to the archived meeting record;
+        # a revenue committee's meeting isn't (only its forecast meetings are listed) (adr/20261219-0110-timeline-event-types.md)
+        ms = [meeting("SED", "2027-02-02T08:00"), meeting("HREV", "2027-02-03T08:00")]
+        assert meeting_rows(ms, [], set()) == [
+            (
+                "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+                "| [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+            )
         ]
-        its = [
-            item("SED", "2027-02-02T08:00", "Media Literacy\n", "Public Hearing", "SB", 12),
-            item("HED", "2027-02-03T08:00", "State School Fund"),
-            item("JWM", "2027-02-04T08:00", "Corrections\n", "Public Hearing and Possible Work Session", "HB", 5000),
-            item("JWM", "2027-02-04T08:00", "School funding update"),
-            item("JWMED", "2027-02-05T08:00", "Department of Education\n", "Public Hearing", "SB", 5516),
-            item("JWMED", "2027-02-05T08:00", "DELETED: State School Fund\n", "Public Hearing", "SB", 5517),
-        ]
-        rows = meeting_rows(ms, its, set())
-        assert [r.split(" | ")[1] for r in rows] == ["Key dates", "Money", "Money", "Public hearing"]
-        assert MINOR in rows[0]
-        deleted = [its[5], item("JWMED", "2027-02-05T08:00", "School funding update")]
-        assert meeting_rows(ms[3:], deleted, set())[0].split(" | ")[1] == "Money"
+        no_pdf = meeting("SED", "2027-02-02T08:00") | {"AgendaUrl": None}
+        rows = meeting_rows([no_pdf], [item("SED", "2027-02-02T08:00", "State School Fund")], set())
+        assert "agenda not posted yet" in rows[0] and "meeting_sed_" in rows[0]
 
     def test_bill_behind_boilerplate_and_budget_words(self):
         # a bill item whose first line is boilerplate still links its bill and is checked against bills.csv;
@@ -143,15 +134,6 @@ class Rows(unittest.TestCase):
         assert "public hearing on [HB 2953](" in rows[0] and MINOR not in rows[0]
         assert MINOR in rows[1]
         assert MINOR not in rows[2]
-
-    def test_no_items_yet(self):
-        # no agenda items: the agenda isn't posted, so no row (and nothing to queue) until it is
-        assert meeting_rows([meeting("SED", "2027-02-02T08:00")], [], set()) == []
-
-    def test_no_agenda_url_yet(self):
-        # items but no agenda PDF: nothing to cite or queue, so no row until the PDF is posted
-        m = meeting("SED", "2027-02-02T08:00") | {"AgendaUrl": None}
-        assert meeting_rows([m], [item("SED", "2027-02-02T08:00", "State School Fund")], set()) == []
 
     def test_key_words(self):
         # whole words: "underfunded" and "reserved" don't make a row key; "budget" does except in full Ways and Means
@@ -186,23 +168,38 @@ class Rows(unittest.TestCase):
         )
 
 
+class RecordQueue(unittest.TestCase):
+    def test_queues_the_meeting_record_before_the_agenda(self):
+        m = meeting("SED", "2027-02-02T08:00")
+        [row] = queue_rows([m], meeting_rows([m], [], set()), set())
+        assert row[1:] == [
+            "legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json",
+            "Senate Committee on Education meeting record, Feb. 2, 2027, 8 a.m.",
+            "2027-02-02",
+            "meeting record",
+            "",
+        ]
+        assert row[0].startswith("https://api.oregonlegislature.gov/odata/odataservice.svc/CommitteeMeetings?$filter=")
+        assert "CommitteeCode%20eq%20'SED'%20and%20MeetingDate%20eq%20datetime'2027-02-02T08:00:00'" in row[0]
+
+
 class Merge(unittest.TestCase):
     def test_merge(self):
         new = [
-            f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |",
-            f"| 2027-02-03 | Key dates | House Committee on Education meets, 3 p.m.: Now minor {MINOR} | {HED} |",
-            "| 2027-02-10 | Public hearing | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |",
+            f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |",
+            f"| 2027-02-03 | Public meeting | House Committee on Education meets, 3 p.m.: Now minor {MINOR} | {HED} |",
+            "| 2027-02-10 | Public meeting | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |",
         ]
         out = merge(TIMELINE, new, "2027-01-25")
         assert out == (
             "# Timeline\n\n| Date | Type | Event | Source |\n|---|---|---|---|\n"
             "| 2027-01-19 | Key dates | Session begins | [SRC:legislature/ors/ors171.html] |\n"
             # before today: left as it is
-            "| 2027-01-20 | Key dates | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
-            f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |\n"
-            # was key: stays key (the minor marker is dropped), so its type is Money
-            f"| 2027-02-03 | Money | House Committee on Education meets, 3 p.m.: Now minor | {HED} |\n"
-            "| 2027-02-10 | Public hearing | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |\n"
+            "| 2027-01-20 | Public meeting | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
+            f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |\n"
+            # was key: stays key (the minor marker is dropped)
+            f"| 2027-02-03 | Public meeting | House Committee on Education meets, 3 p.m.: Now minor | {HED} |\n"
+            "| 2027-02-10 | Public meeting | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |\n"
             "| 2027-02-24 | Money | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
             "\nAfter the table.\n"
         )
@@ -217,29 +214,43 @@ class Merge(unittest.TestCase):
         )
         out = merge(
             text,
-            [f"| 2027-02-02 | Money | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"],
+            [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"],
             "2027-01-25",
         )
         assert (
-            f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: School funding {own} | {SED} |"
+            f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: School funding {own} | {SED} |"
             in out
         )
         assert hand in out
 
     def test_merge_types(self):
-        # the tool's own types are redecided each run (a hearing added later reaches the hearings feed);
-        # a type the tool never writes is the maintainer's and stays
-        old = f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
-        new = [f"| 2027-02-02 | Public hearing | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"]
-        assert "| 2027-02-02 | Public hearing |" in merge(TIMELINE, new, "2027-01-25")
-        theirs = old.replace("| Key dates |", "| Districts |")
-        assert "| 2027-02-02 | Districts |" in merge(TIMELINE.replace(old, theirs), new, "2027-01-25")
+        # the tool writes Public meeting; a type the maintainer set on its row stays
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        new = [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"]
+        theirs = old.replace("| Public meeting |", "| Money |")
+        assert "| 2027-02-02 | Money |" in merge(TIMELINE.replace(old, theirs), new, "2027-01-25")
+
+    def test_merge_replaces_a_row_once_the_agenda_is_posted(self):
+        # the "agenda not posted yet" row is the same meeting as the agenda's row: replaced, not doubled
+        early = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+            "| [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+        )
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        new = [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"]
+        out = merge(TIMELINE.replace(old, early), new, "2027-01-25")
+        assert "agenda not posted yet" not in out and out.count("| 2027-02-02 |") == 1
+        # a maintainer's edit of the early row is theirs: the agenda's row isn't added beside it
+        mine = early.replace("agenda not posted yet", "agenda not posted yet; expect the budget") + "x"
+        mine = mine[:-1].replace("0800.json] |", "0800.json] [SRC:gov/x.pdf] |")
+        out = merge(TIMELINE.replace(old, mine), new, "2027-01-25")
+        assert "School funding" not in out
 
     def test_merge_leaves_an_edited_row_alone(self):
         # a tool row the maintainer reworded or cited further is theirs: kept as is, and no second row is added
-        old = f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
         edited = f"| 2027-02-02 | Key dates | SED hears media literacy | {SED} [SRC:gov/x.pdf] |"
-        new = [f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |"]
+        new = [f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |"]
         out = merge(TIMELINE.replace(old, edited), new, "2027-01-25")
         assert edited in out and "Fresh" not in out
 

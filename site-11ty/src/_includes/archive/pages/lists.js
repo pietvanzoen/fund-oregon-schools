@@ -177,7 +177,7 @@ export function renderTimelineMarkdown(text, today) {
   return text.replace(table, out);
 }
 
-// The timeline page, and its calendar feeds of key rows ahead, all and public hearings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
+// The timeline page, and its calendar feeds of key rows ahead, all and committee meetings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
 function buildTimelinePage({ timeline, today, files }, listPage) {
   listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
     seo: "Oregon K-12 funding timeline",
@@ -187,8 +187,8 @@ function buildTimelinePage({ timeline, today, files }, listPage) {
   });
   const rows = parseTimelineRows(timeline);
   files.push({ path: "/timeline.ics", text: toIcsCalendar(rows, today) });
-  const hearings = rows.filter((r) => r.type === "Public hearing");
-  files.push({ path: "/hearings.ics", text: toIcsCalendar(hearings, today, "public hearings on K-12 funding") });
+  const meetings = rows.filter((r) => r.type === "Public meeting");
+  files.push({ path: "/meetings.ics", text: toIcsCalendar(meetings, today, "committee meetings on K-12 funding") });
 }
 
 // Sources: every archived document by publisher, then the news records

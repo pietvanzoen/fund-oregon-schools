@@ -175,11 +175,11 @@ Contents: rules 2 (citations), 3 (quotes), 4 (sources, calculations and inferenc
 - `analysis/START.md` (home page), `analysis/timeline.md` (one table in date order; a row whose event ends with
   `(minor: <reason>)` (no parentheses in the reason) is minor, the rest are key: `adr/20261218-1246-olis-calendar-action.md`.
   Each row has one Type (`adr/20261219-0110-timeline-event-types.md`): **Money** (an amount for schools changed or
-  could: budgets, budget bills, forecasts, rates, the district estimate), **Public hearing** (a committee hearing that
-  takes public testimony), **Rules for schools** (what changes inside schools: accountability, orders, State Board
+  could: budgets, budget bills, forecasts, rates, the district estimate), **Public meeting** (a committee meeting anyone can attend
+  or watch, from when it's scheduled; the agenda says whether it takes testimony), **Rules for schools** (what changes inside schools: accountability, orders, State Board
   rules), **Who said what** (statements, platforms, leadership picks), **Districts** (what a district does or asks),
   **Key dates** (session dates, reports released, informational meetings). When two fit, the one that answers what a
-  parent can do or what changes first: Public hearing, then Money, then Rules for schools, then the rest. Statements
+  parent can do or what changes first: Public meeting, then Money, then Rules for schools, then the rest. Statements
   about a forecast are Who said what)
 - `analysis/updates.csv` — What's new for readers (`date, text, page, pr, kind`; `kind` is `correction`,
   `research` or `site`: `adr/20261124-2210-whats-new-kinds.md`; the site shows it newest first with site changes

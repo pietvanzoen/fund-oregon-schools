@@ -284,17 +284,17 @@ describe("timeline", () => {
     assert.match(past, /<span class="tl-date">Feb\. 1<\/span>/);
     assert.match(body, /<span class="tl-date">Dec\. 20, 2026<\/span>/); // coming up keeps the year
   });
-  it("leaves a key row that isn't a public hearing out of the hearings feed", () => {
+  it("leaves a key row that isn't a public meeting out of the meetings feed", () => {
     const files = [];
     const text = "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-20 | Money | Budget | note |";
     buildListPages({ ...base, timeline: text, files }, []);
-    assert.ok(!files.find((f) => f.path === "/hearings.ics").text.includes("BEGIN:VEVENT"));
+    assert.ok(!files.find((f) => f.path === "/meetings.ics").text.includes("BEGIN:VEVENT"));
     assert.ok(files.find((f) => f.path === "/timeline.ics").text.includes("BEGIN:VEVENT"));
   });
   it("collapses minor rows under each section, with their reason, and offers the feed's subscribe buttons", () => {
     const pages = [];
-    const minor = (d) => `| ${d} | Public hearing | Committee meets: Media (minor: no K-12 funding item) | note |`;
-    const text = `| Date | Type | Event | Source |\n|---|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Public hearing | Key | note |\n${minor("2026-12-21")}`;
+    const minor = (d) => `| ${d} | Public meeting | Committee meets: Media (minor: no K-12 funding item) | note |`;
+    const text = `| Date | Type | Event | Source |\n|---|---|---|---|\n${minor("2026-12-01")}\n| 2026-12-20 | Public meeting | Key | note |\n${minor("2026-12-21")}`;
     const files = [];
     buildListPages({ ...base, timeline: text, files }, pages);
     const body = pages.find((x) => x.id === "timeline").body;
@@ -303,12 +303,12 @@ describe("timeline", () => {
     const ics = files.find((f) => f.path === "/timeline.ics").text;
     assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
     assert.match(ics, /SUMMARY:Key/);
-    // the hearings feed: key public hearings ahead, with its own buttons
-    const hearings = files.find((f) => f.path === "/hearings.ics").text;
-    assert.equal(hearings.match(/BEGIN:VEVENT/g).length, 1);
-    assert.match(hearings, /X-WR-CALNAME:Oregon Ed Trail: public hearings on K-12 funding/);
-    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/hearings\.ics"/);
-    assert.match(ahead, /<span class="tl-type tl-public-hearing">Public hearing<\/span> Key/);
+    // the meetings feed: key public meetings ahead, with its own buttons
+    const meetings = files.find((f) => f.path === "/meetings.ics").text;
+    assert.equal(meetings.match(/BEGIN:VEVENT/g).length, 1);
+    assert.match(meetings, /X-WR-CALNAME:Oregon Ed Trail: committee meetings on K-12 funding/);
+    assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/meetings\.ics"/);
+    assert.match(ahead, /<span class="tl-type tl-public-meeting">Public meeting<\/span> Key/);
     assert.match(ahead, /href="webcal:\/\/oregonedtrail\.org\/timeline\.ics"/);
     assert.match(
       ahead,

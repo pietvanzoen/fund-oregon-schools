@@ -348,7 +348,7 @@ class CheckCitations(ArchiveTest):
         self.write(
             "analysis/timeline.md",
             ok
-            + "| 2027-02-01 | Public hearing | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
+            + "| 2027-02-01 | Public meeting | B (minor: no K-12 funding item) | [SRC:gov/test_page.html] |\n"
             + "| 2027-03 | Money | Month-only row | [SRC:gov/test_page.html] |\n"
             + "| 2027-03-02 | Who said what | C | [SRC:gov/test_page.html] |\n",
         )

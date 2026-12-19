@@ -53,14 +53,19 @@ SKIP_RE = re.compile(
 )
 DELETED_RE = re.compile(r"^deleted:", re.IGNORECASE)
 AGENDA_RE = re.compile(r"\[SRC:legislature/olis/\w+/agenda_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.pdf\]")
-_NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
-# a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas
-TYPE_RE = re.compile(r"(?<=^\| [\d-]{10} \| )[A-Za-z ]+(?= \| )")
-HEARING_RE = re.compile(r"public hearing", re.IGNORECASE)
-TOOL_TYPES = {"Public hearing", "Money", "Key dates"}
-OWN_RE = re.compile(
-    rf"^\| [\d-]+ \| [A-Za-z ]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {AGENDA_RE.pattern}(?: {AGENDA_RE.pattern})* \|$"
+# the archived meeting record a row cites before its agenda is posted
+RECORD_RE = re.compile(r"\[SRC:legislature/olis/\w+/meeting_[a-z]+_\d{4}-\d{2}-\d{2}-\d{4}\.json\]")
+# one meeting, whichever of the two a row cites: "<session>/<code>_<when>"
+MEETING_RE = re.compile(
+    r"\[SRC:legislature/olis/(\w+)/(?:agenda|meeting)_([a-z]+_\d{4}-\d{2}-\d{2}-\d{4})\.(?:pdf|json)\]"
 )
+NOT_POSTED = "agenda not posted yet"
+_NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
+TYPE_RE = re.compile(r"(?<=^\| [\d-]{10} \| )[A-Za-z ]+(?= \| )")
+TYPE = "Public meeting"  # the type of every row this tool writes (adr/20261219-0110-timeline-event-types.md)
+# a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas or meeting records
+_CITE = f"(?:{AGENDA_RE.pattern}|{RECORD_RE.pattern})"
+OWN_RE = re.compile(rf"^\| [\d-]+ \| [A-Za-z ]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {_CITE}(?: {_CITE})* \|$")
 CALL_RE = re.compile(r" \(minor: [^()]+\)(?= \| )")
 MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
@@ -71,6 +76,22 @@ def ap_time(hhmm):
     if (h, m) == (12, "00"):
         return "noon"
     return f"{(h - 1) % 12 + 1}{'' if m == '00' else ':' + m} {'a.m.' if h < 12 else 'p.m.'}"
+
+
+def meeting_ids(row):
+    """The meetings a row cites, as '<session>/<code>_<when>', from its agenda or its meeting record."""
+    return {f"{a}/{b}" for a, b in MEETING_RE.findall(row)}
+
+
+def record_path(m):
+    when = m["MeetingDate"][:16].replace("T", "-").replace(":", "")
+    return f"legislature/olis/{m['SessionKey']}/meeting_{m['CommitteeCode'].lower()}_{when}.json"
+
+
+def record_url(m):
+    """The API's record of one meeting: archived to cite a meeting whose agenda isn't posted yet."""
+    filt = f"SessionKey eq '{m['SessionKey']}' and CommitteeCode eq '{m['CommitteeCode']}' and MeetingDate eq datetime'{m['MeetingDate'][:19]}'"
+    return f"{API}/CommitteeMeetings?$filter={filt.replace(' ', '%20')}&$format=json"
 
 
 def agenda_path(m):
@@ -111,18 +132,27 @@ def meeting_rows(meetings, items, bills):
             continue
         its = by_meeting.get(_key(m), [])
         if not its or not m.get("AgendaUrl"):  # no items or no PDF: the agenda isn't posted yet
+            if (
+                m["CommitteeCode"] in COMMITTEES
+            ):  # a revenue meeting is listed only for a forecast, known from its agenda
+                when = m["MeetingDate"][:16]
+                event = f"{NAMES[m['CommitteeCode']]} meets, {ap_time(when[11:])}: {NOT_POSTED}"
+                groups[_key(m)] = [(m, None, f"| {when[:10]} | {TYPE} | {event} | [SRC:{record_path(m)}] |")]
             continue
         if m["CommitteeCode"] in REVENUE:
             if not any(FORECAST_RE.search(it.get("Comments") or "") for it in its):
                 continue
-            groups.setdefault(("rev", m["MeetingDate"][:16]), []).append((m, its))
+            groups.setdefault(("rev", m["MeetingDate"][:16]), []).append((m, its, None))
         else:
-            groups[_key(m)] = [(m, its)]
+            groups[_key(m)] = [(m, its, None)]
     rows = []
     for group in groups.values():
         when = group[0][0]["MeetingDate"][:16]
-        texts, key, hearing = [], False, False
-        for m, its in group:
+        if group[0][1] is None:
+            rows.append((when, group[0][2]))
+            continue
+        texts, key = [], False
+        for m, its, _ in group:
             for it in its:
                 t = item_text(it)
                 if t and t not in texts:
@@ -136,28 +166,29 @@ def meeting_rows(meetings, items, bills):
                         )
                     )
                     key = key or this
-                    # the hearings feed promises testimony on K-12 funding: only a key item's hearing counts
-                    hearing = hearing or (this and bool(HEARING_RE.search(it.get("MeetingType") or "")))
-        names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
+        names = " and ".join(NAMES[m["CommitteeCode"]] for m, _, _ in group)
         verb = "meet" if len(group) > 1 else "meets"
         event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'no items listed'}"
-        cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _ in group)
-        kind = "Public hearing" if hearing else "Money" if key else "Key dates"
-        rows.append((when, f"| {when[:10]} | {kind} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
+        cites = " ".join(f"[SRC:{agenda_path(m)}]" for m, _, _ in group)
+        rows.append((when, f"| {when[:10]} | {TYPE} | {event}{'' if key else ' ' + MINOR} | {cites} |"))
     return [r for _, r in sorted(rows)]
 
 
 def queue_rows(meetings, rows, queued):
-    """sources/_queue.csv rows for the agendas rows cite that aren't queued yet. queued: paths already in the queue."""
+    """sources/_queue.csv rows for the agendas and meeting records rows cite that aren't queued yet.
+    queued: paths already in the queue."""
     out, cited = [], "".join(rows)
     for m in meetings:
-        path = agenda_path(m)
-        if f"[SRC:{path}]" not in cited or path in queued:
-            continue
         d = m["MeetingDate"]
         when = f"{MONTHS[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}, {ap_time(d[11:16])}"
-        out.append([m["AgendaUrl"], path, f"{NAMES[m['CommitteeCode']]} agenda, {when}", d[:10], "agenda", ""])
-        queued = queued | {path}
+        name = NAMES[m["CommitteeCode"]]
+        for path, url, title, kind in (
+            (agenda_path(m), m.get("AgendaUrl"), f"{name} agenda, {when}", "agenda"),
+            (record_path(m), record_url(m), f"{name} meeting record, {when}", "meeting record"),
+        ):
+            if f"[SRC:{path}]" in cited and path not in queued:
+                out.append([url, path, title, d[:10], kind, ""])
+                queued = queued | {path}
     return out
 
 
@@ -172,28 +203,25 @@ def merge(timeline, rows, today):
     at = [i for i, line in enumerate(lines) if re.match(r"^\| \d{4}-", line)]
     old = [lines[i] for i in at]
     mine = [r for r in old if day(r) >= today and OWN_RE.match(r)]
-    # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it
+    # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it;
+    # a row listed before its agenda carries no call
     calls, kinds = {}, {}
     for r in mine:
-        # a type the tool never writes is the maintainer's; the tool's own are redecided each run
-        if TYPE_RE.search(r)[0] not in TOOL_TYPES:
-            kinds.update(dict.fromkeys(AGENDA_RE.findall(r), TYPE_RE.search(r)[0]))
+        if TYPE_RE.search(r)[0] != TYPE:  # a type the maintainer set
+            kinds.update(dict.fromkeys(meeting_ids(r), TYPE_RE.search(r)[0]))
         call = (CALL_RE.search(r) or [""])[0]
-        if call != " " + MINOR:
-            calls.update(dict.fromkeys(AGENDA_RE.findall(r), call))
+        if NOT_POSTED not in r and call != " " + MINOR:
+            calls.update(dict.fromkeys(meeting_ids(r), call))
     out = [r for r in old if r not in mine]
     # a row the maintainer edited out of the tool's form is theirs: no second row for its meeting
-    theirs = {c for r in out if day(r) >= today for c in AGENDA_RE.findall(r)}
+    theirs = {c for r in out if day(r) >= today for c in meeting_ids(r)}
     for r in rows:
-        if theirs & set(AGENDA_RE.findall(r)):
+        if theirs & meeting_ids(r):
             continue
-        call = next((calls[c] for c in AGENDA_RE.findall(r) if c in calls), None)
+        call = next((calls[c] for c in meeting_ids(r) if c in calls), None)
         if call is not None:
             r = CALL_RE.sub("", r).replace(" | [SRC:", f"{call} | [SRC:", 1)
-            # the maintainer's key or minor call sets the plain type to match (a public hearing stays one)
-            if TYPE_RE.search(r)[0] in {"Money", "Key dates"}:
-                r = TYPE_RE.sub("Key dates" if call else "Money", r, count=1)
-        kind = next((kinds[c] for c in AGENDA_RE.findall(r) if c in kinds), None)
+        kind = next((kinds[c] for c in meeting_ids(r) if c in kinds), None)
         if kind:
             r = TYPE_RE.sub(kind, r, count=1)
         n = len(out)

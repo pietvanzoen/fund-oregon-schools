@@ -84,20 +84,22 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
   `analysis/bills.csv`. Check each call against the agenda before merging: delete the marker to make a row key, or
   write `(minor: <your reason>)`, in your own words and with no parentheses in the reason, to make one minor (a row carrying the tool's own wording is redecided each run). Later runs keep a row that's
   key on `main` key, and keep your own minor reason.
-- **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas) that
-  are dated that day or later, and drops a meeting that was cancelled or moved. A meeting gets a row once its agenda
-  lists items. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool
+- **Before the agenda:** a scheduled meeting of the Ways and Means, Education Subcommittee or Education committees
+  gets a row as soon as the Legislature lists it, ending `agenda not posted yet` and cited to the meeting's record
+  from the API (`legislature/olis/<session>/meeting_<code>_<YYYY-MM-DD-HHMM>.json`). It counts as key until the
+  agenda is posted; then the agenda's row replaces it and is called key or minor as above. In the 2025 session,
+  meetings were posted a median of about five days ahead (`PostedDate`, which may be the latest revision).
+- **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas or
+  meeting records) that are dated that day or later, and drops a meeting that was cancelled or moved. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool
   neither rewrites it nor drops it if the meeting is cancelled. The run rebuilds the branch from `main`, so merge
   (or edit and merge) the PR before the next Monday; edits left on the branch are replaced. A revised agenda is
   re-fetched by the weekly refresh on `main`.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.
-- **Type:** a row is Public hearing when a key item on the agenda is a public hearing, otherwise Money when key and
-  Key dates when minor (`adr/20261219-0110-timeline-event-types.md`). Each run redecides these three, so a hearing
-  added to an agenda later still reaches the hearings feed. A type you set to Rules for schools, Who said what or
-  Districts is kept.
-- **Feeds:** the site builds `/timeline.ics` from key rows dated today or later, and `/hearings.ics` from those of
-  them typed Public hearing.
+- **Type:** every row the tool writes is a Public meeting (`adr/20261219-0110-timeline-event-types.md`). A type you
+  set on one of its rows is kept.
+- **Feeds:** the site builds `/timeline.ics` from key rows dated today or later, and `/meetings.ics` from those of
+  them typed Public meeting, so a scheduled meeting is in both from the start and drops out if its agenda is minor.
 - **A red run:** at the PR step, Actions can't open PRs in this repository (Settings > Actions > General > "Allow
   GitHub Actions to create and approve pull requests"); the branch is pushed, so a PR can be opened by hand. At the
   last step, an agenda failed to download: it stays queued (cited as pending on the PR) and the next run retries it.
