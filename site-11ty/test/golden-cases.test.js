@@ -16,7 +16,7 @@ const DATA = ["ssf_districts_2026-27.csv", "ssf_statewide_2026-27.csv"];
 // no district_ids.csv: the locale only groups the page's tables
 const model = buildFormulaModel({ ...Object.fromEntries(DATA.map((f) => [f, csv(f)])), "district_ids.csv": [] });
 const cases = csv("golden-cases.csv");
-const ALL3 = { sped: 3, el: 3, poverty: 3, pregnant_parenting: 3 };
+const ALL3 = { sped: 3, el: 3, poverty: 3, foster_nd: 3, pregnant_parenting: 3 };
 const SETTINGS = {
   "current law": [{}],
   "el=0.6": [{ el: 0.6 }],

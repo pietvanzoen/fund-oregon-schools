@@ -59,6 +59,7 @@ export function checkFormula(model) {
   const tries = [
     [{ el: 1 }],
     [{ poverty: 0.5 }],
+    [{ foster_nd: 0.5 }],
     [{ sped: 0.5 }],
     [{ pregnant_parenting: 0, el: 0.75 }],
     [{ small: 2 }],

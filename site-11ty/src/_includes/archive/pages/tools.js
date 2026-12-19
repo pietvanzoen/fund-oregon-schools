@@ -85,7 +85,8 @@ function findPageNumber(source, doc) {
 export const FIELDS = [
   ["sped", "each student in special education"],
   ["el", "each student in an English learner program"],
-  ["poverty", "each student in poverty, in foster care or in a facility for neglected and delinquent children"],
+  ["poverty", "each student in poverty"],
+  ["foster_nd", "each student in foster care or in a facility for neglected and delinquent children"],
   ["pregnant_parenting", "each student in a pregnant and parenting program"],
 ];
 
@@ -97,7 +98,8 @@ export function buildFormulaModel(tables) {
   const counts = (r, y) => ({
     sped: add(toNumber(r, `sped_${y}`), toNumber(r, `sped_above_cap_${y}`)),
     el: toNumber(r, `el_${y}`),
-    poverty: add(toNumber(r, `poverty_${y}`), toNumber(r, `foster_nd_${y}`)), // ORS 327.013 weighs both at 0.25 together
+    poverty: toNumber(r, `poverty_${y}`),
+    foster_nd: toNumber(r, `foster_nd_${y}`),
     pregnant_parenting: toNumber(r, `pregnant_parenting_${y}`),
     small: add(toNumber(r, `remote_elem_${y}`), toNumber(r, `small_hs_${y}`)), // the small school corrections, in ADMw
   });
@@ -110,6 +112,7 @@ export function buildFormulaModel(tables) {
       sped: state.weight_sped,
       el: state.weight_el,
       poverty: state.weight_poverty,
+      foster_nd: state.weight_foster_nd,
       pregnant_parenting: state.weight_pregnant_parenting,
       small: 1,
     },
@@ -197,7 +200,7 @@ The results are our own illustrative calculation, not department figures. Studen
     ) +
     `<h2>Weights and cap to try</h2><div id="calc-form" class="calc-form">${form}<p class="calc-actions"><button type="button" id="calc-reset" class="btn btn-2">Back to current law</button></p></div>` +
     `<details class="calc-why"><summary>Why only these weights?</summary>${p.render(
-      `These four are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box, and poverty includes students in foster care or in facilities for neglected and delinquent children, which the law weights together ${ORS}.
+      `These five are the only per-student weights the department prints with a student count for every district ${B}. Special education here includes students the department approved above the 11% cap, which has its own box. The law gives 0.25 to students in poverty, in foster care and in facilities for neglected and delinquent children in one term, but counts poverty from Census Bureau data and the other two from the Department of Human Services ${ORS}. The department prints poverty on its own line and the other two together ${B}, so each line has its own box.
 
 - **Union high school (0.2) and elementary-only (minus 0.1):** in the law ${ORS}, but the department's breakout prints no line or count for them ${B}.
 - **Remote small elementary and small high school corrections:** not a weight per student. The law adds a set amount for each small school ${ORS}, and the department prints only that amount ${B}. Raising a weight makes those amounts a smaller share of the total, so the calculator has a separate box that scales them.
