@@ -257,7 +257,7 @@ any district's page [SRC:ode/ssf/2026-27_admw-breakout_2026-11-16.pdf].
 The 2027 appointment memos are both dated Dec. 18, 2026. The Senate's take effect Jan. 11, 2027 [SRC:legislature/appointments/2026-12-18_senate-committee-appointments-2027.pdf p.1]; the House's
 take effect once the House elects Bowman speaker [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.1], so the House roles below are the ones he would make:
 
-- **House P-12 Education Committee** (in 2026, the House Education Committee
+- **House P-12 Education Committee** (in 2026, the House Committee on Education
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.1]
   [SRC:legislature/appointments/2026-01-23_house-committee-assignments.pdf p.2]): co-chairs Dobson and McIntire
   [SRC:legislature/appointments/2026-12-18_house-committee-appointments-2027.pdf p.3]. Hudson, the 2026 chair

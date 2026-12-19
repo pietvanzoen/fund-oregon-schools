@@ -3,7 +3,7 @@ title: >
   Rep. Ricki Ruiz on school funding
 description: >
   Rep. Ricki Ruiz, the speaker nominee's pick for 2027 Ways and Means co-chair, co-chaired the panel that
-  found 2025-27 funding met the Quality Education Model.
+  found 2025-27 funding closed the school funding gap.
 ---
 # Rep. Ricki Ruiz
 
