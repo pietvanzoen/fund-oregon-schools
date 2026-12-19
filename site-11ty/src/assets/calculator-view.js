@@ -74,6 +74,7 @@ export const LABELS = {
   sped: "Special education",
   el: "English learners",
   poverty: "Poverty",
+  foster_nd: "Foster care and neglected and delinquent",
   pregnant_parenting: "Pregnant and parenting",
   small: "Small school corrections",
 };

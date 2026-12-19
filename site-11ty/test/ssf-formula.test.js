@@ -12,9 +12,9 @@ import {
 } from "../src/assets/ssf-formula.js";
 
 const near = (a, b, tol = 0.005) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b} (±${tol})`);
-const zero = { sped: 0, el: 0, poverty: 0, pregnant_parenting: 0, small: 0 };
+const zero = { sped: 0, el: 0, poverty: 0, foster_nd: 0, pregnant_parenting: 0, small: 0 };
 // small: the small school corrections' scale, 1 at current law
-const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
+const LAW = { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.25, pregnant_parenting: 1, small: 1 };
 const d = (id, target, ext, cur, prior, elCur, elPrior, trans, local, ssf, adj = 0) => ({
   id,
   name: id,
@@ -156,10 +156,15 @@ describe("computeSum", () => {
 });
 
 describe("computeAddedAdmw", () => {
-  const students = { sped: 10, el: 20, poverty: 40, pregnant_parenting: 2, small: 12 };
+  const students = { sped: 10, el: 20, poverty: 40, foster_nd: 4, pregnant_parenting: 2, small: 12 };
   it("adds each group's students times its change in weight", () =>
     // sped 10 x 0 + el 20 x 0.5 + poverty 40 x 0.25 + pregnant and parenting 2 x -1 = 18
-    near(computeAddedAdmw(students, LAW, { sped: 1, el: 1, poverty: 0.5, pregnant_parenting: 0, small: 1 }), 18));
+    near(computeAddedAdmw(students, LAW, { ...LAW, el: 1, poverty: 0.5, pregnant_parenting: 0 }), 18));
+  it("weights poverty apart from foster care and neglected and delinquent", () => {
+    // poverty 40 x 0.25 = 10, the 4 in foster care or neglected and delinquent facilities unchanged; and the reverse: 4 x 0.25 = 1
+    near(computeAddedAdmw(students, LAW, { ...LAW, poverty: 0.5 }), 10);
+    near(computeAddedAdmw(students, LAW, { ...LAW, foster_nd: 0.5 }), 1);
+  });
   it("scales the small school corrections' ADMw", () => {
     // 12 ADMw of corrections: x2 adds 12, x0.5 takes off 6
     near(computeAddedAdmw(students, LAW, { ...LAW, small: 2 }), 12);
