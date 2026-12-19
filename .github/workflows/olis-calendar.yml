@@ -55,19 +55,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq '.[0].number // empty')
-          # unchanged and no PR open: nothing to do; with a PR open, push main's rows so it drops last week's
+          # unchanged and no PR open: nothing to do; with a PR open, push main's rows so it drops the previous run's
           if git diff --quiet -- analysis/timeline.md && [ -z "$n" ]; then echo "timeline unchanged"; exit 0; fi
+          if [ -n "$n" ]; then
+            git fetch -q --depth=1 origin "$BRANCH"
+            # someone else's commit on top (the maintainer's edit): leave the branch alone until the PR merges
+            if [ "$(git log -1 --format=%an FETCH_HEAD)" != "olis-calendar bot" ]; then
+              echo "::warning::PR #${n} has an edit by someone else, so this run left it as is. Merge it; the next run picks up from main."
+              exit 0
+            fi
+          fi
           git config user.name "olis-calendar bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -B "$BRANCH"
           git add analysis/timeline.md sources
+          # the open PR already shows these rows: no push, so no daily commit or check run when nothing changed
+          if [ -n "$n" ] && git diff --cached --quiet FETCH_HEAD -- analysis/timeline.md sources; then echo "PR #${n} already current"; exit 0; fi
           git commit -q --allow-empty -m "timeline: upcoming committee meetings from OLIS, $(date -u +%F)"
-          # The branch is the bot's own: each run rebuilds it from main, so an open PR shows this week's rows.
+          # The branch is the bot's own: each run rebuilds it from main, so an open PR shows the latest rows.
           git push -q --force origin "$BRANCH"
           if [ -z "$n" ]; then
-            body="Weekly rows from the olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda, or to the meeting record and ending \"agenda not posted yet\" (counted as key) until the agenda is posted. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
+            body="Rows from the daily olis-calendar Action: upcoming meetings of the Ways and Means committee and its Education Subcommittee, the Senate and House Education committees, and the revenue committees' forecast meetings, each cited to its archived OLIS agenda, or to the meeting record and ending \"agenda not posted yet\" (counted as key) until the agenda is posted. A row ends with \"(minor: ...)\" when no agenda item is on K-12 funding.
 
-          Check each row's key or minor call against its agenda, edit the branch if needed, and merge before next Monday: the next run rebuilds this branch from main. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
+          Check each row's key or minor call against its agenda, edit the branch if needed, and merge. Each morning's run rebuilds this branch from main, unless someone else's commit is on top: then it leaves the branch alone until the PR merges. Later runs keep your call: a row that's key on main stays key, and one you mark \"(minor: <your reason>)\" stays minor. How it works: adr/20261218-1246-olis-calendar-action.md, RUNBOOK (\"Committee meetings on the timeline\")."
             n=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f head="$BRANCH" -f base=main \
               -f title="Timeline: upcoming committee meetings from OLIS" -f body="$body" --jq .number)
             gh api --silent "repos/${GITHUB_REPOSITORY}/issues/${n}/labels" -f "labels[]=needs-human" -f "labels[]=no-update"

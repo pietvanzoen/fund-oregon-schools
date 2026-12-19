@@ -94,8 +94,9 @@ meeting's record), writes a row per meeting in `analysis/timeline.md` cited to i
   meetings were posted a median of about five days ahead (`PostedDate`, which may be the latest revision).
 - **Corrections:** each run rewrites the rows it wrote (`<committee> meets, <time>: ...`, cited only to agendas or
   meeting records) that are dated that day or later, and drops a meeting that was cancelled or moved. To keep your own wording, reword the start or add a citation: the row is then yours, and the tool
-  neither rewrites it nor drops it if the meeting is cancelled. The run rebuilds the branch from `main`, so merge
-  (or edit and merge) the PR before the next Monday; edits left on the branch are replaced. A revised agenda is
+  neither rewrites it nor drops it if the meeting is cancelled. Each run rebuilds the branch from `main` (and pushes
+  only when its rows changed), unless your commit is on top: then it leaves the branch alone until you merge, so
+  merge an edited PR soon. A revised agenda is
   re-fetched by the weekly refresh on `main`.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.

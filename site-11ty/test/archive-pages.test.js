@@ -454,6 +454,11 @@ describe("renderTimelineMarkdown", () => {
         ),
       /must start \| Date \| Type/,
     ));
+  it("keeps both years on a range ahead that runs into the next year", () =>
+    assert.match(
+      renderTimelineMarkdown(`${head}| 2026-12-30 to 01-02 | Key dates | R | s |\n`, "2026-12-01"),
+      /### 2026 \{#up2026\}[\s\S]*Dec\. 30, 2026-Jan\. 2, 2027/,
+    ));
   it("leaves out Coming up when nothing is ahead", () =>
     assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
 });
