@@ -44,18 +44,21 @@ import {
   toModeRows,
 } from "../src/assets/calculator-view.js";
 
-const LAW = { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 1 };
+const LAW = { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.25, pregnant_parenting: 1, small: 1 };
 
 describe("readWeights", () => {
   it("takes every number from 0 to 3, and 0.5 to 2 for the small school corrections", () => {
-    const r = readWeights({ sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25, small: 2 }, LAW);
-    assert.deepEqual(r.weights, { sped: 0, el: 3, poverty: 0.4, pregnant_parenting: 1.25, small: 2 });
+    const r = readWeights({ sped: 0, el: 3, poverty: 0.4, foster_nd: 0, pregnant_parenting: 1.25, small: 2 }, LAW);
+    assert.deepEqual(r.weights, { sped: 0, el: 3, poverty: 0.4, foster_nd: 0, pregnant_parenting: 1.25, small: 2 });
     assert.deepEqual(r.invalid, []);
     assert.deepEqual(readWeights({ ...LAW, small: 0.5 }, LAW).invalid, []);
   });
   it("keeps current law's weight for an empty or out-of-range box, and names it", () => {
-    const r = readWeights({ sped: Number.NaN, el: 3.5, poverty: -0.1, pregnant_parenting: 2, small: 2.5 }, LAW);
-    assert.deepEqual(r.weights, { sped: 1, el: 0.5, poverty: 0.25, pregnant_parenting: 2, small: 1 });
+    const r = readWeights(
+      { sped: Number.NaN, el: 3.5, poverty: -0.1, foster_nd: 0.5, pregnant_parenting: 2, small: 2.5 },
+      LAW,
+    );
+    assert.deepEqual(r.weights, { sped: 1, el: 0.5, poverty: 0.25, foster_nd: 0.5, pregnant_parenting: 2, small: 1 });
     assert.deepEqual(r.invalid, ["sped", "el", "poverty", "small"]);
     assert.deepEqual(readWeights({ ...LAW, small: 0.4 }, LAW).invalid, ["small"]);
   });
@@ -461,13 +464,20 @@ describe("renderStudents", () => {
     admr: { cur: 1000.5, prior: 900 },
     postgrad: { cur: 0, prior: 0 },
     counts: {
-      cur: { sped: 10.5, el: 0, poverty: 20, pregnant_parenting: 1, small: 7.25 },
-      prior: { sped: 11, el: 2, poverty: 19, pregnant_parenting: 0, small: 7.25 },
+      cur: { sped: 10.5, el: 0, poverty: 20, foster_nd: 0, pregnant_parenting: 1, small: 7.25 },
+      prior: { sped: 11, el: 2, poverty: 19, foster_nd: 0, pregnant_parenting: 0, small: 7.25 },
     },
   };
-  const html = renderStudents(d, { sped: 1.5, el: 0.5, poverty: 0.25, pregnant_parenting: 1, small: 2 });
+  const html = renderStudents(d, {
+    sped: 1.5,
+    el: 0.5,
+    poverty: 0.25,
+    foster_nd: 0.25,
+    pregnant_parenting: 1,
+    small: 2,
+  });
   it("lists each weight's students in both years with the weight in use", () => {
-    assert.equal(html.match(/<tr/g).length, 7); // ADMr, five groups, total
+    assert.equal(html.match(/<tr/g).length, 8); // ADMr, six groups, total
     assert.ok(html.includes('<th scope="row">Special education</th><td>10.50</td><td>11.00</td><td>1.50</td>'));
   });
   it("starts with the resident students at a fixed weight of 1.00, with thousands separators", () =>
@@ -490,7 +500,7 @@ describe("renderStudents", () => {
     assert.ok(
       some.includes('<th scope="row">Post-graduate scholars</th><td>0.00</td><td>4.00</td><td>−0.25</td></tr>'),
     );
-    assert.equal(some.match(/<tr/g).length, 8);
+    assert.equal(some.match(/<tr/g).length, 9);
     // 2025-26 at current law: 900 + 11 + 1 + 4.75 + 0 + 7.25 − 1 = 923.00
     assert.ok(some.includes("<td>923.00</td><td></td></tr>"));
   });
@@ -503,7 +513,7 @@ describe("renderStudents", () => {
     // this year 10.5 counted of 30 children, 10.5 being 11% of ADMr: 20% counts 10.5 x 20 / 11 = 19.09
     const capped = { ...d, iep: { cur: { child: 30, capped: 10.5 }, prior: { child: 11, capped: 11 } } };
     const out = renderStudents(capped, LAW, 0.2);
-    assert.equal(out.match(/<tr/g).length, 8); // with ADMr and the total
+    assert.equal(out.match(/<tr/g).length, 9); // with ADMr and the total
     assert.ok(out.includes('<th scope="row">Special education</th><td>19.09</td><td>11.00</td><td>1.00</td>'));
     assert.ok(out.includes("<td>30.00</td><td>11.00</td><td></td></tr>"));
     assert.ok(renderStudents(capped, LAW, Infinity).includes("<td>30.00</td><td>11.00</td><td>1.00</td>"));
@@ -515,8 +525,8 @@ describe("computeAdmwFromCounts", () => {
     admr: { cur: 100, prior: 90 },
     postgrad: { cur: 2, prior: 0 },
     counts: {
-      cur: { sped: 10, el: 4, poverty: 8, pregnant_parenting: 1, small: 3 },
-      prior: { sped: 9, el: 4, poverty: 8, pregnant_parenting: 0, small: 3 },
+      cur: { sped: 10, el: 4, poverty: 8, foster_nd: 0, pregnant_parenting: 1, small: 3 },
+      prior: { sped: 9, el: 4, poverty: 8, foster_nd: 0, pregnant_parenting: 0, small: 3 },
     },
   };
   it("adds resident students and each group's students times its weight, less post-graduate scholars at 0.25", () => {
