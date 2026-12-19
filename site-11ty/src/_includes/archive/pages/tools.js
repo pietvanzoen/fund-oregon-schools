@@ -229,7 +229,7 @@ Weights don't change the formula's total, ${formatUsd(model.pot)} (<a href="#the
     groupTable("calc-by-locale", "By locale", "Locale", LOCALE_NAMES, byLocale) +
     p
       .render(
-        `A district's locale is where most of its students go to school: the type of the schools that hold a majority of its students, or the largest share when no type has a majority. It doesn't come from the district's land area, so a large district can cover several types [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10].`,
+        `A district's locale comes from where its students go to school, not from its land area [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. Usually it is the locale of the schools that enroll a majority of its students. Where no locale has a majority, it is the locale with the largest share [SRC:reference/nces/edge-geocode-public-techdoc.pdf p.10]. So a large district can cover several types.`,
         "tools/formula-calculator",
       )
       .replace("<p>", '<p class="calc-hint">') +
