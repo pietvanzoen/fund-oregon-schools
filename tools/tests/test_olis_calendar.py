@@ -104,25 +104,27 @@ class Rows(unittest.TestCase):
         ]
 
     def test_types(self):
-        # a public hearing on the agenda makes the row a Public hearing (minor or not); otherwise a key row is Money
-        # and a minor one Key dates (adr/20261219-0110-timeline-event-types.md)
+        # Public hearing only when a key item is itself a public hearing; otherwise Money when key, Key dates when
+        # minor; a deleted item doesn't count (adr/20261219-0110-timeline-event-types.md)
         ms = [
             meeting("SED", "2027-02-02T08:00"),
             meeting("HED", "2027-02-03T08:00"),
             meeting("JWM", "2027-02-04T08:00"),
+            meeting("JWMED", "2027-02-05T08:00"),
         ]
         its = [
             item("SED", "2027-02-02T08:00", "Media Literacy\n", "Public Hearing", "SB", 12),
             item("HED", "2027-02-03T08:00", "State School Fund"),
             item("JWM", "2027-02-04T08:00", "Corrections\n", "Public Hearing and Possible Work Session", "HB", 5000),
             item("JWM", "2027-02-04T08:00", "School funding update"),
+            item("JWMED", "2027-02-05T08:00", "Department of Education\n", "Public Hearing", "SB", 5516),
+            item("JWMED", "2027-02-05T08:00", "DELETED: State School Fund\n", "Public Hearing", "SB", 5517),
         ]
         rows = meeting_rows(ms, its, set())
-        assert [r.split(" | ")[1] for r in rows] == ["Public hearing", "Money", "Public hearing"]
-        assert MINOR in rows[0] and MINOR not in rows[2]
-        assert (
-            meeting_rows(ms[1:2], [item("HED", "2027-02-03T08:00", "Media")], set())[0].split(" | ")[1] == "Key dates"
-        )
+        assert [r.split(" | ")[1] for r in rows] == ["Key dates", "Money", "Money", "Public hearing"]
+        assert MINOR in rows[0]
+        deleted = [its[5], item("JWMED", "2027-02-05T08:00", "School funding update")]
+        assert meeting_rows(ms[3:], deleted, set())[0].split(" | ")[1] == "Money"
 
     def test_bill_behind_boilerplate_and_budget_words(self):
         # a bill item whose first line is boilerplate still links its bill and is checked against bills.csv;
@@ -198,7 +200,7 @@ class Merge(unittest.TestCase):
             # before today: left as it is
             "| 2027-01-20 | Key dates | Senate Committee on Education meets, 8 a.m.: Old | [SRC:legislature/olis/2027R1/agenda_sed_2027-01-20-0800.pdf] |\n"
             f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Fresh {MINOR} | {SED} |\n"
-            # was key: stays key (the minor marker is dropped), and keeps the type it had
+            # was key: stays key (the minor marker is dropped), so its type is Money
             f"| 2027-02-03 | Money | House Committee on Education meets, 3 p.m.: Now minor | {HED} |\n"
             "| 2027-02-10 | Public hearing | Senate Committee on Education meets, 8 a.m.: New | [SRC:legislature/olis/2027R1/agenda_sed_2027-02-10-0800.pdf] |\n"
             "| 2027-02-24 | Money | Revenue forecast (tentative date) | [SRC:fiscal/oea/2027_forecast-calendar.pdf] |\n"
@@ -223,6 +225,15 @@ class Merge(unittest.TestCase):
             in out
         )
         assert hand in out
+
+    def test_merge_types(self):
+        # the tool's own types are redecided each run (a hearing added later reaches the hearings feed);
+        # a type the tool never writes is the maintainer's and stays
+        old = f"| 2027-02-02 | Key dates | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        new = [f"| 2027-02-02 | Public hearing | Senate Committee on Education meets, 8 a.m.: School funding | {SED} |"]
+        assert "| 2027-02-02 | Public hearing |" in merge(TIMELINE, new, "2027-01-25")
+        theirs = old.replace("| Key dates |", "| Districts |")
+        assert "| 2027-02-02 | Districts |" in merge(TIMELINE.replace(old, theirs), new, "2027-01-25")
 
     def test_merge_leaves_an_edited_row_alone(self):
         # a tool row the maintainer reworded or cited further is theirs: kept as is, and no second row is added

@@ -57,6 +57,7 @@ _NAME = "(?:" + "|".join(re.escape(n) for n in NAMES.values()) + ")"
 # a row this tool wrote: "<committee>[ and <committee>] meet(s), <time>: ..." cited only to OLIS agendas
 TYPE_RE = re.compile(r"(?<=^\| [\d-]{10} \| )[A-Za-z ]+(?= \| )")
 HEARING_RE = re.compile(r"public hearing", re.IGNORECASE)
+TOOL_TYPES = {"Public hearing", "Money", "Key dates"}
 OWN_RE = re.compile(
     rf"^\| [\d-]+ \| [A-Za-z ]+ \| {_NAME}(?: and {_NAME})? meets?, .* \| {AGENDA_RE.pattern}(?: {AGENDA_RE.pattern})* \|$"
 )
@@ -123,19 +124,20 @@ def meeting_rows(meetings, items, bills):
         texts, key, hearing = [], False, False
         for m, its in group:
             for it in its:
-                hearing = hearing or bool(HEARING_RE.search(it.get("MeetingType") or ""))
                 t = item_text(it)
                 if t and t not in texts:
                     texts.append(t)
-                    key = (
-                        key
-                        or bool(KEY_RE.search(t))
+                    this = (
+                        bool(KEY_RE.search(t))
                         or (m["CommitteeCode"] != "JWM" and bool(BUDGET_RE.search(t)))
                         or (
                             bool(it.get("MeasurePrefix"))
                             and f"{it['SessionKey']}-{it['MeasurePrefix']}{it['MeasureNumber']}" in bills
                         )
                     )
+                    key = key or this
+                    # the hearings feed promises testimony on K-12 funding: only a key item's hearing counts
+                    hearing = hearing or (this and bool(HEARING_RE.search(it.get("MeetingType") or "")))
         names = " and ".join(NAMES[m["CommitteeCode"]] for m, _ in group)
         verb = "meet" if len(group) > 1 else "meets"
         event = f"{names} {verb}, {ap_time(when[11:])}: {'; '.join(texts) or 'no items listed'}"
@@ -173,7 +175,9 @@ def merge(timeline, rows, today):
     # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it
     calls, kinds = {}, {}
     for r in mine:
-        kinds.update(dict.fromkeys(AGENDA_RE.findall(r), TYPE_RE.search(r)[0]))
+        # a type the tool never writes is the maintainer's; the tool's own are redecided each run
+        if TYPE_RE.search(r)[0] not in TOOL_TYPES:
+            kinds.update(dict.fromkeys(AGENDA_RE.findall(r), TYPE_RE.search(r)[0]))
         call = (CALL_RE.search(r) or [""])[0]
         if call != " " + MINOR:
             calls.update(dict.fromkeys(AGENDA_RE.findall(r), call))
@@ -186,7 +190,9 @@ def merge(timeline, rows, today):
         call = next((calls[c] for c in AGENDA_RE.findall(r) if c in calls), None)
         if call is not None:
             r = CALL_RE.sub("", r).replace(" | [SRC:", f"{call} | [SRC:", 1)
-        # the type stays as it was on the row: the maintainer may have changed it
+            # the maintainer's key or minor call sets the plain type to match (a public hearing stays one)
+            if TYPE_RE.search(r)[0] in {"Money", "Key dates"}:
+                r = TYPE_RE.sub("Key dates" if call else "Money", r, count=1)
         kind = next((kinds[c] for c in AGENDA_RE.findall(r) if c in kinds), None)
         if kind:
             r = TYPE_RE.sub(kind, r, count=1)

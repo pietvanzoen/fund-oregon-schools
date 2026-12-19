@@ -11,9 +11,10 @@ schools, Who said what, Districts and Key dates, with "Districts" rather than on
 ## Decision
 - A Type column in `analysis/timeline.md`, between Date and Event. `tools/common.py` (`TIMELINE_TYPES`) holds the
   list; `check_citations.py` rejects a row whose type isn't on it.
-- `tools/olis_calendar.py` types the rows it writes: Public hearing when an agenda item is a public hearing,
-  otherwise Money for a key row and Key dates for a minor one. A row it rewrites keeps the type it had, so the
-  maintainer's change stands.
+- `tools/olis_calendar.py` types the rows it writes: Public hearing when a key agenda item is a public hearing,
+  otherwise Money for a key row and Key dates for a minor one. It redecides these three on each run, so a hearing
+  added to an agenda later reaches the feed; a type it never writes (Rules for schools, Who said what, Districts) is
+  the maintainer's and is kept.
 - The site shows the type as a small label at the start of the event, not as its own column, so the table stays
   three columns wide on a phone. Each calendar event carries its type as `CATEGORIES`.
 - A second feed, `/hearings.ics`, holds the key rows typed Public hearing; the subscribe box offers both.

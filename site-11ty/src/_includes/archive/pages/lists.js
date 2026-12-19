@@ -172,10 +172,12 @@ export function renderTimelineMarkdown(text, today) {
   const out =
     (ahead.length ? `## Coming up\n\n${renderFeedBox()}\n\n${rowsOf(ahead)}` : "") +
     `## What's happened\n\n${byYear(past)}`.trimEnd();
-  return text.replace(`| Date | Type | Event | Source |\n|---|---|---|---|\n${block}`, out);
+  const table = `| Date | Type | Event | Source |\n|---|---|---|---|\n${block}`;
+  if (!text.includes(table)) throw new Error("timeline.md's table must start | Date | Type | Event | Source |");
+  return text.replace(table, out);
 }
 
-// The timeline page, and its calendar feed of key rows ahead (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
+// The timeline page, and its calendar feeds of key rows ahead, all and public hearings only (written by src/files.11ty.js, adr/20261218-0636-build-written-files.md)
 function buildTimelinePage({ timeline, today, files }, listPage) {
   listPage("timeline", "/timeline/", "Timeline", renderTimelineMarkdown(timeline, today), ["analysis/timeline.md"], {
     seo: "Oregon K-12 funding timeline",

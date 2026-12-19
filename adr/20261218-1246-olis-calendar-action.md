@@ -1,6 +1,6 @@
 # Upcoming committee meetings are timeline rows, written weekly by an Action that opens a PR
 
-Status: accepted (2026-12-18, PR for #53)
+Status: accepted (2026-12-18, PR for #53); extended by `20261219-0110-timeline-event-types.md` (types, hearings feed)
 
 ## Context
 During the 2027 session people need to know when school funding comes up in committee. The Legislature posts

@@ -24,7 +24,7 @@ const base = {
   gitDate: () => "",
   today: "2026-12-12",
   start: "",
-  timeline: "| 2026-12-10 | Key dates | Past | note |",
+  timeline: "| Date | Type | Event | Source |\n|---|---|---|---|\n| 2026-12-10 | Key dates | Past | note |",
   updates: [],
   people: [],
   profiles: {},
@@ -441,6 +441,15 @@ describe("renderTimelineMarkdown", () => {
     assert.match(past, /### 2026 \{#y2026\}/);
     assert.ok(past.indexOf("Nov. 16<") < past.indexOf("August<"));
   });
+  it("throws on a table without the Type column", () =>
+    assert.throws(
+      () =>
+        renderTimelineMarkdown(
+          "| Date | Event | Source |\n|---|---|---|\n| 2026-08 | Key dates | A | s |",
+          "2026-12-01",
+        ),
+      /must start \| Date \| Type/,
+    ));
   it("leaves out Coming up when nothing is ahead", () =>
     assert.ok(!renderTimelineMarkdown(text, "2027-01-01").includes("Coming up")));
 });

@@ -92,9 +92,10 @@ the revenue committees' forecast meetings. It archives each meeting's agenda, wr
   re-fetched by the weekly refresh on `main`.
 - **Not automated:** Quality Education Commission meetings, interim legislative days and session deadlines are
   added by hand, as rows cited to their own sources.
-- **Type:** a row is Public hearing when an agenda item is a public hearing, otherwise Money when key and Key dates
-  when minor (`adr/20261219-0110-timeline-event-types.md`). Change it by hand if it's wrong: later runs keep the type
-  already on the row.
+- **Type:** a row is Public hearing when a key item on the agenda is a public hearing, otherwise Money when key and
+  Key dates when minor (`adr/20261219-0110-timeline-event-types.md`). Each run redecides these three, so a hearing
+  added to an agenda later still reaches the hearings feed. A type you set to Rules for schools, Who said what or
+  Districts is kept.
 - **Feeds:** the site builds `/timeline.ics` from key rows dated today or later, and `/hearings.ics` from those of
   them typed Public hearing.
 - **A red run:** at the PR step, Actions can't open PRs in this repository (Settings > Actions > General > "Allow
