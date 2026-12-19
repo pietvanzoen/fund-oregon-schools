@@ -9,6 +9,7 @@ import {
   computeCapCost,
   computeOnTopAdded,
   computeSummary,
+  computeWeightEffects,
   countStudents,
   findNearestDot,
   formatCapValue,
@@ -41,6 +42,7 @@ import {
   renderSwarm,
   renderTip,
   renderToneAttr,
+  renderWeightEffects,
   toModeRows,
 } from "../src/assets/calculator-view.js";
 
@@ -881,5 +883,72 @@ describe("buildSwarmLayout", () => {
     assert.equal(s.up, 1);
     assert.equal(s.down, 1);
     assert.equal(s.outside, 0);
+  });
+});
+
+describe("computeWeightEffects", () => {
+  // Two districts of 100 ADMw at a $1,000 target, $200,000 to share, no transportation or local revenue: the funding
+  // ratio is 1 and each grant $100,000. Only B has English learners, 20 in each year.
+  const zero = { sped: 0, el: 0, poverty: 0, foster_nd: 0, pregnant_parenting: 0, small: 0 };
+  const district = (id, el) => ({
+    id,
+    name: id,
+    county: "",
+    ext: 100,
+    cur: 100,
+    prior: 100,
+    target: 1000,
+    trans: 0,
+    local: 0,
+    ssf: 100000,
+    gpg: 100000,
+    counts: { cur: { ...zero, el }, prior: { ...zero, el } },
+  });
+  const model = { pot: 200000, ratio: 1, weights: LAW, districts: [district("A", 0), district("B", 20)] };
+  const byKey = (list) => Object.fromEntries(list.map((x) => [x.key, x]));
+
+  it("adds 0.1 to one weight at a time and finds the money added, the money moved and its share", () => {
+    // English learners 0.5 -> 0.6: B gains 20 × 0.1 = 2 weighted students, $2,000 at the ratio before (1). The ratio
+    // falls to 200,000 ÷ 202,000, so B gets 102,000 × 200/202 = $100,990.10 and A $99,009.90: $990.10 moves, 50/101
+    const el = byKey(computeWeightEffects(model, LAW)).el;
+    assert.ok(Math.abs(el.added - 2000) < 1e-6);
+    assert.ok(Math.abs(el.moved - 100000 / 101) < 1e-6);
+    assert.ok(Math.abs(el.share - 50 / 101) < 1e-9);
+    assert.equal(el.up, 1);
+    assert.equal(el.down, 1);
+  });
+  it("starts from the weights tried, not current law", () => {
+    // at English learners 1.0, B has 110 weighted students and the ratio is 200/210; at 1.1, 112 and 200/212.
+    // Added: 2 × $1,000 × 200/210. Moved: B's gain, 200,000 × (112/212 − 110/210). Share: 50/106
+    const el = byKey(computeWeightEffects(model, { ...LAW, el: 1 })).el;
+    assert.ok(Math.abs(el.added - (2000 * 200) / 210) < 1e-6);
+    assert.ok(Math.abs(el.moved - 200000 * (112 / 212 - 110 / 210)) < 1e-6);
+    assert.ok(Math.abs(el.share - 50 / 106) < 1e-9);
+  });
+  it("gives no share for a weight no student in the districts gets", () => {
+    const sped = byKey(computeWeightEffects(model, LAW)).sped;
+    assert.equal(sped.added, 0);
+    assert.equal(sped.moved, 0);
+    assert.equal(sped.share, null);
+    assert.equal(sped.up + sped.down, 0);
+  });
+  it("lists every weight, largest share first, with no share last", () => {
+    const keys = computeWeightEffects(model, LAW).map((x) => x.key);
+    assert.equal(keys[0], "el");
+    assert.equal(keys.length, 6);
+  });
+});
+
+describe("renderWeightEffects", () => {
+  it("writes a row per weight: name, money moved, share, more and less", () => {
+    const html = renderWeightEffects([
+      { key: "el", added: 2000, moved: 990.1, share: 0.4950495, up: 1, down: 1 },
+      { key: "sped", added: 0, moved: 0, share: null, up: 0, down: 0 },
+    ]);
+    assert.equal(
+      html,
+      '<tr><th scope="row">English learners</th><td>$2,000</td><td>$990</td><td>50%</td><td>1</td><td>1</td></tr>' +
+        '<tr><th scope="row">Special education</th><td>$0</td><td>$0</td><td>–</td><td>0</td><td>0</td></tr>',
+    );
   });
 });

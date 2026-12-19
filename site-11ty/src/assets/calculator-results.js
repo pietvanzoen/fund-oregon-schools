@@ -5,7 +5,7 @@
 
 /** @typedef {import("./ssf-formula.js").Row} Row */
 /** @typedef {import("./ssf-formula.js").District} District */
-import { BASE_TARGET, computeSum, countDistrictSped, countSped, LAW_CAP } from "./ssf-formula.js";
+import { BASE_TARGET, computeResults, computeSum, countDistrictSped, countSped, KEYS, LAW_CAP } from "./ssf-formula.js";
 
 // a change's direction as shown, rounded to the dollar: 1 up, −1 down, 0 for "$0"
 export function getDirection(v) {
@@ -277,4 +277,22 @@ export function findNearestDot(dots, x, y, near = 16) {
     if (d < Math.max(gap, c.r)) [best, gap] = [i, d];
   }
   return best;
+}
+
+// Which weight moves the most money: each weight raised by 0.1 from the weights tried, one at a time, at the same cap.
+//   added: the weighted students the step adds in the districts, in dollars at the funding ratio before the step
+//   moved: what every district that gets more gains; share: moved ÷ added, the part that changes which district gets it
+// The share is the same at any small step, so it compares weights for 262 students and for 66,000 alike.
+// Largest share first; a weight no district has students for (added 0) has no share and comes last.
+/** @param {import("./ssf-formula.js").Model} model @param {Record<string, number>} weights @param {number} [cap] */
+export function computeWeightEffects(model, weights, cap = LAW_CAP) {
+  const from = computeResults(model, weights, cap);
+  const effects = KEYS.map((key) => {
+    const r = computeResults(model, { ...weights, [key]: weights[key] + 0.1 }, cap);
+    const changes = r.rows.map((x, i) => ({ change: x.grant - from.rows[i].grant }));
+    const added = computeSum(model.districts, (d, i) => d.target * (r.rows[i].admw - from.rows[i].admw)) * from.ratio;
+    const moved = computeSum(changes, (x) => Math.max(0, x.change));
+    return { key, added, moved, share: added > 1e-9 ? moved / added : null, ...countMoves(changes) };
+  });
+  return effects.sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
 }

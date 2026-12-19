@@ -450,3 +450,17 @@ export function renderSwarm(points, boxWidth) {
   const label = `One dot per district with a grant, placed by its change as a share of its funding: ${up} get more and ${down} get less.`;
   return `<svg class="calc-scatter" viewBox="0 0 ${width} ${H}" role="img" aria-label="${escapeHtml(label)}">${g}</svg>`;
 }
+
+// computeWeightEffects()'s rows as table rows: weight, money added, money moved, share moved, districts more and less
+export function renderWeightEffects(effects) {
+  return effects
+    .map(
+      (x) =>
+        `<tr><th scope="row">${LABELS[x.key]}</th><td>${formatUsd(x.added)}</td><td>${formatUsd(x.moved)}</td><td>${x.share === null ? "–" : `${Math.round(x.share * 100)}%`}</td><td>${x.up}</td><td>${x.down}</td></tr>`,
+    )
+    .join("");
+}
+// the table around those rows, on the calculator and its method page; id: the tbody's, for the page to rewrite
+export function renderWeightEffectsTable(effects, id) {
+  return `<section class="scroll" tabindex="0" aria-labelledby="${id}-cap"><table class="calc-groups"><caption id="${id}-cap" class="vh">Each weight raised by 0.1: money added, money moved and share moved</caption><thead><tr><th scope="col">Weight raised by 0.1</th><th scope="col">Money added</th><th scope="col">Money moved</th><th scope="col">Share moved</th><th scope="col">Get more</th><th scope="col">Get less</th></tr></thead><tbody id="${id}">${renderWeightEffects(effects)}</tbody></table></section>`;
+}

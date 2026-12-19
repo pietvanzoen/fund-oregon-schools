@@ -1,7 +1,7 @@
 // pattern: functional core
 // The formula calculator's method page (/tools/formula-calculator/method/): its text, from the figures tools.js passes
 // in, as Markdown for Page.render. Tested in test/calculator-method.test.js. Why: adr/20261218-0650-calculator-column-descriptions-in-the-build.md
-import { formatCents } from "../../../assets/calculator-view.js";
+import { formatCents, LABELS, renderWeightEffectsTable } from "../../../assets/calculator-view.js";
 import { STACK } from "../../../assets/html.js";
 import { computeSum, LAW_CAP } from "../../../assets/ssf-formula.js";
 import { formatApDate } from "../format.js";
@@ -238,4 +238,26 @@ export function renderCheckedMarkdown(f) {
 - **Against the department.** At current law, every district's General Purpose Grant and grant come back within $1 of the printed figures, and student counts give back the printed ADMw in both years within 0.02. The site's build fails if they don't. The actual largest gap is ${f.gap}. The small gaps come from the department's rounding of each weighted line.
 - **Against a second calculation.** It was written without reading the formula's code, from an earlier version of the page, the law, the department's pages and the data files. The two agree within 1 cent for all ${f.districts} districts at 21 settings. At four settings with a cap of 12% to 20%, they differed by up to $76, all of it because the second calculation didn't round step 1. It isn't published.
 - **On every change.** Tests recheck 10 districts at four settings against the second calculation, and at a 12% cap against this calculation's earlier results, on a frozen copy of the data.`;
+}
+
+/**
+ * "Which weights move the most money": the text, then computeWeightEffects()'s table at current law.
+ * @param {{E1: string, B: string, ORS: string, overCap: number, districts: number,
+ *   effects: {key: string, added: number, moved: number, share: number | null, up: number, down: number}[]}} f
+ */
+export function renderEffectsMarkdown(f) {
+  const pct = (x) => `${Math.round((x?.share ?? 0) * 100)}%`;
+  const top = f.effects[0];
+  return `## Which weights move the most money
+
+Raising a weight adds weighted students, and with the money held fixed the funding ratio falls for every district ${f.ORS}. Part of the money the new weight adds goes back to the same districts through the lower ratio. The rest changes which district gets it. The table raises each weight by 0.1 from current law, one at a time, at the 11% special education cap, from the department's 2026-27 estimate ${f.E1} ${f.B}. On the calculator, "Which weight moves the most money from here?" does the same from the weights and cap you set.
+
+- **Money added** is what the added weighted students are worth at the funding ratio before the change: their count times each district's target per ADMw times the ratio.
+- **Money moved** is what every district that gets more gains, as Money shifted on the calculator.
+- **Share moved** is money moved as a share of money added. A larger or smaller step gives about the same share, and so does a weight for a few students or for many, so it compares the weights. It is high when a group's students are concentrated in a few districts, and low when they are spread across districts in about the same proportion as all weighted students.
+- **Get more** and **get less** count districts whose grant changes by an amount that rounds to $1 or more.
+
+${LABELS[top.key]} has the largest share moved, ${pct(top)}. Special education's share is ${pct(f.effects.find((x) => x.key === "sped"))}. Of the ${f.districts} districts, ${f.overCap} have more students in special education than the formula counts at the 11% cap ${f.B}, so most districts' counted share is close to 11%, and a higher weight raises them together.
+
+${renderWeightEffectsTable(f.effects, "method-effects")}`;
 }

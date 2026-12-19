@@ -7,6 +7,7 @@ import {
   buildOutsideRow,
   computeCapCost,
   computeOnTopAdded,
+  computeWeightEffects,
   countStudents,
   formatCapValue,
   getLocaleName,
@@ -27,6 +28,7 @@ import {
   renderGroups,
   renderRow,
   renderStudents,
+  renderWeightEffectsTable,
 } from "../../../assets/calculator-view.js";
 import { escapeHtml } from "../../../assets/html.js";
 import { computeSum, KEYS, LAW_CAP } from "../../../assets/ssf-formula.js";
@@ -47,6 +49,7 @@ import {
   renderChangesList,
   renderCheckedMarkdown,
   renderColumnsMarkdown,
+  renderEffectsMarkdown,
   renderReadingsMarkdown,
   renderStepsMarkdown,
 } from "./calculator-method.js";
@@ -143,6 +146,15 @@ export function buildFormulaModel(tables) {
   };
 }
 
+// The calculator's closed panel: each weight raised by 0.1 from the reader's weights (calculator.js fills it when open)
+function renderEffectsPanel(p, model) {
+  const effects = computeWeightEffects(model, model.weights);
+  return `<details id="calc-effects-box" class="calc-why"><summary>Which weight moves the most money from here?</summary>${p.render(
+    `Each row raises one weight by 0.1 from the weights and cap above, with the others as they are. Money added is what the added weighted students are worth at the funding ratio before the change. Part of it goes back to the same districts through a lower funding ratio; money moved is the part that changes which district gets it, what every district that gets more gains. Share moved compares weights for small and large groups alike: it is high when a group's students are concentrated in a few districts. Get more and get less count changes that round to $1 or more. The [method page](${METHOD_URL}#which-weights-move-the-most-money) explains more.`,
+    "tools/formula-calculator",
+  )}${renderWeightEffectsTable(effects, "calc-effects")}</details>`;
+}
+
 export function buildToolPages(ctx, pages) {
   const { tables } = ctx;
   // Tools: the formula calculator (adr/20261209-1246-tools-pages-for-calculators.md) and the /tools/ list
@@ -207,7 +219,7 @@ The results are our own illustrative calculation, not department figures. Studen
 - **Post-graduate scholars (minus 0.25):** printed, but no district has any in 2026-27 ${B}, so changing it changes nothing.
 - **The 2.0 limit on a student's combined extra weight:** a limit, not a weight. It doesn't count the weights for poverty, foster care and neglected and delinquent children, or for small schools ${ORS}. The department publishes no student-level counts to model it with.`,
       "tools/formula-calculator",
-    )}</details>` +
+    )}</details>${renderEffectsPanel(p, model)}` +
     `<h2>What changes</h2><dl id="calc-summary" class="calc-summary">` +
     `<div><dt>What you changed</dt><dd><span id="calc-chips" class="calc-chips">None: current law</span><span id="calc-chips-hint" class="calc-hint" hidden>Everything else stays at current law.</span></dd></div>` +
     `<div><dt>${renderIcon("up", "i calc-i-up")}Money shifted</dt><dd><span id="calc-gain">$0</span><span class="calc-hint"><span id="calc-gain-pct">0.00%</span> of the ${billions(model.pot)} the formula shares in 2026-27.</span></dd></div>` +
@@ -413,6 +425,8 @@ ${renderStepsMarkdown(f)}
 ## Our readings
 
 ${renderReadingsMarkdown(f)}
+
+${renderEffectsMarkdown({ ...f, overCap, effects: computeWeightEffects(model, model.weights) })}
 
 ## How the calculation was checked
 

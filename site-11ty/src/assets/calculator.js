@@ -8,6 +8,7 @@ import {
   buildOutsideRow,
   buildScatterPoints,
   computeSummary,
+  computeWeightEffects,
   countStudents,
   findNearestDot,
   formatCapValue,
@@ -36,6 +37,7 @@ import {
   renderStudents,
   renderSwarm,
   renderTip,
+  renderWeightEffects,
   toModeRows,
 } from "./calculator-view.js";
 import { computeResults, KEYS, LAW_CAP } from "./ssf-formula.js";
@@ -148,6 +150,9 @@ function update(shout = false) {
   said = setTimeout(() => {
     $("calc-say").textContent = formatSpokenSummary(s, model.pot);
   }, 600);
+  // six more runs of the formula, so only while the panel is open; opening it reruns update()
+  if ($("calc-effects-box").open)
+    $("calc-effects").innerHTML = renderWeightEffects(computeWeightEffects(model, weights, cap));
   $("calc-by-size").innerHTML = renderGroups(buildGroups(r.rows, bySize, SIZE_NAMES));
   $("calc-by-locale").innerHTML = renderGroups(buildGroups(r.rows, byLocale, LOCALE_NAMES));
   const id = $("calc-ex").value;
@@ -199,6 +204,7 @@ $("calc-form").addEventListener("input", () => update());
 $("calc-form").addEventListener("change", () => update(true));
 $("calc-filter").addEventListener("input", () => update());
 $("calc-ex").addEventListener("change", () => update());
+$("calc-effects-box").addEventListener("toggle", () => update());
 $("calc-view").addEventListener("change", () => update());
 // a district's name in the table opens its worked example (the link's #one-district-step-by-step scrolls there)
 $("calc-rows").addEventListener("click", (e) => {
