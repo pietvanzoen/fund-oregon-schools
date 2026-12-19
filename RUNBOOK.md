@@ -73,7 +73,8 @@ open). Items it has looked at are listed in `watch/seen.txt`, so each one appear
 
 ## Committee meetings on the timeline
 The `olis-calendar` Action runs Mondays after the weekly refresh (`tools/olis_calendar.py`,
-`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from that day on
+`adr/20261218-1246-olis-calendar-action.md`). It reads the Legislature's open data API for meetings from two weeks before that day on (to settle
+early rows whose meeting has passed)
 of the Ways and Means committee and its Education Subcommittee and the Senate and House Education committees, and
 the revenue committees' forecast meetings. It archives each meeting's agenda (or, until the agenda is posted, the
 meeting's record), writes a row per meeting in `analysis/timeline.md` cited to it, and opens or updates one PR from the branch `calendar/olis`.

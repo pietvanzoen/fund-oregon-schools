@@ -18,7 +18,9 @@ are informational briefings.
   scheduled meeting of the Ways and Means, Education Subcommittee or Education committees gets a row before its
   agenda, ending "agenda not posted yet" and cited to the meeting's API record
   (`legislature/olis/<session>/meeting_<code>_<YYYY-MM-DD-HHMM>.json`, queued like an agenda). It is key until the
-  agenda's row replaces it. Revenue committee meetings still wait for their agenda (only forecasts are listed).
+  agenda's row replaces it. The run reads meetings from 14 days back, so an early row whose meeting passed before
+  the next run is settled then: replaced by the agenda's row (matched by committee and day, in case the time moved)
+  or dropped if the meeting was cancelled. Revenue committee meetings still wait for their agenda (only forecasts are listed).
 - The site shows the type as a small label at the start of the event, not as its own column, so the table stays
   three columns wide on a phone. Each calendar event carries its type as `CATEGORIES`.
 - A second feed, `/meetings.ics`, holds the key rows typed Public meeting; the subscribe box offers both.

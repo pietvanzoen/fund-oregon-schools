@@ -278,6 +278,35 @@ class Merge(unittest.TestCase):
         past = [f"| 2027-01-20 | Public meeting | Senate Committee on Education meets, 8 a.m.: New | {SED} |"]
         assert "8 a.m.: Old" in merge(TIMELINE, past, "2027-02-05", since="2027-01-15")
 
+    def test_merge_settles_a_meeting_moved_to_another_time(self):
+        # the early row's meeting was moved within the day and held before the run: the moved meeting's row replaces it
+        early = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+            "| [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+        )
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        moved = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 1 p.m.: School funding "
+            "| [SRC:legislature/olis/2027R1/agenda_sed_2027-02-02-1300.pdf] |"
+        )
+        out = merge(TIMELINE.replace(old, early), [moved], "2027-02-05", since="2027-01-22")
+        assert moved in out and NOT_POSTED not in out
+
+    def test_queue_follows_the_merged_rows(self):
+        # an agenda row rewritten by the merge (here with the maintainer's minor reason) still gets its agenda queued
+        early = (
+            "| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: agenda not posted yet "
+            "(minor: briefing only) | [SRC:legislature/olis/2027R1/meeting_sed_2027-02-02-0800.json] |"
+        )
+        old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"
+        m = meeting("SED", "2027-02-02T08:00")
+        rows = meeting_rows([m], [item("SED", "2027-02-02T08:00", "School funding")], set())
+        merged = merge(TIMELINE.replace(old, early), rows, "2027-01-25")
+        assert "School funding (minor: briefing only)" in merged
+        assert [r[1] for r in queue_rows([m], merged.split("\n"), set())] == [
+            "legislature/olis/2027R1/agenda_sed_2027-02-02-0800.pdf"
+        ]
+
     def test_merge_leaves_an_edited_row_alone(self):
         # a tool row the maintainer reworded or cited further is theirs: kept as is, and no second row is added
         old = f"| 2027-02-02 | Public meeting | Senate Committee on Education meets, 8 a.m.: Stale {MINOR} | {SED} |"

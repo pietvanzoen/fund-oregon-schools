@@ -88,6 +88,11 @@ def _stem(m, kind):
     return f"legislature/olis/{m['SessionKey']}/{kind}_{m['CommitteeCode'].lower()}_{when}"
 
 
+def meeting_days(row):
+    """The committees and days a row cites, as '<session>/<code>_<YYYY-MM-DD>': a meeting moved within its day."""
+    return {i[:-5] for i in meeting_ids(row)}
+
+
 def record_path(m):
     return _stem(m, "meeting") + ".json"
 
@@ -204,7 +209,7 @@ def merge(timeline, rows, today, since=None):
     at = [i for i, line in enumerate(lines) if re.match(r"^\| \d{4}-", line)]
     old = [lines[i] for i in at]
     mine = [r for r in old if OWN_RE.match(r) and (day(r) >= today or (NOT_POSTED in r and day(r) >= since))]
-    settling = {c for r in mine if day(r) < today for c in meeting_ids(r)}
+    settling = {c for r in mine if day(r) < today for c in meeting_days(r)}
     # the maintainer's call stands: a row that was key stays key, and one marked minor with their own reason keeps it;
     # a row listed before its agenda carries no call
     calls, kinds = {}, {}
@@ -219,7 +224,7 @@ def merge(timeline, rows, today, since=None):
     # a row the maintainer edited out of the tool's form is theirs: no second row for its meeting
     theirs = {c for r in out if day(r) >= today for c in meeting_ids(r)}
     for r in rows:
-        if theirs & meeting_ids(r) or (day(r) < today and not settling & meeting_ids(r)):
+        if theirs & meeting_ids(r) or (day(r) < today and not settling & meeting_days(r)):
             continue
         call = next((calls[c] for c in meeting_ids(r) if c in calls), None)
         if call is not None:
@@ -263,11 +268,12 @@ def main():
     merged = merge(text, rows, today, since)
     with open(TIMELINE, "w", encoding="utf-8") as f:
         f.write(merged)
-    used = [r for r in rows if r in merged.split("\n")]
+    # from the merged timeline: the merge may have rewritten a row (the maintainer's call or type)
+    used = [r for r in merged.split("\n") if OWN_RE.match(r)]
     new = queue_rows(meetings, used, {r["path"].strip() for r in read_queue()})
     with open(QUEUE, "a", encoding="utf-8", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows(new)
-    print(f"{len(meetings)} meetings from {since}: {len(used)} timeline rows, {len(new)} documents queued")
+    print(f"{len(meetings)} meetings from {since}: {len(rows)} meeting rows, {len(new)} documents queued")
 
 
 if __name__ == "__main__":
